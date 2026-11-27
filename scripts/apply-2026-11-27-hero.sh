@@ -25,3 +25,5 @@ sed -i 's#shopify://shop_images/ve-voltorb-side.jpg#shopify://shop_images/ntyre_
 echo OK
 # Picture: Vertex Roofing (replaces the N Tyre line above if run after it)
 sed -i 's#shopify://shop_images/\(ve-voltorb-side\|ntyre_3q_finished\).jpg#shopify://shop_images/ve-hero-vertex-roofing.jpg#; s#files/\(ve-voltorb-side.jpg?v=1782201105\|ntyre_3q_finished.jpg?v=1780577155\)#files/ve-hero-vertex-roofing.jpg?v=1795810690#' templates/index.json
+# 27 Nov, his final pick for now: GR8 Guard Volvo (Vertex stays in Files for later)
+sed -i 's#shopify://shop_images/ve-hero-vertex-roofing.jpg#shopify://shop_images/ve-hero-gr8-guard.jpg#; s#files/ve-hero-vertex-roofing.jpg?v=1795810690#files/ve-hero-gr8-guard.jpg?v=1795810977#' templates/index.json
