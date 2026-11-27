@@ -1,7 +1,7 @@
 {
   "sections": {
     "main": {
-      "type": "van-that-sells",
+      "type": "ve-offer-page",
       "blocks": {
         "stack-1": { "type": "stack_item", "settings": { "title": "Measuring and advice", "line": "We check every door and screen and tell you what needs marking.", "worth": "included", "included": true } },
         "stack-2": { "type": "stack_item", "settings": { "title": "Design to match your brand", "line": "Frosted bands with your logo or name cut out, in place of plain dots.", "worth": "included", "included": true } },

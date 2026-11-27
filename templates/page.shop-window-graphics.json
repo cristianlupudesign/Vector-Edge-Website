@@ -1,7 +1,7 @@
 {
   "sections": {
     "main": {
-      "type": "van-that-sells",
+      "type": "ve-offer-page",
       "blocks": {
         "stack-1": { "type": "stack_item", "settings": { "title": "Free mockup on a photo of your shop", "line": "See it on your own window before you spend a penny.", "worth": "included", "included": true } },
         "stack-2": { "type": "stack_item", "settings": { "title": "Design to match your brand + two revision rounds", "line": "Your name, logo, colours and what you sell, laid out to read from across the road.", "worth": "included", "included": true } },

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Vector Edge — "Get a Free Mockup" button.
+  Header (desktop):   {% render 've-header-cta' %}
+  Menu drawer (mobile): {% render 've-header-cta', mode: 'drawer' %}
+{%- endcomment -%}
+{%- liquid
+  assign ve_cta_url = '/pages/get-a-quote'
+  assign ve_cta_label = 'Get a Free Mockup'
+-%}
+{%- unless mode == 'drawer' -%}
+<style>
+  .ve-header-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin: 0 1.2rem 0 0; padding: 0.9rem 1.6rem;
+    background: #E5E521; color: #2B2B2B; border: 2px solid #2B2B2B;
+    font-weight: 700; font-size: 1.4rem; line-height: 1; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  }
+  .ve-header-cta:hover { background: #2B2B2B; color: #E5E521; }
+  .ve-header-cta:focus-visible { outline: 3px solid #0057FF; outline-offset: 2px; }
+  .ve-header-cta--drawer { display: flex; margin: 1.6rem 3.2rem 0; padding: 1.4rem 1.6rem; font-size: 1.6rem; }
+</style>
+{%- endunless -%}
+<a
+  href="{{ ve_cta_url }}"
+  class="ve-header-cta{% if mode == 'drawer' %} ve-header-cta--drawer{% else %} small-hide{% endif %}"
+  data-ve-event="header_mockup"
+>
+  {{- ve_cta_label -}}
+</a>
