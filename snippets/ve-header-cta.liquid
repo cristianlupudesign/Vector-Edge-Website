@@ -19,6 +19,11 @@
   .ve-header-cta:hover { background: #2B2B2B; color: #E5E521; }
   .ve-header-cta:focus-visible { outline: 3px solid #0057FF; outline-offset: 2px; }
   .ve-header-cta--drawer { display: flex; margin: 1.6rem 3.2rem 0; padding: 1.4rem 1.6rem; font-size: 1.6rem; }
+  @media screen and (min-width: 990px) {
+    .header__inline-menu .list-menu--inline > li > .header__menu-item,
+    .header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item { padding-left: 0.9rem; padding-right: 0.9rem; }
+    .ve-header-cta { margin-right: 0.6rem; padding: 0.9rem 1.2rem; }
+  }
 </style>
 {%- endunless -%}
 <a
