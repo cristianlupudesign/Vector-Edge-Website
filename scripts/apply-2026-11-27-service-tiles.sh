@@ -7,3 +7,5 @@ sed -n '1,/\*\//p' $t > /tmp/head.txt
 sed '1,/\*\//d' $t | jq '(.sections.services.blocks[] | select(.type=="service")) |= (.settings.image = ({"Vans & Vehicles":"van","Shop Windows":"shop","Office Glass":"office","Stickers & Labels":"stickers","Signs":"signs","Workwear":"workwear"}[.settings.title] as $k | if $k then "shopify://shop_images/ve-tile-" + $k + ".jpg" else .settings.image end))' > /tmp/body.json
 cat /tmp/head.txt /tmp/body.json > $t
 echo OK
+# 27 Nov, later: more realistic van (real Transit L2H2 template, KERVO Sport Racing), signs and workwear
+sed -i 's#shop_images/ve-tile-van.jpg#shop_images/ve-tile-van-transit.jpg#; s#shop_images/ve-tile-signs.jpg#shop_images/ve-tile-signs-real.jpg#; s#shop_images/ve-tile-workwear.jpg#shop_images/ve-tile-workwear-real.jpg#' templates/index.json
