@@ -1,0 +1,9 @@
+#!/bin/bash
+# Home page "What we do" (27 Nov 2026): six matching navy tiles, 16:10 so the card never crops them.
+# Pictures are in Shopify Files (ve-tile-*.jpg), made by Desktop\Claude\vectoredge-product-images\tiles.js
+set -e
+t=templates/index.json
+sed -n '1,/\*\//p' $t > /tmp/head.txt
+sed '1,/\*\//d' $t | jq '(.sections.services.blocks[] | select(.type=="service")) |= (.settings.image = ({"Vans & Vehicles":"van","Shop Windows":"shop","Office Glass":"office","Stickers & Labels":"stickers","Signs":"signs","Workwear":"workwear"}[.settings.title] as $k | if $k then "shopify://shop_images/ve-tile-" + $k + ".jpg" else .settings.image end))' > /tmp/body.json
+cat /tmp/head.txt /tmp/body.json > $t
+echo OK
