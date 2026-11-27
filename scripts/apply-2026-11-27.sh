@@ -32,3 +32,14 @@ sed -i "s/die-cut to your logo · minimum 10', tile:/die-cut to your logo · min
 # 4. Mockup turnaround: 48 hours everywhere (Van That Sells section defaults said "within a day").
 sed -i "s/Free mockup back within a day\./Free mockup back within 48 hours./" sections/van-that-sells.liquid
 sed -i "s/We'll be back to you within a day with your free design\./We'll be back to you within 48 hours with your free design./" sections/van-that-sells.liquid
+
+# 5. Editor fixes found while testing (2026-11-27).
+#    One-way vision: the print is the glass + 4 cm, so cap the glass at 128 cm (print <= 132 cm).
+sed -i "s/{ k: 'w', l: 'Width', v: 120, min: 20, max: 130, why: 'the widest we make this film' }/{ k: 'w', l: 'Width', v: 120, min: 20, max: 128, why: 'the widest we make this film (the print adds 2 cm each side, 132 cm in all)' }/" assets/ve-designer-products-1.js
+sed -i "s/Printed up to 130 cm wide\./Glass up to 128 cm wide, so the print (glass + 4 cm) stays within the 132 cm print limit./" assets/ve-designer-products-1.js
+#    Cab height notices: the height itself never reached the order.
+f=assets/ve-designer-products-9.js
+grep -q '"Travelling height"' $f || awk '{ print } /^    rate: \.015, minEach: 2,$/ && !d { print "    props: function (s) { var m = parseFloat(String(s.m || \"\").replace(\",\", \".\")), ok = m > 0 && m < 10; return { \"Travelling height\": ok ? m.toFixed(2) + \" m\" : String(s.m || \"\"), \"Feet and inches\": ok && s.show !== \"Metres only\" ? feet(m) : \"\", Show: s.show }; },  /* the height itself was missing from orders (2026-11-27); a list overrides it per vehicle in Full list */"; d=1 }' $f > $f.new && mv $f.new $f
+#    Fleet-style editors with no props of their own (fault QR, fire door tags, vehicle check QR, hot desk,
+#    seat, warehouse, wayfinding, bay numbers) now send their top questions (links, headings, names).
+grep -q "TOPQS" $f || awk '{ print } /var E = list\(s, api\), d = dims\(s, api\), p = o\.props \? o\.props\(s, api\) : \{\};/ && !d { print "        /* TOPQS: an editor with no props of its own sends its top questions as they are (2026-11-27: cab height, fault QR, fire door tags and others were losing them) */\n        if (!o.props) (o.top || []).forEach(function (q) { var v = q && q.id ? s[q.id] : null; if (q && q.label && /^(text|textarea|chips|cards)$/.test(q.t) && v != null && String(v).trim() !== \"\" && p[q.label] === undefined) p[q.label] = Array.isArray(v) ? v.join(\", \") : String(v); });"; d=1 }' $f > $f.new && mv $f.new $f
