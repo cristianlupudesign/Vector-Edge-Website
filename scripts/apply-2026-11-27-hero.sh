@@ -1,5 +1,5 @@
 #!/bin/bash
-# Home page main picture (27 Nov 2026): real N Tyre job photo, van shown on the right
+# Home page main picture (27 Nov 2026): real Vertex Roofing job photo (ve-hero-vertex-roofing.jpg in Shopify Files), shown on the right
 # on wide screens (1100 px+) with the text on solid navy. Phones keep the full-width photo.
 set -e
 f=sections/ve-hero.liquid
@@ -9,9 +9,9 @@ cat > /tmp/ins.txt <<'CSS'
   @media (min-width: 1100px) {
     #shopify-section-{{ section.id }} .ve-hero { background: #16233D; }
     #shopify-section-{{ section.id }} .ve-hero__bg {
-      left: 46%; background-size: auto 120%; background-position: 0% 45%;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%);
-      mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+      left: 44%; background-size: cover; background-position: 50% 55%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 14%);
     }
     #shopify-section-{{ section.id }} .ve-hero__bg::after {
       background: linear-gradient(90deg, rgba(22,35,61,0.6) 0%, rgba(22,35,61,0.12) 40%, rgba(22,35,61,0.05) 100%);
@@ -23,3 +23,5 @@ awk 'NR==FNR{ins=ins $0 "\n"; next} {print} /\.ve-hero__bg::after/{inafter=1} in
 fi
 sed -i 's#shopify://shop_images/ve-voltorb-side.jpg#shopify://shop_images/ntyre_3q_finished.jpg#; s#files/ve-voltorb-side.jpg?v=1782201105#files/ntyre_3q_finished.jpg?v=1780577155#' templates/index.json
 echo OK
+# Picture: Vertex Roofing (replaces the N Tyre line above if run after it)
+sed -i 's#shopify://shop_images/\(ve-voltorb-side\|ntyre_3q_finished\).jpg#shopify://shop_images/ve-hero-vertex-roofing.jpg#; s#files/\(ve-voltorb-side.jpg?v=1782201105\|ntyre_3q_finished.jpg?v=1780577155\)#files/ve-hero-vertex-roofing.jpg?v=1795810690#' templates/index.json
