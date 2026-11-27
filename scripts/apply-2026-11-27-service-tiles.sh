@@ -9,3 +9,5 @@ cat /tmp/head.txt /tmp/body.json > $t
 echo OK
 # 27 Nov, later: more realistic van (real Transit L2H2 template, KERVO Sport Racing), signs and workwear
 sed -i 's#shop_images/ve-tile-van.jpg#shop_images/ve-tile-van-transit.jpg#; s#shop_images/ve-tile-signs.jpg#shop_images/ve-tile-signs-real.jpg#; s#shop_images/ve-tile-workwear.jpg#shop_images/ve-tile-workwear-real.jpg#' templates/index.json
+# 27 Nov, last: realistic photo tiles for shop, office and stickers (AI photo with blank glass + exact KERVO graphics added in tiles.js)
+sed -i 's#shop_images/ve-tile-shop.jpg#shop_images/ve-tile-shop-real.jpg#; s#shop_images/ve-tile-office.jpg#shop_images/ve-tile-office-real.jpg#; s#shop_images/ve-tile-stickers.jpg#shop_images/ve-tile-stickers-real.jpg#' templates/index.json
