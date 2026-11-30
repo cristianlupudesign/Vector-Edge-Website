@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Vector Edge — shared print/brand stylesheet for the brand kit.
+   Every design in brand-kit/src links this file. Physical sizes in mm.
+   ========================================================================== */
+@import url('fonts.css');
+
+:root {
+  /* Brand colours (from the logo + vectoredge.co.uk theme) */
+  --ve-blue: #0057FF;      /* Primary. Logo blue. */
+  --ve-yellow: #E5E521;    /* Accent. Logo shard, CTAs, highlights. */
+  --ve-charcoal: #2B2B2B;  /* Text + dark grounds. Never pure black. */
+  --ve-paper: #F7F7F5;     /* Off-white ground. */
+  --ve-white: #FFFFFF;
+  --ve-rule: #D9D9D2;      /* Hairlines, dividers. */
+  --ve-muted: #55554F;     /* Secondary text on light. */
+  --ve-blue-deep: #0040BD; /* Blue shade for depth on large blue fields. */
+
+  --ve-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+  --ve-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ve-body: 'Barlow', Arial, sans-serif;
+
+  --bleed: 3mm;
+  /* Brand angle: the yellow shard in the mark runs at ~37deg. */
+  --ve-angle: 37deg;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #8d8d88; }
+body {
+  font-family: var(--ve-cond);
+  color: var(--ve-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen { body { padding: 10mm; display: flex; flex-wrap: wrap; gap: 10mm; align-items: flex-start; } }
+@media print { html, body { background: none; } }
+
+/* A .page is one printed page at full bleed size. Set width/height per design.
+   Keep important content inside .safe (bleed + 3mm quiet zone). */
+.page {
+  position: relative;
+  overflow: hidden;
+  background: var(--ve-white);
+  break-after: page;
+  page-break-after: always;
+  flex: none;
+}
+.page:last-child { break-after: auto; page-break-after: auto; }
+.safe { position: absolute; inset: calc(var(--bleed) + 3mm); }
+
+/* Grounds */
+.bg-blue { background: var(--ve-blue); color: var(--ve-white); }
+.bg-yellow { background: var(--ve-yellow); color: var(--ve-charcoal); }
+.bg-charcoal { background: var(--ve-charcoal); color: var(--ve-white); }
+.bg-paper { background: var(--ve-paper); }
+.bg-white { background: var(--ve-white); }
+
+/* Type helpers */
+.display { font-family: var(--ve-display); font-weight: 400; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.01em; }
+.eyebrow { font-family: var(--ve-display); text-transform: uppercase; letter-spacing: 0.18em; }
+.cond { font-family: var(--ve-cond); }
+.body { font-family: var(--ve-body); }
+.upper { text-transform: uppercase; }
+.c-blue { color: var(--ve-blue); }
+.c-yellow { color: var(--ve-yellow); }
+.c-charcoal { color: var(--ve-charcoal); }
+.c-white { color: var(--ve-white); }
+.c-muted { color: var(--ve-muted); }
+.hl { background: var(--ve-yellow); color: var(--ve-charcoal); padding: 0 0.12em; }
+
+/* Logo images: use <img class="logo" src="../assets/logo-full.svg"> and size via width */
+img.logo, img.mark, img.qr { display: block; }
+
+/* The brand "edge": a diagonal slice at the logo angle. Put on an absolutely
+   positioned element; it fills its box with a right-angled diagonal. */
+.edge-tr { clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+.edge-bl { clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%); }
+.shard { position: absolute; background: var(--ve-yellow); transform: skewX(-37deg); transform-origin: bottom left; }
+
+/* Contact list (icon-free, typographic) */
+.contact { list-style: none; font-family: var(--ve-cond); font-weight: 500; }
+.contact li { display: flex; gap: 0.6em; align-items: baseline; }
+.contact b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.08em; color: var(--ve-blue); min-width: 1.6em; }
+
+/* Hairline rule */
+.rule { height: 0; border-top: 0.25mm solid var(--ve-rule); }
+
+/* "Job sheet" box from the website: hard offset shadow */
+.jobsheet { background: var(--ve-white); border: 0.5mm solid var(--ve-charcoal); box-shadow: 2mm 2mm 0 rgba(43,43,43,0.12); }
+
+/* Label shown on screen only (not printed) */
+.screen-label { font: 600 11px/1.2 'Barlow', sans-serif; color: #fff; width: 100%; letter-spacing: 0.04em; text-transform: uppercase; }
+@media print { .screen-label { display: none; } }
