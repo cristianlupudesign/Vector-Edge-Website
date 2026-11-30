@@ -1,0 +1,153 @@
+[
+  {
+    "src": "10-flyer-a5.html",
+    "title": "A5 flyer (double-sided)",
+    "group": "Marketing",
+    "size": "A5 · 148×210 mm + 3 mm bleed",
+    "outputs": [
+      "print/10-flyer-a5.pdf"
+    ],
+    "previews": [
+      "previews/10-flyer-a5-1.png",
+      "previews/10-flyer-a5-2.png"
+    ],
+    "notes": "Replace the 'YOUR WORK PHOTO' block on the front with a real job photo (min 300 dpi at 126×46 mm). Print on 350 gsm silk, double-sided; PDF page 1 = front, page 2 = back."
+  },
+  {
+    "src": "11-leaflet-dl.html",
+    "title": "DL door-drop leaflet — The Van That Sells",
+    "group": "Marketing",
+    "size": "DL · 99×210 mm + 3 mm bleed",
+    "outputs": [
+      "print/11-leaflet-dl.pdf"
+    ],
+    "previews": [
+      "previews/11-leaflet-dl-1.png",
+      "previews/11-leaflet-dl-2.png"
+    ],
+    "notes": "Replace 'YOUR VAN PHOTO' with a fitted van shot. Package items and the 90-day guarantee come from the Van That Sells page — keep them in sync if the offer changes. QR goes to /pages/van-that-sells. 170–350 gsm silk."
+  },
+  {
+    "src": "12-window-poster-a3.html",
+    "title": "A3 window / counter poster",
+    "group": "Marketing",
+    "size": "A3 · 297×420 mm + 3 mm bleed",
+    "outputs": [
+      "print/12-window-poster-a3.pdf"
+    ],
+    "previews": [
+      "previews/12-window-poster-a3-1.png"
+    ],
+    "notes": "Single-sided. For a shop window, print on 200 gsm silk or as a self-adhesive poster; QR links to vectoredge.co.uk."
+  },
+  {
+    "src": "13-price-list-a5.html",
+    "title": "A5 price list",
+    "group": "Marketing",
+    "size": "A5 · 148×210 mm + 3 mm bleed",
+    "outputs": [
+      "print/13-price-list-a5.pdf"
+    ],
+    "previews": [
+      "previews/13-price-list-a5-1.png"
+    ],
+    "notes": "Uses only the published 'from' prices. Update the source file whenever website prices change. Good on 350 gsm for the van/counter, or laminate."
+  },
+  {
+    "src": "14-referral-card.html",
+    "title": "Referral card — Recommend a mate",
+    "group": "Marketing",
+    "size": "85×55 mm + 3 mm bleed",
+    "outputs": [
+      "print/14-referral-card.pdf"
+    ],
+    "previews": [
+      "previews/14-referral-card-1.png",
+      "previews/14-referral-card-2.png"
+    ],
+    "notes": "Back has write-in 'Recommended by' / 'For' lines — use an uncoated or matt stock so it takes a pen. No reward amount is stated; decide your referral thank-you before handing out."
+  },
+  {
+    "src": "15-review-card.html",
+    "title": "Review request card",
+    "group": "Marketing",
+    "size": "A6 · 105×148 mm + 3 mm bleed",
+    "outputs": [
+      "print/15-review-card.pdf"
+    ],
+    "previews": [
+      "previews/15-review-card-1.png",
+      "previews/15-review-card-2.png"
+    ],
+    "notes": "ACTION NEEDED: the QR currently points to vectoredge.co.uk. Swap assets/qr/website.svg in this file for a QR of your Google Business Profile review link before printing."
+  },
+  {
+    "src": "16-roller-banner.html",
+    "title": "Pull-up roller banner",
+    "group": "Marketing",
+    "size": "850×2000 mm + 3 mm bleed",
+    "outputs": [
+      "print/16-roller-banner.pdf"
+    ],
+    "previews": [
+      "previews/16-roller-banner-1.png"
+    ],
+    "notes": "Vector PDF at full size. Bottom 200 mm sits in the cassette — only background colour there. Check your banner supplier's exact base allowance and bleed before ordering."
+  },
+  {
+    "src": "17-stickers.html",
+    "title": "Stickers (logo die-cut, 'Fitted by' badge, round mark, QR)",
+    "group": "Stickers & labels",
+    "size": "Logo 104×40 mm · Fitted-by 60×20 mm · Round Ø50 mm · QR 50×50 mm",
+    "outputs": [
+      "artwork/17-stickers-logo-diecut.png",
+      "artwork/17-stickers-fitted-by.png",
+      "artwork/17-stickers-round-mark.png",
+      "artwork/17-stickers-qr-sticker.png"
+    ],
+    "previews": [
+      "previews/17-stickers-1.png",
+      "previews/17-stickers-2.png",
+      "previews/17-stickers-3.png",
+      "previews/17-stickers-4.png"
+    ],
+    "notes": "300 dpi transparent PNGs. Die-cut: cut on the outer edge of the white contour (ask the printer to auto-generate the cut path). Fitted-by badge is ideal as a small vinyl sticker left on every finished van or window. Round and QR stickers: kiss-cut on gloss or matt vinyl."
+  },
+  {
+    "src": "18-social-templates.html",
+    "title": "Social media templates",
+    "group": "Social",
+    "size": "IG post 1080×1080 ×3 · IG story 1080×1920 · FB cover 1640×624 · Avatar 1080×1080",
+    "outputs": [
+      "artwork/18-social-templates-ig-post-offer.png",
+      "artwork/18-social-templates-ig-post-before-after.png",
+      "artwork/18-social-templates-ig-post-quote.png",
+      "artwork/18-social-templates-ig-story.png",
+      "artwork/18-social-templates-fb-cover.png",
+      "artwork/18-social-templates-profile-avatar.png"
+    ],
+    "previews": [
+      "previews/18-social-templates-1.png",
+      "previews/18-social-templates-2.png",
+      "previews/18-social-templates-3.png",
+      "previews/18-social-templates-4.png",
+      "previews/18-social-templates-5.png",
+      "previews/18-social-templates-6.png"
+    ],
+    "notes": "Before/after and quote posts are templates: replace the photo placeholders, [JOB TYPE] · [AREA], and the bracketed quote/customer name in the HTML (or in your editor) — only use real customer quotes with permission. Story: keep the top and bottom 250 px clear; place the link sticker in the dashed box. FB cover keeps key content in the centre for mobile crop. Avatar is built to read inside a circle crop."
+  },
+  {
+    "src": "19-gift-voucher.html",
+    "title": "Gift voucher",
+    "group": "Marketing",
+    "size": "DL · 210×99 mm + 3 mm bleed",
+    "outputs": [
+      "print/19-gift-voucher.pdf"
+    ],
+    "previews": [
+      "previews/19-gift-voucher-1.png",
+      "previews/19-gift-voucher-2.png"
+    ],
+    "notes": "Write-in value, To/From, code, expiry and signature. Redemption terms on the back ('Not exchangeable for cash', etc.) are suggested wording — confirm they match how you want vouchers to work. Number codes sequentially and keep a log."
+  }
+]
