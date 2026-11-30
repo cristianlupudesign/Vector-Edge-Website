@@ -56,7 +56,7 @@
   {
     "src": "06-email-signature.html",
     "title": "Email signature",
-    "group": "Digital",
+    "group": "Social & digital",
     "size": "600×180 px",
     "outputs": [
       "email/email-signature.html",
@@ -84,7 +84,7 @@
   {
     "src": "08-aftercare-card.html",
     "title": "Vinyl aftercare card",
-    "group": "Customer",
+    "group": "Stationery",
     "size": "A6 · 105×148 mm + 3 mm bleed · double-sided",
     "outputs": [
       "print/08-aftercare-card.pdf"
@@ -98,7 +98,7 @@
   {
     "src": "09-brand-guidelines.html",
     "title": "Brand guidelines",
-    "group": "Brand",
+    "group": "Brand core",
     "size": "A4 landscape · 297×210 mm + 3 mm bleed · 6 pages",
     "outputs": [
       "print/09-brand-guidelines.pdf"

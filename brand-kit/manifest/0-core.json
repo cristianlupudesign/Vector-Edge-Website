@@ -1,9 +1,40 @@
 [
-  {"src":"assets/","title":"Logo pack","group":"Brand core","size":"Vector SVG · any size",
-   "outputs":["assets/logo-full.svg","assets/logo-full-on-dark.svg","assets/logo-full-on-blue.svg","assets/logo-full-mono-black.svg","assets/logo-full-mono-white.svg","assets/logo-mark.svg","assets/logo-mark-on-blue.svg","assets/logo-mark-mono-black.svg","assets/logo-mark-mono-white.svg"],
-   "previews":["assets/logo-full.svg","assets/logo-full-on-dark.svg","assets/logo-full-on-blue.svg","assets/logo-mark.svg"],
-   "notes":"Vector redraw of the logo from the website PNG, split into full logo and mark-only, in colour, reverse and single-colour versions. These SVGs are good for vinyl cutting, print and the web. If you have the original artwork file, check them against it before cutting large vinyl."},
-  {"src":"01-business-card.html","title":"Business card","group":"Stationery","size":"85×55 mm + 3 mm bleed",
-   "outputs":["print/01-business-card.pdf"],"previews":["previews/01-business-card-1.png","previews/01-business-card-2.png"],
-   "notes":"Replace YOUR NAME and the role. Print on 400–450 gsm silk or uncoated board; matt lamination keeps the charcoal back clean. The QR goes to vectoredge.co.uk."}
+  {
+    "src": "assets/",
+    "title": "Logo pack",
+    "group": "Brand core",
+    "size": "Vector SVG · any size",
+    "outputs": [
+      "assets/logo-full.svg",
+      "assets/logo-full-on-dark.svg",
+      "assets/logo-full-on-blue.svg",
+      "assets/logo-full-mono-black.svg",
+      "assets/logo-full-mono-white.svg",
+      "assets/logo-mark.svg",
+      "assets/logo-mark-on-blue.svg",
+      "assets/logo-mark-mono-black.svg",
+      "assets/logo-mark-mono-white.svg"
+    ],
+    "previews": [
+      "assets/logo-full.svg",
+      "assets/logo-full-on-dark.svg",
+      "assets/logo-full-on-blue.svg",
+      "assets/logo-mark.svg"
+    ],
+    "notes": "Vector redraw of the logo from the website PNG, split into full logo and mark-only, in colour, reverse and single-colour versions. These SVGs are good for vinyl cutting, print and the web. If you have the original artwork file, check them against it before cutting large vinyl."
+  },
+  {
+    "src": "01-business-card.html",
+    "title": "Business card",
+    "group": "Stationery",
+    "size": "85×55 mm + 3 mm bleed",
+    "outputs": [
+      "print/01-business-card.pdf"
+    ],
+    "previews": [
+      "previews/01-business-card-1.png",
+      "previews/01-business-card-2.png"
+    ],
+    "notes": "Replace YOUR NAME and the role. Print on 400–450 gsm silk or uncoated board; matt lamination keeps the charcoal back clean. The QR goes to vectoredge.co.uk."
+  }
 ]
