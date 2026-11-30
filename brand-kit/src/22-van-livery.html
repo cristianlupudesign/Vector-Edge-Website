@@ -35,7 +35,7 @@
   .sw span { display: flex; gap: 2mm; align-items: center; font-weight: 500; }
   .sw i { width: 6mm; height: 6mm; border: 0.25mm solid #b9b9b2; flex: none; }
 
-  table.spec { position: absolute; left: 14mm; right: 14mm; top: 46mm; border-collapse: collapse; font-size: 10pt; }
+  table.spec { position: absolute; left: 14mm; width: 392mm; top: 46mm; border-collapse: collapse; font-size: 10pt; }
   table.spec th { text-align: left; font-family: var(--ve-display); font-weight: 400; font-size: 11pt; letter-spacing: 0.12em; color: var(--ve-white);
                   background: var(--ve-charcoal); padding: 2mm 3mm; }
   table.spec td { padding: 1.7mm 3mm; border-bottom: 0.25mm solid var(--ve-rule); vertical-align: top; }
@@ -115,7 +115,7 @@
     <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
   </header>
   <table class="spec" id="spec">
-    <thead><tr><th>Element</th><th>Where</th><th>Colour</th><th>Approx. size (W × H)</th><th>Material</th></tr></thead>
+    <thead><tr><th>Element</th><th>Where</th><th>Colour</th><th>Approx. size</th><th>Material</th></tr></thead>
     <tbody></tbody>
   </table>
   <div class="specnotes">
@@ -145,7 +145,7 @@ function vanSide(sliding) {
     <path d="M24,34 L24,206" opacity=".5"/>
     ${sliding ? '<path d="M238,40 L338,40 L338,206 L238,206 Z"/><path d="M238,150 L338,150" opacity=".35"/>' : ''}
   </g>
-  ${sliding ? '<rect x="244" y="128" width="12" height="3" rx="1.5" fill="#555"/>' : ''}
+  ${sliding ? '<rect x="322" y="128" width="12" height="3" rx="1.5" fill="#555"/>' : ''}
   <rect x="352" y="134" width="11" height="3" rx="1.5" fill="#555"/>
   <path d="M470,98 L486,96 L488,120 L474,122 Z" fill="#2E2E2E"/>
   <path d="M513,141 L536,150 L538,162 L512,157 Z" fill="#DADDE0" stroke="${LINE}" stroke-width=".6"/>
@@ -173,9 +173,9 @@ function sideLivery(dir, tag) {
   s += txt('vectoredge.co.uk', X(dir === 1 ? 192 : 192), 137, { f: 'Barlow Condensed', w: 600, s: 12.5, c: BL, a, id: `${tag}-web` });
   // cab door: mark + web
   const cx = dir === 1 ? 356 : 560 - 356 - 22;
-  s += img('../assets/logo-mark.svg', cx, 132, 22, 22 * MR, `${tag}-cabmark`);
-  s += txt('vectoredge.co.uk', X(dir === 1 ? 382 : 382), 147, { f: 'Barlow Condensed', w: 600, s: 7, c: CH, a, id: `${tag}-cabweb` });
-  s += txt('MOBILE SIGNWRITING', X(382), 139, { s: 6.2, a, ls: 0.5, c: BL });
+  s += img('../assets/logo-mark.svg', cx, 143, 22, 22 * MR, `${tag}-cabmark`);
+  s += txt('vectoredge.co.uk', X(382), 159, { f: 'Barlow Condensed', w: 600, s: 7, c: CH, a, id: `${tag}-cabweb` });
+  s += txt('MOBILE SIGNWRITING', X(382), 151, { s: 6.2, a, ls: 0.5, c: BL });
   return s;
 }
 
@@ -192,7 +192,7 @@ function vanRear() {
   <rect x="100" y="31" width="20" height="3" rx="1" fill="#C4412F"/>
   <rect x="10" y="104" width="10" height="64" rx="2" fill="#C4412F"/><rect x="10" y="146" width="10" height="10" fill="#E39A2B"/>
   <rect x="200" y="104" width="10" height="64" rx="2" fill="#C4412F"/><rect x="200" y="146" width="10" height="10" fill="#E39A2B"/>
-  <rect x="113" y="118" width="4" height="16" rx="2" fill="#555"/>
+  <rect x="113" y="150" width="4" height="15" rx="2" fill="#555"/>
   <g fill="#9a9a96"><rect x="23" y="56" width="3" height="10"/><rect x="23" y="174" width="3" height="10"/><rect x="194" y="56" width="3" height="10"/><rect x="194" y="174" width="3" height="10"/></g>
   <rect x="4" y="204" width="212" height="14" rx="3" fill="#2F2F2F"/>
   <rect x="84" y="205.5" width="52" height="11" rx="1" fill="#F2D21B" stroke="#222" stroke-width=".4"/>`;
@@ -264,7 +264,7 @@ document.fonts.ready.then(() => {
   tb.innerHTML = rows.map(([el, where, cols, id, mat]) => {
     const n = document.querySelector(`[data-spec="${id}"]`);
     let size = '—';
-    if (n) { const b = n.getBBox(); size = `${Math.round(b.width) * 10} × ${Math.round(b.height) * 10} mm`; }
+    if (n) { const b = n.getBBox(); size = n.tagName === 'text' ? `${Math.round(b.width) * 10} mm wide · ${Math.round(parseFloat(n.getAttribute('font-size')) * 7)} mm cap height` : `${Math.round(b.width) * 10} × ${Math.round(b.height) * 10} mm`; }
     const chips = cols.map((c) => `<span class="chip" style="background:${c}"></span>`).join('');
     const names = cols.map((c) => ({ [BL]: 'Blue', [YL]: 'Yellow', [CH]: 'Charcoal', '#FFFFFF': 'White' })[c]).join(' / ');
     return `<tr><td>${el}</td><td>${where}</td><td>${chips}${names}</td><td>${size}</td><td>${mat}</td></tr>`;

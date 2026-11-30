@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>A-board poster — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="600mm 847mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Pavement A-frame insert: A1 portrait 594 x 841 mm trim + 3 mm bleed. Keep content 25 mm in from trim
+     (A-board frames cover ~15 mm of the edge). */
+  .page { width: 600mm; height: 847mm; background: var(--ve-white); }
+  .topbar { position: absolute; left: 0; right: 0; top: 0; height: 18mm; background: var(--ve-charcoal); }
+  .topbar .y { position: absolute; right: 0; top: 0; width: 240mm; height: 18mm; background: var(--ve-yellow); clip-path: polygon(13.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .logo { position: absolute; left: 40mm; top: 50mm; width: 330mm; }
+  .eyebrow { position: absolute; right: 40mm; top: 62mm; text-align: right; font-size: 44pt; line-height: 1.05; color: var(--ve-charcoal); }
+  .eyebrow span { color: var(--ve-blue); }
+  h1 { position: absolute; left: 38mm; top: 205mm; font-family: var(--ve-display); font-weight: 400; font-size: 198pt; line-height: 0.88; letter-spacing: 0.005em; color: var(--ve-charcoal); }
+  h1 .sell { display: inline-block; margin-top: 6mm; background: var(--ve-yellow); padding: 4mm 6mm 0; margin-left: -6mm; }
+  .services { position: absolute; left: 0; right: 0; top: 505mm; height: 150mm; background: var(--ve-blue); color: var(--ve-white); }
+  .services h2 { position: absolute; left: 40mm; top: 16mm; font-family: var(--ve-display); font-weight: 400; font-size: 40pt; letter-spacing: 0.18em; color: var(--ve-yellow); }
+  .services ul { position: absolute; left: 40mm; right: 40mm; top: 40mm; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9mm 20mm; }
+  .services li { font-family: var(--ve-display); font-size: 74pt; line-height: 1; display: flex; align-items: center; gap: 7mm; }
+  .services li::before { content: ""; width: 11mm; height: 11mm; background: var(--ve-yellow); flex: none; transform: skewX(-20deg); }
+  .call { position: absolute; left: 40mm; top: 680mm; font-family: var(--ve-display); font-size: 40pt; letter-spacing: 0.18em; color: var(--ve-blue); }
+  .phone { position: absolute; left: 37mm; top: 694mm; font-family: var(--ve-display); font-size: 206pt; line-height: 1; color: var(--ve-charcoal); }
+  .sub { position: absolute; left: 40mm; top: 776mm; font-family: var(--ve-cond); font-weight: 600; font-size: 38pt; line-height: 1.1; color: var(--ve-charcoal); }
+  .sub b { color: var(--ve-blue); font-weight: 600; }
+  .qrbox { position: absolute; right: 40mm; top: 680mm; width: 128mm; padding: 9mm; background: var(--ve-white); border: 1.4mm solid var(--ve-charcoal); }
+  .qrbox img { width: 100%; }
+  .qrlabel { position: absolute; right: 40mm; top: 812mm; width: 128mm; text-align: center; font-family: var(--ve-display); font-size: 34pt; letter-spacing: 0.12em; color: var(--ve-charcoal); }
+</style>
+</head>
+<body>
+  <div class="screen-label">A-board insert · A1 portrait 594 × 841 mm + 3 mm bleed</div>
+  <section class="page">
+    <div class="topbar"><div class="y"></div></div>
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="eyebrow display">Mobile signwriting<br><span>West London</span></div>
+    <h1>Your van,<br>your window,<br>your door.<br><span class="sell">Make them sell.</span></h1>
+    <div class="services">
+      <h2>Designed, cut &amp; fitted in-house</h2>
+      <ul>
+        <li>Vans &amp; vehicles</li><li>Shop windows</li>
+        <li>Office glass</li><li>Signs</li>
+        <li>Stickers &amp; labels</li><li>Workwear</li>
+      </ul>
+    </div>
+    <div class="call">Call or WhatsApp</div>
+    <div class="phone">07348 580 359</div>
+    <div class="sub">Free mockup &amp; price within 48 hours · <b>vectoredge.co.uk</b></div>
+    <div class="qrbox"><img src="../assets/qr/website.svg" alt=""></div>
+    <div class="qrlabel">Scan · free mockup</div>
+  </section>
+</body>
+</html>

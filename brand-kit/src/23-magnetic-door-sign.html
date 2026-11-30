@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Magnetic door sign — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="606mm 306mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Magnetic van door sign: 600 x 300 mm trim + 3 mm bleed. Print on 0.85 mm white magnetic sheet,
+     corners radiused 10 mm when cut. One file prints both doors (layout reads correctly on either side). */
+  .page { width: 606mm; height: 306mm; background: var(--ve-white); }
+  .logo { position: absolute; left: 28mm; top: 24mm; width: 230mm; }
+  .what { position: absolute; right: 30mm; top: 30mm; text-align: right; font-family: var(--ve-display); font-size: 60pt; line-height: 0.95; letter-spacing: 0.06em; }
+  .what span { color: var(--ve-blue); }
+  .phone { position: absolute; left: 25mm; top: 103mm; font-family: var(--ve-display); font-size: 318pt; line-height: 1; letter-spacing: 0.01em; color: var(--ve-charcoal); }
+  .web { position: absolute; left: 30mm; top: 228mm; font-family: var(--ve-cond); font-weight: 600; font-size: 70pt; line-height: 1; color: var(--ve-blue); }
+  .shard { position: absolute; right: 0; bottom: 0; width: 330mm; height: 34mm; background: var(--ve-yellow); clip-path: polygon(44.6mm 0, 100% 0, 100% 100%, 0 100%); transform: none; }
+  .slab { position: absolute; right: 0; bottom: 0; width: 250mm; height: 68mm; background: var(--ve-blue); clip-path: polygon(89.2mm 0, 100% 0, 100% 100%, 0 100%); }
+  .slab p { position: absolute; right: 26mm; bottom: 20mm; font-family: var(--ve-display); font-size: 50pt; letter-spacing: 0.08em; color: var(--ve-white); line-height: 1; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Magnetic door sign · 600 × 300 mm + 3 mm bleed · print 2 (one per cab door)</div>
+  <section class="page">
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="what">Mobile signwriting<br><span>West London</span></div>
+    <div class="phone">07348 580 359</div>
+    <div class="web">vectoredge.co.uk</div>
+    <div class="shard"></div>
+    <div class="slab"><p>MAKE THEM SELL.</p></div>
+  </section>
+</body>
+</html>
