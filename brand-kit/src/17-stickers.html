@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Stickers — Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="3.125">
+<meta name="ve:transparent" content="1">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Sticker artwork at 300 dpi on transparent backgrounds. Sizes are finished sizes. */
+  .page { background: transparent; overflow: visible; }
+
+  /* 1. Logo die-cut: logo with a ~3 mm white contour (cut on the outer edge of the white). 104 x 40 mm */
+  .diecut { width: 104mm; height: 40mm; display: flex; align-items: center; justify-content: center; }
+  .diecut svg { width: 104mm; height: auto; display: block; }
+
+  /* 2. Fitted-by badge: 60 x 20 mm */
+  .fitted { width: 60mm; height: 20mm; border-radius: 2.5mm; background: var(--ve-charcoal); color: var(--ve-white); overflow: hidden; }
+  .fitted .mark { position: absolute; left: 3mm; top: 4mm; width: 14mm; }
+  .fitted .t1 { position: absolute; left: 20mm; top: 3.2mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.18em; color: var(--ve-yellow); }
+  .fitted .t2 { position: absolute; left: 20mm; top: 6.2mm; font-family: var(--ve-display); font-size: 16pt; line-height: 1; letter-spacing: 0.01em; }
+  .fitted .t3 { position: absolute; left: 20mm; top: 13.2mm; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; letter-spacing: 0.04em; color: #d8d8d2; }
+  .fitted .edge { position: absolute; right: -1mm; top: 0; bottom: 0; width: 7mm; background: var(--ve-yellow); clip-path: polygon(5.2mm 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* 3. Round mark: 50 mm circle */
+  .round { width: 50mm; height: 50mm; border-radius: 50%; background: var(--ve-blue); overflow: hidden; }
+  .round .mark { position: absolute; left: 50%; top: 50%; width: 30mm; transform: translate(-50%, -50%); margin-left: 0.5mm; }
+  .round .ring { position: absolute; inset: 1.8mm; border-radius: 50%; border: 0.5mm solid rgba(255,255,255,0.35); }
+
+  /* 4. QR sticker: 50 x 50 mm */
+  .qrs { width: 50mm; height: 50mm; border-radius: 3mm; background: var(--ve-white); overflow: hidden; border: 0 solid transparent; }
+  .qrs .top { position: absolute; left: 0; right: 0; top: 0; height: 11mm; background: var(--ve-blue); color: var(--ve-white);
+              font-family: var(--ve-display); font-size: 11.5pt; line-height: 1; text-align: center; padding-top: 2.4mm; letter-spacing: 0.04em; }
+  .qrs .top span { color: var(--ve-yellow); }
+  .qrs .qr { position: absolute; left: 50%; transform: translateX(-50%); top: 13.5mm; width: 27mm; }
+  .qrs .bot { position: absolute; left: 0; right: 0; bottom: 2.4mm; text-align: center; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Stickers · 300 dpi transparent PNG artwork</div>
+
+  <section class="page diecut" data-name="logo-diecut">
+    <svg viewBox="-35 -35 725 283" xmlns="http://www.w3.org/2000/svg" aria-label="Vector Edge">
+      <defs>
+        <!-- ~3 mm smooth white contour: dilate, soften, re-threshold -->
+        <filter id="contour" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="21" result="d"/>
+          <feGaussianBlur in="d" stdDeviation="11" result="b"/>
+          <feComponentTransfer in="b" result="t"><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer>
+          <feFlood flood-color="#FFFFFF"/>
+          <feComposite in2="t" operator="in" result="w"/>
+          <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <image href="../assets/logo-full.svg" x="0" y="0" width="655" height="213" filter="url(#contour)"/>
+    </svg>
+  </section>
+
+  <section class="page fitted" data-name="fitted-by">
+    <img class="mark" src="../assets/logo-mark-on-blue.svg" alt="">
+    <div class="t1">FITTED BY</div>
+    <div class="t2">VECTOR EDGE</div>
+    <div class="t3">vectoredge.co.uk · 07348 580 359</div>
+    <div class="edge"></div>
+  </section>
+
+  <section class="page round" data-name="round-mark">
+    <div class="ring"></div>
+    <img class="mark" src="../assets/logo-mark-on-blue.svg" alt="Vector Edge">
+  </section>
+
+  <section class="page qrs" data-name="qr-sticker">
+    <div class="top">SCAN FOR A <span>FREE MOCKUP</span></div>
+    <img class="qr" src="../assets/qr/website.svg" alt="">
+    <div class="bot">vectoredge.co.uk</div>
+  </section>
+</body>
+</html>

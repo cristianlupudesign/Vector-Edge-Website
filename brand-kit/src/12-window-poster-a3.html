@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>A3 window poster — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="303mm 426mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A3: 297 x 420 mm trim, 3 mm bleed = 303 x 426 mm. Margin 20 mm from bleed edge. */
+  .page { width: 303mm; height: 426mm; background: var(--ve-blue); color: var(--ve-white); }
+  .m { position: absolute; left: 20mm; right: 20mm; }
+  .shard { position: absolute; right: -4mm; top: -2mm; width: 120mm; height: 62mm; transform: none; background: var(--ve-yellow);
+           clip-path: polygon(46.7mm 0, 100% 0, 100% 100%, 0 100%); }
+  .slab { position: absolute; right: -4mm; top: -2mm; width: 74mm; height: 62mm; background: var(--ve-charcoal);
+          clip-path: polygon(46.7mm 0, 100% 0, 100% 100%, 0 100%); }
+  .logo { position: absolute; left: 20mm; top: 20mm; width: 104mm; }
+  .eb { top: 70mm; font-family: var(--ve-display); font-size: 19pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
+  h1 { top: 82mm; font-family: var(--ve-display); font-weight: 400; font-size: 100pt; line-height: 0.88; text-transform: uppercase; }
+  h1 .y { display: inline-block; margin-top: 4mm; background: var(--ve-yellow); color: var(--ve-charcoal); padding: 2.5mm 4mm 0; line-height: 0.95; }
+  .sub { top: 228mm; font-size: 22pt; line-height: 1.25; font-weight: 500; max-width: 200mm; }
+  .grid { top: 262mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9mm 8mm; }
+  .g { border-top: 2mm solid var(--ve-yellow); padding-top: 3mm; }
+  .g .t { font-family: var(--ve-display); font-size: 32pt; line-height: 0.95; }
+  .g .d { font-size: 14pt; line-height: 1.3; font-weight: 500; margin-top: 1.6mm; color: #dce6ff; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 74mm; background: var(--ve-charcoal); }
+  .foot .qrbox { position: absolute; left: 20mm; top: 12mm; width: 50mm; padding: 3.5mm; background: var(--ve-white); }
+  .foot .qrbox img { width: 100%; }
+  .foot .cta { position: absolute; left: 80mm; top: 13mm; font-family: var(--ve-display); font-size: 34pt; line-height: 0.92; }
+  .foot .cta span { color: var(--ve-yellow); }
+  .foot .contact { position: absolute; left: 80mm; top: 44mm; font-size: 15pt; line-height: 1.4; display: grid; grid-template-columns: auto auto; column-gap: 12mm; }
+  .foot .contact b { color: var(--ve-yellow); font-size: 12pt; min-width: 7mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">A3 window / counter poster · 297 × 420 mm + 3 mm bleed</div>
+
+  <section class="page">
+    <div class="shard"></div>
+    <div class="slab"></div>
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="m eb">MOBILE SIGNWRITING · WEST LONDON</div>
+    <h1 class="m">Your van,<br>your window,<br>your door.<br><span class="y">Make them sell.</span></h1>
+    <div class="m sub">Cut-vinyl signwriting designed, cut and fitted in-house. We bring the workshop to you.</div>
+    <div class="m grid">
+      <div class="g"><div class="t">Vans</div><div class="d">Lettering, graphics, fleet numbers, cab height notices.</div></div>
+      <div class="g"><div class="t">Shop windows</div><div class="d">Lettering, opening hours, posters, one-way vision.</div></div>
+      <div class="g"><div class="t">Office glass</div><div class="d">Frosted window film, glass door safety bands.</div></div>
+      <div class="g"><div class="t">Signs</div><div class="d">Panel signs, building numbers, plaques, site boards.</div></div>
+      <div class="g"><div class="t">Stickers</div><div class="d">Die-cut stickers, decals, QR stickers, review plates.</div></div>
+      <div class="g"><div class="t">Workwear</div><div class="d">Your logo on durable DTF-printed workwear.</div></div>
+    </div>
+    <div class="foot">
+      <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
+      <div class="cta">Free mockup and price<br><span>within 48 hours</span></div>
+      <ul class="contact">
+        <li><b>T</b>07348 580 359</li>
+        <li><b>W</b>vectoredge.co.uk</li>
+        <li><b>E</b>support@vectoredge.co.uk</li>
+        <li><b>IG</b>@vectoredge.co.uk</li>
+      </ul>
+    </div>
+  </section>
+</body>
+</html>

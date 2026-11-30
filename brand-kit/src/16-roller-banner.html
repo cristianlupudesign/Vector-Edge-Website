@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Roller banner — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="856mm 2006mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Pull-up banner: 850 x 2000 mm visible, 3 mm bleed = 856 x 2006 mm.
+     Bottom ~200 mm sits inside the cassette: nothing important below 1800 mm from the top.
+     Margin 60 mm from the bleed edge. */
+  .page { width: 856mm; height: 2006mm; background: var(--ve-blue); color: var(--ve-white); }
+  .m { position: absolute; left: 60mm; right: 60mm; }
+  .shard { position: absolute; right: -3mm; top: -3mm; width: 520mm; height: 300mm; transform: none; background: var(--ve-yellow);
+           clip-path: polygon(226mm 0, 100% 0, 100% 100%, 0 100%); }
+  .slab { position: absolute; right: -3mm; top: -3mm; width: 330mm; height: 300mm; background: var(--ve-charcoal);
+          clip-path: polygon(226mm 0, 100% 0, 100% 100%, 0 100%); }
+  .logo { position: absolute; left: 60mm; top: 330mm; width: 620mm; }
+  .eb { top: 560mm; font-family: var(--ve-display); font-size: 76pt; letter-spacing: 0.16em; color: var(--ve-yellow); }
+  h1 { top: 610mm; font-family: var(--ve-display); font-weight: 400; font-size: 330pt; line-height: 0.86; text-transform: uppercase; }
+  h1 .y { display: inline-block; margin-top: 18mm; background: var(--ve-yellow); color: var(--ve-charcoal); padding: 10mm 14mm 0; line-height: 0.95; }
+  .list { top: 1130mm; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14mm 30mm; }
+  .list li { font-family: var(--ve-display); font-size: 120pt; line-height: 1; padding-top: 10mm; border-top: 5mm solid var(--ve-yellow); }
+  .sub { top: 1285mm; font-size: 68pt; line-height: 1.2; font-weight: 600; }
+  .foot { position: absolute; left: 0; right: 0; top: 1430mm; bottom: 0; background: var(--ve-charcoal); }
+  .foot .qrbox { position: absolute; left: 60mm; top: 60mm; width: 250mm; padding: 16mm; background: var(--ve-white); }
+  .foot .qrbox img { width: 100%; }
+  .foot .cta { position: absolute; left: 340mm; right: 60mm; top: 58mm; font-family: var(--ve-display); font-size: 104pt; line-height: 0.92; }
+  .foot .cta span { color: var(--ve-yellow); }
+  .foot .tel { position: absolute; left: 340mm; right: 60mm; top: 200mm; font-family: var(--ve-display); line-height: 1; }
+  .foot .tel b { display: block; font-weight: 400; font-size: 46pt; letter-spacing: 0.16em; color: var(--ve-yellow); margin-bottom: 4mm; }
+  .foot .tel span { font-size: 120pt; }
+  .foot .web { position: absolute; left: 60mm; right: 60mm; top: 330mm; font-family: var(--ve-display); font-size: 92pt; letter-spacing: 0.02em; display: flex; justify-content: space-between; }
+  .foot .web span { color: var(--ve-yellow); }
+  .base { position: absolute; left: 0; right: 0; top: 1800mm; bottom: 0; background: var(--ve-blue); }
+  .base::after { content: ""; position: absolute; right: -3mm; top: 0; bottom: 0; width: 360mm; background: var(--ve-yellow);
+                 clip-path: polygon(155mm 0, 100% 0, 100% 100%, 0 100%); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Roller banner · 850 × 2000 mm + 3 mm bleed (bottom 200 mm in the base)</div>
+
+  <section class="page">
+    <div class="shard"></div>
+    <div class="slab"></div>
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="m eb">MOBILE SIGNWRITING · WEST LONDON</div>
+    <h1 class="m">Your van,<br>your window,<br>your door.<br><span class="y">Make them sell.</span></h1>
+    <ul class="m list">
+      <li>Vans &amp; vehicles</li>
+      <li>Shop windows</li>
+      <li>Office glass</li>
+      <li>Signs &amp; stickers</li>
+    </ul>
+    <div class="m sub">Designed, cut and fitted in-house.<br>We bring the workshop to you.</div>
+    <div class="foot">
+      <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
+      <div class="cta">Free mockup<br>and price in<br><span>48 hours</span></div>
+      <div class="tel"><b>CALL OR WHATSAPP</b><span>07348 580 359</span></div>
+      <div class="web"><div>vectoredge.co.uk</div><div><span>IG</span> @vectoredge.co.uk</div></div>
+    </div>
+    <div class="base"></div>
+  </section>
+</body>
+</html>

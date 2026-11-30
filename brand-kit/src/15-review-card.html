@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Review card — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="111mm 154mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A6: 105 x 148 mm trim, 3 mm bleed = 111 x 154 mm. Margin 10 mm from bleed edge. */
+  .page { width: 111mm; height: 154mm; }
+  .m { position: absolute; left: 10mm; right: 10mm; }
+
+  /* FRONT */
+  .front { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .front .slab { position: absolute; left: -2mm; right: -2mm; top: -2mm; height: 22mm; background: var(--ve-charcoal); }
+  .front .slab::after { content: ""; position: absolute; right: 0; top: 0; width: 46mm; height: 100%; background: var(--ve-blue);
+                        clip-path: polygon(16.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .logo { position: absolute; left: 10mm; top: 6.5mm; width: 32mm; z-index: 1; }
+  .front h1 { top: 28mm; font-family: var(--ve-display); font-weight: 400; font-size: 27pt; line-height: 0.9; text-transform: uppercase; }
+  .front h1 span { color: var(--ve-blue); }
+  .front .qrbox { position: absolute; left: 50%; transform: translateX(-50%); top: 63mm; width: 54mm; padding: 4mm; background: var(--ve-white);
+                  border: 0.5mm solid var(--ve-charcoal); box-shadow: 2mm 2mm 0 rgba(43,43,43,0.18); }
+  .front .qrbox img { width: 100%; }
+  .front .scan { top: 125mm; text-align: center; font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.14em; }
+  .front .thx { top: 133mm; text-align: center; font-size: 8.6pt; font-weight: 600; }
+
+  /* BACK */
+  .back { background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .logo { position: absolute; left: 10mm; top: 12mm; width: 44mm; }
+  .back h2 { top: 40mm; font-family: var(--ve-display); font-weight: 400; font-size: 22pt; line-height: 0.92; }
+  .back h2 span { color: var(--ve-yellow); }
+  .back p { top: 66mm; font-size: 9.4pt; line-height: 1.4; font-weight: 500; color: #d8d8d2; }
+  .back .contact { top: 92mm; font-size: 10pt; line-height: 1.55; }
+  .back .contact b { color: var(--ve-yellow); font-size: 8.4pt; min-width: 6mm; }
+  .back .shard { position: absolute; left: -2mm; bottom: -2mm; width: 80mm; height: 16mm; transform: none; background: var(--ve-yellow);
+                 clip-path: polygon(0 0, calc(100% - 12mm) 0, 100% 100%, 0 100%); }
+  .back .slab { position: absolute; right: -2mm; bottom: -2mm; width: 48mm; height: 16mm; background: var(--ve-blue);
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 12mm 100%); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Review card — front / back · A6 105 × 148 mm + 3 mm bleed</div>
+
+  <section class="page front">
+    <div class="slab"></div>
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m">Happy with your<br>signwriting?<br><span>Leave us a review.</span></h1>
+    <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
+    <div class="m scan">SCAN WITH YOUR PHONE CAMERA</div>
+    <div class="m thx">It takes a minute and helps a small local business.</div>
+  </section>
+
+  <section class="page back">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h2 class="m">Thanks for choosing<br><span>Vector Edge.</span></h2>
+    <p class="m">Designed, cut and fitted in-house. Need more signwriting, or know someone who does? Get in touch.</p>
+    <ul class="m contact">
+      <li><b>T</b>07348 580 359</li>
+      <li><b>E</b>support@vectoredge.co.uk</li>
+      <li><b>W</b>vectoredge.co.uk</li>
+      <li><b>IG</b>@vectoredge.co.uk</li>
+    </ul>
+    <div class="shard"></div>
+    <div class="slab"></div>
+  </section>
+</body>
+</html>

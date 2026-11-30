@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>A5 flyer — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="154mm 216mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A5: 148 x 210 mm trim, 3 mm bleed = 154 x 216 mm. Margin 11 mm from bleed edge (8 mm from trim). */
+  .page { width: 154mm; height: 216mm; }
+  .m { position: absolute; left: 11mm; right: 11mm; }
+
+  /* FRONT */
+  .front .logo { position: absolute; left: 11mm; top: 12mm; width: 50mm; }
+  .front .loc { top: 15mm; left: auto; text-align: right; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.16em; line-height: 1.25; }
+  .front .loc span { color: var(--ve-blue); }
+  .front h1 { top: 40mm; font-family: var(--ve-display); font-weight: 400; font-size: 44pt; line-height: 0.9; text-transform: uppercase; letter-spacing: 0.005em; }
+  .front h1 .sell { color: var(--ve-blue); display: block; margin-top: 2mm; }
+  .front h1 .sell em { font-style: normal; background: var(--ve-yellow); color: var(--ve-charcoal); padding: 0 1.2mm; }
+  .front .photo { top: 102mm; height: 46mm; background: var(--ve-charcoal); display: flex; align-items: center; justify-content: center;
+                  color: #9a9a92; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.2em; overflow: hidden; }
+  .front .photo::after { content: ""; position: absolute; right: -2mm; top: 0; width: 36mm; height: 100%; background: var(--ve-blue);
+                         clip-path: polygon(20mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .photo::before { content: ""; position: absolute; right: 29mm; bottom: 0; width: 21mm; height: 18mm; background: var(--ve-yellow);
+                          clip-path: polygon(7.8mm 0, 100% 0, calc(100% - 7.8mm) 100%, 0 100%); z-index: 1; }
+  .front .services { top: 153mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .front .svc { border-top: 1.2mm solid var(--ve-blue); padding-top: 2.4mm; }
+  .front .svc .t { font-family: var(--ve-display); font-size: 16pt; line-height: 0.95; }
+  .front .svc .d { font-size: 8.4pt; line-height: 1.3; color: var(--ve-muted); margin-top: 1.2mm; font-weight: 500; }
+  .front .cta { position: absolute; left: 0; right: 0; bottom: 0; height: 33mm; background: var(--ve-yellow); }
+  .front .cta .slab { position: absolute; right: 0; top: 0; bottom: 0; width: 52mm; background: var(--ve-charcoal);
+                      clip-path: polygon(19mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .cta .big { position: absolute; left: 11mm; top: 7.5mm; font-family: var(--ve-display); font-size: 20pt; line-height: 0.95; }
+  .front .cta .small { position: absolute; left: 11mm; top: 21mm; font-size: 9pt; font-weight: 600; letter-spacing: 0.02em; }
+  .front .cta .phone { position: absolute; right: 11mm; top: 9mm; text-align: right; color: var(--ve-white); font-family: var(--ve-display); line-height: 1; }
+  .front .cta .phone b { display: block; font-weight: 400; font-size: 8pt; letter-spacing: 0.18em; color: var(--ve-yellow); margin-bottom: 1mm; }
+  .front .cta .phone span { font-size: 17pt; letter-spacing: 0.02em; }
+
+  /* BACK */
+  .back { background: var(--ve-paper); }
+  .back .top { position: absolute; left: 0; right: 0; top: 0; height: 30mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .top .shard { position: absolute; right: -4mm; top: 0; height: 30mm; width: 62mm; background: var(--ve-yellow); transform: none;
+                      clip-path: polygon(22.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .back .top .slab { position: absolute; right: -4mm; top: 0; height: 30mm; width: 40mm; background: var(--ve-blue);
+                     clip-path: polygon(22.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .back .top h2 { position: absolute; left: 11mm; top: 11mm; font-family: var(--ve-display); font-weight: 400; font-size: 26pt; line-height: 0.9; }
+  .back .top .eb { position: absolute; left: 11mm; top: 6.6mm; font-family: var(--ve-display); font-size: 7.5pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
+  .back .list { top: 36mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; }
+  .back .row { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; padding: 2.1mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
+  .back .row .n { font-family: var(--ve-display); font-size: 12.5pt; line-height: 1; }
+  .back .row .n small { display: block; font-family: var(--ve-cond); font-size: 7.6pt; font-weight: 500; color: var(--ve-muted); letter-spacing: 0; margin-top: 0.6mm; }
+  .back .row .p { font-family: var(--ve-display); font-size: 12.5pt; color: var(--ve-blue); white-space: nowrap; line-height: 1; text-align: right; }
+  .back .row .p small { display: block; font-family: var(--ve-cond); font-size: 7pt; color: var(--ve-muted); font-weight: 600; letter-spacing: 0.04em; }
+  .back .vat { top: 92mm; font-size: 8pt; font-weight: 600; color: var(--ve-muted); }
+  .back .how-h { top: 102mm; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.2em; color: var(--ve-blue); }
+  .back .steps { top: 108mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .back .step { background: var(--ve-white); border: 0.4mm solid var(--ve-charcoal); box-shadow: 1.4mm 1.4mm 0 rgba(43,43,43,0.12); padding: 3.4mm; height: 29mm; }
+  .back .step .no { font-family: var(--ve-display); font-size: 22pt; line-height: 0.85; color: var(--ve-blue); }
+  .back .step .t { font-family: var(--ve-display); font-size: 12pt; line-height: 0.95; margin-top: 1.4mm; }
+  .back .step .d { font-size: 8pt; line-height: 1.3; margin-top: 1.2mm; font-weight: 500; color: var(--ve-muted); }
+  .back .area { top: 146mm; font-size: 8.4pt; line-height: 1.35; font-weight: 500; }
+  .back .area b { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.18em; color: var(--ve-blue); display: block; margin-bottom: 0.6mm; }
+  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 40mm; background: var(--ve-blue); color: var(--ve-white); }
+  .back .foot .logo { position: absolute; left: 11mm; top: 6mm; width: 40mm; }
+  .back .foot .contact { position: absolute; left: 11mm; top: 21mm; font-size: 9.4pt; line-height: 1.4; display: grid; grid-template-columns: auto auto; column-gap: 6mm; }
+  .back .foot .contact b { color: var(--ve-yellow); font-size: 8pt; min-width: 4.5mm; }
+  .back .foot .qrbox { position: absolute; right: 11mm; top: 6mm; width: 24mm; padding: 2mm; background: var(--ve-white); }
+  .back .foot .qrbox img { width: 100%; }
+  .back .foot .ql { position: absolute; right: 11mm; top: 31.5mm; width: 24mm; text-align: center; font-family: var(--ve-display); font-size: 7.4pt; letter-spacing: 0.12em; color: var(--ve-yellow); }
+</style>
+</head>
+<body>
+  <div class="screen-label">A5 flyer — front / back · 148 × 210 mm + 3 mm bleed</div>
+
+  <section class="page front">
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="m loc">MOBILE SIGNWRITING<br><span>RUISLIP · WEST LONDON</span></div>
+    <h1 class="m">Your van,<br>your window,<br>your door. <span class="sell"><em>Make them sell.</em></span></h1>
+    <div class="m photo">YOUR WORK PHOTO</div>
+    <div class="m services">
+      <div class="svc"><div class="t">Vans</div><div class="d">Lettering, graphics, fleet numbers and cab height notices.</div></div>
+      <div class="svc"><div class="t">Shop windows</div><div class="d">Window lettering, opening hours, posters and one-way vision.</div></div>
+      <div class="svc"><div class="t">Office glass</div><div class="d">Frosted window film and glass door safety bands.</div></div>
+    </div>
+    <div class="cta">
+      <div class="big">Free mockup and price<br>within 48 hours</div>
+      <div class="small">Designed, cut and fitted in-house.</div>
+      <div class="slab"></div>
+      <div class="phone"><b>CALL OR WHATSAPP</b><span>07348 580 359</span></div>
+    </div>
+  </section>
+
+  <section class="page back">
+    <div class="top">
+      <div class="eb">MOBILE SIGNWRITING, DONE PROPERLY</div>
+      <h2>What we do</h2>
+      <div class="shard"></div>
+      <div class="slab"></div>
+    </div>
+    <div class="m list">
+      <div>
+        <div class="row"><div class="n">Van lettering<small>Name, number, services</small></div><div class="p"><small>FROM</small>£149</div></div>
+        <div class="row"><div class="n">The Van That Sells<small>Full van package, fitted</small></div><div class="p"><small>FROM</small>£995</div></div>
+        <div class="row"><div class="n">Window lettering<small>Shop fronts, fitted</small></div><div class="p"><small>FROM</small>£180</div></div>
+        <div class="row"><div class="n">Glass door safety bands<small>Per door</small></div><div class="p"><small>FROM</small>£60</div></div>
+      </div>
+      <div>
+        <div class="row"><div class="n">Branded frost<small>Per metre</small></div><div class="p"><small>FROM</small>£45</div></div>
+        <div class="row"><div class="n">Panel signs<small>Made to order</small></div><div class="p"><small>FROM</small>£120</div></div>
+        <div class="row"><div class="n">Cut vinyl decals<small>Pack of 10</small></div><div class="p"><small>&nbsp;</small>£15.40</div></div>
+        <div class="row"><div class="n">Workwear<small>DTF printed</small></div><div class="p"><small>&nbsp;</small>Ask us</div></div>
+      </div>
+    </div>
+    <div class="m vat">We're not VAT registered, so there's no VAT to add.</div>
+    <div class="m how-h">HOW IT WORKS</div>
+    <div class="m steps">
+      <div class="step"><div class="no">01</div><div class="t">Send a photo</div><div class="d">Of your van, window or door. WhatsApp is easiest.</div></div>
+      <div class="step"><div class="no">02</div><div class="t">Free mockup</div><div class="d">Your design and a fixed price within 48 hours.</div></div>
+      <div class="step"><div class="no">03</div><div class="t">We fit it</div><div class="d">At your address. We bring the workshop to you.</div></div>
+    </div>
+    <div class="m area"><b>WHERE WE WORK</b>Ruislip, Uxbridge, Hillingdon, Harrow, Ealing, Wembley, Watford, Slough, Heathrow and across West London. UK-wide on request.</div>
+    <div class="foot">
+      <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+      <ul class="contact">
+        <li><b>T</b>07348 580 359</li>
+        <li><b>W</b>vectoredge.co.uk</li>
+        <li><b>E</b>support@vectoredge.co.uk</li>
+        <li><b>IG</b>@vectoredge.co.uk</li>
+      </ul>
+      <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
+      <div class="ql">SCAN FOR A MOCKUP</div>
+    </div>
+  </section>
+</body>
+</html>

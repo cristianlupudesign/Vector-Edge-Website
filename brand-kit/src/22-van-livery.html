@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Van livery — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="420mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A3 landscape livery proposal. Cut-vinyl lettering on a white van, NOT a wrap.
+     Van drawings use centimetres as SVG units (generic MWB high-roof panel van ≈ 5.4 m × 2.5 m). */
+  .page { width: 420mm; height: 297mm; background: var(--ve-white); }
+  .hd { position: absolute; left: 14mm; right: 14mm; top: 12mm; height: 26mm; border-bottom: 0.3mm solid var(--ve-rule); }
+  .hd .eyebrow { font-size: 10pt; color: var(--ve-blue); }
+  .hd h1 { font-family: var(--ve-display); font-weight: 400; font-size: 38pt; line-height: 0.95; margin-top: 1mm; }
+  .hd .logo { position: absolute; right: 0; top: 2mm; width: 56mm; }
+  .corner { position: absolute; right: -2mm; top: 0; width: 96mm; height: 7mm; background: var(--ve-yellow); clip-path: polygon(9mm 0, 100% 0, 100% 100%, 0 100%); }
+  .corner2 { position: absolute; right: -2mm; top: 0; width: 46mm; height: 7mm; background: var(--ve-blue); clip-path: polygon(9mm 0, 100% 0, 100% 100%, 0 100%); }
+  .ft { position: absolute; left: 14mm; right: 14mm; bottom: 10mm; padding-top: 2.6mm; border-top: 0.3mm solid var(--ve-rule);
+        display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 500; font-size: 9pt; color: var(--ve-muted); }
+  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; color: var(--ve-charcoal); }
+
+  .view { position: absolute; background: var(--ve-paper); }
+  .view .lab { position: absolute; left: 5mm; top: 4mm; font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.16em; }
+  .view .sub { position: absolute; right: 5mm; top: 4.6mm; font-family: var(--ve-cond); font-size: 9pt; color: var(--ve-muted); }
+  .view svg { position: absolute; left: 6mm; right: 6mm; top: 12mm; bottom: 4mm; width: calc(100% - 12mm); height: calc(100% - 16mm); }
+
+  .notes { position: absolute; font-size: 10pt; line-height: 1.38; }
+  .notes h2 { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; letter-spacing: 0.14em; color: var(--ve-blue); margin: 0 0 1.6mm; }
+  .notes section { margin-bottom: 5mm; }
+  .notes ul { list-style: none; }
+  .notes li { padding-left: 4mm; position: relative; margin-bottom: 1mm; }
+  .notes li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.8mm; height: 1.8mm; background: var(--ve-yellow); }
+  .sw { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; }
+  .sw span { display: flex; gap: 2mm; align-items: center; font-weight: 500; }
+  .sw i { width: 6mm; height: 6mm; border: 0.25mm solid #b9b9b2; flex: none; }
+
+  table.spec { position: absolute; left: 14mm; right: 14mm; top: 46mm; border-collapse: collapse; font-size: 10pt; }
+  table.spec th { text-align: left; font-family: var(--ve-display); font-weight: 400; font-size: 11pt; letter-spacing: 0.12em; color: var(--ve-white);
+                  background: var(--ve-charcoal); padding: 2mm 3mm; }
+  table.spec td { padding: 1.7mm 3mm; border-bottom: 0.25mm solid var(--ve-rule); vertical-align: top; }
+  table.spec td:first-child { font-weight: 600; }
+  table.spec tr:nth-child(even) td { background: var(--ve-paper); }
+  table.spec .chip { display: inline-block; width: 3.6mm; height: 3.6mm; vertical-align: -0.5mm; margin-right: 1.4mm; border: 0.2mm solid #999; }
+  .specnotes { position: absolute; left: 14mm; right: 14mm; bottom: 22mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; font-size: 9.6pt; line-height: 1.38; }
+  .specnotes h2 { font-family: var(--ve-display); font-weight: 400; font-size: 12pt; letter-spacing: 0.14em; color: var(--ve-blue); margin-bottom: 1.4mm; }
+</style>
+</head>
+<body>
+<div class="screen-label">Van livery proposal · A3 landscape · 3 pages</div>
+
+<!-- PAGE 1: SIDES -->
+<section class="page">
+  <div class="corner"></div><div class="corner2"></div>
+  <header class="hd">
+    <div class="eyebrow">Vehicle livery · 01 / 03 · Cut vinyl on a white van — no wrap</div>
+    <h1>The Vector Edge van · sides</h1>
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+  </header>
+  <div class="view" style="left:14mm; top:44mm; width:280mm; height:112mm;">
+    <div class="lab">Offside · driver side</div><div class="sub">Scale ≈ 1:20 · front to the right</div>
+    <svg id="offside" viewBox="0 10 560 250" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="view" style="left:14mm; top:160mm; width:280mm; height:112mm;">
+    <div class="lab">Nearside · kerb side</div><div class="sub">Scale ≈ 1:20 · front to the left · sliding door</div>
+    <svg id="nearside" viewBox="0 10 560 250" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="notes" style="left:304mm; right:14mm; top:44mm;">
+    <section><h2>The idea</h2><p>Your own van is the best sample you'll ever hand out. Sharp cut-vinyl lettering on white — exactly what we sell, readable at 30 metres, with the blue slab and yellow shard cutting along the rear quarter like the logo.</p></section>
+    <section><h2>Read order</h2><ul><li>Logo — who</li><li>What we do — one line</li><li>Phone — biggest thing on the van</li><li>Web — for the next morning</li></ul></section>
+    <section><h2>Colours</h2><div class="sw">
+      <span><i style="background:#0057FF"></i>Brand blue</span><span><i style="background:#E5E521"></i>Brand yellow</span>
+      <span><i style="background:#2B2B2B"></i>Charcoal</span><span><i style="background:#FFFFFF"></i>Van white</span></div></section>
+    <section><h2>Both sides read correctly</h2><p>The nearside is laid out as its own artwork — never a mirrored copy — so every word reads left to right.</p></section>
+  </div>
+  <footer class="ft"><span><b>VECTOR EDGE</b> &nbsp;Designed, cut and fitted in-house</span><span>07348 580 359 · vectoredge.co.uk</span></footer>
+</section>
+
+<!-- PAGE 2: REAR + FRONT -->
+<section class="page">
+  <div class="corner"></div><div class="corner2"></div>
+  <header class="hd">
+    <div class="eyebrow">Vehicle livery · 02 / 03 · Cut vinyl on a white van — no wrap</div>
+    <h1>The Vector Edge van · rear &amp; front</h1>
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+  </header>
+  <div class="view" style="left:14mm; top:44mm; width:140mm; height:228mm;">
+    <div class="lab">Rear doors</div><div class="sub">Scale ≈ 1:16</div>
+    <svg id="rear" viewBox="-5 10 230 250" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="view" style="left:158mm; top:44mm; width:140mm; height:228mm;">
+    <div class="lab">Front</div><div class="sub">Scale ≈ 1:16</div>
+    <svg id="front" viewBox="-5 10 230 250" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="notes" style="left:308mm; right:14mm; top:44mm;">
+    <section><h2>Rear doors</h2><ul>
+      <li>The rear is what people sit behind in traffic: phone number big, one line of promise.</li>
+      <li>QR panel on the right-hand door, clear of the handle, so it never splits at the shut line.</li>
+      <li>Logo and phone are cut at the door split and fitted to line up when shut.</li></ul></section>
+    <section><h2>Front</h2><ul>
+      <li>Sunstrip across the top of the windscreen: charcoal band, white and yellow lettering.</li>
+      <li>Keep the sunstrip inside the top of the screen and out of the wiper-swept area in front of the driver.</li>
+      <li>Web address on the high-roof cap; small mark on the bonnet.</li></ul></section>
+    <section><h2>Placeholders</h2><ul><li>Number plates left blank — use the van's legal plates.</li></ul></section>
+  </div>
+  <footer class="ft"><span><b>VECTOR EDGE</b> &nbsp;Mobile signwriting, done properly</span><span>07348 580 359 · vectoredge.co.uk</span></footer>
+</section>
+
+<!-- PAGE 3: SPEC -->
+<section class="page">
+  <div class="corner"></div><div class="corner2"></div>
+  <header class="hd">
+    <div class="eyebrow">Vehicle livery · 03 / 03 · Production</div>
+    <h1>Vinyl cutting spec</h1>
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+  </header>
+  <table class="spec" id="spec">
+    <thead><tr><th>Element</th><th>Where</th><th>Colour</th><th>Approx. size (W × H)</th><th>Material</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="specnotes">
+    <div><h2>Measure first</h2><p>Sizes are drawn on a generic medium-wheelbase high-roof panel van (≈ 5.4 m long, 2.5 m high). Measure the real panels, rivets, handles and swage lines and scale each element before cutting.</p></div>
+    <div><h2>Fitting</h2><p>Apply wet or dry on clean, degreased panels at 10 °C or above. Cut at door shut lines and around handles and fuel flap. Post-heat edges on curves and over swage lines.</p></div>
+    <div><h2>Life &amp; care</h2><p>Cast vinyl is rated 5–7 years outdoors. Jet-wash at least 30 cm away and never straight at vinyl edges. Removes cleanly when the van is changed — the artwork stays on file.</p></div>
+  </div>
+  <footer class="ft"><span><b>VECTOR EDGE</b> &nbsp;We bring the workshop to you</span><span>07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</span></footer>
+</section>
+
+<script>
+const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B', LINE = '#3A3A3A', GLASS = '#3C4854';
+const LR = 213 / 655, MR = 197 / 232;
+const img = (src, x, y, w, h, id) => `<image ${id ? `data-spec="${id}"` : ''} href="${src}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const txt = (s, x, y, o = {}) => `<text ${o.id ? `data-spec="${o.id}"` : ''} x="${x}" y="${y}" font-family="${o.f || 'Bebas Neue'}" font-weight="${o.w || 400}" font-size="${o.s}" fill="${o.c || CH}" text-anchor="${o.a || 'start'}" ${o.ls ? `letter-spacing="${o.ls}"` : ''}>${s}</text>`;
+
+/* ---------- Side elevation (front to the right). Units = cm. ---------- */
+function vanSide(sliding) {
+  const wheel = (cx) => `<circle cx="${cx}" cy="216" r="33" fill="#262626"/><circle cx="${cx}" cy="216" r="19" fill="#A7AAAD"/><circle cx="${cx}" cy="216" r="15" fill="#8C9094"/><circle cx="${cx}" cy="216" r="5" fill="#5B5F63"/>`;
+  return `
+  <ellipse cx="282" cy="251" rx="270" ry="5" fill="#000" opacity=".08"/>
+  <path d="M20,34 Q20,30 24,30 L372,30 Q396,30 405,48 L470,126 Q512,132 530,146 Q541,154 541,172 L542,204 L536,214 L493,214 A43,43 0 0 0 407,214 L153,214 A43,43 0 0 0 67,214 L26,214 Q20,214 20,208 Z" fill="#FFFFFF" stroke="${LINE}" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M352,56 L398,56 Q402,56 405,60 L458,122 L352,122 Z" fill="${GLASS}"/>
+  <path d="M372,58 L380,58 L360,120 L352,120 Z" fill="#ffffff" opacity=".10"/>
+  <g fill="none" stroke="${LINE}" stroke-width=".7">
+    <path d="M345,32 L345,206"/><path d="M345,206 L404,206"/><path d="M470,128 L474,172 L474,206"/>
+    <path d="M24,34 L24,206" opacity=".5"/>
+    ${sliding ? '<path d="M238,40 L338,40 L338,206 L238,206 Z"/><path d="M238,150 L338,150" opacity=".35"/>' : ''}
+  </g>
+  ${sliding ? '<rect x="244" y="128" width="12" height="3" rx="1.5" fill="#555"/>' : ''}
+  <rect x="352" y="134" width="11" height="3" rx="1.5" fill="#555"/>
+  <path d="M470,98 L486,96 L488,120 L474,122 Z" fill="#2E2E2E"/>
+  <path d="M513,141 L536,150 L538,162 L512,157 Z" fill="#DADDE0" stroke="${LINE}" stroke-width=".6"/>
+  <rect x="20" y="166" width="514" height="6" fill="#3A3A3A" opacity=".85"/>
+  <rect x="515" y="190" width="29" height="25" rx="3" fill="#2F2F2F"/>
+  <rect x="14" y="194" width="16" height="22" rx="2" fill="#2F2F2F"/>
+  <rect x="20" y="112" width="5" height="56" fill="#C4412F"/><rect x="20" y="150" width="5" height="10" fill="#E39A2B"/>
+  <rect x="14" y="27" width="364" height="3" rx="1.5" fill="#E4E4E2" stroke="${LINE}" stroke-width=".4"/>
+  ${wheel(110)}${wheel(450)}`;
+}
+
+/* Side livery. Panel runs from the rear corner. dir = +1 rear on left (offside), -1 rear on right (nearside). */
+function sideLivery(dir, tag) {
+  const X = (x) => (dir === 1 ? x : 560 - x);           // mirror positions, never the artwork
+  const a = dir === 1 ? 'start' : 'end';
+  const lx = dir === 1 ? 40 : 560 - 40 - 150;
+  let s = '';
+  // diagonal motif along the lower rear quarter (yellow shard behind, blue slab on top)
+  const poly = (pts, fill) => `<polygon points="${pts.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${fill}"/>`;
+  s += `<g data-spec="${tag}-shard">${poly([[20, 157], [206, 157], [217.8, 166], [20, 166]], YL)}</g>`;
+  s += `<g data-spec="${tag}-slab">${poly([[20, 146], [152, 146], [178, 166], [20, 166]], BL)}</g>`;
+  s += img('../assets/logo-full.svg', lx, 42, 150, 150 * LR, `${tag}-logo`);
+  s += txt('SIGNWRITING FOR VANS <tspan fill="' + BL + '">·</tspan> SHOP WINDOWS <tspan fill="' + BL + '">·</tspan> OFFICE GLASS', X(40), 106, { s: 10.4, a, ls: 0.9, id: `${tag}-strap` });
+  s += txt('07348 580 359', X(40), 138, { s: 26, a, ls: 0.4, id: `${tag}-phone` });
+  s += txt('vectoredge.co.uk', X(dir === 1 ? 192 : 192), 137, { f: 'Barlow Condensed', w: 600, s: 12.5, c: BL, a, id: `${tag}-web` });
+  // cab door: mark + web
+  const cx = dir === 1 ? 356 : 560 - 356 - 22;
+  s += img('../assets/logo-mark.svg', cx, 132, 22, 22 * MR, `${tag}-cabmark`);
+  s += txt('vectoredge.co.uk', X(dir === 1 ? 382 : 382), 147, { f: 'Barlow Condensed', w: 600, s: 7, c: CH, a, id: `${tag}-cabweb` });
+  s += txt('MOBILE SIGNWRITING', X(382), 139, { s: 6.2, a, ls: 0.5, c: BL });
+  return s;
+}
+
+document.getElementById('offside').innerHTML = vanSide(false) + sideLivery(1, 'os');
+document.getElementById('nearside').innerHTML = `<g transform="translate(560,0) scale(-1,1)">${vanSide(true)}</g>` + sideLivery(-1, 'ns');
+
+/* ---------- Rear doors. Units = cm, body 200 wide from x=10 ---------- */
+function vanRear() {
+  return `
+  <ellipse cx="110" cy="251" rx="110" ry="5" fill="#000" opacity=".08"/>
+  <rect x="28" y="205" width="34" height="46" rx="6" fill="#262626"/><rect x="158" y="205" width="34" height="46" rx="6" fill="#262626"/>
+  <path d="M10,36 Q10,28 20,28 L200,28 Q210,28 210,36 L210,206 L10,206 Z" fill="#FFFFFF" stroke="${LINE}" stroke-width="1"/>
+  <g fill="none" stroke="${LINE}" stroke-width=".7"><rect x="22" y="38" width="176" height="166" rx="2"/><path d="M110,38 L110,204"/></g>
+  <rect x="100" y="31" width="20" height="3" rx="1" fill="#C4412F"/>
+  <rect x="10" y="104" width="10" height="64" rx="2" fill="#C4412F"/><rect x="10" y="146" width="10" height="10" fill="#E39A2B"/>
+  <rect x="200" y="104" width="10" height="64" rx="2" fill="#C4412F"/><rect x="200" y="146" width="10" height="10" fill="#E39A2B"/>
+  <rect x="113" y="118" width="4" height="16" rx="2" fill="#555"/>
+  <g fill="#9a9a96"><rect x="23" y="56" width="3" height="10"/><rect x="23" y="174" width="3" height="10"/><rect x="194" y="56" width="3" height="10"/><rect x="194" y="174" width="3" height="10"/></g>
+  <rect x="4" y="204" width="212" height="14" rx="3" fill="#2F2F2F"/>
+  <rect x="84" y="205.5" width="52" height="11" rx="1" fill="#F2D21B" stroke="#222" stroke-width=".4"/>`;
+}
+function rearLivery() {
+  let s = '';
+  s += img('../assets/logo-full.svg', 35, 46, 150, 150 * LR, 'rear-logo');
+  s += txt('MOBILE SIGNWRITING, DONE PROPERLY.', 110, 114, { s: 10.6, a: 'middle', ls: 0.6, id: 'rear-tag' });
+  s += txt('07348 580 359', 110, 146, { s: 24, a: 'middle', ls: 0.3, id: 'rear-phone' });
+  // QR panel on right door
+  s += `<g data-spec="rear-qr"><rect x="150" y="156" width="38" height="44" fill="#FFFFFF" stroke="${CH}" stroke-width=".8"/>` +
+       img('../assets/qr/website.svg', 155, 159, 28, 28) + `</g>` +
+       txt('SCAN · FREE MOCKUP', 169, 196, { s: 4.6, a: 'middle', ls: 0.3, c: BL });
+  // left door: web + motif
+  s += txt('vectoredge.co.uk', 66, 172, { f: 'Barlow Condensed', w: 600, s: 10, c: BL, a: 'middle', id: 'rear-web' });
+  s += `<g data-spec="rear-slab"><polygon points="22,190 96,190 106,204 22,204" fill="${BL}"/></g><polygon points="22,198 112,198 116.6,204 22,204" fill="${YL}"/>`;
+  return s;
+}
+document.getElementById('rear').innerHTML = vanRear() + rearLivery();
+
+/* ---------- Front ---------- */
+function vanFront() {
+  return `
+  <ellipse cx="110" cy="251" rx="110" ry="5" fill="#000" opacity=".08"/>
+  <rect x="26" y="205" width="34" height="46" rx="6" fill="#262626"/><rect x="160" y="205" width="34" height="46" rx="6" fill="#262626"/>
+  <path d="M22,36 Q22,28 32,28 L188,28 Q198,28 198,36 L200,120 Q212,128 210,150 L208,206 L12,206 L10,150 Q8,128 20,120 Z" fill="#FFFFFF" stroke="${LINE}" stroke-width="1"/>
+  <path d="M40,60 L180,60 L194,126 L26,126 Z" fill="${GLASS}"/>
+  <path d="M60,62 L84,62 L66,124 L42,124 Z" fill="#fff" opacity=".08"/>
+  <path d="M2,98 L18,96 L20,124 L4,124 Z" fill="#2E2E2E"/><path d="M218,98 L202,96 L200,124 L216,124 Z" fill="#2E2E2E"/>
+  <path d="M22,128 L198,128 L208,148 L12,148 Z" fill="#FFFFFF" stroke="${LINE}" stroke-width=".7"/>
+  <path d="M16,150 L62,150 L60,166 L18,166 Z" fill="#DADDE0" stroke="${LINE}" stroke-width=".6"/>
+  <path d="M204,150 L158,150 L160,166 L202,166 Z" fill="#DADDE0" stroke="${LINE}" stroke-width=".6"/>
+  <rect x="70" y="150" width="80" height="26" rx="4" fill="#2F2F2F"/>
+  <g stroke="#4a4a4a" stroke-width="1.2"><line x1="74" y1="158" x2="146" y2="158"/><line x1="74" y1="166" x2="146" y2="166"/></g>
+  <rect x="8" y="180" width="204" height="28" rx="4" fill="#2F2F2F"/>
+  <rect x="84" y="186" width="52" height="11" rx="1" fill="#FFFFFF" stroke="#222" stroke-width=".4"/>
+  <path d="M60,124 L96,118" stroke="#222" stroke-width="1.2"/><path d="M120,124 L156,118" stroke="#222" stroke-width="1.2"/>`;
+}
+function frontLivery() {
+  let s = '';
+  s += `<g data-spec="front-sun"><path d="M40,60 L180,60 L182.5,72 L37.5,72 Z" fill="${CH}"/></g>`;
+  s += txt('VECTOR EDGE <tspan fill="' + YL + '">· SIGNWRITING</tspan>', 110, 69.4, { s: 9.4, a: 'middle', c: '#FFFFFF', ls: 1 });
+  s += txt('vectoredge.co.uk', 110, 50, { f: 'Barlow Condensed', w: 600, s: 12, c: BL, a: 'middle', id: 'front-web' });
+  s += img('../assets/logo-mark.svg', 101, 131, 18, 18 * MR, 'front-mark');
+  return s;
+}
+document.getElementById('front').innerHTML = vanFront() + frontLivery();
+
+/* ---------- Spec table: sizes measured from the drawings (cm -> mm) ---------- */
+const rows = [
+  ['Logo (full colour)', 'Both sides, load area', [BL, YL], 'os-logo', 'Cast cut vinyl, 5–7 yr'],
+  ['Services line', 'Both sides', [CH, BL], 'os-strap', 'Cast cut vinyl, 5–7 yr'],
+  ['Phone number', 'Both sides', [CH], 'os-phone', 'Cast cut vinyl, 5–7 yr'],
+  ['Web address', 'Both sides', [BL], 'os-web', 'Cast cut vinyl, 5–7 yr'],
+  ['Blue slab', 'Both sides, lower rear quarter', [BL], 'os-slab', 'Cast cut vinyl, 5–7 yr'],
+  ['Yellow shard', 'Both sides, under the slab', [YL], 'os-shard', 'Cast cut vinyl, 5–7 yr'],
+  ['Mark + web + “Mobile signwriting”', 'Both cab doors', [BL, YL, CH], 'os-cabmark', 'Cast cut vinyl, 5–7 yr'],
+  ['Logo (full colour)', 'Across rear doors (cut at split)', [BL, YL], 'rear-logo', 'Cast cut vinyl, 5–7 yr'],
+  ['“Mobile signwriting, done properly.”', 'Rear doors', [CH], 'rear-tag', 'Cast cut vinyl, 5–7 yr'],
+  ['Phone number', 'Rear doors (cut at split)', [CH], 'rear-phone', 'Cast cut vinyl, 5–7 yr'],
+  ['QR panel + “Scan · free mockup”', 'Right-hand rear door', ['#FFFFFF', CH], 'rear-qr', 'Printed cast vinyl + gloss laminate'],
+  ['Web address + slab', 'Left-hand rear door', [BL, YL], 'rear-web', 'Cast cut vinyl, 5–7 yr'],
+  ['Sunstrip', 'Top of windscreen', [CH, '#FFFFFF', YL], 'front-sun', 'Cut vinyl band, lettering inlaid'],
+  ['Web address', 'High-roof front cap', [BL], 'front-web', 'Cast cut vinyl, 5–7 yr'],
+  ['Mark', 'Bonnet, centred', [BL, YL], 'front-mark', 'Cast cut vinyl, 5–7 yr'],
+];
+document.fonts.ready.then(() => {
+  const tb = document.querySelector('#spec tbody');
+  tb.innerHTML = rows.map(([el, where, cols, id, mat]) => {
+    const n = document.querySelector(`[data-spec="${id}"]`);
+    let size = '—';
+    if (n) { const b = n.getBBox(); size = `${Math.round(b.width) * 10} × ${Math.round(b.height) * 10} mm`; }
+    const chips = cols.map((c) => `<span class="chip" style="background:${c}"></span>`).join('');
+    const names = cols.map((c) => ({ [BL]: 'Blue', [YL]: 'Yellow', [CH]: 'Charcoal', '#FFFFFF': 'White' })[c]).join(' / ');
+    return `<tr><td>${el}</td><td>${where}</td><td>${chips}${names}</td><td>${size}</td><td>${mat}</td></tr>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

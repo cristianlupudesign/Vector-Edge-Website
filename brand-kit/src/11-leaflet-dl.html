@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>DL leaflet — The Van That Sells — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="105mm 216mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* DL: 99 x 210 mm trim, 3 mm bleed = 105 x 216 mm. Margin 10 mm from bleed edge. */
+  .page { width: 105mm; height: 216mm; }
+  .m { position: absolute; left: 10mm; right: 10mm; }
+
+  /* FRONT */
+  .front { background: var(--ve-charcoal); color: var(--ve-white); }
+  .front .eb { top: 12mm; font-family: var(--ve-display); font-size: 8.4pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
+  .front h1 { top: 18mm; font-family: var(--ve-display); font-weight: 400; font-size: 46pt; line-height: 0.88; text-transform: uppercase; }
+  .front h1 span { color: var(--ve-yellow); }
+  .front .sub { top: 75mm; font-size: 10.5pt; line-height: 1.35; font-weight: 500; color: #d8d8d2; }
+  .front .van { position: absolute; left: 0; right: 0; top: 94mm; height: 50mm; background: #3a3a38; display: flex; align-items: center; justify-content: center;
+                font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.2em; color: #8f8f88; }
+  .front .offer { position: absolute; left: 0; right: 0; top: 144mm; height: 44mm; background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .front .offer .slab { position: absolute; right: -2mm; top: 0; bottom: 0; width: 26mm; background: var(--ve-blue);
+                        clip-path: polygon(14mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .offer .t { position: absolute; left: 10mm; top: 6mm; font-family: var(--ve-display); font-size: 21pt; line-height: 0.9; }
+  .front .offer .p { position: absolute; left: 10mm; top: 19mm; font-family: var(--ve-display); line-height: 0.95; }
+  .front .offer .p div { font-size: 12.5pt; }
+  .front .offer .p b { font-weight: 400; font-size: 17pt; color: var(--ve-blue); }
+  .front .offer .fit { position: absolute; left: 10mm; bottom: 4.8mm; font-size: 8.4pt; font-weight: 600; }
+  .front .logo { position: absolute; left: 10mm; bottom: 9mm; width: 38mm; }
+  .front .tel { position: absolute; right: 10mm; bottom: 10mm; text-align: right; font-family: var(--ve-display); line-height: 1; }
+  .front .tel b { display: block; font-weight: 400; font-size: 7pt; letter-spacing: 0.18em; color: var(--ve-yellow); margin-bottom: 0.8mm; }
+  .front .tel span { font-size: 14pt; }
+
+  /* BACK */
+  .back { background: var(--ve-white); }
+  .back .head { position: absolute; left: 0; right: 0; top: 0; height: 26mm; background: var(--ve-blue); color: var(--ve-white); }
+  .back .head .shard { position: absolute; right: -2mm; top: 0; bottom: 0; width: 30mm; transform: none; background: var(--ve-yellow);
+                       clip-path: polygon(19.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .back .head h2 { position: absolute; left: 10mm; top: 11mm; font-family: var(--ve-display); font-weight: 400; font-size: 20pt; line-height: 0.9; }
+  .back .head .eb { position: absolute; left: 10mm; top: 6.4mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
+  .back .stack { top: 32mm; }
+  .back .item { display: flex; gap: 3mm; padding: 2.4mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
+  .back .item i { flex: none; width: 4.2mm; height: 4.2mm; margin-top: 0.4mm; background: var(--ve-blue);
+                  clip-path: polygon(0 0, 100% 0, 30% 100%); }
+  .back .item .t { font-family: var(--ve-display); font-size: 11.5pt; line-height: 1; }
+  .back .item .d { font-size: 8pt; line-height: 1.3; color: var(--ve-muted); font-weight: 500; margin-top: 0.8mm; }
+  .back .how { top: 121mm; }
+  .back .how .h { font-family: var(--ve-display); font-size: 8pt; letter-spacing: 0.2em; color: var(--ve-blue); margin-bottom: 2mm; }
+  .back .how ol { list-style: none; counter-reset: s; }
+  .back .how li { counter-increment: s; display: flex; gap: 2.6mm; align-items: baseline; font-size: 9pt; line-height: 1.3; font-weight: 500; padding: 1mm 0; }
+  .back .how li::before { content: "0" counter(s); font-family: var(--ve-display); font-size: 13pt; color: var(--ve-charcoal); background: var(--ve-yellow); padding: 0.4mm 1.2mm 0; line-height: 1; }
+  .back .area { top: 150mm; font-size: 7.8pt; line-height: 1.35; color: var(--ve-muted); font-weight: 500; }
+  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 46mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .foot .qrbox { position: absolute; left: 10mm; top: 8mm; width: 26mm; padding: 2mm; background: var(--ve-white); }
+  .back .foot .qrbox img { width: 100%; }
+  .back .foot .ql { position: absolute; left: 41mm; top: 9mm; font-family: var(--ve-display); font-size: 14pt; line-height: 0.95; }
+  .back .foot .ql span { color: var(--ve-yellow); }
+  .back .foot .ql small { display: block; font-family: var(--ve-cond); font-size: 7.6pt; font-weight: 500; color: #bdbdb6; margin-top: 1.4mm; line-height: 1.3; letter-spacing: 0; }
+  .back .foot .contact { position: absolute; left: 41mm; top: 26.5mm; font-size: 8.6pt; line-height: 1.4; }
+  .back .foot .contact b { color: var(--ve-yellow); font-size: 7.4pt; min-width: 4.5mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">DL door-drop leaflet — front / back · 99 × 210 mm + 3 mm bleed</div>
+
+  <section class="page front">
+    <div class="m eb">THE VAN THAT SELLS</div>
+    <h1 class="m">Plain vans<br>don't get<br><span>calls.</span></h1>
+    <div class="m sub">Your van is parked outside jobs all day. Make it tell the street who you are and how to reach you.</div>
+    <div class="van">YOUR VAN PHOTO</div>
+    <div class="offer">
+      <div class="t">The Van That Sells</div>
+      <div class="p"><div>Lettering from <b>£149</b></div><div>Full van package from <b>£995</b> fitted</div></div>
+      <div class="fit">Fitted at your address. No VAT to add.</div>
+      <div class="slab"></div>
+    </div>
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <div class="tel"><b>CALL OR WHATSAPP</b><span>07348 580 359</span></div>
+  </section>
+
+  <section class="page back">
+    <div class="head">
+      <div class="eb">FULL VAN PACKAGE</div>
+      <h2>What you get</h2>
+      <div class="shard"></div>
+    </div>
+    <div class="m stack">
+      <div class="item"><i></i><div><div class="t">Custom design + two revisions</div><div class="d">Your logo, colours and layout drawn for your exact van.</div></div></div>
+      <div class="item"><i></i><div><div class="t">Premium cast vinyl</div><div class="d">Printed and laminated. Rated 5–7 years outdoors.</div></div></div>
+      <div class="item"><i></i><div><div class="t">Mobile fitting</div><div class="d">Half a day to a day at your address. The van stays home.</div></div></div>
+      <div class="item"><i></i><div><div class="t">Tracked QR + phone decal</div><div class="d">See every enquiry the van pulls.</div></div></div>
+      <div class="item"><i></i><div><div class="t">Before / after photo pack</div><div class="d">Shot on the day, yours for your own socials.</div></div></div>
+      <div class="item"><i></i><div><div class="t">90-day enquiry guarantee</div><div class="d">In plain English at vectoredge.co.uk</div></div></div>
+    </div>
+    <div class="m how">
+      <div class="h">HOW IT WORKS</div>
+      <ol>
+        <li>Send a photo of your van</li>
+        <li>Free mockup and price within 48 hours</li>
+        <li>We fit it at your address</li>
+      </ol>
+    </div>
+    <div class="m area">Ruislip, Uxbridge, Hillingdon, Harrow, Ealing, Wembley, Watford, Slough, Heathrow and across West London. UK-wide on request.</div>
+    <div class="foot">
+      <div class="qrbox"><img class="qr" src="../assets/qr/van-that-sells.svg" alt=""></div>
+      <div class="ql">Scan for your<br><span>free mockup</span><small>Or send a photo of your van on WhatsApp.</small></div>
+      <ul class="contact">
+        <li><b>T</b>07348 580 359</li>
+        <li><b>W</b>vectoredge.co.uk</li>
+      </ul>
+    </div>
+  </section>
+</body>
+</html>
