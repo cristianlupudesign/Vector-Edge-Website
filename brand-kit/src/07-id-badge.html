@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Staff ID badge — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="60mm 92mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* CR80 ID card portrait: 54 x 86 mm trim + 3 mm bleed = 60 x 92 mm.
+     Slot punch (if used) sits top-centre: keep the top 10 mm clear of text. */
+  .page { width: 60mm; height: 92mm; }
+
+  /* FRONT */
+  .front { background: var(--ve-white); }
+  .front .top { position: absolute; left: 0; right: 0; top: 0; height: 33mm; background: var(--ve-blue); }
+  .front .top .shard { position: absolute; left: 0; right: 0; bottom: 0; height: 4mm; background: var(--ve-yellow); transform: none;
+                       clip-path: polygon(0 0, 100% 0, 100% 100%, 5.3mm 100%); }
+  .front .logo { position: absolute; left: 50%; top: 14mm; width: 36mm; transform: translateX(-50%); }
+  .front .photo { position: absolute; left: 50%; top: 26mm; width: 26mm; height: 32mm; transform: translateX(-50%);
+                  background: var(--ve-paper); border: 0.6mm solid var(--ve-white); outline: 0.25mm solid var(--ve-rule);
+                  display: flex; align-items: center; justify-content: center; text-align: center;
+                  font: 400 7pt/1.2 var(--ve-display); letter-spacing: 0.14em; color: #a5a59d; }
+  .front .name { position: absolute; left: 6mm; right: 6mm; top: 62mm; text-align: center; font-family: var(--ve-display); font-size: 17pt; line-height: 0.95; }
+  .front .role { position: absolute; left: 6mm; right: 6mm; top: 69.5mm; text-align: center; font: 600 7pt/1.2 var(--ve-cond); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ve-blue); }
+  .front .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 12mm; background: var(--ve-charcoal); color: var(--ve-white);
+                 text-align: center; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.18em; padding-top: 4.2mm; }
+  .front .foot span { color: var(--ve-yellow); }
+
+  /* BACK */
+  .back { background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .mark { position: absolute; left: 9mm; top: 14mm; width: 12mm; }
+  .back h2 { position: absolute; left: 9mm; top: 27mm; font-family: var(--ve-display); font-weight: 400; font-size: 15pt; line-height: 0.95; }
+  .back h2 span { color: var(--ve-yellow); }
+  .back .contact { position: absolute; left: 9mm; top: 40mm; font-size: 7.6pt; line-height: 1.6; }
+  .back .contact b { color: var(--ve-yellow); font-size: 6.8pt; min-width: 5mm; }
+  .back .found { position: absolute; left: 9mm; right: 9mm; top: 64mm; padding-top: 2.6mm; border-top: 0.25mm solid #4a4a46;
+                 font: 500 6.6pt/1.45 var(--ve-cond); color: #c9c9c2; }
+  .back .found strong { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-white); font-size: 7.4pt; }
+  .back .shard { position: absolute; left: 0; right: 0; bottom: 0; height: 6mm; background: var(--ve-yellow); transform: none;
+                 clip-path: polygon(0 0, 100% 0, 100% 100%, 7.9mm 100%); clip-path: polygon(7.9mm 0, 100% 0, 100% 100%, 0 100%); }
+  .back .slab { position: absolute; right: 0; bottom: 0; width: 26mm; height: 10mm; background: var(--ve-blue);
+                clip-path: polygon(7.5mm 0, 100% 0, 100% 100%, 0 100%); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Staff ID / lanyard card · CR80 54 × 86 mm + 3 mm bleed</div>
+
+  <section class="page front">
+    <div class="top"><div class="shard"></div></div>
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge" style="top:12.5mm;width:32mm">
+    <div class="photo">PHOTO<br>26 × 32 MM</div>
+    <div class="name">YOUR NAME</div>
+    <div class="role">Signwriter · Fitter</div>
+    <div class="foot">MOBILE SIGNWRITING <span>·</span> W. LONDON</div>
+  </section>
+
+  <section class="page back">
+    <img class="mark" src="../assets/logo-mark.svg" alt="">
+    <h2>VECTOR EDGE<br><span>STAFF CARD</span></h2>
+    <ul class="contact">
+      <li><b>T</b>07348 580 359</li>
+      <li><b>E</b>support@vectoredge.co.uk</li>
+      <li><b>W</b>vectoredge.co.uk</li>
+    </ul>
+    <div class="found"><strong>IF FOUND PLEASE RETURN</strong><br>Call 07348 580 359 or email support@vectoredge.co.uk.</div>
+    <div class="shard"></div>
+    <div class="slab"></div>
+  </section>
+</body>
+</html>

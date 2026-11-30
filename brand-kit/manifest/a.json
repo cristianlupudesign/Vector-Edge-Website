@@ -1,0 +1,116 @@
+[
+  {
+    "src": "02-letterhead.html",
+    "title": "Letterhead",
+    "group": "Stationery",
+    "size": "A4 · 210×297 mm + 3 mm bleed · 2 pages",
+    "outputs": [
+      "print/02-letterhead.pdf"
+    ],
+    "previews": [
+      "previews/02-letterhead-1.png",
+      "previews/02-letterhead-2.png"
+    ],
+    "notes": "Page 1 = first-page letterhead, page 2 = continuation sheet. Print litho/digital on 100–120 gsm uncoated with bleed. Grey placeholder text in the preview is not printed. For office-printer use, a printer that can't bleed will leave a thin white edge on the footer strap."
+  },
+  {
+    "src": "03-compliments-slip.html",
+    "title": "Compliments slip",
+    "group": "Stationery",
+    "size": "DL · 210×99 mm + 3 mm bleed",
+    "outputs": [
+      "print/03-compliments-slip.pdf"
+    ],
+    "previews": [
+      "previews/03-compliments-slip-1.png"
+    ],
+    "notes": "Print 1-sided on the same stock as the letterhead (or 3-up on A4)."
+  },
+  {
+    "src": "04-envelope-dl.html",
+    "title": "DL envelope",
+    "group": "Stationery",
+    "size": "DL envelope front · 220×110 mm (no bleed)",
+    "outputs": [
+      "print/04-envelope-dl.pdf"
+    ],
+    "previews": [
+      "previews/04-envelope-dl-1.png"
+    ],
+    "notes": "For overprinting stock DL envelopes (plain or window). The dashed window guide is screen-only. Return line is 'Ruislip, West London · HA4' only — add a full postal address if you want undeliverables returned."
+  },
+  {
+    "src": "05-quote-invoice.html",
+    "title": "Quote & invoice templates",
+    "group": "Stationery",
+    "size": "A4 · 210×297 mm (no bleed) · 2 pages",
+    "outputs": [
+      "print/05-quote-invoice.pdf"
+    ],
+    "previews": [
+      "previews/05-quote-invoice-1.png",
+      "previews/05-quote-invoice-2.png"
+    ],
+    "notes": "Page 1 = quote, page 2 = invoice. Grey text = fill in (numbers, dates, customer, prices). Bank details are placeholders: Account name / Sort code / Account no. Edit the source HTML or rebuild the layout in your accounting app using these styles."
+  },
+  {
+    "src": "06-email-signature.html",
+    "title": "Email signature",
+    "group": "Digital",
+    "size": "600×180 px",
+    "outputs": [
+      "email/email-signature.html",
+      "artwork/06-email-signature-preview.png"
+    ],
+    "previews": [
+      "previews/06-email-signature-1.png"
+    ],
+    "notes": "Open email/email-signature.html, replace YOUR NAME, select the signature inside the dashed box, copy and paste into Gmail/Outlook signature settings. Logo loads from the live website."
+  },
+  {
+    "src": "07-id-badge.html",
+    "title": "Staff ID / lanyard card",
+    "group": "Stationery",
+    "size": "CR80 · 54×86 mm + 3 mm bleed · front/back",
+    "outputs": [
+      "print/07-id-badge.pdf"
+    ],
+    "previews": [
+      "previews/07-id-badge-1.png",
+      "previews/07-id-badge-2.png"
+    ],
+    "notes": "Replace YOUR NAME and role; drop a 26×32 mm head-and-shoulders photo into the photo box. Print on PVC card; top 7 mm of the trim kept clear for a slot punch."
+  },
+  {
+    "src": "08-aftercare-card.html",
+    "title": "Vinyl aftercare card",
+    "group": "Customer",
+    "size": "A6 · 105×148 mm + 3 mm bleed · double-sided",
+    "outputs": [
+      "print/08-aftercare-card.pdf"
+    ],
+    "previews": [
+      "previews/08-aftercare-card-1.png",
+      "previews/08-aftercare-card-2.png"
+    ],
+    "notes": "Leave one with every fitted job. General cut-vinyl care advice — check it matches the manufacturer guidance for the vinyl you use. 350–400 gsm silk recommended. QR goes to vectoredge.co.uk."
+  },
+  {
+    "src": "09-brand-guidelines.html",
+    "title": "Brand guidelines",
+    "group": "Brand",
+    "size": "A4 landscape · 297×210 mm + 3 mm bleed · 6 pages",
+    "outputs": [
+      "print/09-brand-guidelines.pdf"
+    ],
+    "previews": [
+      "previews/09-brand-guidelines-1.png",
+      "previews/09-brand-guidelines-2.png",
+      "previews/09-brand-guidelines-3.png",
+      "previews/09-brand-guidelines-4.png",
+      "previews/09-brand-guidelines-5.png",
+      "previews/09-brand-guidelines-6.png"
+    ],
+    "notes": "Logo versions, clear space, minimum size, misuse, colour, type and voice. CMYK/Pantone values are suggested starting points — check against a printed swatch before a large run."
+  }
+]

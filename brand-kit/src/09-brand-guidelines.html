@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Brand guidelines — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="303mm 216mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 landscape 297 x 210 mm trim + 3 mm bleed = 303 x 216 mm */
+  .page { width: 303mm; height: 216mm; background: var(--ve-white); font-family: var(--ve-cond); }
+  .m { position: absolute; left: 21mm; right: 21mm; top: 19mm; bottom: 17mm; }
+
+  /* Running header / footer */
+  .rh { position: absolute; left: 21mm; right: 21mm; top: 12mm; display: flex; justify-content: space-between;
+        font: 400 8pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-muted); }
+  .rh b { font-weight: 400; color: var(--ve-blue); }
+  .pn { position: absolute; right: 21mm; bottom: 10mm; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-muted); }
+  .corner { position: absolute; left: 0; bottom: 0; width: 46mm; height: 6mm; background: var(--ve-yellow);
+            clip-path: polygon(0 0, calc(100% - 4.5mm) 0, 100% 100%, 0 100%); clip-path: polygon(0 0, 100% 0, calc(100% - 4.5mm) 100%, 0 100%); }
+  .corner2 { position: absolute; left: 0; bottom: 0; width: 22mm; height: 10mm; background: var(--ve-blue);
+             clip-path: polygon(0 0, 100% 0, calc(100% - 7.5mm) 100%, 0 100%); }
+
+  .num { font: 400 11pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-blue); }
+  h2 { font: 400 40pt/0.9 var(--ve-display); letter-spacing: 0.005em; margin-top: 2mm; }
+  h3 { font: 400 13pt/1 var(--ve-display); letter-spacing: 0.1em; margin-bottom: 2mm; }
+  p, li { font: 500 9.6pt/1.45 var(--ve-cond); }
+  .intro { color: var(--ve-muted); max-width: 70mm; margin-top: 4mm; }
+  .cap { font: 600 7.6pt/1.3 var(--ve-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ve-muted); margin-top: 2mm; }
+
+  /* ---------- 1 COVER ---------- */
+  .cover { background: var(--ve-blue); color: var(--ve-white); }
+  .cover .logo { position: absolute; left: 21mm; top: 22mm; width: 120mm; }
+  .cover .title { position: absolute; left: 21mm; bottom: 44mm; font: 400 64pt/0.86 var(--ve-display); }
+  .cover .title span { color: var(--ve-yellow); }
+  .cover .meta { position: absolute; left: 21mm; bottom: 27mm; font: 400 10pt/1 var(--ve-display); letter-spacing: 0.18em; color: #bcd0ff; }
+  .cover .slab { position: absolute; right: 0; bottom: 0; width: 150mm; height: 70mm; background: var(--ve-charcoal);
+                 clip-path: polygon(52.8mm 0, 100% 0, 100% 100%, 0 100%); }
+  .cover .shard { position: absolute; right: 0; bottom: 0; width: 196mm; height: 26mm; background: var(--ve-yellow); transform: none;
+                  clip-path: polygon(19.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .cover .tag { position: absolute; right: 21mm; bottom: 38mm; text-align: right; font: 400 20pt/1 var(--ve-display); letter-spacing: 0.06em; }
+  .cover .sub { position: absolute; right: 21mm; bottom: 31mm; text-align: right; font: 500 9.5pt/1 var(--ve-cond); letter-spacing: 0.06em; color: #c9c9c2; }
+
+  /* ---------- 2 LOGO ---------- */
+  .logos { position: absolute; left: 92mm; right: 0; top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .tile { height: 50mm; display: flex; align-items: center; justify-content: center; position: relative; border: 0.25mm solid var(--ve-rule); }
+  .tile img { width: 64%; }
+  .tile img.mk { width: 26%; }
+  .tile .lab { position: absolute; left: 3mm; bottom: 2.4mm; font: 600 7pt/1 var(--ve-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ve-muted); }
+  .tile.dk { background: var(--ve-charcoal); border-color: var(--ve-charcoal); } .tile.dk .lab { color: #a7a7a0; }
+  .tile.bl { background: var(--ve-blue); border-color: var(--ve-blue); } .tile.bl .lab { color: #bcd0ff; }
+  .tile.pp { background: var(--ve-paper); }
+  .logo-rules { position: absolute; left: 0; width: 80mm; top: 58mm; }
+  .logo-rules ul { list-style: none; }
+  .logo-rules li { padding-left: 4mm; position: relative; margin-bottom: 1.4mm; }
+  .logo-rules li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.8mm; height: 1.8mm; background: var(--ve-yellow); }
+
+  /* ---------- 3 USAGE ---------- */
+  .cs { position: absolute; left: 0; top: 42mm; width: 118mm; height: 70mm; background: var(--ve-paper); }
+  .cs .zone { position: absolute; left: 16.2mm; top: 18mm; width: 85.6mm; height: 37.4mm; background: var(--ve-white); border: 0.3mm dashed var(--ve-blue); }
+  .cs .zone img { position: absolute; left: 7.1mm; top: 7.1mm; width: 71.4mm; }
+  .cs .x { position: absolute; background: rgba(0,87,255,0.14); display: flex; align-items: center; justify-content: center;
+           font: 400 8pt/1 var(--ve-display); color: var(--ve-blue); }
+  .minsz { position: absolute; left: 128mm; top: 42mm; width: 50mm; }
+  .minsz .demo { display: flex; align-items: flex-end; gap: 6mm; margin: 3mm 0 3mm; }
+  .minsz .demo img { width: 30mm; }
+  .minsz .demo .ruler { width: 30mm; border-top: 0.3mm solid var(--ve-charcoal); position: relative; margin-top: 2mm; }
+  .donts { position: absolute; left: 0; right: 0; top: 128mm; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4mm; }
+  .donts-h { position: absolute; left: 0; top: 120mm; }
+  .dont { height: 36mm; border: 0.25mm solid var(--ve-rule); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .dont img { width: 66%; margin-bottom: 6mm; }
+  .dont .lab { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6mm 2.4mm; background: var(--ve-white); border-top: 0.25mm solid var(--ve-rule);
+               font: 600 7.4pt/1 var(--ve-cond); letter-spacing: 0.1em; text-transform: uppercase; }
+  .dont .lab::before { content: '✕  '; color: #C62828; font-weight: 700; }
+  .dont .busy { position: absolute; inset: 0; background:
+      repeating-linear-gradient(45deg, #8a6b4e 0 4mm, #3d7a5a 4mm 8mm, #c8b27a 8mm 11mm, #2e4f8f 11mm 15mm); }
+  .motif { position: absolute; left: 188mm; right: 0; top: 42mm; }
+  .motif .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 3mm; }
+  .motif .sw { height: 22mm; position: relative; overflow: hidden; background: var(--ve-paper); }
+
+  /* ---------- 4 COLOUR ---------- */
+  .swatches { position: absolute; left: 0; right: 0; top: 50mm; display: grid; grid-template-columns: 1.35fr 1.35fr 1fr 1fr; gap: 5mm; }
+  .swatch .chip { height: 62mm; position: relative; }
+  .swatch .chip .name { position: absolute; left: 5mm; bottom: 4mm; font: 400 22pt/0.9 var(--ve-display); }
+  .swatch .chip .role { position: absolute; left: 5mm; top: 4mm; font: 600 7.4pt/1 var(--ve-cond); letter-spacing: 0.14em; text-transform: uppercase; }
+  .swatch dl { display: grid; grid-template-columns: 17mm 1fr; row-gap: 1mm; margin-top: 3mm; font: 500 9pt/1.3 var(--ve-cond); }
+  .swatch dt { font: 400 8pt/1.5 var(--ve-display); letter-spacing: 0.14em; color: var(--ve-muted); }
+  .swatch dd { font-weight: 600; }
+  .ratio { position: absolute; left: 0; right: 0; bottom: 4mm; }
+  .ratio .bar { display: flex; height: 6mm; margin-top: 2mm; }
+  .note { font: 500 8pt/1.35 var(--ve-cond); color: var(--ve-muted); }
+
+  /* ---------- 5 TYPE ---------- */
+  .types { position: absolute; left: 0; right: 0; top: 46mm; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 9mm; }
+  .spec .big { font-size: 64pt; line-height: 0.9; }
+  .spec .face { font: 400 15pt/1 var(--ve-display); letter-spacing: 0.06em; margin: 3mm 0 1mm; color: var(--ve-blue); }
+  .spec .alpha { font-size: 11pt; line-height: 1.4; word-break: break-all; margin-top: 2mm; }
+  .scale { position: absolute; left: 0; right: 0; bottom: 0; }
+  .scale table { width: 100%; border-collapse: collapse; }
+  .scale th { text-align: left; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.14em; color: var(--ve-muted); padding-bottom: 2mm; border-bottom: 0.4mm solid var(--ve-charcoal); }
+  .scale td { padding: 1.7mm 0; border-bottom: 0.25mm solid var(--ve-rule); font: 500 9pt/1.2 var(--ve-cond); vertical-align: baseline; }
+
+  /* ---------- 6 VOICE ---------- */
+  .quotes { position: absolute; left: 0; top: 44mm; width: 150mm; }
+  .quotes blockquote { font: 400 23pt/0.98 var(--ve-display); padding: 3.2mm 0 3.2mm 5mm; border-left: 1.4mm solid var(--ve-yellow); margin-bottom: 3.6mm; }
+  .quotes blockquote span { color: var(--ve-blue); }
+  .dodont { position: absolute; left: 162mm; right: 0; top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .dodont ul { list-style: none; }
+  .dodont li { padding: 1.5mm 0; border-bottom: 0.25mm solid var(--ve-rule); font-size: 9pt; }
+  .dodont .do h3 { color: var(--ve-blue); } .dodont .dn h3 { color: #C62828; }
+  .cblock { position: absolute; left: 162mm; right: 0; bottom: 0; height: 66mm; background: var(--ve-charcoal); color: var(--ve-white); padding: 6mm 7mm; }
+  .cblock h3 { color: var(--ve-yellow); }
+  .cblock .contact { font-size: 9.6pt; line-height: 1.6; margin-top: 1mm; }
+  .cblock .contact b { color: var(--ve-yellow); font-size: 8pt; min-width: 7mm; }
+  .cblock .svc { margin-top: 3mm; font: 500 8.4pt/1.45 var(--ve-cond); color: #c9c9c2; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Brand guidelines · A4 landscape + 3 mm bleed · 6 pages</div>
+
+  <!-- 1 COVER -->
+  <section class="page cover">
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="title">BRAND<br><span>GUIDELINES</span></div>
+    <div class="meta">VERSION 1.0 · 2026</div>
+    <div class="shard"></div>
+    <div class="slab"></div>
+    <div class="tag">MAKE THEM SELL.</div>
+    <div class="sub">Logo · Colour · Type · Voice</div>
+  </section>
+
+  <!-- 2 LOGO -->
+  <section class="page">
+    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>LOGO</span></div>
+    <div class="m">
+      <div class="num">01</div>
+      <h2>THE LOGO</h2>
+      <p class="intro">The mark is a blue arrowhead cut by a yellow shard — a sharp edge, the way we cut vinyl. Always use the supplied artwork; never redraw or retype it.</p>
+      <div class="logo-rules">
+        <h3>WHICH VERSION</h3>
+        <ul>
+          <li><b>Full colour</b> on white or paper. First choice, every time.</li>
+          <li><b>On dark</b> — white wordmark — on charcoal and photos with a dark, calm area.</li>
+          <li><b>On blue</b> — white with yellow shard — on brand blue only.</li>
+          <li><b>One colour</b> (charcoal or white) for single-colour vinyl, embroidery, engraving and stamps.</li>
+          <li><b>Mark only</b> where space is square or tiny: social avatars, caps, stickers, favicons.</li>
+        </ul>
+        <p class="cap" style="margin-top:3mm">Files: brand-kit/assets/logo-*.svg</p>
+      </div>
+      <div class="logos">
+        <div class="tile"><img src="../assets/logo-full.svg" alt=""><span class="lab">Full colour</span></div>
+        <div class="tile dk"><img src="../assets/logo-full-on-dark.svg" alt=""><span class="lab">On dark</span></div>
+        <div class="tile bl"><img src="../assets/logo-full-on-blue.svg" alt=""><span class="lab">On blue</span></div>
+        <div class="tile pp"><img src="../assets/logo-full-mono-black.svg" alt=""><span class="lab">One colour · charcoal</span></div>
+        <div class="tile dk"><img src="../assets/logo-full-mono-white.svg" alt=""><span class="lab">One colour · white</span></div>
+        <div class="tile"><img class="mk" src="../assets/logo-mark.svg" alt=""><span class="lab">Mark only</span></div>
+        <div class="tile bl"><img class="mk" src="../assets/logo-mark-on-blue.svg" alt=""><span class="lab">Mark on blue</span></div>
+        <div class="tile pp"><img class="mk" src="../assets/logo-mark-mono-black.svg" alt=""><span class="lab">Mark · one colour</span></div>
+        <div class="tile dk"><img class="mk" src="../assets/logo-mark-mono-white.svg" alt=""><span class="lab">Mark · white</span></div>
+      </div>
+    </div>
+    <div class="corner"></div><div class="corner2"></div>
+    <div class="pn">02</div>
+  </section>
+
+  <!-- 3 LOGO USAGE -->
+  <section class="page">
+    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>USING THE LOGO</span></div>
+    <div class="m">
+      <div class="num">02</div>
+      <h2>SPACE, SIZE<br>&amp; THE EDGE</h2>
+
+      <div class="cs">
+        <div class="zone">
+          <div class="x" style="left:0;top:0;right:0;height:7.1mm">X</div>
+          <div class="x" style="left:0;bottom:0;right:0;height:7.1mm">X</div>
+          <div class="x" style="left:0;top:7.1mm;bottom:7.1mm;width:7.1mm">X</div>
+          <div class="x" style="right:0;top:7.1mm;bottom:7.1mm;width:7.1mm">X</div>
+          <img src="../assets/logo-full.svg" alt="">
+        </div>
+        <div style="position:absolute;left:5mm;top:4mm"><h3 style="margin:0">CLEAR SPACE</h3></div>
+        <p class="note" style="position:absolute;left:5mm;right:5mm;bottom:3mm">X = the height of the “E” in the wordmark. Keep at least X clear on every side — no text, edges or other graphics.</p>
+      </div>
+
+      <div class="minsz">
+        <h3>MINIMUM SIZE</h3>
+        <div class="demo"><img src="../assets/logo-full.svg" alt=""></div>
+        <div class="ruler" style="width:30mm;border-top:0.3mm solid var(--ve-charcoal)"></div>
+        <p class="note" style="margin-top:1.6mm"><b>30 mm</b> wide in print<br><b>120 px</b> wide on screen</p>
+        <p class="note" style="margin-top:3mm">Smaller than this? Use the mark on its own.</p>
+      </div>
+
+      <h3 class="donts-h" style="margin:0">DON'T</h3>
+      <div class="donts">
+        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="transform:scaleX(1.45) scaleY(0.8)"><span class="lab">Don't stretch</span></div>
+        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="filter:hue-rotate(150deg)"><span class="lab">Don't recolour</span></div>
+        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="transform:rotate(-14deg)"><span class="lab">Don't rotate</span></div>
+        <div class="dont"><div class="busy"></div><img src="../assets/logo-full.svg" alt="" style="position:relative"><span class="lab">No busy backgrounds</span></div>
+        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="filter:drop-shadow(1.2mm 1.2mm 0.8mm rgba(0,0,0,.55))"><span class="lab">No shadows / effects</span></div>
+        <div class="dont" style="background:var(--ve-blue)"><img src="../assets/logo-full.svg" alt=""><span class="lab">Full colour on blue</span></div>
+      </div>
+
+      <div class="motif">
+        <h3>THE EDGE — OUR GRAPHIC DEVICE</h3>
+        <p class="note">Diagonal cuts at the angle of the yellow shard. A blue slab with a yellow shard running under it, anchored to a corner and bleeding off the edge. Use one per surface.</p>
+        <div class="row">
+          <div class="sw" style="grid-column:span 2"><div style="position:absolute;right:0;bottom:0;width:44mm;height:7mm;background:var(--ve-yellow);clip-path:polygon(5.3mm 0,100% 0,100% 100%,0 100%)"></div><div style="position:absolute;right:0;bottom:0;width:30mm;height:13mm;background:var(--ve-blue);clip-path:polygon(9.8mm 0,100% 0,100% 100%,0 100%)"></div></div>
+          <div class="sw" style="background:var(--ve-charcoal)"><div style="position:absolute;left:0;top:0;bottom:0;width:5mm;background:var(--ve-yellow)"></div><div style="position:absolute;left:8mm;top:7.5mm;font:400 11pt/1 var(--ve-display);color:#fff">MAKE THEM <span style="color:var(--ve-yellow)">SELL.</span></div></div>
+          <div class="sw" style="background:var(--ve-blue)"><div style="position:absolute;left:0;right:0;bottom:0;height:10mm;background:var(--ve-yellow);clip-path:polygon(0 55%,100% 0,100% 100%,0 100%)"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="corner"></div><div class="corner2"></div>
+    <div class="pn">03</div>
+  </section>
+
+  <!-- 4 COLOUR -->
+  <section class="page">
+    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>COLOUR</span></div>
+    <div class="m">
+      <div class="num">03</div>
+      <h2>COLOUR</h2>
+      <p class="intro" style="max-width:150mm">Blue leads, yellow shouts, charcoal does the talking. Yellow is a highlight — buttons, prices, one key word — never a background for long text.</p>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="chip" style="background:var(--ve-blue);color:#fff"><span class="role">Primary</span><span class="name">VECTOR<br>BLUE</span></div>
+          <dl><dt>HEX</dt><dd>#0057FF</dd><dt>RGB</dt><dd>0 · 87 · 255</dd><dt>CMYK</dt><dd>100 · 66 · 0 · 0</dd><dt>PANTONE</dt><dd>2728 C (nearest)</dd></dl>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--ve-yellow)"><span class="role">Accent</span><span class="name">EDGE<br>YELLOW</span></div>
+          <dl><dt>HEX</dt><dd>#E5E521</dd><dt>RGB</dt><dd>229 · 229 · 33</dd><dt>CMYK</dt><dd>12 · 0 · 90 · 0</dd><dt>PANTONE</dt><dd>396 C (nearest)</dd></dl>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--ve-charcoal);color:#fff"><span class="role">Text &amp; dark</span><span class="name">CHARCOAL</span></div>
+          <dl><dt>HEX</dt><dd>#2B2B2B</dd><dt>RGB</dt><dd>43 · 43 · 43</dd><dt>CMYK</dt><dd>0 · 0 · 0 · 90</dd><dt>PANTONE</dt><dd>Black 7 C (nearest)</dd></dl>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--ve-paper);border:0.25mm solid var(--ve-rule)"><span class="role">Ground</span><span class="name">PAPER</span></div>
+          <dl><dt>HEX</dt><dd>#F7F7F5</dd><dt>RGB</dt><dd>247 · 247 · 245</dd><dt>CMYK</dt><dd>2 · 1 · 3 · 0</dd><dt>PRINT</dt><dd>Use white stock</dd></dl>
+        </div>
+      </div>
+      <div class="ratio">
+        <p class="note"><b style="color:var(--ve-charcoal)">Balance.</b> Roughly: white/paper 50 · charcoal 20 · blue 20 · yellow 10. &nbsp; <b style="color:#C62828">Check CMYK and Pantone against a printed swatch</b> before a big run — these are starting points, not proofs. Match vinyl colours from the manufacturer's swatch book.</p>
+        <div class="bar"><div style="flex:50;background:var(--ve-paper);border:0.25mm solid var(--ve-rule)"></div><div style="flex:20;background:var(--ve-charcoal)"></div><div style="flex:20;background:var(--ve-blue)"></div><div style="flex:10;background:var(--ve-yellow)"></div></div>
+      </div>
+    </div>
+    <div class="corner"></div><div class="corner2"></div>
+    <div class="pn">04</div>
+  </section>
+
+  <!-- 5 TYPE -->
+  <section class="page">
+    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>TYPOGRAPHY</span></div>
+    <div class="m">
+      <div class="num">04</div>
+      <h2>TYPOGRAPHY</h2>
+      <p class="intro" style="max-width:160mm">Three free Google Fonts. Headlines are always uppercase Bebas Neue — the look of signwriting. Everything else is Barlow.</p>
+      <div class="types">
+        <div class="spec">
+          <div class="big display">MAKE THEM<br><span class="c-blue">SELL.</span></div>
+          <div class="face">BEBAS NEUE</div>
+          <p class="note">Headlines, prices, labels and buttons. Uppercase only. Tight leading (0.9), tracked out +160 for small labels.</p>
+          <div class="alpha display" style="font-size:14pt;letter-spacing:.04em">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 £&amp;</div>
+        </div>
+        <div class="spec">
+          <div class="big" style="font-family:var(--ve-cond);font-weight:600;font-size:46pt;line-height:1">Aa <span style="font-weight:400">Aa</span></div>
+          <div class="face">BARLOW CONDENSED</div>
+          <p class="note">Subheads, body copy on print, contact details and tables. Regular 400, Medium 500, SemiBold 600.</p>
+          <p style="margin-top:3mm;font-size:10.5pt">Cut-vinyl signwriting for vans, shop windows and office glass. Designed and cut in our Ruislip workshop, fitted on your doorstep.</p>
+        </div>
+        <div class="spec">
+          <div class="big" style="font-family:var(--ve-body);font-weight:500;font-size:46pt;line-height:1">Aa</div>
+          <div class="face">BARLOW</div>
+          <p class="note">Long reading text: letters, terms, web paragraphs. Regular 400 with SemiBold 600 for emphasis.</p>
+          <p style="margin-top:3mm;font:400 9.5pt/1.55 var(--ve-body)">We specialise in cut-vinyl signwriting — sharp, legible signage that looks the part and gets you noticed.</p>
+        </div>
+      </div>
+      <div class="scale">
+        <table>
+          <thead><tr><th style="width:52mm">ROLE</th><th style="width:62mm">FONT</th><th style="width:50mm">PRINT SIZE</th><th>NOTES</th></tr></thead>
+          <tbody>
+            <tr><td><b>Headline</b></td><td>Bebas Neue</td><td>24–72 pt</td><td>Uppercase, leading 0.9. One key word in blue or highlighted yellow.</td></tr>
+            <tr><td><b>Eyebrow / label</b></td><td>Bebas Neue</td><td>8–12 pt</td><td>Tracked +160 to +180.</td></tr>
+            <tr><td><b>Body (print)</b></td><td>Barlow Condensed 500</td><td>9–11 pt</td><td>Leading 1.4–1.5. Charcoal, never pure black.</td></tr>
+            <tr><td><b>Long text</b></td><td>Barlow 400</td><td>9.5–10.5 pt</td><td>Letters, terms and conditions.</td></tr>
+            <tr><td><b>Smallest</b></td><td>Any</td><td>6 pt minimum</td><td>Nothing smaller, on any printed item.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="corner"></div><div class="corner2"></div>
+    <div class="pn">05</div>
+  </section>
+
+  <!-- 6 VOICE + CONTACT -->
+  <section class="page">
+    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>VOICE &amp; CONTACT</span></div>
+    <div class="m">
+      <div class="num">05</div>
+      <h2>HOW WE SOUND</h2>
+      <div class="quotes">
+        <blockquote>YOUR VAN, YOUR WINDOW, YOUR DOOR.<br><span>MAKE THEM SELL.</span></blockquote>
+        <blockquote>MOBILE SIGNWRITING, <span>DONE PROPERLY.</span></blockquote>
+        <blockquote>PLAIN VANS AND BLANK WINDOWS <span>DON'T GET CALLS.</span></blockquote>
+        <blockquote>WE BRING THE <span>WORKSHOP TO YOU.</span></blockquote>
+      </div>
+      <div class="dodont">
+        <div class="do"><h3>DO</h3><ul>
+          <li>Short sentences. Say it once.</li>
+          <li>Plain UK English — “van”, “shop window”, “fitted”.</li>
+          <li>Talk about the customer's result: calls, trust, looking the part.</li>
+          <li>Give real prices and timings when we have them.</li>
+          <li>Mention it's mobile: we fit at your address.</li>
+        </ul></div>
+        <div class="dn"><h3>DON'T</h3><ul>
+          <li>Jargon or buzzwords (“solutions”, “synergy”).</li>
+          <li>Exclamation marks and ALL-CAPS shouting in body text.</li>
+          <li>Promise wraps — we do cut-vinyl signwriting, not full or half wraps.</li>
+          <li>Hide the price behind “call for a quote”.</li>
+          <li>Over-claim. Keep it honest.</li>
+        </ul></div>
+      </div>
+      <div class="cblock">
+        <h3>CONTACT BLOCK</h3>
+        <ul class="contact">
+          <li><b>T</b>07348 580 359</li>
+          <li><b>E</b>support@vectoredge.co.uk</li>
+          <li><b>W</b>vectoredge.co.uk</li>
+          <li><b>IG</b>@vectoredge.co.uk</li>
+          <li><b>WA</b>wa.me/447348580359</li>
+          <li><b>A</b>Ruislip, West London · HA4</li>
+        </ul>
+        <p class="svc">Mon–Fri 9–5:30 · Sat 9–1<br>Vans · Shop windows · Office glass · Signs · Stickers &amp; labels · Workwear<br>Designed, cut and fitted in-house.</p>
+      </div>
+    </div>
+    <div class="corner"></div><div class="corner2"></div>
+    <div class="pn">06</div>
+  </section>
+</body>
+</html>

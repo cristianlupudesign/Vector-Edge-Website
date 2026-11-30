@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vinyl aftercare card — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="111mm 154mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A6 105 x 148 mm trim + 3 mm bleed = 111 x 154 mm. Double-sided. */
+  .page { width: 111mm; height: 154mm; }
+
+  /* FRONT */
+  .front { background: var(--ve-blue); color: var(--ve-white); }
+  .front .logo { position: absolute; left: 11mm; top: 12mm; width: 44mm; }
+  .front .eyebrow { position: absolute; left: 11mm; top: 52mm; font-size: 9pt; color: var(--ve-yellow); }
+  .front h1 { position: absolute; left: 11mm; top: 58mm; font-family: var(--ve-display); font-weight: 400; font-size: 50pt; line-height: 0.86; letter-spacing: 0.005em; }
+  .front h1 span { color: var(--ve-yellow); }
+  .front .sub { position: absolute; left: 11mm; right: 14mm; top: 104mm; font: 500 10.5pt/1.4 var(--ve-cond); }
+  .front .shard { position: absolute; left: 0; right: 0; bottom: 0; height: 18mm; background: var(--ve-yellow); transform: none;
+                  clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%); }
+  .front .tag { position: absolute; right: 11mm; bottom: 8mm; font: 400 12pt/1 var(--ve-display); letter-spacing: 0.08em; color: var(--ve-charcoal); }
+
+  /* BACK */
+  .back { background: var(--ve-white); }
+  .back h2 { position: absolute; left: 10mm; top: 10mm; font-family: var(--ve-display); font-weight: 400; font-size: 20pt; line-height: 0.95; }
+  .back h2 span { color: var(--ve-blue); }
+  .back ol { position: absolute; left: 10mm; right: 10mm; top: 21mm; list-style: none; counter-reset: s; }
+  .back ol li { counter-increment: s; display: grid; grid-template-columns: 8mm 1fr; column-gap: 2mm; padding: 2.6mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
+  .back ol li::before { content: counter(s, decimal-leading-zero); font: 400 13pt/1 var(--ve-display); color: var(--ve-blue); padding-top: 0.4mm; }
+  .back ol li strong { display: block; font: 400 10pt/1.05 var(--ve-display); letter-spacing: 0.06em; }
+  .back ol li p { font: 500 8.2pt/1.35 var(--ve-cond); color: var(--ve-muted); margin-top: 0.4mm; }
+  .back .rated { position: absolute; left: 10mm; right: 10mm; bottom: 28mm; background: var(--ve-yellow); padding: 2mm 3mm;
+                 font: 400 10pt/1.1 var(--ve-display); letter-spacing: 0.08em; }
+  .back .rated span { font-family: var(--ve-cond); font-weight: 500; letter-spacing: 0; font-size: 7.6pt; display: block; margin-top: 0.4mm; }
+  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 24mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .foot .contact { position: absolute; left: 10mm; top: 4.6mm; font-size: 7.8pt; line-height: 1.5; }
+  .back .foot .contact b { color: var(--ve-yellow); font-size: 6.8pt; min-width: 5mm; }
+  .back .foot .qrbox { position: absolute; right: 10mm; top: 3.6mm; width: 15mm; padding: 1.3mm; background: var(--ve-white); }
+  .back .foot .qrbox img { width: 100%; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Vinyl aftercare card · A6 105 × 148 mm + 3 mm bleed · front / back</div>
+
+  <section class="page front">
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="eyebrow">AFTERCARE</div>
+    <h1>CARING FOR<br>YOUR <span>VINYL</span></h1>
+    <p class="sub">Your new graphics are made to last. A few simple habits keep them sharp for years.</p>
+    <div class="shard"></div>
+    <div class="tag">MAKE THEM SELL.</div>
+  </section>
+
+  <section class="page back">
+    <h2>FIVE <span>SIMPLE RULES</span></h2>
+    <ol>
+      <li><span><strong>GIVE IT TIME TO BED IN</strong><p>Hold off washing for the first week while the adhesive fully bonds.</p></span></li>
+      <li><span><strong>WASH BY HAND, GENTLY</strong><p>Soft sponge or microfibre, mild car shampoo and clean water. Rinse well.</p></span></li>
+      <li><span><strong>KEEP JET WASHES OFF THE EDGES</strong><p>Stay well back, keep the spray moving and never aim it at the edge of a letter.</p></span></li>
+      <li><span><strong>NO HARSH CHEMICALS</strong><p>Avoid solvents, polishing compounds, waxes with cutting agents and abrasive brushes on the vinyl.</p></span></li>
+      <li><span><strong>NO SCRAPERS ON THE LETTERS</strong><p>Clear ice and dirt around the graphics, not across them. Spot an edge lifting? Call us early.</p></span></li>
+    </ol>
+    <div class="rated">RATED 5–7 YEARS OUTDOORS<span>Laminated against fuel, jet washes and UK weather.</span></div>
+    <div class="foot">
+      <ul class="contact">
+        <li><b>T</b>07348 580 359</li>
+        <li><b>E</b>support@vectoredge.co.uk</li>
+        <li><b>W</b>vectoredge.co.uk</li>
+      </ul>
+      <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
+    </div>
+  </section>
+</body>
+</html>
