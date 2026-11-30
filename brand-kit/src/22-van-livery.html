@@ -168,9 +168,11 @@ function sideLivery(dir, tag) {
   s += `<g data-spec="${tag}-shard">${poly([[20, 157], [206, 157], [217.8, 166], [20, 166]], YL)}</g>`;
   s += `<g data-spec="${tag}-slab">${poly([[20, 146], [152, 146], [178, 166], [20, 166]], BL)}</g>`;
   s += img('../assets/logo-full.svg', lx, 42, 150, 150 * LR, `${tag}-logo`);
-  s += txt('SIGNWRITING FOR VANS <tspan fill="' + BL + '">·</tspan> SHOP WINDOWS <tspan fill="' + BL + '">·</tspan> OFFICE GLASS', X(40), 106, { s: 10.4, a, ls: 0.9, id: `${tag}-strap` });
+  s += txt('SIGNWRITING FOR VANS <tspan fill="' + BL + '">·</tspan> SHOP WINDOWS <tspan fill="' + BL + '">·</tspan> OFFICE GLASS', X(40), 106, { s: dir === 1 ? 10.4 : 9.2, a, ls: dir === 1 ? 0.9 : 0.6, id: `${tag}-strap` });
   s += txt('07348 580 359', X(40), 138, { s: 26, a, ls: 0.4, id: `${tag}-phone` });
-  s += txt('vectoredge.co.uk', X(dir === 1 ? 192 : 192), 137, { f: 'Barlow Condensed', w: 600, s: 12.5, c: BL, a, id: `${tag}-web` });
+  // Nearside: the web address sits wholly on the sliding door so no lettering crosses the door shut line.
+  if (dir === 1) s += txt('vectoredge.co.uk', X(192), 137, { f: 'Barlow Condensed', w: 600, s: 12.5, c: BL, a, id: `${tag}-web` });
+  else s += txt('vectoredge.co.uk', 281, 137, { f: 'Barlow Condensed', w: 600, s: 12.5, c: BL, a: 'middle', id: `${tag}-web` });
   // cab door: mark + web
   const cx = dir === 1 ? 356 : 560 - 356 - 22;
   s += img('../assets/logo-mark.svg', cx, 143, 22, 22 * MR, `${tag}-cabmark`);

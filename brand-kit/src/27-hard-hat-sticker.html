@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Hard hat sticker &amp; fleet number — Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="3.125">
+<meta name="ve:transparent" content="1">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* 300 dpi transparent PNGs at actual size. */
+  .page { background: transparent; }
+
+  /* Hard hat: 60 x 25 mm die-cut, printed on conformable white vinyl + laminate, 3 mm corner radius */
+  .hat { width: 60mm; height: 25mm; }
+  .hat .s { position: absolute; inset: 0; border-radius: 3mm; background: var(--ve-charcoal); overflow: hidden; }
+  .hat img { position: absolute; left: 4mm; top: 4.2mm; width: 38mm; }
+  .hat .slab { position: absolute; right: 0; top: 0; bottom: 0; width: 15mm; background: var(--ve-blue); clip-path: polygon(6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .hat .shard { position: absolute; right: 9mm; top: 0; bottom: 0; width: 9mm; background: var(--ve-yellow); clip-path: polygon(6mm 0, 9mm 0, 3mm 100%, 0 100%); transform: none; }
+  .hat .tx { position: absolute; left: 4.4mm; bottom: 2.4mm; font-family: var(--ve-display); font-size: 6.4pt; letter-spacing: 0.2em; color: var(--ve-yellow); line-height: 1; }
+
+  /* Fleet number: 120 mm wide cut vinyl */
+  .fleet { width: 120mm; height: 42mm; }
+  .fleet img { position: absolute; left: 0; top: 6mm; width: 34mm; }
+  .fleet .n { position: absolute; left: 39mm; top: 0; font-family: var(--ve-display); font-size: 137pt; line-height: 0.86; letter-spacing: 0.01em; color: var(--ve-charcoal); white-space: nowrap; }
+  .fleet .n span { color: var(--ve-blue); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Hard hat sticker 60 × 25 mm · fleet number 120 mm wide · 300 dpi transparent PNG</div>
+  <section class="page hat" data-name="hard-hat">
+    <div class="s"><img src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><div class="tx">SITE TEAM</div><div class="shard"></div><div class="slab"></div></div>
+  </section>
+  <section class="page fleet" data-name="vehicle-fleet-number">
+    <img src="../assets/logo-mark.svg" alt=""><div class="n"><span>VE</span> 01</div>
+  </section>
+</body>
+</html>

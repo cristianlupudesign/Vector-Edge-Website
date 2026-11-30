@@ -1,0 +1,137 @@
+[
+  {
+    "src": "20-workwear-mockups.html",
+    "title": "Workwear spec sheets",
+    "group": "Uniforms & workwear",
+    "size": "A4 landscape · 5 pages",
+    "outputs": [
+      "print/20-workwear-mockups.pdf"
+    ],
+    "previews": [
+      "previews/20-workwear-mockups-1.png",
+      "previews/20-workwear-mockups-2.png",
+      "previews/20-workwear-mockups-3.png",
+      "previews/20-workwear-mockups-4.png",
+      "previews/20-workwear-mockups-5.png"
+    ],
+    "notes": "One sheet per garment (T-shirt, polo, hoodie/sweatshirt, hi-vis vest, cap & beanie) with recommended colours, placement dimensions and the artwork file to use. Left chest 90 mm wide, 180 mm below the high point of the shoulder; full back 280 mm wide, 80 mm below the collar (60 mm below the hood on hoodies); cap front 60 mm. Hand these to whoever presses the garments."
+  },
+  {
+    "src": "21-workwear-artwork.html",
+    "title": "Workwear DTF print files",
+    "group": "Uniforms & workwear",
+    "size": "Actual size · 300 dpi transparent PNG",
+    "outputs": [
+      "artwork/21-workwear-artwork-back-dark.png",
+      "artwork/21-workwear-artwork-back-light.png",
+      "artwork/21-workwear-artwork-cap-front.png",
+      "artwork/21-workwear-artwork-hivis-back.png",
+      "artwork/21-workwear-artwork-left-chest-dark.png",
+      "artwork/21-workwear-artwork-left-chest-light.png"
+    ],
+    "previews": [
+      "previews/21-workwear-artwork-1.png",
+      "previews/21-workwear-artwork-2.png",
+      "previews/21-workwear-artwork-3.png",
+      "previews/21-workwear-artwork-4.png",
+      "previews/21-workwear-artwork-5.png",
+      "previews/21-workwear-artwork-6.png"
+    ],
+    "notes": "DTF-ready transfers: left chest 90 mm (light and dark garments), full back 280 mm (light and dark), hi-vis back 250 mm (mono charcoal), cap front 60 mm. Use the -dark files on charcoal, black and navy; the -light files on white and grey. Print at 100% — the PNGs carry 300 dpi pixel dimensions."
+  },
+  {
+    "src": "22-van-livery.html",
+    "title": "Van livery",
+    "group": "Vehicles",
+    "size": "A3 landscape · 3 pages",
+    "outputs": [
+      "print/22-van-livery.pdf"
+    ],
+    "previews": [
+      "previews/22-van-livery-1.png",
+      "previews/22-van-livery-2.png",
+      "previews/22-van-livery-3.png"
+    ],
+    "notes": "Cut-vinyl livery for Vector Edge's own van (not a wrap): both sides (nearside laid out separately so nothing reads mirrored), rear doors with QR panel, front sunstrip and bonnet mark, plus a vinyl cutting spec with sizes. Drawn on a generic MWB high-roof van (≈ 5.4 × 2.5 m). Measure the real van and scale before cutting; keep the sunstrip out of the wiper-swept area."
+  },
+  {
+    "src": "23-magnetic-door-sign.html",
+    "title": "Magnetic door sign",
+    "group": "Vehicles",
+    "size": "600 × 300 mm + 3 mm bleed",
+    "outputs": [
+      "print/23-magnetic-door-sign.pdf"
+    ],
+    "previews": [
+      "previews/23-magnetic-door-sign-1.png"
+    ],
+    "notes": "Print 2 from the same file — one for each cab door; the layout reads correctly on either side. 0.85 mm white magnetic sheet, 10 mm radius corners. Remove before washing and at speed on motorways in high wind; store flat."
+  },
+  {
+    "src": "24-a-board.html",
+    "title": "A-board poster",
+    "group": "Signage",
+    "size": "A1 portrait (594 × 841 mm) + 3 mm bleed",
+    "outputs": [
+      "print/24-a-board.pdf"
+    ],
+    "previews": [
+      "previews/24-a-board-1.png"
+    ],
+    "notes": "Pavement A-frame insert: headline, services, phone and QR (links to vectoredge.co.uk). Content is kept 25 mm in from the trim because A-board frames cover the edge. Print on 1 mm PVC or poster paper behind a clear cover."
+  },
+  {
+    "src": "25-site-board.html",
+    "title": "Site board",
+    "group": "Signage",
+    "size": "1220 × 610 mm + 3 mm bleed",
+    "outputs": [
+      "print/25-site-board.pdf"
+    ],
+    "previews": [
+      "previews/25-site-board-1.png"
+    ],
+    "notes": "“Signage by Vector Edge” board to put up at jobs in progress. Phone cap height ≈ 105 mm, readable from 10 m+. 4 mm Correx for short jobs, 3 mm Dibond for long-term sites. Keep fixings 40 mm in from the edges."
+  },
+  {
+    "src": "26-window-vinyl.html",
+    "title": "Window & glass vinyl",
+    "group": "Signage",
+    "size": "A3 landscape · shopfront at 1:10",
+    "outputs": [
+      "print/26-window-vinyl.pdf"
+    ],
+    "previews": [
+      "previews/26-window-vinyl-1.png"
+    ],
+    "notes": "Shopfront elevation at 1:10 showing (A) 500 × 400 mm opening-hours panel, (B) 1400 × 500 mm logo + services strip, (C) glass-door manifestation bands at 850–1000 and 1400–1600 mm from the floor. If fitting to the inside face of the glass, cut the graphics mirrored."
+  },
+  {
+    "src": "27-hard-hat-sticker.html",
+    "title": "Hard hat sticker & fleet number",
+    "group": "Uniforms & workwear",
+    "size": "60 × 25 mm · 120 mm wide · 300 dpi transparent PNG",
+    "outputs": [
+      "artwork/27-hard-hat-sticker-hard-hat.png",
+      "artwork/27-hard-hat-sticker-vehicle-fleet-number.png"
+    ],
+    "previews": [
+      "previews/27-hard-hat-sticker-1.png",
+      "previews/27-hard-hat-sticker-2.png"
+    ],
+    "notes": "Hard hat sticker: print on conformable white vinyl with laminate, die-cut with 3 mm corners. Fleet number “VE 01” for the van/kit: cut vinyl in blue + charcoal, change the number per vehicle."
+  },
+  {
+    "src": "28-opening-hours-vinyl.html",
+    "title": "Opening hours window panel",
+    "group": "Signage",
+    "size": "Actual size 500 × 400 mm",
+    "outputs": [
+      "print/28-opening-hours-vinyl.pdf"
+    ],
+    "previews": [
+      "previews/28-opening-hours-vinyl-1.png"
+    ],
+    "notes": "Single-colour white cut vinyl. The charcoal background is a preview of the glass only — it is one separate rectangle, so hide or delete it in the cutting software and cut the white. Minimum stroke ≈ 3 mm, so it weeds cleanly."
+  }
+]

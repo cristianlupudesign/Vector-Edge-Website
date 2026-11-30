@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Window &amp; glass vinyl — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="420mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A3 landscape. The shopfront elevation is drawn at exactly 1:10 (SVG units = real mm, SVG width = real width / 10). */
+  .page { width: 420mm; height: 297mm; background: var(--ve-white); }
+  .hd { position: absolute; left: 14mm; right: 14mm; top: 12mm; height: 26mm; border-bottom: 0.3mm solid var(--ve-rule); }
+  .hd .eyebrow { font-size: 10pt; color: var(--ve-blue); }
+  .hd h1 { font-family: var(--ve-display); font-weight: 400; font-size: 38pt; line-height: 0.95; margin-top: 1mm; }
+  .hd .logo { position: absolute; right: 0; top: 2mm; width: 56mm; }
+  .corner { position: absolute; right: -2mm; top: 0; width: 96mm; height: 7mm; background: var(--ve-yellow); clip-path: polygon(9mm 0, 100% 0, 100% 100%, 0 100%); }
+  .corner2 { position: absolute; right: -2mm; top: 0; width: 46mm; height: 7mm; background: var(--ve-blue); clip-path: polygon(9mm 0, 100% 0, 100% 100%, 0 100%); }
+  .ft { position: absolute; left: 14mm; right: 14mm; bottom: 9mm; padding-top: 2.4mm; border-top: 0.3mm solid var(--ve-rule);
+        display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 500; font-size: 9pt; color: var(--ve-muted); }
+  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; color: var(--ve-charcoal); }
+  svg.elev { position: absolute; left: 14mm; top: 44mm; width: 292mm; height: 228mm; }
+  .scale { position: absolute; left: 14mm; top: 40.5mm; font-family: var(--ve-cond); font-size: 8.5pt; color: var(--ve-muted); }
+
+  .notes { position: absolute; left: 314mm; right: 14mm; top: 44mm; font-size: 9.6pt; line-height: 1.36; }
+  .notes .item { margin-bottom: 5mm; padding-left: 9mm; position: relative; }
+  .notes .tag { position: absolute; left: 0; top: 0; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--ve-yellow); color: var(--ve-charcoal);
+                font-family: var(--ve-display); font-size: 11pt; line-height: 6.6mm; text-align: center; }
+  .notes h2 { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; letter-spacing: 0.1em; line-height: 1.05; color: var(--ve-charcoal); }
+  .notes .dim { font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.08em; color: var(--ve-blue); margin: 0.4mm 0 0.8mm; }
+  .notes .tip { border-top: 0.3mm solid var(--ve-rule); padding-top: 3mm; color: var(--ve-muted); }
+</style>
+</head>
+<body>
+<div class="screen-label">Window &amp; glass vinyl · A3 landscape · shopfront at 1:10</div>
+<section class="page">
+  <div class="corner"></div><div class="corner2"></div>
+  <header class="hd">
+    <div class="eyebrow">Premises · Shop window &amp; glass door · Cut vinyl</div>
+    <h1>Workshop window graphics</h1>
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+  </header>
+  <div class="scale">Elevation from outside · scale 1:10 at A3 · all sizes in mm</div>
+
+  <svg class="elev" viewBox="0 -40 2920 2280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2F3B46"/><stop offset="1" stop-color="#4A5865"/>
+      </linearGradient>
+      <clipPath id="g1"><rect x="60" y="60" width="1580" height="1680"/></clipPath>
+      <clipPath id="g2"><rect x="1760" y="120" width="820" height="2020"/></clipPath>
+    </defs>
+
+    <!-- frame + stallriser -->
+    <rect x="0" y="0" width="2640" height="2200" fill="#2B2B2B"/>
+    <rect x="60" y="60" width="1580" height="1680" fill="url(#glass)"/>
+    <rect x="0" y="1800" width="1700" height="400" fill="#3A3A3A"/>
+    <rect x="1760" y="120" width="820" height="2020" fill="url(#glass)"/>
+    <g clip-path="url(#g1)" fill="#FFFFFF" opacity=".06"><polygon points="200,60 520,60 60,700 60,250"/><polygon points="900,60 1000,60 60,1360 60,1220"/></g>
+    <g clip-path="url(#g2)" fill="#FFFFFF" opacity=".06"><polygon points="1900,120 2100,120 1760,620 1760,330"/></g>
+    <rect x="2540" y="900" width="16" height="260" rx="8" fill="#9A9EA2"/>
+    <line x1="-40" y1="2200" x2="2920" y2="2200" stroke="#2B2B2B" stroke-width="8"/>
+
+    <!-- (b) logo + services strip -->
+    <image href="../assets/logo-full-on-dark.svg" x="400" y="130" width="900" height="292.7"/>
+    <text x="850" y="530" fill="#FFFFFF" font-family="Bebas Neue" font-size="82" text-anchor="middle" letter-spacing="7">VANS · SHOP WINDOWS · OFFICE GLASS</text>
+    <text x="850" y="625" fill="#FFFFFF" font-family="Bebas Neue" font-size="82" text-anchor="middle" letter-spacing="7">SIGNS · STICKERS · WORKWEAR</text>
+    <g stroke="#E5E521" stroke-width="5" fill="none"><line x1="150" y1="90" x2="1550" y2="90"/><line x1="150" y1="72" x2="150" y2="108"/><line x1="1550" y1="72" x2="1550" y2="108"/></g>
+    <text x="850" y="80" fill="#E5E521" font-family="Barlow Condensed" font-weight="700" font-size="46" text-anchor="middle" dy="-6">1400</text>
+
+    <!-- (a) opening hours panel 500 x 400 -->
+    <g transform="translate(1080,1000)">
+      <rect width="500" height="400" fill="none" stroke="#E5E521" stroke-width="4" stroke-dasharray="14 10"/>
+      <image href="../assets/logo-full-mono-white.svg" x="40" y="34" width="250" height="81.3"/>
+      <text x="40" y="172" fill="#FFF" font-family="Bebas Neue" font-size="50" letter-spacing="5">OPENING HOURS</text>
+      <line x1="40" y1="190" x2="460" y2="190" stroke="#FFF" stroke-width="3"/>
+      <text x="40" y="244" fill="#FFF" font-family="Bebas Neue" font-size="44">MON – FRI</text><text x="460" y="244" fill="#FFF" font-family="Bebas Neue" font-size="44" text-anchor="end">9:00 – 5:30</text>
+      <text x="40" y="298" fill="#FFF" font-family="Bebas Neue" font-size="44">SAT</text><text x="460" y="298" fill="#FFF" font-family="Bebas Neue" font-size="44" text-anchor="end">9:00 – 1:00</text>
+      <line x1="40" y1="318" x2="460" y2="318" stroke="#FFF" stroke-width="3"/>
+      <text x="40" y="362" fill="#FFF" font-family="Barlow Condensed" font-weight="600" font-size="30">We come to you · 07348 580 359</text>
+    </g>
+    <text x="1330" y="1450" fill="#E5E521" font-family="Barlow Condensed" font-weight="700" font-size="46" text-anchor="middle">500 × 400</text>
+
+    <!-- (c) door manifestation bands: 850–1000 and 1400–1600 above floor -->
+    <g clip-path="url(#g2)">
+      <rect x="1760" y="600" width="820" height="200" fill="#FFFFFF" opacity=".55"/>
+      <rect x="1760" y="1200" width="820" height="150" fill="#FFFFFF" opacity=".55"/>
+      <image href="../assets/logo-mark-mono-black.svg" x="1790" y="651" width="115" height="98" opacity=".35"/><image href="../assets/logo-mark-mono-black.svg" x="1995" y="651" width="115" height="98" opacity=".35"/><image href="../assets/logo-mark-mono-black.svg" x="2200" y="651" width="115" height="98" opacity=".35"/><image href="../assets/logo-mark-mono-black.svg" x="2405" y="651" width="115" height="98" opacity=".35"/>
+      <text x="2170" y="1300" fill="#2B2B2B" font-family="Bebas Neue" font-size="64" text-anchor="middle" letter-spacing="18" opacity=".55">VECTOR EDGE</text>
+    </g>
+    <text x="2170" y="1900" fill="#FFFFFF" font-family="Barlow Condensed" font-weight="600" font-size="58" text-anchor="middle">vectoredge.co.uk</text>
+    <text x="2170" y="1966" fill="#E5E521" font-family="Bebas Neue" font-size="58" text-anchor="middle" letter-spacing="4">07348 580 359</text>
+
+    <!-- floor-height ruler for manifestation -->
+    <g font-family="Barlow Condensed" font-weight="700" font-size="44" fill="#0057FF">
+      <line x1="2700" y1="2200" x2="2700" y2="560" stroke="#0057FF" stroke-width="5"/>
+      <g stroke="#0057FF" stroke-width="5">
+        <line x1="2680" y1="1350" x2="2720" y2="1350"/><line x1="2680" y1="1200" x2="2720" y2="1200"/>
+        <line x1="2680" y1="800" x2="2720" y2="800"/><line x1="2680" y1="600" x2="2720" y2="600"/>
+        <line x1="2680" y1="2200" x2="2720" y2="2200"/>
+        <line x1="2580" y1="1350" x2="2680" y2="1350" stroke-dasharray="10 8"/><line x1="2580" y1="1200" x2="2680" y2="1200" stroke-dasharray="10 8"/>
+        <line x1="2580" y1="800" x2="2680" y2="800" stroke-dasharray="10 8"/><line x1="2580" y1="600" x2="2680" y2="600" stroke-dasharray="10 8"/>
+      </g>
+      <text x="2735" y="1365">850</text><text x="2735" y="1215">1000</text>
+      <text x="2735" y="815">1400</text><text x="2735" y="615">1600</text>
+      <text x="2735" y="2190">0</text>
+      <text x="2735" y="540" font-size="34">FROM FLOOR</text>
+    </g>
+
+    <!-- letter tags -->
+    <g font-family="Bebas Neue" font-size="64" text-anchor="middle">
+      <circle cx="1080" cy="1000" r="46" fill="#E5E521"/><text x="1080" y="1022" fill="#2B2B2B">A</text>
+      <circle cx="400" cy="130" r="46" fill="#E5E521"/><text x="400" y="152" fill="#2B2B2B">B</text>
+      <circle cx="1760" cy="600" r="46" fill="#E5E521"/><text x="1760" y="622" fill="#2B2B2B">C</text>
+    </g>
+    <text x="850" y="1790" fill="#FFFFFF" opacity=".45" font-family="Barlow Condensed" font-weight="600" font-size="40" text-anchor="middle">SHOP WINDOW · 1580 × 1680 GLASS</text>
+    <text x="2170" y="2120" fill="#FFFFFF" opacity=".45" font-family="Barlow Condensed" font-weight="600" font-size="40" text-anchor="middle">GLASS DOOR · 820 × 2020</text>
+  </svg>
+
+  <div class="notes">
+    <div class="item"><span class="tag">A</span><h2>Opening hours panel</h2><div class="dim">500 × 400 mm · white</div>
+      Single-colour white cut vinyl at eye level beside the door. Actual-size artwork: <b>28-opening-hours-vinyl.pdf</b>.</div>
+    <div class="item"><span class="tag">B</span><h2>Logo &amp; services strip</h2><div class="dim">1400 × 500 mm · blue / yellow / white</div>
+      Full-colour logo with the white wordmark so it reads against a dark shop interior. Services in white Bebas Neue, 60 mm cap height.</div>
+    <div class="item"><span class="tag">C</span><h2>Glass door manifestation</h2><div class="dim">Bands at 850–1000 &amp; 1400–1600 mm</div>
+      Frosted etch-effect vinyl with a repeat of the mark on the upper band and the name on the lower band. Heights follow the Building Regulations guidance for glazed doors.</div>
+    <div class="tip">Fitting to the inside face of the glass? Graphics are cut mirrored (reverse-reading) so they read correctly from the street. Measure every pane before cutting — sizes here are for a typical single-door shopfront.</div>
+  </div>
+  <footer class="ft"><span><b>VECTOR EDGE</b> &nbsp;Shop windows · Office glass · Frosted decals</span><span>07348 580 359 · vectoredge.co.uk</span></footer>
+</section>
+</body>
+</html>
