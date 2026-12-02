@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Packing slip — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="210mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 packing slip, no bleed: prints on an office printer. Keep everything 10 mm+ from the edge. */
+  .page { width: 210mm; height: 297mm; background: var(--ve-white); }
+  .in { position: absolute; left: 16mm; right: 16mm; top: 14mm; bottom: 14mm; }
+  .hd { display: flex; justify-content: space-between; align-items: flex-start; }
+  .hd .logo { width: 56mm; }
+  .hd h1 { font-family: var(--ve-display); font-weight: 400; font-size: 34pt; line-height: 0.9; text-align: right; }
+  .hd h1 small { display: block; font-size: 10pt; letter-spacing: 0.18em; color: var(--ve-blue); }
+  .hd .bar { width: 46mm; height: 2.2mm; background: var(--ve-yellow); margin: 2mm 0 0 auto; }
+
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 9mm; padding: 4mm 0; border-top: 0.4mm solid var(--ve-charcoal); border-bottom: 0.25mm solid var(--ve-rule); }
+  .k { font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.16em; color: var(--ve-blue); display: block; margin-bottom: 1.4mm; }
+  .wl { display: block; border-bottom: 0.25mm solid var(--ve-rule); height: 6.4mm; }
+
+  .addr { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 7mm; }
+  .addr .box { border-left: 1.2mm solid var(--ve-yellow); padding-left: 4mm; font-family: var(--ve-cond); font-size: 10pt; line-height: 1.4; }
+  .addr .box.cust { border-left-color: var(--ve-blue); }
+  .ph { color: #9a9a92; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 9mm; font-family: var(--ve-cond); font-size: 10pt; }
+  th { font-family: var(--ve-display); font-weight: 400; font-size: 10pt; letter-spacing: 0.14em; text-align: left; padding: 2.4mm 3mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  th.q, td.q { width: 22mm; text-align: center; }
+  th.n, td.n { width: 62mm; }
+  td { height: 10mm; border-bottom: 0.25mm solid var(--ve-rule); padding: 0 3mm; }
+  tr:nth-child(even) td { background: var(--ve-paper); }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6mm; margin-top: 8mm; }
+  .chk { border: 0.35mm solid var(--ve-charcoal); padding: 3mm 4mm; height: 22mm; position: relative; }
+  .chk .k { color: var(--ve-charcoal); }
+  .chk .sm { position: absolute; left: 4mm; bottom: 3mm; font-family: var(--ve-cond); font-weight: 600; font-size: 8pt; color: var(--ve-muted); }
+  .chk.notes { border-style: dashed; }
+  .tick { display: flex; gap: 3mm; font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; margin-top: 1mm; }
+  .tick i { display: inline-block; width: 3.6mm; height: 3.6mm; border: 0.35mm solid var(--ve-charcoal); vertical-align: -0.6mm; margin-right: 1.2mm; }
+
+  .ft { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ft .q { font-family: var(--ve-cond); font-weight: 600; font-size: 10.5pt; padding: 4mm 0; border-top: 0.4mm solid var(--ve-charcoal); }
+  .ft .q b { font-family: var(--ve-display); font-weight: 400; font-size: 12pt; letter-spacing: 0.04em; color: var(--ve-blue); }
+  .ft .q b.em { font-family: var(--ve-cond); font-weight: 700; font-size: 10.5pt; letter-spacing: 0; }
+  .ft .line { display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 600; font-size: 8.5pt; color: var(--ve-muted); letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Packing slip · A4 · no bleed (office printer)</div>
+  <section class="page">
+    <div class="in">
+      <div class="hd">
+        <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+        <div><h1><small>ORDER</small>PACKING SLIP</h1><div class="bar"></div></div>
+      </div>
+
+      <div class="meta">
+        <div><span class="k">ORDER NO.</span><span class="wl"></span></div>
+        <div><span class="k">ORDER DATE</span><span class="wl"></span></div>
+        <div><span class="k">DISPATCHED</span><span class="wl"></span></div>
+      </div>
+
+      <div class="addr">
+        <div class="box"><span class="k">FROM</span>Vector Edge<br><span class="ph">[Return address]</span><br>Ruislip, West London HA4</div>
+        <div class="box cust"><span class="k">CUSTOMER</span><span class="wl"></span><span class="wl"></span><span class="wl"></span></div>
+      </div>
+
+      <table>
+        <thead><tr><th>ITEM</th><th class="q">QTY</th><th class="n">NOTES</th></tr></thead>
+        <tbody>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+          <tr><td></td><td class="q"></td><td class="n"></td></tr>
+        </tbody>
+      </table>
+
+      <div class="checks">
+        <div class="chk"><span class="k">PACKED BY</span><span class="sm">Initials / date</span></div>
+        <div class="chk"><span class="k">CHECKED</span><span class="sm">Initials / date</span></div>
+        <div class="chk notes"><span class="k">IN THE BOX</span>
+          <div class="tick"><span><i></i>Instructions</span><span><i></i>Thank-you card</span></div>
+          <div class="tick" style="margin-top:2mm"><span><i></i>Aftercare leaflet</span></div>
+        </div>
+      </div>
+
+      <div class="ft">
+        <div class="q">Questions about your order? Call <b>07348 580 359</b> or email <b class="em">support@vectoredge.co.uk</b></div>
+        <div class="line"><span>VECTOR EDGE · Designed, cut and fitted in-house</span><span>vectoredge.co.uk · @vectoredge.co.uk</span></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

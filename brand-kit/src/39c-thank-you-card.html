@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Thank-you insert card — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="111mm 154mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A6 order insert: 105 x 148 mm trim + 3 mm bleed = 111 x 154 mm. Page 1 front, page 2 back. */
+  .page { width: 111mm; height: 154mm; }
+
+  .front { background: var(--ve-blue); color: var(--ve-white); }
+  .front .logo { position: absolute; left: 10mm; top: 11mm; width: 40mm; }
+  .front .eb { position: absolute; left: 10mm; top: 43mm; font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.18em; color: var(--ve-yellow); }
+  .front h1 { position: absolute; left: 10mm; right: 10mm; top: 49mm; font-family: var(--ve-display); font-weight: 400; font-size: 46pt; line-height: 0.86; }
+  .front h1 span { color: var(--ve-yellow); }
+  .front .msg { position: absolute; left: 10mm; right: 14mm; top: 89mm; font-family: var(--ve-cond); font-weight: 500; font-size: 10.5pt; line-height: 1.32; }
+  .front .sig { position: absolute; left: 10mm; top: 112mm; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.1em; }
+  .front .sig small { display: block; font-family: var(--ve-cond); font-weight: 600; font-size: 8pt; letter-spacing: 0.02em; color: rgba(255,255,255,0.8); }
+  .front .y { position: absolute; left: -1mm; bottom: -1mm; width: 78mm; height: 19mm; background: var(--ve-yellow); clip-path: polygon(0 0, 100% 0, calc(100% - 14.3mm) 100%, 0 100%); }
+  .front .c { position: absolute; right: -1mm; bottom: -1mm; width: 46mm; height: 19mm; background: var(--ve-charcoal); clip-path: polygon(14.3mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .y span { position: absolute; left: 11mm; top: 6.4mm; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.14em; color: var(--ve-charcoal); }
+
+  .back { background: var(--ve-white); }
+  .back .bar { position: absolute; left: 0; right: 0; top: 0; height: 9mm; background: var(--ve-charcoal); }
+  .back .bar i { position: absolute; right: -1mm; top: 0; width: 30mm; height: 9mm; background: var(--ve-yellow); clip-path: polygon(6.8mm 0, 100% 0, 100% 100%, 0 100%); }
+  .sec { position: absolute; left: 10mm; right: 10mm; }
+  .h { font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.06em; line-height: 1; margin-bottom: 1.6mm; }
+  .h b { font-weight: 400; color: var(--ve-blue); }
+  ol.st { list-style: none; counter-reset: s; font-family: var(--ve-cond); font-weight: 500; font-size: 8.6pt; line-height: 1.25; }
+  ol.st li { counter-increment: s; display: flex; gap: 2mm; margin-bottom: 1mm; }
+  ol.st li::before { content: counter(s); flex: none; width: 4mm; height: 4mm; margin-top: 0.1mm; background: var(--ve-charcoal); color: var(--ve-white); font-family: var(--ve-display); font-size: 7.6pt; line-height: 4.1mm; text-align: center; }
+  ul.care { list-style: none; font-family: var(--ve-cond); font-weight: 500; font-size: 8.6pt; line-height: 1.25; }
+  ul.care li { display: flex; gap: 2mm; margin-bottom: 0.8mm; }
+  ul.care li::before { content: ""; flex: none; width: 2.6mm; height: 1.6mm; margin-top: 1.3mm; background: var(--ve-yellow); transform: skewX(-37deg); }
+  .tag { font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.25; }
+  .tag b { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; color: var(--ve-blue); letter-spacing: 0.02em; }
+  .rev { position: absolute; left: 0; right: 0; bottom: 0; height: 39mm; background: var(--ve-paper); border-top: 0.3mm solid var(--ve-rule); }
+  .rev .qrbox { position: absolute; left: 10mm; top: 5.5mm; width: 25mm; height: 25mm; background: var(--ve-white); padding: 1.8mm; border: 0.3mm solid var(--ve-rule); }
+  .rev .qrbox img { width: 100%; display: block; }
+  .rev .t { position: absolute; left: 39mm; top: 5.4mm; right: 10mm; font-family: var(--ve-display); font-size: 13pt; line-height: 0.95; }
+  .rev .t small { display: block; font-family: var(--ve-cond); font-weight: 500; font-size: 8pt; line-height: 1.25; margin-top: 1mm; }
+  .rev .ct { position: absolute; left: 39mm; right: 8mm; top: 21.6mm; font-family: var(--ve-cond); font-weight: 600; font-size: 7.8pt; line-height: 1.35; }
+  .rev .ct b { font-family: var(--ve-display); font-weight: 400; color: var(--ve-blue); letter-spacing: 0.08em; display: inline-block; width: 6mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Thank-you insert · A6 · 105 × 148 mm + 3 mm bleed · front / back</div>
+
+  <section class="page front">
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="eb">YOUR ORDER</div>
+    <h1>THANKS FOR<br><span>ORDERING.</span></h1>
+    <div class="msg">Everything in this pack was designed and cut in our Ruislip workshop. Have a look over it, then turn this card over for the quick version of how to fit it.</div>
+    <div class="sig">VECTOR EDGE<small>Mobile signwriting · West London</small></div>
+    <div class="y"><span>MAKE THEM SELL.</span></div><div class="c"></div>
+  </section>
+
+  <section class="page back">
+    <div class="bar"><i></i></div>
+    <div class="sec" style="top:15mm">
+      <div class="h"><b>01</b> &nbsp;FITTING IT</div>
+      <ol class="st">
+        <li>Read the instruction card in the pack before you start.</li>
+        <li>Clean the surface, then a final wipe with IPA. Let it dry.</li>
+        <li>Tape it in place, check it's level, then squeegee from the centre out.</li>
+        <li>Peel the application tape back slowly, flat against itself.</li>
+      </ol>
+    </div>
+    <div class="sec" style="top:49mm">
+      <div class="h"><b>02</b> &nbsp;LOOKING AFTER IT</div>
+      <ul class="care">
+        <li>Give it the first week before washing it.</li>
+        <li>Mild soapy water and a soft cloth. No scrapers over the vinyl.</li>
+        <li>Pressure washer: keep back and never aim at the edges.</li>
+      </ul>
+    </div>
+    <div class="sec" style="top:78mm">
+      <div class="tag">Show us where it went: tag <b>@vectoredge.co.uk</b></div>
+    </div>
+    <div class="rev">
+      <div class="qrbox"><img src="../assets/qr/leave-a-review.svg" alt="QR code to the Vector Edge review page"></div>
+      <div class="t">HAPPY WITH IT?<small>Scan to leave a quick review. It really helps.</small></div>
+      <div class="ct"><b>T</b>07348 580 359<br><b>E</b>support@vectoredge.co.uk<br><b>W</b>vectoredge.co.uk</div>
+    </div>
+  </section>
+</body>
+</html>

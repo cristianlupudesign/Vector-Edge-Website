@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Sticker pack bag topper — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="106mm 126mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Bag topper / header card: 100 x 120 mm flat + 3 mm bleed = 106 x 126 mm.
+     Folds in half to 100 x 60 mm over the top of a cello bag. Top half is the BACK and is printed
+     upside down so both sides read correctly once folded. Fold at 63 mm from the page top (60 mm + bleed).
+     Hang hole: 6 mm diameter, centred, 9 mm each side of the fold (punch through both layers). */
+  .page { width: 106mm; height: 126mm; background: var(--ve-white); }
+  .half { position: absolute; left: 0; right: 0; height: 63mm; overflow: hidden; }
+  .back { top: 0; transform: rotate(180deg); }
+  .front { top: 63mm; }
+
+  /* FRONT (reads upright) */
+  .front { background: var(--ve-charcoal); color: var(--ve-white); }
+  .front .logo { position: absolute; left: 9mm; top: 15mm; width: 36mm; }
+  .front .tag { position: absolute; right: 9mm; top: 15.4mm; font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.16em; color: var(--ve-yellow); text-align: right; line-height: 1; }
+  .front .tag small { display: block; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; letter-spacing: 0.06em; color: rgba(255,255,255,0.75); margin-top: 1mm; }
+  .front .name { position: absolute; left: 9mm; right: 9mm; top: 33mm; height: 12mm; background: var(--ve-white); color: var(--ve-charcoal); }
+  .front .name span { position: absolute; left: 2.4mm; top: 1.4mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.16em; color: var(--ve-muted); }
+  .front .shard { position: absolute; left: -1mm; bottom: -1mm; width: 66mm; height: 10mm; background: var(--ve-yellow); clip-path: polygon(0 0, 100% 0, calc(100% - 7.5mm) 100%, 0 100%); }
+  .front .slab { position: absolute; right: -1mm; bottom: -1mm; width: 45mm; height: 10mm; background: var(--ve-blue); clip-path: polygon(7.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .web { position: absolute; left: 9mm; bottom: 2.6mm; font-family: var(--ve-cond); font-weight: 700; font-size: 8pt; letter-spacing: 0.04em; color: var(--ve-charcoal); }
+
+  /* BACK (printed upside down) */
+  .back { background: var(--ve-white); }
+  .back .top { position: absolute; left: 0; right: 0; top: 0; height: 9mm; background: var(--ve-blue); }
+  .back .h { position: absolute; left: 9mm; top: 15mm; font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.06em; color: var(--ve-charcoal); }
+  .back ul { position: absolute; left: 9mm; right: 9mm; top: 22mm; list-style: none; font-family: var(--ve-cond); font-weight: 500; font-size: 8pt; line-height: 1.3; }
+  .back li { display: flex; gap: 2mm; }
+  .back li::before { content: ""; flex: none; width: 2.4mm; height: 1.5mm; margin-top: 1.2mm; background: var(--ve-yellow); transform: skewX(-37deg); }
+  .back .ct { position: absolute; left: 9mm; right: 9mm; bottom: 12mm; font-family: var(--ve-cond); font-weight: 700; font-size: 8pt; letter-spacing: 0.02em; border-top: 0.3mm solid var(--ve-rule); padding-top: 2mm; display: flex; justify-content: space-between; }
+  .back .mark { position: absolute; right: 9mm; top: 14mm; width: 9mm; }
+
+  /* Hang hole guides (die line, screen only) and fold line (screen only) */
+  .hole { position: absolute; left: 50%; width: 6mm; height: 6mm; margin-left: -3mm; border: 0.25mm solid #FF00FF; border-radius: 50%; }
+  .fold { position: absolute; left: 0; right: 0; top: 63mm; border-top: 0.25mm dashed #FF00FF; }
+  @media print { .hole, .fold { display: none; } }
+</style>
+</head>
+<body>
+  <div class="screen-label">Bag topper · 100 × 120 mm flat (folds to 100 × 60) + 3 mm bleed · magenta = fold and hang hole (not printed)</div>
+  <section class="page">
+    <div class="half back">
+      <div class="top"></div>
+      <img class="mark" src="../assets/logo-mark.svg" alt="">
+      <div class="h">HOW TO USE THEM</div>
+      <ul>
+        <li>Stick onto clean, dry, smooth surfaces.</li>
+        <li>Peel the backing slowly and press from the centre out.</li>
+        <li>Give them a day before they get wet.</li>
+      </ul>
+      <div class="ct"><span>07348 580 359</span><span>@vectoredge.co.uk</span></div>
+    </div>
+    <div class="half front">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+      <div class="tag">STICKERS<small>Designed &amp; cut in Ruislip</small></div>
+      <div class="name"><span>PACK</span></div>
+      <div class="shard"></div><div class="slab"></div>
+      <div class="web">vectoredge.co.uk</div>
+    </div>
+    <div class="fold"></div>
+    <div class="hole" style="top:51mm"></div>
+    <div class="hole" style="top:69mm"></div>
+  </section>
+</body>
+</html>
