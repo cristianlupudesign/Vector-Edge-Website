@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vinyl colour swatch card — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="216mm 105mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* DL swatch card: 210 x 99 mm trim + 3 mm bleed = 216 x 105 mm. Page 1 front (10 swatch spots), page 2 back.
+     Stick a 20 mm punched vinyl chip on each spot and write the colour name/code underneath. */
+  .page { width: 216mm; height: 105mm; background: var(--ve-white); }
+
+  .hd { position: absolute; left: 0; right: 0; top: 0; height: 23mm; background: var(--ve-charcoal); color: var(--ve-white); overflow: hidden; }
+  .hd .logo { position: absolute; left: 11mm; top: 7.5mm; width: 27mm; }
+  .hd h1 { position: absolute; left: 45mm; top: 8.2mm; font-family: var(--ve-display); font-weight: 400; font-size: 21pt; line-height: 0.9; letter-spacing: 0.02em; }
+  .hd h1 span { color: var(--ve-yellow); }
+  .key { position: absolute; right: 11mm; top: 7.4mm; display: grid; grid-template-columns: repeat(5, auto); gap: 1mm 3.4mm; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; letter-spacing: 0.04em; }
+  .key .kt { grid-column: 1 / -1; font-family: var(--ve-display); font-size: 7.4pt; letter-spacing: 0.18em; color: var(--ve-yellow); font-weight: 400; }
+  .key b { display: inline-block; min-width: 4.6mm; padding: 0 0.6mm; height: 4mm; line-height: 4.1mm; text-align: center; background: var(--ve-white); color: var(--ve-charcoal); font-family: var(--ve-display); font-weight: 400; font-size: 7.6pt; margin-right: 1mm; }
+
+  .sw { position: absolute; left: 11mm; right: 11mm; top: 28.5mm; display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 6mm; }
+  .fn { position: absolute; left: 11mm; bottom: 6.6mm; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; color: var(--ve-muted); letter-spacing: 0.02em; }
+  .spot { display: flex; flex-direction: column; align-items: center; }
+  .spot .c { width: 20mm; height: 20mm; border-radius: 50%; border: 0.3mm dashed #9a9a92; position: relative; }
+  .spot .c::after { content: attr(data-n); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--ve-display); font-size: 9pt; color: #c4c4bc; }
+  .spot .w { width: 30mm; display: flex; gap: 1.2mm; align-items: flex-end; margin-top: 1.4mm; }
+  .spot .w i { flex: 1; border-bottom: 0.25mm solid #9a9a92; height: 3mm; }
+  .spot .w em { width: 4.6mm; height: 4mm; border: 0.25mm solid #9a9a92; flex: none; }
+  .edge { position: absolute; right: -1mm; bottom: -1mm; width: 32mm; height: 4mm; background: var(--ve-blue); clip-path: polygon(3mm 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* BACK */
+  .back .side { position: absolute; left: 0; top: 0; bottom: 0; width: 76mm; background: var(--ve-blue); color: var(--ve-white); overflow: hidden; }
+  .back .side .logo { position: absolute; left: 11mm; top: 11mm; width: 36mm; }
+  .back .side .t { position: absolute; left: 11mm; top: 38mm; font-family: var(--ve-display); font-size: 22pt; line-height: 0.9; }
+  .back .side .t span { color: var(--ve-yellow); }
+  .back .side .ct { position: absolute; left: 11mm; bottom: 12mm; font-family: var(--ve-cond); font-weight: 600; font-size: 8pt; line-height: 1.4; }
+  .back .side .y { position: absolute; right: -1mm; top: -1mm; bottom: -1mm; width: 14mm; background: var(--ve-yellow); clip-path: polygon(9mm 0, 100% 0, 100% 100%, 0 100%); }
+  .back .tips { position: absolute; left: 84mm; right: 11mm; top: 12mm; }
+  .back .mk { position: absolute; left: 84mm; right: 11mm; bottom: 9mm; border-top: 0.3mm solid var(--ve-rule); padding-top: 2.6mm; font-family: var(--ve-display); font-size: 11.5pt; letter-spacing: 0.06em; display: flex; justify-content: space-between; }
+  .back .mk span { color: var(--ve-blue); }
+  .back .tips h2 { font-family: var(--ve-display); font-weight: 400; font-size: 15pt; letter-spacing: 0.04em; margin-bottom: 3mm; }
+  .back .tips h2 span { color: var(--ve-blue); }
+  .back ol { list-style: none; counter-reset: s; font-family: var(--ve-cond); font-weight: 500; font-size: 9pt; line-height: 1.28; }
+  .back ol li { counter-increment: s; display: flex; gap: 2.4mm; margin-bottom: 2.2mm; }
+  .back ol li::before { content: counter(s); flex: none; width: 4.4mm; height: 4.4mm; background: var(--ve-charcoal); color: var(--ve-white); font-family: var(--ve-display); font-size: 8pt; line-height: 4.5mm; text-align: center; }
+  .back ol b { font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Vinyl colour swatch card · DL · 210 × 99 mm + 3 mm bleed · front / back</div>
+
+  <section class="page">
+    <div class="hd">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+      <h1>VINYL <span>COLOURS</span></h1>
+      <div class="key"><span class="kt">FINISH KEY</span><span><b>G</b>Gloss</span><span><b>M</b>Matt</span><span><b>MT</b>Metallic</span><span><b>R</b>Reflective</span><span><b>F</b>Frosted</span></div>
+    </div>
+    <div class="sw"></div>
+    <div class="fn">Swatches are a guide. Colour can look different on the van, so we check it with you before we cut.</div>
+    <div class="edge"></div>
+  </section>
+
+  <section class="page back">
+    <div class="side">
+      <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+      <div class="t">PICK A<br>COLOUR<br><span>THAT SELLS.</span></div>
+      <div class="ct">07348 580 359 · support@vectoredge.co.uk<br>vectoredge.co.uk · @vectoredge.co.uk</div>
+      <div class="y"></div>
+    </div>
+    <div class="tips">
+      <h2>HOW TO <span>CHOOSE</span></h2>
+      <ol>
+        <li><span><b>Contrast first.</b> Light colours on dark vans, dark colours on light vans. If it doesn't stand out, it doesn't get read.</span></li>
+        <li><span><b>Check it in daylight.</b> Hold the swatch against the van or the glass outside. Colours look different under workshop lights.</span></li>
+        <li><span><b>Two or three colours is plenty.</b> One for the name, one for the number, one accent at most.</span></li>
+        <li><span><b>Not sure?</b> Ask for a mockup. We'll show you the options on a photo of your own van or shopfront.</span></li>
+      </ol>
+    </div>
+    <div class="mk">FREE MOCKUP AND PRICE WITHIN 48 HOURS<span>07348 580 359</span></div>
+  </section>
+<script>
+  document.querySelector('.sw').innerHTML = [...Array(10)].map((_, i) => `<div class="spot"><div class="c" data-n="${String(i + 1).padStart(2, '0')}"></div><div class="w"><i></i><em></em></div></div>`).join('');
+</script>
+</body>
+</html>

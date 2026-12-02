@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vinyl roll labels — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="210mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 print-and-cut sheet: 14 write-in roll labels, 70 x 35 mm. Page 1 artwork, page 2 magenta cut lines.
+     Tab colours rotate so you can colour-code by vinyl range; each label's art bleeds 1.5 mm. */
+  .page { width: 210mm; height: 297mm; background: var(--ve-white); }
+  .grid { position: absolute; left: 33mm; top: 12mm; display: grid; grid-template-columns: 70mm 70mm; column-gap: 4mm; row-gap: 4.6mm; }
+  .st { position: relative; width: 70mm; height: 35mm; }
+  .st .art { position: absolute; inset: -1.5mm; overflow: hidden; background: var(--ve-white); }
+  .cutpage .st .art { display: none; }
+  .cutpage .st { outline: 0.25mm solid #FF00FF; }
+  .cutpage .note, .cutpage .ttl { visibility: hidden; }
+
+  .tab { position: absolute; left: 0; top: 0; bottom: 0; width: 10.5mm; }
+  .tab img { position: absolute; left: 3mm; top: 4mm; width: 6mm; }
+  .tab span { position: absolute; left: 4.2mm; bottom: 5mm; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.18em; }
+  .t-blue { background: var(--ve-blue); color: var(--ve-white); }
+  .t-yel { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .t-char { background: var(--ve-charcoal); color: var(--ve-white); }
+  .t-white { background: var(--ve-white); color: var(--ve-charcoal); border-right: 0.35mm solid var(--ve-charcoal); }
+  .fr { position: absolute; left: 10.5mm; right: 1.5mm; top: 1.5mm; bottom: 1.5mm; border: 0.35mm solid var(--ve-charcoal); border-left: 0; }
+
+  .f { position: absolute; left: 13.5mm; right: 4.2mm; font-family: var(--ve-cond); font-weight: 700; font-size: 6.6pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ve-charcoal);
+       display: flex; align-items: flex-end; gap: 1.6mm; }
+  .f i { flex: 1; border-bottom: 0.25mm solid #9a9a92; height: 3.6mm; }
+  .f.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .f.two > div { display: flex; align-items: flex-end; gap: 1.6mm; }
+  .fin { position: absolute; left: 13.5mm; right: 3mm; top: 26.4mm; display: flex; flex-wrap: wrap; gap: 0.6mm 2.2mm; font-family: var(--ve-cond); font-weight: 600; font-size: 6.6pt; color: var(--ve-charcoal); }
+  .fin b { font-weight: 700; letter-spacing: 0.08em; margin-right: 0.4mm; }
+  .fin span { display: inline-flex; align-items: center; gap: 0.8mm; }
+  .fin span::before { content: ""; width: 2.4mm; height: 2.4mm; border: 0.3mm solid var(--ve-charcoal); }
+
+  .ttl { position: absolute; left: 33mm; top: 5mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.18em; color: #9a9a92; }
+  .note { position: absolute; left: 33mm; right: 33mm; bottom: 7mm; display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; color: #9a9a92; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Vinyl roll labels · A4 · 14 × 70 × 35 mm · page 1 artwork, page 2 cut lines</div>
+  <template id="sheet">
+    <div class="ttl">VINYL ROLL LABELS · 70 × 35 MM</div>
+    <div class="grid"></div>
+    <div class="note"><span>Print on white matt sticker vinyl. Kiss-cut on the magenta lines (page 2). Write with a fine permanent marker.</span><span>VECTOR EDGE</span></div>
+  </template>
+  <section class="page" id="p1"></section>
+  <section class="page cutpage" id="p2"></section>
+<script>
+  const tabs = [['t-blue', 'logo-mark-mono-white'], ['t-yel', 'logo-mark-mono-black'], ['t-char', 'logo-mark'], ['t-white', 'logo-mark']];
+  const label = (i) => {
+    const [cls, mark] = tabs[i % 4];
+    return `<div class="st"><div class="art">
+      <div class="tab ${cls}"><img src="../assets/${mark}.svg" alt=""><span>VINYL</span></div><div class="fr"></div>
+      <div class="f" style="top:3mm">Colour<i></i></div>
+      <div class="f" style="top:10.2mm">Code / brand<i></i></div>
+      <div class="f two" style="top:17.4mm"><div>Width<i></i></div><div>Opened<i></i></div></div>
+      <div class="fin"><b>FINISH</b><span>Gloss</span><span>Matt</span><span>Metallic</span><span>Reflective</span><span>Frosted</span></div>
+    </div></div>`;
+  };
+  const tpl = document.getElementById('sheet');
+  for (const id of ['p1', 'p2']) {
+    const pg = document.getElementById(id);
+    pg.appendChild(tpl.content.cloneNode(true));
+    pg.querySelector('.grid').innerHTML = [...Array(14)].map((_, i) => label(i)).join('');
+  }
+</script>
+</body>
+</html>

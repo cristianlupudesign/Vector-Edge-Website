@@ -3,18 +3,18 @@
 (function () {
   // 6-arm snowflake from rectangles: each arm has a spine and two pairs of chevron branches.
   function flake(cx, cy, r, fill, rot) {
-    const w = r * 0.12, arms = [];
+    const w = r * 0.085, arms = [];
     for (let i = 0; i < 6; i++) {
       const a = (rot || 0) + i * 60;
       arms.push(`<g transform="rotate(${a} ${cx} ${cy})">
         <rect x="${cx - w / 2}" y="${cy - r}" width="${w}" height="${r}" />
-        <rect x="${cx - w / 2}" y="${cy - r * 0.62}" width="${w}" height="${r * 0.36}" transform="rotate(45 ${cx} ${cy - r * 0.62})"/>
-        <rect x="${cx - w / 2}" y="${cy - r * 0.62}" width="${w}" height="${r * 0.36}" transform="rotate(-45 ${cx} ${cy - r * 0.62})"/>
+        <rect x="${cx - w / 2}" y="${cy - r * 0.62}" width="${w}" height="${r * 0.4}" transform="rotate(45 ${cx} ${cy - r * 0.62})"/>
+        <rect x="${cx - w / 2}" y="${cy - r * 0.62}" width="${w}" height="${r * 0.4}" transform="rotate(-45 ${cx} ${cy - r * 0.62})"/>
         <rect x="${cx - w / 2}" y="${cy - r * 0.9}" width="${w}" height="${r * 0.22}" transform="rotate(45 ${cx} ${cy - r * 0.9})"/>
         <rect x="${cx - w / 2}" y="${cy - r * 0.9}" width="${w}" height="${r * 0.22}" transform="rotate(-45 ${cx} ${cy - r * 0.9})"/>
       </g>`);
     }
-    return `<g fill="${fill}">${arms.join('')}<polygon points="${hex(cx, cy, r * 0.2)}"/></g>`;
+    return `<g fill="${fill}">${arms.join('')}<polygon points="${hex(cx, cy, r * 0.16)}"/></g>`;
   }
   function hex(cx, cy, r) {
     return [...Array(6)].map((_, i) => { const a = Math.PI / 3 * i - Math.PI / 2; return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`; }).join(' ');

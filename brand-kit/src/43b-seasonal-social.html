@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Window graphics social — Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="1">
+<link rel="stylesheet" href="../assets/shared.css">
+<script src="43-seasonal-art.js"></script>
+<style>
+  /* Social images in px: Instagram post 1080 x 1080, story 1080 x 1920. Christmas + evergreen. */
+  .page { overflow: hidden; }
+  .post { width: 1080px; height: 1080px; }
+  .story { width: 1080px; height: 1920px; }
+  .xmas { background: var(--ve-blue); color: var(--ve-white); }
+  .ever { background: var(--ve-paper); color: var(--ve-charcoal); }
+  .art { position: absolute; left: 0; top: 0; }
+  .logo { position: absolute; left: 72px; top: 72px; width: 300px; }
+  .eb { position: absolute; left: 72px; font-family: var(--ve-display); font-size: 40px; letter-spacing: 0.2em; }
+  .h { position: absolute; left: 66px; right: 60px; font-family: var(--ve-display); font-weight: 400; line-height: 0.86; }
+  .pts { position: absolute; left: 72px; right: 72px; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .pts li { display: flex; align-items: center; gap: 20px; font-family: var(--ve-display); font-size: 48px; line-height: 1; letter-spacing: 0.02em; }
+  .pts li::before { content: ""; flex: none; width: 34px; height: 34px; background: var(--ve-yellow); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; }
+  .band .t1 { position: absolute; left: 72px; font-family: var(--ve-display); font-size: 46px; line-height: 1; }
+  .band .t2 { position: absolute; left: 72px; font-family: var(--ve-display); font-size: 84px; line-height: 1; }
+  .band .t3 { position: absolute; left: 72px; font-family: var(--ve-cond); font-weight: 700; font-size: 32px; letter-spacing: 0.02em; }
+  .xmas .band { background: var(--ve-yellow); color: var(--ve-charcoal); clip-path: polygon(0 44px, 100% 0, 100% 100%, 0 100%); }
+  .ever .band { background: var(--ve-charcoal); color: var(--ve-white); clip-path: polygon(0 44px, 100% 0, 100% 100%, 0 100%); }
+  .ever .band em { font-style: normal; color: var(--ve-yellow); }
+  .xmas .eb { color: var(--ve-yellow); }
+  .ever .eb { color: var(--ve-blue); }
+  .ever .pts li::before { background: var(--ve-blue); }
+  .price { position: absolute; left: 72px; background: var(--ve-yellow); color: var(--ve-charcoal); padding: 12px 20px 8px; font-family: var(--ve-display); font-size: 44px; letter-spacing: 0.03em; }
+  .shop { position: absolute; left: 72px; }
+
+  /* post layouts */
+  .post.xmas .eb { top: 470px; } .post.xmas .h { top: 515px; font-size: 150px; } .post.xmas .pts { top: 790px; display: none; }
+  .post .band { height: 250px; } .post .band .t1 { top: 82px; } .post .band .t2 { top: 132px; } .post .band .t3 { display: none; }
+  .post.ever .shop { top: 170px; width: 936px; height: 360px; }
+  .post.ever .eb { top: 552px; } .post.ever .h { top: 612px; font-size: 112px; } .post.ever .price { top: 742px; left: auto; right: 72px; display: none; }
+  .post.ever .logo { top: 60px; width: 260px; }
+
+  /* story layouts */
+  .story .logo { top: 150px; width: 340px; }
+  .story.xmas .eb { top: 960px; } .story.xmas .h { top: 1010px; font-size: 150px; } .story.xmas .pts { top: 1310px; }
+  .story .band { height: 360px; } .story .band .t1 { top: 96px; } .story .band .t2 { top: 150px; } .story .band .t3 { top: 262px; }
+  .story.ever .shop { top: 330px; width: 936px; height: 560px; }
+  .story.ever .eb { top: 960px; } .story.ever .h { top: 1010px; font-size: 168px; } .story.ever .pts { top: 1320px; }
+  .story.ever .price { top: 1450px; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Social · Instagram post 1080 × 1080 and story 1080 × 1920 · Christmas + evergreen</div>
+
+  <section class="page post xmas" data-name="xmas-ig-post">
+    <svg class="art" data-art="xmas-post" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="eb">THIS DECEMBER</div>
+    <div class="h">CHRISTMAS<br>WINDOW GRAPHICS</div>
+    <div class="band"><div class="t1">CUT VINYL · FITTED IN A MORNING · OFF IN JANUARY</div><div class="t2">07348 580 359</div></div>
+  </section>
+
+  <section class="page story xmas" data-name="xmas-ig-story">
+    <svg class="art" data-art="xmas-story" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="eb">THIS DECEMBER</div>
+    <div class="h">CHRISTMAS<br>WINDOW GRAPHICS</div>
+    <ul class="pts"><li>Cut vinyl, fitted in a morning</li><li>Removes cleanly in January</li><li>Designed, cut and fitted in-house</li></ul>
+    <div class="band"><div class="t1">FREE MOCKUP AND PRICE WITHIN 48 HOURS</div><div class="t2">07348 580 359</div><div class="t3">vectoredge.co.uk · @vectoredge.co.uk</div></div>
+  </section>
+
+  <section class="page post ever" data-name="evergreen-ig-post">
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <svg class="shop" data-art="shop" viewBox="0 0 936 360"></svg>
+    <div class="eb">SHOP WINDOWS · OFFICE GLASS</div>
+    <div class="h">WINDOW GRAPHICS<br>THAT SELL</div>
+    <div class="band"><div class="t1">WINDOW LETTERING FROM <em>£180 FITTED</em></div><div class="t2">07348 580 359</div></div>
+  </section>
+
+  <section class="page story ever" data-name="evergreen-ig-story">
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <svg class="shop" data-art="shop-tall" viewBox="0 0 936 560"></svg>
+    <div class="eb">SHOP WINDOWS · OFFICE GLASS</div>
+    <div class="h">WINDOW GRAPHICS<br>THAT SELL</div>
+    <ul class="pts"><li>Opening hours · Logos</li><li>Frosting · Safety bands</li></ul>
+    <div class="price">WINDOW LETTERING FROM £180 FITTED</div>
+    <div class="band"><div class="t1">FREE MOCKUP AND PRICE <em>WITHIN 48 HOURS</em></div><div class="t2">07348 580 359</div><div class="t3"><em>vectoredge.co.uk</em> · We bring the workshop to you.</div></div>
+  </section>
+
+<script>
+  const { flake, star, rng, shopfront } = window.VE_SEASON;
+  const W = '#FFFFFF', Y = '#E5E521';
+  function scatter(list, seed) {
+    const r = rng(seed);
+    return list.map(([x, y, sz, c, k]) => {
+      const col = c === 'y' ? Y : W;
+      return k === 'f' ? flake(x, y, sz, col, r() * 20) : k === 's' ? star(x, y, sz, col, 5, 0.45, r() * 30) : star(x, y, sz, col, 4, 0.28, 0);
+    }).join('');
+  }
+  const arts = {
+    'xmas-post': scatter([[760, 220, 150, 'w', 'f'], [470, 330, 70, 'w', 'f'], [960, 400, 60, 'y', 'f'], [980, 120, 44, 'y', 's'],
+                          [560, 130, 26, 'y', 'd'], [880, 300, 20, 'w', 'd'], [640, 420, 22, 'y', 's'], [400, 200, 16, 'w', 'd']], 7),
+    'xmas-story': scatter([[720, 560, 190, 'w', 'f'], [330, 720, 90, 'w', 'f'], [930, 820, 72, 'y', 'f'], [940, 300, 52, 'y', 's'],
+                           [470, 420, 30, 'y', 'd'], [210, 520, 24, 'w', 'd'], [600, 830, 26, 'y', 's'], [140, 860, 18, 'w', 'd'], [1000, 620, 22, 'w', 'd']], 3),
+    'shop': shopfront(936, 360),
+    'shop-tall': shopfront(936, 560),
+  };
+  document.querySelectorAll('[data-art]').forEach((el) => { el.innerHTML = arts[el.dataset.art]; });
+</script>
+</body>
+</html>

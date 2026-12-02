@@ -1,0 +1,77 @@
+[
+  {
+    "src": "40-job-paperwork.html",
+    "title": "Job paperwork",
+    "group": "Job paperwork",
+    "size": "A4 · 3 pages · no bleed",
+    "outputs": [
+      "print/40-job-paperwork.pdf"
+    ],
+    "previews": [
+      "previews/40-job-paperwork-1.png",
+      "previews/40-job-paperwork-2.png",
+      "previews/40-job-paperwork-3.png"
+    ],
+    "notes": "Page 1 is a site survey and measure sheet, with van outlines for offside, nearside and rear to write sizes on, a 5 mm grid for windows and signs, and checklists for surface condition and photos. Page 2 is design proof approval: staple or print the mockup in the box and get it signed before you cut. Page 3 is the job handover and sign-off on the day, including balance paid. Print single pages on any office printer, or keep a clipboard pad in the van. On a tablet, you can write on the PDF with any annotation app."
+  },
+  {
+    "src": "41a-windscreen-hang-tag.html",
+    "title": "Windscreen hang tag",
+    "group": "On-site notices",
+    "size": "DL 99×210 mm + 3 mm bleed · 2-sided",
+    "outputs": [
+      "print/41a-windscreen-hang-tag.pdf"
+    ],
+    "previews": [
+      "previews/41a-windscreen-hang-tag-1.png",
+      "previews/41a-windscreen-hang-tag-2.png"
+    ],
+    "notes": "Hang it on the rear-view mirror of every van you finish. Write the 'don't wash until' date on the front. The back has aftercare tips and the review QR. Page 3 is the die line: the 30 mm mirror hole and slit, in magenta, in the same position as pages 1–2. Send it to the printer as the cut path. The artwork pages don't print the guides."
+  },
+  {
+    "src": "41b-signwriter-at-work.html",
+    "title": "Signwriter at work notice",
+    "group": "On-site notices",
+    "size": "A4 · 210×297 mm + 3 mm bleed",
+    "outputs": [
+      "print/41b-signwriter-at-work.pdf"
+    ],
+    "previews": [
+      "previews/41b-signwriter-at-work-1.png"
+    ],
+    "notes": "Tape it inside the shop window, facing out, while you fit. It tells passers-by what's happening and asks them if they want their own window done. Laminate a couple so they can be reused."
+  },
+  {
+    "src": "43a-seasonal-posters.html",
+    "title": "Window graphics posters",
+    "group": "Promotional",
+    "size": "A3 · 297×420 mm + 3 mm bleed · 2 themes",
+    "outputs": [
+      "print/43a-seasonal-posters.pdf"
+    ],
+    "previews": [
+      "previews/43a-seasonal-posters-1.png",
+      "previews/43a-seasonal-posters-2.png"
+    ],
+    "notes": "Page 1 is a Christmas and winter campaign with vinyl-cut snowflakes and stars and no characters or brands. Run it from October to early December. Page 2 is an evergreen version selling opening hours, logos, frosting and safety bands, with the real 'window lettering from £180 fitted' price. Put them in your own window, on trade counters, or hand them to shops."
+  },
+  {
+    "src": "43b-seasonal-social.html",
+    "title": "Window graphics social posts",
+    "group": "Promotional",
+    "size": "Instagram post 1080×1080 · story 1080×1920",
+    "outputs": [
+      "artwork/43b-seasonal-social-xmas-ig-post.png",
+      "artwork/43b-seasonal-social-xmas-ig-story.png",
+      "artwork/43b-seasonal-social-evergreen-ig-post.png",
+      "artwork/43b-seasonal-social-evergreen-ig-story.png"
+    ],
+    "previews": [
+      "previews/43b-seasonal-social-1.png",
+      "previews/43b-seasonal-social-2.png",
+      "previews/43b-seasonal-social-3.png",
+      "previews/43b-seasonal-social-4.png"
+    ],
+    "notes": "Ready-to-post images for the same two campaigns. The 'Your shop' window is an illustration. Swap in a photo of a real job once you have one."
+  }
+]

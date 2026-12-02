@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Window graphics posters — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="303mm 426mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<script src="43-seasonal-art.js"></script>
+<style>
+  /* A3 297 x 420 mm trim + 3 mm bleed = 303 x 426 mm. Page 1 Christmas / winter, page 2 evergreen. */
+  .page { width: 303mm; height: 426mm; }
+  .xmas { background: var(--ve-blue); color: var(--ve-white); }
+  .ever { background: var(--ve-paper); color: var(--ve-charcoal); }
+  .art { position: absolute; left: 0; top: 0; width: 303mm; height: 426mm; }
+  .logo { position: absolute; left: 20mm; top: 20mm; width: 82mm; }
+  .eyebrow2 { position: absolute; left: 20mm; font-family: var(--ve-display); font-size: 19pt; letter-spacing: 0.2em; }
+  h1 { position: absolute; left: 18.5mm; right: 18mm; font-family: var(--ve-display); font-weight: 400; line-height: 0.84; letter-spacing: 0; }
+  .pts { position: absolute; left: 20mm; right: 20mm; list-style: none; display: flex; flex-direction: column; gap: 4.4mm; }
+  .pts li { display: flex; align-items: center; gap: 5mm; font-family: var(--ve-display); font-size: 27pt; line-height: 1; letter-spacing: 0.02em; }
+  .pts li::before { content: ""; flex: none; width: 9mm; height: 9mm; background: var(--ve-yellow); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+  .cta { position: absolute; left: 0; right: 0; bottom: 0; height: 92mm; }
+  .cta .big { position: absolute; left: 20mm; top: 18mm; font-family: var(--ve-display); font-size: 34pt; line-height: 0.95; }
+  .cta .phone { position: absolute; left: 20mm; top: 47mm; font-family: var(--ve-display); font-size: 52pt; line-height: 1; }
+  .cta .web { position: absolute; left: 20mm; top: 72mm; font-family: var(--ve-cond); font-weight: 700; font-size: 15pt; letter-spacing: 0.02em; }
+  .cta .qrbox { position: absolute; right: 20mm; top: 16mm; width: 56mm; height: 56mm; background: var(--ve-white); padding: 4mm; }
+  .cta .qrbox img { width: 100%; display: block; }
+  .cta .ql { position: absolute; right: 20mm; top: 75mm; width: 56mm; text-align: center; font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.16em; }
+
+  .xmas .eyebrow2 { top: 178mm; color: var(--ve-yellow); }
+  .xmas h1 { top: 187mm; font-size: 112pt; }
+  .xmas .pts { top: 274mm; }
+  .xmas .cta { background: var(--ve-yellow); color: var(--ve-charcoal); clip-path: polygon(0 12mm, 100% 0, 100% 100%, 0 100%); }
+
+  .ever .eyebrow2 { top: 202mm; color: var(--ve-blue); }
+  .ever h1 { top: 211mm; font-size: 100pt; }
+  .ever .pts { top: 279mm; flex-direction: row; flex-wrap: wrap; gap: 4mm 12mm; }
+  .ever .pts li { font-size: 25pt; }
+  .ever .pts li::before { background: var(--ve-blue); }
+  .ever .price { position: absolute; left: 20mm; top: 302mm; background: var(--ve-yellow); padding: 2.4mm 4mm 1.6mm; font-family: var(--ve-display); font-size: 21pt; letter-spacing: 0.03em; }
+  .ever .cta { background: var(--ve-charcoal); color: var(--ve-white); clip-path: polygon(0 12mm, 100% 0, 100% 100%, 0 100%); }
+  .ever .cta .big em, .ever .cta .web span { font-style: normal; color: var(--ve-yellow); }
+  .shop { position: absolute; left: 20mm; top: 50mm; width: 263mm; height: 140mm; }
+  .shoplab { position: absolute; right: 20mm; top: 40mm; font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ve-muted); }
+  .ever .logo { top: 18mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Window graphics posters · A3 + 3 mm bleed · Christmas / evergreen</div>
+
+  <section class="page xmas">
+    <svg class="art" id="xart" viewBox="0 0 303 426"></svg>
+    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+    <div class="eyebrow2">THIS DECEMBER</div>
+    <h1>CHRISTMAS<br>WINDOW GRAPHICS</h1>
+    <ul class="pts">
+      <li>Cut vinyl, fitted in a morning</li>
+      <li>Removes cleanly in January</li>
+      <li>Designed, cut and fitted in-house</li>
+    </ul>
+    <div class="cta">
+      <div class="big">FREE MOCKUP AND PRICE<br>WITHIN 48 HOURS</div>
+      <div class="phone">07348 580 359</div>
+      <div class="web">vectoredge.co.uk · @vectoredge.co.uk</div>
+      <div class="qrbox"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div>
+      <div class="ql">SCAN FOR A FREE MOCKUP</div>
+    </div>
+  </section>
+
+  <section class="page ever">
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="shoplab">Example shop front</div>
+    <svg class="shop" id="shop" viewBox="0 0 263 140"></svg>
+    <div class="eyebrow2">SHOP WINDOWS · OFFICE GLASS</div>
+    <h1>WINDOW GRAPHICS<br>THAT SELL</h1>
+    <ul class="pts">
+      <li>Opening hours</li><li>Logos</li><li>Frosting</li><li>Safety bands</li>
+    </ul>
+    <div class="price">WINDOW LETTERING FROM £180 FITTED</div>
+    <div class="cta">
+      <div class="big">FREE MOCKUP AND PRICE<br><em>WITHIN 48 HOURS</em></div>
+      <div class="phone">07348 580 359</div>
+      <div class="web"><span>vectoredge.co.uk</span> · We bring the workshop to you.</div>
+      <div class="qrbox"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div>
+      <div class="ql">SCAN FOR A FREE MOCKUP</div>
+    </div>
+  </section>
+
+<script>
+  const { flake, star, rng, shopfront } = window.VE_SEASON;
+  // Christmas: flakes and stars in the upper band, clear of the logo and headline.
+  const r = rng(11), out = [];
+  // [x, y, size, colour, kind]  kind: f = snowflake (only large), s = 5-point star, d = 4-point sparkle
+  const spots = [[208, 66, 40, 'w', 'f'], [128, 128, 22, 'w', 'f'], [266, 128, 17, 'y', 'f'],
+                 [268, 40, 13, 'y', 's'], [150, 46, 8, 'y', 'd'], [232, 158, 9, 'w', 's'], [80, 150, 7, 'y', 'd'],
+                 [176, 160, 6, 'y', 's'], [60, 112, 5, 'w', 'd'], [286, 82, 6, 'w', 'd'], [178, 110, 5, 'w', 'd']];
+  spots.forEach(([x, y, sz, c, k]) => {
+    const col = c === 'y' ? '#E5E521' : '#FFFFFF';
+    out.push(k === 'f' ? flake(x, y, sz, col, r() * 20) : k === 's' ? star(x, y, sz, col, 5, 0.45, r() * 30) : star(x, y, sz, col, 4, 0.28, 0));
+  });
+  document.getElementById('xart').innerHTML = out.join('');
+  document.getElementById('shop').innerHTML = shopfront(263, 140);
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Storage and shelf labels — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="297mm 210mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 landscape print-and-cut: 8 labels per sheet, 100 x 40 mm. Pages 1-2 artwork, page 3 magenta cut lines
+     (same layout for both sheets). Each label's art bleeds 1.5 mm. */
+  .page { width: 297mm; height: 210mm; background: var(--ve-white); }
+  .grid { position: absolute; left: 46.5mm; top: 18mm; display: grid; grid-template-columns: 100mm 100mm; gap: 4mm; }
+  .st { position: relative; width: 100mm; height: 40mm; }
+  .st .art { position: absolute; inset: -1.5mm; overflow: hidden; background: var(--ve-white); }
+  .cutpage .st .art { display: none; }
+  .cutpage .st { outline: 0.25mm solid #FF00FF; }
+  .cutpage .note, .cutpage .ttl { visibility: hidden; }
+
+  .art .side { position: absolute; left: 0; top: 0; bottom: 0; width: 22mm; background: var(--ve-charcoal); clip-path: polygon(0 0, 100% 0, calc(100% - 7mm) 100%, 0 100%); }
+  .art .side img { position: absolute; left: 4.6mm; top: 14.4mm; width: 11mm; }
+  .art .fr { position: absolute; inset: 1.5mm; border: 0.4mm solid var(--ve-charcoal); }
+  .art .nm { position: absolute; left: 24mm; right: 6mm; top: 50%; transform: translateY(-58%); font-family: var(--ve-display); font-size: 30pt; line-height: 0.88; color: var(--ve-charcoal); }
+  .art .ws { position: absolute; left: 24mm; bottom: 5mm; font-family: var(--ve-cond); font-weight: 700; font-size: 6.8pt; letter-spacing: 0.14em; color: var(--ve-muted); }
+  .art .bar { position: absolute; right: 1.5mm; top: 1.5mm; bottom: 1.5mm; width: 4mm; }
+  .c0 .bar { background: var(--ve-blue); } .c1 .bar { background: var(--ve-yellow); }
+  .blank .nm { top: auto; bottom: 12.5mm; transform: none; height: 0; border-bottom: 0.35mm solid #9a9a92; right: 12mm; }
+  .blank .hint { position: absolute; left: 24mm; top: 7mm; font-family: var(--ve-display); font-size: 8pt; letter-spacing: 0.18em; color: #9a9a92; }
+
+  .ttl { position: absolute; left: 46.5mm; top: 10mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.18em; color: #9a9a92; }
+  .note { position: absolute; left: 46.5mm; right: 46.5mm; bottom: 9mm; display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; color: #9a9a92; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Storage & shelf labels · A4 landscape · 100 × 40 mm · sheets 1–2 artwork, page 3 cut lines</div>
+  <template id="sheet">
+    <div class="ttl"></div>
+    <div class="grid"></div>
+    <div class="note"><span>Print on white matt sticker vinyl, or on card to slide into shelf-edge holders. Kiss-cut on the magenta lines (page 3).</span><span>VECTOR EDGE</span></div>
+  </template>
+  <section class="page" data-s="1"></section>
+  <section class="page" data-s="2"></section>
+  <section class="page cutpage" data-s="1"></section>
+<script>
+  const sheets = {
+    1: ['Vinyl offcuts', 'Application tape', 'Laminate', 'Printed stock', 'Finished orders', 'Returns', 'Sign blanks', 'Fixings'],
+    2: ['To be fitted', 'Packaging', 'Samples &amp; swatches', 'Cleaning &amp; prep', '', '', '', ''],
+  };
+  const label = (n, i) => n
+    ? `<div class="st c${i % 2}"><div class="art"><div class="side"><img src="../assets/logo-mark.svg" alt=""></div><div class="fr"></div><div class="bar"></div><div class="nm"${n.replace('&amp;','&').length > 16 ? ' style="font-size:25pt"' : ''}>${n}</div><div class="ws">VECTOR EDGE · WORKSHOP</div></div></div>`
+    : `<div class="st c${i % 2} blank"><div class="art"><div class="side"><img src="../assets/logo-mark.svg" alt=""></div><div class="fr"></div><div class="bar"></div><div class="hint">CONTENTS</div><div class="nm"></div><div class="ws">VECTOR EDGE · WORKSHOP</div></div></div>`;
+  const tpl = document.getElementById('sheet');
+  document.querySelectorAll('.page').forEach((pg) => {
+    pg.appendChild(tpl.content.cloneNode(true));
+    const s = pg.dataset.s;
+    pg.querySelector('.ttl').textContent = `STORAGE & SHELF LABELS · SHEET ${s} OF 2 · 100 × 40 MM`;
+    pg.querySelector('.grid').innerHTML = sheets[s].map(label).join('');
+  });
+</script>
+</body>
+</html>
