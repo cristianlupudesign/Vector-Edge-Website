@@ -22,5 +22,20 @@
       "previews/47-magnet-spike-ideas-3.png"
     ],
     "notes": "Three outlines for the door magnets with speed spikes off the back, all straight edges and sharp corners for cutting by hand. A has the spikes coming off the top line, B off the bottom line, and C has a single centre spike. Each A3 page has the shape to scale with numbered corners and a table for marking out. For the nearside, use the same numbers but measure across from the right-hand edge. Spike tips are cut flat at about 10 mm. The 1:1 '-cut-1to1.svg' files can go to your cutter to make a template. To change the spike length, depth or overall width, edit and run tools/gen_magnet_spikes.py."
+  },
+  {
+    "src": "48-magnet-spike-mockups.html",
+    "title": "Door magnet spike ideas with graphics",
+    "group": "Vehicles",
+    "size": "A3 · ideas A, B, C · flat and on the van",
+    "outputs": [
+      "print/48-magnet-spike-mockups.pdf"
+    ],
+    "previews": [
+      "previews/48-magnet-spike-mockups-1.png",
+      "previews/48-magnet-spike-mockups-2.png",
+      "previews/48-magnet-spike-mockups-3.png"
+    ],
+    "notes": "The three hand-cut spike shapes with full graphics. The body is near-black with a blue nose wedge and a yellow blade, and the spikes alternate yellow and blue to read as speed streaks. The logo, italic phone number, web address and services sit in the body. Each page shows both doors flat, then on the front half of a generic medium van at scale. Print the graphics on the magnetic sheet, then cut the outline by hand using the marking-out sheets."
   }
 ]

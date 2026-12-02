@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Spike magnet mockups — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="420mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<script src="47-magnet-spike-ideas.js"></script>
+<style>
+  /* Graphics on the three hand-cut spike magnet shapes (ideas A/B/C), shown flat and on a van.
+     Shapes come from 47-magnet-spike-ideas.js (tools/gen_magnet_spikes.py). */
+  .page { width: 420mm; height: 297mm; }
+  .hd { position: absolute; left: 16mm; top: 13mm; }
+  .hd .eyebrow { font-size: 8pt; color: var(--ve-blue); }
+  .hd h1 { font: 400 26pt/1 var(--ve-display); margin-top: 1.6mm; }
+  .toplogo { position: absolute; right: 16mm; top: 12mm; width: 44mm; }
+  .bar { position: absolute; left: 16mm; right: 16mm; top: 35mm; border-top: 0.3mm solid var(--ve-rule); }
+  .flat { position: absolute; left: 16mm; right: 16mm; top: 41mm; height: 96mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .cell { position: relative; background: #DCDDDA; }
+  .cell svg { width: 100%; height: 100%; display: block; }
+  .cell span { position: absolute; left: 4mm; top: 3.5mm; font: 400 7.6pt/1 var(--ve-display); letter-spacing: 0.16em; color: #55554F; }
+  .vans { position: absolute; left: 16mm; right: 16mm; top: 143mm; height: 132mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .vans .cell { background: var(--ve-paper); }
+  .ft { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font: 600 7.4pt/1 var(--ve-cond); color: var(--ve-muted); }
+  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-charcoal); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Spike magnets with graphics · A, B, C · flat and on the van</div>
+  <section class="page" data-idea="A"></section>
+  <section class="page" data-idea="B"></section>
+  <section class="page" data-idea="C"></section>
+<script>
+  const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B', DK = '#1E1E1E', LINE = '#3A3A3A', GLASS = '#3C4854';
+  const TITLES = { A: 'IDEA A · SPIKES OFF THE TOP LINE', B: 'IDEA B · SPIKES OFF THE BOTTOM LINE', C: 'IDEA C · CENTRE SPIKE' };
+  const BANDS = { A: [YL, BL, YL, BL], B: [BL, YL, BL, YL], C: [BL, YL, BL] };
+  let uid = 0;
+
+  // Artwork for one magnet in its own mm coordinates (offside points; mirrored for nearside).
+  function magnetArt(idea, side) {
+    const s = window.SPIKES[idea], W = s.width, H = s.height, os = side === 'offside';
+    const pts = os ? s.offside : s.nearside;
+    const id = 'm' + (uid++);
+    // geometry is read from the offside outline, then mirrored with X()
+    const o = s.offside, X = (x) => (os ? x : W - x);
+    const tail = o.filter((p) => p[0] < W * 0.6);
+    const counts = {}; tail.forEach((p) => { counts[p[0]] = (counts[p[0]] || 0) + 1; });
+    const rootX = Math.max(...Object.keys(counts).filter((x) => counts[x] >= 2).map(Number));
+    const tips = o.filter((p) => p[0] <= 2); const V = [0, tips.reduce((a, p) => a + p[1], 0) / tips.length];
+    const ys = [0, ...o.filter((p) => p[0] === rootX).map((p) => p[1]).filter((y) => y > 0 && y < H), H].sort((a, b) => a - b);
+    const uniq = ys.filter((y, i) => i === 0 || y - ys[i - 1] > 3);
+    let bands = '';
+    for (let i = 0; i < uniq.length - 1; i++) {
+      const a = uniq[i], b = uniq[i + 1], c = BANDS[idea][i % BANDS[idea].length];
+      // colour each spike from the vanishing point to just inside the body, ending on a raked cut
+      const pt = [[V[0] - 40, V[1]], [rootX + 8, a], [rootX + 26, a], [rootX + 26 - (b - a) * 0.35, b], [rootX + 8, b]];
+      bands += `<polygon points="${pt.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${c}"/>`;
+    }
+    // blue nose wedge with a yellow blade, parallel to the nose edges
+    const n = o.slice(0, 3);   // top-front, nose point, bottom-front
+    const off = 62;
+    const wedge = [[n[0][0] - off, -10], [W + 20, -10], [W + 20, H + 10], [n[2][0] - off, H + 10], [n[1][0] - off, n[1][1]]];
+    const blade = [[n[0][0] - off - 12, -10], [n[0][0] - off - 4, -10], [n[1][0] - off - 4, n[1][1]], [n[2][0] - off - 4, H + 10], [n[2][0] - off - 12, H + 10], [n[1][0] - off - 12, n[1][1]]];
+    const poly = (p, f) => `<polygon points="${p.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${f}"/>`;
+    // lettering in the body, left-aligned from the spike roots on the offside, right-aligned on the nearside
+    const x0 = rootX + 34, a = os ? 'start' : 'end';
+    const it = (x, y, attrs, txt) => `<text transform="translate(${X(os ? x : x + 22)},${y}) skewX(-11)" text-anchor="${a}" ${attrs}>${txt}</text>`;
+    const logoW = 176, logoH = logoW * 213 / 655;
+    const midY = H / 2;
+    const d = 'M' + pts.map((p) => p.join(',')).join(' L') + 'Z';
+    return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+      <g clip-path="url(#${id})">
+        <rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="${DK}"/>
+        ${bands}${poly(wedge, BL)}${poly(blade, YL)}
+        <image href="../assets/logo-full-on-dark.svg" x="${os ? x0 : W - x0 - 22 - logoW}" y="${midY - 112}" width="${logoW}" height="${logoH}"/>
+        ${it(x0, midY - 26, `font-family="Bebas Neue" font-size="14" letter-spacing="3" fill="${YL}"`, 'MOBILE SIGNWRITING · WEST LONDON')}
+        ${it(x0 - 2, midY + 40, `font-family="Bebas Neue" font-size="66" letter-spacing="0.3" fill="#fff"`, '07348 580 359')}
+        ${it(x0, midY + 72, `font-family="Barlow Condensed" font-weight="700" font-size="21" fill="${YL}"`, 'vectoredge.co.uk')}
+        ${it(x0, midY + 98, `font-family="Bebas Neue" font-size="13" letter-spacing="2" fill="#cfcfca"`, 'VANS · SHOP WINDOWS · OFFICE GLASS')}
+      </g>`;
+  }
+  function flatSVG(idea, side) {
+    const s = window.SPIKES[idea];
+    return `<svg viewBox="-60 -50 ${s.width + 120} ${s.height + 100}" xmlns="http://www.w3.org/2000/svg">${magnetArt(idea, side)}</svg>`;
+  }
+  function vanSide(sliding) {
+    const wheel = (cx) => `<circle cx="${cx}" cy="216" r="33" fill="#262626"/><circle cx="${cx}" cy="216" r="19" fill="#A7AAAD"/><circle cx="${cx}" cy="216" r="15" fill="#8C9094"/><circle cx="${cx}" cy="216" r="5" fill="#5B5F63"/>`;
+    return `
+    <ellipse cx="282" cy="251" rx="270" ry="5" fill="#000" opacity=".08"/>
+    <path d="M20,34 Q20,30 24,30 L372,30 Q396,30 405,48 L470,126 Q512,132 530,146 Q541,154 541,172 L542,204 L536,214 L493,214 A43,43 0 0 0 407,214 L153,214 A43,43 0 0 0 67,214 L26,214 Q20,214 20,208 Z" fill="#FFFFFF" stroke="${LINE}" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M352,56 L398,56 Q402,56 405,60 L458,122 L352,122 Z" fill="${GLASS}"/>
+    <g fill="none" stroke="${LINE}" stroke-width=".7"><path d="M345,32 L345,206"/><path d="M345,206 L404,206"/><path d="M470,128 L474,172 L474,206"/>
+      ${sliding ? '<path d="M238,40 L338,40 L338,206 L238,206 Z"/>' : ''}</g>
+    <rect x="352" y="134" width="11" height="3" rx="1.5" fill="#555"/>
+    <path d="M470,98 L486,96 L488,120 L474,122 Z" fill="#2E2E2E"/>
+    <path d="M513,141 L536,150 L538,162 L512,157 Z" fill="#DADDE0" stroke="${LINE}" stroke-width=".6"/>
+    <rect x="20" y="166" width="514" height="6" fill="#3A3A3A" opacity=".85"/>
+    <rect x="515" y="190" width="29" height="25" rx="3" fill="#2F2F2F"/><rect x="14" y="194" width="16" height="22" rx="2" fill="#2F2F2F"/>
+    <rect x="20" y="112" width="5" height="56" fill="#C4412F"/>
+    <rect x="14" y="27" width="364" height="3" rx="1.5" fill="#E4E4E2" stroke="${LINE}" stroke-width=".4"/>
+    ${wheel(110)}${wheel(450)}`;
+  }
+  // Van drawing is in cm; the magnet is in mm, so it goes in at scale 0.1 on the cab door.
+  function vanSVG(idea, side) {
+    const os = side === 'offside';
+    const van = os ? vanSide(false) : `<g transform="translate(560,0) scale(-1,1)">${vanSide(true)}</g>`;
+    const s = window.SPIKES[idea];
+    const mx = os ? 466 - s.width / 10 : 560 - 466, my = 131;
+    return `<svg viewBox="${os ? '250 4 300 250' : '10 4 300 250'}" xmlns="http://www.w3.org/2000/svg">${van}
+      <g transform="translate(${mx},${my}) scale(0.1)">${magnetArt(idea, side)}</g></svg>`;
+  }
+  document.querySelectorAll('.page').forEach((pg) => {
+    const k = pg.dataset.idea, s = window.SPIKES[k];
+    pg.innerHTML = `
+      <div class="hd"><div class="eyebrow">DOOR MAGNETS · GRAPHICS MOCKUP · ${s.width} × ${s.height} MM · HAND-CUT</div><h1>${TITLES[k]}</h1></div>
+      <img class="toplogo" src="../assets/logo-full.svg" alt="Vector Edge">
+      <div class="bar"></div>
+      <div class="flat">
+        <div class="cell"><span>OFFSIDE (DRIVER) DOOR</span>${flatSVG(k, 'offside')}</div>
+        <div class="cell"><span>NEARSIDE (PASSENGER) DOOR</span>${flatSVG(k, 'nearside')}</div>
+      </div>
+      <div class="vans">
+        <div class="cell"><span>ON THE VAN · OFFSIDE</span>${vanSVG(k, 'offside')}</div>
+        <div class="cell"><span>ON THE VAN · NEARSIDE</span>${vanSVG(k, 'nearside')}</div>
+      </div>
+      <div class="ft"><span><b>VECTOR EDGE</b> &nbsp;Print the graphics on the magnetic sheet, then cut the outline by hand (marking out: 47-magnet-spike-ideas.pdf)</span><span>Front half of a generic medium van, to scale</span></div>`;
+  });
+</script>
+</body>
+</html>
