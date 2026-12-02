@@ -1,0 +1,26 @@
+[
+  {
+    "src": "47-magnet-spike-ideas.html",
+    "title": "Door magnet spike ideas (hand-cut)",
+    "group": "Vehicles",
+    "size": "800 mm wide · 3 ideas · A3 marking-out sheets",
+    "outputs": [
+      "print/47-magnet-spike-ideas.pdf",
+      "artwork/shapes/spikes-overview.png",
+      "artwork/shapes/spikes-A-offside.svg",
+      "artwork/shapes/spikes-A-nearside.svg",
+      "artwork/shapes/spikes-B-offside.svg",
+      "artwork/shapes/spikes-B-nearside.svg",
+      "artwork/shapes/spikes-C-offside.svg",
+      "artwork/shapes/spikes-C-nearside.svg",
+      "artwork/shapes/spikes-A-offside-cut-1to1.svg",
+      "tools/gen_magnet_spikes.py"
+    ],
+    "previews": [
+      "previews/47-magnet-spike-ideas-1.png",
+      "previews/47-magnet-spike-ideas-2.png",
+      "previews/47-magnet-spike-ideas-3.png"
+    ],
+    "notes": "Three outlines for the door magnets with speed spikes off the back, all straight edges and sharp corners for cutting by hand. A has the spikes coming off the top line, B off the bottom line, and C has a single centre spike. Each A3 page has the shape to scale with numbered corners and a table for marking out. For the nearside, use the same numbers but measure across from the right-hand edge. Spike tips are cut flat at about 10 mm. The 1:1 '-cut-1to1.svg' files can go to your cutter to make a template. To change the spike length, depth or overall width, edit and run tools/gen_magnet_spikes.py."
+  }
+]

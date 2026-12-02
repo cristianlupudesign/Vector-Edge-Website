@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Spike magnet ideas — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="420mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<script src="47-magnet-spike-ideas.js"></script>
+<style>
+  /* Marking-out sheets for hand-cut door magnets (straight edges, sharp corners).
+     One A3 page per idea. Coordinates come from tools/gen_magnet_spikes.py. */
+  .page { width: 420mm; height: 297mm; }
+  .hd { position: absolute; left: 16mm; top: 13mm; }
+  .hd .eyebrow { font-size: 8pt; color: var(--ve-blue); }
+  .hd h1 { font: 400 26pt/1 var(--ve-display); margin-top: 1.6mm; }
+  .hd p { font: 500 9pt/1.35 var(--ve-cond); color: var(--ve-muted); margin-top: 2mm; max-width: 230mm; }
+  .toplogo { position: absolute; right: 16mm; top: 12mm; width: 44mm; }
+  .bar { position: absolute; left: 16mm; right: 16mm; top: 44mm; border-top: 0.3mm solid var(--ve-rule); }
+  .draw { position: absolute; left: 16mm; top: 50mm; width: 262mm; height: 150mm; background: var(--ve-paper); }
+  .draw svg { width: 100%; height: 100%; display: block; }
+  .draw .lbl { position: absolute; left: 5mm; top: 4mm; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.18em; }
+  .mini { position: absolute; left: 16mm; top: 206mm; width: 262mm; height: 74mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .mini div { position: relative; background: var(--ve-paper); }
+  .mini svg { width: 100%; height: 100%; display: block; }
+  .mini span { position: absolute; left: 4mm; top: 3.5mm; font: 400 7.6pt/1 var(--ve-display); letter-spacing: 0.16em; }
+  .tbl { position: absolute; left: 288mm; right: 16mm; top: 50mm; }
+  .tbl h2 { font: 400 11pt/1 var(--ve-display); letter-spacing: 0.12em; color: var(--ve-blue); margin: 0 0 2mm; }
+  .tbl table { width: 100%; border-collapse: collapse; font: 500 8.6pt/1 var(--ve-cond); font-variant-numeric: tabular-nums; }
+  .tbl th { text-align: right; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.1em; padding: 1.4mm 0; border-bottom: 0.4mm solid var(--ve-charcoal); }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl td { text-align: right; padding: 1.25mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
+  .tbl p { font: 500 8pt/1.35 var(--ve-cond); color: var(--ve-muted); margin: 3mm 0 0; }
+  .ft { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font: 600 7.4pt/1 var(--ve-cond); color: var(--ve-muted); }
+  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-charcoal); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Spike magnet ideas · A3 marking-out sheets · A, B, C</div>
+  <section class="page" data-idea="A"></section>
+  <section class="page" data-idea="B"></section>
+  <section class="page" data-idea="C"></section>
+<script>
+  const TITLES = {
+    A: ['IDEA A · SPIKES OFF THE TOP LINE', 'The top edge runs straight back into the longest spike; the spikes below get shorter, all aimed at one point.'],
+    B: ['IDEA B · SPIKES OFF THE BOTTOM LINE', 'The bottom edge runs straight back into the longest spike; the spikes above get shorter, all aimed at one point.'],
+    C: ['IDEA C · CENTRE SPIKE', 'One long centre spike with a shorter one either side, meeting at mid-height. Calmer, more like an arrow.'],
+  };
+  function shapeSVG(pts, pad, numbers, fill) {
+    const W = Math.max(...pts.map((p) => p[0])), H = Math.max(...pts.map((p) => p[1]));
+    const d = 'M' + pts.map((p) => p.join(',')).join(' L') + 'Z';
+    let labels = '';
+    if (numbers) {
+      const cx = W / 2, cy = H / 2;
+      pts.forEach((p, i) => {
+        const dx = p[0] - cx, dy = p[1] - cy, L = Math.hypot(dx, dy) || 1;
+        const lx = p[0] + dx / L * 16, ly = p[1] + dy / L * 16;
+        labels += `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#E5E521" stroke="#2B2B2B" stroke-width="0.8"/>` +
+                  `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Bebas Neue" font-size="12" fill="#0057FF">${i + 1}</text>`;
+      });
+      // overall dimensions
+      labels += `<g stroke="#9a9a92" stroke-width="0.8" fill="none"><path d="M0,${H + 28} L${W},${H + 28}"/><path d="M0,${H + 22} L0,${H + 34}"/><path d="M${W},${H + 22} L${W},${H + 34}"/>` +
+                `<path d="M${W + 28},0 L${W + 28},${H}"/><path d="M${W + 22},0 L${W + 34},0"/><path d="M${W + 22},${H} L${W + 34},${H}"/></g>` +
+                `<text x="${W / 2}" y="${H + 46}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="13" fill="#55554F">${W} mm</text>` +
+                `<text x="${W + 40}" y="${H / 2 + 4}" font-family="Barlow Condensed" font-weight="600" font-size="13" fill="#55554F">${H} mm</text>`;
+    }
+    return `<svg viewBox="${-pad} ${-pad} ${W + pad * 2 + (numbers ? 50 : 0)} ${H + pad * 2 + (numbers ? 40 : 0)}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <path d="${d}" fill="${fill}"/>${labels}</svg>`;
+  }
+  document.querySelectorAll('.page').forEach((pg) => {
+    const k = pg.dataset.idea, s = window.SPIKES[k], os = s.offside, ns = s.nearside;
+    const rows = os.map((p, i) => `<tr><td>${i + 1}</td><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('');
+    pg.innerHTML = `
+      <div class="hd"><div class="eyebrow">DOOR MAGNETS · HAND-CUT MARKING OUT · ${s.width} × ${s.height} MM</div><h1>${TITLES[k][0]}</h1><p>${TITLES[k][1]}</p></div>
+      <img class="toplogo" src="../assets/logo-full.svg" alt="Vector Edge">
+      <div class="bar"></div>
+      <div class="draw"><div class="lbl">OFFSIDE (DRIVER) DOOR · NOSE TO THE FRONT · NUMBERED CORNERS</div>${shapeSVG(os, 40, true, '#111')}</div>
+      <div class="mini">
+        <div><span>OFFSIDE (DRIVER)</span>${shapeSVG(os, 30, false, '#111')}</div>
+        <div><span>NEARSIDE (PASSENGER) · MIRRORED</span>${shapeSVG(ns, 30, false, '#111')}</div>
+      </div>
+      <div class="tbl">
+        <h2>MARK OUT (OFFSIDE)</h2>
+        <table><thead><tr><th>Corner</th><th>Across (mm)</th><th>Down (mm)</th></tr></thead><tbody>${rows}</tbody></table>
+        <p>Measure from the top-left corner of a ${s.width} × ${s.height} mm rectangle. Join the corners in order with a straight edge, then cut.</p>
+        <p><b>Nearside:</b> use the same numbers but measure "across" from the right-hand edge instead, so the shape comes out mirrored.</p>
+        <p>Spike tips are cut flat (about 10 mm) so they don't lift or snag at speed.</p>
+      </div>
+      <div class="ft"><span><b>VECTOR EDGE</b> &nbsp;1:1 cut files in artwork/shapes/spikes-${k}-*-cut-1to1.svg</span><span>Measure the door's flat panel before cutting; scale everything evenly if it doesn't fit</span></div>`;
+  });
+</script>
+</body>
+</html>
