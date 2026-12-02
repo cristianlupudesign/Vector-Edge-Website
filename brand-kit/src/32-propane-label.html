@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Propane canister label — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="156mm 56mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Propane canister band: 150 x 50 mm trim + 3 mm bleed = 156 x 56 mm.
+     Fit it so the manufacturer's own label and warnings stay fully visible. */
+  .page { width: 156mm; height: 56mm; background: var(--ve-white); }
+
+  .id { position: absolute; left: 0; top: 0; bottom: 0; width: 53mm; background: var(--ve-charcoal); color: var(--ve-white); overflow: hidden; }
+  .id .logo { position: absolute; left: 8mm; top: 8mm; width: 27mm; }
+  .id .name { position: absolute; left: 8mm; top: 20.5mm; font-family: var(--ve-display); font-size: 33pt; line-height: 0.9; letter-spacing: 0.01em; }
+  .id .use { position: absolute; left: 8mm; top: 33.6mm; font-family: var(--ve-cond); font-weight: 700; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ve-yellow); }
+  .id .shard { position: absolute; left: 0; bottom: -0.5mm; width: 40mm; height: 6.5mm; transform: none; background: var(--ve-yellow);
+               clip-path: polygon(0 0, 35mm 0, 30mm 100%, 0 100%); }
+  .id .slab { position: absolute; right: -1mm; top: 0; bottom: 0; width: 6mm; background: var(--ve-blue);
+              clip-path: polygon(4.6mm 0, 100% 0, 100% 100%, 0 100%); }
+
+  .pics { position: absolute; left: 57mm; top: 8mm; display: flex; flex-direction: column; gap: 1mm; }
+  .pics img { width: 19mm; height: 19mm; display: block; }
+
+  .haz { position: absolute; left: 78.5mm; right: 8mm; top: 7.6mm; }
+  .sig { font-family: var(--ve-display); font-size: 15pt; letter-spacing: 0.08em; line-height: 1; color: #C8000D; }
+  .hs { font-family: var(--ve-body); font-weight: 700; font-size: 7.4pt; line-height: 1.22; margin-top: 1mm; }
+  .ps { font-family: var(--ve-body); font-size: 5.7pt; line-height: 1.25; margin-top: 1.6mm; color: var(--ve-charcoal); }
+  .rule2 { height: 0; border-top: 0.25mm solid var(--ve-rule); margin: 1.6mm 0 1.4mm; }
+  .carry { font-family: var(--ve-cond); font-weight: 700; font-size: 7pt; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ve-blue); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Propane canister band · 150 × 50 mm + 3 mm bleed</div>
+  <section class="page">
+    <div class="id">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+      <div class="name">PROPANE</div>
+      <div class="use">Torch fuel · Keep it secured</div>
+      <div class="slab"></div>
+      <div class="shard"></div>
+    </div>
+    <div class="pics">
+      <img src="../assets/ghs/ghs02-flame.svg" alt="Flammable">
+      <img src="../assets/ghs/ghs04-gas-cylinder.svg" alt="Gas under pressure">
+    </div>
+    <div class="haz">
+      <div class="sig">DANGER</div>
+      <div class="hs">Extremely flammable gas. Contains gas under pressure; may explode if heated.</div>
+      <div class="ps">Keep away from heat, hot surfaces, sparks, open flames and other ignition sources. No smoking. Leaking gas fire: do not extinguish unless the leak can be stopped safely. In case of leakage, eliminate all ignition sources. Protect from sunlight. Store in a well-ventilated place.</div>
+      <div class="rule2"></div>
+      <div class="carry">Close the valve after use<br>Carry upright and secured, never in the cab</div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {"src":"29-toolbox-lid.html","title":"Toolbox lid sticker","group":"Toolbox & kit labels","size":"300×100 mm + 3 mm bleed",
+   "outputs":["print/29-toolbox-lid.pdf"],"previews":["previews/29-toolbox-lid-1.png"],
+   "notes":"For the lid, where customers see it on site. Scale it to your toolbox and keep about 15 mm clear of hinges, catches and the handle. Print on polymeric vinyl with a matt or gloss laminate. It also works as cut vinyl (white, blue and yellow layers) on a dark box."},
+  {"src":"30-toolbox-sticker-sheet.html","title":"Toolbox sticker sheet","group":"Toolbox & kit labels","size":"A4 · page 1 artwork, page 2 cut lines",
+   "outputs":["print/30-toolbox-sticker-sheet.pdf"],"previews":["previews/30-toolbox-sticker-sheet-1.png","previews/30-toolbox-sticker-sheet-2.png"],
+   "notes":"2 property labels, 2 'Sharp blades inside' labels, 15 compartment labels (one blank to write on), 8 numbered tool tags, 2 round logo stickers, and 12 spare 10 mm hazard symbols sized for the boxes on the cleaner and application fluid labels. Each sticker has 1.5 mm bleed. Page 2 shows the kiss-cut lines in magenta, in the same positions, for your cutter."},
+  {"src":"31-bottle-labels.html","title":"Spray bottle labels","group":"Toolbox & kit labels","size":"70×100 mm + 3 mm bleed · 3 labels",
+   "outputs":["print/31-bottle-labels.pdf"],"previews":["previews/31-bottle-labels-1.png","previews/31-bottle-labels-2.png","previews/31-bottle-labels-3.png"],
+   "notes":"Page 1 is isopropyl alcohol (IPA), blue, with the standard propan-2-ol hazard warnings (flammable, eye irritant). Page 2 is surface cleaner, yellow. Page 3 is application fluid, charcoal. Hazards for the cleaner and application fluid depend on which brand you buy, so those labels have a box to write the product name and hazards from the supplier's label or safety data sheet, plus two spaces for the spare hazard stickers. Print on white polypropylene or vinyl and laminate it. IPA will smudge an unlaminated print."},
+  {"src":"32-propane-label.html","title":"Propane canister label","group":"Toolbox & kit labels","size":"150×50 mm + 3 mm bleed",
+   "outputs":["print/32-propane-label.pdf"],"previews":["previews/32-propane-label-1.png"],
+   "notes":"A band for your torch gas canister with the standard propane warnings (extremely flammable gas, gas under pressure). Fit it so it doesn't cover the manufacturer's own label, warnings or valve. Shrink to fit smaller canisters."}
+]

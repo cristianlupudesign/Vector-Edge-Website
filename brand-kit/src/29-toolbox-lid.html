@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Toolbox lid sticker — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="306mm 106mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Toolbox lid sticker: 300 x 100 mm trim + 3 mm bleed = 306 x 106 mm.
+     Scale to the lid: keep about 15 mm clear of hinges, catches and the handle. */
+  .page { width: 306mm; height: 106mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .logo { position: absolute; left: 14mm; top: 27.5mm; width: 112mm; }
+  .div { position: absolute; left: 139mm; top: 25mm; bottom: 24mm; width: 0; border-left: 0.6mm solid #4a4a47; }
+  .copy { position: absolute; left: 150mm; top: 29.5mm; right: 14mm; }
+  .eyebrow2 { font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
+  .phone { font-family: var(--ve-display); font-size: 50pt; line-height: 0.95; letter-spacing: 0.01em; margin-top: 2mm; }
+  .web { font-family: var(--ve-cond); font-weight: 700; font-size: 17pt; letter-spacing: 0.02em; margin-top: 1.5mm; }
+  .web span { color: var(--ve-yellow); }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 17mm; }
+  .band .y { position: absolute; left: -2mm; bottom: 0; width: 196mm; height: 17mm; background: var(--ve-yellow); clip-path: polygon(0 0, 100% 0, calc(100% - 12.8mm) 100%, 0 100%); }
+  .band .b { position: absolute; right: -2mm; bottom: 0; width: 116mm; height: 17mm; background: var(--ve-blue); clip-path: polygon(12.8mm 0, 100% 0, 100% 100%, 0 100%); }
+  .band .t { position: absolute; left: 14mm; bottom: 4.6mm; font-family: var(--ve-display); font-size: 15pt; letter-spacing: 0.16em; color: var(--ve-charcoal); }
+  .band .t2 { position: absolute; right: 14mm; bottom: 4.6mm; font-family: var(--ve-display); font-size: 15pt; letter-spacing: 0.16em; color: var(--ve-white); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Toolbox lid sticker · 300 × 100 mm + 3 mm bleed</div>
+  <section class="page">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <div class="div"></div>
+    <div class="copy">
+      <div class="eyebrow2">MOBILE SIGNWRITING · WEST LONDON</div>
+      <div class="phone">07348 580 359</div>
+      <div class="web"><span>vectoredge.co.uk</span> · @vectoredge.co.uk</div>
+    </div>
+    <div class="band">
+      <div class="y"></div><div class="b"></div>
+      <div class="t">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</div>
+      <div class="t2">MAKE THEM SELL.</div>
+    </div>
+  </section>
+</body>
+</html>

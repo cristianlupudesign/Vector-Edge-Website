@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Toolbox sticker sheet — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="210mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 print-and-cut sticker sheet. Page 1 = artwork. Page 2 = cut lines only
+     (same positions) for the cutter. Each sticker carries 1.5 mm bleed past its cut line. */
+  .page { width: 210mm; height: 297mm; background: var(--ve-white); }
+  .sheet { position: absolute; left: 10mm; top: 9mm; width: 190mm; display: flex; flex-direction: column; gap: 4.5mm; }
+  .row { display: flex; gap: 5mm; align-items: flex-start; }
+  .lbl { font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.18em; color: #9a9a92; margin-bottom: -2.5mm; }
+
+  /* a sticker = cut box; .art bleeds 1.5 mm past it on the artwork page */
+  .st { position: relative; flex: none; }
+  .st .art { position: absolute; inset: -1.5mm; overflow: hidden; }
+  .st .in { position: absolute; inset: 1.5mm; }
+  .cutpage .st .art { display: none; }
+  .cutpage .st { outline: 0.25mm solid #FF00FF; outline-offset: 0; }
+  .cutpage .st.round { outline: none; border: 0.25mm solid #FF00FF; border-radius: 50%; }
+  .cutpage .st.diamond { outline: none; }
+  .cutpage .st.diamond::after { content: ""; position: absolute; inset: 1.47mm; border: 0.25mm solid #FF00FF; transform: rotate(45deg); }
+  .cutpage .lbl, .cutpage .note { visibility: hidden; }
+
+  /* PROPERTY */
+  .prop { width: 92.5mm; height: 40mm; }
+  .prop .art { background: var(--ve-charcoal); color: var(--ve-white); }
+  .prop .logo { position: absolute; left: 6mm; top: 6mm; width: 38mm; }
+  .prop .t1 { position: absolute; left: 6mm; top: 21.5mm; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.1em; color: var(--ve-yellow); }
+  .prop .t2 { position: absolute; left: 6mm; top: 27.5mm; font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.15; }
+  .prop .t2 b { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; letter-spacing: 0.02em; }
+  .prop .sl { position: absolute; right: -1mm; top: -1mm; bottom: -1mm; width: 20mm; background: var(--ve-blue); clip-path: polygon(11mm 0, 100% 0, 100% 100%, 0 100%); }
+  .prop .sy { position: absolute; right: 13mm; top: -1mm; bottom: -1mm; width: 14mm; background: var(--ve-yellow); clip-path: polygon(11mm 0, 100% 0, 3mm 100%, 0 100%); }
+
+  /* SHARP */
+  .sharp { width: 92.5mm; height: 26mm; }
+  .sharp .art { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .sharp svg { position: absolute; left: 6mm; top: 5.2mm; width: 19mm; height: 18.6mm; }
+  .sharp .t1 { position: absolute; left: 29mm; top: 4.8mm; font-family: var(--ve-display); font-size: 22pt; line-height: 0.9; }
+  .sharp .t2 { position: absolute; left: 29mm; top: 20.4mm; font-family: var(--ve-cond); font-weight: 700; font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* COMPARTMENT */
+  .comp { width: 60mm; height: 17mm; }
+  .comp .art { background: var(--ve-white); border: 0 solid transparent; }
+  .comp .tab { position: absolute; left: 0; top: 0; bottom: 0; width: 13mm; background: var(--ve-blue); clip-path: polygon(0 0, 100% 0, calc(100% - 5mm) 100%, 0 100%); }
+  .comp .tab img { position: absolute; left: 2.6mm; top: 5.8mm; width: 6mm; }
+  .comp .frame { position: absolute; inset: 2.6mm; border: 0.35mm solid var(--ve-charcoal); }
+  .comp .name { position: absolute; left: 14.5mm; right: 3mm; top: 50%; transform: translateY(-50%); font-family: var(--ve-display); font-size: 14pt; line-height: 0.92; letter-spacing: 0.03em; }
+  .comp.alt .tab { background: var(--ve-charcoal); }
+  .comp .name:empty { left: 16mm; right: 5mm; top: auto; bottom: 5mm; transform: none; height: 0; border-bottom: 0.3mm solid var(--ve-rule); }
+
+  /* TOOL TAGS */
+  .tag { width: 42mm; height: 12mm; }
+  .tag .art { background: var(--ve-blue); color: var(--ve-white); }
+  .tag img { position: absolute; left: 3.5mm; top: 3.5mm; width: 7.4mm; }
+  .tag .n { position: absolute; left: 13mm; top: 3.2mm; font-family: var(--ve-display); font-size: 9.5pt; letter-spacing: 0.08em; line-height: 1; }
+  .tag .n small { display: block; font-family: var(--ve-cond); font-weight: 600; font-size: 6.5pt; letter-spacing: 0.04em; color: var(--ve-yellow); margin-top: 0.4mm; }
+  .tag .w { position: absolute; right: 3.5mm; top: 3mm; width: 10mm; height: 6mm; background: var(--ve-white); }
+
+  /* ROUND MARK */
+  .round { width: 34mm; height: 34mm; }
+  .round .art { border-radius: 50%; background: var(--ve-blue); }
+  .round img { position: absolute; left: 50%; top: 52%; width: 20mm; transform: translate(-54%, -50%); }
+  .round.dark .art { background: var(--ve-charcoal); }
+
+  /* SPARE HAZARD PICTOGRAMS (fit the slots on the cleaner / application fluid labels) */
+  .diamond { width: 10.3mm; height: 10.3mm; }
+  .diamond .art { inset: 0; overflow: visible; }
+  .diamond img { width: 10.3mm; height: 10.3mm; display: block; }
+  .ghsrow { display: flex; gap: 4mm; flex-wrap: wrap; width: 84mm; }
+
+  .note { position: absolute; left: 10mm; right: 10mm; bottom: 7mm; display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; color: #9a9a92; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Toolbox sticker sheet · A4 · page 1 artwork, page 2 cut lines</div>
+  <template id="sheet">
+    <div class="sheet">
+      <div class="lbl">PROPERTY LABELS</div>
+      <div class="row">
+        <div class="st prop"><div class="art"><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><div class="t1">PROPERTY OF VECTOR EDGE</div><div class="t2">If found, please call<br><b>07348 580 359</b></div><div class="sy"></div><div class="sl"></div></div></div>
+        <div class="st prop"><div class="art"><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><div class="t1">PROPERTY OF VECTOR EDGE</div><div class="t2">If found, please call<br><b>07348 580 359</b></div><div class="sy"></div><div class="sl"></div></div></div>
+      </div>
+      <div class="lbl">BLADE COMPARTMENT</div>
+      <div class="row">
+        <div class="st sharp"><div class="art"><svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 4 L96 84 L4 84 Z" fill="#2B2B2B"/><path d="M50 20 L83 77 L17 77 Z" fill="#E5E521"/><path d="M45.5 36 L54.5 36 L53 60 L47 60 Z" fill="#2B2B2B"/><circle cx="50" cy="68" r="4.4" fill="#2B2B2B"/></svg><div class="t1">SHARP BLADES<br>INSIDE</div><div class="t2">Handle with care · blades capped</div></div></div>
+        <div class="st sharp"><div class="art"><svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 4 L96 84 L4 84 Z" fill="#2B2B2B"/><path d="M50 20 L83 77 L17 77 Z" fill="#E5E521"/><path d="M45.5 36 L54.5 36 L53 60 L47 60 Z" fill="#2B2B2B"/><circle cx="50" cy="68" r="4.4" fill="#2B2B2B"/></svg><div class="t1">SHARP BLADES<br>INSIDE</div><div class="t2">Handle with care · blades capped</div></div></div>
+      </div>
+      <div class="lbl">COMPARTMENT LABELS</div>
+      <div class="row" id="comp1"></div>
+      <div class="row" id="comp2"></div>
+      <div class="row" id="comp3"></div>
+      <div class="row" id="comp4"></div>
+      <div class="row" id="comp5"></div>
+      <div class="lbl">TOOL TAGS · WRITE THE NUMBER IN THE WHITE BOX</div>
+      <div class="row" id="tags1"></div>
+      <div class="row" id="tags2"></div>
+      <div class="row" style="gap:8mm">
+        <div>
+          <div class="lbl" style="margin-bottom:2mm">ROUND LOGO STICKERS</div>
+          <div class="row">
+            <div class="st round"><div class="art"><img src="../assets/logo-mark-on-blue.svg" alt=""></div></div>
+            <div class="st round dark"><div class="art"><img src="../assets/logo-mark.svg" alt=""></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="lbl" style="margin-bottom:2mm">SPARE HAZARD SYMBOLS · FOR THE CLEANER &amp; APP FLUID LABELS</div>
+          <div class="ghsrow" id="ghs"></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><span>Print on white polymeric vinyl and laminate. Kiss-cut on the magenta lines (page 2).</span><span>VECTOR EDGE · vectoredge.co.uk</span></div>
+  </template>
+
+  <section class="page" id="p1"></section>
+  <section class="page cutpage" id="p2"></section>
+
+<script>
+  const tpl = document.getElementById('sheet');
+  const names = ['Squeegees', 'Knives &amp; blades', 'Spare blades', 'Knifeless tape', 'Masking &amp; app tape', 'Measuring &amp; levels',
+                 'Heat gun', 'Cleaning &amp; prep', 'Magnets &amp; positioning', 'Gloves', 'Pens &amp; markers', 'Offcuts &amp; spares',
+                 'IPA &amp; solvents', 'Application fluid', ''];
+  const comp = (n, i) => `<div class="st comp${i % 2 ? ' alt' : ''}"><div class="art"><div class="tab"><img src="../assets/logo-mark-mono-white.svg" alt=""></div><div class="frame"></div><div class="name">${n}</div></div></div>`;
+  const tag = () => `<div class="st tag"><div class="art"><img src="../assets/logo-mark-on-blue.svg" alt=""><div class="n">VECTOR EDGE<small>07348 580 359</small></div><div class="w"></div></div></div>`;
+  const ghs = (f) => `<div class="st diamond"><div class="art"><img src="../assets/ghs/${f}.svg" alt=""></div></div>`;
+  for (const id of ['p1', 'p2']) {
+    const pg = document.getElementById(id);
+    pg.appendChild(tpl.content.cloneNode(true));
+    [0, 1, 2, 3, 4].forEach((r) => { pg.querySelector('#comp' + (r + 1)).innerHTML = names.slice(r * 3, r * 3 + 3).map((n, i) => comp(n, r * 3 + i)).join(''); });
+    pg.querySelector('#tags1').innerHTML = [1, 2, 3, 4].map(tag).join('');
+    pg.querySelector('#tags2').innerHTML = [1, 2, 3, 4].map(tag).join('');
+    pg.querySelector('#ghs').innerHTML = [...Array(6)].map(() => ghs('ghs02-flame')).join('') + [...Array(6)].map(() => ghs('ghs07-exclamation')).join('');
+    pg.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+  }
+</script>
+</body>
+</html>
