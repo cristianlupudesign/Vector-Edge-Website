@@ -30,13 +30,18 @@
   .back ol li::before { content: counter(s, decimal-leading-zero); font: 400 13pt/1 var(--ve-display); color: var(--ve-blue); padding-top: 0.4mm; }
   .back ol li strong { display: block; font: 400 10pt/1.05 var(--ve-display); letter-spacing: 0.06em; }
   .back ol li p { font: 500 8.2pt/1.35 var(--ve-cond); color: var(--ve-muted); margin-top: 0.4mm; }
-  .back .rated { position: absolute; left: 10mm; right: 10mm; bottom: 28mm; background: var(--ve-yellow); padding: 2mm 3mm;
+  .back .rated { position: absolute; left: 10mm; right: 10mm; bottom: 40mm; background: var(--ve-yellow); padding: 2mm 3mm;
                  font: 400 10pt/1.1 var(--ve-display); letter-spacing: 0.08em; }
   .back .rated span { font-family: var(--ve-cond); font-weight: 500; letter-spacing: 0; font-size: 7.6pt; display: block; margin-top: 0.4mm; }
-  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 24mm; background: var(--ve-charcoal); color: var(--ve-white); }
-  .back .foot .contact { position: absolute; left: 10mm; top: 4.6mm; font-size: 7.8pt; line-height: 1.5; }
-  .back .foot .contact b { color: var(--ve-yellow); font-size: 6.8pt; min-width: 5mm; }
-  .back .foot .qrbox { position: absolute; right: 10mm; top: 3.6mm; width: 15mm; padding: 1.3mm; background: var(--ve-white); }
+  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 36mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .foot .ask { position: absolute; left: 10mm; top: 6mm; right: 36mm; }
+  .back .foot .ask h3 { font: 400 15pt/0.95 var(--ve-display); letter-spacing: 0.02em; margin: 0; }
+  .back .foot .ask h3 span { color: var(--ve-yellow); }
+  .back .foot .ask p { font: 500 7.8pt/1.3 var(--ve-cond); color: rgba(255,255,255,0.85); margin: 1.4mm 0 0; }
+  .back .foot .line { position: absolute; left: 10mm; right: 10mm; bottom: 5.2mm; padding-top: 2mm; border-top: 0.25mm solid #4a4a47;
+                      font: 600 7.4pt/1 var(--ve-cond); letter-spacing: 0.03em; color: rgba(255,255,255,0.9); }
+  .back .foot .line b { color: var(--ve-yellow); font-weight: 600; }
+  .back .foot .qrbox { position: absolute; right: 10mm; top: 5mm; width: 20mm; padding: 1.5mm; background: var(--ve-white); }
   .back .foot .qrbox img { width: 100%; }
 </style>
 </head>
@@ -63,12 +68,12 @@
     </ol>
     <div class="rated">RATED 5–7 YEARS OUTDOORS<span>Laminated against fuel, jet washes and UK weather.</span></div>
     <div class="foot">
-      <ul class="contact">
-        <li><b>T</b>07348 580 359</li>
-        <li><b>E</b>support@vectoredge.co.uk</li>
-        <li><b>W</b>vectoredge.co.uk</li>
-      </ul>
-      <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
+      <div class="ask">
+        <h3>HAPPY WITH THE JOB?<br><span>LEAVE US A REVIEW.</span></h3>
+        <p>Scan the code. It takes a minute and really helps a small local business.</p>
+      </div>
+      <div class="qrbox"><img class="qr" src="../assets/qr/leave-a-review.svg" alt="QR code to the Vector Edge review page"></div>
+      <div class="line"><b>T</b> 07348 580 359 &nbsp;·&nbsp; <b>E</b> support@vectoredge.co.uk &nbsp;·&nbsp; <b>W</b> vectoredge.co.uk</div>
     </div>
   </section>
 </body>
