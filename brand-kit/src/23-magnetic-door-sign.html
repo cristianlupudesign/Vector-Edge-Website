@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
   /* Shaped magnetic door signs, 600 x 300 mm overall + 3 mm bleed.
-     The outline leans forward like the italic wordmark, with 14 mm rounded corners
-     (round corners keep a magnet from lifting at speed).
+     An irregular "cut shard" outline: stepped notch from the logo mark, raked front edge,
+     clipped corners, all rounded at 14 mm (round corners keep a magnet from lifting at speed).
      Page 1 offside (driver door, leans right), page 2 nearside (passenger door, leans left),
      pages 3-4 the matching cut lines. Text is never mirrored. */
   .page { width: 606mm; height: 306mm; background: transparent; }
@@ -25,21 +25,25 @@
   <section class="page" data-side="ns" data-mode="cut"></section>
 
 <script>
-  const W = 600, H = 300, LEAN = 60, R = 14, BLEED = 3;
+  const W = 600, H = 300, R = 14, BLEED = 3;
   const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B';
 
-  // Trim outline as a polygon. Offside leans right (top shifted towards the front of the van).
+  // Irregular "cut shard" outline. Offside (front of the van to the right):
+  // a stepped notch at the back top (from the logo mark's stepped top), a raked front edge,
+  // and clipped bottom corners. Every edge is 50 mm+ and every corner rounded at 14 mm,
+  // so nothing is thin enough to peel up at speed.
+  const OS = [[0, 52], [88, 52], [120, 0], [600, 0], [558, 232], [498, 300], [44, 300], [0, 254]];
   function shape(side) {
-    return side === 'os'
-      ? [[LEAN, 0], [W, 0], [W - LEAN, H], [0, H]]
-      : [[0, 0], [W - LEAN, 0], [W, H], [LEAN, H]];
+    return side === 'os' ? OS : OS.map(([x, y]) => [W - x, y]).reverse();
   }
-  // Offset a convex polygon (clockwise in screen space) outward by d.
+  // Offset a simple polygon outward by d (mitred), works for this shape's one concave corner too.
   function offset(pts, d) {
     const n = pts.length, lines = [];
+    let area = 0; for (let i = 0; i < n; i++) { const [a, b] = pts[i], [c, e] = pts[(i + 1) % n]; area += a * e - c * b; }
+    const sgn = area > 0 ? 1 : -1;
     for (let i = 0; i < n; i++) {
       const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % n];
-      const len = Math.hypot(x2 - x1, y2 - y1), nx = (y2 - y1) / len, ny = -(x2 - x1) / len;
+      const len = Math.hypot(x2 - x1, y2 - y1), nx = sgn * (y2 - y1) / len, ny = -sgn * (x2 - x1) / len;
       lines.push([[x1 + nx * d, y1 + ny * d], [x2 + nx * d, y2 + ny * d]]);
     }
     return lines.map((l, i) => {
@@ -62,49 +66,35 @@
     }
     return d + 'Z';
   }
-  // x of the slanted left/right edge at height y (trim), for laying out inside the shape
-  const leftX = (side, y) => side === 'os' ? LEAN * (1 - y / H) : LEAN * (y / H);
-  const rightX = (side, y) => side === 'os' ? W - LEAN * (y / H) : W - LEAN * (1 - y / H);
 
   function art(side) {
-    const trim = shape(side), bleed = offset(trim, BLEED);
-    const id = 'clip-' + side;
-    // bottom band follows the lean: blue slab, then the yellow shard, cut at the same angle as the edges
-    const bandTop = 238, slope = LEAN / H;              // run per unit height
-    const k = (y) => (side === 'os' ? -1 : 1) * slope * y;  // horizontal shift of a parallel slanted line
-    const splitX = side === 'os' ? 362 : 240;           // where blue meets yellow (at bandTop)
-    const blue = side === 'os'
-      ? `M-10,${bandTop} L${splitX},${bandTop} L${splitX + k(H + 10 - bandTop)},${H + 10} L-10,${H + 10}Z`
-      : `M${splitX},${bandTop} L${W + 10},${bandTop} L${W + 10},${H + 10} L${splitX + k(H + 10 - bandTop)},${H + 10}Z`;
-    const yel = side === 'os'
-      ? `M${splitX + 14},${bandTop} L${W + 10},${bandTop} L${W + 10},${H + 10} L${splitX + 14 + k(H + 10 - bandTop)},${H + 10}Z`
-      : `M-10,${bandTop} L${splitX - 14},${bandTop} L${splitX - 14 + k(H + 10 - bandTop)},${H + 10} L-10,${H + 10}Z`;
-    // a thin yellow hairline shard above the band
-    const hair = `M-10,${bandTop - 9} L${W + 10},${bandTop - 9} L${W + 10},${bandTop - 6} L-10,${bandTop - 6}Z`;
-
-    // content block sits inside the lean: anchor it to the slanted left edge on the offside,
-    // and to the right edge on the nearside so it always "rides" the front
-    const x0 = side === 'os' ? leftX(side, 40) + 34 : rightX(side, 40) - 34;
-    const anchor = side === 'os' ? 'start' : 'end';
-    const logoW = 236, logoH = logoW * 213 / 655;
-    const logoX = side === 'os' ? x0 : x0 - logoW;
-    const bandText = side === 'os'
-      ? `<text x="${leftX(side, 278) + 30}" y="277" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>
-         <text x="${rightX(side, 278) - 30}" y="277" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="${CH}">vectoredge.co.uk</text>`
-      : `<text x="${leftX(side, 278) + 30}" y="277" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="${CH}">vectoredge.co.uk</text>
-         <text x="${rightX(side, 278) - 30}" y="277" text-anchor="end" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>`;
+    const os = side === 'os';
+    const X = (x) => (os ? x : W - x);                    // mirror positions, never the lettering
+    const bleed = offset(shape(side), BLEED), id = 'clip-' + side;
+    const poly = (pts, fill) => `<polygon points="${pts.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${fill}"/>`;
+    // bottom band: blue slab from the back, yellow shard at the front, split raked like the front edge
+    const band = poly([[-10, 240], [372, 240], [360, 310], [-10, 310]], BL)
+               + poly([[386, 240], [W + 10, 240], [W + 10, 310], [374, 310]], YL)
+               + poly([[-10, 230], [W + 10, 230], [W + 10, 233], [-10, 233]], YL);
+    // a slim yellow shard echoing the logo, running along the raked front edge
+    const shard = poly([[574, 18], [586, 18], [548, 222], [536, 222]], YL);
+    const logoW = 232, logoH = logoW * 213 / 655;
+    const a = os ? 'start' : 'end';
+    const bandL = os
+      ? `<text x="${X(52)}" y="277" text-anchor="${a}" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>`
+      : `<text x="${X(52)}" y="277" text-anchor="${a}" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>`;
+    const web = `<text x="${X(500)}" y="277" text-anchor="${os ? 'end' : 'start'}" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="${CH}">vectoredge.co.uk</text>`;
     return `
     <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
       <defs><clipPath id="${id}"><path d="${rounded(bleed, R + BLEED)}"/></clipPath></defs>
       <g clip-path="url(#${id})">
         <rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#fff"/>
-        <path d="${hair}" fill="${YL}"/>
-        <path d="${blue}" fill="${BL}"/>
-        <path d="${yel}" fill="${YL}"/>
-        <image href="../assets/logo-full.svg" x="${logoX}" y="34" width="${logoW}" height="${logoH}"/>
-        <text x="${x0}" y="142" text-anchor="${anchor}" font-family="Bebas Neue" font-size="15" letter-spacing="3.6" fill="${BL}">MOBILE SIGNWRITING · WEST LONDON</text>
-        <text x="${x0}" y="214" text-anchor="${anchor}" font-family="Bebas Neue" font-size="78" letter-spacing="0.6" fill="${CH}">07348 580 359</text>
-        ${bandText}
+        ${band}${shard}
+        <image href="../assets/logo-full.svg" x="${os ? 286 : W - 286 - logoW}" y="26" width="${logoW}" height="${logoH}"/>
+        <text x="${X(40)}" y="96" text-anchor="${a}" font-family="Bebas Neue" font-size="15" letter-spacing="3.4" fill="${BL}">MOBILE SIGNWRITING</text>
+        <text x="${X(40)}" y="114" text-anchor="${a}" font-family="Bebas Neue" font-size="15" letter-spacing="3.4" fill="${CH}">WEST LONDON · HA4</text>
+        <text x="${X(40)}" y="208" text-anchor="${a}" font-family="Bebas Neue" font-size="80" letter-spacing="0.6" fill="${CH}">07348 580 359</text>
+        ${bandL}${web}
       </g>
     </svg>`;
   }
@@ -113,7 +103,7 @@
     <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
       <rect x="${-BLEED}" y="${-BLEED}" width="${W + 2 * BLEED}" height="${H + 2 * BLEED}" fill="#fff"/>
       <path d="${rounded(shape(side), R)}" fill="none" stroke="#FF00FF" stroke-width="0.4"/>
-      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="9" fill="#FF00FF">CUT LINE · ${side === 'os' ? 'OFFSIDE (DRIVER) DOOR' : 'NEARSIDE (PASSENGER) DOOR'} · 600 × 300 mm · 14 mm corners</text>
+      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="9" fill="#FF00FF">CUT LINE · ${side === 'os' ? 'OFFSIDE (DRIVER) DOOR' : 'NEARSIDE (PASSENGER) DOOR'} · 600 × 300 mm overall · 14 mm corners</text>
     </svg>`;
   }
   document.querySelectorAll('.page').forEach((p) => {
