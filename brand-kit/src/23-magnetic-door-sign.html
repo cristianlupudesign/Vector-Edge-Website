@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
   /* Shaped magnetic door signs, 600 x 300 mm overall + 3 mm bleed.
-     An irregular "cut shard" outline: stepped notch from the logo mark, raked front edge,
-     clipped corners, all rounded at 14 mm (round corners keep a magnet from lifting at speed).
+     Aggressive arrowhead outline: forward-pointing nose, deep stepped notch from the logo mark,
+     clipped back corner, all rounded at 10 mm (round corners keep a magnet from lifting at speed).
      Page 1 offside (driver door, leans right), page 2 nearside (passenger door, leans left),
      pages 3-4 the matching cut lines. Text is never mirrored. */
   .page { width: 606mm; height: 306mm; background: transparent; }
@@ -25,14 +25,14 @@
   <section class="page" data-side="ns" data-mode="cut"></section>
 
 <script>
-  const W = 600, H = 300, R = 14, BLEED = 3;
-  const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B';
+  const W = 600, H = 300, R = 10, BLEED = 3;
+  const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B', DK = '#1E1E1E';
 
-  // Irregular "cut shard" outline. Offside (front of the van to the right):
-  // a stepped notch at the back top (from the logo mark's stepped top), a raked front edge,
-  // and clipped bottom corners. Every edge is 50 mm+ and every corner rounded at 14 mm,
-  // so nothing is thin enough to peel up at speed.
-  const OS = [[0, 52], [88, 52], [120, 0], [600, 0], [558, 232], [498, 300], [44, 300], [0, 254]];
+  // Aggressive "arrowhead" outline. Offside (front of the van to the right):
+  // a forward-pointing nose, a deep stepped notch at the back top (from the logo mark),
+  // a clipped back-bottom corner. Corners rounded at 10 mm, no angle sharper than ~95 deg,
+  // so it still sits flat and won't peel at speed.
+  const OS = [[0, 58], [78, 58], [116, 0], [498, 0], [600, 128], [540, 300], [58, 300], [0, 236]];
   function shape(side) {
     return side === 'os' ? OS : OS.map(([x, y]) => [W - x, y]).reverse();
   }
@@ -72,29 +72,26 @@
     const X = (x) => (os ? x : W - x);                    // mirror positions, never the lettering
     const bleed = offset(shape(side), BLEED), id = 'clip-' + side;
     const poly = (pts, fill) => `<polygon points="${pts.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${fill}"/>`;
-    // bottom band: blue slab from the back, yellow shard at the front, split raked like the front edge
-    const band = poly([[-10, 240], [372, 240], [360, 310], [-10, 310]], BL)
-               + poly([[386, 240], [W + 10, 240], [W + 10, 310], [374, 310]], YL)
-               + poly([[-10, 230], [W + 10, 230], [W + 10, 233], [-10, 233]], YL);
-    // a slim yellow shard echoing the logo, running along the raked front edge
-    const shard = poly([[574, 18], [586, 18], [548, 222], [536, 222]], YL);
-    const logoW = 232, logoH = logoW * 213 / 655;
-    const a = os ? 'start' : 'end';
-    const bandL = os
-      ? `<text x="${X(52)}" y="277" text-anchor="${a}" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>`
-      : `<text x="${X(52)}" y="277" text-anchor="${a}" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>`;
-    const web = `<text x="${X(500)}" y="277" text-anchor="${os ? 'end' : 'start'}" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="${CH}">vectoredge.co.uk</text>`;
+    // blue wedge filling the nose, a thin yellow blade along its edge
+    const wedge = poly([[452, -10], [620, -10], [620, 320], [500, 320], [544, 150]], BL)
+                + poly([[434, -10], [446, -10], [538, 150], [494, 320], [482, 320], [526, 150]], YL);
+    // yellow slash band (services) and the blue strip under it, both raked at the front
+    const bands = poly([[-10, 212], [470, 212], [452, 248], [-10, 248]], YL)
+                + poly([[-10, 254], [449, 254], [425, 310], [-10, 310]], BL);
+    // italic lean pushes glyph tops forward, so the nearside (right-aligned) copy sits 14 mm further in
+    const it = (x, y, attrs, txt) => `<text transform="translate(${X(os ? x : x + 14)},${y}) skewX(-11)" text-anchor="${os ? 'start' : 'end'}" ${attrs}>${txt}</text>`;
+    const logoW = 206, logoH = logoW * 213 / 655;
     return `
     <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
       <defs><clipPath id="${id}"><path d="${rounded(bleed, R + BLEED)}"/></clipPath></defs>
       <g clip-path="url(#${id})">
-        <rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#fff"/>
-        ${band}${shard}
-        <image href="../assets/logo-full.svg" x="${os ? 286 : W - 286 - logoW}" y="26" width="${logoW}" height="${logoH}"/>
-        <text x="${X(40)}" y="96" text-anchor="${a}" font-family="Bebas Neue" font-size="15" letter-spacing="3.4" fill="${BL}">MOBILE SIGNWRITING</text>
-        <text x="${X(40)}" y="114" text-anchor="${a}" font-family="Bebas Neue" font-size="15" letter-spacing="3.4" fill="${CH}">WEST LONDON · HA4</text>
-        <text x="${X(40)}" y="208" text-anchor="${a}" font-family="Bebas Neue" font-size="80" letter-spacing="0.6" fill="${CH}">07348 580 359</text>
-        ${bandL}${web}
+        <rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="${DK}"/>
+        ${wedge}${bands}
+        <image href="../assets/logo-full-on-dark.svg" x="${os ? 132 : W - 132 - logoW}" y="18" width="${logoW}" height="${logoH}"/>
+        ${it(40, 112, `font-family="Bebas Neue" font-size="16" letter-spacing="3.4" fill="${YL}"`, 'MOBILE SIGNWRITING · WEST LONDON')}
+        ${it(36, 196, `font-family="Bebas Neue" font-size="88" letter-spacing="0.4" fill="#fff"`, '07348 580 359')}
+        ${it(44, 238, `font-family="Bebas Neue" font-size="19" letter-spacing="2" fill="${CH}"`, 'VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS')}
+        ${it(64, 291, `font-family="Barlow Condensed" font-weight="700" font-size="27" fill="#fff"`, 'vectoredge.co.uk')}
       </g>
     </svg>`;
   }
@@ -103,7 +100,7 @@
     <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
       <rect x="${-BLEED}" y="${-BLEED}" width="${W + 2 * BLEED}" height="${H + 2 * BLEED}" fill="#fff"/>
       <path d="${rounded(shape(side), R)}" fill="none" stroke="#FF00FF" stroke-width="0.4"/>
-      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="9" fill="#FF00FF">CUT LINE · ${side === 'os' ? 'OFFSIDE (DRIVER) DOOR' : 'NEARSIDE (PASSENGER) DOOR'} · 600 × 300 mm overall · 14 mm corners</text>
+      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="9" fill="#FF00FF">CUT LINE · ${side === 'os' ? 'OFFSIDE (DRIVER) DOOR' : 'NEARSIDE (PASSENGER) DOOR'} · 600 × 300 mm overall · 10 mm corners</text>
     </svg>`;
   }
   document.querySelectorAll('.page').forEach((p) => {

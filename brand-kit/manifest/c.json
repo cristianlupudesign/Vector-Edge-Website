@@ -56,7 +56,7 @@
   },
   {
     "src": "23-magnetic-door-sign.html",
-    "title": "Magnetic door signs (shaped)",
+    "title": "Magnetic door signs (arrowhead)",
     "group": "Vehicles",
     "size": "600×300 mm overall + 3 mm bleed · pair",
     "outputs": [
@@ -67,7 +67,7 @@
       "previews/23-magnetic-door-sign-2.png",
       "previews/23-magnetic-door-sign-3.png"
     ],
-    "notes": "An irregular shard shape, not a rectangle: a stepped notch taken from the logo mark, a raked front edge and clipped corners. Every corner is rounded at 14 mm and every edge is at least 50 mm, so nothing is thin enough to lift at speed. Page 1 is the offside (driver) door and page 2 the nearside (passenger) door. The shape is mirrored so the raked edge always faces the front of the van, but the lettering is never mirrored. Pages 3–4 are the cut lines. Print on 0.85 mm white magnetic sheet and cut on the line. Fit them on a flat, clean, dry door panel, clear of swage lines and handles. Take them off to wash the van and store them flat."
+    "notes": "An aggressive arrowhead shape: a nose pointing forward, a deep stepped notch taken from the logo mark, and a clipped back corner. It's near-black with a blue wedge in the nose, a yellow slash band, and italic lettering that leans like the logo. Corners are rounded at 10 mm and no angle is sharper than about 95°, so it still sits flat and won't peel at speed. Page 1 is the offside (driver) door and page 2 the nearside (passenger) door. The shape is mirrored so the nose points forward on both doors, but the lettering is never mirrored. Pages 3–4 are the cut lines. Print on 0.85 mm white magnetic sheet with a gloss laminate. Fit on a flat, clean, dry door panel, clear of swage lines and handles. Take them off to wash the van and store them flat."
   },
   {
     "src": "24-a-board.html",
