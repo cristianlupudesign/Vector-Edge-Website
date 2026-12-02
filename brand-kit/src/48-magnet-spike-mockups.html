@@ -21,7 +21,8 @@
   .cell svg { width: 100%; height: 100%; display: block; }
   .cell span { position: absolute; left: 4mm; top: 3.5mm; font: 400 7.6pt/1 var(--ve-display); letter-spacing: 0.16em; color: #55554F; }
   .vans { position: absolute; left: 16mm; right: 16mm; top: 143mm; height: 132mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-  .vans .cell { background: var(--ve-paper); }
+  .vans .cell { background: var(--ve-paper); overflow: hidden; }
+  .flat, .vans { grid-template-rows: 100%; }
   .ft { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font: 600 7.4pt/1 var(--ve-cond); color: var(--ve-muted); }
   .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-charcoal); }
 </style>
@@ -50,18 +51,15 @@
     const tips = o.filter((p) => p[0] <= 2); const V = [0, tips.reduce((a, p) => a + p[1], 0) / tips.length];
     const ys = [0, ...o.filter((p) => p[0] === rootX).map((p) => p[1]).filter((y) => y > 0 && y < H), H].sort((a, b) => a - b);
     const uniq = ys.filter((y, i) => i === 0 || y - ys[i - 1] > 3);
-    let bands = '';
-    for (let i = 0; i < uniq.length - 1; i++) {
-      const a = uniq[i], b = uniq[i + 1], c = BANDS[idea][i % BANDS[idea].length];
-      // colour each spike from the vanishing point to just inside the body, ending on a raked cut
-      const pt = [[V[0] - 40, V[1]], [rootX + 8, a], [rootX + 26, a], [rootX + 26 - (b - a) * 0.35, b], [rootX + 8, b]];
-      bands += `<polygon points="${pt.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${c}"/>`;
-    }
-    // blue nose wedge with a yellow blade, parallel to the nose edges
+    // one smooth surface: the spikes fade from the body colour into blue at the tips (no separate triangles)
+    const gx1 = X(V[0]), gx2 = X(rootX + 30);
+    const grad = `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${gx1}" y1="0" x2="${gx2}" y2="0">
+        <stop offset="0" stop-color="${BL}"/><stop offset="0.55" stop-color="#123c9e"/><stop offset="1" stop-color="${DK}"/></linearGradient>`;
+    const tailFill = `<rect x="${Math.min(X(-20), X(rootX + 30))}" y="-20" width="${rootX + 50}" height="${H + 40}" fill="url(#${id}g)"/>`;
+    // a single thin yellow line running parallel to the nose, nothing else up front
     const n = o.slice(0, 3);   // top-front, nose point, bottom-front
-    const off = 62;
-    const wedge = [[n[0][0] - off, -10], [W + 20, -10], [W + 20, H + 10], [n[2][0] - off, H + 10], [n[1][0] - off, n[1][1]]];
-    const blade = [[n[0][0] - off - 12, -10], [n[0][0] - off - 4, -10], [n[1][0] - off - 4, n[1][1]], [n[2][0] - off - 4, H + 10], [n[2][0] - off - 12, H + 10], [n[1][0] - off - 12, n[1][1]]];
+    const off = 34;
+    const blade = [[n[0][0] - off - 5, -10], [n[0][0] - off, -10], [n[1][0] - off, n[1][1]], [n[2][0] - off, H + 10], [n[2][0] - off - 5, H + 10], [n[1][0] - off - 5, n[1][1]]];
     const poly = (p, f) => `<polygon points="${p.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${f}"/>`;
     // lettering in the body, left-aligned from the spike roots on the offside, right-aligned on the nearside
     const x0 = rootX + 34, a = os ? 'start' : 'end';
@@ -69,10 +67,10 @@
     const logoW = 176, logoH = logoW * 213 / 655;
     const midY = H / 2;
     const d = 'M' + pts.map((p) => p.join(',')).join(' L') + 'Z';
-    return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+    return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath>${grad}</defs>
       <g clip-path="url(#${id})">
         <rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="${DK}"/>
-        ${bands}${poly(wedge, BL)}${poly(blade, YL)}
+        ${tailFill}${poly(blade, YL)}
         <image href="../assets/logo-full-on-dark.svg" x="${os ? x0 : W - x0 - 22 - logoW}" y="${midY - 112}" width="${logoW}" height="${logoH}"/>
         ${it(x0, midY - 26, `font-family="Bebas Neue" font-size="14" letter-spacing="3" fill="${YL}"`, 'MOBILE SIGNWRITING · WEST LONDON')}
         ${it(x0 - 2, midY + 40, `font-family="Bebas Neue" font-size="66" letter-spacing="0.3" fill="#fff"`, '07348 580 359')}
