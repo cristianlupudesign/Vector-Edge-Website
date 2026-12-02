@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Streetwear DTF artwork — Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="3.125">
+<meta name="ve:transparent" content="1">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* DTF colour artwork for the streetwear range, actual size, 300 dpi, transparent.
+     Reflective parts are NOT here: they are cut from reflective HTV (artwork/cut/*.svg). */
+  .page { background: transparent; }
+  .page svg { display: block; width: 100%; height: 100%; overflow: visible; }
+</style>
+</head>
+<body>
+<div class="screen-label">Streetwear DTF artwork · actual size · 300 dpi transparent PNG · reflective parts are separate cut files</div>
+<div id="out"></div>
+<script src="33-streetwear-paths.js"></script>
+<script src="33-streetwear-art.js"></script>
+<script>
+  const { A } = window.VE_ART;
+  document.getElementById('out').outerHTML = Object.values(A).map((a) =>
+    `<section class="page" data-name="${a.name}" style="width:${a.w}mm;height:${a.h}mm">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${a.w} ${a.h}">${a.svg('day')}</svg></section>`).join('\n');
+</script>
+</body>
+</html>

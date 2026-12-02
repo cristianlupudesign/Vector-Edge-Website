@@ -1,0 +1,71 @@
+[
+  {
+    "src": "33-streetwear-mockups.html",
+    "title": "Streetwear range lookbook & tech pack",
+    "group": "Streetwear range",
+    "size": "A4 landscape · 6 pages",
+    "outputs": [
+      "print/33-streetwear-mockups.pdf"
+    ],
+    "previews": [
+      "previews/33-streetwear-mockups-1.png",
+      "previews/33-streetwear-mockups-2.png",
+      "previews/33-streetwear-mockups-3.png",
+      "previews/33-streetwear-mockups-4.png",
+      "previews/33-streetwear-mockups-5.png",
+      "previews/33-streetwear-mockups-6.png"
+    ],
+    "notes": "Page 1 is the lookbook: the whole range by day and after dark. Pages 2–6 cover the heavyweight boxy tee, oversized hoodie, coach jacket, cargo trousers, and 5-panel cap & beanie. Each has front and back day views with placement callouts in mm, an after-dark view where the reflective parts light up, garment colours, the decoration method for every element (DTF colour print or reflective HTV), file names and a suggested blank. Blanks are generic types and weights: heavyweight 220–260 gsm boxy tee, 350–400 gsm oversized fleece hoodie, nylon or poly-cotton coach jacket, 260–300 gsm twill cargos, unstructured 5-panel cap, rib beanie. Reflective details are for style and extra visibility and don't replace certified hi-vis (EN ISO 20471)."
+  },
+  {
+    "src": "34-streetwear-artwork.html",
+    "title": "Streetwear DTF print files",
+    "group": "Streetwear range",
+    "size": "Actual size · 300 dpi transparent PNG · 11 files",
+    "outputs": [
+      "artwork/34-streetwear-artwork-beanie-patch.png",
+      "artwork/34-streetwear-artwork-cargo-hem-tab.png",
+      "artwork/34-streetwear-artwork-cargo-leg-text.png",
+      "artwork/34-streetwear-artwork-coach-back.png",
+      "artwork/34-streetwear-artwork-coach-chest.png",
+      "artwork/34-streetwear-artwork-hoodie-back-mark-blue.png",
+      "artwork/34-streetwear-artwork-hoodie-chest.png",
+      "artwork/34-streetwear-artwork-hoodie-sleeve-text.png",
+      "artwork/34-streetwear-artwork-tee-back-graphic.png",
+      "artwork/34-streetwear-artwork-tee-back-neck.png",
+      "artwork/34-streetwear-artwork-tee-chest-hit.png"
+    ],
+    "previews": [
+      "previews/34-streetwear-artwork-1.png",
+      "previews/34-streetwear-artwork-2.png",
+      "previews/34-streetwear-artwork-3.png",
+      "previews/34-streetwear-artwork-4.png",
+      "previews/34-streetwear-artwork-5.png",
+      "previews/34-streetwear-artwork-6.png",
+      "previews/34-streetwear-artwork-7.png",
+      "previews/34-streetwear-artwork-8.png",
+      "previews/34-streetwear-artwork-9.png",
+      "previews/34-streetwear-artwork-10.png",
+      "previews/34-streetwear-artwork-11.png"
+    ],
+    "notes": "Colour artwork for DTF transfers at actual size: tee chest hit, back graphic and back neck; hoodie centre chest, oversized blue back mark and sleeve text; coach jacket chest and back block; cargo leg text and pocket tab; beanie patch. The sleeve and leg text files are horizontal: press them rotated 90° so they read down the sleeve or leg. The tee back graphic leaves a gap for the reflective CUT · WEED · APPLY line. The hoodie's blue mark lines up with the reflective shard cut file to rebuild the full logo mark."
+  },
+  {
+    "src": "artwork/cut/",
+    "title": "Reflective HTV cut files",
+    "group": "Streetwear range",
+    "size": "Vector SVG · actual size in mm · 8 files",
+    "outputs": [
+      "artwork/cut/cap-mark.svg",
+      "artwork/cut/cargo-flap-strip.svg",
+      "artwork/cut/cargo-hem-bands.svg",
+      "artwork/cut/coach-yoke-bar.svg",
+      "artwork/cut/hoodie-back-shard.svg",
+      "artwork/cut/hoodie-sleeve-stripes.svg",
+      "artwork/cut/tee-back-line.svg",
+      "artwork/cut/tee-sleeve-stripes.svg"
+    ],
+    "previews": [],
+    "notes": "Single-colour cut files for silver reflective heat-transfer vinyl, at actual size in mm: hoodie back shard, hoodie forearm stripes, tee back line, tee sleeve stripes, coach yoke bar (MAKE THEM SELL. knocked out), cargo hem bands (cut 4 sets), cargo flap strip and cap mark. They are NOT mirrored: mirror them before cutting HTV. Weed, then press to the reflective vinyl maker's own time, temperature and pressure, and peel as they specify. Test on a spare garment first, especially nylon."
+  }
+]
