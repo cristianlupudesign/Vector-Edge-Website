@@ -42,9 +42,9 @@
   <section class="page" data-idea="C"></section>
 <script>
   const TITLES = {
-    A: ['IDEA A · SPIKES OFF THE TOP LINE', 'The top edge runs straight back into the longest spike; the spikes below get shorter, all aimed at one point.'],
-    B: ['IDEA B · SPIKES OFF THE BOTTOM LINE', 'The bottom edge runs straight back into the longest spike; the spikes above get shorter, all aimed at one point.'],
-    C: ['IDEA C · CENTRE SPIKE', 'One long centre spike with a shorter one either side, meeting at mid-height. Calmer, more like an arrow.'],
+    A: ['IDEA A · SWEEP UP', 'The back sweeps up into one point just above the top line, with three slim fingers along its lower edge, all pointing at the tip.'],
+    B: ['IDEA B · SWEEP DOWN', 'A shorter sweep that drops to a point on the bottom line, with three slim fingers along its upper edge.'],
+    C: ['IDEA C · CLEAN TAPER', 'One clean taper to a point at mid-height. No fingers: the quickest to cut and the toughest at speed.'],
   };
   function shapeSVG(pts, pad, numbers, fill) {
     const W = Math.max(...pts.map((p) => p[0])), H = Math.max(...pts.map((p) => p[1]));
@@ -84,7 +84,7 @@
         <table><thead><tr><th>Corner</th><th>Across (mm)</th><th>Down (mm)</th></tr></thead><tbody>${rows}</tbody></table>
         <p>Measure from the top-left corner of a ${s.width} × ${s.height} mm rectangle. Join the corners in order with a straight edge, then cut.</p>
         <p><b>Nearside:</b> use the same numbers but measure "across" from the right-hand edge instead, so the shape comes out mirrored.</p>
-        <p>Spike tips are cut flat (about 10 mm) so they don't lift or snag at speed.</p>
+        <p>The main tip is cut flat (about 10 mm) and finger tips about 8 mm, so nothing lifts or snags at speed.</p>
       </div>
       <div class="ft"><span><b>VECTOR EDGE</b> &nbsp;1:1 cut files in artwork/shapes/spikes-${k}-*-cut-1to1.svg</span><span>Measure the door's flat panel before cutting; scale everything evenly if it doesn't fit</span></div>`;
   });

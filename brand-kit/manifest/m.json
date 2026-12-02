@@ -1,9 +1,9 @@
 [
   {
     "src": "47-magnet-spike-ideas.html",
-    "title": "Door magnet spike ideas (hand-cut)",
+    "title": "Door magnet tail ideas (hand-cut)",
     "group": "Vehicles",
-    "size": "800 mm wide · 3 ideas · A3 marking-out sheets",
+    "size": "Up to 800 × 290 mm · 3 ideas · A3 marking-out sheets",
     "outputs": [
       "print/47-magnet-spike-ideas.pdf",
       "artwork/shapes/spikes-overview.png",
@@ -21,11 +21,11 @@
       "previews/47-magnet-spike-ideas-2.png",
       "previews/47-magnet-spike-ideas-3.png"
     ],
-    "notes": "Three outlines for the door magnets with speed spikes off the back, all straight edges and sharp corners for cutting by hand. A has the spikes coming off the top line, B off the bottom line, and C has a single centre spike. Each A3 page has the shape to scale with numbered corners and a table for marking out. For the nearside, use the same numbers but measure across from the right-hand edge. Spike tips are cut flat at about 10 mm. The 1:1 '-cut-1to1.svg' files can go to your cutter to make a template. To change the spike length, depth or overall width, edit and run tools/gen_magnet_spikes.py."
+    "notes": "Three hand-cut outlines where the back of the magnet sweeps into a point, all straight edges and sharp corners. A sweeps up to a point just above the top line, with three slim fingers along its lower edge. B is a shorter sweep down to a point on the bottom line, with fingers along its upper edge. C is one clean taper at mid-height. The main tip is cut flat at about 10 mm and the finger tips at about 8 mm. Each A3 page has numbered corners and a table for marking out. For the nearside, measure across from the right-hand edge. The 1:1 '-cut-1to1.svg' files can go to your cutter as a template. To change the shapes, edit and run tools/gen_magnet_spikes.py."
   },
   {
     "src": "48-magnet-spike-mockups.html",
-    "title": "Door magnet spike ideas with graphics",
+    "title": "Door magnet tail ideas with graphics",
     "group": "Vehicles",
     "size": "A3 · ideas A, B, C · flat and on the van",
     "outputs": [
@@ -36,6 +36,6 @@
       "previews/48-magnet-spike-mockups-2.png",
       "previews/48-magnet-spike-mockups-3.png"
     ],
-    "notes": "The three hand-cut spike shapes with graphics, smoothed out. Body and spikes are one near-black surface, and the spikes fade into blue at the tips instead of separate coloured triangles. A single thin yellow line runs parallel to the nose. The logo, italic phone number, web address and services sit in the body. Each page shows both doors flat, then on the front half of a generic medium van at scale. The fade needs printing, so print the graphics on the magnetic sheet, then cut the outline by hand using the marking-out sheets."
+    "notes": "The three swept-tail shapes with graphics. The body is one near-black surface and the tail fades into blue towards the point, with a single thin yellow line parallel to the nose. The lettering scales to fit each shape's body. Each page shows both doors flat, then on the front half of a generic medium van at scale. Print the graphics on the magnetic sheet, then cut the outline by hand using the marking-out sheets."
   }
 ]
