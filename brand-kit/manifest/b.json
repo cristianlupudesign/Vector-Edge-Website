@@ -70,7 +70,7 @@
   {
     "src": "15-review-card.html",
     "title": "Review request card",
-    "group": "Marketing",
+    "group": "Reviews",
     "size": "A6 · 105×148 mm + 3 mm bleed",
     "outputs": [
       "print/15-review-card.pdf"
@@ -79,7 +79,7 @@
       "previews/15-review-card-1.png",
       "previews/15-review-card-2.png"
     ],
-    "notes": "ACTION NEEDED: the QR currently points to vectoredge.co.uk. Swap assets/qr/website.svg in this file for a QR of your Google Business Profile review link before printing."
+    "notes": "The QR goes to vectoredge.co.uk/pages/leave-a-review, your review page, which sends people to Google. Create that page in Shopify first (see the review kit notes). Then you can change the Google link in the theme editor at any time without reprinting."
   },
   {
     "src": "16-roller-banner.html",

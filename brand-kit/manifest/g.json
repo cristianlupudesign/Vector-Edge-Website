@@ -1,0 +1,9 @@
+[
+  {"src":"../sections/leave-a-review.liquid","title":"Review page (website)","group":"Reviews","size":"Shopify page · vectoredge.co.uk/pages/leave-a-review",
+   "outputs":["sections/leave-a-review.liquid","templates/page.leave-a-review.json","brand-kit/reviews/review-kit.md"],
+   "previews":["previews/37-review-page-1.png","previews/37-review-page-2.png"],
+   "notes":"Every review QR, plate and message points here, so you can change the Google link without reprinting. It shows the Google button (plus Facebook if you add it), three prompts on what to write, and a private feedback form, the same for every customer. Setup: create a page with the handle leave-a-review using the leave-a-review template, then paste your Google review link in the theme editor. The full steps, text and email templates, and review reply templates are in brand-kit/reviews/review-kit.md."},
+  {"src":"36-review-plate.html","title":"Review plate","group":"Reviews","size":"100×100 mm + 3 mm bleed · 2 versions",
+   "outputs":["print/36-review-plate.pdf"],"previews":["previews/36-review-plate-1.png","previews/36-review-plate-2.png"],
+   "notes":"Page 1 is a scan-only plate. Page 2 is tap-or-scan: put an NFC tag behind it programmed with vectoredge.co.uk/pages/leave-a-review. Print on acrylic or Dibond for the counter, workshop or van dashboard, or as a sticker. Since you sell review plates, this doubles as a sample to show customers."}
+]

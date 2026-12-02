@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Aftercare leaflet — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="303mm 216mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 roll-fold (tri-fold) to DL. 297 x 210 mm trim + 3 mm bleed = 303 x 216 mm.
+     Outside (trim): flap 97 | back 100 | cover 100.  Inside (trim): 100 | 100 | 97.
+     Page coords below include the 3 mm bleed. Text sits 6 mm off folds and trim. */
+  .page { width: 303mm; height: 216mm; background: var(--ve-white); }
+  .panel { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+  .pad { position: absolute; top: 12mm; bottom: 12mm; }  /* 3 bleed + 9 */
+  .fold { position: absolute; top: 0; bottom: 0; width: 0; border-left: 0.2mm dashed #c8c8c0; z-index: 5; }
+  @media print { .fold { display: none; } }
+
+  h2.h { font-family: var(--ve-display); font-weight: 400; font-size: 19pt; line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; }
+  .kick { font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.18em; color: var(--ve-blue); margin-bottom: 1.6mm; }
+  .sec { display: flex; gap: 3.4mm; align-items: center; margin-bottom: 5.4mm; }
+  .sec svg { width: 13mm; height: 13mm; flex: none; }
+  ul.tips { list-style: none; display: flex; flex-direction: column; gap: 3.6mm; }
+  ul.tips li { font-family: var(--ve-body); font-size: 8.8pt; line-height: 1.36; padding-left: 4.4mm; position: relative; }
+  ul.tips li::before { content: ""; position: absolute; left: 0; top: 1.25mm; width: 2.2mm; height: 2.2mm; background: var(--ve-yellow); transform: skewX(-20deg); }
+  ul.tips li b { font-family: var(--ve-cond); font-weight: 700; font-size: 9.6pt; letter-spacing: 0.02em; text-transform: uppercase; display: block; margin-bottom: 0.3mm; }
+  ul.tips.dont li::before { background: var(--ve-charcoal); }
+  .sub { margin-top: 8mm; }
+
+  /* ---------- OUTSIDE ---------- */
+  .flap { left: 0; width: 100mm; background: var(--ve-paper); }
+  .flap .pad { left: 9mm; right: 6mm; }
+  .back { left: 100mm; width: 100mm; }
+  .back .pad { left: 6mm; right: 6mm; }
+  .cover { left: 200mm; width: 103mm; background: var(--ve-blue); color: var(--ve-white); }
+  .cover .pad { left: 6mm; right: 9mm; }
+
+  .cover .logo { width: 56mm; }
+  .cover .eb { position: absolute; left: 6mm; top: 74mm; font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
+  .cover h1 { position: absolute; left: 6mm; right: 4mm; top: 81mm; font-family: var(--ve-display); font-weight: 400; font-size: 46pt; line-height: 0.88; letter-spacing: 0.005em; }
+  .cover h1 span { color: var(--ve-yellow); }
+  .cover .lead { position: absolute; left: 6mm; right: 6mm; top: 137mm; font-family: var(--ve-cond); font-weight: 500; font-size: 12pt; line-height: 1.3; }
+  .cover .slab { position: absolute; right: -2mm; bottom: -1mm; width: 74mm; height: 26mm; background: var(--ve-charcoal);
+                 clip-path: polygon(19.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .cover .shard { position: absolute; left: -2mm; bottom: -1mm; width: 72mm; height: 12mm; background: var(--ve-yellow);
+                  clip-path: polygon(0 0, 100% 0, calc(100% - 9mm) 100%, 0 100%); }
+  .cover .tag { position: absolute; right: 9mm; bottom: 10mm; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.16em; color: var(--ve-white); }
+
+  .rated { margin-top: 7mm; background: var(--ve-charcoal); color: var(--ve-white); padding: 4.4mm 4.6mm; position: relative; overflow: hidden; }
+  .rated .n { font-family: var(--ve-display); font-size: 25pt; line-height: 0.9; color: var(--ve-yellow); }
+  .rated .t { font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.25; margin-top: 1.4mm; }
+  .rated::after { content: ""; position: absolute; right: -2mm; top: 0; bottom: 0; width: 9mm; background: var(--ve-blue); clip-path: polygon(5mm 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* back panel */
+  .review { background: var(--ve-yellow); color: var(--ve-charcoal); padding: 5mm; display: flex; gap: 4mm; align-items: center; }
+  .review .q { width: 25mm; flex: none; background: var(--ve-white); padding: 1.6mm; }
+  .review .q img { width: 100%; display: block; }
+  .review h3 { font-family: var(--ve-display); font-weight: 400; font-size: 19pt; line-height: 0.92; }
+  .review p { font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.25; margin-top: 1.6mm; }
+  .contact2 { list-style: none; margin-top: 7mm; display: flex; flex-direction: column; gap: 1.5mm; font-family: var(--ve-cond); font-weight: 600; font-size: 10.5pt; }
+  .contact2 li { display: flex; gap: 2.4mm; align-items: baseline; }
+  .contact2 b { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.1em; color: var(--ve-blue); width: 7mm; flex: none; }
+  .contact2 .big { font-family: var(--ve-display); font-weight: 400; font-size: 21pt; letter-spacing: 0.01em; line-height: 1; }
+  .hours { margin-top: 4.4mm; font-family: var(--ve-cond); font-weight: 500; font-size: 9pt; line-height: 1.35; color: var(--ve-muted); }
+  .hours strong { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.12em; color: var(--ve-charcoal); display: block; }
+  .webrow { position: absolute; left: 0; right: 0; bottom: 18mm; display: flex; gap: 4mm; align-items: center; }
+  .webrow .q2 { width: 19mm; flex: none; }
+  .webrow .q2 img { width: 100%; display: block; }
+  .webrow p { font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.25; }
+  .webrow p span { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; letter-spacing: 0.02em; display: block; color: var(--ve-blue); }
+  .job { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 2mm; align-items: flex-end; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.12em; }
+  .job span { flex: 1; border-bottom: 0.3mm solid var(--ve-charcoal); height: 4.4mm; }
+
+  /* ---------- INSIDE ---------- */
+  .i1 { left: 0; width: 103mm; }
+  .i1 .pad { left: 9mm; right: 6mm; }
+  .i2 { left: 103mm; width: 100mm; background: var(--ve-paper); }
+  .i2 .pad { left: 6mm; right: 6mm; }
+  .i3 { left: 203mm; width: 100mm; }
+  .i3 .pad { left: 6mm; right: 9mm; }
+  .topbar { position: absolute; left: 0; right: 0; top: 0; height: 5.6mm; }
+  .i1 .topbar { background: var(--ve-blue); }
+  .i2 .topbar { background: var(--ve-yellow); }
+  .i3 .topbar { background: var(--ve-charcoal); }
+  .note { margin-top: 5mm; border-left: 1.2mm solid var(--ve-blue); padding: 1.4mm 0 1.4mm 3.4mm; font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.3; }
+  .call { margin-top: 6mm; background: var(--ve-blue); color: var(--ve-white); padding: 4.4mm 4.6mm; }
+  .call h3 { font-family: var(--ve-display); font-weight: 400; font-size: 16pt; line-height: 0.95; }
+  .call p { font-family: var(--ve-cond); font-weight: 500; font-size: 9pt; line-height: 1.3; margin-top: 1.4mm; }
+  .sign-off { position: absolute; left: 0; right: 0; bottom: 0; }
+  .sign-off img { width: 46mm; display: block; }
+  .sign-off p { font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.16em; margin-top: 3mm; }
+  .i3 .shardb { position: absolute; right: -2mm; bottom: -1mm; width: 46mm; height: 10mm; background: var(--ve-yellow); clip-path: polygon(7.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .i3 .slabb { position: absolute; right: -2mm; bottom: -1mm; width: 30mm; height: 18mm; background: var(--ve-blue); clip-path: polygon(13.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .call p b { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; letter-spacing: 0.02em; color: var(--ve-yellow); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Aftercare leaflet · A4 roll fold to DL · page 1 outside (flap | back | cover) · page 2 inside</div>
+
+  <!-- Shared icon symbols (line style, 2.2 stroke, brand colours) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-van" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#0057FF"/><path d="M7 31V15h22v16M29 20h7l5 6v5h-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 31h3m8 0h14" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="32" r="3.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="35" cy="32" r="3.2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 20h13" stroke="#E5E521" stroke-width="2.6"/></symbol>
+      <symbol id="i-window" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#2B2B2B"/><path d="M8 13h32v24H8z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8 13l4-5h24l4 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 23h22" stroke="#E5E521" stroke-width="2.6"/><path d="M13 28h14" stroke="#fff" stroke-width="2.2"/></symbol>
+      <symbol id="i-door" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#0057FF"/><path d="M14 7h20v34H14z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14 22h20M14 27h20" stroke="#E5E521" stroke-width="2.4"/><path d="M30 31v5" stroke="#fff" stroke-width="2.2"/></symbol>
+      <symbol id="i-sign" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#E5E521"/><path d="M8 11h32v18H8z" fill="none" stroke="#2B2B2B" stroke-width="2.2"/><path d="M17 29v10M31 29v10" stroke="#2B2B2B" stroke-width="2.2"/><path d="M13 18h22" stroke="#0057FF" stroke-width="2.6"/><path d="M13 23h14" stroke="#2B2B2B" stroke-width="2.2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#2B2B2B"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M24 16v8l6 4" fill="none" stroke="#E5E521" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#0057FF"/><path d="M11 19h24l-5-5M37 29H13l5 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 19h10" stroke="#E5E521" stroke-width="2.6"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= OUTSIDE ================= -->
+  <section class="page">
+    <!-- inside flap (folds in, read first on opening) -->
+    <div class="panel flap">
+      <div class="pad">
+        <div class="kick">THE FIRST WEEK</div>
+        <div class="sec"><svg><use href="#i-clock"/></svg><h2 class="h">Let it<br>settle in</h2></div>
+        <ul class="tips">
+          <li><b>Hold off washing</b>Give the adhesive the first week to bond fully. No washing, no jet wash.</li>
+          <li><b>Tiny water bubbles</b>Graphics fitted wet can show tiny water bubbles at first. They usually clear on their own within a few days, especially on glass.</li>
+          <li><b>Don't pick at edges</b>If an edge lifts or a bubble stays put, leave it alone. Call us and we'll sort it.</li>
+        </ul>
+        <div class="kick sub">WHAT'S NORMAL</div>
+        <ul class="tips">
+          <li><b>Slow fading over years</b>All outdoor vinyl softens in colour over its life. That's normal wear.</li>
+          <li><b>Call us early</b>If an edge lifts, the vinyl cracks or it starts to peel well before its time, send us a photo and we'll take a look.</li>
+        </ul>
+        <div class="rated"><div class="n">RATED 5–7 YEARS OUTDOORS</div><div class="t">Laminated against fuel, jet washes and UK weather.</div></div>
+      </div>
+    </div>
+
+    <!-- back panel -->
+    <div class="panel back">
+      <div class="pad">
+        <div class="review">
+          <div class="q"><img src="../assets/qr/leave-a-review.svg" alt="Review QR"></div>
+          <div><h3>HAPPY WITH<br>THE JOB?</h3><p>Scan to leave us a quick review. It helps a small local business more than you'd think.</p></div>
+        </div>
+        <ul class="contact2">
+          <li><b>T</b><span class="big">07348 580 359</span></li>
+          <li><b>WA</b>WhatsApp the same number</li>
+          <li><b>E</b>support@vectoredge.co.uk</li>
+          <li><b>IG</b>@vectoredge.co.uk</li>
+        </ul>
+        <div class="hours"><strong>HOURS</strong>Mon–Fri 9–5:30 · Sat 9–1<br>Ruislip, West London · HA4</div>
+        <div class="webrow">
+          <div class="q2"><img src="../assets/qr/website.svg" alt="Website QR"></div>
+          <p><span>vectoredge.co.uk</span>Vans, shop windows, office glass, signs and stickers.</p>
+        </div>
+        <div class="job">JOB / DATE FITTED<span></span></div>
+      </div>
+    </div>
+
+    <!-- front cover -->
+    <div class="panel cover">
+      <div class="pad"><img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge"></div>
+      <div class="eb">AFTERCARE</div>
+      <h1>LOOKING<br>AFTER YOUR<br><span>VINYL</span></h1>
+      <div class="lead">A few simple habits keep your graphics sharp for years.</div>
+      <div class="shard"></div>
+      <div class="slab"></div>
+      <div class="tag">MAKE THEM SELL.</div>
+    </div>
+
+    <div class="fold" style="left:100mm"></div><div class="fold" style="left:200mm"></div>
+  </section>
+
+  <!-- ================= INSIDE ================= -->
+  <section class="page">
+    <div class="panel i1">
+      <div class="topbar"></div>
+      <div class="pad">
+        <div class="kick">VANS &amp; VEHICLES</div>
+        <div class="sec"><svg><use href="#i-van"/></svg><h2 class="h">Wash by<br>hand, gently</h2></div>
+        <ul class="tips">
+          <li><b>Mild soapy water</b>Use a soft sponge or microfibre with a mild car shampoo. Rinse with clean water.</li>
+          <li><b>Jet wash with care</b>Stand well back, keep the spray moving and never aim it at the edge of a letter.</li>
+          <li><b>Skip the car wash brushes</b>Automatic brush washes are hard on graphics. A hand wash is kinder.</li>
+          <li><b>Wipe spills off quickly</b>Fuel, oil or bird mess: rinse or wipe it away promptly.</li>
+        </ul>
+        <div class="kick sub" style="color:var(--ve-charcoal)">KEEP OFF THE VINYL</div>
+        <ul class="tips dont">
+          <li>Solvents, thinners and tar removers</li>
+          <li>T-Cut, polishing compounds and waxes with cutting agents</li>
+          <li>Stiff or abrasive brushes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel i2">
+      <div class="topbar"></div>
+      <div class="pad">
+        <div class="kick">SHOP WINDOWS &amp; OFFICE GLASS</div>
+        <div class="sec"><svg><use href="#i-window"/></svg><h2 class="h">Soft cloth,<br>no blades</h2></div>
+        <ul class="tips">
+          <li><b>Gentle clean</b>Soft cloth with mild soapy water or a non-ammonia glass cleaner.</li>
+          <li><b>No scrapers on the vinyl</b>Window scrapers, blades and scourers will lift or cut the letters. Work around the graphics, not across them.</li>
+          <li><b>Ice and condensation</b>Let it clear or wipe it with a cloth. Never scrape a graphic.</li>
+        </ul>
+        <div class="sec sub"><svg><use href="#i-door"/></svg><h2 class="h" style="font-size:15pt">Frosted film<br>&amp; safety bands</h2></div>
+        <ul class="tips">
+          <li><b>Wipe, don't scrub</b>Frosted film marks if it's scrubbed. Wipe it gently with a damp cloth and dry it off.</li>
+        </ul>
+        <div class="sec sub"><svg><use href="#i-sign"/></svg><h2 class="h" style="font-size:15pt">Signs &amp;<br>stickers</h2></div>
+        <ul class="tips">
+          <li><b>Damp cloth</b>A wipe with a damp cloth is all they need.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel i3">
+      <div class="topbar"></div>
+      <div class="pad">
+        <div class="kick">CHANGES &amp; REMOVAL</div>
+        <div class="sec"><svg><use href="#i-swap"/></svg><h2 class="h">New van?<br>No problem</h2></div>
+        <ul class="tips">
+          <li><b>Removes cleanly</b>Our vinyl comes off cleanly when it's time. Let us take it off so the paint is looked after.</li>
+          <li><b>Your design stays on file</b>We'll re-fit it to your next van. You only pay for print and fitting.</li>
+        </ul>
+        <div class="note">Not sure about a product or a cleaning method? Ask us first. It's quicker than fixing it.</div>
+        <div class="call">
+          <h3>SOMETHING NOT RIGHT?</h3>
+          <p>Send a photo of it to <b>07348 580 359</b> on WhatsApp, or email support@vectoredge.co.uk.</p>
+        </div>
+        <div class="sign-off"><img src="../assets/logo-full.svg" alt="Vector Edge"><p>DESIGNED, CUT AND FITTED IN-HOUSE.</p></div>
+      </div>
+      <div class="shardb"></div><div class="slabb"></div>
+    </div>
+
+    <div class="fold" style="left:103mm"></div><div class="fold" style="left:203mm"></div>
+  </section>
+</body>
+</html>
