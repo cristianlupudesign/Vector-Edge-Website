@@ -51,5 +51,38 @@
       "previews/49-magnet-cars-2.png"
     ],
     "notes": "Ideas A, B and C on the front door of a 2014 Mazda 3 saloon and a 2023 Skoda Superb estate, at scale. The car outlines are generic side profiles built from the published length, wheelbase and height, not traced, so doors and creases are approximate. The magnets are 800 × 290 mm and fit the front door on both cars. The saloon's sculpted door is the harder fit: find its flattest band, and drop to about 700 mm if the edges won't sit flat. On the estate, keep the magnet just under the crease through the door handles."
+  },
+  {
+    "src": "50-magnet-flat.html",
+    "title": "Door magnets (flat, sharp, hand-cut)",
+    "group": "Vehicles",
+    "size": "600×300 mm overall + 3 mm bleed · pair",
+    "outputs": [
+      "print/50-magnet-flat.pdf",
+      "artwork/shapes/magnet-flat-offside.png",
+      "artwork/shapes/magnet-flat-nearside.png"
+    ],
+    "previews": [
+      "previews/50-magnet-flat-1.png",
+      "previews/50-magnet-flat-2.png",
+      "previews/50-magnet-flat-3.png"
+    ],
+    "notes": "The arrowhead magnet without the spiky tail, in solid flat colours, with straight edges and sharp corners for cutting by hand. Page 1 is the driver's door, page 2 the passenger's door, and pages 3–4 the cut lines. The transparent PNGs are trimmed to the cut line for mockups."
+  },
+  {
+    "src": "mockups",
+    "title": "Door magnet photo mockups",
+    "group": "Vehicles",
+    "size": "Photo mockups · 2014 Mazda 3 saloon, 2023 Skoda Superb estate",
+    "outputs": [
+      "artwork/mockups/magnet-flat-mazda3-saloon.jpg",
+      "artwork/mockups/magnet-flat-superb-estate.jpg",
+      "tools/composite_magnet.py"
+    ],
+    "previews": [
+      "artwork/mockups/magnet-flat-mazda3-saloon.jpg",
+      "artwork/mockups/magnet-flat-superb-estate.jpg"
+    ],
+    "notes": "The car photos were generated with Magnific, so they're not your actual cars. The real magnet artwork was then placed on the front door at true size (600 × 300 mm, scaled from the wheelbase) with a contact shadow and a little of the paint's reflection. To mock up another photo, run tools/composite_magnet.py with the photo, its pixels per mm, and the door centre."
   }
 ]
