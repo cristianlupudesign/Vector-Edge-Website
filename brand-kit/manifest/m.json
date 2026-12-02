@@ -37,5 +37,19 @@
       "previews/48-magnet-spike-mockups-3.png"
     ],
     "notes": "The three swept-tail shapes with graphics. The body is one near-black surface and the tail fades into blue towards the point, with a single thin yellow line parallel to the nose. The lettering scales to fit each shape's body. Each page shows both doors flat, then on the front half of a generic medium van at scale. Print the graphics on the magnetic sheet, then cut the outline by hand using the marking-out sheets."
+  },
+  {
+    "src": "49-magnet-cars.html",
+    "title": "Tail magnets on the cars",
+    "group": "Vehicles",
+    "size": "A3 · 2014 saloon and 2023 estate · driver's side",
+    "outputs": [
+      "print/49-magnet-cars.pdf"
+    ],
+    "previews": [
+      "previews/49-magnet-cars-1.png",
+      "previews/49-magnet-cars-2.png"
+    ],
+    "notes": "Ideas A, B and C on the front door of a 2014 Mazda 3 saloon and a 2023 Skoda Superb estate, at scale. The car outlines are generic side profiles built from the published length, wheelbase and height, not traced, so doors and creases are approximate. The magnets are 800 × 290 mm and fit the front door on both cars. The saloon's sculpted door is the harder fit: find its flattest band, and drop to about 700 mm if the edges won't sit flat. On the estate, keep the magnet just under the crease through the door handles."
   }
 ]
