@@ -56,16 +56,18 @@
   },
   {
     "src": "23-magnetic-door-sign.html",
-    "title": "Magnetic door sign",
+    "title": "Magnetic door signs (shaped)",
     "group": "Vehicles",
-    "size": "600 × 300 mm + 3 mm bleed",
+    "size": "600×300 mm overall + 3 mm bleed · pair",
     "outputs": [
       "print/23-magnetic-door-sign.pdf"
     ],
     "previews": [
-      "previews/23-magnetic-door-sign-1.png"
+      "previews/23-magnetic-door-sign-1.png",
+      "previews/23-magnetic-door-sign-2.png",
+      "previews/23-magnetic-door-sign-3.png"
     ],
-    "notes": "Print 2 from the same file — one for each cab door; the layout reads correctly on either side. 0.85 mm white magnetic sheet, 10 mm radius corners. Remove before washing and at speed on motorways in high wind; store flat."
+    "notes": "A forward-leaning shape that echoes the italic logo, with 14 mm rounded corners. Rounded corners stop a magnet lifting at speed. Page 1 is the offside (driver) door and page 2 the nearside (passenger) door. Each leans towards the front of the van, and the text is never mirrored. Pages 3–4 are the matching cut lines in magenta. Print on 0.85 mm white magnetic sheet and cut on the line. Fit them on a flat, clean, dry door panel, clear of swage lines and handles. Take them off before washing and store them flat."
   },
   {
     "src": "24-a-board.html",

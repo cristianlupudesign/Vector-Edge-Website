@@ -2,33 +2,123 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Magnetic door sign — Vector Edge</title>
+<title>Magnetic door signs — Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="606mm 306mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* Magnetic van door sign: 600 x 300 mm trim + 3 mm bleed. Print on 0.85 mm white magnetic sheet,
-     corners radiused 10 mm when cut. One file prints both doors (layout reads correctly on either side). */
-  .page { width: 606mm; height: 306mm; background: var(--ve-white); }
-  .logo { position: absolute; left: 28mm; top: 24mm; width: 230mm; }
-  .what { position: absolute; right: 30mm; top: 30mm; text-align: right; font-family: var(--ve-display); font-size: 60pt; line-height: 0.95; letter-spacing: 0.06em; }
-  .what span { color: var(--ve-blue); }
-  .phone { position: absolute; left: 25mm; top: 103mm; font-family: var(--ve-display); font-size: 318pt; line-height: 1; letter-spacing: 0.01em; color: var(--ve-charcoal); }
-  .web { position: absolute; left: 30mm; top: 228mm; font-family: var(--ve-cond); font-weight: 600; font-size: 70pt; line-height: 1; color: var(--ve-blue); }
-  .shard { position: absolute; right: 0; bottom: 0; width: 330mm; height: 34mm; background: var(--ve-yellow); clip-path: polygon(44.6mm 0, 100% 0, 100% 100%, 0 100%); transform: none; }
-  .slab { position: absolute; right: 0; bottom: 0; width: 250mm; height: 68mm; background: var(--ve-blue); clip-path: polygon(89.2mm 0, 100% 0, 100% 100%, 0 100%); }
-  .slab p { position: absolute; right: 26mm; bottom: 20mm; font-family: var(--ve-display); font-size: 50pt; letter-spacing: 0.08em; color: var(--ve-white); line-height: 1; }
+  /* Shaped magnetic door signs, 600 x 300 mm overall + 3 mm bleed.
+     The outline leans forward like the italic wordmark, with 14 mm rounded corners
+     (round corners keep a magnet from lifting at speed).
+     Page 1 offside (driver door, leans right), page 2 nearside (passenger door, leans left),
+     pages 3-4 the matching cut lines. Text is never mirrored. */
+  .page { width: 606mm; height: 306mm; background: transparent; }
+  @media screen { .page { background: #c9cbc8; } }
+  .page svg { position: absolute; inset: 0; width: 606mm; height: 306mm; display: block; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Magnetic door sign · 600 × 300 mm + 3 mm bleed · print 2 (one per cab door)</div>
-  <section class="page">
-    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-    <div class="what">Mobile signwriting<br><span>West London</span></div>
-    <div class="phone">07348 580 359</div>
-    <div class="web">vectoredge.co.uk</div>
-    <div class="shard"></div>
-    <div class="slab"><p>MAKE THEM SELL.</p></div>
-  </section>
+  <div class="screen-label">Shaped door magnets · 600 × 300 mm + 3 mm bleed · offside / nearside / cut lines</div>
+  <section class="page" data-side="os" data-mode="art"></section>
+  <section class="page" data-side="ns" data-mode="art"></section>
+  <section class="page" data-side="os" data-mode="cut"></section>
+  <section class="page" data-side="ns" data-mode="cut"></section>
+
+<script>
+  const W = 600, H = 300, LEAN = 60, R = 14, BLEED = 3;
+  const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B';
+
+  // Trim outline as a polygon. Offside leans right (top shifted towards the front of the van).
+  function shape(side) {
+    return side === 'os'
+      ? [[LEAN, 0], [W, 0], [W - LEAN, H], [0, H]]
+      : [[0, 0], [W - LEAN, 0], [W, H], [LEAN, H]];
+  }
+  // Offset a convex polygon (clockwise in screen space) outward by d.
+  function offset(pts, d) {
+    const n = pts.length, lines = [];
+    for (let i = 0; i < n; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % n];
+      const len = Math.hypot(x2 - x1, y2 - y1), nx = (y2 - y1) / len, ny = -(x2 - x1) / len;
+      lines.push([[x1 + nx * d, y1 + ny * d], [x2 + nx * d, y2 + ny * d]]);
+    }
+    return lines.map((l, i) => {
+      const m = lines[(i + n - 1) % n];
+      const [[x1, y1], [x2, y2]] = m, [[x3, y3], [x4, y4]] = l;
+      const den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+      const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den;
+      return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+    });
+  }
+  // Rounded-corner path through polygon points.
+  function rounded(pts, r) {
+    const n = pts.length; let d = '';
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      const v1 = [p0[0] - p1[0], p0[1] - p1[1]], v2 = [p2[0] - p1[0], p2[1] - p1[1]];
+      const l1 = Math.hypot(...v1), l2 = Math.hypot(...v2);
+      const a = [p1[0] + v1[0] / l1 * r, p1[1] + v1[1] / l1 * r], b = [p1[0] + v2[0] / l2 * r, p1[1] + v2[1] / l2 * r];
+      d += (i ? 'L' : 'M') + a.map((v) => v.toFixed(2)).join(',') + 'Q' + p1.map((v) => v.toFixed(2)).join(',') + ' ' + b.map((v) => v.toFixed(2)).join(',');
+    }
+    return d + 'Z';
+  }
+  // x of the slanted left/right edge at height y (trim), for laying out inside the shape
+  const leftX = (side, y) => side === 'os' ? LEAN * (1 - y / H) : LEAN * (y / H);
+  const rightX = (side, y) => side === 'os' ? W - LEAN * (y / H) : W - LEAN * (1 - y / H);
+
+  function art(side) {
+    const trim = shape(side), bleed = offset(trim, BLEED);
+    const id = 'clip-' + side;
+    // bottom band follows the lean: blue slab, then the yellow shard, cut at the same angle as the edges
+    const bandTop = 238, slope = LEAN / H;              // run per unit height
+    const k = (y) => (side === 'os' ? -1 : 1) * slope * y;  // horizontal shift of a parallel slanted line
+    const splitX = side === 'os' ? 362 : 240;           // where blue meets yellow (at bandTop)
+    const blue = side === 'os'
+      ? `M-10,${bandTop} L${splitX},${bandTop} L${splitX + k(H + 10 - bandTop)},${H + 10} L-10,${H + 10}Z`
+      : `M${splitX},${bandTop} L${W + 10},${bandTop} L${W + 10},${H + 10} L${splitX + k(H + 10 - bandTop)},${H + 10}Z`;
+    const yel = side === 'os'
+      ? `M${splitX + 14},${bandTop} L${W + 10},${bandTop} L${W + 10},${H + 10} L${splitX + 14 + k(H + 10 - bandTop)},${H + 10}Z`
+      : `M-10,${bandTop} L${splitX - 14},${bandTop} L${splitX - 14 + k(H + 10 - bandTop)},${H + 10} L-10,${H + 10}Z`;
+    // a thin yellow hairline shard above the band
+    const hair = `M-10,${bandTop - 9} L${W + 10},${bandTop - 9} L${W + 10},${bandTop - 6} L-10,${bandTop - 6}Z`;
+
+    // content block sits inside the lean: anchor it to the slanted left edge on the offside,
+    // and to the right edge on the nearside so it always "rides" the front
+    const x0 = side === 'os' ? leftX(side, 40) + 34 : rightX(side, 40) - 34;
+    const anchor = side === 'os' ? 'start' : 'end';
+    const logoW = 236, logoH = logoW * 213 / 655;
+    const logoX = side === 'os' ? x0 : x0 - logoW;
+    const bandText = side === 'os'
+      ? `<text x="${leftX(side, 278) + 30}" y="277" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>
+         <text x="${rightX(side, 278) - 30}" y="277" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="${CH}">vectoredge.co.uk</text>`
+      : `<text x="${leftX(side, 278) + 30}" y="277" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="${CH}">vectoredge.co.uk</text>
+         <text x="${rightX(side, 278) - 30}" y="277" text-anchor="end" font-family="Bebas Neue" font-size="15.5" letter-spacing="1.6" fill="#fff">VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS</text>`;
+    return `
+    <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="${id}"><path d="${rounded(bleed, R + BLEED)}"/></clipPath></defs>
+      <g clip-path="url(#${id})">
+        <rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#fff"/>
+        <path d="${hair}" fill="${YL}"/>
+        <path d="${blue}" fill="${BL}"/>
+        <path d="${yel}" fill="${YL}"/>
+        <image href="../assets/logo-full.svg" x="${logoX}" y="34" width="${logoW}" height="${logoH}"/>
+        <text x="${x0}" y="142" text-anchor="${anchor}" font-family="Bebas Neue" font-size="15" letter-spacing="3.6" fill="${BL}">MOBILE SIGNWRITING · WEST LONDON</text>
+        <text x="${x0}" y="214" text-anchor="${anchor}" font-family="Bebas Neue" font-size="78" letter-spacing="0.6" fill="${CH}">07348 580 359</text>
+        ${bandText}
+      </g>
+    </svg>`;
+  }
+  function cut(side) {
+    return `
+    <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${-BLEED}" y="${-BLEED}" width="${W + 2 * BLEED}" height="${H + 2 * BLEED}" fill="#fff"/>
+      <path d="${rounded(shape(side), R)}" fill="none" stroke="#FF00FF" stroke-width="0.4"/>
+      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="9" fill="#FF00FF">CUT LINE · ${side === 'os' ? 'OFFSIDE (DRIVER) DOOR' : 'NEARSIDE (PASSENGER) DOOR'} · 600 × 300 mm · 14 mm corners</text>
+    </svg>`;
+  }
+  document.querySelectorAll('.page').forEach((p) => {
+    p.innerHTML = p.dataset.mode === 'art' ? art(p.dataset.side) : cut(p.dataset.side);
+  });
+</script>
 </body>
 </html>
