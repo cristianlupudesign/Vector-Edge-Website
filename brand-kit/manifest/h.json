@@ -1,0 +1,30 @@
+[
+  {
+    "src": "38-product-instructions.html",
+    "title": "Product instruction cards",
+    "group": "Product instructions",
+    "size": "A6 · 105×148 mm + 3 mm bleed · 8 products, double-sided",
+    "outputs": [
+      "print/38-product-instructions.pdf"
+    ],
+    "previews": [
+      "previews/38-product-instructions-1.png",
+      "previews/38-product-instructions-2.png",
+      "previews/38-product-instructions-3.png",
+      "previews/38-product-instructions-4.png",
+      "previews/38-product-instructions-5.png",
+      "previews/38-product-instructions-6.png",
+      "previews/38-product-instructions-7.png",
+      "previews/38-product-instructions-8.png",
+      "previews/38-product-instructions-9.png",
+      "previews/38-product-instructions-10.png",
+      "previews/38-product-instructions-11.png",
+      "previews/38-product-instructions-12.png",
+      "previews/38-product-instructions-13.png",
+      "previews/38-product-instructions-14.png",
+      "previews/38-product-instructions-15.png",
+      "previews/38-product-instructions-16.png"
+    ],
+    "notes": "One card per product, front and back: pages 1–2 Cut vinyl decals (DEC); pages 3–4 Die-cut stickers (STK); pages 5–6 Window graphics, wet application (WIN); pages 7–8 Frosted window film (FRO); pages 9–10 Signs, plaques & building numbers (SGN); pages 11–12 QR stickers, review plates & NFC tags (QR); pages 13–14 Floor graphics (FLR); pages 15–16 DTF printed workwear care (DTF). Print 2-sided on 350gsm silk and pop the right card in with each order or fitting. You can also save single cards as PDFs for the matching product pages on the website. All 8 cards share one template; edit the PRODUCTS list in the source file to change wording or add a product."
+  }
+]

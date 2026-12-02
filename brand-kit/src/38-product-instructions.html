@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Product instruction cards — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="111mm 154mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A6 105 x 148 mm trim + 3 mm bleed = 111 x 154 mm. Double-sided: each product = front + back.
+     Cards are generated from the PRODUCTS list in the script below, so every card shares one template. */
+  .page { width: 111mm; height: 154mm; background: var(--ve-white); }
+
+  /* ---------- FRONT ---------- */
+  .hd { position: absolute; left: 0; right: 0; top: 0; height: 46mm; overflow: hidden; }
+  .k-blue .hd { background: var(--ve-blue); color: var(--ve-white); }
+  .k-yellow .hd { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .k-charcoal .hd { background: var(--ve-charcoal); color: var(--ve-white); }
+  .hd .logo { position: absolute; left: 10mm; top: 9mm; width: 30mm; }
+  .chip { position: absolute; right: 10mm; top: 8.6mm; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.1em; line-height: 1;
+          padding: 1.3mm 2.2mm 1mm; border: 0.45mm solid currentColor; }
+  .hd .eb { position: absolute; left: 10mm; top: 21.5mm; font-family: var(--ve-display); font-size: 8.5pt; letter-spacing: 0.2em; }
+  .k-blue .hd .eb, .k-charcoal .hd .eb { color: var(--ve-yellow); }
+  .k-yellow .hd .eb { color: var(--ve-blue); }
+  .hd h1 { position: absolute; left: 10mm; right: 10mm; top: 26mm; font-family: var(--ve-display); font-weight: 400; font-size: 23pt; line-height: 0.9; text-wrap: balance; }
+  .hd .cut { position: absolute; right: -2mm; bottom: -0.5mm; width: 34mm; height: 6mm; clip-path: polygon(4.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .k-blue .hd .cut, .k-charcoal .hd .cut { background: var(--ve-yellow); }
+  .k-yellow .hd .cut { background: var(--ve-blue); }
+
+  .need { position: absolute; left: 10mm; right: 10mm; top: 49.5mm; padding: 2.2mm 3mm 2.4mm; background: var(--ve-paper); border-left: 1.2mm solid var(--ve-blue); }
+  .k-yellow .need { border-left-color: var(--ve-yellow); }
+  .k-charcoal .need { border-left-color: var(--ve-charcoal); }
+  .need b { display: block; font-family: var(--ve-display); font-weight: 400; font-size: 8.5pt; letter-spacing: 0.16em; color: var(--ve-blue); }
+  .need p { font-family: var(--ve-cond); font-weight: 500; font-size: 8pt; line-height: 1.3; margin-top: 0.4mm; }
+
+  .steps { position: absolute; left: 10mm; right: 10mm; list-style: none; display: flex; flex-direction: column; }
+  .front .steps { top: 68mm; bottom: 15mm; justify-content: space-between; }
+  .step { display: grid; grid-template-columns: 15mm 1fr; column-gap: 3mm; align-items: start; }
+  .step .ic { position: relative; width: 15mm; height: 15mm; background: var(--ve-paper); }
+  .step .ic svg { width: 15mm; height: 15mm; display: block; }
+  .step .ic i { position: absolute; left: -1.4mm; top: -1.4mm; width: 5mm; height: 5mm; background: var(--ve-charcoal); color: var(--ve-white);
+                font: normal 400 8pt/5.2mm var(--ve-display); text-align: center; }
+  .step h3 { font-family: var(--ve-display); font-weight: 400; font-size: 11pt; letter-spacing: 0.04em; line-height: 1; margin-top: 0.6mm; }
+  .step p { font-family: var(--ve-cond); font-weight: 500; font-size: 8pt; line-height: 1.3; color: #3d3d3a; margin-top: 0.8mm; }
+  .turn { position: absolute; right: 10mm; bottom: 7mm; font-family: var(--ve-display); font-size: 8pt; letter-spacing: 0.16em; color: #8a8a82; }
+  .fmark { position: absolute; left: 10mm; bottom: 6.3mm; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; letter-spacing: 0.04em; color: #8a8a82; }
+
+  /* ---------- BACK ---------- */
+  .strip { position: absolute; left: 0; right: 0; top: 0; height: 15mm; }
+  .k-blue .strip { background: var(--ve-blue); color: var(--ve-white); }
+  .k-yellow .strip { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .k-charcoal .strip { background: var(--ve-charcoal); color: var(--ve-white); }
+  .strip .t { position: absolute; left: 10mm; bottom: 3mm; font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.06em; line-height: 1; }
+  .strip .chip { top: auto; bottom: 2.4mm; font-size: 9pt; padding: 1mm 1.8mm 0.8mm; }
+  .back .body { position: absolute; left: 10mm; right: 10mm; top: 19mm; bottom: 33mm; display: flex; flex-direction: column; gap: 3.2mm; }
+  .back .steps { position: static; gap: 3.2mm; }
+  .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3mm; border-top: 0.35mm solid var(--ve-charcoal); padding-top: 2.4mm; }
+  .tips h4 { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.14em; margin-bottom: 0.8mm; }
+  .tips .do h4 { color: var(--ve-blue); }
+  .tips .dont h4 { color: #C8000D; }
+  .tips ul { list-style: none; }
+  .tips li { font-family: var(--ve-cond); font-weight: 500; font-size: 7.6pt; line-height: 1.28; padding-left: 3.2mm; position: relative; margin-bottom: 1mm; }
+  .tips .do li::before { content: ""; position: absolute; left: 0; top: 1.1mm; width: 1.6mm; height: 0.9mm; border-left: 0.45mm solid var(--ve-blue); border-bottom: 0.45mm solid var(--ve-blue); transform: rotate(-45deg); }
+  .tips .dont li::before { content: "×"; position: absolute; left: 0.1mm; top: -0.3mm; font: 700 8.4pt/1 var(--ve-body); color: #C8000D; }
+  .care { background: var(--ve-paper); padding: 2mm 3mm; font-family: var(--ve-cond); font-weight: 500; font-size: 7.6pt; line-height: 1.3; }
+  .care b { font-family: var(--ve-display); font-weight: 400; font-size: 8.5pt; letter-spacing: 0.14em; color: var(--ve-blue); margin-right: 1.4mm; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .foot .q { position: absolute; left: 10mm; top: 4.4mm; font-family: var(--ve-display); font-size: 11.5pt; letter-spacing: 0.04em; line-height: 1.05; }
+  .foot .q span { color: var(--ve-yellow); }
+  .foot .contact { position: absolute; left: 10mm; top: 12.4mm; font-size: 7.6pt; line-height: 1.45; }
+  .foot .contact b { color: var(--ve-yellow); font-size: 6.6pt; min-width: 5mm; }
+  .foot .qrbox { position: absolute; right: 10mm; top: 4.4mm; width: 17mm; padding: 1.4mm; background: var(--ve-white); }
+  .foot .qrbox img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Product instruction cards · A6 105 × 148 mm + 3 mm bleed · 8 products, front / back</div>
+  <main id="cards" style="display:contents"></main>
+
+<script>
+/* ---------- Icon set: 48 x 48, 2.2 stroke, charcoal line, blue/yellow accents ---------- */
+const S = 'fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const B = '#0057FF', Y = '#E5E521';
+const icon = (body) => `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
+const ICONS = {
+  wipe: icon(`<rect x="9" y="11" width="30" height="26" fill="#fff" ${S}/><path d="M16 29c4-6 9-10 16-12" ${S} stroke="${B}"/><path d="M24 33l7-7 5 5-7 7z" fill="${Y}" ${S}/>`),
+  spray: icon(`<path d="M17 21h12v19a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" fill="${B}" ${S}/><path d="M19 21v-4h8v4M21 17v-4h10l3 3" ${S}/><path d="M38 12l4-2M38 16h5M38 20l4 2" ${S} stroke="${B}"/>`),
+  hinge: icon(`<rect x="8" y="10" width="32" height="28" fill="#fff" ${S}/><rect x="13" y="15" width="22" height="18" fill="${B}" opacity=".18"/><path d="M15 20h18M15 25h12M15 29h15" ${S} stroke="${B}"/><rect x="6" y="21.5" width="36" height="5" fill="${Y}" ${S}/>`),
+  peel: icon(`<path d="M9 10h30v28H9z" fill="#fff" ${S}/><path d="M26 38l13-13v13z" fill="${Y}" ${S}/><path d="M9 10h30v15L26 38H9z" fill="${B}" opacity=".18"/><path d="M33 31l-7-7" ${S} stroke="${B}"/>`),
+  squeegee: icon(`<path d="M6 38h36" ${S}/><path d="M12 30l18-12 4 6-18 12z" fill="${Y}" ${S}/><path d="M33 13l3 5" ${S}/><path d="M8 24l4-4M8 24l5 1M40 32l-4 4M40 32l-5-1" ${S} stroke="${B}"/>`),
+  tapeoff: icon(`<path d="M6 36h36" ${S}/><path d="M8 36V30h14" ${S} stroke="${B}"/><path d="M22 30c6 0 10-4 14-12" fill="none" stroke="${Y}" stroke-width="5" stroke-linecap="round"/><path d="M22 30c6 0 10-4 14-12" ${S}/><path d="M30 14l6 4 1-7" ${S}/>`),
+  clock: icon(`<circle cx="24" cy="24" r="15" fill="#fff" ${S}/><path d="M24 15v9l6 4" ${S} stroke="${B}"/><path d="M24 9v-3M39 24h3" ${S}/>`),
+  sticker: icon(`<rect x="8" y="10" width="28" height="28" rx="3" fill="${B}" opacity=".2"/><path d="M36 26V13a3 3 0 0 0-3-3H11a3 3 0 0 0-3 3v22a3 3 0 0 0 3 3h13z" fill="#fff" ${S}/><path d="M24 38c0-7 5-12 12-12z" fill="${Y}" ${S}/><path d="M16 18l4 4 7-8" ${S} stroke="${B}"/>`),
+  press: icon(`<rect x="9" y="12" width="30" height="24" rx="3" fill="${B}" opacity=".2" ${S}/><path d="M9 15v-3h3M36 12h3v3M39 33v3h-3M12 36H9v-3" ${S} stroke="${B}"/><path d="M30 26c3 0 5 2 5 5v9" ${S}/><circle cx="30" cy="22" r="3" fill="${Y}" ${S}/>`),
+  glass: icon(`<rect x="8" y="7" width="32" height="34" fill="#fff" ${S}/><path d="M24 7v34M8 24h32" ${S} opacity=".35"/><path d="M14 13l6-6M14 19l12-12M30 30l6-6" ${S} stroke="${B}"/><circle cx="31" cy="15" r="2" fill="${Y}" stroke="#2B2B2B" stroke-width="1.4"/><circle cx="17" cy="33" r="1.6" fill="${Y}" stroke="#2B2B2B" stroke-width="1.4"/>`),
+  place: icon(`<rect x="8" y="7" width="32" height="34" fill="#fff" ${S}/><rect x="13" y="15" width="22" height="16" fill="${B}" opacity=".25" ${S}/><path d="M18 36h12M18 36l3-2.5M18 36l3 2.5M30 36l-3-2.5M30 36l-3 2.5" ${S} stroke="${B}"/>`),
+  ruler: icon(`<path d="M6 30l24-24 12 12-24 24z" fill="${Y}" ${S}/><path d="M12 24l4 4M17 19l3 3M22 14l4 4M27 9l3 3" ${S}/>`),
+  knife: icon(`<path d="M6 34h36" ${S}/><rect x="6" y="36" width="36" height="5" fill="${B}" opacity=".25"/><path d="M14 30l16-16 6 2-16 16z" fill="#fff" ${S}/><path d="M30 14l6-6 4 4-4 4" fill="${Y}" ${S}/><path d="M20 32l-4 2" ${S} stroke="${B}"/>`),
+  level: icon(`<rect x="5" y="19" width="38" height="10" rx="2" fill="${Y}" ${S}/><rect x="19" y="21.5" width="10" height="5" rx="2.5" fill="#fff" ${S}/><circle cx="24" cy="24" r="1.4" fill="${B}"/><path d="M12 35v4M36 35v4" ${S} stroke="${B}"/>`),
+  wall: icon(`<path d="M8 8h32v32H8z" fill="#fff" ${S}/><path d="M8 16h32M8 24h32M8 32h32M18 8v8M30 16v8M18 24v8M30 32v8" ${S} opacity=".45"/><path d="M27 30l5 5 8-10" fill="none" stroke="${B}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`),
+  screw: icon(`<path d="M22 6h4v4h-4zM24 10v28" ${S}/><path d="M20 14l8 3M20 19l8 3M20 24l8 3M20 29l8 3" ${S}/><path d="M24 38l-3 5h6z" fill="${Y}" ${S}/><rect x="15" y="18" width="18" height="18" fill="${B}" opacity=".15"/>`),
+  drill: icon(`<path d="M10 16h20l4 4v4H10z" fill="${Y}" ${S}/><path d="M16 24v13h8l-2-13" fill="#fff" ${S}/><path d="M34 20h8" ${S}/><path d="M40 16v8" ${S} stroke="${B}"/>`),
+  film: icon(`<rect x="8" y="9" width="28" height="30" fill="${B}" opacity=".2" ${S}/><path d="M36 9H8v30h16" ${S}/><path d="M24 39c4-1 8-5 12-14V9" fill="#fff" ${S}/><path d="M30 22l6-6" ${S} stroke="${B}"/>`),
+  phone: icon(`<rect x="14" y="5" width="20" height="38" rx="3" fill="#fff" ${S}/><rect x="18" y="13" width="12" height="12" fill="${B}" opacity=".25"/><path d="M18 13h5v5h-5zM25 20h5v5h-5zM25 13h5M18 25h4" ${S} stroke="${B}" stroke-width="1.8"/><path d="M22 38h4" ${S}/>`),
+  height: icon(`<circle cx="18" cy="11" r="4" fill="#fff" ${S}/><path d="M18 15v14M12 21h12M18 29l-5 12M18 29l5 12" ${S}/><path d="M36 6v36M33 9l3-3 3 3M33 39l3 3 3-3" ${S} stroke="${B}"/><rect x="31" y="18" width="10" height="7" fill="${Y}" ${S}/>`),
+  nfc: icon(`<rect x="7" y="13" width="20" height="22" rx="2" fill="#B9BCC0" ${S}/><path d="M7 13l20 22M27 13L7 35" stroke="#C8000D" stroke-width="2.6" stroke-linecap="round"/><path d="M33 18a8 8 0 0 1 0 12M37 14a14 14 0 0 1 0 20M41 10a19 19 0 0 1 0 28" ${S} stroke="${B}"/>`),
+  check: icon(`<circle cx="24" cy="24" r="16" fill="${Y}" ${S}/><path d="M16 24l6 6 11-12" ${S} stroke-width="3"/>`),
+  roller: icon(`<path d="M6 40h36" ${S}/><rect x="10" y="28" width="22" height="10" rx="5" fill="${Y}" ${S}/><path d="M21 28V18h14V8" ${S}/><path d="M36 33h6M38 30l3 3-3 3" ${S} stroke="${B}"/>`),
+  floor: icon(`<path d="M4 38l10-22h20l10 22z" fill="#fff" ${S}/><path d="M14 30l4-8h12l4 8z" fill="${B}" opacity=".3" ${S}/><path d="M9 27l4-8M35 19l4 8" ${S} opacity=".4"/>`),
+  nofoot: icon(`<path d="M18 10c4 0 6 4 6 9s-1 10-5 10-5-4-5-9 1-10 4-10zM15 32h8v4a4 4 0 0 1-8 0z" fill="#fff" ${S}/><circle cx="31" cy="30" r="10" fill="#fff" ${S} stroke="#C8000D"/><path d="M24 37l14-14" stroke="#C8000D" stroke-width="2.6" stroke-linecap="round"/>`),
+  shirt: icon(`<path d="M16 8l-9 6 4 7 5-3v22h16V18l5 3 4-7-9-6c-1 3-4 5-8 5s-7-2-8-5z" fill="${B}" opacity=".9" ${S}/><path d="M34 30a9 9 0 1 1-4-10" ${S} stroke="${Y}" stroke-width="2.6"/><path d="M30 14v6h6" ${S} stroke="${Y}" stroke-width="2.6"/>`),
+  wash: icon(`<path d="M6 14l4 24h28l4-24" fill="#fff" ${S}/><path d="M8 22c3 2 5 2 8 0s5-2 8 0 5 2 8 0 5-2 8 0" ${S} stroke="${B}"/><path d="M10 28h28" ${S} stroke="${B}" opacity=".35"/>`),
+  nobleach: icon(`<path d="M24 8l18 32H6z" fill="#fff" ${S}/><path d="M10 10l28 32M38 10L10 42" stroke="#C8000D" stroke-width="2.6" stroke-linecap="round"/>`),
+  tumble: icon(`<rect x="8" y="8" width="32" height="32" fill="#fff" ${S}/><circle cx="24" cy="24" r="11" ${S}/><circle cx="24" cy="24" r="2.2" fill="${B}"/>`),
+  iron: icon(`<path d="M6 34c0-9 6-16 16-16h18v16z" fill="#fff" ${S}/><path d="M22 18v-6h14" ${S}/><rect x="4" y="36" width="40" height="4" fill="${Y}" ${S}/><circle cx="30" cy="27" r="2" fill="${B}"/>`),
+  nodry: icon(`<circle cx="24" cy="24" r="15" fill="#fff" ${S}/><path d="M12 12l24 24M36 12L12 36" stroke="#C8000D" stroke-width="2.6" stroke-linecap="round"/>`),
+  sun: icon(`<circle cx="24" cy="24" r="8" fill="${Y}" ${S}/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M11 37l3.5-3.5M33.5 14.5L37 11" ${S}/>`)
+};
+
+/* ---------- Products ---------- */
+const PRODUCTS = [
+  { code: 'DEC', colour: 'blue', eb: 'HOW TO FIT', title: 'Cut vinyl decals',
+    need: 'IPA and a lint-free cloth · masking tape · squeegee · tape measure',
+    steps: [
+      ['wipe', 'Clean and degrease', 'Wash the surface, then wipe it with IPA. Let it dry fully before the decal goes near it.'],
+      ['hinge', 'Position and hinge', 'Measure, then tape the decal in place with one strip of masking tape across the middle.'],
+      ['peel', 'Peel the backing', 'Lift one half and peel the backing away at a sharp angle. Cut it off at the hinge.'],
+      ['squeegee', 'Squeegee centre out', 'Firm, overlapping strokes from the centre out. Remove the hinge and repeat on the other half.'],
+      ['tapeoff', 'Lift the tape slowly', 'Peel the application tape back on itself at a low angle. If a letter lifts, lay it back and squeegee again.'],
+      ['clock', 'Leave it to bond', 'Hold off washing for the first week while the adhesive bonds.']],
+    dos: ['Fit in mild, dry conditions', 'Press every edge down firmly'],
+    donts: ['Fit in direct hot sun or onto a cold surface', 'Rush the tape off'],
+    care: 'Rated 5–7 years outdoors. Wash by hand and keep jet washes off the edges.' },
+
+  { code: 'STK', colour: 'yellow', eb: 'HOW TO APPLY', title: 'Die-cut stickers',
+    need: 'A clean cloth · a clean, dry, smooth surface',
+    steps: [
+      ['wipe', 'Clean and dry', 'Wipe the surface clean. It needs to be dry and free of grease and dust.'],
+      ['sticker', 'Peel it off', 'Peel the sticker from its backing by a corner. Try not to touch the sticky side.'],
+      ['squeegee', 'Place and smooth', 'Lay one edge down first, then smooth from the centre out to push any air to the edges.'],
+      ['press', 'Seal the edges', 'Run a finger firmly round the edge so it seals all the way round.'],
+      ['clock', 'Give it time', 'Let the adhesive build up before the sticker gets wet or washed.']],
+    dos: ['Apply to smooth, hard surfaces', 'Apply indoors or in mild weather'],
+    donts: ['Peel it up to reposition: it weakens the adhesive', 'Stick it on freshly painted surfaces'],
+    care: 'Wipe with a damp cloth. Don’t scrub or pick at the edges.' },
+
+  { code: 'WIN', colour: 'charcoal', eb: 'HOW TO FIT · WET APPLICATION', title: 'Window graphics',
+    need: 'Spray bottle of water with a drop of washing-up liquid · squeegee · lint-free cloth · masking tape',
+    steps: [
+      ['glass', 'Clean the glass', 'Clean it well, right into the corners and edges. Any dust ends up under the graphic.'],
+      ['spray', 'Mix and spray', 'Add a drop of washing-up liquid to a spray bottle of water. Mist the glass and the adhesive side.'],
+      ['place', 'Slide into place', 'Lay the graphic on the wet glass. The water lets you slide it until it’s straight.'],
+      ['squeegee', 'Squeegee the water out', 'Overlapping strokes from the centre out until no water is left under the graphic.'],
+      ['tapeoff', 'Lift the tape', 'Once it has grabbed the glass, peel the application tape back slowly at a low angle.'],
+      ['wipe', 'Finish the edges', 'Squeegee gently over the graphic once more and wipe water off the edges.']],
+    dos: ['Check the side: graphics made to read through the glass go on the inside face', 'Fit in mild conditions'],
+    donts: ['Use a window scraper over the graphic later', 'Pick at tiny water bubbles'],
+    care: 'Tiny water bubbles usually clear on their own within a few days. Clean with a soft cloth and mild soapy water.' },
+
+  { code: 'FRO', colour: 'blue', eb: 'HOW TO FIT · WET APPLICATION', title: 'Frosted window film',
+    need: 'Spray bottle of soapy water · squeegee · sharp blade and straight edge · lint-free cloth · tape measure',
+    steps: [
+      ['ruler', 'Measure and cut oversize', 'Measure the glass and cut the film a little bigger, leaving an allowance to trim.'],
+      ['glass', 'Clean the glass', 'Clean it thoroughly, right into the edges and corners of the frame.'],
+      ['spray', 'Spray and lay on', 'Mist the glass well. Peel the liner, wetting the adhesive side as you go, and lay the film on.'],
+      ['squeegee', 'Squeegee centre out', 'Push the water out to the edges with firm, overlapping strokes.'],
+      ['knife', 'Trim to the frame', 'Trim with a sharp blade against a straight edge, leaving a small gap from the frame or seal.'],
+      ['wipe', 'Squeegee the edges', 'Go round the edges once more and wipe away the water.']],
+    dos: ['Expect a cloudy look at first: it clears as the water dries out', 'Change to a fresh blade for clean edges'],
+    donts: ['Wipe hard or clean it while it’s curing', 'Cut into the frame or seals'],
+    care: 'Wipe gently with a damp cloth and dry it off. Frosted film marks if it’s scrubbed.' },
+
+  { code: 'SGN', colour: 'yellow', eb: 'HOW TO FIX', title: 'Signs, plaques & building numbers',
+    need: 'Spirit level · pencil · drill and bits · fixings to suit your wall',
+    steps: [
+      ['wall', 'Check the wall', 'Make sure it’s sound, flat and clean. Check for hidden cables and pipes before you drill.'],
+      ['screw', 'Choose your fixings', 'Screws with plugs to suit the wall, stand-offs for plaques, or exterior mounting tape on smooth, sound surfaces.'],
+      ['level', 'Level and mark', 'Hold the sign in place, level it, and mark the holes with a pencil.'],
+      ['drill', 'Drill and fix', 'Drill, plug and fix. Tighten until snug. Over-tightening can crack acrylic.'],
+      ['film', 'Peel the film last', 'Leave the protective film on until it’s fixed, then peel it off.'],
+      ['check', 'Check it’s secure', 'Give it a gentle tug to check it’s firm, then wipe off any pencil marks.']],
+    dos: ['Use fixings rated for the sign’s weight', 'Double-check level before drilling'],
+    donts: ['Rely on tape on rough, flaky or dusty surfaces', 'Over-tighten screws on acrylic'],
+    care: 'Wipe with a damp cloth. No abrasive pads or solvents on acrylic.' },
+
+  { code: 'QR', colour: 'charcoal', eb: 'HOW TO SET UP', title: 'QR stickers, review plates & NFC tags',
+    need: 'Your phone · a clean cloth · screws or mounting tape for plates',
+    steps: [
+      ['phone', 'Test it first', 'Scan the code with your phone camera, and tap the tag if it has NFC, before you fix it.'],
+      ['height', 'Pick the spot', 'A comfortable height, in good light, where people stand still: counters, doors, tables.'],
+      ['wipe', 'Clean and fix', 'Clean and dry the surface, then stick or screw it in place.'],
+      ['check', 'Test again', 'Scan and tap once more where it’s fitted.'],
+      ['sticker', 'Say what it’s for', 'A short line next to it, like “Scan to review us”, gets more people scanning.']],
+    dos: ['Point the code at your own web page: you can change where it goes later without replacing the plate', 'Keep it clean so it scans first time'],
+    donts: ['Fix NFC tags on or next to metal: metal blocks the signal unless it’s an on-metal tag', 'Fit on tightly curved surfaces'],
+    care: 'Wipe with a damp cloth. A smeared or scratched code is harder to scan.' },
+
+  { code: 'FLR', colour: 'blue', eb: 'HOW TO FIT', title: 'Floor graphics',
+    need: 'Floor cleaner and a clean cloth · squeegee or hand roller · masking tape',
+    steps: [
+      ['floor', 'Clean thoroughly', 'Clean the floor well. Dirt and grit stop the graphic sticking.'],
+      ['clock', 'Let it dry', 'The floor must be completely dry before you start.'],
+      ['hinge', 'Position it', 'Tape it in place, then peel the backing away from the centre outwards.'],
+      ['roller', 'Roll it down firmly', 'Roller or squeegee from the centre out so the whole graphic is in contact.'],
+      ['press', 'Seal the edges', 'Press every edge down hard so nothing can catch a foot.'],
+      ['nofoot', 'Keep traffic off', 'Keep people off it for a while before it’s walked on.']],
+    dos: ['Only use anti-slip laminated floor graphics. That’s how ours are supplied'],
+    donts: ['Use in wet areas unless it’s made for them', 'Fit over loose tiles, carpet or uneven floors'],
+    care: 'Clean with a damp mop. Avoid harsh cleaners and scrubbing machines over the graphic.' },
+
+  { code: 'DTF', colour: 'yellow', eb: 'CARE GUIDE', title: 'DTF printed workwear',
+    need: 'Good to know: DTF prints are flexible and made for workwear. Look after them and they keep looking sharp.',
+    needLabel: 'YOUR PRINTED WORKWEAR',
+    steps: [
+      ['shirt', 'Turn it inside out', 'Turn the garment inside out before it goes in the wash.'],
+      ['wash', 'Wash cool to moderate', 'A cool to moderate wash is kinder to the print.'],
+      ['nobleach', 'No bleach', 'No bleach, and keep fabric softener off the print.'],
+      ['tumble', 'Dry low', 'Tumble dry on low, or line dry.'],
+      ['iron', 'Iron inside out', 'Never iron straight onto the print. Iron inside out or with a cloth over it.'],
+      ['nodry', 'No dry cleaning', 'Dry cleaning solvents can damage the print.']],
+    dos: ['Wash with similar colours', 'Follow the garment’s own care label too'],
+    donts: ['Leave it damp in a pile', 'Iron, press or steam directly on the print'],
+    care: 'If the garment’s own care label is stricter than this card, follow the label.' }
+];
+
+/* ---------- Template ---------- */
+const LOGO = { blue: 'logo-full-on-blue', yellow: 'logo-full-mono-black', charcoal: 'logo-full-on-dark' };
+const step = (s, n) => `<li class="step"><div class="ic">${ICONS[s[0]]}<i>${n}</i></div><div><h3>${s[1].toUpperCase()}</h3><p>${s[2]}</p></div></li>`;
+const out = [];
+PRODUCTS.forEach((p) => {
+  const front = p.steps.slice(0, 3), back = p.steps.slice(3);
+  out.push(`<section class="page front k-${p.colour}">
+    <div class="hd"><img class="logo" src="../assets/${LOGO[p.colour]}.svg" alt="Vector Edge"><div class="chip">${p.code}</div>
+      <div class="eb">${p.eb}</div><h1>${p.title.toUpperCase()}</h1><div class="cut"></div></div>
+    <div class="need"><b>${p.needLabel || 'YOU’LL NEED'}</b><p>${p.need}</p></div>
+    <ol class="steps">${front.map((s, i) => step(s, i + 1)).join('')}</ol>
+    <div class="fmark">vectoredge.co.uk</div><div class="turn">TURN OVER →</div>
+  </section>`);
+  out.push(`<section class="page back k-${p.colour}">
+    <div class="strip"><div class="t">${p.title.toUpperCase()}</div><div class="chip">${p.code}</div></div>
+    <div class="body">
+      ${back.length ? `<ol class="steps">${back.map((s, i) => step(s, i + 4)).join('')}</ol>` : ''}
+      <div class="tips"><div class="do"><h4>DO</h4><ul>${p.dos.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+        <div class="dont"><h4>DON’T</h4><ul>${p.donts.map((t) => `<li>${t}</li>`).join('')}</ul></div></div>
+      <div class="care"><b>CARE</b>${p.care}</div>
+    </div>
+    <div class="foot">
+      <div class="q">QUESTIONS? <span>CALL OR WHATSAPP 07348 580 359</span></div>
+      <ul class="contact"><li><b>E</b>support@vectoredge.co.uk</li><li><b>W</b>vectoredge.co.uk</li><li><b>IG</b>@vectoredge.co.uk</li></ul>
+      <div class="qrbox"><img src="../assets/qr/website.svg" alt=""></div>
+    </div>
+  </section>`);
+});
+document.getElementById('cards').outerHTML = out.join('');
+</script>
+</body>
+</html>
