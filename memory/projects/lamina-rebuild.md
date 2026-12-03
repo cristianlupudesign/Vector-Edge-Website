@@ -37,3 +37,8 @@ Phone £14 Back / £16–18 Back + sides · E-reader ~£14–18 · Laptop £34�
 - Shows when variant option "Design" = "Your photo"; products without that option show a "Use my own photo" switch (same price until the Design option and a custom price get the owner's yes).
 - Homepage section `lamina-custom-promo` (#custom), FAQ "Can I use my own photo?" and "Which photos print best?". Copy no longer says "art".
 - Owner to decide: custom price; refund wording for personalised goods; content moderation rule.
+
+## Logo round 2 (Dec 2026)
+- Owner disliked the hex-mark logo (snippets/lamina-logo.liquid). Seven new directions: Leaf (elegant italic, leaf i-dot), Offset (modern, skin sliding off a device), Peel (quirky sticker, lifted corner), Proof (technical, crop marks + registration target), Strata (stacked offset sheets), Kiss-cut (heavy condensed word inside a dashed cut line), Contour (phone back with contour lines).
+- Concept sheet: artifact AjJnt2JSbum515USpjJET4. Sources in `reports/lamina-logo-concepts/` (build.py outlines text with fontTools; fonts are Google Fonts OFL).
+- Waiting for the owner to pick. Theme logo unchanged until then.
