@@ -48,3 +48,11 @@ Phone £14 Back / £16–18 Back + sides · E-reader ~£14–18 · Laptop £34�
 - Name round 2 (20 ideas). .com available at check: hydeskins.com, cladskins.com, wraptskins.com (plus peeldskins.com). Taken .com: deckd, slapd, stikd, gripd, layrd. Owner still choosing.
 - Final three compared in the peel style (reports/lamina-logo-concepts/armr-clad-peeld.png): ARMR (ink, armrskins.com available), CLAD (tomato, cladskins.com available), PEELD (cobalt, peeldskins.com available). Peel kept small on short words so the last letter stays readable.
 - CLAD combos (.com at check): available cladskins, cladwraps, wearclad, cladsupply, cladlondon, cladgarage, cladcustom; taken clad, getclad, cladco, cladworks, cladlab, cladclub.
+
+## CLAD Skins brand (Dec 2026)
+- Name chosen: **CLAD Skins** (replaces "lamina"). Domain to register: cladskins.com. Trademark and .co.uk not yet checked.
+- v1 logo set (Shrikhand, peel on the d, SKINS pill tag): `brand/clad-skins/logo/*.svg`, PNGs in `brand/clad-skins/png/`. Build script `brand/clad-skins/clad.py`.
+- Palette: CLAD Red #E5432A (logo/display only), Deep Red #B8321A (buttons, sale text), Ink #151513, Paper #F3F0E8, White, Backing Grey #DCD9D0. Extras: Cobalt #2B4DE0, holo for special finishes.
+- Type: display font TBC (round 2), IBM Plex Sans body, IBM Plex Mono labels.
+- Brand guide artifact: FSMCnYtdRo74TZ8QWCnkn1 (`brand/clad-skins/brand-guide.html`).
+- Logo round 2 (22 fonts, ideas A–H): artifact in `reports/lamina-logo-concepts/clad-round-2/`. Waiting for the owner's pick before applying the brand to theme 207667691861.

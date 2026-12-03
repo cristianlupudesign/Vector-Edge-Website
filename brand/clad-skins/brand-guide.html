@@ -1,0 +1,457 @@
+<title>CLAD Skins Brand Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: the page is a sheet of stickers on backing paper. A red hero, then sections
+   on a gridded liner; key panels are kiss-cut stickers with a lifted corner. One theme on purpose. */
+:root{
+  --red:#E5432A; --red-deep:#B8321A; --ink:#151513; --paper:#F3F0E8; --white:#FFFFFF;
+  --liner:#DCD9D0; --cobalt:#2B4DE0; --muted:#5d5a52; --line:#cfcbc0;
+  --display:"Shrikhand","Cooper Black",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--red)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2{font:400 clamp(34px,5vw,52px)/1 var(--display);color:var(--red);letter-spacing:-.01em}
+h3{font:600 18px/1.3 var(--sans)}
+p{margin:0;max-width:64ch}
+.lab{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+code{font:500 13px var(--mono);background:var(--white);padding:1px 6px;border-radius:6px;border:1px solid var(--line)}
+section{padding-block:72px 8px}
+.head{display:grid;gap:12px;margin-bottom:28px}
+.head p{color:var(--muted)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+
+/* sticker panel: white, die-cut corner lifted */
+.stk{--c:22px;position:relative;background:linear-gradient(315deg,transparent var(--c),var(--white) var(--c));
+  border-radius:18px;padding:28px;filter:drop-shadow(1.5px 3px 0 rgba(0,0,0,.08))}
+.stk::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--c)*1.4142);height:calc(var(--c)*1.4142);
+  background:linear-gradient(315deg,transparent 50%,#cfcbc0 50%,#f7f5ef 66%,#e7e3da 100%);
+  filter:drop-shadow(-2px -1px 2px rgba(0,0,0,.18))}
+.plain{background:var(--white);border-radius:18px;padding:28px;border:1px solid var(--line)}
+
+/* pill tag */
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+  background:var(--ink);color:var(--white);border-radius:999px;padding:8px 14px 8px 16px}
+.pill.red{background:var(--red-deep)} .pill.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* hero */
+.hero{background:var(--red);color:var(--ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:56px;
+  border-bottom:2px dashed rgba(21,21,19,.45);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero .logo{width:100%;max-width:560px;transform:rotate(-3deg);filter:drop-shadow(4px 10px 14px rgba(0,0,0,.22))}
+.hero h1{font:700 clamp(28px,3.6vw,40px)/1.12 var(--sans);color:var(--white);letter-spacing:-.01em}
+.hero .lede{margin-top:16px;font-size:18px;max-width:42ch}
+.dict{margin-top:26px;background:var(--white);border-radius:14px;padding:18px 20px;max-width:420px;transform:rotate(1.2deg);box-shadow:2px 4px 0 rgba(0,0,0,.12)}
+.dict b{font:400 30px/1 var(--display);color:var(--red)}
+.dict .ph{font:500 13px var(--mono);color:var(--muted);margin-left:6px}
+.dict p{margin-top:8px;font-size:15px}
+.dict i{color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.toc a{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.88);border-radius:999px;padding:9px 13px}
+.toc a:hover{background:var(--white)}
+
+/* grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g2>*,.g3>*,.g4>*{min-width:0}
+
+/* logo tiles */
+.tile{border-radius:18px;padding:26px 22px 16px;display:grid;gap:16px;align-content:space-between;min-height:220px}
+.tile .art{display:grid;place-items:center;min-height:140px}
+.tile img{max-height:150px;width:auto;max-width:100%}
+.tile .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tile .cap span:first-child{font-weight:600;font-size:15px}
+.t-paper{background:var(--white);border:1px solid var(--line)} .t-ink{background:var(--ink);color:var(--white)} .t-red{background:var(--red)}
+.t-ink .lab{color:#b9b5ab} .t-red .lab{color:var(--ink)}
+.feature{grid-column:span 2}
+.feature img{max-height:190px}
+
+/* clear space diagram */
+.space{position:relative;display:grid;place-items:center;padding:44px;background:repeating-linear-gradient(45deg,rgba(229,67,42,.07) 0 6px,transparent 6px 12px);border-radius:12px;outline:1.5px dashed var(--red-deep);outline-offset:-1px}
+.space img{max-height:120px;background:var(--white);outline:1px solid rgba(184,50,26,.4)}
+.space .x{position:absolute;font:500 11px var(--mono);color:var(--red-deep);letter-spacing:.08em}
+.rules{display:grid;gap:14px;align-content:start}
+.rules li{margin:0 0 6px}
+ul{margin:0;padding-left:20px}
+
+/* misuse */
+.dont{border-radius:14px;background:var(--white);border:1px solid var(--line);padding:16px;display:grid;gap:10px}
+.dont .art{height:110px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:var(--paper)}
+.dont img{max-height:70px;max-width:88%}
+.dont p{font-size:14px}
+.dont p::before{content:"No: ";font-weight:700;color:var(--red-deep)}
+
+/* colour */
+.sw{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--white);display:grid;grid-template-rows:150px auto}
+.sw .chip{display:flex;align-items:flex-end;padding:14px;font:400 26px/1 var(--display)}
+.sw .meta{padding:14px 16px 16px;display:grid;gap:6px;font-size:14px}
+.sw .meta b{font-size:15px}
+.sw .hex{font:500 13px var(--mono);color:var(--muted)}
+.ratio{display:grid;gap:8px}
+.pair{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px}
+.pair .demo{border-radius:8px;padding:10px;font-weight:600;text-align:center;font-size:14px}
+.pair .r{font:500 13px var(--mono)}
+.ok{color:#1f6b35} .warn{color:var(--red-deep)}
+.holo{background:linear-gradient(115deg,#ffd1e8,#c9f0ff 25%,#e8ffd1 45%,#fff1c2 60%,#e2d1ff 80%,#ffd1e8)}
+
+/* type */
+.spec{display:grid;gap:22px}
+.spec .row{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:baseline;padding-bottom:20px;border-bottom:1px dashed var(--line)}
+.spec .row:last-child{border:0;padding-bottom:0}
+.big{font:400 clamp(44px,7vw,84px)/.95 var(--display);color:var(--red)}
+.sub{font:700 30px/1.15 var(--sans);letter-spacing:-.01em}
+.body{font:400 17px/1.6 var(--sans);max-width:60ch}
+.monol{font:500 13px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+
+/* signatures */
+.sig{display:grid;gap:14px;align-content:start}
+.sig .art{height:150px;border-radius:12px;background:var(--paper);display:grid;place-items:center;position:relative;overflow:hidden}
+.sig p{font-size:15px;color:var(--muted)}
+.cut{width:72%;height:84px;border:2px dashed var(--ink);border-radius:20px;opacity:.55}
+.dim{width:78%;display:grid;gap:8px;justify-items:center}
+.dim .ln{width:100%;height:12px;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);position:relative}
+.dim .ln::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid var(--ink)}
+.mini{width:120px;height:72px;border-radius:16px;--c:16px;padding:0}
+.mini.stk{background:linear-gradient(315deg,transparent var(--c),var(--red) var(--c));box-shadow:none}
+.border-demo{background:var(--white);padding:10px;border-radius:24px;filter:drop-shadow(1.5px 3px 0 rgba(0,0,0,.12))}
+.border-demo span{display:block;font:400 40px/1 var(--display);color:var(--red);padding:2px 10px}
+
+/* voice */
+.say{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--white)}
+.say>div{padding:22px 24px;display:grid;gap:10px;align-content:start}
+.say>div+div{border-left:1px dashed var(--line)}
+.say ul{display:grid;gap:8px}
+.say .yes h3{color:#1f6b35} .say .no h3{color:var(--red-deep)}
+.lines{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:14px 18px;background:var(--white);border:1px solid var(--line);border-radius:12px;align-items:baseline}
+.line q{quotes:none;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tagline{font:400 30px/1 var(--display);color:var(--ink);background:var(--white);padding:14px 20px 18px;border-radius:18px;box-shadow:2px 3px 0 rgba(0,0,0,.1)}
+.tagline:nth-child(1){transform:rotate(-2deg);color:var(--red)} .tagline:nth-child(3){transform:rotate(1.5deg)}
+.tagline:nth-child(2){background:var(--ink);color:var(--white)} .tagline:nth-child(4){transform:rotate(-1deg);background:var(--red);color:var(--white)}
+
+/* in use */
+.bar{display:flex;align-items:center;gap:18px;background:var(--paper);border-radius:12px;padding:12px 16px;border:1px solid var(--line);flex-wrap:wrap}
+.bar img{height:40px}
+.bar nav{display:flex;gap:18px;font-weight:500;font-size:15px;flex-wrap:wrap}
+.bar .cta{margin-left:auto;background:var(--ink);color:var(--white);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+.phone{width:132px;aspect-ratio:71.6/147.6;border-radius:24px;background:var(--red);position:relative;margin:0 auto;box-shadow:0 18px 28px -16px rgba(0,0,0,.55)}
+.phone i{position:absolute;top:9px;left:9px;width:46px;height:46px;border-radius:14px;background:rgba(0,0,0,.25)}
+.phone img{position:absolute;left:50%;bottom:22px;width:48px;transform:translateX(-50%)}
+.card{background:var(--white);border-radius:16px;border:1px solid var(--line);overflow:hidden;display:grid}
+.card .im{aspect-ratio:1;background:var(--paper);display:grid;place-items:center;position:relative}
+.card .im .phone{width:96px}
+.card .im .pill{position:absolute;left:12px;top:12px}
+.card .tx{padding:14px 16px 18px;display:grid;gap:4px}
+.card .tx b{font-size:16px}
+.card .tx span{font:500 13px var(--mono);color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;font:600 15px var(--sans);border-radius:999px;padding:13px 22px;cursor:pointer}
+.btn.p{background:var(--ink);color:var(--white)} .btn.r{background:var(--red-deep);color:var(--white)} .btn.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.avatar{width:120px;height:120px;border-radius:50%;overflow:hidden;margin:0 auto}
+.avatar img{width:100%;display:block}
+
+/* files + checks */
+.files{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.files th,.files td{text-align:left;padding:10px 12px;border-bottom:1px dashed var(--line);vertical-align:top}
+.files th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.check li{margin-bottom:8px}
+footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
+
+@media (max-width:860px){
+  .hero .wrap,.g2,.say{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr 1fr} .g4{grid-template-columns:1fr 1fr}
+  .feature{grid-column:span 2}
+  .say>div+div{border-left:0;border-top:1px dashed var(--line)}
+  .spec .row,.line{grid-template-columns:1fr;gap:8px}
+}
+@media (max-width:520px){
+  .g3,.g4{grid-template-columns:1fr} .feature{grid-column:auto}
+  .pair{grid-template-columns:90px 1fr}
+  .pair .r{grid-column:2}
+  .tagline{font-size:24px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .logo{animation:stick .7s cubic-bezier(.2,.9,.3,1.3) both}
+  @keyframes stick{from{transform:rotate(-8deg) translateY(-14px) scale(1.04)}to{transform:rotate(-3deg)}}
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="logo/clad-skins-primary.svg" alt="CLAD Skins logo: the word clad as a white-bordered sticker with a lifted corner and a black SKINS tag">
+      <nav class="toc" aria-label="Sections">
+        <a href="#name">Name</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a>
+        <a href="#signatures">Signatures</a><a href="#voice">Voice</a><a href="#use">In use</a><a href="#files">Files</a>
+      </nav>
+    </div>
+    <div>
+      <p class="lab" style="color:var(--ink)">Brand guide · v1 · December 2026</p>
+      <h1 style="margin-top:10px">Phone, laptop and console skins, cut to fit. Or made from your own photo.</h1>
+      <p class="lede">This page sets how CLAD Skins looks and sounds everywhere: the shop, packaging, social posts and the stickers themselves.</p>
+      <div class="dict" id="name">
+        <b>clad</b><span class="ph">/klad/ · adjective</span>
+        <p>Covered in or clothed with something. <i>“A laptop clad in matte red.”</i></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section aria-labelledby="h-name">
+  <div class="g2">
+    <div class="head" style="margin:0">
+      <p class="lab">01 · The name</p>
+      <h2 id="h-name">Short, physical, says the job</h2>
+      <p>A skin covers a device. <b>Clad</b> is the word for exactly that, and it is four letters, so it fits a sticker, a favicon and a phone back. It also works as a verb in our own copy: <i>get clad</i>.</p>
+    </div>
+    <div class="stk rules">
+      <h3>How to write it</h3>
+      <ul>
+        <li>In running text: <b>CLAD Skins</b> (CLAD in capitals, Skins with a capital S).</li>
+        <li>Short form once the name has appeared: <b>CLAD</b>.</li>
+        <li>The logo is lowercase <b>clad</b>. That is drawing, not spelling; never type the name in lowercase in a sentence.</li>
+        <li>Domain to register: <code>cladskins.com</code>. Handles: <code>@cladskins</code> where free.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="logo" aria-labelledby="h-logo">
+  <div class="head">
+    <p class="lab">02 · Logo</p>
+    <h2 id="h-logo">A sticker that is already peeling</h2>
+    <p>The logo is the product: the word cut out as a die-cut sticker, white border and all, with the corner of the d lifting off. The black SKINS tag is stuck on underneath, slightly askew, the way a label goes on by hand.</p>
+  </div>
+  <div class="g3">
+    <div class="tile t-paper feature">
+      <div class="art"><img src="logo/clad-skins-primary.svg" alt="Primary logo"></div>
+      <div class="cap"><span>Primary</span><span class="lab">Default everywhere</span></div>
+    </div>
+    <div class="tile t-paper">
+      <div class="art"><img src="logo/clad-icon.svg" alt="Round c icon with a peeling edge" style="max-height:120px"></div>
+      <div class="cap"><span>Icon</span><span class="lab">App, packaging seal</span></div>
+    </div>
+    <div class="tile t-paper">
+      <div class="art"><img src="logo/clad-skins-stacked.svg" alt="Stacked logo"></div>
+      <div class="cap"><span>Stacked</span><span class="lab">Square spaces</span></div>
+    </div>
+    <div class="tile t-paper">
+      <div class="art"><img src="logo/clad-wordmark.svg" alt="Wordmark without tag"></div>
+      <div class="cap"><span>Wordmark</span><span class="lab">When SKINS is said nearby</span></div>
+    </div>
+    <div class="tile t-paper">
+      <div class="art" style="gap:18px;grid-auto-flow:column"><img src="logo/clad-favicon.svg" alt="Flat favicon" style="height:64px"><img src="logo/clad-favicon.svg" alt="" style="height:32px"><img src="logo/clad-favicon.svg" alt="" style="height:16px"></div>
+      <div class="cap"><span>Favicon</span><span class="lab">Flat, no peel, under 48&nbsp;px</span></div>
+    </div>
+    <div class="tile t-ink">
+      <div class="art"><img src="logo/clad-skins-primary-reversed.svg" alt="Reversed logo with white tag"></div>
+      <div class="cap"><span>Reversed</span><span class="lab">Dark grounds</span></div>
+    </div>
+    <div class="tile t-red">
+      <div class="art"><img src="logo/clad-skins-primary-ink.svg" alt="Ink letters for red grounds"></div>
+      <div class="cap"><span>Ink letters</span><span class="lab">Red or busy grounds</span></div>
+    </div>
+    <div class="tile t-paper">
+      <div class="art"><img src="logo/clad-skins-1col-ink.svg" alt="One-colour logo"></div>
+      <div class="cap"><span>One colour</span><span class="lab">Vinyl cut, stamps, engraving</span></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:20px">
+    <div class="space">
+      <img src="logo/clad-skins-primary.svg" alt="Logo inside its clear space">
+      <span class="x" style="top:14px;left:50%;transform:translateX(-50%)">CLEAR SPACE = HEIGHT OF THE “a”</span>
+    </div>
+    <div class="stk rules">
+      <h3>Size and space</h3>
+      <ul>
+        <li>Keep a gap the height of the <b>a</b> on all sides. Nothing else goes in it.</li>
+        <li>Smallest primary logo: 120&nbsp;px wide on screen, 30&nbsp;mm in print. Below that, use the icon.</li>
+        <li>Below 48&nbsp;px the peel turns to mush, so use the flat favicon disc.</li>
+        <li>The peel is always on the d, bottom right. It is drawn into the file; never add a second one.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin:36px 0 14px">Don’t</h3>
+  <div class="g4">
+    <div class="dont"><div class="art"><img src="logo/clad-skins-primary.svg" alt="" style="transform:scaleX(1.5)"></div><p>Stretch or squash it.</p></div>
+    <div class="dont"><div class="art"><img src="logo/clad-skins-primary.svg" alt="" style="filter:hue-rotate(150deg)"></div><p>Recolour it outside the palette.</p></div>
+    <div class="dont"><div class="art" style="background:#c9b8ff"><img src="logo/clad-skins-1col-red.svg" alt=""></div><p>Drop the white border on a busy or clashing ground.</p></div>
+    <div class="dont"><div class="art"><img src="logo/clad-skins-primary.svg" alt="" style="transform:rotate(14deg) scaleX(-1)"></div><p>Flip it, or tilt it beyond the built-in −5°.</p></div>
+  </div>
+</section>
+
+<section id="colour" aria-labelledby="h-colour">
+  <div class="head">
+    <p class="lab">03 · Colour</p>
+    <h2 id="h-colour">Red sticker, black tag, white border</h2>
+    <p>Three colours do almost all the work. Red is loud, so it goes on the logo and big moments. Text and buttons use ink or the deeper red, which pass contrast at small sizes.</p>
+  </div>
+  <div class="g3">
+    <div class="sw"><div class="chip" style="background:var(--red);color:var(--white)">clad red</div>
+      <div class="meta"><b>CLAD Red</b><span class="hex">#E5432A · RGB 229 67 42</span><span>Logo, display headings, the skin on the mockup phone. Not for small text.</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink);color:var(--white)">ink</div>
+      <div class="meta"><b>Ink</b><span class="hex">#151513 · RGB 21 21 19</span><span>Body text, the SKINS tag, main buttons.</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--white);color:var(--red);border-bottom:1px solid var(--line)">sticker</div>
+      <div class="meta"><b>Sticker White</b><span class="hex">#FFFFFF</span><span>The die-cut border, cards, product shots.</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--red-deep);color:var(--white)">deep red</div>
+      <div class="meta"><b>Deep Red</b><span class="hex">#B8321A · RGB 184 50 26</span><span>Sale prices, red buttons with white text, links on paper.</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)">paper</div>
+      <div class="meta"><b>Paper</b><span class="hex">#F3F0E8</span><span>Page background in the shop.</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--liner);color:var(--ink)">liner</div>
+      <div class="meta"><b>Backing Grey</b><span class="hex">#DCD9D0</span><span>The backing sheet: dividers, empty image slots, the grid on this page.</span></div></div>
+  </div>
+  <div class="g2" style="margin-top:20px">
+    <div class="ratio">
+      <p class="lab" style="margin-bottom:4px">Contrast, checked (WCAG 2.2)</p>
+      <div class="pair"><div class="demo" style="background:var(--red-deep);color:#fff">Add to basket</div><span>White on Deep Red</span><span class="r ok">5.98 · AA</span></div>
+      <div class="pair"><div class="demo" style="background:var(--ink);color:#fff">Add to basket</div><span>White on Ink</span><span class="r ok">18.4 · AAA</span></div>
+      <div class="pair"><div class="demo" style="background:var(--red);color:var(--ink)">New drop</div><span>Ink on CLAD Red</span><span class="r ok">4.50 · AA</span></div>
+      <div class="pair"><div class="demo" style="background:var(--paper);color:var(--red-deep)">£12.00</div><span>Deep Red on Paper</span><span class="r ok">5.25 · AA</span></div>
+      <div class="pair"><div class="demo" style="background:var(--red);color:#fff">Add to basket</div><span>White on CLAD Red: 24&nbsp;px+ only</span><span class="r warn">4.06 · large only</span></div>
+    </div>
+    <div class="stk rules">
+      <h3>Extras, used sparingly</h3>
+      <div style="display:flex;gap:12px;align-items:center"><span style="width:56px;height:56px;border-radius:50%;background:var(--cobalt);flex:none"></span><p><b>Cobalt #2B4DE0</b>. Focus rings and one-off collabs. Never next to red in the same block.</p></div>
+      <div style="display:flex;gap:12px;align-items:center"><span class="holo" style="width:56px;height:56px;border-radius:50%;flex:none;border:1px solid var(--line)"></span><p><b>Holo</b>. Only for holographic or special-finish skins, so the word means something.</p></div>
+      <p style="color:var(--muted);font-size:15px">Product photos supply the rest of the colour. Keep the frame around them plain.</p>
+    </div>
+  </div>
+</section>
+
+<section id="type" aria-labelledby="h-type">
+  <div class="head">
+    <p class="lab">04 · Type</p>
+    <h2 id="h-type">One loud face, two quiet ones</h2>
+    <p>All three are free under the SIL Open Font License, so they can go on the site, in print and on packaging without a licence fee.</p>
+  </div>
+  <div class="plain spec">
+    <div class="row"><div><p class="lab">Display</p><p style="font-weight:600;margin-top:4px">Shrikhand</p></div>
+      <div><p class="big">get clad.</p><p style="margin-top:10px;color:var(--muted);font-size:15px">Logo and one headline per screen. Lowercase, short (three words or fewer), never for body or buttons.</p></div></div>
+    <div class="row"><div><p class="lab">Headings and body</p><p style="font-weight:600;margin-top:4px">IBM Plex Sans</p></div>
+      <div><p class="sub">Matte or gloss, back or back and sides.</p><p class="body" style="margin-top:10px">Bold 700 for headings, Regular 400 for reading, Medium 500 for prices and buttons. Body text at 16–18&nbsp;px with roughly 60–70 characters a line.</p></div></div>
+    <div class="row"><div><p class="lab">Labels</p><p style="font-weight:600;margin-top:4px">IBM Plex Mono</p></div>
+      <div><p class="monol">iPhone 15 · Back + sides · Matte</p><p style="margin-top:10px;color:var(--muted);font-size:15px">Capitals with wide spacing, for tags, specs, delivery notes and the SKINS tag itself.</p></div></div>
+  </div>
+</section>
+
+<section id="signatures" aria-labelledby="h-sig">
+  <div class="head">
+    <p class="lab">05 · Signatures</p>
+    <h2 id="h-sig">Things only a sticker shop would have</h2>
+    <p>Use one or two per layout. They come from how skins are made: cut from a sheet, peeled off a liner, stuck on by hand.</p>
+  </div>
+  <div class="g4">
+    <div class="sig"><div class="art"><div class="border-demo"><span>clad</span></div></div><h3>White die-cut border</h3><p>Anything that is “ours” sits on a white border, like a sticker.</p></div>
+    <div class="sig"><div class="art"><div class="mini stk"></div></div><h3>Peel corner</h3><p>One lifted corner per screen, bottom right, on the most important card.</p></div>
+    <div class="sig"><div class="art" style="gap:10px;align-content:center"><span class="pill">Skins</span><span class="pill red">New</span><span class="pill out">Back + sides</span></div><h3>Pill tag</h3><p>Mono capitals in a pill. Ink by default, deep red for new, outline for options.</p></div>
+    <div class="sig"><div class="art"><div class="dim"><div class="ln"></div><span class="lab" style="color:var(--ink)">71.6 mm · iPhone 15</span></div></div><h3>Dimension rule</h3><p>Real device sizes from the maker’s spec sheet, to show the cut is exact.</p></div>
+  </div>
+  <div class="g2" style="margin-top:20px">
+    <div class="sig"><div class="art"><div class="cut"></div></div><h3>Dashed cut line</h3><p>Section breaks and the edge of the hero. It is the line the blade follows.</p></div>
+    <div class="sig"><div class="art" style="background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px;background-color:var(--white)"></div><h3>Liner grid</h3><p>The printed grid on sticker backing paper. Backgrounds only, always faint.</p></div>
+  </div>
+</section>
+
+<section id="voice" aria-labelledby="h-voice">
+  <div class="head">
+    <p class="lab">06 · Voice</p>
+    <h2 id="h-voice">Plain, quick, a bit cheeky</h2>
+    <p>Talk like the person who cut the skin and knows it fits. Short sentences, British spelling, no hype. The jokes come from sticker words, never from shouting.</p>
+  </div>
+  <div class="say">
+    <div class="yes"><h3>Do</h3><ul>
+      <li>Say what it is: <b>skin</b>, <b>sticker</b>, <b>wrap</b>.</li>
+      <li>Use the making words: cut, peel, stick, clad.</li>
+      <li>Give the facts people check: device, coverage, finish, price, delivery.</li>
+      <li>Offer custom photo skins on every device page.</li>
+      <li>Put a real close date on a Series, or none at all.</li>
+    </ul></div>
+    <div class="no"><h3>Don’t</h3><ul>
+      <li>Call the products <b>art</b> or <b>artwork</b>.</li>
+      <li>Invent urgency (“only 2 left!”) or reviews. The UK DMCC Act bans both.</li>
+      <li>Add fees at checkout that weren’t in the price.</li>
+      <li>Push pay-later schemes.</li>
+      <li>Stack adjectives: premium, luxury, ultimate, next-level.</li>
+    </ul></div>
+  </div>
+  <div class="lines" style="margin-top:20px">
+    <div class="line"><span class="lab">Product title</span><q>Red Static skin for iPhone 15</q></div>
+    <div class="line"><span class="lab">Option line</span><q>Back + sides · Matte</q></div>
+    <div class="line"><span class="lab">Custom photo</span><q>Your photo, on your phone. Upload it, we cut it to fit.</q></div>
+    <div class="line"><span class="lab">Delivery</span><q>Cut and posted in [x] working days. Free UK delivery over £[x].</q></div>
+    <div class="line"><span class="lab">Empty basket</span><q>Nothing clad yet.</q></div>
+    <div class="line"><span class="lab">Order confirmed</span><q>Got it. We’re cutting your skin now.</q></div>
+  </div>
+  <p class="lab" style="margin:30px 0 14px">Taglines</p>
+  <div class="tags"><span class="tagline">get clad.</span><span class="tagline">clad to fit.</span><span class="tagline">your device, clad.</span><span class="tagline">peel. stick. done.</span></div>
+</section>
+
+<section id="use" aria-labelledby="h-use">
+  <div class="head">
+    <p class="lab">07 · In use</p>
+    <h2 id="h-use">How it comes together</h2>
+  </div>
+  <div class="bar"><img src="logo/clad-skins-primary.svg" alt="CLAD Skins"><nav><span>Phones</span><span>Laptops</span><span>Consoles</span><span>Your photo</span></nav><span class="cta">Basket (0)</span></div>
+  <div class="g4" style="margin-top:20px">
+    <div class="card"><div class="im"><span class="pill red">New</span><div class="phone"><i></i><img src="logo/clad-favicon.svg" alt=""></div></div><div class="tx"><b>CLAD Red skin</b><span>iPhone 15 · from £[x]</span></div></div>
+    <div class="card"><div class="im"><span class="pill">Your photo</span><div class="phone" style="background:linear-gradient(160deg,#6b8fb3,#e8c39a 60%,#c36a4b)"><i></i></div></div><div class="tx"><b>Custom photo skin</b><span>Any listed device · from £[x]</span></div></div>
+    <div class="stk" style="display:grid;place-items:center;gap:14px;padding:22px"><div class="avatar"><img src="logo/clad-avatar.svg" alt="Social avatar"></div><span class="lab">Social avatar</span></div>
+    <div class="plain" style="display:grid;gap:14px;align-content:center;padding:22px"><div class="btns"><button class="btn p" type="button">Add to basket</button><button class="btn r" type="button">Upload photo</button><button class="btn s" type="button">Size guide</button></div><span class="lab">Buttons: ink, deep red, outline</span></div>
+  </div>
+</section>
+
+<section id="files" aria-labelledby="h-files">
+  <div class="head">
+    <p class="lab">08 · Files</p>
+    <h2 id="h-files">Where everything lives</h2>
+    <p>All logo files are in the repository under <code>brand/clad-skins/</code>. SVGs are outlined (no font needed) and use flat colour fills.</p>
+  </div>
+  <div class="scroll"><table class="files">
+    <thead><tr><th>File</th><th>Use</th><th>PNG</th></tr></thead>
+    <tbody>
+      <tr><td><code>logo/clad-skins-primary.svg</code></td><td>Default logo, light grounds</td><td>1200&nbsp;px, transparent</td></tr>
+      <tr><td><code>logo/clad-skins-stacked.svg</code></td><td>Square spaces, packaging fronts</td><td>1200&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-wordmark.svg</code></td><td>Logo without the tag</td><td>1200&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-skins-primary-reversed.svg</code></td><td>Dark grounds (white tag)</td><td>1200&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-skins-primary-ink.svg</code></td><td>Red or photo grounds</td><td>1200&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-skins-1col-{ink,white,red}.svg</code></td><td>Vinyl cutting, stamps, engraving, one-colour print</td><td>1200&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-icon.svg</code>, <code>clad-icon-ink.svg</code></td><td>Round icon with peel</td><td>512&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-favicon.svg</code></td><td>Browser tab, home screen</td><td>32, 180, 512&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-avatar.svg</code></td><td>Instagram, TikTok, YouTube profile picture</td><td>1080&nbsp;px</td></tr>
+    </tbody>
+  </table></div>
+  <div class="g2" style="margin-top:20px">
+    <div class="stk check">
+      <h3 style="margin-bottom:10px">Before the name goes public</h3>
+      <ul>
+        <li>Search the UK IPO register for CLAD in classes 9 (device cases and skins) and 16 (stickers).</li>
+        <li>Register <code>cladskins.com</code> (it was free when checked) and look up <code>cladskins.co.uk</code>.</li>
+        <li>Claim <code>@cladskins</code> on Instagram, TikTok and YouTube.</li>
+        <li>Rename the Shopify store and the sender name on emails.</li>
+      </ul>
+    </div>
+    <div class="plain">
+      <h3 style="margin-bottom:10px">Retired from the old “lamina” look</h3>
+      <p style="color:var(--muted)">Hexagon cells, specimen tags, crop marks and the serif headings belonged to the earlier natural-history idea. Drop them as each page is rebuilt. Series numbering (Series 01, SP-01…) can stay; it suits drops.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">CLAD Skins brand guide, version 1. Fonts: Shrikhand, IBM Plex Sans and IBM Plex Mono, all SIL Open Font License.</footer>
