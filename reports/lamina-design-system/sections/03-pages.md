@@ -20,7 +20,7 @@ Old collection addresses (`/collections/phones` …) redirect to the new ones.
 
 ## Home, top to bottom
 
-1. Header: mark + wordmark, Phones · Laptops · Consoles · Tablets & e-readers · Cameras & drones · Audio, search, cart.
+1. Fact strip (mono capitals: Printed in West London · Free tracked delivery over £30 · Fits, or we reprint it), then the header: lockup, Phones · Laptops · Consoles · Tablets & e-readers · Cameras & drones · Audio · Series 01, search, cart.
 2. Hero: one line in `display-xl` ("Skins for your exact model, printed in London."), the device finder, and a render of the six designs on a phone.
 3. Proof strip: Printed in West London · Fits, or we reprint it · Free tracked delivery over £30.
 4. Shop by device type: six tiles with real renders.
@@ -28,7 +28,7 @@ Old collection addresses (`/collections/phones` …) redirect to the new ones.
 6. How it works: choose device, choose design, we print, it arrives with an install card. (A real sequence, so numbered.)
 7. Reviews (once there are some) and the print-room photo story.
 8. FAQ: four questions in plain sentences.
-9. Footer: company name and number, address, contact email, policies, newsletter sign-up.
+9. The cut line, then the footer: company name and number, address, contact email, policies, the Field notes sign-up.
 
 ## Device page
 
@@ -43,7 +43,7 @@ Two columns on desktop, one on mobile.
 
 - Title and a two-sentence intro unique to that collection.
 - Filters (brand, device type, release year) and sort (newest device first) from Search & Discovery.
-- Cards: render on `bone`, device name, "from £14", the six design dots. No inline drawings on cards.
+- Cards: render on `bone` inside crop marks, the specimen tag, device name, "from £14", the six designs as hexagon dots. No drawings or badges on the image.
 
 ## Layout rules
 

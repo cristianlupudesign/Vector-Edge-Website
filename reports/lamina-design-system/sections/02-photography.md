@@ -22,6 +22,10 @@ Three kinds of image, each with one job. The designs bring the colour; backgroun
 - Documentary shots of the West London print room: the printer, the laminator, the cutter tracing the magenta cut line, hands peeling the liner.
 - Used on About, design stories, press kits and social. Real people, real mess. No stock photography, ever.
 
+## Crop marks and dimension rules (added by the theme)
+
+- The theme draws crop marks around every product image and specimen plate, and rules the device's real width under the main image. Never bake marks, rules or text into the image files: Google Shopping and AI feeds need clean images.
+
 ## Fit diagrams
 
 - The existing line drawings stay, redrawn as the signature fit diagram: device outline in `blueprint`, the cut path as a dashed `cut` line, every cut-out labelled in millimetres in the `spec` text style.

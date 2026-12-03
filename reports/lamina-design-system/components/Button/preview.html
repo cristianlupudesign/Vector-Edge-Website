@@ -1,14 +1,19 @@
-<!-- @dsCard group="Actions" height=120 -->
+<!-- @dsCard group="Actions" height=150 -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Button — preview</title></head>
 <body>
-<div class="lm-pad lm-stack">
+<div class="lm-pad lm-stack" style="gap:16px">
 <div class="lm-row">
-<button class="lm-btn lm-btn-primary" type="button">Add to cart</button>
+<button class="lm-btn lm-btn-primary" type="button">Add to cart<span class="lm-btn-price">£17.00</span></button>
 <button class="lm-btn" type="button">Choose your device</button>
+<button class="lm-btn lm-btn-sm" type="button">Request a device</button>
 <button class="lm-btn lm-btn-link" type="button">How to check your model</button>
-<button class="lm-btn lm-btn-primary" type="button" disabled>Sold out</button>
+</div>
+<div class="lm-row">
+<button class="lm-btn" type="button" disabled>Choose a design first</button>
+<button class="lm-icon-btn" type="button" aria-label="Search"><svg class="lm-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.25-4.25"/></svg></button>
+<button class="lm-icon-btn" type="button" aria-label="Cart, 2 items"><svg class="lm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.3L20 7.5H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg><span class="lm-count">2</span></button>
 </div>
 </div>
 </body>

@@ -1,9 +1,9 @@
 # Button
 
-One moss primary per view, for the thing the page is for (Add to cart, Choose your device). Everything else is the quiet outline button or a text link. Labels are verbs in sentence case and never carry wit, Fraunces or uppercase.
+One moss primary per view, for the thing the page is for. On the product page it carries the live price after a divider ("Add to cart | £17.00"), so the total is never a surprise. Everything else is the quiet button (a line-strong border, which meets 3:1 contrast) or a text link. Labels are verbs in sentence case, never Fraunces, uppercase or jokes.
 
-- `lm-btn lm-btn-primary`: the main action. 44px tall so it's an easy thumb target.
-- `lm-btn`: secondary actions.
-- `lm-btn lm-btn-link`: inline help ("How to check your model").
-- `lm-btn-block`: full width in the mobile buy box and the cart drawer.
-- Disabled buttons say why next to them; prefer hiding an action to disabling it.
+- `lm-btn lm-btn-primary` (+ `lm-btn-price`): the main action, 48px tall.
+- `lm-btn`: secondary actions. `lm-btn-sm` for small secondary actions in lists.
+- `lm-btn-link`: inline help.
+- `lm-icon-btn` (+ `lm-count`): header search and cart, 44px target, always with an aria-label.
+- A disabled button says what to do instead ("Choose a design first"), not just greyed out.

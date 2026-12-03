@@ -10,14 +10,21 @@
  "libraries": [],
  "sections": {},
  "groups": [
-  "Logos"
+  "Logos",
+  "Designs",
+  "Icons"
  ],
  "assetGroups": {
   "Logos": {
    "name": "Logos",
    "tile": "l",
    "order": [
-    "lamina-mark.svg"
+    "lamina-lockup.svg",
+    "lamina-lockup-reversed.svg",
+    "lamina-wordmark.svg",
+    "lamina-mark.svg",
+    "lamina-mark-one-colour.svg",
+    "favicon.svg"
    ],
    "files": {
     "lamina-mark.svg": {
@@ -27,6 +34,38 @@
      "type": "image/svg+xml"
     }
    }
+  },
+  "Designs": {
+   "name": "Designs",
+   "tile": "l",
+   "order": [
+    "sp-01-chitin.svg",
+    "sp-02-lichen.svg",
+    "sp-03-cell.svg",
+    "sp-04-milled.svg",
+    "sp-05-coral.svg",
+    "sp-06-biolume.svg"
+   ]
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "s",
+   "order": [
+    "cart.svg",
+    "cell.svg",
+    "chat.svg",
+    "check.svg",
+    "chevron-down.svg",
+    "close.svg",
+    "cut.svg",
+    "menu.svg",
+    "printer.svg",
+    "reprint.svg",
+    "ruler.svg",
+    "search.svg",
+    "shield.svg",
+    "truck.svg"
+   ]
   }
  },
  "blobs": {},
@@ -42,13 +81,16 @@
    "project/sections/07-ai.md",
    "project/sections/08-content.md",
    "project/sections/09-packaging.md",
-   "project/sections/10-roadmap.md"
+   "project/sections/10-roadmap.md",
+   "project/sections/11-product-copy.md",
+   "project/sections/12-emails.md",
+   "project/sections/13-targets.md"
   ]
  },
  "lastChange": {
   "by": "Claude",
   "via": "Claude Code",
-  "at": "2026-12-03T08:16:29Z",
-  "note": "Brand book, tokens, ten strategy sections, nine reference components and the cover"
+  "at": "2026-12-03T09:06:44Z",
+  "note": "Distinctive pass: six signatures, real Series 01 designs, logo set, icons, 9 new components, contrast fixes, three new strategy sections"
  }
 }
