@@ -1,320 +1,504 @@
-# Fix lamina's foundations, then earn recommendations
+# Rebuild lamina around devices, facts and proof
 
-lamina does not need a redesign first. It needs to stop launching under someone else's name. The store already has the hard parts: 97 device products with clean handles and filled SEO fields, a working configurator with a sticky add-to-cart, model-number metafields on 85 products, and a fit guide that is built but not published. Its defects, though, make it invisible to the systems that now send shoppers, and they make it look unfinished to a first-time buyer. The shop is still named **"My Store"**, and that name leaks into page titles, the Product schema brand and the policies. **All 97 products have no Shopify product category.** On its own that excludes them from Shopify Catalog, the feed behind ChatGPT, Copilot and Google AI Mode ([Shopify Help](https://help.shopify.com/en/manual/shopify-catalog/requirements)). Products are published only to the Online Store, there is no Google channel, and the policies are unedited templates that contradict the made-to-order model ([store audit](https://vtr6n0-jy.myshopify.com/admin/settings/legal)). The plan below runs in four phases:
+lamina should rebuild its store rather than patch it. The rebuild should go onto a maintained Shopify theme, with one page per device model, the design offered as a real variant, plain shopping language and a reset offer, and the work should migrate the good data the current build already holds rather than start again. The audit shows a split picture. The data foundation is worth keeping: 97 model-exact product handles, SEO fields, model-number and release-year metafields, line drawings and six original designs. The structure around it is what blocks growth:
 
-1. **Fix first (about two weeks):** identity, policies, categories, domain and shipping.
-2. **Launch (January):** add what sells a made-to-order skin (real photos, a device finder, an honest delivery date and a free-reprint fit guarantee), together with unique device fact sheets, full structured data and Merchant Center.
-3. **First 90 days:** guides, reviews and off-site mentions, which track AI visibility more closely than backlinks do.
-4. **Later:** limited Series drops, premium tiers and pages ready on device launch day.
+- **A one-off theme with gaps.** It is a custom "review" build with no blog, article or customer templates and a single basic schema block.
+- **Designs hidden in cart properties.** They are line-item properties, so search engines, Google Shopping and AI agents never see them.
+- **Branding that confuses.** Vocabulary such as "Host" and "Hatchery" replaces the words shoppers and agents expect.
+- **Visible defects.** The shop name is still "My Store", the policies are unedited templates, the product category field is blank on all 97 products, and the store is published on one channel only ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)).
 
-On the offer, lamina should sell original art and a guaranteed fit at £14–18 for phones rather than chase the £8–10 UK street price. It should also cut its top laptop and console prices, add an e-reader tier and lower the free-shipping threshold from £50 to about £30. One fact shapes all the AI work. As of late November 2026, every native in-chat checkout serves only US buyers (Google also covers Canada and Australia) ([Shopify](https://www.shopify.com/ca/blog/how-agentic-commerce-works)). For UK shoppers, the realistic goal is to be found by AI assistants and to send those shoppers to lamina's own fast checkout.
+The blank category alone keeps lamina out of Shopify Catalog, the feed behind ChatGPT, Copilot and Google AI Mode ([Shopify Help](https://help.shopify.com/en/manual/shopify-catalog/requirements)).
 
-## A strong product setup is hidden behind "My Store"
+The name "lamina" is worth keeping only if it passes a one-week trademark, domain and social-handle check. If it is kept, it should always appear with a fixed "skins" descriptor. If it fails, rename now, while the name still has no orders, mentions or feed history behind it. The target store sells **original-art skins, printed to order in West London for your exact model, with a free reprint if it doesn't fit**. Prices are £14–18 for phones and a new £14–18 e-reader tier. Laptops and consoles are capped at about £34–39 below full sets, and free tracked delivery starts at £30. The rebuild runs in five phases:
 
-The audit points to an unusual starting position. Much of the work that new stores usually skip has been done, while the cheap identity basics have not. Every product has a custom SEO title and meta description. Every image has alt text. Handles are model-exact and short (e.g. `iphone-18-pro-skin`). Tags organise the catalogue by class and brand. Metafields hold release years, model numbers and inline line drawings ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)). The custom theme "lamina 1.0 (review)" includes a product-page configurator: a device ("Host") picker, a specimen (design) picker, coverage and finish options, a "Fit check" note and a sticky bag bar. It also has a ready-made fit-guide template with eight "how to find your model number" blocks ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). The rebuild should keep this foundation and fix the gaps around it.
+1. Fix the admin foundations and lock decisions (December).
+2. Build the new theme and migrate data behind the password (January).
+3. Launch on every free channel (late January to early February).
+4. Spend 90 days earning reviews, guides and off-site mentions.
+5. Later, add drops, premium tiers and launch-day pages.
 
-The gaps fall into three groups. **Identity and legal defects** make the store look unfinished. **Data gaps** make it invisible to Google Shopping and AI agents. **Missing proof** gives a cautious shopper no reason to trust a store with no orders. The table lists the launch-blockers in priority order.
+SEO and AI discoverability are treated as one programme because both rely on the same precise device facts. One constraint shapes expectations. As of late November 2026, native in-chat checkout serves only US buyers on ChatGPT and Copilot, and Google's serves the US, Canada and Australia ([Shopify](https://www.shopify.com/ca/blog/how-agentic-commerce-works)). For UK shoppers, the realistic goal is to be found and recommended, then to convert on lamina's own fast checkout.
+
+## The audit shows good data held back by the wrong structure
+
+The audit shows that lamina has already done much of the work new stores usually skip, while the cheap identity basics are still missing:
+
+- Every product has a custom SEO title and meta description.
+- Every image has alt text.
+- Handles are model-exact and short (e.g. `iphone-18-pro-skin`).
+- Tags organise the catalogue by device class and brand.
+- Metafields hold release years, model numbers (85 of 97), and line drawings ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)).
+
+The custom theme also proves a good idea. Its product page is a configurator: pick the device, then the design, coverage and finish, with a "Fit check" note and a sticky add-to-cart bar. It also contains a fit-guide template with eight "how to find your model number" blocks that were written but never published ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)).
+
+The defects fall into three groups. Identity and legal defects make the store look unfinished. Data gaps make it invisible to Google Shopping and AI agents. And there is no proof for a cautious first buyer.
 
 | Defect found | Evidence | What it costs |
 |---|---|---|
-| `shop.name` = "My Store", `shop.description` null | Theme appends "\| {{ shop.name }}" to every `<title>` and uses it as `og:site_name` and the Product schema brand ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)) | Titles likely render as "…\| lamina \| My Store". Search results and AI feeds show the wrong brand |
-| Product category null on all 97 | `category` null; only free-text `productType` set ([products](https://vtr6n0-jy.myshopify.com/admin/products)) | "Uncategorized products" are excluded from Shopify Catalog and agentic storefronts ([Shopify Help](https://help.shopify.com/en/manual/shopify-catalog/requirements)) |
-| Policies are unedited templates | "My Store" appears 28 times in the Terms. The Terms still contain "[agent name]". The refund policy talks about "tags" and "original packaging". Shipping says "processed within 1 business day" and adds EU customs text for a UK-only store ([policies](https://vtr6n0-jy.myshopify.com/admin/settings/legal)) | Erodes trust. Agentic storefronts require completed ToS, Privacy and Refund policies ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts)) |
-| Contradictory turnaround promises | Hero says printed "on the day you order it". FAQ says "Made within [X] working days". Policy says 1 business day ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)) | No credible delivery date, which matters because slow delivery is cited by 20% of cart abandoners ([Baymard](https://baymard.com/blog/cart-abandonment-rate)) |
-| Visible placeholders | Footer "[Company name & number]". FAQ "[X]" ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)) | Looks unfinished. Limited companies must display these details |
-| Personal contact details | A personal Yahoo email printed in policies; a residential Ruislip address as the shop location ([settings](https://vtr6n0-jy.myshopify.com/admin/settings)) | Weak trust signal and a privacy risk |
-| No custom domain | Primary domain is `vtr6n0-jy.myshopify.com` ([settings](https://vtr6n0-jy.myshopify.com/admin/settings)) | Markets subfolders need a custom domain ([Shopify Help](https://help.shopify.com/en/manual/international/managing-international-domains)). Brand-entity signals build up on a throwaway URL |
-| One channel only | All 97 products on the Online Store only. Shop channel empty. No Google & YouTube channel ([settings](https://vtr6n0-jy.myshopify.com/admin/settings/apps)) | No free Google listings, no Shop app, no Merchant Center route into AI Mode and Gemini |
-| Broken navigation | 3 of 4 footer menus don't exist. Contact isn't linked from the header or footer. The fit-guide page was never created ([menus](https://vtr6n0-jy.myshopify.com/admin/menus)) | Shoppers can't find policies, contact or fit help |
-| Homepage claims devices not sold | Lists ThinkPad, XPS and GoPro; the catalogue has none ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)) | Misleading copy and dead-end visits |
+| `shop.name` = "My Store"; `shop.description` null | The theme appends "\| {{ shop.name }}" to every `<title>` and uses it as `og:site_name` and the schema brand ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)) | The wrong brand appears in search results, feeds and AI answers |
+| Product category null on all 97 | Only free-text `productType` is set ([products](https://vtr6n0-jy.myshopify.com/admin/products)) | "Uncategorized products" are excluded from Shopify Catalog ([Shopify Help](https://help.shopify.com/en/manual/shopify-catalog/requirements)) |
+| Policies are unedited templates | "My Store" appears 28 times in the Terms, which still contain "[agent name]". The refund policy mentions "tags" and "original packaging". The shipping policy says orders are "processed within 1 business day" and includes EU customs text ([policies](https://vtr6n0-jy.myshopify.com/admin/settings/legal)) | Erodes trust. Agentic storefronts require completed ToS, Privacy and Refund policies ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts)) |
+| Three different turnaround promises | Hero: "on the day you order it". FAQ: "[X] working days". Policy: 1 business day ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)) | No credible delivery date. Slow delivery is cited by 20% of abandoners ([Baymard](https://baymard.com/blog/cart-abandonment-rate)) |
+| Placeholders and personal details | Footer "[Company name & number]". A personal Yahoo email printed in policies. A residential address as the shop location ([settings](https://vtr6n0-jy.myshopify.com/admin/settings)) | Looks unfinished, and is a privacy risk |
+| No custom domain; one channel | Primary domain is `vtr6n0-jy.myshopify.com`. Products are on the Online Store only, with no Google & YouTube channel ([settings](https://vtr6n0-jy.myshopify.com/admin/settings/apps)) | No free Google listings and no Merchant Center route into AI Mode or Gemini. Markets require a custom domain ([Shopify Help](https://help.shopify.com/en/manual/international/managing-international-domains)) |
+| Designs as line-item properties | Specimens are a metaobject chosen on the product page and passed as `properties[Specimen]`. Variants cover only Coverage × Finish ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)) | No indexable design images, feed items or per-design analytics |
+| Thin, templated content | Descriptions are 46–82 words built from rotating sentences. Each product has one blueprint drawing, usually showing a different design from the page default ([products](https://vtr6n0-jy.myshopify.com/admin/products)) | Near-duplicate pages give Google and assistants nothing device-specific |
+| No proof | No reviews, real photos, delivery estimate or returns promise anywhere ([product page](https://vtr6n0-jy.myshopify.com/products/iphone-18-pro-skin)) | Nothing answers a new buyer's main doubts |
+| Broken navigation and false claims | 3 of 4 footer menus don't exist and Contact is unlinked. The homepage lists ThinkPad, XPS and GoPro, which the store doesn't sell ([menus](https://vtr6n0-jy.myshopify.com/admin/menus)) | Dead ends and misleading copy |
 
-The content layer is thin even where fields are filled. Product descriptions run **46–82 words**, assembled from a few rotating sentence templates. None covers camera cut-outs, MagSafe, button layout, case compatibility, application or removal. Every product has exactly **one image**: a blueprint line drawing showing a specimen that usually differs from the specimen the product page selects by default. No product page or homepage shows a photo of a skinned device, a review, a delivery estimate or a returns promise ([store audit](https://vtr6n0-jy.myshopify.com/products/iphone-18-pro-skin)). No SKU, GTIN or weight is set on any variant. The theme outputs only a basic Product/Offer JSON-LD block, with no Organization, breadcrumb, shipping or return-policy markup ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). The store has no reviews, SEO, email-marketing or analytics app beyond Shopify Messaging ([apps](https://vtr6n0-jy.myshopify.com/admin/apps)).
-
-Two design choices need decisions rather than fixes. First, **specimens are stored as line-item properties, not variants**. That keeps the catalogue at 446 variants, but specimen-and-device combinations then have no indexable images, no feed items and no per-design analytics. Google Shopping and AI agents see only "{Device} Skin" with one drawing. Second, the biology-themed labels ("Host", "Hatchery", "Epidermis", "Grow one") give the brand character, but they replace the words first-time visitors and parsing agents expect (Device, Cart, Finish) ([store audit](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). The roadmap resolves both: specimens become a real product option, and standard terms lead, with the biology language kept as flavour.
+The theme has further problems: no blog, article, customer-account or robots templates; an empty settings preset; three Google Font families loaded through a render-blocking link; and inline SVG drawings that the audit estimates at roughly 600 KB on a 24-card collection page ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). The theme is literally named "lamina 1.0 (review)". Two Shopify themes are installed but unpublished: Horizon and Savor. None of the theme problems is fatal alone. Together, though, they make the current theme an expensive base to keep fixing, which is why the target model below starts from a maintained theme.
 
 ## Sell original art and a guaranteed fit, not £9 vinyl
 
-The UK market has three price tiers, and lamina belongs in the middle one. At the bottom, **Wrappz** sells a back-only phone skin for £8.95 plus £2.95 Royal Mail ([Wrappz](https://www.wrappz.com/skins/phone-skins/iphone-skins/iphone-17-skin)). **Qskinz** lists UK-made 3M skins at £14.95–17.95 but is almost always on sale at £7.95–9.95 ([Qskinz](https://qskinz.com/)), and eBay listings sit at £8.99–12.99 ([eBay UK](https://www.ebay.co.uk/shop/iphone-wrap)). At the top, **dbrand** prices phone skins at $25.45–30.55 and charges $8.95 shipping under $65. Its prices are in USD, and import fees may be charged on delivery, "outside dbrand's control" ([dbrand](https://dbrand.com/shop/skins/dbrand-cube-skins); [dbrand UK shipping](https://dbrand.com/shipping/united-kingdom/aramex-ground-uk)). At an assumed exchange rate, a UK buyer ordering a single dbrand phone skin pays roughly £26–31 delivered. That is an estimate, but the direction is clear. lamina's £14–18 phone price is defensible if the page proves what justifies it: original art, a matte or gloss laminate, a model-exact cut, UK print-to-door with no customs charges, and a reprint if it doesn't fit. lamina cannot win at the £8–10 street price and should not try. It should also avoid the permanent fake "sale" that trains UK buyers to wait for discounts. That practice also risks breaching the DMCC Act's pricing rules ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)).
+UK buyers choose between three price tiers. The research puts lamina in the middle one.
 
-The prices that need changing are at the edges. lamina's top laptop (£44) and console (£49) prices sit at or above dbrand's real-leather MacBook Air kit at $48.95 ([dbrand](https://dbrand.com/shop/skins/apple-macbook-air-13-skins-2025-m4)) and near Slickwraps' textured M5 skins at $61.95 ([Slickwraps](https://www.slickwraps.com/products/macbook-pro-14-m5-limited-edition-skins)), but lamina's product is printed vinyl. E-readers appear to sit in the £22–36 tablet tier, two to three times the £7–16 Etsy range for Kindle and Kobo skins ([Etsy UK](https://www.etsy.com/uk/market/paperwhite_skin)). E-readers, cameras and drones are also where the sourced premium brands appear thinnest ([Qskinz](https://qskinz.com/)), so this is lamina's best niche to lead with. Pricing it out of that niche would be a mistake.
+At the bottom are cheap UK prints. Wrappz sells a back-only phone skin at £8.95 plus £2.95 Royal Mail ([Wrappz](https://www.wrappz.com/skins/phone-skins/iphone-skins/iphone-17-skin)). Qskinz lists UK-made 3M skins at £14.95–17.95 but is almost always on sale at £7.95–9.95 ([Qskinz](https://qskinz.com/)). eBay listings sit at £8.99–12.99 ([eBay UK](https://www.ebay.co.uk/shop/iphone-wrap)).
 
-| Device class | lamina now | Benchmark | Recommendation |
+At the top are North American premium brands. dbrand prices phone skins at $25.45–30.55 and charges $8.95 shipping under $65. It prices in USD, and import fees may be charged on delivery "outside dbrand's control" ([dbrand](https://dbrand.com/shop/skins/dbrand-cube-skins); [dbrand UK shipping](https://dbrand.com/shipping/united-kingdom/aramex-ground-uk)). At an assumed exchange rate, a UK buyer ordering a single dbrand phone skin pays roughly £26–31 landed. That figure is an estimate, but the gap it shows is real.
+
+lamina's £14–18 phone price holds up only if the site proves what justifies it: original art, a laminate finish, a model-exact cut, UK print-to-door with no customs charges, and a reprint if it doesn't fit. lamina cannot win at £8–10. It should also avoid a permanent fake "sale". That pattern trains buyers to wait for discounts and risks breaching the DMCC Act's pricing rules ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)).
+
+The most common complaint in the category tells lamina what to promise. dbrand reviewers report edges peeling, bubbling and misalignment, and dbrand replies that the installer didn't use enough heat ([Trustpilot](https://www.trustpilot.com/review/dbrand.com?page=10)). Slickwraps reviewers report weak adhesive and peeling under cases ([Trustpilot UK](https://uk.trustpilot.com/review/slickwraps.com?page=2)). A made-to-order printer can reprint cheaply, so lamina's core promise should be **a free reprint for a misprint, for a wrong-model order caught before printing, or for a failed first install**. Every pack should include a heat-install card and a real install video for that device family.
+
+Competitors earn extra revenue in four ways:
+
+- Named coverage kits (dbrand's "Essential" and "Deluxe").
+- Premium materials at roughly a 20% step up (dbrand Glow Circuit is $30.55 against $25.45 standard).
+- Case and skin bundles.
+- Limited drops that build resale demand. dbrand's Robot Camo resells for about £30 ([dbrand](https://dbrand.com/shop/skins/dbrand-cube-skins); [PicClick UK](https://picclick.co.uk/Dbrand-Limited-Edition-Robot-Camo-Skin-184619041424.html)).
+
+The research also shows where lamina should not compete. Photo-upload skins are a crowded low end, with Wrappz at £8.95. Licensed IP such as the Pokémon and Zelda modifiers in Switch 2 autocomplete carries trademark risk ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=switch+2+skin)). The gaps a small UK maker can own are fast UK dispatch with no customs fees, design-led original art, and niche devices. E-readers, cameras and drones are covered mainly by Etsy sellers at £7–16 ([Etsy UK](https://www.etsy.com/uk/market/paperwhite_skin)), and the sourced premium brands barely touch them.
+
+## Keep "lamina" only if it clears, and always pair it with "skins"
+
+The name has no equity yet: no orders, no custom domain, no reviews and no press. Changing it costs less now than it ever will again. After launch, every review, Reddit thread, Merchant Center record and Shopify Catalog entry builds on the name. AI visibility tracks off-site brand mentions ([Ahrefs](https://ahrefs.com/blog/mention-types-ai-visibility/)), and Google ties AI visibility to ordinary signals such as Merchant Center and consistent profiles ([Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)). So the name must be fixed before the domain is bought and before Phase 2. None of the research behind this report checked trademark registers, domains or social handles. Every statement below about conflicts or availability is an open question to be checked, not a finding.
+
+### How "lamina" scores
+
+| Criterion | Assessment of "lamina" |
+|---|---|
+| Says what it sells | **Partly.** "Lamina" means a thin layer. That fits a laminated skin and the four-layer story the current copy tells ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). It does not say "device skin" to a stranger. That matters less than it seems: shoppers search "[model] skin", not brand names ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=iphone+17+pro+skin)), so descriptors and product titles carry the keywords |
+| Distinct from competitors | **Strong.** Category names cluster around "skin": Skinit, MightySkins, Qskinz/EasySkinz ([Qskinz FAQ](https://qskinz.com/pages/faq); [Skinit](https://www.skinit.com/products/custom-nintendo-switch-2-2025-skin); [MightySkins](https://mightyskins.com/products/nintendo-switch-2-custom)). "lamina" stands apart from that pattern |
+| Searchable, clear entity for search and AI | **Weak on its own.** It is a dictionary word with anatomical and botanical meanings, so a bare "lamina" search, or an assistant resolving the name, has other meanings to choose from. Who ranks for "lamina" was not observed. The fix is a fixed descriptor ("lamina skins") used the same way on the site, in schema `name`/`sameAs`, in Merchant Center and on every profile |
+| UK trademark and conflict risk | **Unknown. Must be checked.** Common words are often registered in unrelated classes. A word meaning "thin layer" could also be challenged as descriptive for laminated films. Search the UK IPO (and WIPO, if exporting) in the classes covering device covers, skins and adhesive stickers, and have a trade-mark attorney run a knockout search before buying anything |
+| Domain | **Not checked.** Short dictionary-word .com and .co.uk names are often already registered. Descriptor forms (name + "skins" or "studio") are the fallback. Check before committing |
+| Switching cost now | **Low.** The name appears in 97 SEO titles, the vendor field, the mark SVG and the knowledge-base facts ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)). All of these can be bulk-edited before launch |
+
+**Recommendation.** Run a one-week clearance covering the UK IPO search, an attorney knockout, domains, and Instagram, TikTok and YouTube handles. Keep "lamina" only if three things hold: no conflicting mark in the device-accessory or sticker classes, a clean domain with the descriptor available, and matching handles. If kept, lock it to the descriptor everywhere: "lamina skins" in the logo lockup, the title suffix, schema and profiles. If any check fails, rename in Phase 0, before the domain, Merchant Center or any outreach. Do not move into the crowded "-skin(z)" naming pattern.
+
+### Three naming directions (all unchecked for trademark, domain and handles)
+
+1. **Keep "lamina" plus a fixed descriptor** ("lamina skins" or "lamina device skins"). This direction is apt, short, already built into the data, and pre-launch costs are sunk. Its weaknesses are an ambiguous search entity and possible descriptiveness for trademark purposes. It is the default if clearance passes.
+2. **A natural-history word for shells and shed skins**, matching the art. Example seeds, for checking only: "Moult" (British spelling), "Exuvia" (an insect's shed skin), "Carapace". Such names are memorable, give design press a story, and suit the six designs. Their weaknesses are the same as lamina's: they are dictionary words with other meanings and probably existing registrations, so they would still need a descriptor.
+3. **A coined word built from a biology or layering root.** Example seeds such as "Exuvio" or "Moultwork" only show how such names are built and are not proposals. A coined word is the most registrable option, and every mention of it refers to the brand, which suits entity-building for AI. The cost is that it means nothing at first and needs more marketing to build recognition. It must be easy to spell when heard.
+
+Any candidate should be short and spellable when spoken aloud. It should work in lowercase and carry no "skin(z)" suffix. It should borrow no device-maker vocabulary (no "Pro" or "Max", nothing that suggests Apple or Samsung). It also needs a clean domain and matching social handles.
+
+### Brand brief for the design guide
+
+The detailed design guide will be built from this brief. Values, specifications and examples belong there.
+
+**Positioning.** The positioning line: *"Original-art device skins, printed to order in West London for your exact model. Fits, or we reprint it."* It does three jobs:
+
+- The original art separates lamina from Wrappz's photo uploads and Qskinz's material colours ([Wrappz](https://www.wrappz.com/skins/phone-skins/iphone-skins/iphone-17-skin); [Qskinz](https://qskinz.com/)).
+- UK made-to-order production beats dbrand's USD pricing and import-fee risk ([dbrand UK shipping](https://dbrand.com/shipping/united-kingdom/aramex-ground-uk)).
+- The fit guarantee answers the category's main complaint, peeling and misfit.
+
+The audience is design-literate owners of a specific device. Shopify's own unpublished suggestion describes them as "tech enthusiasts and premium device owners who value… unique aesthetics" ([metaobjects](https://vtr6n0-jy.myshopify.com/admin/content/metaobjects)). Owners of e-readers, cameras, drones and handhelds are the first group to win. ChatGPT weighs whether the merchant is the maker ([OpenAI Help](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search)), so "we design and print our own" is a core proof point. The others are model-exact cut templates with millimetre drawings, a matte or gloss laminate, real photographs and a named human contact. The brand avoids three territories: cheap custom-photo skins, licensed fandom designs and discount-led urgency.
+
+**Tone of voice.**
+
+- **Facts first.** Short sentences, British spelling, and specific numbers: model numbers, millimetres, working days, pounds.
+- **Dry wit, in small doses and in body copy only.** The current copy shows the right register: "Our mistake, our reprint." and "Skeleton: your {device}. Not included. Measured for, though." ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)). Wit never goes into labels, navigation or buttons.
+- **Biology as metaphor in design stories,** never as interface vocabulary.
+- **Honest about limits.** A skin guards against scratches, not drops.
+- **No pressure tactics.** Never fake scarcity, which the DMCC Act bans ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)).
+- **Plain, quotable product sentences.** Assistants rewrite and simplify product descriptions ([OpenAI Help](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search)).
+
+**Visual direction.**
+
+| Element | Direction | Reason |
+|---|---|---|
+| Palette | A neutral base (bone/off-white and graphite) so the six designs carry the colour. One functional accent for actions and links. The blueprint blue drops back to a technical colour used only in fit diagrams. Light and dark versions with checked contrast | Designs must read true on screen. Interface colour should not compete with the product |
+| Type | Two families at most: one characterful display face (a natural-history serif, in the spirit of the current Fraunces) and one highly legible sans with tabular figures for model numbers, prices and dimensions. Preload with `font-display: swap` | The current three render-blocking families cost speed ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). Figures need to line up |
+| Photography and imagery | Three registers: (1) clean on-device renders on plain backgrounds as main images, with no overlay text, to meet Shopping image rules; (2) real photographs: in hand for scale, macro texture of matte and gloss, edge coverage, with consistent angles per device class; (3) documentary shots of the West London print room for About and press pages. Design artwork appears as "specimen plates" on design pages | Baymard's scale and zoom findings ([Baymard](https://baymard.com/blog/in-scale-product-images)); trust before reviews exist |
+| Illustration | Keep the technical line drawings with millimetre dimensions as the signature fit diagram on product pages, the fit guide and the pack insert. Do not use them as product-card or feed images | The most distinctive existing asset, used where it explains fit |
+| Logo | A lowercase wordmark plus a simple mark drawn from the layered-stack idea, locked up with the descriptor ("[name] skins"). It must work at 16px favicon size, in one colour, embossed or foiled on packaging, and printed small on the skin liner. Avoid biology clip art and anything resembling a device maker's logo. The current `lamina-mark.svg` is the starting point if the name is kept | Recognisable across tiny and physical uses. Reinforces the brand entity |
+| Packaging and insert | A heat-install card with a QR code to the video for that device family, and a design card carrying the design's story (an idea adapted from Etsy's Kindle "insert" listings, [Etsy UK](https://www.etsy.com/uk/market/kindles_skins)) | Addresses install complaints and gives the art a story |
+
+## The target store: one page per device, the design as a choice
+
+Because the owner has allowed a full redesign, the plan replaces the current structure rather than patching it. Each part of the target model below is argued from the research. The positioning comes from the brand brief above.
+
+### Naming inside the store
+
+**Keep the biology-inspired art. Retire the biology vocabulary.** The six designs (Chitin, Lichen, Cell, Milled, Coral, Biolume) and the "Series 01" drop framing are brand assets. But "Host", "Hatchery", "Epidermis", "Grow one" and "Colony" replace the words first-time visitors and parsing agents look for. Shoppers search "[model] skin" ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=iphone+17+pro+skin)), and AI surfaces "favor structured data" with clean attributes ([Shopify News](https://shopify.com/news/agentic-commerce-momentum)). In the rebuilt store the interface says Device, Design, Coverage, Finish and Cart. The biology language moves into design stories and packaging. "Specimen" can survive as a light editorial label (for example "Design SP-03 · Cell"), but it should not be the option name.
+
+### Product and data model
+
+**One product per device model.** Keep the 97 existing product records and handles. Do not recreate them. A device-per-page structure matches the dominant query, "[exact model] skin", and keeps about 97 strong URLs instead of about 580 near-duplicates ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=iphone+17+pro+skin)). Shoppers arrive device-first, which is how dbrand's flow works ([dbrand](https://dbrand.com/search)).
+
+**The design becomes a real variant option.** Each device product gets these options:
+
+| Option | Values |
+|---|---|
+| Design | 6 |
+| Coverage | 2–3 named tiers |
+| Finish | Matte or Gloss |
+
+That is up to 36 variants per product. The current Shopify per-product variant limit should be checked, but six designs and a few finishes stay well within typical limits. This single change gives each design:
+
+- its own on-device image;
+- its own Merchant Center item, with the design name in the variant title;
+- `color` and `pattern` values in schema, so a `ProductGroup` can vary by pattern ([Google: merchant listings](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing));
+- its own sales analytics.
+
+The `specimen` metaobject stays as the single source of design data: name, story, swatch and print-file reference. It drives design pages and swatches.
+
+**Facts live in metafields and render as visible copy.** Each product should carry:
+
+- model numbers, filled in for the 12 products that lack them;
+- a "fits / doesn't fit" list;
+- a coverage map, using the existing but empty `coverage_notes` field;
+- cut-out details (camera ring, MagSafe, buttons, vents);
+- case and wireless-charging compatibility;
+- the release year.
+
+The same metafields feed schema and Shopify's Channel mapping for agentic feeds ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products)). Every product also needs:
+
+- a Shopify product category, using the most specific taxonomy leaf: Mobile Phone Skins & Wraps, Laptop Skins & Wraps, E-Book Reader Skins, Game Controller Skins, or Headphone Skins & Wraps ([Shopify taxonomy](https://raw.githubusercontent.com/Shopify/product-taxonomy/main/dist/en/categories.txt));
+- real SKUs;
+- real weights.
+
+Two smaller checks belong here too. First, the store's cut-file templates point to third-party vecras.com listings, and `template_owned` is false on all 97 products ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)). The owner should confirm the licence covers commercial production before launch. Second, the "Your design" upload should be removed from launch products. It is crowded at the low end, it dilutes the original-art story, and it creates genuinely personalised goods. Those goods are excluded from Google's agentic checkout ([Google Merchant Center Help](https://support.google.com/merchants/answer/16837055?hl=en-my)), and only goods made to the customer's own specification are clearly exempt from the 14-day cancellation right. If custom uploads return later, they should be a separate product with an upcharge, as MightySkins does ($34.99 custom against $29.99 designed) ([MightySkins](https://mightyskins.com/products/nintendo-switch-2-custom)).
+
+### Site architecture and page types
+
+| Page type | URL pattern | Job | Count |
 |---|---|---|---|
-| Phone | £14–18 | Wrappz £8.95 + £2.95; Qskinz £14.95–17.95 list; dbrand ≈£26–31 landed | Keep. £14 back, £16–18 back + sides |
-| E-reader | inside £22–36 tablet tier | Etsy £7–16 | New e-reader tier at about £14–18 |
-| Laptop | £24–44 | dbrand standard ≈£19–22, leather ≈£37–39 | Cap standard at about £34–39. Keep £44 for full sets |
-| Console/handheld | £29–49 | dbrand Steam Deck/Machine ≈£25–29; Skinit/MightySkins Switch 2 $29.99–39.99 | Cap standard at about £34–39. Use £49 for console + controller sets |
-| Watch / tablet | £10–14 / £22–36 | No benchmark found | Hold, and review once sales data exists |
+| Home | `/` | Positioning, device finder, design showcase, proof, guarantee | 1 |
+| Device class collection | `/collections/phone-skins`, `laptop-skins`, `console-skins`, `tablet-ereader-skins`, `camera-drone-skins`, `audio-wearable-skins` | Ranks for "[class] skins". Has filters and brand sort | 6 |
+| Brand/family collection | `/collections/iphone-skins`, `samsung-galaxy-skins`, `pixel-skins`, `macbook-skins`, `ipad-skins`, `kindle-skins`, `steam-deck-skins`, `nintendo-switch-skins`, `playstation-skins`, `dji-drone-skins` | Ranks for plural "[family] skins". Only where 4+ models exist, each with a unique intro | ~10 |
+| Device product page | `/products/{brand-model}-skin` (keep existing handles) | Ranks for "[model] skin". The device fact sheet plus the configurator | 97 |
+| Design page | one per design, plus a "Series 01" hub | Design story and every device in that design. Serves social traffic, press and links | 6 + 1 |
+| Sets | bundle products or a Sets collection | Same design across 2–3 devices at a multi-buy discount | 1+ |
+| Fit guide | `/pages/find-your-model` | "Which model do I have?" for each device class (reuses the existing fit-guide blocks) | 1 |
+| Guides hub | `/blogs/guides/…` | Install, removal, skin vs case, UK comparisons, materials | grows |
+| Trust pages | About/studio, Delivery & returns, FAQ, Contact, Request a device | Founder and print-room story, real promises, a named contact | 5 |
+| Gift card | product | Gifting without the risk of choosing the wrong model | 1 |
 
-On the offer itself, competitors earn extra revenue from named coverage kits (dbrand's "Essential" and "Deluxe"), premium materials priced about 20% above standard (dbrand Glow Circuit $30.55 vs $25.45), case-and-skin bundles, and limited drops that build resale demand (dbrand's Robot Camo resells for about £30) ([dbrand](https://dbrand.com/shop/skins/dbrand-cube-skins); [PicClick UK](https://picclick.co.uk/Dbrand-Limited-Edition-Robot-Camo-Skin-184619041424.html)). lamina's versions of these should fit its identity:
+Shopify's URL prefixes are fixed on every plan, and its default robots.txt already blocks filtered and sorted collection URLs ([Shopify Help](https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt)). Filters can therefore be added freely without index bloat. Internal links should point at canonical `/products/` URLs. Collections with fewer than three or four products and no unique intro should be merged rather than published.
 
-- **Specimen Sets.** The same design across a phone, a laptop and earbuds or a watch, with a multi-device discount. This needs a device picker for each item in the set.
-- **Named coverage tiers.** Replace "Back / Back + sides" with named, comparable tiers.
-- **A premium textured or soft-touch finish,** added once the base range sells.
-- **Numbered Series drops** that follow on from "Series 01".
-- **Gift cards, enabled immediately.** They are native on Basic and remove the wrong-model risk for gift buyers ([Shopify.dev](https://shopify.dev/docs/apps/build/checkout/product-offers)). It is 3 December, so a gift card is the only lamina product that can still be a Christmas present without a delivery promise.
+### Offer and pricing structure
 
-Two current offers should be dropped or moved at launch. The **"Your design" upload** is priced the same as a specimen. That puts lamina in the most crowded part of the market, where Wrappz sells photo skins at £8.95, and it undercuts the original-art story. It also changes the legal and channel position: genuinely personalised goods are excluded from Google's agentic checkout ([Google Merchant Center Help](https://support.google.com/merchants/answer/16837055?hl=en-my)), and only goods made to the customer's specification get the clear exemption from the 14-day cancellation right. Hide the upload at launch and bring it back later as a separate product with an upcharge, as MightySkins does ($34.99 custom vs $29.99 designed) ([MightySkins](https://mightyskins.com/products/nintendo-switch-2-custom)). Licensed-IP designs, such as the Pokémon and Zelda modifiers visible in Switch 2 autocomplete, carry trademark risk and should be avoided ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=switch+2+skin)).
+| Device class | Now | Benchmark | Target |
+|---|---|---|---|
+| Phone | £14–18 | Wrappz £8.95 + £2.95; Qskinz £14.95–17.95 list; dbrand ≈£26–31 landed | £14 Back, £16–18 Back + sides |
+| E-reader | inside the £22–36 tablet tier | Etsy £7–16 ([Etsy UK](https://www.etsy.com/uk/market/paperwhite_skin)) | New tier at about £14–18 |
+| Laptop | £24–44 | dbrand standard ≈£19–22, real leather $48.95 ([dbrand](https://dbrand.com/shop/skins/apple-macbook-air-13-skins-2025-m4)) | Cap standard at about £34–39. Use £44 only for a full set |
+| Console/handheld | £29–49 | dbrand Steam Deck/Machine ≈£25–29; Switch 2 at Skinit/MightySkins $29.99–39.99 ([MightySkins](https://mightyskins.com/products/nisw2-world-in-your-hand)) | Cap standard at about £34–39. Use £49 for console + controller sets |
+| Watch / tablet | £10–14 / £22–36 | No benchmark found | Hold, and review after the first sales |
 
-The most common complaint in the category answers what lamina should promise. dbrand reviewers report edges peeling within days, bubbling and misalignment, and dbrand replies that the skin wasn't heated enough ([Trustpilot](https://www.trustpilot.com/review/dbrand.com?page=10)). Slickwraps reviewers report weak adhesive and peeling under cases ([Trustpilot UK](https://uk.trustpilot.com/review/slickwraps.com?page=2)). A made-to-order printer can reprint cheaply, so lamina should offer a **plain-language guarantee**: a free reprint for a misprint, a wrong-model order caught before printing, or a failed first install. It should also include a heat-install card in every pack, provide a real device-family install video behind the QR code it already promises, and state on every product page whether the skin works under a case.
+Around these prices, the offer has six parts:
+
+- **Coverage tiers with clear names.** dbrand's Essential/Deluxe tiers are the model.
+- **Matte and gloss at the same price at launch.** A premium textured finish comes later, at about 20% more.
+- **Sets** at a multi-buy discount, for example 2 items for 15% off or 3 for 25% off. Shopify Bundles and automatic discounts are available on Basic ([Shopify.dev](https://shopify.dev/docs/apps/build/checkout/product-offers)).
+- **Gift cards.**
+- **The reprint guarantee.**
+- **New delivery charges:** a flat £2.95 under £30, free tracked delivery at £30 and over, and Tracked 24 as a paid upgrade. A rigid-mailer skin travels as a large letter. That costs £1.55 second class up to 100g, or £2.85 by Tracked 48 bought online ([MoneySavingExpert](https://blog.moneysavingexpert.com/news/2026/03/royal-mail-stamp-price-rise-april); [Royal Mail](https://www.royalmail.com/tracked-48)). The current £4.99 rate with a £50 free-delivery threshold is therefore expensive for what it covers. The £30 threshold sits just above one phone skin, which nudges a second item or a Set.
+
+**Scarcity comes only from real Series drops.** A drop needs a real close date or a true edition cap, and early access for the email list is legitimate. Evergreen timers and "only 3 left" on print-on-demand stock are banned practices under the DMCC Act ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)).
+
+### Keep, scrap and rebuild decisions
+
+| Element | Decision | Why |
+|---|---|---|
+| Brand name "lamina" and mark | **Keep conditionally** | Keep only if trademark, domain and handle checks pass, with a fixed "skins" descriptor. Otherwise rename in Phase 0 (see the brand section) |
+| 97 product records and handles | **Keep and migrate** | Model-exact handles match "[model] skin" queries. Recreating them wastes IDs and URLs |
+| Metafields (model numbers, release year, line drawings) | **Keep and complete** | The raw material for unique fact sheets, schema and the device finder |
+| Six designs, print files, the design metaobject | **Keep, remodel as variants** | The differentiating art. Variants make it visible to feeds and agents |
+| Configurator flow and sticky add-to-cart | **Keep the concept, re-implement it** | Device → design → coverage → finish matches dbrand's proven device-first order |
+| Line drawings | **Keep as a product-page diagram, scrap on cards** | A useful fit diagram. Inline SVG is too heavy on collection grids |
+| Fit-guide copy and homepage FAQ answers | **Keep and rewrite** | Already written, never published |
+| "Series 01" drop framing | **Keep** | Supports lawful scarcity and press stories |
+| Custom theme "lamina 1.0 (review)" | **Scrap as the base. Rebuild on Horizon** (already installed) with custom sections for the configurator and device finder | Missing templates, a single schema block, render-blocking fonts and heavy cards. A maintained base supplies standard templates and needs less custom code. Horizon-era themes are reported to output Product JSON-LD by default, but this is unverified, so test it with the Rich Results Test before relying on it |
+| Designs as line-item properties | **Scrap** | Invisible to Shopping, Catalog and analytics |
+| Biology UI vocabulary | **Scrap from the interface**, keep it in stories | Clarity for first-time buyers and for agents |
+| Blueprint drawing as the main image | **Scrap** | On-device renders and real photos lead. Shopping main images should carry no overlay text |
+| Templated descriptions and SEO titles | **Scrap and rewrite** | Near-duplicates. 26 of 97 titles exceed 60 characters ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)) |
+| Collection handles (`phones` etc.) and the `frontpage` collection | **Scrap, rename with 301s** | Match the plural "[class] skins" pattern while nothing is indexed |
+| Policies, shipping rates, top prices, "Your design" upload | **Scrap and replace** | Contradict the business or the benchmarks (see above) |
+
+Where an incremental fix and the rebuild conflict, choose the rebuild for anything theme-level, and do anything admin-level now. Shop name, domain, policies, categories, metafields, SKUs, shipping rates and payments all carry over to any theme, so they belong in Phase 0 whatever happens. Copy edits, the bag-bar overlap, the device-switcher logic and the placeholder fixes in the old theme are wasted effort, because that theme is being replaced. The one exception: if the store is already public (the audit did not check), spend an hour in the theme editor removing the visible placeholders and false device claims. They should not sit live for weeks. Otherwise, keep the password page up and use it to collect launch-list emails.
 
 ## Fit confidence and a delivery date decide the sale
 
-### Start from the device, and stop wrong-model orders before printing
+### A device-first flow that prevents wrong-model orders
 
-The category leader structures its whole journey around the device: choose a manufacturer, then an exact model distinguished by year and chip, then a design ([dbrand](https://dbrand.com/search)). lamina's catalogue is already one product per device, so the main change is a **device finder** to replace the plain product search box. It should go Category, then Brand, then Model, with type-ahead that matches marketing names and model numbers (e.g. "A3063" → iPhone). It should remember the chosen device so collections can filter to it. Today, native search does not index the `model_numbers` metafield, and collections have no filters or sorting. "Most relevant" ordering puts OnePlus 13 and Nothing Phone (2a) above the iPhones on the Phones page ([store audit](https://vtr6n0-jy.myshopify.com/collections/phones)). The cheapest fixes come first:
+A wrong-model order is the main risk in made-to-order skins, so device selection is core infrastructure. The new **device finder** should offer Category, then Brand, then Model, with type-ahead that matches both marketing names and model numbers (for example "A3063" → iPhone). It should remember the visitor's device so collections can filter to it. Today, native search does not index the `model_numbers` metafield. Collections have no filters or sorting. "Most relevant" ordering puts OnePlus 13 and Nothing Phone (2a) above iPhones, and the device switcher on the iPhone 18 Pro page offers unrelated Android phones ([store audit](https://vtr6n0-jy.myshopify.com/collections/phones)). In the rebuild:
 
-- write model numbers into visible product copy, which helps search, SEO and AI matching at once;
-- sort collections by brand and recency;
-- add brand and family filters through Shopify's Search & Discovery app, keeping filtered URLs out of the index, which Shopify's default robots.txt already does ([Shopify Help](https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt)).
+- model numbers appear in visible copy, where they help search, SEO and AI matching at once;
+- collections sort by brand and recency, with filters from Shopify's Search & Discovery app;
+- the device switcher shows same-brand siblings.
 
-The "Host" switcher on each product page should list same-brand siblings, not the first four products in the collection. The iPhone 18 Pro page currently offers a OnePlus and a Nothing phone ([store audit](https://vtr6n0-jy.myshopify.com/products/iphone-18-pro-skin)).
+Made-to-order gives lamina a safety window before printing, and three steps use it:
 
-Made-to-order gives lamina a natural safety window for wrong-model orders, and the plan uses it three ways:
+1. Per-class "find your model" instructions. These replace the current hard-coded "Settings › About", which is wrong for consoles, cameras and AirPods.
+2. A required "I've checked my model" confirmation that names the exact device.
+3. A post-order email that restates the model and invites a correction before printing. Standard identification routes are Settings › About for phones, "About This Mac" for MacBooks, and the device body or packaging for wearables ([Sky](https://www.sky.com/help/devicesupport/category/accessories/358/manufacturer/google/55/)).
 
-1. Publish the fit-guide page and link it from the product-page `fit_page` setting.
-2. Replace the hard-coded "Match yours under Settings › About" with instructions for each device class. That line is wrong for consoles, cameras and AirPods.
-3. Add a required "I've checked my model" confirmation that names the exact model, and send a post-order email that restates the model and invites a correction before printing.
+### A product page that proves the product
 
-### Make the product page prove the product
+Baymard's evidence sets three priorities:
 
-Baymard's evidence sets three priorities for the product page. First, **show the product in scale and in context**: 42% of users try to judge scale from images ([Baymard](https://baymard.com/blog/in-scale-product-images)). Second, **give enough resolution and zoom** to judge texture, which is how a buyer tells Matte from Gloss. Third, **state a delivery date, not a shipping speed**: "What users really care about is the date of delivery", and 41% of sites still don't show one ([Baymard](https://baymard.com/blog/shipping-speed-vs-delivery-date)). The gallery for each device should therefore lead with the selected specimen rendered on that device's silhouette. The render should change when design, coverage or finish changes. After that come a photo of a real installed skin in a hand, macro shots of matte vs gloss, an edge close-up that shows the difference between back and back + sides, and a short install clip. Near the add-to-cart button, a single line such as "Printed to order in West London · order today, arrives [date range]" should be computed from one honest production time plus the Royal Mail service. The UK made-to-order benchmark is Wrappz's 2–4 working days production plus 1–2 days post ([Wrappz](https://www.wrappz.com/skins/phone-skins/iphone-skins/iphone-17-skin)). lamina should choose a number it can always hit and use it everywhere: hero, FAQ, policy, Merchant Center and schema.
+- **Show the product in scale.** 42% of users try to judge scale from images ([Baymard](https://baymard.com/blog/in-scale-product-images)).
+- **Allow enough resolution and zoom to judge texture.** For skins, texture is how a buyer tells matte from gloss.
+- **Show a delivery date, not a shipping speed.** "What users really care about is the date of delivery", and 41% of sites don't show one ([Baymard](https://baymard.com/blog/shipping-speed-vs-delivery-date)).
 
-Below the buy box, short accordions should cover installation, material specification (vinyl type, laminate, residue-free removal, if true), care, case compatibility and the reprint promise. Payment logos and express buttons should be visible because distrust with card details causes 19% of abandonments ([Baymard](https://baymard.com/blog/cart-abandonment-rate)). The sticky bag bar, which currently overlaps the device section on desktop, needs a layout fix ([store audit](https://vtr6n0-jy.myshopify.com/products/iphone-18-pro-skin)).
+The new gallery leads with the selected design rendered on that device's silhouette. The render swaps when design, coverage or finish changes. These renders can be generated programmatically from the existing line art and print files. After the render come:
 
-### Build trust lawfully before reviews exist
+- a real installed photo held in a hand;
+- macro shots of matte and gloss;
+- an edge close-up showing what back + sides covers;
+- a short install clip.
 
-Since 6 April 2025, the DMCC Act has banned outright fake reviews, reviews that hide an incentive, and fake urgency. That rules out evergreen countdowns, timers that reset, and "only 3 left" on print-on-demand stock. Most offences are strict liability ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)). Google added its own guideline on fake and undisclosed incentivised reviews on 24 July 2026 ([Google Search Central](https://developers.google.com/search/updates)). lamina's first reviews must therefore come from genuine early buyers: the launch list, plus friends and family who actually pay. Use **Judge.me's free plan**, which covers photo and video reviews and rich-snippet output ([Judge.me](https://judge.me/compare/okendo-vs-judgeme)). Send automated requests 7–10 days after delivery, and offer any photo-review incentive openly and regardless of rating. Creator content should be labelled "#gifted" and kept separate from customer reviews. Until reviews build up, trust comes from specifics:
+Beside the add-to-cart button, one line such as "Printed to order in West London · order today, arrives [date range]" should be computed from one honest production time plus the Royal Mail service. The UK made-to-order benchmark is Wrappz's 2–4 working days of production plus 1–2 days of post ([Wrappz](https://www.wrappz.com/skins/phone-skins/iphone-skins/iphone-17-skin)). lamina should choose a number it can always meet and use it everywhere.
 
-- a founder and print-room story with real photos of the West London setup;
-- a named contact on a business email address;
+Below the buy box, accordions should cover install, material spec, care, case compatibility and the reprint promise. Payment logos and express buttons should be visible, because distrust with card details drives 19% of abandonments ([Baymard](https://baymard.com/blog/cart-abandonment-rate)).
+
+### Trust that is legal before reviews exist
+
+Since 6 April 2025, the DMCC Act has banned, in all circumstances, fake reviews, reviews that hide an incentive, and fake urgency. Most offences are strict liability ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)). On 24 July 2026 Google added a guideline against fake and undisclosed incentivised reviews ([Google Search Central](https://developers.google.com/search/updates)).
+
+lamina's first reviews must therefore come from genuine buyers: the launch list, and friends and family who actually pay. Collect them through **Judge.me's free plan**, which supports photo and video reviews and rich snippets ([Judge.me](https://judge.me/compare/okendo-vs-judgeme)), with automated requests 7–10 days after delivery. Any photo-review incentive must be disclosed and offered whatever the rating. Gifted creator content should be labelled "#gifted" and kept separate from customer reviews.
+
+Until reviews accumulate, trust comes from specifics:
+
+- a founder and print-room story with real photos;
+- a named contact at an address on the custom domain;
 - the reprint guarantee;
-- a custom domain;
-- complete, made-to-order-specific policies.
+- policies written for made-to-order.
 
-Clear dates for a Series drop or a true edition cap remain legal, and early access for the email list is legitimate ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)).
+### Cost shown early and a fast checkout
 
-### Show the full cost early and make checkout fast
+Extra costs are the top cause of abandonment at **40%**, and "couldn't see total order cost up front" adds another 12% ([Baymard](https://baymard.com/blog/cart-abandonment-rate)). The DMCC Act's drip-pricing rules also require delivery charges to be disclosed up front ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)). The £30 free-delivery threshold should therefore appear on product pages and as a progress bar in the cart.
 
-Extra costs are the top abandonment reason, at **40%**, and "couldn't see total order cost up front" adds 12% ([Baymard](https://baymard.com/blog/cart-abandonment-rate)). The DMCC Act's drip-pricing rules also require delivery charges to be disclosed up front ([CMA207](https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices)). lamina's current rates, £4.99 standard and free only over £50 ([shipping settings](https://vtr6n0-jy.myshopify.com/admin/settings/shipping)), are high against its likely postage cost. A rigid-mailer skin should travel as a large letter. That costs £1.55 second class up to 100g, or £2.85 by Tracked 48 bought online ([MoneySavingExpert](https://blog.moneysavingexpert.com/news/2026/03/royal-mail-stamp-price-rise-april); [Royal Mail](https://www.royalmail.com/tracked-48)). The suggested rate structure:
+On Basic, checkout can't be customised beyond branding, and in-checkout upsells need Plus ([Shopify.dev](https://shopify.dev/docs/apps/build/checkout/product-offers)). Cross-sells belong in the cart, for example "the same design for your other device". The checkout itself should be set up as follows:
 
-| Basket | Delivery |
-|---|---|
-| Under £30 | Flat £2.95, matching Wrappz |
-| £30 and over | Free tracked delivery. A single phone skin (£14–18) falls just short, which nudges a second item or a Set |
-| Any order | Tracked 24 as a paid upgrade |
+- **Wallets:** turn on Shop Pay, Apple Pay, Google Pay and PayPal. Shopify's claimed uplifts are vendor-reported ([Shopify](https://www.shopify.com/case-studies/everlane)), but switching the wallets on costs nothing.
+- **Accounts:** keep guest checkout and never force account creation. Forced accounts cause 18% of abandonments.
+- **BNPL:** don't promote it. Since 15 July 2026 the FCA regulates deferred-payment lenders and requires merchants to show the lender's disclosures ([FCA PS26/1](https://www.fca.org.uk/publications/policy-statements/ps26-1-regulation-deferred-payment-credit)), and at £10–49 a split payment helps little.
+- **Recovery emails:** Shopify Email's free abandoned-checkout flow, with the second email restating the delivery date and the fit promise rather than offering a discount.
 
-Show the threshold on product pages and as a progress bar in the cart. That answers the cost objection and the disclosure rule together.
+Targets should be realistic. The median Shopify store converts about **1.4%** of sessions, and the top 20% convert above 3.2% (Littledata, via secondary sources) ([Redstag](https://redstagfulfillment.com/average-conversion-rate-for-shopify-stores/)). Average cart abandonment is **70%** ([Baymard](https://baymard.com/blog/cart-abandonment-rate)). A new store with no reviews should expect to start below the median on cold traffic, so lamina should measure conversion by traffic source.
 
-On Basic, checkout can't be customised beyond branding, and in-checkout upsells need Plus ([Shopify.dev](https://shopify.dev/docs/apps/build/checkout/product-offers)). Cross-sells therefore belong in the cart, for example "the same specimen for your other device". Shop Pay, Apple Pay, Google Pay and PayPal should all be on, guest checkout kept, and accounts never forced (forced accounts cause 18% of abandonments). Shopify's claims that Shop Pay lifts conversion are vendor-reported ([Shopify](https://www.shopify.com/case-studies/everlane)), but turning the wallets on costs nothing. BNPL adds little at £10–49. Since 15 July 2026, the FCA has regulated deferred-payment lenders, and merchants must show the lenders' required disclosures ([FCA PS26/1](https://www.fca.org.uk/publications/policy-statements/ps26-1-regulation-deferred-payment-credit)), so lamina should not promote it. Shopify Email's free abandoned-checkout automation should send two or three emails. The second should restate the delivery date and the fit promise rather than lead with a discount.
+The rebuild also needs a performance budget, because Core Web Vitals affect both SEO and conversion:
 
-Targets should be realistic. The median Shopify store converts about **1.4%** of sessions and the top 20% exceed 3.2% (Littledata via secondary sources) ([Redstag](https://redstagfulfillment.com/average-conversion-rate-for-shopify-stores/)). Average cart abandonment is **70%** ([Baymard](https://baymard.com/blog/cart-abandonment-rate)). A new store with no reviews and cold traffic should expect to start below the median. Conversion should be measured separately for each traffic source, because warm launch-list traffic and cold social traffic behave very differently.
+- cached images on collection cards, with no inline SVG;
+- two preloaded fonts at most;
+- `srcset` images, with no lazy-loading on the main product image;
+- few apps.
 
-Two technical items affect both conversion and SEO. Each product card renders its device drawing as inline SVG: the drawings total about 2.56 MB across the catalogue, which the audit estimates at roughly 600 KB on a 24-card collection page. Three Google Font families load through a render-blocking link ([store audit](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). Serving cached image renders on cards and cutting to two preloaded fonts should come before launch traffic, and Lighthouse should be used to check the result until real-user field data exists.
+Check these with Lighthouse until real-user data exists.
 
 ## Search engines and AI agents read the same facts
 
-The most useful finding for SEO and AI discoverability is that they no longer need separate strategies. Google says "SEO is still relevant" to its AI features. A page qualifies if it is indexed and eligible for a snippet, and "there's no special schema.org markup you need to add" and no need for llms.txt ([Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)). Shopify says AI surfaces "favor structured data" ([Shopify News](https://shopify.com/news/agentic-commerce-momentum)). OpenAI says ChatGPT ranks merchants on "availability, price, quality", including whether the merchant is the maker, and summarises "reviews from public websites" ([OpenAI Help](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search)). The same clean, model-exact product facts feed Google rankings, Merchant Center, Shopify Catalog and every assistant. Off-site mentions then decide who gets recommended.
+SEO and AI discoverability need the same work. Google says "SEO is still relevant" to its AI features. A page qualifies if it is indexed and eligible for a snippet, and "there's no special schema.org markup you need to add" and no need for llms.txt ([Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)). Shopify says AI surfaces "favor structured data" ([Shopify News](https://shopify.com/news/agentic-commerce-momentum)). OpenAI ranks merchants on "availability, price, quality" and summarises "reviews from public websites" ([OpenAI Help](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search)). The same accurate, model-exact product facts feed Google rankings, Merchant Center, Shopify Catalog and every assistant. Off-site mentions then decide who gets recommended.
 
-### Fix identity before building any reputation
+### Set the identity first, then build reputation on the final URL
 
-Renaming the shop "lamina" and writing a real shop description is the cheapest SEO fix available. It removes "| My Store" from every title and corrects `og:site_name` and the Product schema brand ([theme](https://vtr6n0-jy.myshopify.com/admin/themes/207674245461)). A custom domain comes next, and it should be done **before** Merchant Center, Search Console and any press or community mention. Markets subfolders and automatic hreflang need it ([Shopify Help](https://help.shopify.com/en/manual/international/managing-international-domains)), Merchant Center wants final primary-domain URLs ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements)), and every early mention should build up on the permanent URL. A `.co.uk` signals the UK. A `.com` scales better if US or EU subfolders follow. Either works. Once the domain is live:
+Set the shop name to the final brand name and write a real shop description. Then buy a custom domain **before** Merchant Center, Search Console or any press or community mention. Markets subfolders and automatic hreflang need a custom domain ([Shopify Help](https://help.shopify.com/en/manual/international/managing-international-domains)), and Merchant Center wants final primary-domain URLs ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/marketplaces/google/requirements)). A `.co.uk` signals the UK. A `.com` scales better if US or EU subfolders follow. Once the domain is live:
 
-- verify it in Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml`;
-- set a matching business email for policies, Organization schema and Merchant Center;
-- use the same name, logo, description and URL on every profile, and link them with `sameAs`.
+- verify it in Google Search Console and Bing Webmaster Tools;
+- submit `/sitemap.xml`;
+- use one name, logo, description and URL on every profile, linked by `sameAs`.
 
-Brand-entity consistency is the off-site counterpart of structured data ([Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)).
+### Target how UK shoppers actually search
 
-### Organise pages around how UK shoppers type
+UK autocomplete shows that shoppers type "[exact model] skin" first, then "[model] skin wrap". They use plural "skins" for families ("steam deck skins", "macbook skins") and add "uk" for several devices. They search "dbrand alternative uk" by name ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=dbrand+alternative)), and they use both "galaxy" and "samsung" prefixes ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=galaxy+s26+ultra+skin)).
 
-UK autocomplete shows that shoppers search "[exact model] skin" first, then "[model] skin wrap". They use plural "skins" for families ("steam deck skins", "macbook skins"), add a "uk" modifier across several devices, and use "dbrand alternative uk" as an explicit comparison query ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=dbrand+alternative)). Shoppers also use both "galaxy s26 ultra" and "samsung s26 ultra" ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=galaxy+s26+ultra+skin)). No search volumes were available, so the priority order of devices below rests on launch recency, competitor effort and the size of the user base, not measured demand.
+No search volumes were available. Device priority therefore rests on launch recency, competitor effort and installed base. Search Console data will replace it after launch. Two content rules follow from the query data:
 
-That points to a three-level structure. At the top are the six class collections, renamed to "phone-skins", "laptop-skins" and so on, with grammatical titles in place of "Phones skins". In the middle are brand and family collections, created only where four or more models or a family-level query exist: iPhone, Samsung Galaxy, Pixel, MacBook, iPad, Kindle, Steam Deck, Nintendo Switch, PlayStation and DJI. Each needs a unique introduction. At the bottom are the device product pages, which are the ranking pages for "[model] skin". Specimen collections and a "Series 01" hub serve design discovery and press rather than generic search ([SEO research](https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt)). Collection handles should change now, while the store has no rankings to lose, with 301 redirects added. Shopify already canonicalises collection-scoped product URLs and blocks filtered and sorted URLs ([Shopify Help](https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt)). The real duplicate-content risk is lamina's own templated product copy, so internal links should point to canonical `/products/` URLs.
+- **Titles** follow `{Brand} {Model} Skin – {Finish} Vinyl Wrap | lamina` and stay within about 60 characters. This covers both "skin" and the secondary "wrap".
+- **"Decal" and "sticker"** belong in Kindle body copy and alt text.
 
-Titles should follow the pattern `{Brand} {Model} Skin – {Finish} Vinyl Wrap | lamina` and stay within about 60 characters. Today, 26 of 97 exceed that ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)). "Wrap" covers the secondary term. "Decal" and "sticker" belong in Kindle body copy and alt text.
+### Every product page as a device fact sheet
 
-### Turn every product page into a device fact sheet
+The fix for 97 near-duplicate descriptions is facts, not more adjectives. Each page should carry content that follows a template but is unique in substance:
 
-The fix for 97 near-duplicate descriptions is facts, not more adjectives. Each page should carry content that is templated in layout but unique in substance, held in metafields so it can also feed schema and Shopify's Channel mapping:
+- model numbers;
+- fits and doesn't-fit (Steam Deck OLED vs LCD, 17 Pro vs Pro Max);
+- the coverage map and cut-outs;
+- case, screen-protector and charging compatibility;
+- material, finish, residue-free removal and lead time;
+- two to four device questions in plain HTML.
 
-- model numbers in visible copy (the 12 products missing them need them filled);
-- a "fits / does not fit" list, e.g. Steam Deck OLED vs LCD, or 17 Pro vs Pro Max;
-- a coverage map with cut-out specifics: camera ring, MagSafe, buttons, vents, S Pen;
-- notes on case, screen-protector and wireless-charging compatibility;
-- material, finish, residue-free removal, and lead time;
-- two to four device-specific questions answered in plain HTML.
+FAQ rich results stopped appearing on 7 May 2026, so this content is for users and relevance, not for SERP features ([Google Search Central](https://developers.google.com/search/updates)). Google calls mass-producing pages aimed at AI "fan-out" queries scaled content abuse ([Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)). The right unit is one honest fact sheet per real device. Claude can draft them from the metafields, but the owner must verify each fact.
 
-FAQ rich results stopped appearing on 7 May 2026, so this content serves users and relevance, not SERP features ([Google Search Central](https://developers.google.com/search/updates)). Google warns that mass-producing pages to target AI "fan-out" queries is scaled content abuse ([Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)). lamina should therefore write one honest fact sheet per real device, not hundreds of thin pages. The `coverage_notes` metafield, empty on all 97 products, is the obvious place to store the coverage map ([store audit](https://vtr6n0-jy.myshopify.com/admin/products)).
+### Structured data and feeds built into the new theme
 
-Making **specimens a real product option** completes the fact sheet. Each design then gets its own on-device image, its `color`/`pattern` value in schema, its own feed item with the design in the title, and its own analytics. The product page default should match the featured image, so that `og:image`, the schema image and the page agree. Google uses both schema images and `og:image` when choosing thumbnails ([Google Search Central](https://developers.google.com/search/updates)). The renders can be produced programmatically from the existing line art and the specimen print files.
+The rebuilt theme should output three kinds of markup:
 
-### Complete the structured data and the feeds
+- **Organization** markup sitewide, with logo, `sameAs` and `contactPoint`. It should also carry organisation-level `hasMerchantReturnPolicy` and a shipping service whose delivery time includes production days. Google now prefers both at organisation level ([Google: merchant listings](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)).
+- **Product/ProductGroup** markup, with brand "lamina", real SKUs, `material` "vinyl", `color`/`pattern` per design, `category` and `itemCondition`.
+- **BreadcrumbList** markup.
 
-The theme's one Product block should be extended into a full stack:
+All markup must be in the initial HTML. Once reviews exist, there must be exactly **one** AggregateRating source, because duplicate review JSON-LD from apps is a common Shopify failure ([Judge.me help](https://judge.me/help/en/articles/8409296)). `og:image` should match the main product image, since Google uses both when choosing thumbnails ([Google Search Central](https://developers.google.com/search/updates)). Merchant Center settings override on-page markup ([Google](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)), so shipping, handling time and returns must match exactly across policy, page, schema and Merchant Center.
 
-- **Organization markup site-wide:** logo, `sameAs`, `contactPoint`, and organisation-level `hasMerchantReturnPolicy` and shipping service, as Google now prefers ([Google: merchant listings](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)). Delivery time should include production days.
-- **Product markup:** brand "lamina", real SKUs, `material` "vinyl", `color`/`pattern` for each design, `category`, `itemCondition`, and a `ProductGroup` that varies by pattern.
-- **Breadcrumbs.**
+In Merchant Center, set these attributes:
 
-The markup must sit in the initial HTML. It needs exactly **one** AggregateRating source once reviews exist, because duplicate review JSON-LD from apps is a common Shopify failure ([Judge.me help](https://judge.me/help/en/articles/8409296)). Merchant Center settings override on-page markup ([Google](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)), so shipping, handling time and returns must match exactly across policy, page, schema and Merchant Center.
-
-For feeds, every product needs a Shopify category using the specific taxonomy leaves: Mobile Phone Skins & Wraps, Laptop Skins & Wraps, E-Book Reader Skins, Game Controller Skins, and Headphone Skins & Wraps ([Shopify taxonomy](https://raw.githubusercontent.com/Shopify/product-taxonomy/main/dist/en/categories.txt)). That one change both enables Catalog inclusion and improves Google category mapping. In Merchant Center, set the fields as follows:
-
-| Field | Value |
+| Attribute | Value |
 |---|---|
-| `identifier_exists` | `no`, because Google's examples of custom-made goods fit made-to-order skins ([Merchant Center Help](https://support.google.com/merchants/answer/6324478?hl=en-GB)) |
+| `identifier_exists` | `no`. Google's own examples include custom-made goods ([Merchant Center Help](https://support.google.com/merchants/answer/6324478?hl=en-GB)) |
 | `brand` | lamina |
 | `condition` | new |
-| `product_type` | "Skins > Phones > Apple > iPhone 17 Pro" style |
-| `custom_label_0`–`4` | device class, family, launch cohort, specimen, bestseller |
+| `product_type` | "Skins > Phones > Apple > iPhone 17 Pro" |
+| Custom labels | Device class, family, launch cohort, design, bestseller |
+| Titles | Device model first |
+| Main image | The on-device render, not the blueprint |
 
-Front-load the device model in feed titles. Use the on-device render as the main feed image, because the blueprint drawing carries dimension text and Shopping images should not have overlay text.
+### Getting into the AI channels, and what they can do today
 
-### Get into the AI channels, knowing what they can and cannot do yet
+**Shopify Catalog and Agentic Storefronts are on by default** for stores on the Starter plan or higher, so Basic qualifies. They push products into ChatGPT, Copilot, Google AI Mode and Gemini, and Meta. The merchant stays merchant of record and pays no extra fees ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts); [Shopify News](https://shopify.com/news/agentic-commerce-momentum)). Eligibility requires:
 
-**Shopify Catalog and Agentic Storefronts are on by default** for stores on Starter or higher, so Basic qualifies. They push products into ChatGPT, Copilot, Google AI Mode and Gemini, and Meta, with merchant-of-record status kept and no extra fees ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts); [Shopify News](https://shopify.com/news/agentic-commerce-momentum)). Eligibility has requirements, and lamina currently fails or has not yet met several:
-
-- no password protection;
+- no password on the store;
 - completed ToS, Privacy and Refund policies;
-- a category on every product;
-- an image and a price on every product;
-- "genuine sales to real customers" with prompt fulfilment. Shopify says "eligibility is reviewed over time and can be lost" ([Shopify Help](https://help.shopify.com/en/manual/shopify-catalog/requirements)).
+- a category, an image and a price on every product;
+- "genuine sales to real customers" with prompt fulfilment.
 
-The last requirement means the launch-list orders matter for AI reach as well as revenue. Google AI Mode and Gemini get products through the **Google & YouTube channel** and Merchant Center ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products)), so that channel is required, not optional.
+Eligibility "is reviewed over time and can be lost" ([Shopify Help](https://help.shopify.com/en/manual/shopify-catalog/requirements)). Because Catalog wants a sales history, the launch-list orders count for AI reach as well as for revenue. Google AI Mode and Gemini receive products through the **Google & YouTube channel** ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products)), so that channel is required, not optional.
 
-Expectations need setting. ChatGPT dropped native Instant Checkout on 24 March 2026, and purchases now finish on the merchant's own checkout ([Digital Commerce 360](https://www.digitalcommerce360.com/2026/03/24/openai-agentic-commerce-updates-chatgpt-walmart/)). Copilot direct checkout serves US buyers. Google's agentic checkout is rolling out to the US, Canada and Australia ([Shopify](https://www.shopify.com/ca/blog/how-agentic-commerce-works)). Google's UCP terms added the UK in November 2026, but no UK launch date exists. UCP also requires an interest-form integration and excludes personalised goods ([PPC Land](https://ppc.land/google-adds-the-uk-canada-and-australia-to-its-ai-checkout-terms/)). This is a further reason to keep catalogue designs described as fixed, made-to-order designs rather than "custom". For UK buyers today, an AI recommendation means a click to lamina's own checkout, which is why the express wallets and the fast mobile product page matter.
+What happens after a shopper finds lamina in an assistant differs by platform:
 
-On crawlers and agent files, the evidence-based setting is simple:
+- **ChatGPT** dropped native Instant Checkout on 24 March 2026. Purchases now finish on the merchant's own checkout ([Digital Commerce 360](https://www.digitalcommerce360.com/2026/03/24/openai-agentic-commerce-updates-chatgpt-walmart/)).
+- **Copilot** direct checkout serves US buyers only.
+- **Google** agentic checkout is rolling out to the US, Canada and Australia ([Shopify](https://www.shopify.com/ca/blog/how-agentic-commerce-works)). Google's checkout terms added the UK in November 2026, but no UK launch date exists, and the programme excludes personalised goods ([PPC Land](https://ppc.land/google-adds-the-uk-canada-and-australia-to-its-ai-checkout-terms/)). This is another reason to describe catalogue items as fixed designs made to order, not "custom".
 
-| Item | Setting | Why |
-|---|---|---|
-| robots.txt | Keep Shopify's default | It already allows the crawlers that matter |
-| OAI-SearchBot | Allow | It is what puts pages into ChatGPT search ([OpenAI](https://developers.openai.com/api/docs/bots)) |
-| PerplexityBot, Bingbot, Googlebot | Allow | These are search crawlers |
-| GPTBot, Google-Extended | Allow by default | Blocking them only affects training or Gemini grounding, not search inclusion ([Google](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers)), and a new brand wants maximum awareness |
-| `/agents.md`, `/llms.txt` | Shopify defaults, edited only to state accurate policies and turnaround | Shopify auto-serves them ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products)), but studies find no link between llms.txt and citations ([Optimizely](https://www.optimizely.com/field-notes/articles/does-llms-txt-work)) |
+On crawlers and agent files:
 
-Shopify's knowledge base feeds AI channels with non-product facts such as return processes and shipping timelines ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts)). lamina's store already holds six unpublished "business DNA" suggestions ([metaobjects](https://vtr6n0-jy.myshopify.com/admin/content/metaobjects)). They should be edited for accuracy and published. In particular, a sustainability claim should stay only if it is verifiable.
+- Keep Shopify's default robots.txt.
+- Allow OAI-SearchBot, which places pages in ChatGPT search ([OpenAI](https://developers.openai.com/api/docs/bots)), and allow PerplexityBot, Bingbot and Googlebot.
+- Leave GPTBot and Google-Extended allowed. Blocking them affects only model training or Gemini grounding, not search inclusion ([Google](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers)), and a new brand wants maximum awareness.
+- Shopify auto-serves `/agents.md` and `/llms.txt` ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products)). Edit them only to state accurate policies and turnaround, because studies find no link between llms.txt and citations ([Optimizely](https://www.optimizely.com/field-notes/articles/does-llms-txt-work)).
+- Edit and publish the six unpublished "business DNA" knowledge-base facts, keeping sustainability claims only where they can be verified ([metaobjects](https://vtr6n0-jy.myshopify.com/admin/content/metaobjects)). AI channels use that knowledge base for returns and shipping facts ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts)).
 
-### Earn mentions, because mentions predict AI visibility
+### Earned mentions predict who gets recommended
 
-The best available data puts off-site mentions ahead of everything else. Ahrefs' November 2026 study of 10,000 brands and 260 million prompts found these correlations with AI visibility:
+An Ahrefs study (November 2026) of 10,000 brands and 260 million prompts found that off-site mentions correlate with AI visibility:
 
-| Mention source | Correlation |
+| Mention source | Correlation with AI visibility |
 |---|---|
-| Reddit mentions | **0.75** |
-| Web mentions | 0.70 |
-| News mentions | 0.67 |
-| YouTube mentions | 0.64 |
+| Reddit | **0.75** |
+| Web | 0.70 |
+| News | 0.67 |
+| YouTube | 0.64 |
 
-The correlations fall to 0.34–0.54 once brand size is controlled for, and Ahrefs says it "can't say mentions cause AI visibility" ([Ahrefs](https://ahrefs.com/blog/mention-types-ai-visibility/)). YouTube leads citations in Google's AI answers and Reddit leads in ChatGPT ([Semrush via Relevant Audience](https://www.relevantaudience.com/geo/semrush-ai-citations-social-media-ugc-google-chatgpt/)). lamina's off-site programme should therefore cover:
+These correlations fall to 0.34–0.54 once brand size is controlled for, and Ahrefs "can't say mentions cause AI visibility" ([Ahrefs](https://ahrefs.com/blog/mention-types-ai-visibility/)). YouTube leads citations in Google's AI answers, and Reddit leads in ChatGPT ([Semrush via Relevant Audience](https://www.relevantaudience.com/geo/semrush-ai-citations-social-media-ugc-google-chatgpt/)). lamina's off-site programme follows from this:
 
-- **Install videos** for each device family, with the model in the title, embedded on product pages.
-- **Open maker participation** in r/SteamDeck, r/kindle, r/macbook and drone communities, following each subreddit's self-promotion rules. Autocomplete already shows "steam deck skins reddit" and "macbook skins reddit".
-- **Samples to UK writers** of "best Kindle skins", "best Steam Deck accessories" and "dbrand alternatives UK" round-ups, plus design press for the specimen stories.
-- **Reviews on an independent platform** as well as on-site, because ChatGPT summarises public reviews.
+- install videos for each device family, with the model in the title;
+- open participation as the maker in r/SteamDeck, r/kindle, r/macbook and drone communities;
+- samples to UK writers of niche "best skins" roundups, and to design press;
+- reviews on an independent platform as well as on-site.
 
-UK skin brands have earned this kind of footprint before: EasySkinz got TechRadar coverage, and Wrappz has 10,893 Reviews.io reviews ([TechRadar](https://techradar.com/news/easyskinz-make-sure-your-iphone-7-is-both-beautiful-and-protected); [Reviews.co.uk](https://www.reviews.co.uk/company-reviews/store/wrappz1/Wx4)). The niche devices are where a newcomer can be the best answer quickly. dbrand already dominates "best iPhone skin". "Best Kobo skin UK" is open.
+UK precedents show the footprint is achievable. EasySkinz earned TechRadar coverage, and Wrappz has 10,893 Reviews.io reviews ([TechRadar](https://techradar.com/news/easyskinz-make-sure-your-iphone-7-is-both-beautiful-and-protected); [Reviews.co.uk](https://www.reviews.co.uk/company-reviews/store/wrappz1/Wx4)). dbrand owns "best iPhone skin", but "best Kobo skin UK" is open.
 
-A small "guides" blog (`/blogs/guides/`) turns visible informational demand into links, citations and fit confidence. Autocomplete shows queries such as "iphone skin vs case", "how to remove phone skin", "best skin for steam deck oled" and "laptop skin is good or bad" ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=how+to+remove+phone+skin)). In order, it should publish:
+A `guides` blog turns visible informational demand into links and citations. Autocomplete shows "iphone skin vs case", "how to remove phone skin", "best skin for steam deck oled" and "laptop skin is good or bad" ([Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&gl=uk&hl=en-GB&q=how+to+remove+phone+skin)). Publish in this order:
 
-1. one install guide per device family, with video;
-2. a residue-free removal guide;
-3. an honest skin-vs-case explainer;
-4. a fair "dbrand alternatives in the UK" comparison covering shipping, import fees and lead time;
-5. "which model do I have?" identifier guides, which can reuse the eight fit-guide blocks already in the theme.
+1. Install guides for each device family, with video.
+2. A residue-free removal guide.
+3. An honest skin-vs-case explainer.
+4. A fair UK dbrand-alternatives comparison.
+5. "Which model do I have?" guides.
 
-### Measure AI traffic, which standard analytics undercounts
+### Measuring AI traffic
 
-AI-driven visits leak into the Direct and Organic channels. Measurement therefore needs several layers:
+Standard analytics undercounts AI traffic, so measure it in layers:
 
 - Shopify's AI-channel order attribution ([Shopify Help](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts)).
 - Search Console's generative AI performance report, which shows impression share for each query group ([Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)).
-- A GA4 custom "AI assistants" channel group using a referrer regex (chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai), placed above Referral ([Terminus](https://www.terminusapp.com/blog/ai-traffic-channel-in-ga4/)).
+- A GA4 "AI assistants" channel group built from a referrer regex (chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai), placed above Referral ([Terminus](https://www.terminusapp.com/blog/ai-traffic-channel-in-ga4/)).
 - A post-purchase "how did you hear about us?" question that includes "ChatGPT / AI assistant".
-- A monthly panel of about 20 fixed prompts run across ChatGPT, Gemini/AI Mode, Perplexity, Copilot and Claude, logged in a sheet.
+- A monthly panel of about 20 fixed prompts run across ChatGPT, Gemini/AI Mode, Perplexity, Copilot and Claude.
 
-For a store this size, that panel is a reasonable substitute for paid trackers.
+## Five phases take lamina from rebuild to recommendation
 
-## Four phases take lamina from invisible to recommended
+The phases are ordered so that nothing is built on something that will change later. Identity, domain, categories and policies come before any feed, index or mention. The new theme and the data migration happen behind the password. Proof is in place before paid or press traffic arrives. In the tables:
 
-The phases are ordered so that nothing is built on a foundation that will change later. Identity, domain, categories and policies come before any feed, index or mention. Conversion proof arrives before paid or press traffic. Off-site work starts once there is a credible store to send people to. In the tables, "Owner" means a task done in the Shopify admin without code. "Developer" means theme work in Liquid, through the Shopify CLI or the theme editor. "Bulk data" means changes across the 97 products, made with Shopify's bulk editor or the Admin GraphQL API (for example through the Shopify connector used for the audit).
+- **Owner** = Shopify admin work, no code.
+- **Developer** = Liquid and theme work on Horizon, via Shopify CLI or the theme editor.
+- **Bulk data** = changes across all 97 products using the bulk editor or the Admin GraphQL API (for example through the Shopify connector used for the audit).
 
-### Phase 0: fix first, before launch (3–17 December 2026)
+### Phase 0: fix foundations and lock decisions (3–19 December 2026)
 
-This phase is almost entirely admin and copy work. It removes every launch-blocker the audit found, and it meets the conditions Shopify Catalog checks first.
-
-| Action | Who / tool | Why |
-|---|---|---|
-| Rename `shop.name` to "lamina" and write `shop.description` | Owner: Settings › General | Removes "\| My Store" from titles, `og:site_name` and the schema brand |
-| Buy and connect a custom domain, set it as primary, and create a business email on it | Owner: Settings › Domains | Markets, Merchant Center and entity signals all need the final URL. Replaces the personal Yahoo email |
-| Rewrite all four policies and add contact information covering: made-to-order, UK-only, one real production time, cancellation before printing, the reprint and fit guarantee, a business address. Check them with a UK consumer-law adviser | Owner + legal check | Templates contradict the business. Agentic storefronts require completed policies. A poor returns policy causes 13% of abandonments |
-| Choose one honest production time and apply it to the hero, FAQ "[X]", policies and shipping-rate descriptions | Owner + Developer (theme editor) | Ends three contradictory promises. Makes a delivery-date line possible |
-| Fill the footer "[Company name & number]" (or the sole-trader trading name), remove "[agent name]", and correct the homepage device claims (ThinkPad, XPS, GoPro) | Developer (theme editor) | Removes visible placeholders and misleading copy |
-| Set a Shopify product category on all 97 products using the specific taxonomy leaves | Bulk data | Catalog excludes uncategorised products. Improves Google mapping |
-| Fill `model_numbers` on the 12 products missing them and `release_year` on Kindle Scribe. Add SKUs and real weights | Bulk data | Feeds fit matching, schema `sku` and future carrier rates |
-| Create the fit-guide page from the existing template, set the product-page `fit_page` setting, and replace the hard-coded "Settings › About" with per-class instructions | Owner + Developer | Fit help that is already written but can't be reached today. Prevents wrong-model orders |
-| Build the three missing footer menus, linking Contact, policies, the fit guide, About and social. Add Contact to the header | Owner: Navigation | Restores basic navigation and trust |
-| Rename collection handles (`phone-skins`, etc.) with 301 redirects. Fix the "Phones skins" titles. Trim the 26 SEO titles over 60 characters | Bulk data + Owner | Matches plural "[class] skins" queries while the store has nothing indexed to lose |
-| Change shipping to £2.95 below £30, free tracked delivery at £30 and over, and a paid Tracked 24 upgrade. Add transit descriptions | Owner: Settings › Shipping; Royal Mail Click & Drop | Addresses the 40% "extra costs" objection. Postage costs about £1.55–2.85 |
-| Confirm Shop Pay, Apple Pay, Google Pay and PayPal are on, guest checkout is allowed, and accounts are not required | Owner: Settings › Payments / Checkout | Lowest-cost checkout gains on Basic |
-| Hide the "Your design" upload (`allow_design` = false) | Developer | Protects the original-art positioning and keeps catalogue items clearly "not personalised" |
-| Enable and promote gift cards for Christmas | Owner | The only product that can still be a gift this year, and it carries no wrong-model risk |
-| Review, correct and publish the six "business DNA" knowledge-base facts | Owner: Content › Metaobjects | Gives AI channels accurate brand, shipping and returns facts |
-
-### Phase 1: launch with proof (January 2027, weeks 3–8)
-
-This phase opens the store to search, feeds and agents. It also adds the evidence a cautious buyer needs. The structural specimen decision belongs here so that feeds launch with the final product model.
+This phase is theme-independent admin work that carries into the rebuild, plus the decisions the build depends on.
 
 | Action | Who / tool | Why |
 |---|---|---|
-| Remove the store password. Publish all products to the Shop channel. Confirm Agentic storefronts (ChatGPT, Copilot, Google, Meta) are active and accept the supplemental terms | Owner: Sales channels | Catalog and the Google channel both require a public store |
-| Install Google & YouTube and connect Merchant Center: `identifier_exists` = no, brand lamina, custom labels, shipping and handling time and returns matching policy exactly. Enable Google Customer Reviews | Owner: Google & YouTube app, Merchant Center | Free listings, plus the documented route into AI Mode and Gemini |
-| Verify Search Console and Bing Webmaster Tools, submit the sitemap, and connect GA4 with an AI-assistants channel group | Owner | Baseline measurement from the first day |
-| Make specimen a real product option (Design × Coverage × Finish). Generate an on-device render for each device and specimen. Align the default design with the featured image | Developer + programmatic render from line art and print files | Design-level images, feed items, schema patterns and analytics |
-| Photograph about 15 hero devices with real installed skins in hand, macro matte vs gloss, and edge close-ups. Upload specimen swatch photos (`swatch_image` is null on all 6) | Owner / photographer | In-scale and texture images answer the main doubts about a skin |
-| Product page: delivery-date line, reprint guarantee, payment and express buttons, model-confirmation checkbox, accordions (install, material, care, case compatibility), same-brand device switcher, breadcrumbs, bag-bar overlap fix | Developer | Turns the configurator into a page that proves the product |
-| Device finder (Category › Brand › Model, with type-ahead on model numbers and a remembered device). Collection filters and brand sort with Search & Discovery | Developer + Search & Discovery app | Device-first flow. Stops iPhones being scattered across pages |
-| Rewrite all 97 descriptions as device fact sheets drawn from metafields, and fill `coverage_notes` | Claude drafts, owner verifies every fact | Unique, accurate content for Google, feeds and assistants |
-| Structured data: Organization (with return policy and shipping service), extended Product/ProductGroup, BreadcrumbList, consistent `og:image` and `twitter:image`. Validate in the Rich Results Test | Developer | Merchant-listing eligibility and clean machine-readable facts |
-| Install Judge.me (free) as the only review schema source, with requests sent 7–10 days after delivery and incentives disclosed only | Owner: Judge.me | Lawful early reviews with no duplicate markup |
-| Use standard words in the UI ("Cart", "Device", "Finish"), keeping "Hatchery" and the biology terms as secondary flavour. Add a free-shipping progress bar and a "same specimen for another device" cross-sell in the cart | Developer | Clarity for first-time visitors and parsing agents. Raises order value on Basic |
-| Replace inline SVG on cards with cached images and cut to two preloaded fonts. Run Lighthouse | Developer | Lighter collection pages before traffic arrives |
-| Re-price e-readers to about £14–18, cap standard laptop and console skins at about £34–39, and keep £44–49 for full sets | Owner | Brings prices in line with the competitive benchmarks |
-| Shopify Email: a three-step abandoned-checkout sequence, a "confirm your model before we print" email, and a delayed, PECR-compliant sign-up form | Owner: Shopify Email / Flow | Free recovery on Basic. Prevents wrong-model orders |
-| Warm launch to the email list, friends and family (genuine paid orders only) | Owner | First reviews, plus the "genuine sales" history Catalog requires |
+| Name clearance: UK IPO search, trade-mark attorney knockout, domain and social-handle checks for "lamina" plus descriptor and for one or two backup names. Decide by about 10 December | Owner + trade-mark attorney | Every later step depends on the final name. Renaming is cheapest before launch |
+| Set `shop.name` to the final name and write `shop.description` | Owner: Settings › General | Removes "My Store" from titles, `og:site_name`, schema and policies |
+| Buy and connect a custom domain, set it as primary, and create a business email on it. Claim matching social handles | Owner: Settings › Domains | Markets, Merchant Center and brand-entity signals need the final URL. Replaces the personal email |
+| Hand the brand brief (positioning, voice, palette, type, imagery, logo) to the design-guide stage. Commission the logo and lockup | Owner + designer | The Phase 1 build needs tokens and assets |
+| Rewrite all four policies and add contact information: made-to-order, UK-only, one production time, cancellation before printing, the reprint and fit guarantee, a business address. Have them checked by a UK consumer-law adviser | Owner + legal check | Required for agentic storefronts. A weak returns policy causes 13% of abandonments |
+| Fix the production time in writing, and confirm the cut-template licence | Owner | Every delivery promise and the production legality depend on these |
+| Set a Shopify category on all 97 products. Fill the missing model numbers and release year. Add SKUs and real weights | Bulk data | Catalog inclusion, feed matching and schema |
+| Change shipping to £2.95 under £30, free tracked delivery at £30 and over, and Tracked 24 as a paid upgrade, with transit descriptions | Owner: Settings › Shipping; Royal Mail Click & Drop | Answers the 40% "extra costs" objection at a postage cost of about £1.55–2.85 |
+| Turn on Shop Pay, Apple Pay, Google Pay and PayPal. Allow guest checkout | Owner: Settings › Payments / Checkout | The cheapest checkout gains available on Basic |
+| Sign off the target model: Horizon base, design-as-variant options, coverage tier names, the new price ladder, interface vocabulary, page list | Owner (+ developer estimate) | The build should not start until these are fixed |
+| Plan the photo shoot (about 15 hero devices) and the render pipeline | Owner + Developer | The longest-lead items for the launch |
+| Only if the store is already public: remove the placeholders and false device claims in the current theme editor. Otherwise keep the password page collecting emails | Owner | Avoids patching a theme that is being replaced |
 
-### Phase 2: first 90 days, earning discovery (February–April 2027)
-
-With a credible, measurable store live, effort moves to content and the off-site signals that best predict AI recommendations.
+### Phase 1: build the new store behind the password (late December 2026 – January 2027)
 
 | Action | Who / tool | Why |
 |---|---|---|
-| Launch brand and family collections (iPhone, Galaxy, Pixel, MacBook, iPad, Kindle, Steam Deck, Switch, PlayStation, DJI), each with a unique introduction | Owner + Claude drafts | Targets plural "[family] skins" queries without thin pages |
-| Launch the `guides` blog: family install guides with video, a removal guide, skin vs case, a fair UK dbrand-alternatives comparison, "which model do I have?" guides, and a materials glossary. Add specimen design stories | Owner + Claude drafts; Developer adds blog and article templates (currently missing) | Captures visible informational demand. Gives press and communities something to link to |
-| Publish a short install video for each family on YouTube, TikTok and Reels, with the model in the title, embedded on product pages | Owner | YouTube is the top cited UGC source in Google AI answers |
-| Take part in Reddit and device communities openly as the maker. Seed micro-creators with "#gifted" disclosure | Owner | Reddit mentions show the strongest correlation with AI visibility |
-| Pitch niche-device round-ups (Kindle, Kobo, Steam Deck, Fujifilm, DJI) and design press with samples | Owner | News and web mentions build citations where competition is thinnest |
-| Build reviews on an independent platform alongside on-site reviews | Owner | ChatGPT summarises public reviews |
-| Launch Specimen Sets with Shopify Bundles or automatic discounts (e.g. 2 for 15% off, 3 for 25% off) | Owner: Bundles app / Discounts | The multi-device order-value mechanism, native on Basic |
-| Monthly review: conversion by traffic source, the Search Console generative AI report, the 20-prompt AI panel, post-purchase survey answers, and Shopify AI-channel attribution | Owner + Claude analysis | Shows which device niches and channels are working |
-| Check the live `/robots.txt`, `/agents.md` and `/llms.txt` after every theme or app change. Lightly edit `agents.md` with accurate policies | Developer | Keeps search crawlers allowed and agent facts correct |
+| Apply the design guide to Horizon: palette and type tokens, the logo lockup, and image specifications | Developer + designer | One consistent identity on the site, the feeds and the profiles |
+| Duplicate Horizon. Build custom sections for the configurator and the device finder (category › brand › model, type-ahead on model numbers, remembered device). Add filters through Search & Discovery | Developer | Device-first flow on a maintained base |
+| Migrate designs from line-item properties to a Design option (Design × Coverage × Finish). Keep the design metaobject as the data source | Bulk data + Developer | Puts designs into feeds, schema and analytics |
+| Generate an on-device render for every device and design. Shoot real installed photos, matte/gloss macros and edge close-ups. Upload swatch images | Developer (programmatic) + Owner/photographer | In-scale, texture-true images. Correct `og:image` and feed images |
+| Write all 97 device fact sheets from metafields. Rename collection handles with 301 redirects. Write SEO titles of 60 characters or fewer | Claude drafts, Owner verifies; Bulk data | Unique, accurate content for Google, feeds and assistants |
+| Build all page types: class and family collections, design pages and a Series 01 hub, Sets, fit guide, About/studio, Delivery & returns, FAQ, Contact, Request a device, gift card, guides blog and article templates | Developer + Owner copy | The target architecture |
+| Product page: gallery, delivery-date line, reprint guarantee, express buttons, model confirmation, accordions, same-brand device switcher, breadcrumbs. Cart: progress bar and cross-sell. Use standard interface words | Developer | Proof at the point of decision |
+| Structured data: Organization (returns and shipping service), Product/ProductGroup, BreadcrumbList, consistent `og:image` and `twitter:image`. Validate with the Rich Results Test | Developer | Merchant-listing eligibility and clean machine-readable facts |
+| Performance budget: no inline SVG on cards, two fonts at most, responsive images. Check with Lighthouse | Developer | Better LCP and INP before traffic arrives |
+| Install Judge.me (free) as the only review schema source. Set up Shopify Email flows: abandoned checkout, "confirm your model before we print", and a delayed sign-up form that complies with PECR | Owner | Lawful reviews and free recovery on Basic |
+| Pre-launch QA: test orders for each device class, link checks, mobile pass, schema and robots checks | Owner + Developer | Catches defects before customers do |
 
-### Phase 3: later, scaling what works (May 2027 onward)
+### Phase 2: launch on every free channel (late January – early February 2027)
 
 | Action | Who / tool | Why |
 |---|---|---|
-| Series 02 drop with a real close date or a true edition cap, and early access for the list | Owner | Compliant scarcity that builds on the Series framing and the resale dynamic seen with dbrand's limited editions |
-| Premium textured or soft-touch finish priced about 20% above standard | Owner | Follows the competitor premium-tier pattern |
-| Launch-day product pages for new devices (Galaxy S, Pixel, iPhone cycles) with pre-order status in Merchant Center and press pitches | Owner + Developer | Gets the URL crawled and linked before competitors |
-| Re-introduce custom upload as a separate product with an upcharge | Owner + Developer | Captures custom demand without diluting the core range |
-| Test a US market (USD pricing, US shipping) once UK operations are stable | Owner: Markets | ChatGPT and Copilot native checkout currently serve US buyers |
-| Watch Google's UK UCP rollout. Apply via the interest form when it opens | Owner | UK agentic checkout has been announced but has no date |
-| Shopping / Performance Max campaigns using the custom labels, once reviews and conversion data exist | Owner / agency | Paid spend should follow proof, not come before it |
+| Publish the new theme and remove the password. Publish all products to the Shop channel. Confirm Agentic storefronts (ChatGPT, Copilot, Google, Meta) are active and accept their terms | Owner: Themes, Sales channels | Catalog and Google both require a public store |
+| Install Google & YouTube and connect Merchant Center: `identifier_exists` = no, brand lamina, custom labels, shipping, handling and returns matching the policy. Turn on Google Customer Reviews | Owner | Free listings and the route into AI Mode and Gemini |
+| Verify Search Console and Bing, submit the sitemap. Set up GA4 with an AI-assistants channel group. Add the post-purchase survey | Owner | Measurement from the first day |
+| Edit and publish the knowledge-base facts. Lightly edit `agents.md`. Confirm the live `/robots.txt` allows search bots | Owner + Developer | Accurate facts for AI channels |
+| Warm launch to the email list, plus friends and family making genuine paid orders | Owner | First reviews and the "genuine sales" history Catalog requires |
+
+### Phase 3: first 90 days, earning discovery (February – April 2027)
+
+| Action | Who / tool | Why |
+|---|---|---|
+| Publish the guides hub in priority order: install guides with video, removal, skin vs case, UK dbrand alternatives, "which model do I have?", a materials glossary, and the design stories | Owner + Claude drafts | Captures visible demand and gives others something to cite |
+| Post install shorts for each family on YouTube, TikTok and Reels, with the model in the title, and embed them on product pages | Owner | YouTube leads citations in Google's AI answers |
+| Take part openly as the maker on Reddit and in device communities. Seed creators with "#gifted" disclosure | Owner | Reddit mentions correlate most strongly with AI visibility |
+| Pitch niche roundups (Kindle, Kobo, Steam Deck, Fujifilm, DJI) and design press, with samples | Owner | Web and news mentions in the places where competition is thinnest |
+| Collect reviews on an independent platform alongside on-site reviews | Owner | ChatGPT summarises public reviews |
+| Launch Sets through Shopify Bundles or automatic discounts | Owner | Raises order value natively on Basic |
+| Monthly review: conversion by traffic source, the Search Console generative AI report, the 20-prompt AI panel, survey answers, AI-channel attribution. Re-check prices once sales data exists | Owner + Claude analysis | Shows which devices and channels are working |
+
+### Phase 4: later, scaling what works (May 2027 onward)
+
+| Action | Who / tool | Why |
+|---|---|---|
+| Series 02 drop with a real close date or edition cap, and early access for the email list | Owner | Scarcity that complies with the DMCC Act |
+| Premium textured or soft-touch finish at about 20% above standard | Owner | Follows the competitor premium-tier pattern |
+| Product pages live on launch day for new devices (Galaxy S, Pixel, iPhone cycles), marked pre-order in Merchant Center, with press pitches | Owner + Developer | Pages get crawled and linked before competitors |
+| Custom upload as a separate product with an upcharge | Owner + Developer | Custom demand without diluting the core range |
+| Test a US market once UK operations are stable. Apply for Google's UK agentic checkout when it opens | Owner: Markets | Native AI checkout currently serves US buyers first |
+| Shopping / Performance Max campaigns using the custom labels | Owner / agency | Paid traffic comes after proof (reviews, conversion data) exists |
 
 ## Conclusion
 
-The rebuild's central finding is that lamina's biggest growth lever right now is admin data, not design. A shop name, a domain, a product category, four honest policies and one consistent production time are, together, what stand between 97 finished product pages and Google Shopping, the Shop app, ChatGPT, Copilot and Gemini. The same work makes the store trustworthy enough to convert. In 2026, "SEO", "AI discoverability" and "conversion" draw on one asset: precise, consistent, verifiable facts about each device, each design and each promise. A device fact sheet that stops a wrong-model order is the same content that wins "[model] skin" in Google and lets an assistant answer "which skin fits my A3063?".
+The rebuild turns on a distinction between data and structure. lamina's data (device records, handles, model numbers, drawings, designs) is right and should be migrated. Its structure is wrong and should be replaced: a one-off theme, designs hidden in cart properties, and a vocabulary built for mood rather than for finding things. In 2026 the same structured device facts serve three jobs. They stop a wrong-model order, they win "[model] skin" in Google, and they let an assistant answer "which skin fits my A3063?". So the rebuild delivers conversion, SEO and AI discoverability together rather than trading one against another.
 
-The constraints mostly favour a patient, niche-first approach. In-chat checkout is not available to UK buyers. Catalog eligibility depends on real sales history. AI visibility follows off-site mentions that a new brand has to earn. So lamina should win the e-reader, camera, drone and handheld queries where dbrand is not the default answer before contesting iPhone. It should use the made-to-order window to guarantee fit rather than apologise for lead time. It should also not delay launch until UK agentic checkout arrives: the brands that gain from that rollout will be the ones already in Catalog with clean data, reviews and mentions when it does.
+The current limits favour a patient, niche-first approach. UK buyers cannot check out inside AI assistants yet, Catalog eligibility depends on real sales, and AI visibility follows mentions that have to be earned. lamina should become the obvious answer for e-readers, cameras, drones and handhelds before it competes with dbrand on iPhone. It should use the made-to-order window to guarantee fit rather than apologise for lead time. And it should launch the rebuild without waiting for UK agentic checkout: when that arrives, the stores that benefit will be the ones already in Catalog with clean data, reviews and mentions.
