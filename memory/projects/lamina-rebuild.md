@@ -30,3 +30,10 @@ Phone £14 Back / £16–18 Back + sides · E-reader ~£14–18 · Laptop £34�
 - Product page: trust panel under buy buttons, accordion (About, Fitting, Material and care, Delivery and returns).
 - Placeholders still in [brackets]: dispatch days, delivery price/threshold, delivery service, vinyl spec.
 - To do: logo image upload (owner), collection sort order (OnePlus first today), design collections, pages (About, Delivery, FAQ, Request a device), model numbers searchable (Search & Discovery), on-device renders.
+
+## Custom photo skins (theme commit efc2ff2, 2026-12-03)
+- Block `lamina-custom` on product pages (before buy buttons): upload JPG/PNG/WebP, drag/zoom/rotate on the device back outline and mask from `lamina.drawing` (back view), dpi check (warn <150, good >=250), rights tick box.
+- Adds line item properties: "Your photo" (file), "Preview" (masked PNG), "Photo rights", "_Layout" (zoom/x/y/rotate/dpi JSON). Tested end to end: files land on cdn.shopify.com uploads and show in the cart.
+- Shows when variant option "Design" = "Your photo"; products without that option show a "Use my own photo" switch (same price until the Design option and a custom price get the owner's yes).
+- Homepage section `lamina-custom-promo` (#custom), FAQ "Can I use my own photo?" and "Which photos print best?". Copy no longer says "art".
+- Owner to decide: custom price; refund wording for personalised goods; content moderation rule.

@@ -29,5 +29,6 @@ Owner of two businesses worked on from this repo: **Vector Edge** (the original 
 - Never invent business facts (address, company number, production time, reviews). Use [brackets] as placeholders.
 - No fake urgency, fake reviews or drip pricing (UK DMCC Act). Don't promote BNPL.
 - British spelling, plain words in the shop, specimen/natural-history voice in stories.
+- Never call the products "art" (owner: they're stickers). Custom photo skins are a core offer.
 - Keep the owner's personal details out of anything sent to outside services.
 - Git: work on the session branch, no pull request unless asked.
