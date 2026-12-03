@@ -1,14 +1,14 @@
 <title>CLAD Skins Brand Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: the page is a sheet of stickers on backing paper. A red hero, then sections
    on a gridded liner; key panels are kiss-cut stickers with a lifted corner. One theme on purpose. */
 :root{
   --red:#E5432A; --red-deep:#B8321A; --ink:#151513; --paper:#F3F0E8; --white:#FFFFFF;
   --liner:#DCD9D0; --cobalt:#2B4DE0; --muted:#5d5a52; --line:#cfcbc0;
-  --display:"Shrikhand","Cooper Black",Georgia,serif;
+  --display:"Knewave","Arial Black",Impact,sans-serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
@@ -30,12 +30,8 @@ section{padding-block:72px 8px}
 .head p{color:var(--muted)}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
 
-/* sticker panel: white, die-cut corner lifted */
-.stk{--c:22px;position:relative;background:linear-gradient(315deg,transparent var(--c),var(--white) var(--c));
-  border-radius:18px;padding:28px;filter:drop-shadow(1.5px 3px 0 rgba(0,0,0,.08))}
-.stk::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--c)*1.4142);height:calc(var(--c)*1.4142);
-  background:linear-gradient(315deg,transparent 50%,#cfcbc0 50%,#f7f5ef 66%,#e7e3da 100%);
-  filter:drop-shadow(-2px -1px 2px rgba(0,0,0,.18))}
+/* sticker panel: white sticker slapped over an ink one */
+.stk{position:relative;background:var(--white);border-radius:18px;padding:28px;box-shadow:7px 9px 0 var(--ink)}
 .plain{background:var(--white);border-radius:18px;padding:28px;border:1px solid var(--line)}
 
 /* pill tag */
@@ -121,8 +117,7 @@ ul{margin:0;padding-left:20px}
 .dim{width:78%;display:grid;gap:8px;justify-items:center}
 .dim .ln{width:100%;height:12px;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);position:relative}
 .dim .ln::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid var(--ink)}
-.mini{width:120px;height:72px;border-radius:16px;--c:16px;padding:0}
-.mini.stk{background:linear-gradient(315deg,transparent var(--c),var(--red) var(--c));box-shadow:none}
+.mini{width:120px;height:72px;border-radius:16px;padding:0;background:var(--red);box-shadow:7px 9px 0 var(--ink);transform:rotate(-3deg)}
 .border-demo{background:var(--white);padding:10px;border-radius:24px;filter:drop-shadow(1.5px 3px 0 rgba(0,0,0,.12))}
 .border-demo span{display:block;font:400 40px/1 var(--display);color:var(--red);padding:2px 10px}
 
@@ -191,14 +186,14 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
 <header class="hero">
   <div class="wrap">
     <div>
-      <img class="logo" src="logo/clad-skins-primary.svg" alt="CLAD Skins logo: the word clad as a white-bordered sticker with a lifted corner and a black SKINS tag">
+      <img class="logo" src="logo/clad-skins-primary.svg" alt="CLAD Skins logo: the word clad in red brush lettering on a white sticker, slapped over a black sticker, with a SKINS tag">
       <nav class="toc" aria-label="Sections">
         <a href="#name">Name</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a>
         <a href="#signatures">Signatures</a><a href="#voice">Voice</a><a href="#use">In use</a><a href="#files">Files</a>
       </nav>
     </div>
     <div>
-      <p class="lab" style="color:var(--ink)">Brand guide · v1 · December 2026</p>
+      <p class="lab" style="color:var(--ink)">Brand guide · v2 · December 2026</p>
       <h1 style="margin-top:10px">Phone, laptop and console skins, cut to fit. Or made from your own photo.</h1>
       <p class="lede">This page sets how CLAD Skins looks and sounds everywhere: the shop, packaging, social posts and the stickers themselves.</p>
       <div class="dict" id="name">
@@ -233,8 +228,8 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
 <section id="logo" aria-labelledby="h-logo">
   <div class="head">
     <p class="lab">02 · Logo</p>
-    <h2 id="h-logo">A sticker that is already peeling</h2>
-    <p>The logo is the product: the word cut out as a die-cut sticker, white border and all, with the corner of the d lifting off. The black SKINS tag is stuck on underneath, slightly askew, the way a label goes on by hand.</p>
+    <h2 id="h-logo">Two stickers, slapped on</h2>
+    <p>The logo is the product: brush lettering cut out as a white-bordered sticker, slapped on top of a black one, the way stickers pile up on a laptop lid. The SKINS tag goes on last, at a slight angle, like a label stuck on by hand.</p>
   </div>
   <div class="g3">
     <div class="tile t-paper feature">
@@ -242,12 +237,12 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
       <div class="cap"><span>Primary</span><span class="lab">Default everywhere</span></div>
     </div>
     <div class="tile t-paper">
-      <div class="art"><img src="logo/clad-icon.svg" alt="Round c icon with a peeling edge" style="max-height:120px"></div>
+      <div class="art"><img src="logo/clad-icon.svg" alt="The c as its own slapped-on sticker" style="max-height:120px"></div>
       <div class="cap"><span>Icon</span><span class="lab">App, packaging seal</span></div>
     </div>
     <div class="tile t-paper">
-      <div class="art"><img src="logo/clad-skins-stacked.svg" alt="Stacked logo"></div>
-      <div class="cap"><span>Stacked</span><span class="lab">Square spaces</span></div>
+      <div class="art"><img src="logo/clad-avatar.svg" alt="Social avatar" style="max-height:120px;border-radius:50%"></div>
+      <div class="cap"><span>Avatar</span><span class="lab">Social profiles</span></div>
     </div>
     <div class="tile t-paper">
       <div class="art"><img src="logo/clad-wordmark.svg" alt="Wordmark without tag"></div>
@@ -255,15 +250,15 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
     </div>
     <div class="tile t-paper">
       <div class="art" style="gap:18px;grid-auto-flow:column"><img src="logo/clad-favicon.svg" alt="Flat favicon" style="height:64px"><img src="logo/clad-favicon.svg" alt="" style="height:32px"><img src="logo/clad-favicon.svg" alt="" style="height:16px"></div>
-      <div class="cap"><span>Favicon</span><span class="lab">Flat, no peel, under 48&nbsp;px</span></div>
+      <div class="cap"><span>Favicon</span><span class="lab">Flat, one layer, under 48&nbsp;px</span></div>
     </div>
     <div class="tile t-ink">
-      <div class="art"><img src="logo/clad-skins-primary-reversed.svg" alt="Reversed logo with white tag"></div>
-      <div class="cap"><span>Reversed</span><span class="lab">Dark grounds</span></div>
+      <div class="art"><img src="logo/clad-skins-reversed.svg" alt="Reversed logo with a red back sticker and white tag"></div>
+      <div class="cap"><span>Reversed</span><span class="lab">Dark grounds: red back sticker</span></div>
     </div>
     <div class="tile t-red">
-      <div class="art"><img src="logo/clad-skins-primary-ink.svg" alt="Ink letters for red grounds"></div>
-      <div class="cap"><span>Ink letters</span><span class="lab">Red or busy grounds</span></div>
+      <div class="art"><img src="logo/clad-skins-primary.svg" alt="Primary logo on red"></div>
+      <div class="cap"><span>On red</span><span class="lab">Primary works as is</span></div>
     </div>
     <div class="tile t-paper">
       <div class="art"><img src="logo/clad-skins-1col-ink.svg" alt="One-colour logo"></div>
@@ -281,8 +276,8 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
       <ul>
         <li>Keep a gap the height of the <b>a</b> on all sides. Nothing else goes in it.</li>
         <li>Smallest primary logo: 120&nbsp;px wide on screen, 30&nbsp;mm in print. Below that, use the icon.</li>
-        <li>Below 48&nbsp;px the peel turns to mush, so use the flat favicon disc.</li>
-        <li>The peel is always on the d, bottom right. It is drawn into the file; never add a second one.</li>
+        <li>Below 48&nbsp;px the two layers blur together, so use the flat favicon.</li>
+        <li>The black sticker always sits behind, down and to the right. Never swap the layers or move it to another side.</li>
       </ul>
     </div>
   </div>
@@ -292,7 +287,7 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
     <div class="dont"><div class="art"><img src="logo/clad-skins-primary.svg" alt="" style="transform:scaleX(1.5)"></div><p>Stretch or squash it.</p></div>
     <div class="dont"><div class="art"><img src="logo/clad-skins-primary.svg" alt="" style="filter:hue-rotate(150deg)"></div><p>Recolour it outside the palette.</p></div>
     <div class="dont"><div class="art" style="background:#c9b8ff"><img src="logo/clad-skins-1col-red.svg" alt=""></div><p>Drop the white border on a busy or clashing ground.</p></div>
-    <div class="dont"><div class="art"><img src="logo/clad-skins-primary.svg" alt="" style="transform:rotate(14deg) scaleX(-1)"></div><p>Flip it, or tilt it beyond the built-in −5°.</p></div>
+    <div class="dont"><div class="art"><img src="logo/clad-skins-primary.svg" alt="" style="transform:rotate(14deg) scaleX(-1)"></div><p>Flip it, or tilt it further. The brush lettering already leans.</p></div>
   </div>
 </section>
 
@@ -341,8 +336,8 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
     <p>All three are free under the SIL Open Font License, so they can go on the site, in print and on packaging without a licence fee.</p>
   </div>
   <div class="plain spec">
-    <div class="row"><div><p class="lab">Display</p><p style="font-weight:600;margin-top:4px">Shrikhand</p></div>
-      <div><p class="big">get clad.</p><p style="margin-top:10px;color:var(--muted);font-size:15px">Logo and one headline per screen. Lowercase, short (three words or fewer), never for body or buttons.</p></div></div>
+    <div class="row"><div><p class="lab">Display</p><p style="font-weight:600;margin-top:4px">Knewave</p></div>
+      <div><p class="big">get clad.</p><p style="margin-top:10px;color:var(--muted);font-size:15px">Brush lettering. Logo and one short headline per screen: lowercase, three words or fewer, never for body, prices or buttons.</p></div></div>
     <div class="row"><div><p class="lab">Headings and body</p><p style="font-weight:600;margin-top:4px">IBM Plex Sans</p></div>
       <div><p class="sub">Matte or gloss, back or back and sides.</p><p class="body" style="margin-top:10px">Bold 700 for headings, Regular 400 for reading, Medium 500 for prices and buttons. Body text at 16–18&nbsp;px with roughly 60–70 characters a line.</p></div></div>
     <div class="row"><div><p class="lab">Labels</p><p style="font-weight:600;margin-top:4px">IBM Plex Mono</p></div>
@@ -358,7 +353,7 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
   </div>
   <div class="g4">
     <div class="sig"><div class="art"><div class="border-demo"><span>clad</span></div></div><h3>White die-cut border</h3><p>Anything that is “ours” sits on a white border, like a sticker.</p></div>
-    <div class="sig"><div class="art"><div class="mini stk"></div></div><h3>Peel corner</h3><p>One lifted corner per screen, bottom right, on the most important card.</p></div>
+    <div class="sig"><div class="art"><div class="mini stk"></div></div><h3>Slap stack</h3><p>A hard black offset behind the key card or image, like a second sticker underneath. One or two per screen.</p></div>
     <div class="sig"><div class="art" style="gap:10px;align-content:center"><span class="pill">Skins</span><span class="pill red">New</span><span class="pill out">Back + sides</span></div><h3>Pill tag</h3><p>Mono capitals in a pill. Ink by default, deep red for new, outline for options.</p></div>
     <div class="sig"><div class="art"><div class="dim"><div class="ln"></div><span class="lab" style="color:var(--ink)">71.6 mm · iPhone 15</span></div></div><h3>Dimension rule</h3><p>Real device sizes from the maker’s spec sheet, to show the cut is exact.</p></div>
   </div>
@@ -426,12 +421,10 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
     <thead><tr><th>File</th><th>Use</th><th>PNG</th></tr></thead>
     <tbody>
       <tr><td><code>logo/clad-skins-primary.svg</code></td><td>Default logo, light grounds</td><td>1200&nbsp;px, transparent</td></tr>
-      <tr><td><code>logo/clad-skins-stacked.svg</code></td><td>Square spaces, packaging fronts</td><td>1200&nbsp;px</td></tr>
-      <tr><td><code>logo/clad-wordmark.svg</code></td><td>Logo without the tag</td><td>1200&nbsp;px</td></tr>
-      <tr><td><code>logo/clad-skins-primary-reversed.svg</code></td><td>Dark grounds (white tag)</td><td>1200&nbsp;px</td></tr>
-      <tr><td><code>logo/clad-skins-primary-ink.svg</code></td><td>Red or photo grounds</td><td>1200&nbsp;px</td></tr>
+            <tr><td><code>logo/clad-wordmark.svg</code></td><td>Logo without the tag</td><td>1200&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-skins-reversed.svg</code></td><td>Dark grounds (red back sticker, white tag)</td><td>1200&nbsp;px</td></tr>
       <tr><td><code>logo/clad-skins-1col-{ink,white,red}.svg</code></td><td>Vinyl cutting, stamps, engraving, one-colour print</td><td>1200&nbsp;px</td></tr>
-      <tr><td><code>logo/clad-icon.svg</code>, <code>clad-icon-ink.svg</code></td><td>Round icon with peel</td><td>512&nbsp;px</td></tr>
+      <tr><td><code>logo/clad-icon.svg</code></td><td>The c as a slap stack: app icon, packaging seal</td><td>512&nbsp;px</td></tr>
       <tr><td><code>logo/clad-favicon.svg</code></td><td>Browser tab, home screen</td><td>32, 180, 512&nbsp;px</td></tr>
       <tr><td><code>logo/clad-avatar.svg</code></td><td>Instagram, TikTok, YouTube profile picture</td><td>1080&nbsp;px</td></tr>
     </tbody>
@@ -448,10 +441,10 @@ footer{padding-block:64px 80px;color:var(--muted);font-size:14px}
     </div>
     <div class="plain">
       <h3 style="margin-bottom:10px">Retired from the old “lamina” look</h3>
-      <p style="color:var(--muted)">Hexagon cells, specimen tags, crop marks and the serif headings belonged to the earlier natural-history idea. Drop them as each page is rebuilt. Series numbering (Series 01, SP-01…) can stay; it suits drops.</p>
+      <p style="color:var(--muted)">Hexagon cells, specimen tags, crop marks and the serif headings belonged to the earlier natural-history idea. Drop them as each page is rebuilt. Series numbering (Series 01, SP-01…) can stay; it suits drops. The first CLAD logo (peeling corner, Shrikhand) is kept in <code>archive/peel-v1/</code>.</p>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="wrap">CLAD Skins brand guide, version 1. Fonts: Shrikhand, IBM Plex Sans and IBM Plex Mono, all SIL Open Font License.</footer>
+<footer class="wrap">CLAD Skins brand guide, version 2. Fonts: Knewave, IBM Plex Sans and IBM Plex Mono, all SIL Open Font License.</footer>
