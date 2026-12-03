@@ -1,0 +1,24 @@
+# lamina rebuild
+
+**Status (2026-12-03):** research, plan, blueprint and design system done; theme build on Horizon started.
+
+## Store facts
+- Shopify store `vtr6n0-jy.myshopify.com`, UK, GBP. 97 products, one per device; options Coverage (Back, Back + sides) and Finish (Matte, Gloss). Design is NOT yet a variant option.
+- Product images: blueprint line drawings with dimensions, one design per product, alt text "… SP-0X Name specimen".
+- Live theme: "lamina 1.0 (review)" `gid://shopify/OnlineStoreTheme/207674245461`. Horizon `207667691861` (rebuild base). Savor `207671984469`.
+- Done: Shopify product categories set on all 97 products.
+- Store is public (no password page) with placeholder content.
+
+## Decisions waiting on the owner
+- Design direction (1 Lab specimen, 2 Print room, 3 Bold drops); the design system follows the brand brief.
+- Keep the name "lamina skins" or rename.
+- Yes/no: Design as a variant on all 97 products; new price ladder; new delivery rates (£2.95 under £30, free from £30, Tracked 24 upgrade); password page until launch.
+- Facts needed: production time, business address, company name and number, support email, cut-template licence. Owner-only setup: domain, Merchant Center, payments, Judge.me, legal check.
+
+## Price ladder (proposed)
+Phone £14 Back / £16–18 Back + sides · E-reader ~£14–18 · Laptop £34–39 (£44 full set) · Console/handheld £34–39 (£49 with controllers) · Tablet, watch: hold · Sets 2 for 15% off, 3 for 25% off · Gift cards.
+
+## Files
+- Plan: `reports/Lamina store rebuild plan.md`; research notes: `research_notes/Lamina store rebuild plan/`
+- Blueprint: `reports/lamina-rebuild-blueprint.html` → https://claude.ai/artifact/BcLvxzsoxyoVeSk9LmxuPk
+- Design system: `reports/lamina-design-system/` → https://claude.ai/artifact/8pEmT7XRLZQys6hmuvBMDj
