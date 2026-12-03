@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+/* lamina skins — reference styles for the Horizon rebuild. Class prefix lm-. Built only on tokens.css variables. */
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.lm-pad { padding: var(--space-4); }
+.lm-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.lm-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.lm-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+.lm-muted { color: var(--ink-muted); }
+.lm-spec { font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: .01em; color: var(--ink-muted); }
+.lm-label { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.lm-price { font-size: 18px; line-height: 24px; font-weight: 600; }
+:where(.lm-btn, .lm-opt, .lm-swatch, .lm-finder input, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Button */
+.lm-btn { font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; height: 44px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-2); transition: background-color .15s ease-out, border-color .15s ease-out; }
+.lm-btn:hover { border-color: var(--ink-muted); }
+.lm-btn-primary { background: var(--moss); border-color: var(--moss); color: var(--on-moss); }
+.lm-btn-primary:hover { border-color: var(--moss); filter: brightness(1.08); }
+.lm-btn-block { width: 100%; justify-content: center; }
+.lm-btn-link { background: none; border: 0; padding: 0; height: auto; color: var(--link); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.lm-btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Chip / badge */
+.lm-chip { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 12px; line-height: 16px; font-weight: 600; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--bone); color: var(--ink); }
+.lm-chip-series { background: var(--spark); color: #151513; letter-spacing: .08em; text-transform: uppercase; }
+.lm-chip-moss { background: var(--moss-soft); color: var(--moss); }
+.lm-chip-warn { background: var(--warn-soft); color: var(--warn); }
+.lm-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--spark); display: inline-block; }
+
+/* Device finder */
+.lm-finder { position: relative; max-width: 480px; }
+.lm-finder input { font: inherit; width: 100%; box-sizing: border-box; height: 52px; padding: 0 var(--space-5) 0 48px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); }
+.lm-finder input::placeholder { color: var(--ink-muted); }
+.lm-finder svg { position: absolute; left: 18px; top: 16px; width: 20px; height: 20px; stroke: var(--ink-muted); fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.lm-finder-results { margin-top: var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); padding: var(--space-2); }
+.lm-finder-group { padding: var(--space-2) var(--space-3) var(--space-1); }
+.lm-finder-item { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); color: var(--ink); text-decoration: none; font-size: 15px; }
+.lm-finder-item[aria-selected="true"] { background: var(--moss-soft); }
+
+/* Product card */
+.lm-card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; width: 220px; }
+.lm-card-media { background: var(--bone); aspect-ratio: 1; display: grid; place-items: center; }
+.lm-card-body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); }
+.lm-card-title { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.lm-card-dots { display: flex; gap: var(--space-1); margin-top: var(--space-1); }
+.lm-card-dots i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); display: block; }
+
+/* Design swatch */
+.lm-swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.lm-swatch { width: 48px; height: 48px; padding: 0; border-radius: var(--radius-md); border: 1px solid var(--line); cursor: pointer; position: relative; background-size: cover; }
+.lm-swatch[aria-checked="true"] { outline: 2px solid var(--moss); outline-offset: 2px; }
+.lm-swatch[aria-checked="true"]::after { content: ""; position: absolute; right: -6px; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: var(--moss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+
+/* Option picker */
+.lm-optgroup { border: 0; margin: 0; padding: 0; }
+.lm-optgroup legend { font-size: 14px; line-height: 22px; font-weight: 600; margin-bottom: var(--space-2); padding: 0; }
+.lm-optgroup legend span { font-weight: 400; color: var(--ink-muted); }
+.lm-opts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.lm-opt { font: inherit; text-align: left; padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.lm-opt b { font-size: 15px; line-height: 20px; font-weight: 600; display: flex; justify-content: space-between; }
+.lm-opt small { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.lm-opt[aria-checked="true"] { border: 2px solid var(--moss); background: var(--moss-soft); padding: calc(var(--space-3) - 1px); }
+
+/* Delivery line */
+.lm-delivery { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 14px; line-height: 22px; }
+.lm-delivery svg, .lm-guarantee svg { flex: none; width: 24px; height: 24px; stroke: var(--ink); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lm-progress { height: 6px; border-radius: var(--radius-pill); background: var(--bone); overflow: hidden; }
+.lm-progress i { display: block; height: 100%; background: var(--moss); border-radius: var(--radius-pill); }
+
+/* Guarantee */
+.lm-guarantee { display: flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--moss-soft); color: var(--ink); font-size: 14px; line-height: 22px; }
+.lm-guarantee strong { display: block; font-size: 15px; color: var(--moss); }
+.lm-guarantee svg { stroke: var(--moss); }
+
+/* Model check */
+.lm-check { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--warn-soft); color: var(--ink); font-size: 14px; line-height: 22px; border-left: 3px solid var(--warn); }
+.lm-check strong { color: var(--warn); }
+
+/* Fit diagram */
+.lm-fit { background: var(--blueprint-soft); border-radius: var(--radius-lg); padding: var(--space-4); }
+.lm-fit .outline { fill: none; stroke: var(--blueprint); stroke-width: 1.5; }
+.lm-fit .cut { fill: none; stroke: var(--cut); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.lm-fit .dim { stroke: var(--blueprint); stroke-width: 1; }
+.lm-fit .grid { stroke: var(--blueprint); stroke-opacity: .12; stroke-width: 1; }
+.lm-fit text { fill: var(--blueprint); font-family: var(--font-sans); font-size: 12px; font-weight: 500; }
+.lm-fit .cut-label { fill: var(--cut); }
+
+/* Sticky add-to-cart bar */
+.lm-sticky { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--surface-raised); border-top: 1px solid var(--line); box-shadow: var(--shadow-float); }
+
+@media (prefers-reduced-motion: reduce) { .lm-btn { transition: none; } }

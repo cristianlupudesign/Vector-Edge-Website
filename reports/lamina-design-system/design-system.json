@@ -1,0 +1,54 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-03T08:16:29Z"
+ },
+ "title": "lamina skins",
+ "namespace": "Lamina",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "lamina-mark.svg"
+   ],
+   "files": {
+    "lamina-mark.svg": {
+     "name": "lamina-mark.svg",
+     "blob": "a8f4ee3fda56a3bda9ddf39b27b8dba8",
+     "size": 358,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": [
+   "project/sections/01-voice.md",
+   "project/sections/02-photography.md",
+   "project/sections/03-pages.md",
+   "project/sections/04-offer.md",
+   "project/sections/05-conversion.md",
+   "project/sections/06-seo.md",
+   "project/sections/07-ai.md",
+   "project/sections/08-content.md",
+   "project/sections/09-packaging.md",
+   "project/sections/10-roadmap.md"
+  ]
+ },
+ "lastChange": {
+  "by": "Claude",
+  "via": "Claude Code",
+  "at": "2026-12-03T08:16:29Z",
+  "note": "Brand book, tokens, ten strategy sections, nine reference components and the cover"
+ }
+}

@@ -1,0 +1,78 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lamina skins</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:320px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:320px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:320px; }
+  .moss { fill:var(--moss); }
+  .bone { fill:var(--bone); }
+  .ink { fill:var(--ink); }
+  .spark { fill:var(--spark); }
+  .blueprint { fill:var(--blueprint); }
+  .blk { rx:var(--radius-lg); }
+  .strip { rx:var(--radius-sm); }
+  .cell.cut-out { fill:var(--bone); }
+  .cell.moss-cell { fill:var(--moss); }
+  .words { position:absolute; left:var(--space-6); right:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:112px; line-height:.95; font-weight:600; letter-spacing:-.02em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 320" width="480" height="320">
+<!--
+  blocks      moss 144x272 slab bled off the top (the mark's moss form, largest) with a spark disc r=12 set in it like the mark's teal dot · bone 120x144 tint · ink 176x216 bleeding off the right edge · blueprint 120x8 strip once (fit diagrams only) — about 35% of 960x320
+  arrangement one tall moss slab with satellites, bottoms on one line at y=256 (space-8 above the edge less space-6 gutter), space-4 gutters between blocks
+  pattern     hexagon cells, from the mark ("a hexagon: a cell, a plate"): a honeycomb at a space-6 pitch cut out of the ink block in bone, thinning upward, and seven moss cells drifting up over the bone tint
+  scales      sides in space-2 multiples; gutters space-4; pitch space-6; corners radius-lg on blocks, radius-sm on the strip; spark r = space-3
+-->
+<rect class="moss blk" x="24" y="-16" width="144" height="272" rx="14"/>
+<circle class="spark" cx="128" cy="64" r="12"/>
+<rect class="bone blk" x="184" y="112" width="120" height="144" rx="14"/>
+<rect class="ink blk" x="320" y="40" width="176" height="216" rx="14"/>
+<rect class="blueprint strip" x="184" y="272" width="120" height="8" rx="4"/>
+<polygon class="cell cut-out" points="348.7,233.0 340.0,238.0 331.3,233.0 331.3,223.0 340.0,218.0 348.7,223.0"/>
+<polygon class="cell cut-out" points="372.7,233.0 364.0,238.0 355.3,233.0 355.3,223.0 364.0,218.0 372.7,223.0"/>
+<polygon class="cell cut-out" points="396.7,233.0 388.0,238.0 379.3,233.0 379.3,223.0 388.0,218.0 396.7,223.0"/>
+<polygon class="cell cut-out" points="420.7,233.0 412.0,238.0 403.3,233.0 403.3,223.0 412.0,218.0 420.7,223.0"/>
+<polygon class="cell cut-out" points="444.7,233.0 436.0,238.0 427.3,233.0 427.3,223.0 436.0,218.0 444.7,223.0"/>
+<polygon class="cell cut-out" points="468.7,233.0 460.0,238.0 451.3,233.0 451.3,223.0 460.0,218.0 468.7,223.0"/>
+<polygon class="cell cut-out" points="360.7,213.0 352.0,218.0 343.3,213.0 343.3,203.0 352.0,198.0 360.7,203.0"/>
+<polygon class="cell cut-out" points="384.7,213.0 376.0,218.0 367.3,213.0 367.3,203.0 376.0,198.0 384.7,203.0"/>
+<polygon class="cell cut-out" points="408.7,213.0 400.0,218.0 391.3,213.0 391.3,203.0 400.0,198.0 408.7,203.0"/>
+<polygon class="cell cut-out" points="432.7,213.0 424.0,218.0 415.3,213.0 415.3,203.0 424.0,198.0 432.7,203.0"/>
+<polygon class="cell cut-out" points="456.7,213.0 448.0,218.0 439.3,213.0 439.3,203.0 448.0,198.0 456.7,203.0"/>
+<polygon class="cell cut-out" points="372.7,193.0 364.0,198.0 355.3,193.0 355.3,183.0 364.0,178.0 372.7,183.0"/>
+<polygon class="cell cut-out" points="396.7,193.0 388.0,198.0 379.3,193.0 379.3,183.0 388.0,178.0 396.7,183.0"/>
+<polygon class="cell cut-out" points="420.7,193.0 412.0,198.0 403.3,193.0 403.3,183.0 412.0,178.0 420.7,183.0"/>
+<polygon class="cell cut-out" points="444.7,193.0 436.0,198.0 427.3,193.0 427.3,183.0 436.0,178.0 444.7,183.0"/>
+<polygon class="cell cut-out" points="384.7,173.0 376.0,178.0 367.3,173.0 367.3,163.0 376.0,158.0 384.7,163.0"/>
+<polygon class="cell cut-out" points="408.7,173.0 400.0,178.0 391.3,173.0 391.3,163.0 400.0,158.0 408.7,163.0"/>
+<polygon class="cell cut-out" points="432.7,173.0 424.0,178.0 415.3,173.0 415.3,163.0 424.0,158.0 432.7,163.0"/>
+<polygon class="cell cut-out" points="396.7,153.0 388.0,158.0 379.3,153.0 379.3,143.0 388.0,138.0 396.7,143.0"/>
+<polygon class="cell cut-out" points="420.7,153.0 412.0,158.0 403.3,153.0 403.3,143.0 412.0,138.0 420.7,143.0"/>
+<polygon class="cell cut-out" points="408.7,133.0 400.0,138.0 391.3,133.0 391.3,123.0 400.0,118.0 408.7,123.0"/>
+<polygon class="cell moss-cell" points="216.7,233.0 208.0,238.0 199.3,233.0 199.3,223.0 208.0,218.0 216.7,223.0"/>
+<polygon class="cell moss-cell" points="240.7,233.0 232.0,238.0 223.3,233.0 223.3,223.0 232.0,218.0 240.7,223.0"/>
+<polygon class="cell moss-cell" points="228.7,213.0 220.0,218.0 211.3,213.0 211.3,203.0 220.0,198.0 228.7,203.0"/>
+<polygon class="cell moss-cell" points="264.7,233.0 256.0,238.0 247.3,233.0 247.3,223.0 256.0,218.0 264.7,223.0"/>
+<polygon class="cell moss-cell" points="252.7,213.0 244.0,218.0 235.3,213.0 235.3,203.0 244.0,198.0 252.7,203.0"/>
+<polygon class="cell moss-cell" points="240.7,193.0 232.0,198.0 223.3,193.0 223.3,183.0 232.0,178.0 240.7,183.0"/>
+<polygon class="cell moss-cell" points="276.7,193.0 268.0,198.0 259.3,193.0 259.3,183.0 268.0,178.0 276.7,183.0"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">lamina<br>skins</h1>
+<p class="tag">Original-art device skins, printed to order in West London.</p>
+</div>
+</div>
+</body>
+</html>
