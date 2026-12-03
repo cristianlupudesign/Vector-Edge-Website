@@ -1,6 +1,6 @@
 # lamina rebuild
 
-**Status (2026-12-03):** research, plan, blueprint and design system done; theme build on Horizon started.
+**Status (2026-12-03):** research, plan, blueprint and design system done. Horizon theme `207667691861` built and committed (unpublished), commit 5c8d2c0.
 
 ## Store facts
 - Shopify store `vtr6n0-jy.myshopify.com`, UK, GBP. 97 products, one per device; options Coverage (Back, Back + sides) and Finish (Matte, Gloss). Design is NOT yet a variant option.
@@ -22,3 +22,11 @@ Phone £14 Back / £16–18 Back + sides · E-reader ~£14–18 · Laptop £34�
 - Plan: `reports/Lamina store rebuild plan.md`; research notes: `research_notes/Lamina store rebuild plan/`
 - Blueprint: `reports/lamina-rebuild-blueprint.html` → https://claude.ai/artifact/BcLvxzsoxyoVeSk9LmxuPk
 - Design system: `reports/lamina-design-system/` → https://claude.ai/artifact/8pEmT7XRLZQys6hmuvBMDj
+
+## Theme build (Horizon 207667691861, unpublished)
+- Global: palette surface/ink/moss, Fraunces + IBM Plex Sans + IBM Plex Mono, 8px buttons, 14px cards. DESIGN.md in theme root.
+- New files: assets/lamina.css + 6 design SVGs + favicon; sections lamina-hero (device finder), lamina-facts, lamina-specimens, lamina-steps, lamina-faq (FAQPage JSON-LD), lamina-band (cut line, footer group); block lamina-trust (model check from lamina.model_numbers/device_class metafields); snippets lamina-logo, lamina-icon, lamina-schema (Organization, WebSite SearchAction, BreadcrumbList).
+- Header: announcement bar on ink, menu = lamina-classes, live-text lockup while no logo image. Footer: menus footer-hosts + footer-help (created), sign-up copy, no "Powered by Shopify".
+- Product page: trust panel under buy buttons, accordion (About, Fitting, Material and care, Delivery and returns).
+- Placeholders still in [brackets]: dispatch days, delivery price/threshold, delivery service, vinyl spec.
+- To do: logo image upload (owner), collection sort order (OnePlus first today), design collections, pages (About, Delivery, FAQ, Request a device), model numbers searchable (Search & Discovery), on-device renders.
