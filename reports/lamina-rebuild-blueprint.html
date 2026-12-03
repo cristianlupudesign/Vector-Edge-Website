@@ -1,0 +1,665 @@
+<title>lamina rebuild blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single technical-drawing column; each section is a labelled "sheet" with a cut-line rule, diagrams drawn on one grid. */
+:root {
+  --bg: #F2F3F0;          /* cool bone */
+  --panel: #FFFFFF;
+  --ink: #1B2220;         /* graphite */
+  --muted: #5B6662;
+  --rule: #D5D9D4;
+  --accent: #0E6B57;      /* action green */
+  --accent-soft: #DCEDE7;
+  --blue: #2B57C9;        /* fit-diagram blue */
+  --blue-soft: #E2E9FA;
+  --cut: #C92C79;         /* CutContour magenta */
+  --cut-soft: #F8E1EC;
+  --warn: #9A5B00;
+  --warn-soft: #FBEBD3;
+  --ok: #1F7A3F;
+  --ok-soft: #DDF1E3;
+  --bad: #A3302A;
+  --bad-soft: #F8E0DE;
+  --f-display: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --f-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141917; --panel: #1C2320; --ink: #E7ECE9; --muted: #9AA6A1; --rule: #2F3935;
+    --accent: #4CC3A2; --accent-soft: #173A31; --blue: #8CA9FF; --blue-soft: #1E2A4A;
+    --cut: #F07AB4; --cut-soft: #42192D; --warn: #F0B357; --warn-soft: #3D2C12;
+    --ok: #6FD392; --ok-soft: #173A24; --bad: #F28B83; --bad-soft: #43201D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141917; --panel: #1C2320; --ink: #E7ECE9; --muted: #9AA6A1; --rule: #2F3935;
+  --accent: #4CC3A2; --accent-soft: #173A31; --blue: #8CA9FF; --blue-soft: #1E2A4A;
+  --cut: #F07AB4; --cut-soft: #42192D; --warn: #F0B357; --warn-soft: #3D2C12;
+  --ok: #6FD392; --ok-soft: #173A24; --bad: #F28B83; --bad-soft: #43201D;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.12; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; max-width: 62ch; color: var(--ink); }
+.small { font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); }
+
+/* Header */
+header.top { padding-block: 48px 32px; display: grid; gap: 20px; border-bottom: 2px dashed var(--cut); }
+header.top .kicker { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.status-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 0.86rem; font-weight: 500; border: 1px solid var(--rule); background: var(--panel); }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.blue { background: var(--blue); } .dot.cut { background: var(--cut); }
+
+/* Nav */
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 8px; padding-block: 18px; }
+nav.toc a { font-size: 0.84rem; text-decoration: none; color: var(--ink); padding: 4px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+/* Sections */
+section.sheet { padding-block: 44px; border-bottom: 1px solid var(--rule); display: grid; gap: 22px; scroll-margin-top: 12px; }
+.sheet-head { display: grid; gap: 8px; }
+.sheet-head p { max-width: 66ch; color: var(--muted); }
+
+/* Generic tables */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* Chips */
+.chip { display: inline-block; font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+.chip.done { background: var(--ok-soft); color: var(--ok); }
+.chip.ready { background: var(--accent-soft); color: var(--accent); }
+.chip.ask { background: var(--warn-soft); color: var(--warn); }
+.chip.you { background: var(--blue-soft); color: var(--blue); }
+.chip.cut { background: var(--cut-soft); color: var(--cut); }
+
+/* Done block */
+.done-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.cat { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; }
+.cat b { font-weight: 600; font-size: 0.95rem; }
+.cat .n { font-family: var(--f-mono); font-size: 1.3rem; font-weight: 500; color: var(--accent); grid-row: span 2; align-self: center; }
+.cat span.small { grid-column: 1; }
+
+/* Before/after */
+.ba { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.ba-row { display: grid; grid-template-columns: 170px 1fr 1fr; border-top: 1px solid var(--rule); }
+.ba-row:first-child { border-top: 0; }
+.ba-row > div { padding: 12px 14px; min-width: 0; }
+.ba-row .what { font-weight: 600; font-size: 0.92rem; }
+.ba-row .before { color: var(--muted); border-left: 1px solid var(--rule); font-size: 0.92rem; }
+.ba-row .before::before { content: "Today"; display: block; font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--bad); margin-bottom: 2px; }
+.ba-row .after { border-left: 1px solid var(--rule); font-size: 0.92rem; background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.ba-row .after::before { content: "After rebuild"; display: block; font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.ba-head { display: grid; grid-template-columns: 170px 1fr 1fr; background: var(--bg); }
+.ba-head > div { padding: 8px 14px; }
+
+/* Product model */
+.model { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.device-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+.phone-draw { aspect-ratio: 9 / 16; max-width: 150px; width: 100%; margin: 0 auto; border: 2px solid var(--blue); border-radius: 22px; position: relative; background: repeating-linear-gradient(0deg, transparent 0 11px, var(--blue-soft) 11px 12px), repeating-linear-gradient(90deg, transparent 0 11px, var(--blue-soft) 11px 12px); }
+.phone-draw::before { content: ""; position: absolute; top: 10px; left: 10px; width: 42%; aspect-ratio: 1; border: 2px solid var(--blue); border-radius: 16px; }
+.phone-draw::after { content: ""; position: absolute; inset: -7px; border: 1.5px dashed var(--cut); border-radius: 28px; }
+.dim { display: flex; justify-content: space-between; }
+.options { display: grid; gap: 16px; }
+.opt { display: grid; gap: 8px; }
+.opt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.sw { display: grid; gap: 4px; text-align: center; font-size: 0.78rem; }
+.sw i { display: block; aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--rule); }
+.sw-chitin { background: linear-gradient(135deg, #0f3b33 0 25%, #1e5d4f 25% 50%, #0f3b33 50% 75%, #1e5d4f 75%) 0 0 / 14px 14px; }
+.sw-lichen { background: radial-gradient(circle at 30% 35%, #9bbf6a 0 16%, transparent 17%), radial-gradient(circle at 70% 65%, #c6d79a 0 12%, transparent 13%), radial-gradient(circle at 65% 25%, #7fa65a 0 9%, transparent 10%), #e9ecdf; }
+.sw-cell { background: radial-gradient(circle, #e9eef2 0 38%, #7d93a6 40% 46%, transparent 48%) 0 0 / 12px 12px, #b8c6d1; }
+.sw-milled { background: repeating-linear-gradient(90deg, #9aa1a6 0 2px, #c9ced1 2px 4px, #b1b7bb 4px 5px); }
+.sw-coral { background: radial-gradient(circle at 20% 80%, #f08a6b 0 22%, transparent 23%), radial-gradient(circle at 75% 30%, #f5b29a 0 20%, transparent 21%), radial-gradient(circle at 60% 85%, #e2604a 0 12%, transparent 13%), #fbe3d8; }
+.sw-biolume { background: radial-gradient(circle at 30% 30%, #5ef1d0 0 10%, transparent 30%), radial-gradient(circle at 70% 70%, #3fb7ff 0 8%, transparent 28%), #07141c; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg span { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; background: var(--panel); font-size: 0.9rem; }
+.seg span b { font-family: var(--f-mono); font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 0.8rem; }
+.math { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 1.05rem; background: var(--blue-soft); color: var(--blue); padding: 12px 16px; border-radius: 8px; }
+.math strong { font-size: 1.4rem; }
+
+/* Wireframe */
+.wire { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; }
+.wf { border: 1.5px dashed var(--rule); border-radius: 8px; padding: 10px 12px; position: relative; font-size: 0.86rem; display: grid; gap: 4px; }
+.wf .tag { position: absolute; top: -10px; right: 10px; background: var(--cut); color: #fff; font-family: var(--f-mono); font-size: 0.68rem; border-radius: 10px; min-width: 20px; height: 20px; display: grid; place-items: center; padding: 0 6px; }
+.wf.img { min-height: 220px; background: repeating-linear-gradient(45deg, transparent 0 10px, var(--bg) 10px 11px); display: grid; align-content: end; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.thumbs i { aspect-ratio: 1; border: 1.5px dashed var(--rule); border-radius: 6px; }
+.wcol { display: grid; gap: 14px; align-content: start; }
+.wf.buy { background: var(--accent-soft); border-color: var(--accent); }
+.btnmock { background: var(--accent); color: var(--panel); border-radius: 6px; padding: 8px; text-align: center; font-weight: 600; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 22px; counter-reset: none; }
+.legend div { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 0.9rem; }
+.legend .n { background: var(--cut); color: #fff; font-family: var(--f-mono); font-size: 0.7rem; border-radius: 10px; height: 20px; display: grid; place-items: center; }
+
+/* Site map */
+.tree { display: grid; gap: 14px; }
+.tier { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: start; }
+.tier-name { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+.nodes { display: flex; flex-wrap: wrap; gap: 8px; }
+.node { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px; font-size: 0.86rem; }
+.node code { font-family: var(--f-mono); font-size: 0.76rem; color: var(--muted); display: block; }
+.node.hub { border-color: var(--accent); background: var(--accent-soft); }
+.node.big { border-color: var(--blue); background: var(--blue-soft); }
+.node.new { border-style: dashed; }
+
+/* Price ladder */
+.ladder { display: grid; gap: 4px; }
+.lrow { display: grid; grid-template-columns: 130px 1fr 150px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.lrow .cls { font-weight: 600; font-size: 0.92rem; }
+.track { position: relative; height: 30px; background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 10%); border-radius: 4px; }
+.bar { position: absolute; height: 10px; border-radius: 5px; }
+.bar.now { top: 3px; background: var(--muted); opacity: .55; }
+.bar.target { top: 17px; background: var(--accent); }
+.lrow .note { font-size: 0.82rem; color: var(--muted); }
+.axis { display: grid; grid-template-columns: 130px 1fr 150px; gap: 12px; }
+.axis .ticks { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.key { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.86rem; }
+.key i { display: inline-block; width: 22px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+
+/* Delivery */
+.deliv { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; }
+.dcard { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.dcard.after { border-color: var(--accent); }
+.dline { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--rule); padding-bottom: 6px; font-size: 0.93rem; }
+.dline b { font-family: var(--f-mono); font-weight: 500; }
+.arrow { display: grid; place-items: center; font-size: 1.6rem; color: var(--cut); font-family: var(--f-mono); }
+
+/* Flow */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.fcol { display: grid; gap: 8px; align-content: start; padding: 0 14px; position: relative; }
+.fcol + .fcol { border-left: 2px dashed var(--cut); }
+.fcol h3 { font-size: 0.98rem; }
+.fitem { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font-size: 0.88rem; }
+.fitem small { display: block; color: var(--muted); font-size: 0.78rem; }
+.fitem.warn { border-color: var(--warn); }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.ck { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; font-size: 0.9rem; }
+.ck h3 { font-size: 0.98rem; }
+
+/* Keep / scrap */
+.kss { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.kcol { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.kcol ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 0.9rem; }
+.kcol.keep { border-top: 4px solid var(--ok); }
+.kcol.rebuild { border-top: 4px solid var(--blue); }
+.kcol.scrap { border-top: 4px solid var(--bad); }
+
+/* Brand */
+.brand { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.score { display: grid; gap: 8px; }
+.srow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; }
+.dirs { display: grid; gap: 10px; }
+.dir { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 6px; font-size: 0.9rem; }
+.dir .eg { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); }
+.lockup { display: flex; align-items: baseline; gap: 10px; font-family: var(--f-display); }
+.lockup .w { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; }
+.lockup .d { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); }
+.brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.brief div { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; font-size: 0.9rem; display: grid; gap: 4px; }
+.quote { font-family: var(--f-display); font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 600; border-left: 4px solid var(--cut); padding: 4px 0 4px 16px; max-width: 46ch; }
+
+/* Roadmap */
+.road { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.phase { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 8px; align-content: start; position: relative; }
+.phase.now { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+.phase .when { font-family: var(--f-mono); font-size: 0.74rem; color: var(--muted); }
+.phase ul { margin: 0; padding-left: 16px; display: grid; gap: 5px; font-size: 0.85rem; }
+.phase h3 { font-size: 1rem; }
+
+/* Decisions */
+.decide { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.dq { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--warn); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.dq .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.dq .opts span { font-size: 0.82rem; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; }
+.dq .opts span.rec { border-color: var(--accent); color: var(--accent); font-weight: 500; }
+.dq.you { border-left-color: var(--blue); }
+
+footer { padding-block: 32px 0; color: var(--muted); font-size: 0.86rem; display: grid; gap: 6px; }
+
+@media (max-width: 860px) {
+  .model, .brand, .wire { grid-template-columns: minmax(0, 1fr); }
+  .kss { grid-template-columns: minmax(0, 1fr); }
+  .road { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .fcol { padding: 0; }
+  .fcol + .fcol { border-left: 0; border-top: 2px dashed var(--cut); padding-top: 16px; }
+  .deliv { grid-template-columns: minmax(0, 1fr); }
+  .arrow { transform: rotate(90deg); }
+}
+@media (max-width: 640px) {
+  .ba-head { display: none; }
+  .ba-row { grid-template-columns: minmax(0, 1fr); }
+  .ba-row .before, .ba-row .after { border-left: 0; border-top: 1px dashed var(--rule); }
+  .tier { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .tier-name { padding-top: 0; }
+  .lrow, .axis { grid-template-columns: 92px minmax(0, 1fr); }
+  .lrow .note, .axis > div:last-child { grid-column: 1 / -1; }
+  .axis > div:last-child { display: none; }
+  .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav.toc a { transition: border-color .15s, color .15s; }
+}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">
+    <span class="label">lamina · vtr6n0-jy.myshopify.com</span>
+    <span class="label">Rebuild plan · 3 December 2026</span>
+  </div>
+  <h1>Every change, on one sheet</h1>
+  <p class="lede">The plan is to rebuild the store rather than patch it. Keep the good data (97 device pages, model numbers, line drawings, six designs) and replace the structure around it so the site sells, ranks in Google and gets picked up by AI shopping assistants.</p>
+  <div class="status-row">
+    <span class="pill"><span class="dot ok"></span>1 change done</span>
+    <span class="pill"><span class="dot blue"></span>Phase 0 under way</span>
+    <span class="pill"><span class="dot warn"></span>3 approvals needed</span>
+    <span class="pill"><span class="dot cut"></span>Store is public right now</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#done">Done</a>
+  <a href="#before-after">Before → after</a>
+  <a href="#product">Product setup</a>
+  <a href="#page">Product page</a>
+  <a href="#sitemap">Site map</a>
+  <a href="#prices">Prices</a>
+  <a href="#delivery">Delivery</a>
+  <a href="#discover">SEO + AI</a>
+  <a href="#keep">Keep / scrap</a>
+  <a href="#brand">Brand</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#decisions">Your decisions</a>
+</nav>
+
+<!-- DONE -->
+<section class="sheet" id="done">
+  <div class="sheet-head">
+    <span class="label">Done · 3 Dec</span>
+    <h2>All 97 products now have a Shopify category</h2>
+    <p>This was the single biggest blocker found in the audit. Products without a category are left out of Shopify Catalog, the product feed that ChatGPT, Copilot and Google's AI read, and they map poorly to Google Shopping. Only empty fields were filled; nothing else on the products changed.</p>
+  </div>
+  <div class="done-grid">
+    <div class="cat"><b>Mobile Phone Skins &amp; Wraps</b><span class="n">48</span><span class="small">Phones</span></div>
+    <div class="cat"><b>Tablet Computer Accessories</b><span class="n">8</span><span class="small">Tablets (no "tablet skins" category exists)</span></div>
+    <div class="cat"><b>E-Book Reader Skins</b><span class="n">8</span><span class="small">Kindle, Kobo, BOOX</span></div>
+    <div class="cat"><b>Home Game Console Skins</b><span class="n">8</span><span class="small">PS5, Xbox, Switch 2</span></div>
+    <div class="cat"><b>Laptop Skins &amp; Wraps</b><span class="n">5</span><span class="small">MacBook, Zephyrus</span></div>
+    <div class="cat"><b>Watch Stickers &amp; Decals</b><span class="n">5</span><span class="small">Apple Watch</span></div>
+    <div class="cat"><b>Portable Game Console Skins</b><span class="n">4</span><span class="small">Steam Deck, ROG Ally, PS Portal</span></div>
+    <div class="cat"><b>Electronics Stickers &amp; Decals</b><span class="n">6</span><span class="small">Cameras and drones</span></div>
+    <div class="cat"><b>Headphone Skins &amp; Wraps</b><span class="n">3</span><span class="small">AirPods</span></div>
+    <div class="cat"><b>Game Controller Skins</b><span class="n">2</span><span class="small">DualSense, Switch 2 Pro</span></div>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section class="sheet" id="before-after">
+  <div class="sheet-head">
+    <span class="label">The full change list</span>
+    <h2>Before → after</h2>
+    <p>Everything that changes, in one list. Chips show the status: <span class="chip done">done</span> <span class="chip ready">I can do it now</span> <span class="chip ask">needs your yes</span> <span class="chip you">needs you</span></p>
+  </div>
+  <div class="ba">
+    <div class="ba-head"><div class="label">Area</div><div class="label">Today</div><div class="label">After the rebuild</div></div>
+    <div class="ba-row"><div class="what">Product category <br><span class="chip done">done</span></div><div class="before">Blank on all 97 products</div><div class="after">Set on all 97, using the most specific Shopify category</div></div>
+    <div class="ba-row"><div class="what">Store name <br><span class="chip you">needs you</span></div><div class="before">"My Store" in page titles, search results and policies</div><div class="after">The final brand name, with a one-line description of what the shop sells</div></div>
+    <div class="ba-row"><div class="what">Web address <br><span class="chip you">needs you</span></div><div class="before">vtr6n0-jy.myshopify.com</div><div class="after">Your own domain, plus an email address on it in place of the personal Yahoo address</div></div>
+    <div class="ba-row"><div class="what">Visibility <br><span class="chip ask">needs your yes</span></div><div class="before">Public, with placeholders showing</div><div class="after">Password page collecting launch emails until the new site is ready</div></div>
+    <div class="ba-row"><div class="what">Theme <br><span class="chip ready">can start</span></div><div class="before">One-off "lamina 1.0 (review)" theme: no blog, slow fonts, heavy collection pages</div><div class="after">Shopify's Horizon theme (already installed), with a custom device finder and product configurator</div></div>
+    <div class="ba-row"><div class="what">Designs <br><span class="chip ask">needs your yes</span></div><div class="before">Hidden as a note on the order, so Google and AI never see them</div><div class="after">A real option on every product: Design × Coverage × Finish, each with its own image</div></div>
+    <div class="ba-row"><div class="what">Shop wording <br><span class="chip ready">in rebuild</span></div><div class="before">"Host", "Hatchery", "Epidermis", "Grow one"</div><div class="after">Device, Design, Coverage, Finish, Cart. The biology stays in design stories and packaging</div></div>
+    <div class="ba-row"><div class="what">Product descriptions <br><span class="chip ready">I can draft</span></div><div class="before">46–82 words built from the same rotating sentences</div><div class="after">A fact sheet per device: model numbers, what it fits, cut-outs, case and charging notes, release year</div></div>
+    <div class="ba-row"><div class="what">Images <br><span class="chip you">needs you</span></div><div class="before">One blueprint drawing per product, often showing a different design</div><div class="after">On-device render per design, real installed photos, matte and gloss close-ups. Drawing kept as a fit diagram</div></div>
+    <div class="ba-row"><div class="what">Delivery time <br><span class="chip you">needs you</span></div><div class="before">Three different promises: "same day", "[X] working days", "1 business day"</div><div class="after">One promise everywhere, with an "arrives by" date on each product page</div></div>
+    <div class="ba-row"><div class="what">Delivery charges <br><span class="chip ask">needs your yes</span></div><div class="before">£4.99, free from £50</div><div class="after">£2.95 under £30, free tracked delivery from £30, faster Tracked 24 at extra cost</div></div>
+    <div class="ba-row"><div class="what">Prices <br><span class="chip ask">needs your yes</span></div><div class="before">Laptop skins up to £44, consoles up to £49, e-readers £18–28</div><div class="after">Laptops and consoles capped at about £34–39 (top prices kept for sets), e-readers £14–18</div></div>
+    <div class="ba-row"><div class="what">Guarantee <br><span class="chip you">needs you</span></div><div class="before">Not stated</div><div class="after">Free reprint for a misprint, a wrong model caught before printing, or a failed first install</div></div>
+    <div class="ba-row"><div class="what">Policies <br><span class="chip you">needs you</span></div><div class="before">Unedited templates: "My Store" 28 times, "[agent name]", clothing returns wording</div><div class="after">Written for made-to-order skins, checked by a UK consumer-law adviser</div></div>
+    <div class="ba-row"><div class="what">Footer and menus <br><span class="chip ready">in rebuild</span></div><div class="before">"[Company name &amp; number]", 3 of 4 footer menus missing, Contact not linked</div><div class="after">Real company details and working menus</div></div>
+    <div class="ba-row"><div class="what">False claims <br><span class="chip ready">in rebuild</span></div><div class="before">Homepage lists ThinkPad, XPS and GoPro, which aren't sold</div><div class="after">Only devices the store actually sells</div></div>
+    <div class="ba-row"><div class="what">Reviews <br><span class="chip ready">in rebuild</span></div><div class="before">None, and no way to collect them</div><div class="after">Judge.me (free) with photo reviews, plus requests sent after delivery</div></div>
+    <div class="ba-row"><div class="what">Sales channels <br><span class="chip you">needs you</span></div><div class="before">Online Store only</div><div class="after">Google &amp; YouTube (Merchant Center), Shop app, and AI agent channels switched on</div></div>
+    <div class="ba-row"><div class="what">Payments <br><span class="chip you">needs you</span></div><div class="before">Not checked</div><div class="after">Shop Pay, Apple Pay, Google Pay and PayPal, with guest checkout</div></div>
+    <div class="ba-row"><div class="what">Photo upload <br><span class="chip ask">needs your yes</span></div><div class="before">"Your design" upload on products</div><div class="after">Removed for launch. It may return later as a separate product at a higher price</div></div>
+  </div>
+</section>
+
+<!-- PRODUCT MODEL -->
+<section class="sheet" id="product">
+  <div class="sheet-head">
+    <span class="label">How products are set up</span>
+    <h2>One page per device. The design becomes a real choice.</h2>
+    <p>Shoppers search "[exact model] skin", so each device keeps its own page and web address. Today the design is attached to the order as a note, so Google, ChatGPT and your sales reports can't see it. Making it a real option gives every design its own image, Google Shopping listing and sales figures.</p>
+  </div>
+  <div class="model">
+    <div class="device-card">
+      <span class="label">One product</span>
+      <h3>iPhone 17 Pro Skin</h3>
+      <div class="phone-draw" role="img" aria-label="Line drawing of a phone with a magenta cut line around it"></div>
+      <div class="dim small mono"><span>Model A3523</span><span>/products/iphone-17-pro-skin</span></div>
+      <p class="small">The web address and product record stay as they are. Facts such as model numbers and cut-outs are stored once and shown on the page, in the Google feed and to AI assistants.</p>
+    </div>
+    <div class="options">
+      <div class="opt">
+        <div class="opt-head"><h3>Design</h3><span class="label">6 values · swatches are illustrative</span></div>
+        <div class="swatches">
+          <div class="sw"><i class="sw-chitin"></i>Chitin</div>
+          <div class="sw"><i class="sw-lichen"></i>Lichen</div>
+          <div class="sw"><i class="sw-cell"></i>Cell</div>
+          <div class="sw"><i class="sw-milled"></i>Milled</div>
+          <div class="sw"><i class="sw-coral"></i>Coral</div>
+          <div class="sw"><i class="sw-biolume"></i>Biolume</div>
+        </div>
+      </div>
+      <div class="opt">
+        <div class="opt-head"><h3>Coverage</h3><span class="label">2 named tiers</span></div>
+        <div class="seg"><span>Back <b>£14</b></span><span>Back + sides <b>£16–18</b></span></div>
+      </div>
+      <div class="opt">
+        <div class="opt-head"><h3>Finish</h3><span class="label">same price at launch</span></div>
+        <div class="seg"><span>Matte</span><span>Gloss</span><span style="border-style:dashed;color:var(--muted)">Textured, later, about +20%</span></div>
+      </div>
+      <div class="math"><span>6 designs</span><span>×</span><span>2 coverage</span><span>×</span><span>2 finishes</span><span>=</span><strong>24</strong><span>variants per device</span></div>
+      <p class="small">This replaces the variants on every product, so it needs your yes. It also needs an image of each design on each device. I can generate those as renders from the line drawings and the design files.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT PAGE -->
+<section class="sheet" id="page">
+  <div class="sheet-head">
+    <span class="label">Product page</span>
+    <h2>A page that proves the fit before the shopper pays</h2>
+    <p>The two things that decide this sale are "will it fit my exact device?" and "when will it arrive?". Each numbered part below answers one of them.</p>
+  </div>
+  <div class="wire" role="img" aria-label="Wireframe of the new product page with numbered parts">
+    <div class="wcol">
+      <div class="wf img"><span class="tag">1</span><span class="small">On-device render, then real photos</span></div>
+      <div class="thumbs"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wf"><span class="tag">8</span><b>Fit diagram</b><span class="small">Line drawing with millimetre sizes and every cut-out marked</span></div>
+      <div class="wf"><span class="tag">9</span><b>Device facts</b><span class="small">Fits: A3523, A3256 … · Doesn't fit: iPhone 17, 17 Pro Max · MagSafe: yes · Works with thin cases</span></div>
+    </div>
+    <div class="wcol">
+      <div class="wf"><span class="tag">2</span><span class="small">Breadcrumb: Phones › iPhone › iPhone 17 Pro</span><b style="font-size:1.1rem">iPhone 17 Pro Skin</b><span class="mono">£14.00</span></div>
+      <div class="wf"><span class="tag">3</span><b>Check your model</b><span class="small">"Settings › General › About shows A3523? You're on the right page." Link to switch device</span></div>
+      <div class="wf"><span class="tag">4</span><b>Design · Coverage · Finish</b><span class="small">Swatches, two coverage buttons, matte or gloss</span></div>
+      <div class="wf buy"><span class="tag">5</span><span class="small">Printed in West London · <b>Arrives by Tue 9 Dec</b></span><div class="btnmock">Add to cart</div><span class="small">Shop Pay · Apple Pay · Google Pay · PayPal</span></div>
+      <div class="wf"><span class="tag">6</span><b>Fits, or we reprint it</b><span class="small">Free reprint for a misprint, a wrong model caught before printing, or a failed first install</span></div>
+      <div class="wf"><span class="tag">7</span><b>Reviews · Install video · FAQ</b><span class="small">Photo reviews, a 60-second install for this device family, answers in plain sentences</span></div>
+    </div>
+  </div>
+  <div class="legend">
+    <div><span class="n">1</span><span>Main image with no text on it, so it is allowed in Google Shopping.</span></div>
+    <div><span class="n">2</span><span>Breadcrumbs help Google and shoppers place the page.</span></div>
+    <div><span class="n">3</span><span>Model check stops wrong-model orders, the category's biggest complaint.</span></div>
+    <div><span class="n">4</span><span>Choices in standard words. Each design has its own image.</span></div>
+    <div><span class="n">5</span><span>A real delivery date and express payment buttons right by the button.</span></div>
+    <div><span class="n">6</span><span>The guarantee answers peeling and misfit worries before they're asked.</span></div>
+    <div><span class="n">7</span><span>Proof: reviews and video. Video is what Google's AI answers cite most.</span></div>
+    <div><span class="n">8–9</span><span>The fact sheet that makes each page unique and answers assistants' questions.</span></div>
+  </div>
+</section>
+
+<!-- SITE MAP -->
+<section class="sheet" id="sitemap">
+  <div class="sheet-head">
+    <span class="label">Site map</span>
+    <h2>Pages built around how people search</h2>
+    <p>Collections match plural searches ("iphone skins"), device pages match exact searches ("iphone 17 pro skin"), and guides answer questions so other sites and AI assistants have something to cite. Old collection addresses redirect to the new ones.</p>
+  </div>
+  <div class="tree">
+    <div class="tier"><div class="tier-name">Home</div><div class="nodes"><span class="node hub">Home<code>/</code>Device finder, designs, proof, guarantee</span></div></div>
+    <div class="tier"><div class="tier-name">Device type · 6</div><div class="nodes">
+      <span class="node">Phone skins<code>/collections/phone-skins</code></span>
+      <span class="node">Laptop skins<code>/laptop-skins</code></span>
+      <span class="node">Console skins<code>/console-skins</code></span>
+      <span class="node">Tablet &amp; e-reader skins<code>/tablet-ereader-skins</code></span>
+      <span class="node">Camera &amp; drone skins<code>/camera-drone-skins</code></span>
+      <span class="node">Audio &amp; wearable skins<code>/audio-wearable-skins</code></span>
+    </div></div>
+    <div class="tier"><div class="tier-name">Brand family · ~10</div><div class="nodes">
+      <span class="node new">iPhone</span><span class="node new">Samsung Galaxy</span><span class="node new">Pixel</span><span class="node new">MacBook</span><span class="node new">iPad</span><span class="node new">Kindle</span><span class="node new">Steam Deck</span><span class="node new">Nintendo Switch</span><span class="node new">PlayStation</span><span class="node new">DJI</span>
+    </div></div>
+    <div class="tier"><div class="tier-name">Device pages · 97</div><div class="nodes"><span class="node big">One page per model, web addresses kept<code>/products/iphone-17-pro-skin</code></span></div></div>
+    <div class="tier"><div class="tier-name">Designs · 6 + 1</div><div class="nodes"><span class="node new">Series 01 hub</span><span class="node new">Chitin</span><span class="node new">Lichen</span><span class="node new">Cell</span><span class="node new">Milled</span><span class="node new">Coral</span><span class="node new">Biolume</span></div></div>
+    <div class="tier"><div class="tier-name">Buying help</div><div class="nodes"><span class="node new">Sets (same design, 2–3 devices)</span><span class="node new">Find your model</span><span class="node new">Gift card</span><span class="node new">Request a device</span></div></div>
+    <div class="tier"><div class="tier-name">Guides</div><div class="nodes"><span class="node new">How to install</span><span class="node new">How to remove</span><span class="node new">Skin vs case</span><span class="node new">Matte vs gloss</span><span class="node new">UK alternatives to dbrand</span></div></div>
+    <div class="tier"><div class="tier-name">Trust</div><div class="nodes"><span class="node new">About the print room</span><span class="node new">Delivery &amp; returns</span><span class="node new">FAQ</span><span class="node">Contact</span></div></div>
+  </div>
+  <p class="small">Dashed boxes are new pages. Today the store has one page, Contact.</p>
+</section>
+
+<!-- PRICES -->
+<section class="sheet" id="prices">
+  <div class="sheet-head">
+    <span class="label">Prices · needs your yes</span>
+    <h2>Most prices stay. Three device types move.</h2>
+    <p>UK rivals sit at about £9 (cheap prints) and about £26–31 landed (dbrand, with possible import fees). lamina sits in between and justifies it with original art, UK printing and the reprint promise. The changes bring laptops and consoles in line with competitors and give e-readers, an under-served niche, their own lower tier.</p>
+  </div>
+  <div class="key"><span><i style="background:var(--muted);opacity:.55"></i>Today</span><span><i style="background:var(--accent)"></i>Proposed</span></div>
+  <div class="ladder">
+    <div class="axis"><div></div><div class="ticks"><span>£0</span><span>£10</span><span>£20</span><span>£30</span><span>£40</span><span>£50</span></div><div></div></div>
+    <div class="lrow"><div class="cls">E-reader</div><div class="track"><span class="bar now" style="left:36%;width:20%"></span><span class="bar target" style="left:28%;width:8%"></span></div><div class="note">£18–28 → £14–18</div></div>
+    <div class="lrow"><div class="cls">Laptop</div><div class="track"><span class="bar now" style="left:48%;width:40%"></span><span class="bar target" style="left:48%;width:30%"></span></div><div class="note">£24–44 → £24–39; £44 for sets</div></div>
+    <div class="lrow"><div class="cls">Console</div><div class="track"><span class="bar now" style="left:58%;width:40%"></span><span class="bar target" style="left:58%;width:20%"></span></div><div class="note">£29–49 → £29–39; £49 for console + controller</div></div>
+    <div class="lrow"><div class="cls">Phone</div><div class="track"><span class="bar now" style="left:28%;width:8%"></span><span class="bar target" style="left:28%;width:8%"></span></div><div class="note">£14–18, no change</div></div>
+    <div class="lrow"><div class="cls">Tablet</div><div class="track"><span class="bar now" style="left:44%;width:28%"></span><span class="bar target" style="left:44%;width:28%"></span></div><div class="note">£22–36, review after first sales</div></div>
+    <div class="lrow"><div class="cls">Handheld</div><div class="track"><span class="bar now" style="left:38%;width:14%"></span><span class="bar target" style="left:38%;width:14%"></span></div><div class="note">£19–26, no change</div></div>
+    <div class="lrow"><div class="cls">Camera, drone</div><div class="track"><span class="bar now" style="left:36%;width:16%"></span><span class="bar target" style="left:36%;width:16%"></span></div><div class="note">£18–26, no change</div></div>
+    <div class="lrow"><div class="cls">Audio, controller</div><div class="track"><span class="bar now" style="left:24%;width:8%"></span><span class="bar target" style="left:24%;width:8%"></span></div><div class="note">£12–16, no change</div></div>
+    <div class="lrow"><div class="cls">Watch</div><div class="track"><span class="bar now" style="left:20%;width:8%"></span><span class="bar target" style="left:20%;width:8%"></span></div><div class="note">£10–14, review after first sales</div></div>
+  </div>
+  <div class="checks">
+    <div class="ck"><h3>Sets</h3><p>The same design on 2–3 of the customer's devices. For example 2 items 15% off, 3 items 25% off. Built in to Shopify on your plan.</p></div>
+    <div class="ck"><h3>No fake sales or timers</h3><p>Urgency only from real Series drops with a real end date. Countdown timers and "only 3 left" on made-to-order stock are banned under the UK's DMCC Act.</p></div>
+    <div class="ck"><h3>Gift cards</h3><p>Lets people give a skin without guessing someone else's model.</p></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="sheet" id="delivery">
+  <div class="sheet-head">
+    <span class="label">Delivery · needs your yes</span>
+    <h2>Cheaper delivery, and free sooner</h2>
+    <p>A skin in a rigid mailer goes as a large letter, which costs about £1.55 second class or £2.85 by Royal Mail Tracked 48 bought online. The current £4.99 charge is high for that, and unexpected extra costs are the top reason shoppers abandon a cart. A £30 free-delivery level sits just above one phone skin, which nudges a second item or a Set.</p>
+  </div>
+  <div class="deliv">
+    <div class="dcard">
+      <span class="label">Today</span>
+      <div class="dline"><span>Under £50</span><b>£4.99</b></div>
+      <div class="dline"><span>£50 and over</span><b>Free</b></div>
+      <div class="dline"><span>Faster option</span><b>—</b></div>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="dcard after">
+      <span class="label">Proposed</span>
+      <div class="dline"><span>Under £30</span><b>£2.95</b></div>
+      <div class="dline"><span>£30 and over · tracked</span><b>Free</b></div>
+      <div class="dline"><span>Tracked 24 upgrade</span><b>Extra, price to set</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVERABILITY -->
+<section class="sheet" id="discover">
+  <div class="sheet-head">
+    <span class="label">SEO + AI discoverability</span>
+    <h2>One set of device facts feeds Google and AI assistants</h2>
+    <p>Google search, Google Shopping and AI assistants all read the same things: clear product facts, a clean product feed and mentions on other sites. Get the facts right once and they flow everywhere.</p>
+  </div>
+  <div class="flow">
+    <div class="fcol">
+      <span class="label">1 · Facts, stored once</span>
+      <div class="fitem">Model numbers<small>85 of 97 filled; 12 to add</small></div>
+      <div class="fitem">Fits / doesn't fit list</div>
+      <div class="fitem">Cut-outs and coverage map</div>
+      <div class="fitem">Case and wireless-charging notes</div>
+      <div class="fitem">Release year, SKU, weight</div>
+      <div class="fitem">Category <small>Done for all 97</small></div>
+    </div>
+    <div class="fcol">
+      <span class="label">2 · Published as</span>
+      <div class="fitem">Product page fact sheet<small>Unique text for every device</small></div>
+      <div class="fitem">Structured data<small>Product, offers, shipping, returns, breadcrumbs</small></div>
+      <div class="fitem">Google Merchant Center feed<small>Through the free Google &amp; YouTube app</small></div>
+      <div class="fitem">Shopify Catalog<small>Shopify's feed for AI shopping agents</small></div>
+      <div class="fitem">Guides and design stories</div>
+    </div>
+    <div class="fcol">
+      <span class="label">3 · Seen in</span>
+      <div class="fitem">Google search and free Shopping listings</div>
+      <div class="fitem">Google AI Mode and Gemini</div>
+      <div class="fitem">ChatGPT and Microsoft Copilot</div>
+      <div class="fitem">Perplexity</div>
+      <div class="fitem warn">Buying inside the chat<small>Not open to UK shoppers yet. For now the aim is to be recommended and send them to your checkout</small></div>
+    </div>
+  </div>
+  <div class="checks">
+    <div class="ck"><span class="label">Off-site · biggest lever</span><h3>Get mentioned where people ask</h3><p>Reddit, YouTube install videos, niche roundups for Kindle, Steam Deck, Fujifilm and DJI. In one large study, Reddit mentions tracked AI visibility more closely than anything else.</p></div>
+    <div class="ck"><span class="label">Search terms</span><h3>Write for "[model] skin"</h3><p>That's how UK shoppers search. Page titles under 60 characters (26 of 97 are too long today), with the brand name after the device.</p></div>
+    <div class="ck"><span class="label">Crawlers</span><h3>Let search and AI bots in</h3><p>Keep Google, Bing, OpenAI and Perplexity crawlers allowed in robots.txt so the store can be found and quoted.</p></div>
+    <div class="ck"><span class="label">Measurement</span><h3>See AI traffic</h3><p>Search Console, Bing and GA4 with an "AI assistants" channel, plus a "How did you find us?" question after checkout.</p></div>
+  </div>
+</section>
+
+<!-- KEEP SCRAP -->
+<section class="sheet" id="keep">
+  <div class="sheet-head">
+    <span class="label">What happens to what exists</span>
+    <h2>Keep the data, replace the structure</h2>
+    <p>Anything in the Shopify admin (name, domain, policies, categories, product facts, delivery, payments) carries over to any theme, so it gets fixed now. Anything inside the old theme is replaced, so it isn't worth patching.</p>
+  </div>
+  <div class="kss">
+    <div class="kcol keep"><span class="label">Keep</span><ul>
+      <li>97 products and their web addresses</li>
+      <li>Model numbers, release years, line drawings</li>
+      <li>The six designs and their print files</li>
+      <li>"Series 01" drops idea</li>
+      <li>Fit-guide copy and FAQ answers (written, never published)</li>
+      <li>The name "lamina", if the trademark check passes</li>
+    </ul></div>
+    <div class="kcol rebuild"><span class="label">Rebuild</span><ul>
+      <li>Theme, on Horizon</li>
+      <li>Configurator: device → design → coverage → finish</li>
+      <li>Device finder with "which model do I have?" help</li>
+      <li>Designs as a real product option</li>
+      <li>Collections renamed to "… skins", old addresses redirected</li>
+      <li>Line drawings as the fit diagram, not the main image</li>
+    </ul></div>
+    <div class="kcol scrap"><span class="label">Scrap</span><ul>
+      <li>"lamina 1.0 (review)" theme</li>
+      <li>Biology words in buttons and menus</li>
+      <li>Templated descriptions and over-long titles</li>
+      <li>Template policies and the £4.99 delivery rate</li>
+      <li>"Your design" photo upload (for launch)</li>
+      <li>The "frontpage" collection</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- BRAND -->
+<section class="sheet" id="brand">
+  <div class="sheet-head">
+    <span class="label">Name, logo and brand</span>
+    <h2>Check the name in one week, then lock it in</h2>
+    <p>The name has no orders, reviews or press yet, so changing it now costs almost nothing. After launch, every review and mention builds on it. Nothing below has been checked for trademarks, domains or social handles yet.</p>
+  </div>
+  <p class="quote">Original-art device skins, printed to order in West London for your exact model. Fits, or we reprint it.</p>
+  <div class="brand">
+    <div class="score">
+      <span class="label">How "lamina" scores</span>
+      <div class="srow"><span>Different from rivals (Skinit, MightySkins, Qskinz)</span><span class="chip done">strong</span></div>
+      <div class="srow"><span>Fits the product (a thin layer)</span><span class="chip ready">partly</span></div>
+      <div class="srow"><span>Clear to Google and AI on its own</span><span class="chip ask">weak</span></div>
+      <div class="srow"><span>UK trademark risk</span><span class="chip cut">unchecked</span></div>
+      <div class="srow"><span>Domain and handles</span><span class="chip cut">unchecked</span></div>
+      <div class="srow"><span>Cost of changing it now</span><span class="chip done">low</span></div>
+      <div class="lockup" style="margin-top:8px"><span class="w">lamina</span><span class="d">skins</span></div>
+      <p class="small">If kept, always pair it with "skins": logo, page titles, Google listing and every social profile.</p>
+    </div>
+    <div class="dirs">
+      <span class="label">Three naming directions</span>
+      <div class="dir"><h3>1 · Keep lamina + "skins"</h3><p>Short, fits the layered story, already in the data. The default if the checks pass.</p></div>
+      <div class="dir"><h3>2 · A natural-history word</h3><p>Shells and shed skins, matching the art. Memorable, gives press a story. Still needs a descriptor.</p><span class="eg">Seeds to check: Moult · Exuvia · Carapace</span></div>
+      <div class="dir"><h3>3 · A coined word</h3><p>Easiest to register and every mention points to you. Means nothing at first, so it needs more marketing.</p><span class="eg">How they're built: Exuvio · Moultwork (examples only)</span></div>
+    </div>
+  </div>
+  <div class="brief">
+    <div><span class="label">Colour</span>Neutral base (bone and graphite) so the designs carry the colour. One accent for buttons and links. Blueprint blue only in fit diagrams.</div>
+    <div><span class="label">Type</span>Two families at most: a characterful display face and a clear sans with even-width numbers for model numbers and prices.</div>
+    <div><span class="label">Photos</span>Clean renders as main images, real in-hand and close-up photos, documentary shots of the print room.</div>
+    <div><span class="label">Logo</span>Lowercase wordmark plus a simple layered-stack mark. Must work at favicon size and in one colour.</div>
+    <div><span class="label">Voice</span>Facts first, British spelling, real numbers. Dry wit in body copy only, never in buttons. No pressure tactics.</div>
+    <div><span class="label">Packaging</span>Heat-install card with a QR code to the install video, and a card telling the design's story.</div>
+  </div>
+  <p class="small">The full design guide (logo, colours, fonts, spacing, components, photography, voice) comes once the name is settled.</p>
+</section>
+
+<!-- ROADMAP -->
+<section class="sheet" id="roadmap">
+  <div class="sheet-head">
+    <span class="label">Roadmap</span>
+    <h2>Five phases, from fixes to recommendations</h2>
+    <p>Ordered so nothing is built on something that changes later. Name, domain, categories and policies come before any feed, listing or outreach.</p>
+  </div>
+  <div class="road">
+    <div class="phase now"><span class="when">3–19 Dec 2026</span><h3>0 · Fix and decide</h3><ul><li>Categories <span class="chip done">done</span></li><li>Name check, domain, business email</li><li>Policies, one production time</li><li>Delivery and payments</li><li>Sign off the new setup</li><li>Plan the photo shoot</li></ul></div>
+    <div class="phase"><span class="when">Late Dec – Jan</span><h3>1 · Build behind a password</h3><ul><li>Design guide on Horizon</li><li>Device finder and configurator</li><li>Designs as options, renders</li><li>97 fact sheets</li><li>All new pages</li><li>Structured data, speed, reviews app, emails</li></ul></div>
+    <div class="phase"><span class="when">Late Jan – early Feb 2027</span><h3>2 · Launch</h3><ul><li>Publish, remove password</li><li>Google Merchant Center</li><li>Shop app and AI channels</li><li>Search Console, Bing, GA4</li><li>Launch to the email list</li></ul></div>
+    <div class="phase"><span class="when">Feb – Apr 2027</span><h3>3 · First 90 days</h3><ul><li>Install guides and videos</li><li>Reddit and community, openly as the maker</li><li>Niche roundups and design press</li><li>Reviews on and off site</li><li>Sets and monthly review</li></ul></div>
+    <div class="phase"><span class="when">May 2027 on</span><h3>4 · Grow</h3><ul><li>Series 02 drop</li><li>Premium textured finish</li><li>New-device pages on launch day</li><li>Custom upload as its own product</li><li>Shopping ads once reviews exist</li></ul></div>
+  </div>
+</section>
+
+<!-- DECISIONS -->
+<section class="sheet" id="decisions">
+  <div class="sheet-head">
+    <span class="label">What I need from you</span>
+    <h2>Your decisions</h2>
+    <p>Yellow items unlock work I can do straight away. Blue items are things only you can do in your accounts or business.</p>
+  </div>
+  <div class="decide">
+    <div class="dq"><span class="label">Design direction</span><h3>Which look should the new site have?</h3><div class="opts"><span>1 · Lab specimen</span><span>2 · Print room</span><span>3 · Bold drops</span></div><p class="small">Calm catalogue, honest made-in-London workshop, or dark streetwear-style drops.</p></div>
+    <div class="dq"><span class="label">Products</span><h3>Make Design a real option on all 97 products?</h3><div class="opts"><span class="rec">Yes (recommended)</span><span>Not yet</span></div><p class="small">Replaces every product's variants. Prices for each coverage and finish stay the same.</p></div>
+    <div class="dq"><span class="label">Prices</span><h3>Apply the new price ladder?</h3><div class="opts"><span class="rec">Yes (recommended)</span><span>Only e-readers</span><span>Not yet</span></div><p class="small">E-readers £14–18; laptops and consoles capped at about £34–39.</p></div>
+    <div class="dq"><span class="label">Delivery</span><h3>Switch to £2.95 / free from £30?</h3><div class="opts"><span class="rec">Yes (recommended)</span><span>Different numbers</span></div><p class="small">Plus a Tracked 24 upgrade. Tell me its price.</p></div>
+    <div class="dq"><span class="label">Visibility</span><h3>Put the store behind a password until launch?</h3><div class="opts"><span class="rec">Yes (recommended)</span><span>Keep public</span></div><p class="small">Hides the placeholders and collects launch emails.</p></div>
+    <div class="dq you"><span class="label">Name</span><h3>Keep "lamina" or explore new names?</h3><div class="opts"><span>Keep, run the checks</span><span>Show me options</span></div><p class="small">Trademark check with the UK IPO and an attorney, plus domain and handles.</p></div>
+    <div class="dq you"><span class="label">Business facts</span><h3>Details for policies and delivery dates</h3><p class="small">Production time in working days · business address (not your home) · company name and number · support email · confirmation that the cut-template licence covers selling.</p></div>
+    <div class="dq you"><span class="label">Accounts</span><h3>Things only you can switch on</h3><p class="small">Buy the domain · Google Merchant Center · payment methods · Judge.me · a UK consumer-law check of the policies.</p></div>
+  </div>
+</section>
+
+<footer>
+  <span>Based on the lamina store rebuild plan and the store audit of 3 December 2026.</span>
+  <span>Competitor prices, Royal Mail rates and AI-channel availability were current in late 2026 and change often.</span>
+</footer>
+
+</div>
