@@ -56,3 +56,6 @@ Phone £14 Back / £16–18 Back + sides · E-reader ~£14–18 · Laptop £34�
 - Type: display font TBC (round 2), IBM Plex Sans body, IBM Plex Mono labels.
 - Brand guide artifact: FSMCnYtdRo74TZ8QWCnkn1 (`brand/clad-skins/brand-guide.html`).
 - Logo round 2 (22 fonts, ideas A–H): artifact in `reports/lamina-logo-concepts/clad-round-2/`. Waiting for the owner's pick before applying the brand to theme 207667691861.
+- **Owner picked "Slap stack" (idea E, Knewave brush) as is.** Final set in `brand/clad-skins/logo/` (build: `brand/clad-skins/slap.py`, `slap_web.py` for the 8.6 KB web logo). v1 peel set archived in `brand/clad-skins/archive/peel-v1/`. Brand guide updated to v2.
+- Theme 207667691861 (unpublished) rebranded and committed: header logo snippet `clad-logo`, `assets/clad-favicon.svg`, buttons ink pill (hover deep red), selected variants ink, headings `ibm_plex_sans_n7`, sale badge deep red, CLAD override layer at end of `assets/lamina.css`, DESIGN.md rewritten, steps heading "From pick to peel", footer "New drops, first", schema org fallback "CLAD Skins". NOT published.
+- Still to do: owner renames shop "My Store" → "CLAD Skins" (affects live site/emails); trademark search (UK IPO classes 9, 16); register cladskins.com; claim @cladskins.
