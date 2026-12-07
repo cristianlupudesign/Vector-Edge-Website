@@ -1,0 +1,71 @@
+# Thursday 08:00 UK: merge the week's PR (unless it has the `hold` label), deploy,
+# send the newsletter, post the Reel, upload the TikTok draft, update the videos page.
+name: Weekly — Thursday publish
+
+on:
+  schedule:
+    - cron: '7 7 * * 4' # 08:07 London in summer (BST)
+    - cron: '7 8 * * 4' # 08:07 London in winter (GMT)
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Monday of the week to publish (YYYY-MM-DD). Blank = the newest weekly PR.'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write # to start the deploy workflow (pushes made with GITHUB_TOKEN don't trigger it)
+
+concurrency:
+  group: weekly-thursday
+  cancel-in-progress: false
+
+jobs:
+  thursday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Is it 08:00 in London?
+        id: guard
+        run: node automation/guard.mjs 8 "${{ github.event.schedule }}"
+
+      - name: Install
+        if: steps.guard.outputs.run == 'true'
+        run: npm ci
+
+      - name: Merge and publish
+        if: steps.guard.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEEK: ${{ inputs.week }}
+          BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
+          BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
+          BEEHIIV_STATUS: ${{ vars.BEEHIIV_STATUS }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: node automation/thursday.mjs
+
+      - name: Open an issue if the job itself crashed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/${{ github.repository }}/issues \
+            -f title="Thursday publish crashed — run ${{ github.run_id }}" \
+            -f body="The Thursday workflow failed before it could report. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -f "labels[]=automation"

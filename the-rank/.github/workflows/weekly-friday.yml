@@ -1,0 +1,39 @@
+# Friday 17:00 UK: open the weekly report issue.
+name: Weekly — Friday report
+
+on:
+  schedule:
+    - cron: '7 16 * * 5' # 17:07 London in summer (BST)
+    - cron: '7 17 * * 5' # 17:07 London in winter (GMT)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+jobs:
+  friday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Is it 17:00 in London?
+        id: guard
+        run: node automation/guard.mjs 17 "${{ github.event.schedule }}"
+
+      - name: Install
+        if: steps.guard.outputs.run == 'true'
+        run: npm ci
+
+      - name: Weekly report
+        if: steps.guard.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node automation/friday.mjs

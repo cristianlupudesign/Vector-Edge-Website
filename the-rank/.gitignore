@@ -10,3 +10,5 @@ video/public/voice/
 *.log
 .DS_Store
 automation/.usage/
+automation/out/
+video/public/music/

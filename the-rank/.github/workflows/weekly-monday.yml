@@ -1,0 +1,96 @@
+# Monday 06:00 UK: research and write this week's content, render the video,
+# and open the "Weekly content — <date>" pull request for review.
+# Nothing is published until Thursday.
+name: Weekly — Monday research
+
+on:
+  schedule:
+    - cron: '7 5 * * 1' # 06:07 London in summer (BST)
+    - cron: '7 6 * * 1' # 06:07 London in winter (GMT)
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Monday of the week to write (YYYY-MM-DD). Blank = this week.'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: weekly-monday
+  cancel-in-progress: false
+
+jobs:
+  monday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Is it 06:00 in London?
+        id: guard
+        run: node automation/guard.mjs 6 "${{ github.event.schedule }}"
+
+      - name: Install
+        if: steps.guard.outputs.run == 'true'
+        run: npm ci
+
+      - name: Research and write
+        if: steps.guard.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TFL_APP_KEY: ${{ secrets.TFL_APP_KEY }}
+          MAX_RUN_TOKENS: ${{ vars.MAX_RUN_TOKENS }}
+          GUIDES_NEW: ${{ vars.GUIDES_NEW }}
+          GUIDES_REFRESH: ${{ vars.GUIDES_REFRESH }}
+          WEEK: ${{ inputs.week }}
+        run: node automation/monday.mjs
+
+      - name: Work out the week
+        if: steps.guard.outputs.run == 'true'
+        id: week
+        run: echo "week=$(node -p "require('./automation/out/monday.json').week")" >> "$GITHUB_OUTPUT"
+
+      - name: Render the video
+        id: render
+        if: steps.guard.outputs.run == 'true' && hashFiles(format('video/scripts/{0}.json', steps.week.outputs.week)) != ''
+        continue-on-error: true
+        env:
+          TTS_API_KEY: ${{ secrets.TTS_API_KEY }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+        run: |
+          npm ci --prefix video
+          npm run video:render -- ${{ steps.week.outputs.week }}
+
+      - name: Upload the video for review
+        id: artifact
+        if: steps.render.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.week.outputs.week }}
+          path: video/out/${{ steps.week.outputs.week }}/
+          retention-days: 14
+
+      - name: Check, lint and build
+        id: build
+        if: steps.guard.outputs.run == 'true'
+        continue-on-error: true
+        run: npm run check && npm run lint && npm run build
+
+      - name: Open the pull request
+        if: steps.guard.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILD_OK: ${{ steps.build.outcome == 'success' }}
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+        run: node automation/monday-pr.mjs
