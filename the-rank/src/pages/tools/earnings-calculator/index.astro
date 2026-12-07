@@ -70,7 +70,7 @@ const fields = [
             {
               presets.presets.map((p, i) => (
                 <label class="preset">
-                  <input type="radio" name="preset" value={p.id} data-pct={p.commissionPct} data-note={(p as { note?: string }).note ?? ''} checked={i === 0} />
+                  <input type="radio" name="preset" value={p.id} data-pct={p.commissionPct ?? ''} data-note={(p as { note?: string }).note ?? ''} checked={i === 0} />
                   <span>{p.label}</span>
                 </label>
               ))
@@ -79,7 +79,7 @@ const fields = [
           <div class="field">
             <label for="commissionPct">Commission / service fee</label>
             <div class="input-wrap">
-              <input class="input" id="commissionPct" name="commissionPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value={presets.presets[0].commissionPct} />
+              <input class="input" id="commissionPct" name="commissionPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value={presets.presets[0].commissionPct ?? 25} />
               <span class="unit">%</span>
             </div>
             <p class="hint small preset-note" id="preset-note">{(presets.presets[0] as { note?: string }).note}</p>
@@ -256,12 +256,20 @@ const fields = [
   form.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === 'preset') {
-      input('commissionPct').value = t.dataset.pct ?? '0';
+      if (t.dataset.pct) input('commissionPct').value = t.dataset.pct;
+      else input('commissionPct').focus();
       out('preset-note', t.dataset.note ?? '');
     }
     if (t.id === 'commissionPct') {
-      const custom = form.querySelector<HTMLInputElement>('input[name="preset"][value="custom"]');
-      if (custom) custom.checked = true;
+      const current = form.querySelector<HTMLInputElement>('input[name="preset"]:checked');
+      // A preset with a published figure becomes "My own %" once edited; one without stays selected.
+      if (current?.dataset.pct && current.dataset.pct !== t.value) {
+        const custom = form.querySelector<HTMLInputElement>('input[name="preset"][value="custom"]');
+        if (custom) {
+          custom.checked = true;
+          out('preset-note', custom.dataset.note ?? '');
+        }
+      }
     }
     update();
   });

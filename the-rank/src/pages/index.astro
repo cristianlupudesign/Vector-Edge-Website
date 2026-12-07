@@ -39,7 +39,7 @@ const countByCat = (id: string) => guides.filter((g) => g.data.category === id).
       <div class="hero__board" aria-hidden="true">
         <div class="board">
           <div class="board__row board__row--h"><span>Departures</span><span>The Rank</span></div>
-          <div class="board__row"><span class="t">MON</span><span>Hotspots + closures</span><span class="ok">ON TIME</span></div>
+          <div class="board__row"><span class="t">WKLY</span><span>Hotspots + closures</span><span class="ok">ON TIME</span></div>
           <div class="board__row"><span class="t">{NEWSLETTER.sendDay.slice(0, 3).toUpperCase()}</span><span>Weekly email</span><span class="ok">FREE</span></div>
           <div class="board__row"><span class="t">24/7</span><span>£/hour calculator</span><span class="ok">OFFLINE</span></div>
           <div class="board__row"><span class="t">NEW</span><span>{guides.length} driver guides</span><span class="amb">CHECKED</span></div>
@@ -227,6 +227,17 @@ const countByCat = (id: string) => guides.filter((g) => g.data.category === id).
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+  }
+  @media (max-width: 520px) {
+    .board__row {
+      font-size: 1.05rem;
+      grid-template-columns: 3rem 1fr auto;
+      gap: 0.5rem;
+    }
+    .ok,
+    .amb {
+      font-size: 0.85rem;
+    }
   }
   .board__row:last-child {
     border-bottom: 0;

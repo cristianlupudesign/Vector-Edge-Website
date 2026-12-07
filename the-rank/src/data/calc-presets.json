@@ -11,16 +11,16 @@
     {
       "id": "bolt",
       "label": "Bolt",
-      "commissionPct": 20,
-      "source": "",
-      "note": "Not published as one fixed London rate. Enter the figure from your own statement."
+      "commissionPct": 25,
+      "source": "https://bolt.eu/en-gb/driver/earn/united-kingdom/london/",
+      "note": "Bolt says drivers keep up to 75% of the fare in many markets, varying by location. Check your statement."
     },
     {
       "id": "freenow",
       "label": "FREENOW",
-      "commissionPct": 20,
+      "commissionPct": null,
       "source": "",
-      "note": "Not published as one fixed London rate. Enter the figure from your own statement."
+      "note": "FREENOW doesn't publish a London rate. Enter the figure from your own statement."
     },
     {
       "id": "custom",
