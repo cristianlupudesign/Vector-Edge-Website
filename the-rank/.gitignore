@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+video/node_modules/
+video/out/
+video/public/voice/
+*.log
+.DS_Store
+automation/.usage/

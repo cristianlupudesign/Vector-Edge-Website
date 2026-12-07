@@ -1,0 +1,57 @@
+---
+/**
+ * Signage-style category badge. Borrows UK road-sign grammar without copying any sign:
+ * rectangles inform, circles are about money/power, triangles warn.
+ */
+import Icon from './Icon.astro';
+import { categoryById, type SignShape } from '../data/categories';
+
+interface Props {
+  category?: string;
+  icon?: string;
+  shape?: SignShape;
+  size?: number;
+  color?: string;
+}
+const cat = Astro.props.category ? categoryById(Astro.props.category) : undefined;
+const icon = Astro.props.icon ?? cat?.icon ?? 'info';
+const shape = Astro.props.shape ?? cat?.shape ?? 'rect';
+const size = Astro.props.size ?? 48;
+const color = Astro.props.color ?? cat?.line ?? 'var(--amber)';
+const iconSize = Math.round(size * (shape === 'triangle' ? 0.42 : 0.5));
+---
+
+<span class:list={['sign', `sign--${shape}`]} style={`--sign:${color};--s:${size}px`} aria-hidden="true">
+  <svg viewBox="0 0 48 48" width={size} height={size} class="sign__frame">
+    {shape === 'rect' && <rect x="3" y="3" width="42" height="42" rx="8" />}
+    {shape === 'circle' && <circle cx="24" cy="24" r="21" />}
+    {shape === 'triangle' && <path d="M24 4.5 45 42H3z" stroke-linejoin="round" />}
+  </svg>
+  <span class="sign__icon"><Icon name={icon} size={iconSize} /></span>
+</span>
+
+<style>
+  .sign {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    flex: none;
+    color: var(--text);
+  }
+  .sign__frame {
+    position: absolute;
+    inset: 0;
+    fill: var(--surface-2);
+    stroke: var(--sign);
+    stroke-width: 3.5;
+  }
+  .sign__icon {
+    position: relative;
+    display: grid;
+  }
+  .sign--triangle .sign__icon {
+    margin-top: 22%;
+  }
+</style>
