@@ -1,0 +1,119 @@
+---
+import Icon from './Icon.astro';
+import { amazonLink, type KitItem } from '../lib/money';
+interface Props {
+  item: KitItem;
+}
+const { item } = Astro.props;
+const buy = amazonLink(item);
+// Honest labelling: "Tested" only when the owner has marked tested: true by hand.
+const badge = item.tested ? 'Tested by us' : item.label === 'recommended-by-drivers' ? 'Recommended by drivers' : 'Our pick';
+---
+
+<article class="kit" id={item.id}>
+  <header class="kit__head">
+    <span class:list={['chip', { 'chip--amber': item.tested }]}>{badge}</span>
+    <span class="kit__price">{item.priceBand}</span>
+  </header>
+  <h3 class="kit__name">{item.name}</h3>
+  <p class="kit__why">{item.why}</p>
+  <p class="kit__suits small"><strong>Suits:</strong> {item.suits}</p>
+  {
+    item.lookFor && item.lookFor.length > 0 && (
+      <div class="kit__look small">
+        <strong>Look for</strong>
+        <ul>
+          {item.lookFor.map((l) => (
+            <li>{l}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  <div class="kit__pc small">
+    <ul class="pros" aria-label="Pros">
+      {item.pros.map((p) => <li><Icon name="check" size={16} /> {p}</li>)}
+    </ul>
+    <ul class="cons" aria-label="Cons">
+      {item.cons.map((c) => <li><Icon name="minus" size={16} /> {c}</li>)}
+    </ul>
+  </div>
+  {
+    buy && (
+      <a class="btn btn--amber btn--sm kit__buy" href={buy} rel="sponsored nofollow noopener" target="_blank">
+        See it on Amazon <Icon name="external" size={18} />
+      </a>
+    )
+  }
+</article>
+
+<style>
+  .kit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+  .kit__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .kit__price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--amber-text);
+  }
+  .kit__name {
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .kit__why {
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+  .kit__suits,
+  .kit__look {
+    color: var(--text-2);
+  }
+  .kit__look ul {
+    padding-left: 1.1rem;
+    margin-top: 0.2rem;
+  }
+  .kit__pc {
+    display: grid;
+    gap: 0.4rem;
+    grid-template-columns: 1fr 1fr;
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--line);
+  }
+  .kit__pc ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .kit__pc li {
+    display: flex;
+    gap: 0.35rem;
+    align-items: flex-start;
+  }
+  .kit__pc :global(svg) {
+    flex: none;
+    margin-top: 3px;
+  }
+  .pros :global(svg) {
+    color: var(--ok);
+  }
+  .cons :global(svg) {
+    color: var(--danger);
+  }
+  .kit__buy {
+    align-self: flex-start;
+  }
+</style>

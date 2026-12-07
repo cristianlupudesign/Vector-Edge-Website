@@ -1,0 +1,110 @@
+[
+  {
+    "id": "autonet",
+    "name": "Autonet Insurance",
+    "category": "insurance",
+    "description": "Insurance broker with private hire / PCO cover options.",
+    "url": "",
+    "network": "Awin (to confirm)",
+    "cta": "Get a quote",
+    "disclosure": "Affiliate link: we may earn a commission if you buy through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "zixty",
+    "name": "Zixty",
+    "category": "insurance",
+    "description": "Temporary car insurance provider.",
+    "url": "",
+    "network": "Awin (to confirm)",
+    "cta": "Get a quote",
+    "disclosure": "Affiliate link: we may earn a commission if you buy through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "cuvva",
+    "name": "Cuvva",
+    "category": "insurance",
+    "description": "App-based temporary and flexible car insurance.",
+    "url": "",
+    "network": "Direct / Awin (to confirm)",
+    "cta": "Get a quote",
+    "disclosure": "Affiliate link: we may earn a commission if you buy through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "gocompare",
+    "name": "Go.Compare",
+    "category": "insurance",
+    "description": "Price comparison site for insurance.",
+    "url": "",
+    "network": "Awin (to confirm)",
+    "cta": "Compare quotes",
+    "disclosure": "Affiliate link: we may earn a commission if you buy through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "insurance-online",
+    "name": "Insurance Online",
+    "category": "insurance",
+    "description": "Insurance broker offering taxi and private hire cover.",
+    "url": "",
+    "network": "Awin (to confirm)",
+    "cta": "Get a quote",
+    "disclosure": "Affiliate link: we may earn a commission if you buy through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "freeagent",
+    "name": "FreeAgent",
+    "category": "money-tax",
+    "description": "Accounting software for the self-employed, including Self Assessment filing.",
+    "url": "",
+    "network": "Direct / Awin (to confirm)",
+    "cta": "Try it",
+    "disclosure": "Affiliate link: we may earn a commission if you sign up through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "quickbooks",
+    "name": "QuickBooks",
+    "category": "money-tax",
+    "description": "Accounting software with a sole-trader plan.",
+    "url": "",
+    "network": "Awin (to confirm)",
+    "cta": "Try it",
+    "disclosure": "Affiliate link: we may earn a commission if you sign up through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "hertz-pco",
+    "name": "Hertz PCO car hire",
+    "category": "cars-rental",
+    "description": "Car rental for private hire drivers.",
+    "url": "",
+    "network": "To confirm",
+    "cta": "See cars",
+    "disclosure": "Affiliate link: we may earn a commission if you rent through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  },
+  {
+    "id": "otto-car",
+    "name": "Otto Car",
+    "category": "cars-rental",
+    "description": "London PCO car rental and rent-to-buy.",
+    "url": "",
+    "network": "To confirm",
+    "cta": "See cars",
+    "disclosure": "Affiliate link: we may earn a commission if you rent through it. It doesn’t change the price you pay.",
+    "approvedCopy": "",
+    "active": false
+  }
+]

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { CATEGORIES } from '../../data/categories';
+const catNames = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.name]));
+---
+
+<BaseLayout title="Saved guides" description="Guides you’ve saved on this device." noindex breadcrumbs={[{ name: 'Saved', href: '/saved/' }]}>
+  <div class="wrap section">
+    <p class="eyebrow">On this device</p>
+    <h1>Saved guides</h1>
+    <p class="lede">Saved guides stay on this phone and open offline. Nothing is stored on our side.</p>
+    <ul class="saved mt-3" data-saved-list data-cats={JSON.stringify(catNames)}></ul>
+    <div class="empty panel mt-3" data-saved-empty hidden>
+      <p><strong>Nothing saved yet.</strong></p>
+      <p class="muted">Tap <Icon name="bookmark" size={16} class="inl" /> “Save for later” on any guide to keep it here for offline reading.</p>
+      <a class="btn btn--amber mt-2" href="/guides/">Browse guides</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getSaved, removeSaved, SAVED_EVENT } from '../../lib/saved';
+  const list = document.querySelector<HTMLUListElement>('[data-saved-list]')!;
+  const empty = document.querySelector<HTMLElement>('[data-saved-empty]')!;
+  const cats = JSON.parse(list.dataset.cats || '{}') as Record<string, string>;
+  function render() {
+    const items = getSaved();
+    empty.hidden = items.length > 0;
+    list.replaceChildren(
+      ...items.map((g) => {
+        const li = document.createElement('li');
+        li.className = 'saved__item';
+        const a = document.createElement('a');
+        a.href = g.url;
+        a.className = 'saved__link';
+        const cat = document.createElement('span');
+        cat.className = 'saved__cat';
+        cat.textContent = cats[g.category] ?? '';
+        const t = document.createElement('span');
+        t.className = 'saved__title';
+        t.textContent = g.title;
+        a.append(cat, t);
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'btn btn--ghost btn--sm';
+        rm.textContent = 'Remove';
+        rm.setAttribute('aria-label', `Remove ${g.title}`);
+        rm.addEventListener('click', () => removeSaved(g.slug));
+        li.append(a, rm);
+        return li;
+      }),
+    );
+  }
+  render();
+  window.addEventListener(SAVED_EVENT, render);
+</script>
+
+<style>
+  .lede {
+    color: var(--text-2);
+    margin-top: 0.75rem;
+  }
+  .saved {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 760px;
+  }
+  .saved :global(.saved__item) {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+  .saved :global(.saved__link) {
+    flex: 1;
+    display: grid;
+    text-decoration: none;
+    min-height: var(--tap);
+    align-content: center;
+  }
+  .saved :global(.saved__cat) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--amber-text);
+  }
+  .saved :global(.saved__title) {
+    color: var(--text);
+    font-weight: 600;
+  }
+  :global(.inl) {
+    display: inline;
+    vertical-align: -3px;
+  }
+</style>

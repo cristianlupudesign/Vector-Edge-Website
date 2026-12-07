@@ -1,0 +1,54 @@
+---
+import { formatDate } from '../lib/format';
+interface Props {
+  sources: { title: string; url: string }[];
+  lastChecked: Date;
+}
+const { sources, lastChecked } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources</h2>
+  <p class="small muted">
+    Every fact on this page was checked against these sources on {formatDate(lastChecked)}. Spotted something out of date? <a
+      href="/contact/">Tell us</a
+    >.
+  </p>
+  <ol>
+    {
+      sources.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener" target="_blank">
+            {s.title}
+          </a>
+          <span class="host small muted"> — {new URL(s.url).hostname.replace(/^www\./, '')}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .sources {
+    border-top: 2px dashed var(--line-strong);
+    padding-top: 1.5rem;
+  }
+  h2 {
+    font-size: var(--step-2);
+    margin-bottom: 0.4rem;
+  }
+  ol {
+    margin-top: 0.9rem;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+  }
+  li::marker {
+    color: var(--amber-text);
+    font-weight: 700;
+  }
+  a {
+    word-break: break-word;
+  }
+</style>

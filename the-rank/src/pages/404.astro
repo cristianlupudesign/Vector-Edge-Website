@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Wrong turn" description="This page doesn’t exist." noindex>
+  <div class="wrap section center">
+    <p class="figure-num">404</p>
+    <h1 class="mt-2">Wrong turn</h1>
+    <p class="lede">That page isn’t here. Might have moved, might never have existed. Happens to the best of us on the North Circular.</p>
+    <div class="row mt-3 links">
+      <a class="btn btn--amber" href="/">Home</a>
+      <a class="btn" href="/guides/">All guides</a>
+      <a class="btn" href="/this-week/">This Week</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .figure-num {
+    font-size: clamp(6rem, 4rem + 10vw, 11rem);
+  }
+  .lede {
+    color: var(--text-2);
+    margin: 0.75rem auto 0;
+    max-width: 46ch;
+  }
+  .links {
+    justify-content: center;
+  }
+</style>

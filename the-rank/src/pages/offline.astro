@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="You’re offline" description="No signal right now." noindex>
+  <div class="wrap section center">
+    <div class="ic"><Icon name="wifiOff" size={56} /></div>
+    <h1>No signal</h1>
+    <p class="lede">This page isn’t saved on your phone yet. These still work offline:</p>
+    <div class="row mt-3 links">
+      <a class="btn btn--amber" href="/tools/earnings-calculator/">Earnings calculator</a>
+      <a class="btn" href="/this-week/">This Week</a>
+      <a class="btn" href="/saved/">Saved guides</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .ic {
+    display: inline-grid;
+    color: var(--amber-text);
+    margin-bottom: 1rem;
+  }
+  .lede {
+    color: var(--text-2);
+    margin-top: 0.75rem;
+  }
+  .links {
+    justify-content: center;
+  }
+</style>

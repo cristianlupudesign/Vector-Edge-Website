@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import Sign from '../../components/Sign.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { getGuides, getDraftGuides } from '../../lib/content';
+import { CATEGORIES } from '../../data/categories';
+
+const guides = await getGuides();
+const drafts = await getDraftGuides();
+const groups = CATEGORIES.map((c) => ({ cat: c, guides: guides.filter((g) => g.data.category === c.id) })).filter(
+  (g) => g.guides.length,
+);
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'The Rank guides',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://therank.uk/guides/${g.id}/` })),
+};
+---
+
+<BaseLayout
+  title="Guides for London PCO drivers"
+  description="Plain-English guides for London PCO drivers: licensing, cars, insurance, tax, earnings, PCNs, charging and kit. Every fact checked and sourced."
+  breadcrumbs={[{ name: 'Guides', href: '/guides/' }]}
+  jsonLd={[itemList]}
+>
+  <div class="wrap section">
+    <p class="eyebrow">{guides.length} guides · checked against the source</p>
+    <h1>Guides</h1>
+    <p class="lede">
+      Written by a driver, for drivers. Each guide shows when it was last checked and links every source, so you can see
+      for yourself.
+    </p>
+
+    <nav aria-label="Topics" class="chips mt-3">
+      {
+        CATEGORIES.map((c) => (
+          <a href={`/topics/${c.id}/`} class="chip-link">
+            <Sign category={c.id} size={28} /> {c.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      groups.map(({ cat, guides: gs }) => (
+        <section class="mt-4" aria-labelledby={`g-${cat.id}`}>
+          <h2 id={`g-${cat.id}`} class="group-h">
+            <Sign category={cat.id} size={40} />
+            <a href={`/topics/${cat.id}/`}>{cat.name}</a>
+          </h2>
+          <div class="grid mt-2">
+            {gs.map((g) => (
+              <GuideCard
+                slug={g.id}
+                title={g.data.title}
+                description={g.data.description}
+                category={g.data.category}
+                lastChecked={g.data.lastChecked}
+                figure={g.data.keyFigures[0]}
+              />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    {
+      drafts.length > 0 && (
+        <section class="mt-4 soon" aria-labelledby="soon-h">
+          <h2 id="soon-h">Coming up</h2>
+          <p class="muted">Being researched and checked now. Get them first in the newsletter.</p>
+          <ul>
+            {drafts.map((d) => (
+              <li>{d.data.title}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="mt-4"><NewsletterForm source="guides-index" /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .lede {
+    color: var(--text-2);
+    max-width: 58ch;
+    margin-top: 0.75rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+    min-height: 44px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .chip-link:hover {
+    border-color: var(--amber);
+  }
+  .group-h {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--step-2);
+  }
+  .group-h a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .soon ul {
+    margin-top: 0.75rem;
+    columns: 2 16rem;
+    column-gap: 2rem;
+    padding-left: 1.2rem;
+    color: var(--text-2);
+  }
+  .soon li {
+    break-inside: avoid;
+    padding: 0.2rem 0;
+  }
+</style>

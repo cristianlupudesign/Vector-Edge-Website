@@ -1,0 +1,33 @@
+---
+/** Simple text page (about, legal, contact). */
+import BaseLayout from './BaseLayout.astro';
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  updated?: string;
+  noindex?: boolean;
+}
+const { title, description, eyebrow, updated, noindex } = Astro.props;
+const href = Astro.url.pathname;
+---
+
+<BaseLayout title={title} description={description} noindex={noindex} breadcrumbs={[{ name: title, href }]}>
+  <article class="wrap--narrow section">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="title">{title}</h1>
+    {updated && <p class="small muted mt-1">Last updated {updated}</p>}
+    <div class="rank-stripe mt-2"></div>
+    <div class="prose mt-3">
+      <slot />
+    </div>
+    <slot name="after" />
+  </article>
+</BaseLayout>
+
+<style>
+  .title {
+    font-size: var(--step-4);
+    margin-top: 0.4rem;
+  }
+</style>

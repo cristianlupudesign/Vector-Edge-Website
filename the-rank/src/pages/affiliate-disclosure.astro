@@ -1,0 +1,63 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { AMAZON } from '../config';
+---
+
+<PageLayout
+  title="Affiliate disclosure"
+  eyebrow="How we make money"
+  updated="7 December 2026"
+  description="How The Rank makes money: affiliate links, Amazon, sponsors and house ads, and how we keep it separate from what we write."
+>
+  <p>The Rank is free to read. Here is exactly how it pays for itself, so you can judge what we write with all the facts.</p>
+
+  <h2>Affiliate links</h2>
+  <p>
+    Some links go to partners such as insurers, insurance comparison sites, accounting apps and car rental firms. If you
+    click one and buy or sign up, the partner may pay us a commission. You don’t pay more because of it.
+  </p>
+  <ul>
+    <li>Affiliate links run through <code>therank.uk/go/…</code> and are marked <code>rel="sponsored"</code>.</li>
+    <li>Any page with affiliate links says so in a line at the top.</li>
+    <li>Partner descriptions use only wording the partner has approved.</li>
+    <li>Whether a partner pays us never decides what we say about them, or whether we mention them.</li>
+  </ul>
+
+  <h2>Amazon</h2>
+  {
+    AMAZON.AMAZON_ENABLED ? (
+      <p>
+        As an Amazon Associate we earn from qualifying purchases. Buy buttons on Driver Kit pages are Amazon affiliate links.
+      </p>
+    ) : (
+      <p>We don’t currently use Amazon affiliate links. If we start, this page and every Driver Kit page will say so.</p>
+    )
+  }
+  <p>
+    We only call a product “tested” when we’ve used it ourselves on shift. Everything else is labelled “our pick” and is
+    based on what to look for, not a hands-on test.
+  </p>
+
+  <h2>Insurance</h2>
+  <p>
+    We explain how PCO insurance works and link to quote and comparison pages. We are not an insurance broker and we don’t
+    recommend a particular policy for your circumstances. That would be regulated advice. Always check the policy
+    documents, and get advice from an authorised broker if you’re unsure.
+  </p>
+
+  <h2>Sponsors</h2>
+  <p>
+    Sometimes a company pays to appear in the newsletter or on the site. Sponsored slots are always labelled “Sponsored” and
+    are kept apart from our own writing. Sponsors don’t see or approve our guides.
+  </p>
+
+  <h2>House ads</h2>
+  <p>
+    The Rank’s founder also runs VectorEdge, a signwriting and graphics business. Ads for it are labelled “From the
+    founder’s other business”, and there’s never more than one per page. VectorEdge doesn’t offer advertising or graphics
+    for licensed private hire vehicles, because TfL restricts signs and advertising on PHVs.
+  </p>
+
+  <h2>Questions</h2>
+  <p>Ask us anything about this on the <a href="/contact/">contact page</a>.</p>
+</PageLayout>

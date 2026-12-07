@@ -1,0 +1,445 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import GuideCard from '../components/GuideCard.astro';
+import RouteDivider from '../components/RouteDivider.astro';
+import InstallPrompt from '../components/InstallPrompt.astro';
+import HotspotList from '../components/HotspotList.astro';
+import Icon from '../components/Icon.astro';
+import Sign from '../components/Sign.astro';
+import PromoSlot from '../components/PromoSlot.astro';
+import { getGuides, getWeeks, START_HERE } from '../lib/content';
+import { CATEGORIES } from '../data/categories';
+import { FEATURES, NEWSLETTER } from '../config';
+import { formatDate } from '../lib/format';
+
+const guides = await getGuides();
+const weeks = await getWeeks();
+const week = weeks[0];
+const latest = [...guides].sort((a, b) => b.data.lastChecked.getTime() - a.data.lastChecked.getTime()).slice(0, 6);
+const startHere = START_HERE.map((s) => ({ ...s, guide: guides.find((g) => g.id === s.slug) })).filter((s) => s.guide);
+const countByCat = (id: string) => guides.filter((g) => g.data.category === id).length;
+---
+
+<BaseLayout title="The Rank">
+  <section class="hero dot-grid">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">For London PCO drivers · Uber · Bolt · FREENOW</p>
+        <h1 class="hero__h">Know the road <span class="hl">before</span> you log on.</h1>
+        <p class="hero__lede">
+          Where the work is this week, what’s shut, what changed at TfL, and what you actually take home. Written by a
+          driver, checked against the source, free.
+        </p>
+        <div class="row hero__ctas">
+          <a class="btn btn--amber" href="/this-week/"><Icon name="calendar" size={20} /> This week’s hotspots</a>
+          <a class="btn" href="/tools/earnings-calculator/"><Icon name="calc" size={20} /> Real £/hour calculator</a>
+        </div>
+      </div>
+      <div class="hero__board" aria-hidden="true">
+        <div class="board">
+          <div class="board__row board__row--h"><span>Departures</span><span>The Rank</span></div>
+          <div class="board__row"><span class="t">MON</span><span>Hotspots + closures</span><span class="ok">ON TIME</span></div>
+          <div class="board__row"><span class="t">{NEWSLETTER.sendDay.slice(0, 3).toUpperCase()}</span><span>Weekly email</span><span class="ok">FREE</span></div>
+          <div class="board__row"><span class="t">24/7</span><span>£/hour calculator</span><span class="ok">OFFLINE</span></div>
+          <div class="board__row"><span class="t">NEW</span><span>{guides.length} driver guides</span><span class="amb">CHECKED</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap section nl-wrap">
+    <NewsletterForm source="home-hero" />
+  </div>
+
+  {
+    week && (
+      <section class="section wrap" aria-labelledby="hot-h">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">{week.data.title}</p>
+            <h2 id="hot-h">This week’s hotspots</h2>
+          </div>
+          <a class="btn btn--sm btn--ghost" href="/this-week/">
+            Full week <Icon name="arrow" size={18} />
+          </a>
+        </div>
+        <p class="sec-lede">{week.data.summary}</p>
+        <HotspotList hotspots={week.data.hotspots.slice(0, 4)} />
+        <p class="small muted mt-2">Checked {formatDate(week.data.lastChecked)}. Times from the venues; finish times are our estimate.</p>
+      </section>
+    )
+  }
+
+  <RouteDivider label="Start here" />
+
+  <section class="section wrap" aria-labelledby="start-h">
+    <p class="eyebrow">New to PCO?</p>
+    <h2 id="start-h">Start here</h2>
+    <p class="sec-lede">The four stops between “thinking about it” and “first job accepted”. In order.</p>
+    <ol class="start">
+      {
+        startHere.map((s, i) => (
+          <li class="start__stop">
+            <span class="start__num">{i + 1}</span>
+            <a href={`/guides/${s.slug}/`} class="start__link">
+              <span class="start__step">{s.step}</span>
+              <span class="start__title">{s.guide!.data.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap calc-teaser" aria-labelledby="calc-h">
+    <div class="calc-teaser__card">
+      <div>
+        <p class="eyebrow">Tool</p>
+        <h2 id="calc-h">£1,000 gross is not £1,000.</h2>
+        <p class="sec-lede">
+          Take off commission, rent, insurance, charging, the Congestion Charge and that one PCN. Then divide by the hours you
+          were actually online. That’s your real hourly rate.
+        </p>
+        <a class="btn btn--amber mt-2" href="/tools/earnings-calculator/">Work out my real £/hour <Icon name="arrow" size={20} /></a>
+        <p class="small muted mt-1">Runs on your phone. Nothing is sent anywhere.</p>
+      </div>
+      <div class="dash" aria-hidden="true">
+        <div class="dash__item"><span class="dash__l">Gross</span><span class="dash__v strike">£/hr</span></div>
+        <div class="dash__item dash__item--big"><span class="dash__l">Real</span><span class="dash__v">£?.??</span><span class="dash__l">per hour</span></div>
+      </div>
+    </div>
+  </section>
+
+  <RouteDivider color="var(--amber)" flip label="Latest guides" />
+
+  <section class="section wrap" aria-labelledby="latest-h">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Checked against the source</p>
+        <h2 id="latest-h">Latest guides</h2>
+      </div>
+      <a class="btn btn--sm btn--ghost" href="/guides/">All guides <Icon name="arrow" size={18} /></a>
+    </div>
+    <div class="grid mt-3">
+      {
+        latest.map((g) => (
+          <GuideCard
+            slug={g.id}
+            title={g.data.title}
+            description={g.data.description}
+            category={g.data.category}
+            lastChecked={g.data.lastChecked}
+            figure={g.data.keyFigures[0]}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="topics-h">
+    <p class="eyebrow">Browse</p>
+    <h2 id="topics-h">Every topic</h2>
+    <ul class="topics mt-3">
+      {
+        CATEGORIES.map((c) => (
+          <li>
+            <a href={`/topics/${c.id}/`} class="topic">
+              <Sign category={c.id} size={44} />
+              <span>
+                <span class="topic__name">{c.name}</span>
+                <span class="topic__count small muted">
+                  {countByCat(c.id) ? `${countByCat(c.id)} guide${countByCat(c.id) > 1 ? 's' : ''}` : 'Coming soon'}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    FEATURES.installPrompt && (
+      <div class="wrap">
+        <InstallPrompt />
+      </div>
+    )
+  }
+
+  <div class="wrap section">
+    <PromoSlot />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 2rem + 4vw, 5.5rem);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .hero__inner {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+  .hero__h {
+    font-size: var(--step-5);
+    line-height: 0.92;
+    margin-top: 0.75rem;
+  }
+  .hl {
+    color: var(--amber-text);
+    background: linear-gradient(transparent 82%, color-mix(in srgb, var(--amber) 35%, transparent) 82%);
+  }
+  .hero__lede {
+    margin-top: 1.25rem;
+    font-size: var(--step-1);
+    color: var(--text-2);
+    max-width: 38ch;
+    line-height: 1.45;
+  }
+  .hero__ctas {
+    margin-top: 1.75rem;
+  }
+  .board {
+    font-family: var(--font-display);
+    background: #0a0b0c;
+    border: 1px solid #2a2e33;
+    border-radius: var(--r);
+    padding: 0.75rem;
+    box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.7);
+    color: #f3f0e9;
+  }
+  .board__row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.7rem 0.6rem;
+    border-bottom: 1px dashed #2a2e33;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .board__row:last-child {
+    border-bottom: 0;
+  }
+  .board__row--h {
+    grid-template-columns: 1fr auto;
+    color: #ffb400;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+  }
+  .t {
+    color: #ffb400;
+  }
+  .ok {
+    color: #5bd97a;
+    font-size: 1rem;
+  }
+  .amb {
+    color: #ffb400;
+    font-size: 1rem;
+  }
+  .nl-wrap {
+    padding-bottom: 0;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .sec-lede {
+    color: var(--text-2);
+    max-width: 60ch;
+    margin-top: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .start {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    position: relative;
+    counter-reset: s;
+  }
+  @media (min-width: 860px) {
+    .start {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .start::before {
+      content: '';
+      position: absolute;
+      left: 2rem;
+      right: 2rem;
+      top: 1.6rem;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+  }
+  @media (max-width: 859px) {
+    .start::before {
+      content: '';
+      position: absolute;
+      left: 1.45rem;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      width: 6px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+    .start__stop {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr;
+      gap: 0.75rem;
+      align-items: center;
+    }
+  }
+  .start__stop {
+    position: relative;
+  }
+  .start__num {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 6px solid var(--text);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+  }
+  .start__stop:last-child .start__num {
+    background: var(--amber);
+    color: var(--amber-ink);
+    border-color: var(--bg);
+    box-shadow: 0 0 0 4px var(--amber);
+  }
+  .start__link {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    text-decoration: none;
+    min-height: 100%;
+  }
+  @media (max-width: 859px) {
+    .start__link {
+      margin-top: 0;
+    }
+  }
+  .start__link:hover {
+    border-color: var(--amber);
+  }
+  .start__step {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber-text);
+    font-size: 1.1rem;
+  }
+  .start__title {
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .calc-teaser__card {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  }
+  @media (min-width: 860px) {
+    .calc-teaser__card {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  .dash {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 0.75rem;
+  }
+  .dash__item {
+    display: grid;
+    align-content: center;
+    gap: 0.2rem;
+    padding: 1rem;
+    border-radius: var(--r);
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .dash__item--big {
+    border: 2px solid var(--amber);
+  }
+  .dash__l {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dash__v {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-4);
+    line-height: 0.95;
+    color: var(--amber-text);
+  }
+  .strike {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--danger);
+    font-size: var(--step-3);
+  }
+  .topics {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+  .topic {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--r);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    min-height: 68px;
+  }
+  .topic:hover {
+    border-color: var(--line-strong);
+  }
+  .topic__name {
+    display: block;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.1;
+  }
+  .topic__count {
+    display: block;
+  }
+</style>

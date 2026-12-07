@@ -1,0 +1,206 @@
+---
+import { render } from 'astro:content';
+import HotspotList from './HotspotList.astro';
+import Icon from './Icon.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import PromoSlot from './PromoSlot.astro';
+import type { Week } from '../lib/content';
+import { formatDate } from '../lib/format';
+
+interface Props {
+  week: Week;
+  isLatest: boolean;
+  previous?: Week;
+}
+const { week, isLatest, previous } = Astro.props;
+const d = week.data;
+const { Content } = await render(week);
+const end = new Date(d.weekOf.getTime() + 6 * 86400000);
+---
+
+<section class="wk-head dot-grid">
+  <div class="wrap">
+    <p class="eyebrow">{isLatest ? 'This week' : 'Archive'} · {formatDate(d.weekOf, 'day')} – {formatDate(end, 'day')}</p>
+    <h1>{isLatest ? 'This week on the London roads' : d.title}</h1>
+    <p class="wk-sum">{d.summary}</p>
+    <div class="wk-stats">
+      <div><span class="figure-num">{d.hotspots.length}</span><span class="lbl">Hotspots</span></div>
+      <div><span class="figure-num">{d.closures.length}</span><span class="lbl">Closures</span></div>
+      <div><span class="figure-num">{d.changes.length}</span><span class="lbl">Rule changes</span></div>
+    </div>
+    <p class="small muted">
+      <Icon name="check" size={16} class="inline-ic" /> Checked {formatDate(d.lastChecked)}. Every item links to its source. Times
+      from the venue or organiser; finish times are our estimate.
+    </p>
+  </div>
+</section>
+
+<div class="wrap wk-body">
+  <section aria-labelledby="h-hot">
+    <h2 id="h-hot" class="wk-h"><span class="wk-ic"><Icon name="pin" /></span> Hotspots</h2>
+    {d.hotspots.length ? <HotspotList hotspots={d.hotspots} /> : <p class="muted">Nothing big confirmed this week.</p>}
+  </section>
+
+  <section aria-labelledby="h-close">
+    <h2 id="h-close" class="wk-h"><span class="wk-ic"><Icon name="cone" /></span> Road closures and roadworks</h2>
+    <ul class="list">
+      {
+        d.closures.map((c) => (
+          <li class="item">
+            <p class="item__h">{c.road}</p>
+            <p class="item__meta small">
+              <span>{c.area}</span>
+              <span class="when">{c.when}</span>
+            </p>
+            <p class="item__d">{c.detail}</p>
+            <a class="small muted" href={c.source} rel="noopener" target="_blank">
+              Source: {new URL(c.source).hostname.replace(/^www\./, '')}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules" class="wk-h"><span class="wk-ic"><Icon name="rule" /></span> Rule and fee changes</h2>
+    <ul class="list">
+      {
+        d.changes.map((c) => (
+          <li class="item item--rule">
+            <p class="item__h">{c.title}</p>
+            <p class="item__meta small">
+              <span class="when">From {c.effective}</span>
+            </p>
+            <p class="item__d">{c.detail}</p>
+            <a class="small muted" href={c.source} rel="noopener" target="_blank">
+              Source: {new URL(c.source).hostname.replace(/^www\./, '')}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="prose notes">
+    <Content />
+  </section>
+
+  <PromoSlot />
+
+  <nav class="row wk-nav" aria-label="Weeks">
+    {
+      previous && (
+        <a class="btn btn--sm btn--ghost" href={`/this-week/${previous.id}/`}>
+          <Icon name="arrowLeft" size={18} /> {previous.data.title}
+        </a>
+      )
+    }
+    <a class="btn btn--sm btn--ghost" href="/this-week/archive/">All past weeks</a>
+  </nav>
+
+  <NewsletterForm heading="Get this in your inbox" source="this-week" />
+</div>
+
+<style>
+  .wk-head {
+    border-bottom: 1px solid var(--line);
+    padding-block: 2rem 2.25rem;
+  }
+  .wk-head h1 {
+    margin-top: 0.4rem;
+    max-width: 18ch;
+  }
+  .wk-sum {
+    margin-top: 0.9rem;
+    font-size: var(--step-1);
+    color: var(--text-2);
+    max-width: 52ch;
+    line-height: 1.45;
+  }
+  .wk-stats {
+    display: flex;
+    gap: 2rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .wk-stats div {
+    display: grid;
+  }
+  .lbl {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  :global(.inline-ic) {
+    display: inline;
+    vertical-align: -3px;
+    color: var(--ok);
+  }
+  .wk-body {
+    display: grid;
+    gap: 3rem;
+    padding-top: 2.5rem;
+  }
+  .wk-h {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: var(--step-3);
+  }
+  .wk-ic {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 2px solid var(--amber);
+    color: var(--amber-text);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  }
+  .item {
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--danger);
+    border-radius: var(--r);
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+  }
+  .item--rule {
+    border-left-color: var(--accent);
+  }
+  .item__h {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+  .item__meta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+  }
+  .when {
+    color: var(--amber-text);
+    font-weight: 600;
+  }
+  .item__d {
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+  .notes:empty {
+    display: none;
+  }
+</style>

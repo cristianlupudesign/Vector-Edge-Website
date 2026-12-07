@@ -1,0 +1,186 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BottomNav from '../components/BottomNav.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, SOCIAL, ANALYTICS } from '../config';
+import barlow800 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
+import barlow700 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+export interface Crumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: Crumb[];
+  affiliateLinks?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = '/og-default.png',
+  imageAlt = 'The Rank — the London PCO driver’s weekly edge',
+  type = 'website',
+  noindex = false,
+  jsonLd = [],
+  breadcrumbs = [],
+  affiliateLinks = false,
+  publishedTime,
+  modifiedTime,
+  bodyClass,
+} = Astro.props;
+
+const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.props.canonical ?? Astro.url.pathname, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+
+const sameAs = Object.entries(SOCIAL)
+  .filter(([, v]) => v)
+  .map(([k, v]) =>
+    k === 'instagram'
+      ? `https://www.instagram.com/${v}/`
+      : k === 'tiktok'
+        ? `https://www.tiktok.com/@${v}`
+        : k === 'youtube'
+          ? `https://www.youtube.com/@${v}`
+          : k === 'facebook'
+            ? `https://www.facebook.com/${v}`
+            : `https://x.com/${v}`,
+  );
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: { '@type': 'ImageObject', url: `${SITE.url}/icons/icon-512.png`, width: 512, height: 512 },
+  email: SITE.contactEmail,
+  ...(sameAs.length ? { sameAs } : {}),
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: SITE.lang,
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+const crumbLd =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [{ name: 'Home', href: '/' }, ...breadcrumbs].map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: c.name,
+          item: new URL(c.href, SITE.url).href,
+        })),
+      }
+    : null;
+const ld = [org, website, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
+---
+
+<!doctype html>
+<html lang={SITE.lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <script is:inline>
+      (function () {
+        let t = null;
+        try {
+          t = localStorage.getItem('rank-theme');
+        } catch {
+          t = null;
+        }
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+
+    <link rel="preload" href={barlow800} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={barlow700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="The Rank" />
+    <link rel="alternate" type="application/rss+xml" title="The Rank — guides" href="/guides/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="The Rank — newsletter" href="/newsletter/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {SOCIAL.x && <meta name="twitter:site" content={`@${SOCIAL.x}`} />}
+
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+
+    {
+      ANALYTICS.plausibleDomain && (
+        <script defer data-domain={ANALYTICS.plausibleDomain} src="https://plausible.io/js/script.js" />
+      )
+    }
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    {affiliateLinks && <AffiliateDisclosure />}
+    {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <BottomNav />
+
+    <script>
+      import { initApp } from '../lib/app';
+      initApp();
+    </script>
+  </body>
+</html>

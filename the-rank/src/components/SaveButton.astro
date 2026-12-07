@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  slug: string;
+  title: string;
+  category: string;
+}
+const { slug, title, category } = Astro.props;
+---
+
+<button
+  type="button"
+  class="btn btn--sm save-btn"
+  data-save-guide
+  data-slug={slug}
+  data-title={title}
+  data-category={category}
+  data-url={`/guides/${slug}/`}
+  aria-pressed="false"
+>
+  <span class="when-off"><Icon name="bookmark" size={18} /> Save for later</span>
+  <span class="when-on"><Icon name="bookmarkFill" size={18} /> Saved</span>
+</button>
+
+<script>
+  import { isSaved, toggleSaved } from '../lib/saved';
+  document.querySelectorAll<HTMLButtonElement>('[data-save-guide]').forEach((btn) => {
+    const d = btn.dataset;
+    const set = (on: boolean) => btn.setAttribute('aria-pressed', String(on));
+    set(isSaved(d.slug!));
+    btn.addEventListener('click', () => {
+      set(toggleSaved({ slug: d.slug!, title: d.title!, category: d.category!, url: d.url! }));
+    });
+  });
+</script>
+
+<style>
+  .save-btn .when-on {
+    display: none;
+  }
+  .save-btn[aria-pressed='true'] .when-on {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .save-btn[aria-pressed='true'] .when-off {
+    display: none;
+  }
+  .save-btn[aria-pressed='true'] {
+    --b-bd: var(--amber);
+    color: var(--amber-text);
+  }
+  .when-off {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+</style>

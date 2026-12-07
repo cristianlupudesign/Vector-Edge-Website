@@ -1,0 +1,19 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+
+<PageLayout title="Contact" eyebrow="Get in touch" description="Contact The Rank: corrections, tips, advertising and anything else.">
+  <p>The quickest way to reach us is email: <a href={`mailto:${SITE.contactEmail}`}><strong>{SITE.contactEmail}</strong></a>.</p>
+  <h2>What to write about</h2>
+  <ul>
+    <li><strong>Corrections.</strong> Spotted a fee, rule or date that’s out of date? Tell us which page and, if you can, the source. We check and fix fast.</li>
+    <li><strong>Tips and stories.</strong> Use the <a href="/submit/">tip form</a> so it reaches the newsletter.</li>
+    <li><strong>Advertising and sponsorship.</strong> See <a href="/advertise/">Advertise</a>.</li>
+    <li><strong>Your data.</strong> Requests about your personal data go to the same address. See our <a href="/privacy/">privacy notice</a>.</li>
+  </ul>
+  <p>
+    We can’t give personal tax, legal or insurance advice, or help with a specific PCN or licensing case. For those, go to
+    TfL, HMRC, London Tribunals or a qualified adviser.
+  </p>
+</PageLayout>

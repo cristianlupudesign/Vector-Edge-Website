@@ -1,0 +1,88 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE, ANALYTICS } from '../config';
+---
+
+<PageLayout
+  title="Privacy and cookies"
+  eyebrow="Your data"
+  updated="7 December 2026"
+  description="How The Rank handles your personal data under UK GDPR: the newsletter, what's stored on your device, and your rights."
+>
+  <p>
+    Short version: we collect as little as we can. The site sets no tracking cookies. If you join the newsletter, we hold
+    your email address to send it. Everything else, like your calculator figures and saved guides, stays on your own
+    device.
+  </p>
+
+  <h2>Who we are</h2>
+  <p>
+    The Rank (therank.uk) is the data controller for personal data collected through this site and the newsletter. Contact
+    us about anything on this page at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+  </p>
+
+  <h2>What we collect and why</h2>
+  <table>
+    <thead><tr><th>What</th><th>Why</th><th>Legal basis</th><th>How long</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Your email address, and when and where you signed up</td>
+        <td>To send the weekly newsletter</td>
+        <td>Consent (you can withdraw it any time)</td>
+        <td>Until you unsubscribe, then removed from active lists</td>
+      </tr>
+      <tr>
+        <td>Basic email stats (opens and clicks)</td>
+        <td>To see which sections are useful</td>
+        <td>Legitimate interests</td>
+        <td>While you’re subscribed</td>
+      </tr>
+      <tr>
+        <td>Emails you send us, including tips and stories</td>
+        <td>To reply, and to publish tips you’ve agreed we can use</td>
+        <td>Legitimate interests / consent for publishing</td>
+        <td>Up to 2 years, unless published</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>We never sell or rent your details.</p>
+
+  <h2>Who processes it for us</h2>
+  <ul>
+    <li><strong>Beehiiv</strong> runs the newsletter. Your email address is stored with them. Beehiiv is based in the US; transfers are covered by the safeguards UK data protection law requires.</li>
+    <li><strong>GitHub Pages</strong> hosts the site. Like any web host, it may log your IP address for security. See GitHub’s privacy statement.</li>
+    {ANALYTICS.plausibleDomain && <li><strong>Plausible Analytics</strong> counts visits without cookies and without collecting personal data.</li>}
+  </ul>
+
+  <h2>Cookies and storage on your device</h2>
+  <p>The Rank sets no cookies. To make the site work like an app, it stores a few things in your browser’s local storage, on your device only. They are never sent to us:</p>
+  <ul>
+    <li><code>rank-theme</code>: light or dark mode.</li>
+    <li><code>rank-saved-guides</code>: the guides you’ve saved.</li>
+    <li><code>rank-calc-v1</code>: your last calculator inputs, so you don’t have to type them again.</li>
+    <li><code>rank-install-dismissed</code> / <code>rank-installed</code>: whether to show the install prompt.</li>
+  </ul>
+  <p>
+    The app also keeps copies of pages you’ve visited so they work offline (the browser’s cache storage). You can clear all
+    of this in your browser settings, or use “Reset” on the calculator.
+  </p>
+  <p>
+    When you click an affiliate link and land on a partner’s site, that partner may set its own cookies to track the
+    referral. Their privacy policy applies there.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Under UK GDPR you can ask for a copy of your data, ask us to correct or delete it, object to how we use it, or ask us
+    to restrict it. Unsubscribe from the newsletter with the link in any email. To use any other right, email us. We’ll
+    reply within one month.
+  </p>
+  <p>
+    If you’re unhappy with how we handle your data you can complain to the Information Commissioner’s Office:
+    <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a>. We’d appreciate the
+    chance to sort it out first.
+  </p>
+
+  <h2>Changes</h2>
+  <p>If this notice changes, we’ll update the date at the top. Big changes will be mentioned in the newsletter.</p>
+</PageLayout>

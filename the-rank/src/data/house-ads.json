@@ -1,0 +1,24 @@
+[
+  {
+    "id": "vectoredge-van-lettering",
+    "business": "VectorEdge",
+    "headline": "Got a van for the side hustle?",
+    "body": "Van signwriting and cut-vinyl lettering for drivers who run a second business: removals, courier, trades. Clean, legal, built to last on London roads.",
+    "cta": "Get a van lettering quote",
+    "url": "https://vectoredge.co.uk/?utm_source=therank&utm_medium=house_ad&utm_campaign=van_lettering",
+    "audience": ["money-tax", "cars-rental", "apps-earnings", "driver-kit"],
+    "active": true,
+    "note": "Never advertise wraps, signage or graphics for licensed PHVs — TfL restricts advertising and signage on PHVs."
+  },
+  {
+    "id": "vectoredge-courier-graphics",
+    "business": "VectorEdge",
+    "headline": "Riding couriers between shifts?",
+    "body": "Custom helmet and bike graphics for courier riders: reflective options, your name or number, made to fit your kit.",
+    "cta": "See rider graphics",
+    "url": "https://vectoredge.co.uk/?utm_source=therank&utm_medium=house_ad&utm_campaign=courier_graphics",
+    "audience": ["safety", "health-comfort", "apps-earnings", "driver-kit"],
+    "active": true,
+    "note": "Not for PHVs."
+  }
+]

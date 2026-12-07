@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WeekView from '../../components/WeekView.astro';
+import { getWeeks, type Week } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const weeks = await getWeeks();
+  return weeks.map((w, i) => ({ params: { week: w.id }, props: { week: w, previous: weeks[i + 1], isLatest: i === 0 } }));
+}
+interface Props {
+  week: Week;
+  previous?: Week;
+  isLatest: boolean;
+}
+const { week, previous, isLatest } = Astro.props;
+---
+
+<BaseLayout
+  title={week.data.title}
+  description={week.data.summary}
+  canonical={isLatest ? `/this-week/${week.id}/` : undefined}
+  breadcrumbs={[
+    { name: 'This Week', href: '/this-week/' },
+    { name: week.data.title, href: `/this-week/${week.id}/` },
+  ]}
+>
+  <WeekView week={week} isLatest={false} previous={previous} />
+</BaseLayout>

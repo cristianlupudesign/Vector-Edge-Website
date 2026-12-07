@@ -1,0 +1,129 @@
+---
+/** Guide card styled as a dashboard tile. */
+import Sign from './Sign.astro';
+import Icon from './Icon.astro';
+import { categoryById } from '../data/categories';
+import { formatDate } from '../lib/format';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  lastChecked: Date;
+  figure?: { label: string; value: string };
+  size?: 'normal' | 'wide';
+}
+const { slug, title, description, category, lastChecked, figure, size = 'normal' } = Astro.props;
+const cat = categoryById(category);
+---
+
+<article class:list={['tile', `tile--${size}`]} style={`--line-c:${cat?.line ?? 'var(--amber)'}`}>
+  <div class="tile__top">
+    <Sign category={category} size={40} />
+    <span class="tile__cat">{cat?.name}</span>
+    {
+      figure && (
+        <span class="tile__fig" title={figure.label}>
+          {figure.value}
+        </span>
+      )
+    }
+  </div>
+  <h3 class="tile__title">
+    <a href={`/guides/${slug}/`} class="tile__link">{title}</a>
+  </h3>
+  <p class="tile__desc">{description}</p>
+  <p class="tile__meta small">
+    <Icon name="check" size={16} />
+    <span>Checked {formatDate(lastChecked, 'short')}</span>
+    <span class="tile__go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+  </p>
+</article>
+
+<style>
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1rem 1.15rem 1rem;
+    background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 70%, var(--bg)) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+    overflow: hidden;
+  }
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--line-c);
+  }
+  .tile:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+  .tile:focus-within {
+    border-color: var(--amber);
+  }
+  .tile__top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .tile__cat {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .tile__fig {
+    margin-left: auto;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--amber-text);
+    line-height: 1;
+  }
+  .tile__title {
+    font-size: 1.55rem;
+    line-height: 1.08;
+    text-transform: none;
+  }
+  .tile__link {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .tile__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .tile__link:focus-visible {
+    outline: none;
+  }
+  .tile__desc {
+    color: var(--text-2);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .tile__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .tile__go {
+    margin-left: auto;
+    color: var(--amber-text);
+  }
+</style>

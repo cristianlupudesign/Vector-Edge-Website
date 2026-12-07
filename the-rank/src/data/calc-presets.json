@@ -1,0 +1,43 @@
+{
+  "note": "Operator presets for the earnings calculator. Only change commissionPct to a figure confirmed on the operator's own site; set source to that page.",
+  "presets": [
+    {
+      "id": "uber",
+      "label": "Uber",
+      "commissionPct": 25,
+      "source": "https://help.uber.com/en-GB/driving-and-delivering/article/understanding-ubers-variable-service-fee?nodeId=7448ffcc-ab98-4a32-b7fc-e9c17a58bb41",
+      "note": "Uber says its variable service fee aims to be as close to 25% as possible over time."
+    },
+    {
+      "id": "bolt",
+      "label": "Bolt",
+      "commissionPct": 20,
+      "source": "",
+      "note": "Not published as one fixed London rate. Enter the figure from your own statement."
+    },
+    {
+      "id": "freenow",
+      "label": "FREENOW",
+      "commissionPct": 20,
+      "source": "",
+      "note": "Not published as one fixed London rate. Enter the figure from your own statement."
+    },
+    {
+      "id": "custom",
+      "label": "My own %",
+      "commissionPct": 20,
+      "source": "",
+      "note": "Enter your own figure."
+    }
+  ],
+  "congestionCharge": {
+    "rate": 18,
+    "evAutoPayRate": 13.5,
+    "source": "https://content.tfl.gov.uk/02-26-tph-notice-changes-to-the-congestion-charge-scheme.pdf"
+  },
+  "ulez": {
+    "rate": 12.5,
+    "source": "https://content.tfl.gov.uk/ulez-online-factsheet-jul-sep2025.pdf"
+  },
+  "defaultTaxPct": 25
+}

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { FEATURES } from '../../config';
+---
+
+<BaseLayout
+  title="Tools for London PCO drivers"
+  description="Free tools for London PCO drivers. Start with the earnings calculator: your real hourly rate after every cost."
+  breadcrumbs={[{ name: 'Tools', href: '/tools/' }]}
+>
+  <div class="wrap section">
+    <p class="eyebrow">Tools</p>
+    <h1>Tools</h1>
+    <div class="grid mt-3">
+      <a href="/tools/earnings-calculator/" class="tool">
+        <span class="tool__ic"><Icon name="calc" size={36} /></span>
+        <span class="tool__name">Earnings calculator</span>
+        <span class="muted">Your real £/hour and £/mile after commission, rent, insurance, charging, the Congestion Charge and PCNs. Works offline.</span>
+      </a>
+      {
+        FEATURES.breaksMap && (
+          <a href="/breaks/" class="tool">
+            <span class="tool__ic"><Icon name="pin" size={36} /></span>
+            <span class="tool__name">Break spots map</span>
+            <span class="muted">Toilets, food and legal places to stop.</span>
+          </a>
+        )
+      }
+      <div class="tool tool--soon">
+        <span class="tool__ic"><Icon name="pin" size={36} /></span>
+        <span class="tool__name">Break spots map</span>
+        <span class="muted">Coming later: toilets, cheap food and legal places to stop between jobs.</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tool {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-radius: var(--r);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--text);
+  }
+  a.tool:hover {
+    border-color: var(--amber);
+  }
+  .tool__ic {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: var(--amber);
+    color: var(--amber-ink);
+  }
+  .tool--soon {
+    opacity: 0.7;
+  }
+  .tool--soon .tool__ic {
+    background: var(--surface-3);
+    color: var(--muted);
+  }
+  .tool__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.7rem;
+    text-transform: uppercase;
+  }
+</style>

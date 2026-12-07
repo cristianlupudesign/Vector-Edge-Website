@@ -1,0 +1,49 @@
+---
+/** Paid sponsor placement, driven by src/data/sponsors.json. Renders nothing when no sponsor is booked. */
+import { activeSponsor, AFFILIATE_REL } from '../lib/money';
+import Icon from './Icon.astro';
+interface Props {
+  placement?: 'site' | 'newsletter';
+}
+const s = activeSponsor(Astro.props.placement ?? 'site');
+---
+
+{
+  s && (
+    <aside class="sponsor" aria-label="Sponsored">
+      <p class="sponsor__label">Sponsored by {s.sponsor}</p>
+      <p class="sponsor__h">{s.headline}</p>
+      <p class="sponsor__copy">{s.body}</p>
+      <a class="btn btn--amber btn--sm" href={s.url} rel={AFFILIATE_REL} target="_blank">
+        {s.cta} <Icon name="external" size={18} />
+      </a>
+    </aside>
+  )
+}
+
+<style>
+  .sponsor {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r);
+    padding: 1rem 1.1rem;
+    background: var(--surface);
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+  }
+  .sponsor__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-text);
+  }
+  .sponsor__h {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+  .sponsor__copy {
+    color: var(--text-2);
+  }
+</style>

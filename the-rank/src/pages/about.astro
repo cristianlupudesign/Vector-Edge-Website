@@ -1,0 +1,42 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+---
+
+<PageLayout
+  title="About The Rank"
+  eyebrow="Who writes this"
+  description="The Rank is written by a working London PCO driver for other drivers. Independent, checked against the source, and honest about how it makes money."
+>
+  <p>
+    The Rank is written by a working London PCO driver. I do the same runs to Heathrow, sit in the same Friday-night
+    queues at the O2 and open the same brown envelopes from TfL as everyone else.
+  </p>
+  <p>
+    I started it because the useful stuff is scattered. TfL notices are buried in PDFs. Fee changes land in an email you
+    skimmed at a red light. Half the advice in driver groups is out of date and the other half is someone selling
+    something. I wanted one place that tells you what’s changed, what it costs, and what to do about it, in plain English.
+  </p>
+
+  <h2>What you can expect</h2>
+  <ul>
+    <li><strong>Checked facts.</strong> Every fee, rule and date is checked against the official source, usually TfL, gov.uk or HMRC. Each guide shows the date it was last checked and lists its sources at the bottom.</li>
+    <li><strong>Real numbers.</strong> If something costs £18, we say £18, and when that changed.</li>
+    <li><strong>No advice dressed up as information.</strong> On tax, insurance and legal stuff we explain how it works and point you to the source. For your own situation, talk to an accountant, a broker or a solicitor.</li>
+    <li><strong>Honesty about money.</strong> The site is free. It pays for itself with affiliate links, sponsors and ads for my other business. All of it is labelled. <a href="/affiliate-disclosure/">Here’s exactly how</a>.</li>
+  </ul>
+
+  <h2>What we’re not</h2>
+  <p>
+    We’re independent. The Rank isn’t connected to, approved by or paid by TfL, Uber, Bolt or FREENOW. We name them because
+    you work with them, not because they endorse us.
+  </p>
+
+  <h2>Got something wrong?</h2>
+  <p>
+    Rules change and we’ll occasionally miss one. If you spot something out of date, <a href="/contact/">tell us</a> and
+    we’ll check it and fix it. If you’ve got a tip or a story for the newsletter, <a href="/submit/">send it in</a>.
+  </p>
+
+  <div slot="after" class="mt-4"><NewsletterForm source="about" /></div>
+</PageLayout>

@@ -1,0 +1,61 @@
+---
+/** Dashboard numbers: fees, fines, £/hour, shown big. */
+interface Props {
+  items: { label: string; value: string; note?: string }[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <dl class="kf">
+      {items.map((f) => (
+        <div class="kf__item">
+          <dt class="kf__label">{f.label}</dt>
+          <dd class="kf__value">{f.value}</dd>
+          {f.note && <dd class="kf__note small muted">{f.note}</dd>}
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  .kf {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+  .kf__item {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 0.9rem 1rem;
+    border-top: 4px solid var(--amber);
+  }
+  .kf__label {
+    order: 1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .kf__value {
+    order: 2;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem);
+    line-height: 1;
+    color: var(--amber-text);
+    margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .kf__note {
+    order: 3;
+    margin-top: 0.3rem;
+  }
+</style>

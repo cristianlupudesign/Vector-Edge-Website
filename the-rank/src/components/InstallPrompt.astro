@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="install panel" data-install hidden aria-labelledby="install-h">
+  <div class="install__icon"><Icon name="install" size={34} /></div>
+  <div class="install__text">
+    <h2 id="install-h">Put The Rank on your home screen</h2>
+    <p class="muted">
+      Opens like an app, works offline for the calculator, This Week and the guides you’ve read. No app store, no account.
+    </p>
+    <p class="install__ios small" data-install-ios hidden>
+      On iPhone: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.
+    </p>
+  </div>
+  <div class="install__actions">
+    <button class="btn btn--amber" type="button" data-install-go hidden>Install the app</button>
+    <button class="btn btn--ghost btn--sm" type="button" data-install-dismiss>Not now</button>
+  </div>
+</section>
+
+<script>
+  import { readString, writeString } from '../lib/storage';
+  const box = document.querySelector<HTMLElement>('[data-install]');
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone;
+  const dismissed = Number(readString('rank-install-dismissed') || 0);
+  const recentlyDismissed = Date.now() - dismissed < 1000 * 60 * 60 * 24 * 21;
+  if (box && !standalone && !recentlyDismissed && !readString('rank-installed')) {
+    const go = box.querySelector<HTMLButtonElement>('[data-install-go]')!;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const show = () => {
+      box.hidden = false;
+    };
+    if (ios) {
+      box.querySelector<HTMLElement>('[data-install-ios]')!.hidden = false;
+      show();
+    }
+    const ready = () => {
+      go.hidden = false;
+      show();
+    };
+    if (window.__rankInstall) ready();
+    document.addEventListener('rank:installable', ready);
+    document.addEventListener('rank:installed', () => (box.hidden = true));
+    go.addEventListener('click', async () => {
+      const p = window.__rankInstall;
+      if (!p) return;
+      await p.prompt();
+      await p.userChoice;
+      box.hidden = true;
+    });
+    box.querySelector('[data-install-dismiss]')!.addEventListener('click', () => {
+      writeString('rank-install-dismissed', String(Date.now()));
+      box.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .install {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    align-items: center;
+    border-color: var(--line-strong);
+  }
+  .install[hidden] {
+    display: none;
+  }
+  .install__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--amber);
+    color: var(--amber-ink);
+  }
+  .install__text {
+    flex: 1 1 18rem;
+  }
+  .install h2 {
+    font-size: var(--step-2);
+  }
+  .install__actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+</style>

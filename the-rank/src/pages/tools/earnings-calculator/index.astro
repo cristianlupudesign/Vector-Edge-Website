@@ -1,0 +1,620 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import NewsletterForm from '../../../components/NewsletterForm.astro';
+import GeneralInfoNote from '../../../components/GeneralInfoNote.astro';
+import RelatedRoute from '../../../components/RelatedRoute.astro';
+import presets from '../../../data/calc-presets.json';
+import { getGuides } from '../../../lib/content';
+
+const guides = await getGuides();
+const relatedSlugs = ['how-much-do-pco-drivers-earn', 'uber-vs-bolt-vs-freenow', 'self-assessment-for-uber-drivers', 'ev-or-hybrid-for-pco'];
+const related = relatedSlugs
+  .map((s) => guides.find((g) => g.id === s))
+  .filter((g) => !!g)
+  .map((g) => ({ slug: g.id, title: g.data.title, category: g.data.category }));
+
+const fields = [
+  { group: 'Your week', items: [
+    { id: 'hours', label: 'Hours online', unit: 'hrs', step: 1, value: 50, hint: 'Logged in and available, not just on trips.' },
+    { id: 'gross', label: 'Gross fares', unit: '£', step: 10, value: 1200, hint: 'What riders paid, before the operator’s cut. Check your weekly statement.' },
+    { id: 'miles', label: 'Miles driven', unit: 'mi', step: 10, value: 900, hint: 'All of them, including driving to jobs and home.' },
+  ]},
+  { group: 'Car', items: [
+    { id: 'rental', label: 'Rental or finance', unit: '£', step: 5, value: 300, hint: 'Weekly. Put 0 if you own it outright.' },
+    { id: 'insurance', label: 'Insurance', unit: '£', step: 5, value: 0, hint: 'Weekly. Put 0 if it’s in your rental.' },
+    { id: 'energy', label: 'Fuel or charging', unit: '£', step: 5, value: 90, hint: 'Weekly spend at the pump or charger.' },
+  ]},
+  { group: 'Charges and fines', items: [
+    { id: 'ccDays', label: 'Congestion Charge days', unit: 'days', step: 1, value: 3, hint: 'Days you drove into the zone in charging hours.' },
+    { id: 'ccRate', label: 'Congestion Charge per day', unit: '£', step: 0.5, value: presets.congestionCharge.rate, hint: `£${presets.congestionCharge.rate} standard; £${presets.congestionCharge.evAutoPayRate.toFixed(2)} for electric cars on Auto Pay (from 2 Jan 2026).` },
+    { id: 'ulezDays', label: 'ULEZ days', unit: 'days', step: 1, value: 0, hint: 'Only if your car doesn’t meet ULEZ standards.' },
+    { id: 'ulezRate', label: 'ULEZ per day', unit: '£', step: 0.5, value: presets.ulez.rate, hint: 'Daily ULEZ charge.' },
+    { id: 'parkingPcns', label: 'Parking and PCNs', unit: '£', step: 5, value: 10, hint: 'Average per week. One £160 PCN a month is about £37 a week.' },
+    { id: 'phoneOther', label: 'Phone and other', unit: '£', step: 1, value: 15, hint: 'Phone, data, cleaning, water for passengers.' },
+  ]},
+];
+---
+
+<BaseLayout
+  title="Earnings calculator: your real hourly rate"
+  description="Work out what you really take home per hour and per mile as a London PCO driver after commission, rent, insurance, charging, the Congestion Charge and PCNs. Runs on your phone."
+  breadcrumbs={[
+    { name: 'Tools', href: '/tools/' },
+    { name: 'Earnings calculator', href: '/tools/earnings-calculator/' },
+  ]}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'The Rank earnings calculator',
+      url: 'https://therank.uk/tools/earnings-calculator/',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+    },
+  ]}
+>
+  <div class="wrap section calc-page">
+    <header class="calc-head">
+      <p class="eyebrow">Tool · works offline · nothing leaves your phone</p>
+      <h1>What’s your real hourly rate?</h1>
+      <p class="lede">Put in a normal week. We take off everything the job costs you, then divide by the hours you were online.</p>
+    </header>
+
+    <form class="calc" id="calc" novalidate autocomplete="off">
+      <div class="calc__inputs">
+        <fieldset class="group">
+          <legend>App</legend>
+          <div class="presets" role="radiogroup" aria-label="Which app">
+            {
+              presets.presets.map((p, i) => (
+                <label class="preset">
+                  <input type="radio" name="preset" value={p.id} data-pct={p.commissionPct} data-note={(p as { note?: string }).note ?? ''} checked={i === 0} />
+                  <span>{p.label}</span>
+                </label>
+              ))
+            }
+          </div>
+          <div class="field">
+            <label for="commissionPct">Commission / service fee</label>
+            <div class="input-wrap">
+              <input class="input" id="commissionPct" name="commissionPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value={presets.presets[0].commissionPct} />
+              <span class="unit">%</span>
+            </div>
+            <p class="hint small preset-note" id="preset-note">{(presets.presets[0] as { note?: string }).note}</p>
+            <p class="hint small muted">
+              Starting figure only — fees vary by trip and change over time. Check your own statement and edit it. <a href="/guides/uber-vs-bolt-vs-freenow/">How the apps compare</a>.
+            </p>
+          </div>
+        </fieldset>
+
+        {
+          fields.map((g) => (
+            <fieldset class="group">
+              <legend>{g.group}</legend>
+              {g.items.map((f) => (
+                <div class="field">
+                  <label for={f.id}>{f.label}</label>
+                  <div class="input-wrap">
+                    {f.unit === '£' && <span class="unit unit--pre">£</span>}
+                    <input
+                      class:list={['input', { 'has-pre': f.unit === '£' }]}
+                      id={f.id}
+                      name={f.id}
+                      type="number"
+                      inputmode="decimal"
+                      min="0"
+                      step={f.step}
+                      value={f.value}
+                    />
+                    {f.unit !== '£' && <span class="unit">{f.unit}</span>}
+                  </div>
+                  <p class="hint small muted">{f.hint}</p>
+                </div>
+              ))}
+            </fieldset>
+          ))
+        }
+
+        <fieldset class="group">
+          <legend>Tax</legend>
+          <div class="field">
+            <label for="taxPct">Set aside for tax and NI</label>
+            <div class="input-wrap">
+              <input class="input" id="taxPct" name="taxPct" type="number" inputmode="decimal" min="0" max="60" step="1" value={presets.defaultTaxPct} />
+              <span class="unit">%</span>
+            </div>
+            <p class="hint small muted">A rough rule of thumb, not a tax calculation. Your real bill depends on your allowances, other income and expenses. <a href="/guides/self-assessment-for-uber-drivers/">Self Assessment guide</a>.</p>
+          </div>
+        </fieldset>
+        <button type="reset" class="btn btn--ghost btn--sm" id="calc-reset">Reset to example week</button>
+      </div>
+
+      <div class="calc__out" aria-live="polite">
+        <div class="out-sticky">
+          <div class="hero-num">
+            <span class="hero-num__l">Real hourly rate</span>
+            <output class="hero-num__v" id="o-perHour" for="hours gross">£0.00</output>
+            <span class="hero-num__s">after costs, before tax · <span id="o-grossPerHour">£0</span>/hr gross</span>
+          </div>
+          <dl class="stats">
+            <div><dt>Weekly profit</dt><dd id="o-profit">£0</dd></div>
+            <div><dt>Per mile</dt><dd id="o-perMile">£0.00</dd></div>
+            <div><dt>Tax set-aside <abbr title="estimate">(est.)</abbr></dt><dd id="o-tax">£0</dd></div>
+            <div><dt>Left after tax</dt><dd id="o-afterTax">£0</dd></div>
+          </dl>
+          <p class="after-tax-hr small">That’s about <strong id="o-afterTaxPerHour">£0.00</strong> an hour after the tax set-aside.</p>
+
+          <details class="bd" open>
+            <summary>Where the money goes</summary>
+            <ul id="o-breakdown" class="bd__list"></ul>
+          </details>
+
+          <div class="share-row">
+            <button type="button" class="btn btn--amber" id="share-card"><Icon name="share" size={20} /> Share my rate</button>
+            <button type="button" class="btn btn--ghost" id="download-card"><Icon name="download" size={20} /> Save image</button>
+          </div>
+          <p class="small muted">The image shows only your hourly rate. Your numbers stay on this device.</p>
+          <canvas id="card" width="1080" height="1080" hidden></canvas>
+        </div>
+      </div>
+    </form>
+
+    <div class="mt-4 notes">
+      <GeneralInfoNote />
+      <p class="small muted mt-2">
+        Your last inputs are saved on this device only (in your browser’s local storage) so they’re there next time. Clear
+        them any time with “Reset”.
+      </p>
+    </div>
+
+    <div class="mt-4 end">
+      <RelatedRoute title="Read next" guides={related} />
+      <NewsletterForm source="calculator" />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { calculate, gbp, type CalcInputs } from '../../../lib/calc';
+  import { readJSON, writeJSON } from '../../../lib/storage';
+
+  const KEY = 'rank-calc-v1';
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const ids: (keyof CalcInputs)[] = [
+    'hours', 'gross', 'commissionPct', 'rental', 'insurance', 'energy', 'ccDays', 'ccRate',
+    'ulezDays', 'ulezRate', 'parkingPcns', 'phoneOther', 'miles', 'taxPct',
+  ];
+  const input = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const defaults: Record<string, string> = {};
+  ids.forEach((id) => (defaults[id] = input(id).value));
+  const defaultPreset = (form.querySelector('input[name="preset"]:checked') as HTMLInputElement).value;
+
+  const out = (id: string, v: string) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = v;
+  };
+
+  let lastPerHour = 0;
+
+  function read(): CalcInputs {
+    const o = {} as CalcInputs;
+    ids.forEach((id) => (o[id] = parseFloat(input(id).value.replace(',', '.')) || 0));
+    return o;
+  }
+
+  function update(save = true) {
+    const vals = read();
+    const r = calculate(vals);
+    lastPerHour = r.perHour;
+    out('o-perHour', gbp(r.perHour, 2));
+    out('o-grossPerHour', gbp(r.grossPerHour, 2));
+    out('o-profit', gbp(r.profit));
+    out('o-perMile', gbp(r.perMile, 2));
+    out('o-tax', gbp(r.taxSetAside));
+    out('o-afterTax', gbp(r.afterTax));
+    out('o-afterTaxPerHour', gbp(r.afterTaxPerHour, 2));
+    document.getElementById('o-perHour')!.classList.toggle('neg', r.perHour < 0);
+
+    const list = document.getElementById('o-breakdown')!;
+    const gross = Math.max(vals.gross, 1);
+    list.replaceChildren(
+      ...r.breakdown
+        .filter((b) => b.value > 0)
+        .sort((a, b) => b.value - a.value)
+        .map((b) => {
+          const li = document.createElement('li');
+          const pct = Math.min(100, (b.value / gross) * 100);
+          li.innerHTML = `<span class="bd__l"></span><span class="bd__v"></span><span class="bd__bar" style="--w:${pct.toFixed(1)}%"></span>`;
+          li.querySelector('.bd__l')!.textContent = b.label;
+          li.querySelector('.bd__v')!.textContent = `${gbp(b.value)} · ${pct.toFixed(0)}%`;
+          return li;
+        }),
+    );
+
+    if (save) {
+      const preset = (form.querySelector('input[name="preset"]:checked') as HTMLInputElement | null)?.value;
+      writeJSON(KEY, { ...vals, preset });
+    }
+  }
+
+  // restore
+  const saved = readJSON<Partial<CalcInputs> & { preset?: string }>(KEY, {});
+  ids.forEach((id) => {
+    const v = saved[id];
+    if (typeof v === 'number' && Number.isFinite(v)) input(id).value = String(v);
+  });
+  if (saved.preset) {
+    const r = form.querySelector<HTMLInputElement>(`input[name="preset"][value="${saved.preset}"]`);
+    if (r) {
+      r.checked = true;
+      out('preset-note', r.dataset.note ?? '');
+    }
+  }
+
+  form.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'preset') {
+      input('commissionPct').value = t.dataset.pct ?? '0';
+      out('preset-note', t.dataset.note ?? '');
+    }
+    if (t.id === 'commissionPct') {
+      const custom = form.querySelector<HTMLInputElement>('input[name="preset"][value="custom"]');
+      if (custom) custom.checked = true;
+    }
+    update();
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', (e) => {
+    e.preventDefault();
+    ids.forEach((id) => (input(id).value = defaults[id]));
+    const r = form.querySelector<HTMLInputElement>(`input[name="preset"][value="${defaultPreset}"]`);
+    if (r) r.checked = true;
+    try {
+      localStorage.removeItem(KEY);
+    } catch {
+      /* ignore */
+    }
+    update(false);
+  });
+
+  update(false);
+
+  // ---------- shareable result card ----------
+  async function drawCard(): Promise<HTMLCanvasElement> {
+    const c = document.getElementById('card') as HTMLCanvasElement;
+    const ctx = c.getContext('2d')!;
+    try {
+      await document.fonts.load('800 100px "Barlow Condensed"');
+      await document.fonts.load('700 40px "Barlow Condensed"');
+    } catch {
+      /* fall back to system font */
+    }
+    const W = 1080;
+    ctx.fillStyle = '#121417';
+    ctx.fillRect(0, 0, W, W);
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    for (let x = 12; x < W; x += 28) for (let y = 12; y < W; y += 28) ctx.fillRect(x, y, 3, 3);
+    // rank marking dashes
+    ctx.fillStyle = '#FFB400';
+    for (let x = 80; x < W - 60; x += 76) ctx.fillRect(x, 980, 50, 14);
+    // logo plate
+    ctx.fillStyle = '#FFB400';
+    roundRect(ctx, 80, 80, 96, 96, 22);
+    ctx.fill();
+    ctx.fillStyle = '#1B1400';
+    ctx.font = '800 76px "Barlow Condensed", "Arial Narrow", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('R', 128, 152);
+    ctx.fillRect(98, 158, 16, 8);
+    ctx.fillRect(120, 158, 16, 8);
+    ctx.fillRect(142, 158, 16, 8);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#F3F0E9';
+    ctx.font = '800 80px "Barlow Condensed", "Arial Narrow", sans-serif';
+    ctx.fillText('THE RANK', 200, 156);
+
+    ctx.fillStyle = '#A4A9B1';
+    ctx.font = '700 58px "Barlow Condensed", "Arial Narrow", sans-serif';
+    ctx.fillText('MY REAL HOURLY RATE', 80, 380);
+    ctx.fillStyle = '#FFB400';
+    ctx.font = '800 300px "Barlow Condensed", "Arial Narrow", sans-serif';
+    ctx.fillText(gbp(lastPerHour, 2), 72, 640);
+    ctx.fillStyle = '#F3F0E9';
+    ctx.font = '700 52px "Barlow Condensed", "Arial Narrow", sans-serif';
+    ctx.fillText('AFTER COMMISSION, RENT, CHARGING AND FINES', 80, 730);
+    // route line
+    ctx.strokeStyle = '#3DD6D0';
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(80, 850);
+    ctx.lineTo(1000, 850);
+    ctx.stroke();
+    [80, 540].forEach((x) => {
+      ctx.beginPath();
+      ctx.arc(x, 850, 20, 0, Math.PI * 2);
+      ctx.fillStyle = '#121417';
+      ctx.fill();
+      ctx.lineWidth = 9;
+      ctx.strokeStyle = '#F3F0E9';
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.arc(1000, 850, 26, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFB400';
+    ctx.fill();
+    ctx.fillStyle = '#F3F0E9';
+    ctx.font = '700 48px "Barlow Condensed", "Arial Narrow", sans-serif';
+    ctx.fillText('WORK OUT YOURS: THERANK.UK', 80, 940);
+    return c;
+  }
+
+  function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  const toBlob = (c: HTMLCanvasElement) => new Promise<Blob | null>((res) => c.toBlob(res, 'image/png'));
+
+  async function download() {
+    const c = await drawCard();
+    const blob = await toBlob(c);
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'my-real-hourly-rate-therank.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  document.getElementById('download-card')!.addEventListener('click', download);
+  document.getElementById('share-card')!.addEventListener('click', async () => {
+    const c = await drawCard();
+    const blob = await toBlob(c);
+    const text = `My real hourly rate driving in London: ${gbp(lastPerHour, 2)}. Work out yours:`;
+    const url = 'https://therank.uk/tools/earnings-calculator/';
+    if (blob && navigator.canShare) {
+      const file = new File([blob], 'my-real-hourly-rate.png', { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], text, url, title: 'My real hourly rate' });
+          return;
+        } catch {
+          return;
+        }
+      }
+    }
+    if (navigator.share) {
+      try {
+        await navigator.share({ text, url, title: 'My real hourly rate' });
+      } catch {
+        /* cancelled */
+      }
+      return;
+    }
+    download();
+  });
+</script>
+
+<style>
+  .lede {
+    color: var(--text-2);
+    font-size: var(--step-1);
+    max-width: 52ch;
+    margin-top: 0.75rem;
+    line-height: 1.45;
+  }
+  .calc {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 900px) {
+    .calc {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .calc__inputs {
+    display: grid;
+    gap: 1rem;
+  }
+  .group {
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--surface);
+    padding: 1rem 1.1rem 1.2rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+  legend {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber-text);
+    padding: 0 0.4rem;
+    font-size: 1.15rem;
+  }
+  .presets {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+  }
+  .preset {
+    position: relative;
+  }
+  .preset input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+  .preset span {
+    display: grid;
+    place-items: center;
+    min-height: var(--tap);
+    padding: 0.3rem;
+    border-radius: var(--r-sm);
+    border: 2px solid var(--line-strong);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: pointer;
+  }
+  .preset input:checked + span {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--amber-ink);
+  }
+  .preset input:focus-visible + span {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+  }
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input-wrap .input {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding-right: 3.2rem;
+  }
+  .input-wrap .input.has-pre {
+    padding-left: 1.8rem;
+    padding-right: 0.85rem;
+  }
+  .unit {
+    position: absolute;
+    right: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .unit--pre {
+    left: 0.8rem;
+    right: auto;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+  .hint {
+    line-height: 1.4;
+  }
+  .preset-note {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .out-sticky {
+    position: sticky;
+    top: 84px;
+    display: grid;
+    gap: 1rem;
+    background: var(--surface);
+    border: 2px solid var(--amber);
+    border-radius: var(--r-lg);
+    padding: 1.25rem;
+  }
+  .hero-num {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .hero-num__l {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-num__v {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(4rem, 3rem + 5vw, 6.5rem);
+    line-height: 0.9;
+    color: var(--amber-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-num__v.neg {
+    color: var(--danger);
+  }
+  .hero-num__s {
+    color: var(--text-2);
+    font-size: 0.9rem;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .stats div {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 0.6rem 0.75rem;
+  }
+  .stats dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .stats dd {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.9rem;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  abbr {
+    text-decoration: none;
+  }
+  .bd summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .bd__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .bd__list :global(li) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  .bd__list :global(.bd__v) {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-2);
+  }
+  .bd__list :global(.bd__bar) {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--danger) var(--w), var(--surface-3) var(--w));
+  }
+  .share-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .end {
+    display: grid;
+    gap: 3rem;
+  }
+</style>

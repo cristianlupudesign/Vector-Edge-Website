@@ -1,0 +1,142 @@
+---
+import Logo from './Logo.astro';
+import { SITE, SOCIAL } from '../config';
+import { CATEGORIES } from '../data/categories';
+const year = new Date().getFullYear();
+const socials = [
+  { key: 'instagram', label: 'Instagram', url: (h: string) => `https://www.instagram.com/${h}/` },
+  { key: 'tiktok', label: 'TikTok', url: (h: string) => `https://www.tiktok.com/@${h}` },
+  { key: 'youtube', label: 'YouTube', url: (h: string) => `https://www.youtube.com/@${h}` },
+  { key: 'facebook', label: 'Facebook', url: (h: string) => `https://www.facebook.com/${h}` },
+  { key: 'x', label: 'X', url: (h: string) => `https://x.com/${h}` },
+] as const;
+const activeSocials = socials.filter((s) => SOCIAL[s.key]);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <a href="/" class="brand" aria-label="The Rank — home"><Logo height={30} /></a>
+        <p class="muted small">
+          Written by a working London PCO driver. Independent: not connected to, or endorsed by, TfL or any ride-hailing
+          operator.
+        </p>
+        {
+          activeSocials.length > 0 && (
+            <ul class="socials">
+              {activeSocials.map((s) => (
+                <li>
+                  <a href={s.url(SOCIAL[s.key])} rel="me noopener">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <nav aria-label="Guide topics" class="col">
+        <p class="col-h">Topics</p>
+        <ul>
+          {
+            CATEGORIES.map((c) => (
+              <li>
+                <a href={`/topics/${c.id}/`}>{c.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-label="The Rank" class="col">
+        <p class="col-h">The Rank</p>
+        <ul>
+          <li><a href="/this-week/">This Week</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/newsletter/">Newsletter</a></li>
+          <li><a href="/videos/">Videos</a></li>
+          <li><a href="/driver-kit/">Driver Kit</a></li>
+          <li><a href="/submit/">Send us a tip</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/advertise/">Advertise</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal" class="col">
+        <p class="col-h">Small print</p>
+        <ul>
+          <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+          <li><a href="/privacy/">Privacy &amp; cookies</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/guides/rss.xml">Guides RSS</a></li>
+          <li><a href="/newsletter/rss.xml">Newsletter RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="bottom small muted">
+      <p>© {year} {SITE.publisher}. General information only — not legal, tax or financial advice. Check the source before you act.</p>
+      <p>Uber, Bolt, FREENOW and TfL are named for information only. Their names and marks belong to their owners.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--line);
+    background: var(--bg-2);
+    padding: 3rem 0 2rem;
+  }
+  .top {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 720px) {
+    .top {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    }
+  }
+  .brand {
+    color: var(--text);
+    display: inline-flex;
+    margin-bottom: 0.75rem;
+  }
+  .about p {
+    max-width: 36ch;
+  }
+  .col-h {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--amber-text);
+    margin-bottom: 0.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    color: var(--text-2);
+    text-decoration: none;
+  }
+  li a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .socials {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--line-strong);
+    display: grid;
+    gap: 0.35rem;
+  }
+</style>

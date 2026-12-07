@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import Sign from '../../components/Sign.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import PromoSlot from '../../components/PromoSlot.astro';
+import { getGuides, getDraftGuides } from '../../lib/content';
+import { CATEGORIES, type Category } from '../../data/categories';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.id }, props: { cat: c } }));
+}
+interface Props {
+  cat: Category;
+}
+const { cat } = Astro.props;
+const guides = (await getGuides()).filter((g) => g.data.category === cat.id);
+const drafts = (await getDraftGuides()).filter((g) => g.data.category === cat.id);
+---
+
+<BaseLayout
+  title={`${cat.name} guides for London PCO drivers`}
+  description={cat.blurb}
+  breadcrumbs={[
+    { name: 'Guides', href: '/guides/' },
+    { name: cat.name, href: `/topics/${cat.id}/` },
+  ]}
+>
+  <div class="wrap section">
+    <div class="head">
+      <Sign category={cat.id} size={72} />
+      <div>
+        <p class="eyebrow">Topic</p>
+        <h1>{cat.name}</h1>
+      </div>
+    </div>
+    <p class="lede">{cat.blurb}</p>
+
+    {
+      guides.length > 0 ? (
+        <div class="grid mt-3">
+          {guides.map((g) => (
+            <GuideCard
+              slug={g.id}
+              title={g.data.title}
+              description={g.data.description}
+              category={g.data.category}
+              lastChecked={g.data.lastChecked}
+              figure={g.data.keyFigures[0]}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="mt-3 panel">
+          The first {cat.name.toLowerCase()} guides are being researched now. They land in the newsletter first.
+        </p>
+      )
+    }
+
+    {
+      drafts.length > 0 && (
+        <section class="mt-4">
+          <h2 class="soon-h">Coming up</h2>
+          <ul class="soon">
+            {drafts.map((d) => (
+              <li>{d.data.title}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="mt-4"><PromoSlot category={cat.id} /></div>
+    <div class="mt-4"><NewsletterForm source={`topic-${cat.id}`} /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lede {
+    color: var(--text-2);
+    max-width: 58ch;
+    margin-top: 1rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .soon-h {
+    font-size: var(--step-2);
+  }
+  .soon {
+    margin-top: 0.6rem;
+    padding-left: 1.2rem;
+    color: var(--text-2);
+  }
+</style>

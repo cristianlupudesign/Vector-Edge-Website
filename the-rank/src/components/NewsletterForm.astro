@@ -1,0 +1,134 @@
+---
+import { NEWSLETTER } from '../config';
+import Icon from './Icon.astro';
+interface Props {
+  variant?: 'panel' | 'inline' | 'compact';
+  heading?: string;
+  blurb?: string;
+  source?: string;
+}
+const {
+  variant = 'panel',
+  heading = `The Rank, every ${NEWSLETTER.sendDay}`,
+  blurb = 'Hotspots, road closures and rule changes for the week ahead. Five minutes to read. Free.',
+  source = 'site',
+} = Astro.props;
+const live = NEWSLETTER.formAction.length > 0;
+const id = `nl-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class:list={['nl', `nl--${variant}`]} aria-labelledby={`${id}-h`}>
+  <div class="nl__text">
+    <p class="eyebrow">Free newsletter</p>
+    <h2 id={`${id}-h`} class="nl__h">{heading}</h2>
+    {variant !== 'compact' && <p class="nl__blurb">{blurb}</p>}
+  </div>
+  <form
+    class="nl__form"
+    method="post"
+    action={live ? NEWSLETTER.formAction : '/newsletter/'}
+    target={live ? '_blank' : undefined}
+    data-newsletter-form
+    data-live={live ? 'true' : 'false'}
+  >
+    <input type="hidden" name="utm_source" value={`therank-${source}`} />
+    <div class="nl__row">
+      <label for={`${id}-email`} class="visually-hidden">Email address</label>
+      <input
+        id={`${id}-email`}
+        class="input"
+        type="email"
+        name={NEWSLETTER.emailField}
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@example.com"
+        required
+      />
+      <button class="btn btn--amber" type="submit">
+        <Icon name="mail" size={20} /> Sign me up
+      </button>
+    </div>
+    <p class="nl__consent small muted">
+      By signing up you agree to get our weekly email. Unsubscribe in one tap, any time. We never sell your details. <a
+        href="/privacy/">Privacy</a
+      >.
+    </p>
+    {
+      !live && (
+        <p class="nl__soon small" data-nl-soon hidden>
+          Sign-up opens very soon. Check back next week.
+        </p>
+      )
+    }
+  </form>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
+    if (form.dataset.live === 'true') return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const soon = form.querySelector<HTMLElement>('[data-nl-soon]');
+      if (soon) soon.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .nl {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+  }
+  .nl--panel {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+    overflow: hidden;
+  }
+  .nl--panel::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--amber) 0 26px, transparent 26px 38px);
+  }
+  @media (min-width: 860px) {
+    .nl--panel {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+  .nl__h {
+    font-size: var(--step-3);
+    margin-top: 0.25rem;
+  }
+  .nl--compact .nl__h {
+    font-size: var(--step-2);
+  }
+  .nl__blurb {
+    margin-top: 0.5rem;
+    color: var(--text-2);
+    max-width: 42ch;
+  }
+  .nl__row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .nl__row .input {
+    flex: 1 1 14rem;
+  }
+  .nl__row .btn {
+    flex: 1 0 auto;
+  }
+  .nl__consent {
+    margin-top: 0.6rem;
+  }
+  .nl__soon {
+    margin-top: 0.4rem;
+    color: var(--amber-text);
+    font-weight: 600;
+  }
+</style>

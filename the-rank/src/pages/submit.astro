@@ -1,0 +1,94 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { NEWSLETTER, SITE } from '../config';
+const external = NEWSLETTER.submissionUrl;
+---
+
+<PageLayout
+  title="Send us a tip or a story"
+  eyebrow="For the newsletter"
+  description="Got a driver tip, a story, a break spot or a rule change we missed? Send it to The Rank."
+>
+  <p>
+    The best bit of the newsletter is the stuff only drivers know. A good break spot, a pick-up trick at a venue, a PCN you
+    beat, a rule change we missed. Send it in. We’ll only use your first name (or nothing) and we’ll check facts before we
+    print them.
+  </p>
+  {
+    external ? (
+      <p>
+        <a class="btn btn--amber" href={external} rel="noopener" target="_blank">
+          Open the tip form
+        </a>
+      </p>
+    ) : null
+  }
+
+  <div slot="after">
+    {
+      !external && (
+        <form class="tip panel mt-3" id="tip-form" data-email={SITE.contactEmail}>
+          <div class="field">
+            <label for="tip-type">What is it?</label>
+            <select id="tip-type" class="input" name="type">
+              <option>Driver tip</option>
+              <option>Story</option>
+              <option>Break spot</option>
+              <option>Rule or fee change</option>
+              <option>Correction</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tip-msg">Tell us</label>
+            <textarea id="tip-msg" class="input" name="message" required maxlength="2000" />
+          </div>
+          <div class="field">
+            <label for="tip-name">First name (optional)</label>
+            <input id="tip-name" class="input" name="name" autocomplete="given-name" maxlength="60" />
+          </div>
+          <label class="consent small">
+            <input type="checkbox" name="ok" required /> You can publish this in the newsletter or on the site, edited for
+            length. (We never publish email addresses.)
+          </label>
+          <button type="submit" class="btn btn--amber">Send by email</button>
+          <p class="small muted">This opens your email app with the message ready to send. Nothing is sent until you press send.</p>
+        </form>
+      )
+    }
+  </div>
+</PageLayout>
+
+<script>
+  const form = document.getElementById('tip-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const subject = `Tip for The Rank: ${d.get('type')}`;
+    const body = `${d.get('message')}\n\nName: ${d.get('name') || '(not given)'}\nOK to publish: yes`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  .tip {
+    display: grid;
+    gap: 1rem;
+  }
+  .consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    color: var(--text-2);
+  }
+  .consent input {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    margin-top: 2px;
+    accent-color: var(--amber);
+  }
+  .tip .btn {
+    justify-self: start;
+  }
+</style>

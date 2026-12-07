@@ -1,0 +1,12 @@
+---
+/** The single promo slot per page: a booked sponsor wins, otherwise one rotating house ad. */
+import { activeSponsor } from '../lib/money';
+import SponsorSlot from './SponsorSlot.astro';
+import HouseAd from './HouseAd.astro';
+interface Props {
+  category?: string;
+}
+const sponsor = activeSponsor('site');
+---
+
+{sponsor ? <SponsorSlot placement="site" /> : <HouseAd category={Astro.props.category} />}

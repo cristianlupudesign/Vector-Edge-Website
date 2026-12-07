@@ -1,0 +1,47 @@
+---
+/**
+ * BREAK SPOTS MAP — reserved module slot.
+ *
+ * This route exists so the feature can be added without restructuring:
+ *  - It is hidden from navigation, excluded from the sitemap and marked noindex.
+ *  - Turn it on with FEATURES.breaksMap in src/config.ts (adds it to /tools/).
+ *  - Build the map as a component in src/components/breaks/ and mount it in the slot below.
+ *  - Data goes in src/data/break-spots.json (schema suggestion in README → "Break spots map").
+ *  - The service worker already caches this page for offline use once visited.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+---
+
+<BaseLayout title="Break spots map" description="Toilets, cheap food and legal places to stop between jobs." noindex>
+  <div class="wrap section">
+    <p class="eyebrow">Coming later</p>
+    <h1>Break spots map</h1>
+    <p class="lede">Toilets, cheap food, rapid chargers and legal places to stop between jobs, on one map.</p>
+
+    <!-- MODULE SLOT: break-spots-map. Mount <BreakSpotsMap /> here. -->
+    <div class="slot mt-3" data-module-slot="break-spots-map">
+      <Icon name="pin" size={48} />
+      <p>Map module slot. Nothing here yet.</p>
+      <p class="small muted">Want to help? <a href="/submit/">Send us your best break spot</a>.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .lede {
+    color: var(--text-2);
+    margin-top: 0.75rem;
+  }
+  .slot {
+    display: grid;
+    place-items: center;
+    gap: 0.5rem;
+    min-height: 50vh;
+    border: 3px dashed var(--line-strong);
+    border-radius: var(--r-lg);
+    color: var(--muted);
+    text-align: center;
+    padding: 2rem;
+  }
+</style>

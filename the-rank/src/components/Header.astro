@@ -1,0 +1,156 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/guides/', label: 'Guides' },
+  { href: '/this-week/', label: 'This Week' },
+  { href: '/tools/earnings-calculator/', label: 'Calculator' },
+  { href: '/driver-kit/', label: 'Driver Kit' },
+  { href: '/videos/', label: 'Videos' },
+];
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="The Rank — home">
+      <Logo height={34} />
+    </a>
+    <nav aria-label="Main" class="main-nav">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="actions">
+      <a href="/saved/" class="icon-btn" aria-label="Saved guides" title="Saved guides">
+        <Icon name="bookmark" />
+        <span class="saved-count" data-saved-count hidden></span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour theme" title="Light / dark">
+        <Icon name="sun" class="i-sun" />
+        <Icon name="moon" class="i-moon" />
+      </button>
+      <a href="/newsletter/" class="btn btn--amber btn--sm nl-cta">Free weekly email</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 64px;
+  }
+  .brand {
+    color: var(--text);
+    display: inline-flex;
+    flex: none;
+  }
+  .main-nav {
+    margin-right: auto;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+  }
+  .main-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    text-decoration: none;
+    border-radius: var(--r-sm);
+  }
+  .main-nav a:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+  .main-nav a[aria-current='page'] {
+    color: var(--amber-text);
+    box-shadow: inset 0 -3px 0 var(--amber);
+    border-radius: 0;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+  }
+  .icon-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-sm);
+    border: 0;
+    background: transparent;
+    color: var(--text-2);
+  }
+  .icon-btn:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+  .saved-count {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--amber);
+    color: var(--amber-ink);
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 18px;
+    text-align: center;
+  }
+  :global(.i-moon) {
+    display: none;
+  }
+  :global([data-theme='light']) :global(.i-sun) {
+    display: none;
+  }
+  :global([data-theme='light']) :global(.i-moon) {
+    display: block;
+  }
+  @media (max-width: 980px) {
+    .main-nav {
+      display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .nl-cta {
+      display: none;
+    }
+  }
+</style>

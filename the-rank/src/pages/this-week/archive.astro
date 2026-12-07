@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getWeeks } from '../../lib/content';
+const weeks = await getWeeks();
+---
+
+<BaseLayout
+  title="Past weeks"
+  description="Every past This Week briefing: hotspots, closures and rule changes for London PCO drivers."
+  breadcrumbs={[
+    { name: 'This Week', href: '/this-week/' },
+    { name: 'Archive', href: '/this-week/archive/' },
+  ]}
+>
+  <div class="wrap section">
+    <p class="eyebrow">Archive</p>
+    <h1>Past weeks</h1>
+    <ul class="arch mt-3">
+      {
+        weeks.map((w) => (
+          <li>
+            <a href={`/this-week/${w.id}/`}>
+              <strong>{w.data.title}</strong>
+              <span class="muted small">{w.data.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .arch {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 760px;
+  }
+  .arch a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .arch a:hover {
+    border-color: var(--amber);
+  }
+</style>

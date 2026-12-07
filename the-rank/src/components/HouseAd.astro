@@ -1,0 +1,71 @@
+---
+/** At most one per page. Clearly labelled as the founder's other business. */
+import { pickHouseAd, type HouseAd } from '../lib/money';
+import Icon from './Icon.astro';
+interface Props {
+  category?: string;
+  ad?: HouseAd;
+}
+const ad = Astro.props.ad ?? pickHouseAd(Astro.url.pathname, Astro.props.category);
+---
+
+{
+  ad && (
+    <aside class="house" aria-label="From the founder’s other business">
+      <p class="house__label">From the founder’s other business</p>
+      <div class="house__body">
+        <div>
+          <p class="house__h">{ad.headline}</p>
+          <p class="house__copy">{ad.body}</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href={ad.url} rel="noopener" target="_blank">
+          {ad.cta} <Icon name="external" size={18} />
+        </a>
+      </div>
+      <p class="house__biz small muted">{ad.business}</p>
+    </aside>
+  )
+}
+
+<style>
+  .house {
+    position: relative;
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--r);
+    padding: 1rem 1.1rem;
+    background: var(--bg-2);
+  }
+  .house__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .house__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+  }
+  .house__body > div {
+    flex: 1 1 18rem;
+  }
+  .house__h {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .house__copy {
+    color: var(--text-2);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+  }
+  .house__biz {
+    margin-top: 0.4rem;
+  }
+</style>

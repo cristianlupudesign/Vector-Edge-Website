@@ -1,0 +1,48 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE, NEWSLETTER } from '../config';
+---
+
+<PageLayout
+  title="Advertise with The Rank"
+  eyebrow="Media kit"
+  description="Reach London PCO drivers through The Rank's weekly newsletter, website and short videos. Audience, formats and how to book."
+>
+  <p>
+    The Rank reaches people who drive for a living in London: licensed private hire drivers working Uber, Bolt and
+    FREENOW, and people getting their PCO licence. They spend on cars, insurance, charging, phones, accounting and kit every
+    week, and they read on their phones between jobs.
+  </p>
+
+  <h2>The audience</h2>
+  <ul>
+    <li>Licensed London PCO drivers and new applicants.</li>
+    <li>Self-employed, mostly full-time, high-mileage drivers.</li>
+    <li>Readers who come for practical, checked information: fees, rules, earnings, tax.</li>
+  </ul>
+  <!-- TODO (owner): add live numbers once you have them — subscribers, open rate, monthly visitors, video views. -->
+  <p><strong>Numbers:</strong> subscriber, open-rate and traffic figures are available on request.</p>
+
+  <h2>Formats</h2>
+  <table>
+    <thead><tr><th>Format</th><th>Where</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Newsletter sponsor</td><td>One slot per issue, every {NEWSLETTER.sendDay}</td><td>Headline, two lines of copy, one link. Labelled “Sponsored”.</td></tr>
+      <tr><td>Deal of the week</td><td>Newsletter</td><td>Only for offers we’d use ourselves.</td></tr>
+      <tr><td>Site sponsor slot</td><td>Guides and This Week</td><td>One per page, labelled. Weekly or monthly.</td></tr>
+      <tr><td>Video mention</td><td>Weekly Reel and TikTok</td><td>A short end-card mention, labelled as a paid partnership.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What we won’t run</h2>
+  <ul>
+    <li>Anything that breaks TfL licensing rules or encourages drivers to.</li>
+    <li>Insurance or finance ads that aren’t written or approved by an FCA-authorised firm.</li>
+    <li>Gambling, crypto, payday loans, or “earn £2,000 a week” schemes.</li>
+    <li>Anything we wouldn’t tell a mate about.</li>
+  </ul>
+  <p>Sponsors never see or shape our guides before they’re published.</p>
+
+  <h2>Book a slot</h2>
+  <p>Email <a href={`mailto:${SITE.contactEmail}?subject=Advertising%20on%20The%20Rank`}>{SITE.contactEmail}</a> with what you’d like to promote and when.</p>
+</PageLayout>

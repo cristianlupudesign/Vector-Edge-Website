@@ -1,0 +1,132 @@
+---
+import Icon from './Icon.astro';
+interface Hotspot {
+  name: string;
+  venue: string;
+  area: string;
+  date: Date;
+  time: string;
+  finish?: string;
+  tip: string;
+  source: string;
+}
+interface Props {
+  hotspots: Hotspot[];
+  showTips?: boolean;
+}
+const { hotspots, showTips = true } = Astro.props;
+const dow = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Europe/London' });
+const dom = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' });
+---
+
+<ul class="hot">
+  {
+    hotspots.map((h) => (
+      <li class="hot__item">
+        <div class="hot__day" aria-hidden="true">
+          <span class="hot__dow">{dow.format(h.date)}</span>
+          <span class="hot__dom">{dom.format(h.date)}</span>
+        </div>
+        <div class="hot__body">
+          <p class="hot__venue">
+            <Icon name="pin" size={16} /> {h.venue} <span class="muted">· {h.area}</span>
+          </p>
+          <h3 class="hot__name">{h.name}</h3>
+          <p class="hot__times small">
+            <span class="visually-hidden">{dow.format(h.date)} {dom.format(h.date)}, </span>
+            <span>
+              <strong>Starts</strong> {h.time}
+            </span>
+            {h.finish && (
+              <span>
+                <strong>Out</strong> {h.finish}
+              </span>
+            )}
+          </p>
+          {showTips && <p class="hot__tip">{h.tip}</p>}
+          <a class="hot__src small" href={h.source} rel="noopener" target="_blank">
+            Source: {new URL(h.source).hostname.replace(/^www\./, '')}
+          </a>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .hot {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  }
+  .hot__item {
+    display: grid;
+    grid-template-columns: 4.4rem 1fr;
+    gap: 0.9rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+  .hot__day {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding: 0.5rem 0.25rem;
+    border-radius: var(--r-sm);
+    background: var(--amber);
+    color: var(--amber-ink);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 1;
+    height: fit-content;
+  }
+  .hot__dow {
+    font-weight: 800;
+    font-size: 1.6rem;
+  }
+  .hot__dom {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+  }
+  .hot__venue {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .hot__name {
+    font-size: 1.45rem;
+    line-height: 1.1;
+    margin-top: 0.2rem;
+  }
+  .hot__times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    margin-top: 0.35rem;
+    color: var(--text-2);
+  }
+  .hot__times strong {
+    color: var(--amber-text);
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hot__tip {
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .hot__src {
+    display: inline-block;
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import Icon from '../../components/Icon.astro';
+import videos from '../../data/videos.json';
+import { SOCIAL } from '../../config';
+import { formatDate } from '../../lib/format';
+
+interface Video {
+  date: string;
+  title: string;
+  poster?: string;
+  mp4?: string;
+  instagramUrl?: string;
+  tiktokUrl?: string;
+  youtubeId?: string;
+}
+const list = (videos as Video[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout
+  title="Weekly videos: this week on the London roads"
+  description="A one-minute video every week for London PCO drivers: hotspots, closures, rule changes and a money tip."
+  breadcrumbs={[{ name: 'Videos', href: '/videos/' }]}
+>
+  <div class="wrap section">
+    <p class="eyebrow">Every week · about a minute · captions on</p>
+    <h1>This week on the London roads</h1>
+    <p class="lede">The week ahead in about a minute: where the work is, what’s shut, what changed. Built for watching on mute at the rank.</p>
+    <div class="row mt-2">
+      {SOCIAL.instagram && <a class="btn btn--sm" href={`https://www.instagram.com/${SOCIAL.instagram}/`} rel="me noopener">Instagram</a>}
+      {SOCIAL.tiktok && <a class="btn btn--sm" href={`https://www.tiktok.com/@${SOCIAL.tiktok}`} rel="me noopener">TikTok</a>}
+    </div>
+
+    {
+      list.length > 0 ? (
+        <ul class="vids mt-3">
+          {list.map((v) => (
+            <li class="vid">
+              {v.mp4 ? (
+                <video controls preload="none" playsinline poster={v.poster} width="1080" height="1920">
+                  <source src={v.mp4} type="video/mp4" />
+                </video>
+              ) : (
+                v.poster && <img src={v.poster} alt={`Cover: ${v.title}`} width="1080" height="1920" loading="lazy" />
+              )}
+              <p class="vid__t">{v.title}</p>
+              <p class="small muted">{formatDate(new Date(v.date))}</p>
+              <div class="row">
+                {v.instagramUrl && <a class="small" href={v.instagramUrl} rel="noopener">Instagram <Icon name="external" size={14} /></a>}
+                {v.tiktokUrl && <a class="small" href={v.tiktokUrl} rel="noopener">TikTok <Icon name="external" size={14} /></a>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="panel mt-3">The first weekly video goes out with issue 1. Sign up below and you’ll get the week in writing too.</p>
+      )
+    }
+
+    <div class="mt-4"><NewsletterForm source="videos" /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .lede {
+    color: var(--text-2);
+    font-size: var(--step-1);
+    max-width: 52ch;
+    margin-top: 0.75rem;
+    line-height: 1.45;
+  }
+  .vids {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .vid video,
+  .vid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+    background: #000;
+  }
+  .vid__t {
+    font-weight: 700;
+    margin-top: 0.5rem;
+  }
+</style>

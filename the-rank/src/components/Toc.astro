@@ -1,0 +1,63 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props {
+  headings: MarkdownHeading[];
+}
+const items = Astro.props.headings.filter((h) => h.depth === 2);
+---
+
+{
+  items.length > 2 && (
+    <details class="toc" open>
+      <summary>On this page</summary>
+      <ol>
+        {items.map((h) => (
+          <li>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
+
+<style>
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 0.75rem 1rem;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-text);
+  }
+  ol {
+    padding-left: 1.3rem;
+    margin-top: 0.25rem;
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.95rem;
+  }
+  li::marker {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    color: var(--text-2);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+/** Transit-map style divider: a line with stations, used between home-page sections. */
+interface Props {
+  color?: string;
+  label?: string;
+  flip?: boolean;
+}
+const { color = 'var(--accent)', label, flip = false } = Astro.props;
+---
+
+<div class:list={['route-divider', { flip }]} role="presentation" style={`--c:${color}`}>
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 H520 q20 0 34 -14 l12 -12 q14 -14 34 -14 H1200" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <span class="st st--a"></span>
+  <span class="st st--b"></span>
+  <span class="st st--c"></span>
+  {label && <span class="route-label">{label}</span>}
+</div>
+
+<style>
+  .route-divider {
+    position: relative;
+    height: 60px;
+    width: min(100% - 2 * var(--gutter), var(--wrap));
+    margin: 0 auto;
+  }
+  .route-divider.flip {
+    transform: scaleX(-1);
+  }
+  .route-divider.flip .route-label {
+    transform: scaleX(-1);
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .st {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 4px solid var(--text);
+    translate: -50% -50%;
+  }
+  .st--a {
+    left: 0.8%;
+    top: 66.6%;
+  }
+  .st--b {
+    left: 30%;
+    top: 66.6%;
+  }
+  .st--c {
+    left: 78%;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    background: var(--amber);
+    border-color: var(--bg);
+  }
+  .route-label {
+    position: absolute;
+    left: 31.5%;
+    top: 74%;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>

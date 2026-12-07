@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WeekView from '../../components/WeekView.astro';
+import { getWeeks } from '../../lib/content';
+const weeks = await getWeeks();
+const week = weeks[0];
+---
+
+<BaseLayout
+  title="This week on the London roads"
+  description={week ? week.data.summary : 'Weekly hotspots, road closures and rule changes for London PCO drivers.'}
+  breadcrumbs={[{ name: 'This Week', href: '/this-week/' }]}
+>
+  {week ? <WeekView week={week} isLatest previous={weeks[1]} /> : <p class="wrap section">First week coming soon.</p>}
+</BaseLayout>

@@ -1,0 +1,298 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sign from '../../components/Sign.astro';
+import Icon from '../../components/Icon.astro';
+import KeyFigures from '../../components/KeyFigures.astro';
+import Toc from '../../components/Toc.astro';
+import GeneralInfoNote from '../../components/GeneralInfoNote.astro';
+import AffiliateBox from '../../components/AffiliateBox.astro';
+import Sources from '../../components/Sources.astro';
+import RelatedRoute from '../../components/RelatedRoute.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import PromoSlot from '../../components/PromoSlot.astro';
+import SaveButton from '../../components/SaveButton.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import { getGuides, relatedFor, type Guide } from '../../lib/content';
+import { liveAffiliates, KIT } from '../../lib/money';
+import KitCard from '../../components/KitCard.astro';
+import { kitItemList } from '../../lib/kit-ld';
+import { AMAZON } from '../../config';
+import { categoryById } from '../../data/categories';
+import { formatDate, readingMinutes } from '../../lib/format';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((g) => ({ params: { slug: g.id }, props: { guide: g, all: guides } }));
+}
+
+interface Props {
+  guide: Guide;
+  all: Guide[];
+}
+const { guide, all } = Astro.props;
+const d = guide.data;
+const { Content, headings } = await render(guide);
+const cat = categoryById(d.category)!;
+const related = relatedFor(guide, all);
+const kitItems = KIT.filter((k) => k.guide === guide.id);
+const hasAffiliates = liveAffiliates(d.affiliates).length > 0 || (kitItems.length > 0 && AMAZON.AMAZON_ENABLED);
+const minutes = readingMinutes(guide.body ?? '');
+const url = `${SITE.url}/guides/${guide.id}/`;
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  mainEntityOfPage: url,
+  url,
+  datePublished: d.publishedAt.toISOString(),
+  dateModified: d.lastChecked.toISOString(),
+  inLanguage: SITE.lang,
+  articleSection: cat.name,
+  image: `${SITE.url}/og-default.png`,
+  author: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/about/` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  ...(d.sources.length ? { citation: d.sources.map((s) => s.url) } : {}),
+};
+const faqLd = d.faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: d.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : null;
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  type="article"
+  affiliateLinks={hasAffiliates}
+  publishedTime={d.publishedAt}
+  modifiedTime={d.lastChecked}
+  breadcrumbs={[
+    { name: 'Guides', href: '/guides/' },
+    { name: cat.name, href: `/topics/${cat.id}/` },
+    { name: d.title, href: `/guides/${guide.id}/` },
+  ]}
+  jsonLd={[article, ...(faqLd ? [faqLd] : []), ...(kitItems.length ? [kitItemList(kitItems, `/guides/${guide.id}/`, d.title)] : [])]}
+>
+  <article class="guide" data-guide-slug={guide.id} data-pagefind-body>
+    <header class="guide__head wrap">
+      <div class="guide__kicker">
+        <Sign category={d.category} size={44} />
+        <a href={`/topics/${cat.id}/`} class="eyebrow">{cat.name}</a>
+      </div>
+      <h1>{d.title}</h1>
+      <div class="guide__meta">
+        <span class="checked"><Icon name="check" size={18} /> Last checked {formatDate(d.lastChecked)}</span>
+        <span class="muted"><Icon name="clock" size={18} /> {minutes} min read</span>
+      </div>
+      <div class="row guide__actions">
+        <SaveButton slug={guide.id} title={d.title} category={d.category} />
+        <ShareButton title={d.title} text={d.shortAnswer} />
+      </div>
+      <div class="rank-stripe"></div>
+    </header>
+
+    <div class="wrap guide__grid">
+      <div class="guide__main">
+        <section class="short" aria-labelledby="short-h">
+          <h2 id="short-h" class="short__h">The short answer</h2>
+          <p>{d.shortAnswer}</p>
+        </section>
+
+        {d.generalInfoNote && <GeneralInfoNote />}
+
+        {d.keyFigures.length > 0 && <KeyFigures items={d.keyFigures} />}
+
+        <div class="toc-mobile"><Toc headings={headings} /></div>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          kitItems.length > 0 && (
+            <section aria-labelledby="kit-h">
+              <h2 id="kit-h" class="kit-h">The kit, at a glance</h2>
+              <div class="grid mt-2" style="--min: 280px">
+                {kitItems.map((k) => (
+                  <KitCard item={k} />
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <AffiliateBox ids={d.affiliates} />
+
+        {
+          d.faq.length > 0 && (
+            <section class="faq" aria-labelledby="faq-h">
+              <h2 id="faq-h">Quick questions</h2>
+              {d.faq.map((f) => (
+                <details>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </section>
+          )
+        }
+
+        <Sources sources={d.sources} lastChecked={d.lastChecked} />
+
+        <PromoSlot category={d.category} />
+      </div>
+
+      <aside class="guide__rail" aria-label="Guide tools">
+        <div class="rail-sticky">
+          <Toc headings={headings} />
+          <a href="/tools/earnings-calculator/" class="rail-calc">
+            <Icon name="calc" size={28} />
+            <span><strong>What’s your real hourly rate?</strong><br /><span class="small muted">Work it out in a minute</span></span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap guide__end">
+      <RelatedRoute guides={related.map((g) => ({ slug: g.id, title: g.data.title, category: g.data.category }))} />
+      <NewsletterForm source={`guide-${guide.id}`} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .guide__head {
+    padding-top: 1.5rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .guide__kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .guide__kicker a {
+    text-decoration: none;
+  }
+  .guide h1 {
+    font-size: clamp(2.3rem, 1.6rem + 3.2vw, 4.2rem);
+    max-width: 22ch;
+  }
+  .guide__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  .guide__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .checked {
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .guide__grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 1040px) {
+    .guide__grid {
+      grid-template-columns: minmax(0, 1fr) 280px;
+    }
+    .toc-mobile {
+      display: none;
+    }
+  }
+  @media (max-width: 1039px) {
+    .guide__rail {
+      display: none;
+    }
+  }
+  .guide__main {
+    display: grid;
+    gap: 1.75rem;
+    min-width: 0;
+    max-width: 760px;
+  }
+  .rail-sticky {
+    position: sticky;
+    top: 88px;
+    display: grid;
+    gap: 1rem;
+  }
+  .rail-calc {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    border-radius: var(--r);
+    background: var(--amber);
+    color: var(--amber-ink);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .rail-calc .muted {
+    color: color-mix(in srgb, var(--amber-ink) 75%, transparent);
+  }
+  .short {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--amber);
+    border-radius: var(--r);
+    padding: 1.1rem 1.2rem 1.2rem;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+  .short__h {
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+    color: var(--amber-text);
+    margin-bottom: 0.4rem;
+  }
+  .kit-h {
+    font-size: var(--step-2);
+  }
+  .faq h2 {
+    font-size: var(--step-2);
+    margin-bottom: 0.75rem;
+  }
+  .faq details {
+    border-top: 1px solid var(--line);
+    padding: 0.2rem 0;
+  }
+  .faq details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.75rem 0;
+    min-height: var(--tap);
+    display: flex;
+    align-items: center;
+    color: var(--text);
+  }
+  .faq details p {
+    padding-bottom: 0.9rem;
+    color: var(--text-2);
+  }
+  .guide__end {
+    display: grid;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+</style>

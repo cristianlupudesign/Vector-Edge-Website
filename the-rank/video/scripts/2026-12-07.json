@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-07",
+  "title": "This week on the London roads",
+  "weekLabel": "7–13 Dec",
+  "scenes": [
+    {
+      "type": "intro",
+      "headline": "This week on the London roads",
+      "sub": "7–13 December",
+      "voiceover": "Here's your week on the London roads, seventh to thirteenth of December."
+    },
+    {
+      "type": "hotspot",
+      "venue": "Emirates Stadium",
+      "area": "Highbury",
+      "event": "Arsenal v Real Madrid",
+      "day": "Wed 9 Dec",
+      "time": "20:00",
+      "finish": "~21:55",
+      "lat": 51.555,
+      "lon": -0.108,
+      "voiceover": "Wednesday, Arsenal host Real Madrid. Kick-off eight o'clock, out about five to ten. Drayton Park is closed on match days, so pick up outside the closures."
+    },
+    {
+      "type": "hotspot",
+      "venue": "Alexandra Palace",
+      "area": "Wood Green",
+      "event": "World Darts opening night",
+      "day": "Fri 11 Dec",
+      "time": "19:00",
+      "finish": "~23:00",
+      "lat": 51.594,
+      "lon": -0.130,
+      "voiceover": "Friday, the World Darts starts at Ally Pally. Seven o'clock session, then afternoon and evening sessions all weekend."
+    },
+    {
+      "type": "hotspot",
+      "venue": "Selhurst Park",
+      "area": "South Norwood",
+      "event": "Crystal Palace v Man Utd",
+      "day": "Sun 13 Dec",
+      "time": "19:00",
+      "finish": "~20:55",
+      "lat": 51.398,
+      "lon": -0.085,
+      "voiceover": "Sunday night, Palace play Man United at seven. Pick up a few streets away from the ground."
+    },
+    {
+      "type": "closure",
+      "road": "Blackwall Tunnel southbound",
+      "area": "Greenwich",
+      "when": "Fri 22:00 to Tue 05:00",
+      "detail": "Fully closed southbound",
+      "voiceover": "The Blackwall Tunnel is shut southbound from ten on Friday night until five on Tuesday morning. Plan your O2 runs around it."
+    },
+    {
+      "type": "rule",
+      "title": "Congestion Charge",
+      "detail": "£18, or £13.50 EV on Auto Pay",
+      "effective": "Since 2 Jan 2026",
+      "voiceover": "Congestion Charge is eighteen pounds a day. Drive electric? It's thirteen fifty, but only if you're on Auto Pay."
+    },
+    {
+      "type": "money",
+      "title": "New mileage rate",
+      "figure": "55p",
+      "figureLabel": "per mile, first 10,000",
+      "detail": "From 6 April 2026. Was 45p.",
+      "voiceover": "Money tip. The flat mileage rate rose to fifty-five pence a mile from April. Your January return covers last tax year, so that one still uses forty-five."
+    },
+    {
+      "type": "outro",
+      "headline": "Free weekly guide",
+      "url": "therank.uk",
+      "voiceover": "Get the full list free every Monday at therank dot uk."
+    }
+  ],
+  "caption": {
+    "hook": "Real Madrid, the darts and a shut Blackwall Tunnel. Your week on the London roads.",
+    "lines": [
+      "Wed: Arsenal v Real Madrid, out about 21:55",
+      "Fri: World Darts starts at Ally Pally",
+      "Blackwall southbound shut Fri 22:00 to Tue 05:00",
+      "Mileage rate now 55p for the first 10,000 miles"
+    ],
+    "hashtags": ["#LondonDrivers", "#PCODriver", "#UberDriverUK", "#PrivateHire", "#LondonTraffic", "#BlackwallTunnel"]
+  }
+}

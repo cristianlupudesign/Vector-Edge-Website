@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import Icon from '../../components/Icon.astro';
+import { getIssues } from '../../lib/content';
+import { formatDate } from '../../lib/format';
+import { NEWSLETTER } from '../../config';
+const issues = await getIssues();
+const sections = [
+  { icon: 'pin', h: 'Hotspots this week', p: 'The big events and where the work will be: venue, start time, roughly when they come out.' },
+  { icon: 'cone', h: 'Road closures and roadworks', p: 'What’s shut or slow in the week ahead, from TfL’s own data.' },
+  { icon: 'rule', h: 'Rule and fee changes', p: 'TfL, Uber, Bolt and FREENOW changes in plain English, with the source.' },
+  { icon: 'pound', h: 'One money tip', p: 'One thing that keeps more of what you earn. Checked against HMRC or gov.uk.' },
+  { icon: 'tag', h: 'Deal of the week', p: 'Fuel, charging or kit — only when there’s one we’d use ourselves.' },
+  { icon: 'quote', h: 'Driver tip or story', p: 'From readers, when there’s a good one. Send yours in.' },
+];
+---
+
+<BaseLayout
+  title="The Rank newsletter"
+  description={`A free weekly email for London PCO drivers: hotspots, road closures, rule changes and one money tip. Every ${NEWSLETTER.sendDay}, five minutes to read.`}
+  breadcrumbs={[{ name: 'Newsletter', href: '/newsletter/' }]}
+>
+  <div class="wrap section">
+    <p class="eyebrow">Free · every {NEWSLETTER.sendDay} · 5-minute read</p>
+    <h1>The weekly briefing</h1>
+    <p class="lede">Everything a London PCO driver needs to know before the week’s shifts, in one email. No fluff, no spam, unsubscribe in one tap.</p>
+
+    <ol class="what mt-3">
+      {
+        sections.map((s, i) => (
+          <li>
+            <span class="what__n">{i + 1}</span>
+            <span class="what__ic"><Icon name={s.icon} size={26} /></span>
+            <div>
+              <p class="what__h">{s.h}</p>
+              <p class="muted small">{s.p}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-4"><NewsletterForm heading="Get it free" source="newsletter-page" /></div>
+
+    <section class="mt-4" aria-labelledby="arch-h">
+      <h2 id="arch-h">Past issues</h2>
+      <ul class="arch mt-2">
+        {
+          issues.map((i) => (
+            <li>
+              <a href={`/newsletter/${i.id}/`}>
+                <span class="arch__no">#{i.data.issue}</span>
+                <span>
+                  <strong>{i.data.title}</strong>
+                  <span class="small muted block">{formatDate(i.data.date)} · {i.data.summary}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <p class="mt-3">Got a tip, a story, or a rule change we missed? <a href="/submit/">Send it in</a>.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .lede {
+    color: var(--text-2);
+    font-size: var(--step-1);
+    max-width: 52ch;
+    margin-top: 0.75rem;
+    line-height: 1.45;
+  }
+  .what {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  }
+  .what li {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+  .what__n {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--amber-text);
+    min-width: 1.2rem;
+  }
+  .what__ic {
+    color: var(--accent);
+  }
+  .what__h {
+    font-weight: 700;
+  }
+  .arch {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 760px;
+  }
+  .arch a {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .arch a:hover {
+    border-color: var(--amber);
+  }
+  .arch__no {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--amber-text);
+  }
+  .block {
+    display: block;
+  }
+</style>

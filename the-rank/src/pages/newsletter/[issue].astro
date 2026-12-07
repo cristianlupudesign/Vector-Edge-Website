@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import SponsorSlot from '../../components/SponsorSlot.astro';
+import HouseAd from '../../components/HouseAd.astro';
+import Sources from '../../components/Sources.astro';
+import { getIssues, type Issue } from '../../lib/content';
+import { activeSponsor } from '../../lib/money';
+import { formatDate } from '../../lib/format';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const issues = await getIssues();
+  return issues.map((i) => ({ params: { issue: i.id }, props: { issue: i } }));
+}
+interface Props {
+  issue: Issue;
+}
+const { issue } = Astro.props;
+const { Content } = await render(issue);
+const sponsor = activeSponsor('newsletter', issue.data.date);
+---
+
+<BaseLayout
+  title={`#${issue.data.issue}: ${issue.data.title}`}
+  description={issue.data.summary}
+  type="article"
+  publishedTime={issue.data.date}
+  breadcrumbs={[
+    { name: 'Newsletter', href: '/newsletter/' },
+    { name: `Issue ${issue.data.issue}`, href: `/newsletter/${issue.id}/` },
+  ]}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: issue.data.title,
+      datePublished: issue.data.date.toISOString(),
+      url: `${SITE.url}/newsletter/${issue.id}/`,
+      author: { '@type': 'Organization', name: SITE.name },
+      publisher: { '@id': `${SITE.url}/#organization` },
+    },
+  ]}
+>
+  <article class="wrap--narrow section">
+    <p class="eyebrow">Issue {issue.data.issue} · {formatDate(issue.data.date)}</p>
+    <h1 class="title">{issue.data.title}</h1>
+    <p class="lede">{issue.data.summary}</p>
+    <div class="rank-stripe mt-2"></div>
+    <div class="prose mt-3"><Content /></div>
+    <div class="mt-3">{sponsor ? <SponsorSlot placement="newsletter" /> : <HouseAd />}</div>
+    {issue.data.sources.length > 0 && <div class="mt-4"><Sources sources={issue.data.sources} lastChecked={issue.data.date} /></div>}
+    <div class="mt-4"><NewsletterForm heading="Get the next one" source={`issue-${issue.id}`} /></div>
+  </article>
+</BaseLayout>
+
+<style>
+  .title {
+    font-size: var(--step-4);
+    margin-top: 0.5rem;
+  }
+  .lede {
+    color: var(--text-2);
+    font-size: var(--step-1);
+    margin-top: 0.75rem;
+    line-height: 1.45;
+  }
+</style>

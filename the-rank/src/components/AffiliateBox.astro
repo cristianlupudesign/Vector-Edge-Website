@@ -1,0 +1,79 @@
+---
+/**
+ * <AffiliateBox id="autonet" /> or <AffiliateBox ids={['autonet','zixty']} />
+ * Renders nothing for partners that aren't live (inactive, no URL, or no approved copy).
+ * Wording comes only from the partner's approvedCopy.
+ */
+import { liveAffiliates, AFFILIATE_REL } from '../lib/money';
+import Icon from './Icon.astro';
+
+interface Props {
+  id?: string;
+  ids?: string[];
+  heading?: string;
+}
+const ids = Astro.props.ids ?? (Astro.props.id ? [Astro.props.id] : []);
+const partners = liveAffiliates(ids);
+const heading = Astro.props.heading ?? 'Partners worth a look';
+---
+
+{
+  partners.length > 0 && (
+    <aside class="aff" aria-label={heading}>
+      <p class="aff__h eyebrow">{heading}</p>
+      <ul class="aff__list">
+        {partners.map((p) => (
+          <li class="aff__item">
+            <div class="aff__text">
+              <p class="aff__name">{p.name}</p>
+              <p class="aff__copy">{p.approvedCopy}</p>
+              <p class="aff__disc small muted">{p.disclosure}</p>
+            </div>
+            <a class="btn btn--amber btn--sm" href={`/go/${p.id}/`} rel={AFFILIATE_REL} target="_blank">
+              {p.cta} <Icon name="external" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
+
+<style>
+  .aff {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--r);
+    padding: 1rem 1.1rem;
+  }
+  .aff__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 0.6rem;
+  }
+  .aff__item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .aff__item + .aff__item {
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+  }
+  .aff__text {
+    flex: 1 1 18rem;
+  }
+  .aff__name {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .aff__copy {
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+</style>

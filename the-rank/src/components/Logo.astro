@@ -1,0 +1,22 @@
+---
+import brand from '../data/brand-paths.json';
+interface Props {
+  height?: number;
+  class?: string;
+}
+const { height = 36, class: className } = Astro.props;
+const width = Math.round((brand.width / brand.height) * height);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${brand.width} ${brand.height}`}
+  width={width}
+  height={height}
+  class:list={['logo', className]}
+  role="img"
+  aria-label="The Rank"
+>
+  <g set:html={brand.mark} />
+  <path d={brand.word} fill="currentColor"></path>
+</svg>

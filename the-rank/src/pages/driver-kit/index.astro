@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KitCard from '../../components/KitCard.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import PromoSlot from '../../components/PromoSlot.astro';
+import Sign from '../../components/Sign.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { KIT } from '../../lib/money';
+import { kitItemList } from '../../lib/kit-ld';
+import { getGuides } from '../../lib/content';
+import { AMAZON } from '../../config';
+
+const guides = (await getGuides()).filter((g) => g.data.category === 'driver-kit');
+---
+
+<BaseLayout
+  title="Driver Kit: gear worth having in a PCO car"
+  description="Phone mounts, dashcams, chargers, car hoovers, seat cushions and more: what to look for and what it costs, for London PCO drivers."
+  breadcrumbs={[{ name: 'Driver Kit', href: '/driver-kit/' }]}
+  affiliateLinks={AMAZON.AMAZON_ENABLED}
+  jsonLd={KIT.length ? [kitItemList(KIT, '/driver-kit/', 'Driver Kit')] : []}
+>
+  <div class="wrap section">
+    <div class="head">
+      <Sign category="driver-kit" size={72} />
+      <div>
+        <p class="eyebrow">Driver Kit</p>
+        <h1>Kit worth having</h1>
+      </div>
+    </div>
+    <p class="lede">
+      What earns its place in the car when you’re doing 50 hours a week. We only call something “tested” if we’ve used it
+      on shift. Everything else is our pick based on what to look for, and we say so.
+    </p>
+
+    {
+      KIT.length > 0 ? (
+        <div class="grid mt-3" style="--min: 300px">
+          {KIT.map((k) => (
+            <KitCard item={k} />
+          ))}
+        </div>
+      ) : (
+        <p class="panel mt-3">Kit picks are being put together now.</p>
+      )
+    }
+
+    {
+      guides.length > 0 && (
+        <section class="mt-4">
+          <h2>Kit guides</h2>
+          <div class="grid mt-2">
+            {guides.map((g) => (
+              <GuideCard slug={g.id} title={g.data.title} description={g.data.description} category={g.data.category} lastChecked={g.data.lastChecked} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="mt-4"><PromoSlot category="driver-kit" /></div>
+    <div class="mt-4"><NewsletterForm source="driver-kit" /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lede {
+    color: var(--text-2);
+    max-width: 60ch;
+    margin-top: 1rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+</style>

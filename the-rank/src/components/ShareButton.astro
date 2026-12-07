@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  text?: string;
+}
+const { title, text = '' } = Astro.props;
+---
+
+<button type="button" class="btn btn--sm btn--ghost" data-share data-title={title} data-text={text}>
+  <Icon name="share" size={18} /> <span data-share-label>Share</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = location.href;
+      const data = { title: btn.dataset.title, text: btn.dataset.text, url };
+      if (navigator.share) {
+        try {
+          await navigator.share(data);
+        } catch {
+          /* user cancelled */
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        const l = btn.querySelector('[data-share-label]');
+        if (l) {
+          l.textContent = 'Link copied';
+          setTimeout(() => (l.textContent = 'Share'), 2000);
+        }
+      } catch {
+        window.prompt('Copy this link', url);
+      }
+    });
+  });
+</script>
