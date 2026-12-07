@@ -13,8 +13,11 @@ interface Props {
   lastChecked: Date;
   figure?: { label: string; value: string };
   size?: 'normal' | 'wide';
+  /** Heading level for the title, so pages keep a correct outline (h1 → h2 → h3). */
+  headingLevel?: 2 | 3;
 }
-const { slug, title, description, category, lastChecked, figure, size = 'normal' } = Astro.props;
+const { slug, title, description, category, lastChecked, figure, size = 'normal', headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const cat = categoryById(category);
 ---
 
@@ -30,9 +33,9 @@ const cat = categoryById(category);
       )
     }
   </div>
-  <h3 class="tile__title">
+  <Heading class="tile__title">
     <a href={`/guides/${slug}/`} class="tile__link">{title}</a>
-  </h3>
+  </Heading>
   <p class="tile__desc">{description}</p>
   <p class="tile__meta small">
     <Icon name="check" size={16} />

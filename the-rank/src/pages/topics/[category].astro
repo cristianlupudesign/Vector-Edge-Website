@@ -47,6 +47,7 @@ const drafts = (await getDraftGuides()).filter((g) => g.data.category === cat.id
               category={g.data.category}
               lastChecked={g.data.lastChecked}
               figure={g.data.keyFigures[0]}
+              headingLevel={2}
             />
           ))}
         </div>

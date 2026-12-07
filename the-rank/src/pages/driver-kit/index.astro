@@ -35,11 +35,14 @@ const guides = (await getGuides()).filter((g) => g.data.category === 'driver-kit
 
     {
       KIT.length > 0 ? (
-        <div class="grid mt-3" style="--min: 300px">
-          {KIT.map((k) => (
-            <KitCard item={k} />
-          ))}
-        </div>
+        <section class="mt-3" aria-labelledby="picks-h">
+          <h2 id="picks-h">Our picks</h2>
+          <div class="grid mt-2" style="--min: 300px">
+            {KIT.map((k) => (
+              <KitCard item={k} />
+            ))}
+          </div>
+        </section>
       ) : (
         <p class="panel mt-3">Kit picks are being put together now.</p>
       )

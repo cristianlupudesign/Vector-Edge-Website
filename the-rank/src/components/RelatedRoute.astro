@@ -93,6 +93,10 @@ const { title = 'Next stops', guides } = Astro.props;
     font-size: 0.85rem;
     color: var(--stop);
   }
+  /* The bright line colours fail contrast on the light background: darken them for text. */
+  :global([data-theme='light']) .route__cat {
+    color: color-mix(in srgb, var(--stop) 38%, #000);
+  }
   .route__title {
     color: var(--text);
     font-weight: 600;
