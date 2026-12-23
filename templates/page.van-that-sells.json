@@ -112,14 +112,14 @@
         "addon-2": {
           "type": "addon",
           "settings": {
-            "name": "Contravision rear windows",
+            "name": "See-through film for the rear windows",
             "price": "quoted with your mockup"
           }
         },
         "addon-3": {
           "type": "addon",
           "settings": {
-            "name": "Roof ID",
+            "name": "Number on the roof",
             "price": "quoted with your mockup"
           }
         },
@@ -155,7 +155,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>Based in West London, we travel. Check your postcode on our <a href=\"/pages/van-designer\">coverage checker</a>.</p>"
+            "answer": "<p>We’re based in Ruislip and the prices shown include fitting in HA1 to HA6, UB8 to UB10 and WD3. Further away, <a href=\"/pages/service-areas\">check your postcode</a>: any travel is in your fixed price before you book.</p>"
           }
         },
         "faq-5": {

@@ -33,7 +33,7 @@
   #shopify-section-{{ section.id }} .vts-band{ padding:6.4rem 0; background:var(--ve-paper); }
   #shopify-section-{{ section.id }} .vts-band--alt{ background:var(--ve-paper-alt); }
   #shopify-section-{{ section.id }} .vts-band--dark{ background:var(--ve-navy); color:#fff; }
-  #shopify-section-{{ section.id }} .vts-band--dark p{ color:rgba(255,255,255,.86); }
+  #shopify-section-{{ section.id }} .vts-band--dark p:not(.vts-form__ok):not(.vts-form__err){ color:rgba(255,255,255,.86); }
   #shopify-section-{{ section.id }} .vts-band--dark a{ color:var(--ve-yellow); }
   #shopify-section-{{ section.id }} .vts-eyebrow{ display:inline-block; font-weight:700; text-transform:uppercase;
     letter-spacing:.08em; font-size:1.5rem; color:var(--ve-blue); margin:0 0 1.4rem; }
@@ -110,6 +110,14 @@
   #shopify-section-{{ section.id }} .vts-price__ex{ font-size:1.45rem; color:rgba(22,35,61,.72); line-height:1.5; min-height:4.4rem; margin-bottom:1.4rem; }
   #shopify-section-{{ section.id }} .vts-price__fig{ font-family:var(--font-heading-family); font-weight:700; font-size:5rem; line-height:.9; color:var(--ve-charcoal); }
   #shopify-section-{{ section.id }} .vts-price__note{ font-size:1.35rem; font-weight:600; color:var(--ve-blue); margin-top:.6rem; }
+  #shopify-section-{{ section.id }} #vts-ways{ padding-bottom:0; scroll-margin-top:8rem; }
+  #shopify-section-{{ section.id }} .vts-ways{ grid-template-columns:repeat(3,1fr); }
+  #shopify-section-{{ section.id }} .vts-ways .vts-price__name{ text-transform:uppercase; }
+  #shopify-section-{{ section.id }} .vts-ways .vts-price__ex{ flex:1; }
+  #shopify-section-{{ section.id }} .vts-ways .vts-price__fig{ font-size:3.8rem; }
+  #shopify-section-{{ section.id }} .vts-ways a{ display:inline-block; padding:1.2rem 0 .8rem; font-size:1.6rem; }
+  #shopify-section-{{ section.id }} .vts .vts-hero__ways{ margin:-1.2rem 0 2.6rem; }
+  @media (max-width:900px){ #shopify-section-{{ section.id }} .vts-ways{ grid-template-columns:1fr; } #shopify-section-{{ section.id }} .vts-ways .vts-price__ex{ min-height:0; } }
   #shopify-section-{{ section.id }} .vts-bands__foot{ margin:2.6rem 0 0; font-size:1.5rem; color:rgba(22,35,61,.75); max-width:820px; }
 
   /* How it works */
@@ -210,6 +218,7 @@
         <a class="vts-btn vts-btn--yellow" href="#{{ form_anchor }}" data-ve-event="hero_cta">{{ section.settings.hero_cta }}</a>
         {%- if section.settings.hero_secondary != blank -%}<span class="vts-hero__secondary">{{ section.settings.hero_secondary }}</span>{%- endif -%}
       </div>
+      {%- if section.settings.ways_h2 != blank -%}<p class="vts-hero__secondary vts-hero__ways">Only want lettering? <a href="#vts-ways">{{ section.settings.way1_price | capitalize }} fitted, or design your own {{ section.settings.way2_price }}</a></p>{%- endif -%}
       {%- if section.settings.trust_1 != blank or section.settings.trust_2 != blank or section.settings.trust_3 != blank -%}
       <ul class="vts-trust">
         {%- for t in (1..3) -%}
@@ -230,6 +239,21 @@
       {%- endif -%}
     </div>
   </section>
+
+  {%- comment -%} 1b. WHICH ONE: a customer with 150 to 300 pounds lands here first from "I've got a van" {%- endcomment -%}
+  {%- if section.settings.ways_h2 != blank -%}
+  {%- capture ways_pick -%}Lettering: {{ section.settings.way1_price }} fitted{%- endcapture -%}
+  <section class="vts-band vts-band--alt" id="vts-ways">
+    <div class="vts__wrap">
+      <h2 class="vts-h2">{{ section.settings.ways_h2 }}</h2>
+      <div class="vts-bands vts-ways">
+        <div class="vts-price"><div class="vts-price__name">Lettering</div><div class="vts-price__ex">{{ section.settings.way1_text }}</div><div class="vts-price__fig">{{ section.settings.way1_price }}</div><div class="vts-price__note"><a href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></div></div>
+        <div class="vts-price"><div class="vts-price__name">Design your own</div><div class="vts-price__ex">{{ section.settings.way2_text }}</div><div class="vts-price__fig">{{ section.settings.way2_price }}</div><div class="vts-price__note"><a href="/pages/van-designer">See your name on a van</a></div></div>
+        <div class="vts-price vts-price--pop"><div class="vts-price__name">The Van That Sells</div><div class="vts-price__ex">{{ section.settings.way3_text }}</div><div class="vts-price__fig">{{ section.settings.way3_price }}</div><div class="vts-price__note"><a href="#{{ form_anchor }}">Get a free mockup</a></div></div>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
 
   {%- comment -%} 2. THE MATHS {%- endcomment -%}
   <section class="vts-band vts-band--alt vts-maths">
@@ -485,9 +509,17 @@
     { "type": "text", "id": "trust_2", "label": "Trust item 2", "default": "5–7 year laminated cast vinyl" },
     { "type": "text", "id": "trust_3", "label": "Trust item 3", "default": "90-day enquiry guarantee" },
 
+    { "type": "header", "content": "1b · Which one (leave the heading empty to hide it)" },
+    { "type": "text", "id": "ways_h2", "label": "Heading", "default": "WHICH ONE DO YOU NEED?" },
+    { "type": "text", "id": "way1_price", "label": "Lettering: price", "default": "from £149" },
+    { "type": "textarea", "id": "way1_text", "label": "Lettering: what you get", "default": "Your name, phone and services in cut vinyl, fitted at your address." },
+    { "type": "text", "id": "way2_price", "label": "Design your own: price", "default": "from £169" },
+    { "type": "textarea", "id": "way2_text", "label": "Design your own: what you get", "default": "Pick a design, add your logo and see it on a van. Posted to you as a kit. We can fit it too, for £80 to £140 more by postcode." },
+    { "type": "text", "id": "way3_price", "label": "The Van That Sells: price", "default": "from £995" },
+    { "type": "textarea", "id": "way3_text", "label": "The Van That Sells: what you get", "default": "Printed graphics drawn for your exact van, fitted, with a tracked QR code and phone number and the 90-day guarantee." },
     { "type": "header", "content": "2 · The maths" },
     { "type": "text", "id": "maths_h2", "label": "Heading", "default": "WHAT'S ONE JOB WORTH TO YOU?" },
-    { "type": "textarea", "id": "maths_body", "label": "Body", "default": "£400? £2,000? If your van brings in two customers over the next five years, it's paid for itself — and it'll do that in its first month. Compare it with ads: £1,295 in Google clicks lasts a plumber about six weeks, then it's gone. Your van works every job site, every school run, every night it's parked on the drive. Over five years that's about 70p a day — for advertising you own." },
+    { "type": "textarea", "id": "maths_body", "label": "Body", "default": "£400? £2,000? If your van brings in two customers over the next five years, it's paid for itself. An advert stops the day you stop paying for it. Your van works every job site, every school run, every night it's parked on the drive. Over five years that's about 70p a day — for advertising you own." },
 
     { "type": "header", "content": "3 · The stack (headings)" },
     { "type": "text", "id": "stack_h2", "label": "Heading", "default": "EVERYTHING IN THE PACKAGE" },
@@ -522,7 +554,7 @@
 
     { "type": "header", "content": "10 · Final CTA + form" },
     { "type": "text", "id": "form_h2", "label": "Heading", "default": "GET YOUR FREE MOCKUP" },
-    { "type": "textarea", "id": "form_sub", "label": "Subheading", "default": "No cost, no obligation — the design is yours either way." },
+    { "type": "textarea", "id": "form_sub", "label": "Subheading", "default": "No cost, no obligation. You see your design and a fixed price before you decide." },
     { "type": "text", "id": "form_subject", "label": "Email subject prefix", "default": "Van That Sells — mockup request" },
     { "type": "text", "id": "form_button", "label": "Submit button label", "default": "SEND ME MY MOCKUP" },
     { "type": "textarea", "id": "form_success", "label": "Success message", "default": "Thanks — your mockup request is in. We'll be back to you within 48 hours with your free design." },
@@ -597,13 +629,13 @@
         { "type": "band", "settings": { "name": "LARGE VAN", "examples": "Transit LWB · Sprinter · Crafter · Master · Ducato", "price": "£1,595", "note": "High roof +£150" } },
         { "type": "band", "settings": { "name": "LUTON / BOX", "examples": "The biggest billboard you'll ever own.", "price": "£1,895" } },
         { "type": "addon", "settings": { "name": "Chapter 8 chevron pack", "price": "from £249" } },
-        { "type": "addon", "settings": { "name": "Contravision rear windows", "price": "quoted with your mockup" } },
-        { "type": "addon", "settings": { "name": "Roof ID", "price": "quoted with your mockup" } },
+        { "type": "addon", "settings": { "name": "See-through film for the rear windows", "price": "quoted with your mockup" } },
+        { "type": "addon", "settings": { "name": "Number on the roof", "price": "quoted with your mockup" } },
         { "type": "addon", "settings": { "name": "Branded workwear to match the van", "price": "ask for the bundle" } },
         { "type": "faq", "settings": { "question": "My van's leased.", "answer": "<p>No problem — the vinyl is fully removable and we design around your return conditions.</p>" } },
         { "type": "faq", "settings": { "question": "How long does fitting take?", "answer": "<p>Small vans half a day, most vans a day. At your address — you keep working.</p>" } },
         { "type": "faq", "settings": { "question": "Do I lose the van?", "answer": "<p>No. That's the point of mobile fitting. It's often done while you're on the tools.</p>" } },
-        { "type": "faq", "settings": { "question": "Do you cover my area?", "answer": "<p>Based in West London, we travel. Check your postcode on our <a href=\"/pages/van-designer\">coverage checker</a>.</p>" } },
+        { "type": "faq", "settings": { "question": "Do you cover my area?", "answer": "<p>Based in West London, we travel. <a href=\"/pages/service-areas\">Check your postcode</a>.</p>" } },
         { "type": "faq", "settings": { "question": "I don't have a logo.", "answer": "<p>We'll set your name in proper signwriting as part of the design. Full logo design available if you want to go further.</p>" } },
         { "type": "faq", "settings": { "question": "How long does it last?", "answer": "<p>The vinyl is rated 5–7 years outdoors and laminated against fuel, jet washes and UK weather.</p>" } },
         { "type": "faq", "settings": { "question": "How does payment work?", "answer": "<p>Deposit to book your print slot, balance on the day it's fitted. Card or bank transfer.</p>" } },
