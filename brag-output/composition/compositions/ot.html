@@ -1,0 +1,50 @@
+<template>
+<style>
+@font-face{font-family:"VE Display";font-weight:900;font-style:italic;src:url("assets/fonts/barlow-condensed-latin-900-italic.woff2") format("woff2")}
+@font-face{font-family:"VE Display";font-weight:700;font-style:normal;src:url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:500;src:url("assets/fonts/archivo-narrow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:700;src:url("assets/fonts/archivo-narrow-latin-700-normal.woff2") format("woff2")}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"VE Text",sans-serif;color:#F5F7FA}
+.ot-h{font-family:"VE Display",sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+.ot-hl{display:inline-block;background:#E8F338;color:#16233D;padding:0 .14em}
+.ot-eb{font-family:"VE Display",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.ot-full{position:absolute;inset:0}
+#ot-band{background:#E8F338}#ot-world{background:#16233D}
+#ot-logo{position:absolute;left:96px;top:80px;background:#fff;padding:20px 40px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}#ot-logo img{display:block;width:300px}
+#ot-t{position:absolute;left:96px;top:285px;font-size:130px;margin:0;white-space:nowrap}#ot-t span{display:inline-block}
+#ot-van{position:absolute;left:1010px;top:80px;width:814px;height:500px;overflow:hidden;background:#fafafb;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}#ot-van img{position:absolute;width:830px;left:-8px;top:-34px}
+#ot-right{position:absolute;left:1010px;top:640px;width:814px}
+#ot-cta{display:inline-block;background:#E8F338;color:#16233D;font-weight:700;font-size:62px;padding:24px 62px;border-radius:99px}
+#ot-s{font-size:40px;margin:30px 0 0;letter-spacing:.06em}
+#ot-url{position:absolute;left:96px;top:908px;font-size:92px;text-transform:none!important;color:#E8F338}
+#ot-cur{position:absolute;left:0;top:0;width:66px;height:66px}
+</style>
+<div id="root" data-composition-id="ot" data-width="1920" data-height="1080">
+<div id="ot-band" class="ot-full"></div><div id="ot-world" class="ot-full">
+<div id="ot-logo"><img src="assets/logo.png" alt="Vector Edge"/></div>
+<h2 class="ot-h" id="ot-t"><span id="ot-a">Your van,</span><br/><span id="ot-b">your window,</span><br/><span id="ot-c">your door.</span><br/><span class="ot-hl" id="ot-hl">Make them sell.</span></h2>
+<div id="ot-van"><img src="assets/van/end.jpg" alt=""/></div>
+<div id="ot-right"><div id="ot-cta">Get a Free Mockup</div><p class="ot-eb" id="ot-s">Free mockup &amp; price in 48 hours</p></div>
+<div class="ot-h" id="ot-url">vectoredge.co.uk</div>
+<svg id="ot-cur" viewBox="0 0 24 24"><path d="M4 2l15 11.500-6.600.9L16 21l-3 1.500-3.500-6.800L4 20z" fill="#16233D" stroke="#fff" stroke-width="1.600"/></svg></div>
+</div>
+<script>
+(function(){
+const tl=gsap.timeline({paused:true});
+const A="polygon(114% 0%,130% 0%,130% 100%,100% 100%)",B="polygon(0% 0%,130% 0%,130% 100%,-14% 100%)";
+tl.fromTo("#ot-band",{clipPath:A},{clipPath:B,duration:.42,ease:"power2.inOut"},0);
+tl.fromTo("#ot-world",{clipPath:A},{clipPath:B,duration:.42,ease:"power2.inOut"},.09);
+// beat-locked: 18.55s (strong cue)
+["#ot-a","#ot-b","#ot-c"].forEach((s,i)=>tl.fromTo(s,{opacity:0,x:-50,filter:"blur(8px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.2,ease:"expo.out"},.3+i*.13));
+tl.fromTo("#ot-hl",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.3,ease:"power4.out"},.78);
+tl.fromTo("#ot-van",{x:950},{x:0,duration:.6,ease:"expo.out"},.3);
+tl.fromTo("#ot-right",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power4.out"},1.0); // beat-grid 19.64
+tl.fromTo("#ot-url",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:.2},1.2);
+tl.fromTo("#ot-cur",{x:1980,y:1000},{x:1540,y:722,duration:.6,ease:"power2.inOut"},1.35);
+tl.to(["#ot-cta","#ot-cur"],{scale:.95,duration:.07},2.12);tl.to(["#ot-cta","#ot-cur"],{scale:1,duration:.16,ease:"power2.out"},2.19); // beat-grid 20.74
+const R=[0.51, 0.6, 0.28, 0.28, 0.27, 0.24, 0.1, 0.22, 0.46, 0.7, 0.75, 0.69, 0.51, 0.28, 0.09, 0.36, 0.6, 0.88, 0.77, 0.71, 0.52, 0.31, 0.12, 0.21, 0.49, 0.75, 0.82, 0.78, 0.76, 0.75, 0.74, 0.77, 0.82, 0.87, 0.87, 0.85, 0.81, 0.79, 0.77, 0.69, 0.48, 0.24, 0.06, 0.01, 0.0, 0.0, 0.0, 0.17, 0.64, 0.91, 1.0, 0.82, 0.83, 0.83, 0.8, 0.68, 0.48, 0.23, 0.06, 0.02, 0.2, 0.47, 0.72, 0.78, 0.94, 0.93, 0.79, 0.42, 0.28, 0.3, 0.25, 0.17, 0.17, 0.4, 0.63, 0.73, 0.72, 0.62, 0.45, 0.27, 0.36, 0.65, 0.85, 0.94, 0.86, 0.88, 0.7, 0.49, 0.28, 0.39, 0.55, 0.7, 0.65, 0.64, 0.64, 0.64, 0.65, 0.83, 0.86, 0.85, 0.65, 0.63, 0.58, 0.57, 0.54, 0.51, 0.4, 0.22, 0.08, 0.02, 0.01, 0.01, 0.01, 0.32, 0.7, 1.0, 0.68];R.forEach((v,i)=>tl.set("#ot-cta",{boxShadow:"0 0 "+(14+46*v)+"px rgba(232,243,56,"+(.12+.4*v).toFixed(2)+")"},i/30));
+
+window.__timelines["ot"]=tl;
+})();
+</script>
+</template>

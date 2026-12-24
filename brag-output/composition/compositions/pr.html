@@ -1,0 +1,32 @@
+<template>
+<style>
+@font-face{font-family:"VE Display";font-weight:900;font-style:italic;src:url("assets/fonts/barlow-condensed-latin-900-italic.woff2") format("woff2")}
+@font-face{font-family:"VE Display";font-weight:700;font-style:normal;src:url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:500;src:url("assets/fonts/archivo-narrow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:700;src:url("assets/fonts/archivo-narrow-latin-700-normal.woff2") format("woff2")}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"VE Text",sans-serif;color:#F5F7FA}
+.pr-h{font-family:"VE Display",sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+.pr-hl{display:inline-block;background:#E8F338;color:#16233D;padding:0 .14em}
+.pr-eb{font-family:"VE Display",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pr-full{position:absolute;inset:0}
+#pr-band{background:#2563EB}#pr-world{background:#F7F9FC;color:#16233D}
+#pr-t{position:absolute;left:96px;top:180px;font-size:140px;margin:0;white-space:nowrap}
+#pr-row{position:absolute;left:96px;top:450px;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pr-c{height:470px;background:#EEF1F6;border:2px solid #C9D1DE;border-top:8px solid #2563EB;padding:34px 30px;font-family:"VE Display";font-weight:700;text-transform:uppercase}
+.pr-num{font-size:28px;color:#47546C}.pr-n{font-size:44px;margin-top:14px;white-space:nowrap}.pr-p{font-size:142px;line-height:1;color:#2563EB;margin-top:44px;letter-spacing:-.02em}.pr-d{font-size:32px;line-height:1.15;margin-top:14px;color:#33415C}
+</style>
+<div id="root" data-composition-id="pr" data-width="1920" data-height="1080">
+<div id="pr-band" class="pr-full"></div><div id="pr-world" class="pr-full"><h2 class="pr-h" id="pr-t">What it costs. <span class="pr-hl" id="pr-hl">No VAT to add.</span></h2><div id="pr-row"><div class="pr-c" id="pr-c1"><div class="pr-num">01</div><div class="pr-n">Vans &amp; vehicles</div><div class="pr-p">£149</div><div class="pr-d">Lettering, fitted</div></div><div class="pr-c" id="pr-c2"><div class="pr-num">02</div><div class="pr-n">Shop windows</div><div class="pr-p">£180</div><div class="pr-d">From, fitted</div></div><div class="pr-c" id="pr-c3"><div class="pr-num">03</div><div class="pr-n">Office glass</div><div class="pr-p">£60</div><div class="pr-d">A door, fitted</div></div><div class="pr-c" id="pr-c4"><div class="pr-num">04</div><div class="pr-n">Stickers &amp; labels</div><div class="pr-p">£15.40</div><div class="pr-d">10 cut vinyl decals, posted</div></div></div></div>
+</div>
+<script>
+(function(){
+const tl=gsap.timeline({paused:true});
+const A="polygon(114% 0%,130% 0%,130% 100%,100% 100%)",B="polygon(0% 0%,130% 0%,130% 100%,-14% 100%)";
+tl.fromTo("#pr-band",{clipPath:A},{clipPath:B,duration:.42,ease:"power2.inOut"},0);
+tl.fromTo("#pr-world",{clipPath:A},{clipPath:B,duration:.42,ease:"power2.inOut"},.09);
+tl.fromTo("#pr-hl",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.3,ease:"power4.out"},.5); // beat-grid 15.82
+[.36,.48,.6,.72].forEach((t,i)=>{tl.fromTo("#pr-c"+(i+1),{y:620},{y:0,duration:.5,ease:"expo.out"},t);tl.fromTo("#pr-c"+(i+1)+" .pr-p",{clipPath:"inset(0% 0% 100% 0%)"},{clipPath:"inset(0% 0% -10% 0%)",duration:.25,ease:"power3.out"},t+.26)});
+window.__timelines["pr"]=tl;
+})();
+</script>
+</template>

@@ -1,0 +1,102 @@
+<template>
+<style>
+@font-face{font-family:"VE Display";font-weight:900;font-style:italic;src:url("assets/fonts/barlow-condensed-latin-900-italic.woff2") format("woff2")}
+@font-face{font-family:"VE Display";font-weight:700;font-style:normal;src:url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:500;src:url("assets/fonts/archivo-narrow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:700;src:url("assets/fonts/archivo-narrow-latin-700-normal.woff2") format("woff2")}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"VE Text",sans-serif;color:#F5F7FA}
+.dz-h{font-family:"VE Display",sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+.dz-hl{display:inline-block;background:#E8F338;color:#16233D;padding:0 .14em}
+.dz-eb{font-family:"VE Display",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.dz-full{position:absolute;inset:0}
+#dz-navy{background:#16233D}
+#dz-head{position:absolute;left:90px;top:66px}#dz-head p{font-size:26px;color:#E8F338;margin:0 0 6px}#dz-head h2{font-size:104px;margin:0}
+#dz-foot{position:absolute;left:90px;top:930px;width:1020px;display:flex;align-items:baseline;gap:20px;border-top:3px solid #E8F338;padding-top:12px;color:#E8F338}
+#dz-foot .dz-eb{font-size:26px}.dz-price{font-size:64px}#dz-foot .dz-own{margin-left:auto;color:#F5F7FA;letter-spacing:.06em}
+#dz-panel{position:absolute;left:1150px;top:66px;width:680px;height:948px;background:#20365E;padding:26px 28px}
+.dz-step{font-family:"VE Display";font-weight:700;font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:#D3D9E4;margin:0 0 14px}.dz-step b{font-weight:900;font-style:italic;font-size:42px;color:#E8F338;letter-spacing:0}
+.dz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.dz-card{position:relative;background:#1B2D4D;border:2px solid rgba(245,247,250,.2);padding:9px;height:186px}.dz-on{position:absolute;inset:-2px;background:#E8F338;opacity:0}
+.dz-th{position:relative;height:118px;overflow:hidden;background:#f8f8f9}.dz-th img{position:absolute;width:210px;left:-12px;top:-12px}
+.dz-n{position:relative;display:block;font-family:"VE Display";font-weight:700;text-transform:uppercase;font-size:24px;margin-top:9px;color:#F5F7FA}
+.dz-row{display:flex;gap:18px;background:#1B2D4D;border:2px solid rgba(245,247,250,.2);padding:11px 16px;height:104px;margin-bottom:10px}
+.dz-tg{position:relative;width:62px;height:34px;border-radius:99px;background:#4C5F80;margin-top:4px;flex:none}.dz-tg i{position:absolute;inset:0;border-radius:99px;background:#E8F338;opacity:0}.dz-tg b{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff}
+.dz-f{flex:1}.dz-fl{display:block;font-weight:700;font-size:24px;line-height:26px;letter-spacing:.05em;text-transform:uppercase;color:#D3D9E4}
+.dz-in{display:flex;align-items:center;height:44px;margin-top:5px;padding:0 12px;border:2px solid rgba(245,247,250,.25);font-size:25px;font-weight:500;color:#F5F7FA;white-space:nowrap}
+.dz-val{position:relative;opacity:0}#dz-va-name{opacity:1}.dz-c{opacity:0}#dz-caret{width:3px;height:28px;background:#E8F338;opacity:0;position:absolute}
+#dz-stage{position:absolute;left:90px;top:230px;width:1020px;height:680px;overflow:hidden;background:url("assets/van/ground.png") 0 0/100% 100%}
+#dz-inner{position:absolute;inset:0}.dz-v{position:absolute;inset:0;width:1020px;height:680px;visibility:hidden}#dz-t00{visibility:visible}
+#dz-hook{position:absolute;left:96px;right:96px;top:830px;display:flex;justify-content:center;gap:34px;font-size:154px;color:#16233D;white-space:nowrap}
+#dz-pick{position:absolute;left:96px;top:830px;width:1728px;display:flex;align-items:center;gap:30px;font-size:136px;color:#16233D;white-space:nowrap;opacity:0}#dz-names{position:relative;height:1.02em;flex:1}.dz-name{position:absolute;left:0;top:0;opacity:0}
+#dz-cur{position:absolute;left:0;top:0;opacity:0;width:58px;height:58px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+</style>
+<div id="root" data-composition-id="dz" data-width="1920" data-height="1080">
+<div id="dz-navy" class="dz-full"></div>
+<div id="dz-head"><p class="dz-eb">Design online · Made in Ruislip</p><h2 class="dz-h">Van <span class="dz-hl">graphics</span></h2></div>
+<div id="dz-foot"><span class="dz-eb">Supply only</span><span class="dz-h dz-price">£219</span><span class="dz-eb dz-own">See it before you spend a penny</span></div>
+<div id="dz-panel">
+ <p class="dz-step"><b>02</b> / Choose a design</p>
+ <div class="dz-cards"><div class="dz-card" id="dz-card-a"><div class="dz-on" id="dz-on-a"></div><div class="dz-th"><img src="assets/van/th-block-banner.jpg" alt=""/></div><span class="dz-n" id="dz-n-a">Block banner</span></div><div class="dz-card" id="dz-card-b"><div class="dz-on" id="dz-on-b"></div><div class="dz-th"><img src="assets/van/th-two-tone-speed.jpg" alt=""/></div><span class="dz-n" id="dz-n-b">Two-tone speed</span></div><div class="dz-card" id="dz-card-c"><div class="dz-on" id="dz-on-c"></div><div class="dz-th"><img src="assets/van/th-tail-slashes.jpg" alt=""/></div><span class="dz-n" id="dz-n-c">Tail slashes</span></div></div>
+ <p class="dz-step"><b>03</b> / What goes on it</p>
+ <div class="dz-row"><div class="dz-tg" id="dz-tg-name"><i id="dz-tr-name"></i><b id="dz-kn-name"></b></div><div class="dz-f"><span class="dz-fl">Business name</span><div class="dz-in" id="dz-in-name"><span class="dz-val" id="dz-va-name"><span class="dz-c" id="dz-c1">S</span><span class="dz-c" id="dz-c2">p</span><span class="dz-c" id="dz-c3">a</span><span class="dz-c" id="dz-c4">r</span><span class="dz-c" id="dz-c5">k</span><span class="dz-c" id="dz-c6">&nbsp;</span><span class="dz-c" id="dz-c7">E</span><span class="dz-c" id="dz-c8">l</span><span class="dz-c" id="dz-c9">e</span><span class="dz-c" id="dz-c10">c</span><span class="dz-c" id="dz-c11">t</span><span class="dz-c" id="dz-c12">r</span><span class="dz-c" id="dz-c13">i</span><span class="dz-c" id="dz-c14">c</span><span class="dz-c" id="dz-c15">a</span><span class="dz-c" id="dz-c16">l</span><i id="dz-caret"></i></span></div></div></div><div class="dz-row"><div class="dz-tg" id="dz-tg-logo"><i id="dz-tr-logo"></i><b id="dz-kn-logo"></b></div><div class="dz-f"><span class="dz-fl">Logo</span><div class="dz-in" id="dz-in-logo"><span class="dz-val" id="dz-va-logo">spark-logo.png</span></div></div></div><div class="dz-row"><div class="dz-tg" id="dz-tg-tag"><i id="dz-tr-tag"></i><b id="dz-kn-tag"></b></div><div class="dz-f"><span class="dz-fl">Tagline</span><div class="dz-in" id="dz-in-tag"><span class="dz-val" id="dz-va-tag">Domestic &amp; commercial</span></div></div></div><div class="dz-row"><div class="dz-tg" id="dz-tg-phone"><i id="dz-tr-phone"></i><b id="dz-kn-phone"></b></div><div class="dz-f"><span class="dz-fl">Phone</span><div class="dz-in" id="dz-in-phone"><span class="dz-val" id="dz-va-phone">07123 456 789</span></div></div></div><div class="dz-row"><div class="dz-tg" id="dz-tg-list"><i id="dz-tr-list"></i><b id="dz-kn-list"></b></div><div class="dz-f"><span class="dz-fl">Services list</span><div class="dz-in" id="dz-in-list"><span class="dz-val" id="dz-va-list">Rewires, EV chargers, Fuse boards, Lighting</span></div></div></div>
+</div>
+<div id="dz-stage" data-layout-allow-overflow><div id="dz-inner"><img id="dz-t00" class="dz-v" src="assets/van/t00.jpg" alt="" /><img id="dz-t01" class="dz-v" src="assets/van/t01.jpg" alt="" /><img id="dz-n01" class="dz-v" src="assets/van/n01.jpg" alt="" /><img id="dz-n02" class="dz-v" src="assets/van/n02.jpg" alt="" /><img id="dz-n03" class="dz-v" src="assets/van/n03.jpg" alt="" /><img id="dz-n04" class="dz-v" src="assets/van/n04.jpg" alt="" /><img id="dz-n05" class="dz-v" src="assets/van/n05.jpg" alt="" /><img id="dz-n06" class="dz-v" src="assets/van/n06.jpg" alt="" /><img id="dz-n07" class="dz-v" src="assets/van/n07.jpg" alt="" /><img id="dz-n08" class="dz-v" src="assets/van/n08.jpg" alt="" /><img id="dz-n09" class="dz-v" src="assets/van/n09.jpg" alt="" /><img id="dz-n10" class="dz-v" src="assets/van/n10.jpg" alt="" /><img id="dz-n11" class="dz-v" src="assets/van/n11.jpg" alt="" /><img id="dz-n12" class="dz-v" src="assets/van/n12.jpg" alt="" /><img id="dz-n13" class="dz-v" src="assets/van/n13.jpg" alt="" /><img id="dz-n14" class="dz-v" src="assets/van/n14.jpg" alt="" /><img id="dz-n15" class="dz-v" src="assets/van/n15.jpg" alt="" /><img id="dz-n16" class="dz-v" src="assets/van/n16.jpg" alt="" /><img id="dz-t02" class="dz-v" src="assets/van/t02.jpg" alt="" /><img id="dz-t03" class="dz-v" src="assets/van/t03.jpg" alt="" /><img id="dz-t04" class="dz-v" src="assets/van/t04.jpg" alt="" /><img id="dz-t05" class="dz-v" src="assets/van/t05.jpg" alt="" /><img id="dz-d-tail-slashes" class="dz-v" src="assets/van/d-tail-slashes.jpg" alt="" /><img id="dz-d-hot-rod" class="dz-v" src="assets/van/d-hot-rod.jpg" alt="" /><img id="dz-d-race-number" class="dz-v" src="assets/van/d-race-number.jpg" alt="" /><img id="dz-d-number-roundel" class="dz-v" src="assets/van/d-number-roundel.jpg" alt="" /><img id="dz-d-shard-sweep" class="dz-v" src="assets/van/d-shard-sweep.jpg" alt="" /></div></div>
+<div id="dz-hook"><div class="dz-h" id="dz-l1">Plain vans</div><div class="dz-h" id="dz-l2"><span class="dz-hl">don’t get calls.</span></div></div>
+<div id="dz-pick"><div class="dz-h" id="dz-p1">Pick a design.</div><div class="dz-h" id="dz-p2"><span class="dz-hl">See it on your van.</span></div></div>
+<svg id="dz-cur" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6.9L16 21l-3 1.5-3.500-6.800L4 20z" fill="#16233D" stroke="#fff" stroke-width="1.6"/></svg>
+</div>
+<script>
+(function(){
+const tl=gsap.timeline({paused:true});
+const FULL={x:-90,y:-420,scale:1920/1020},CARD={x:0,y:0,scale:1};
+const C0="polygon(0% 0%,100% 0%,100% 0%,100% 100%,0% 100%)",C1="polygon(0% 0%,96.5% 0%,100% 5.2%,100% 100%,0% 100%)";
+tl.set("#dz-stage",{transformOrigin:"0 0",clipPath:C0,...FULL},0);
+tl.set("#dz-inner",{transformOrigin:"80% 30%"},0);
+// hook: van pulls in, brakes; words land on beats
+tl.fromTo("#dz-t00",{x:1050},{x:0,duration:.8,ease:"power3.out"},0);
+tl.fromTo("#dz-l1",{opacity:0,x:-60,filter:"blur(8px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.22,ease:"expo.out"},.78); // beat-grid 0.82
+tl.fromTo("#dz-l2",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.3,ease:"power4.out"},1.32); // beat-locked 1.37
+tl.to("#dz-hook",{opacity:0,filter:"blur(8px)",duration:.16,ease:"power2.in"},2.9);
+// van becomes the designer preview
+tl.to("#dz-stage",{...CARD,clipPath:C1,duration:.62,ease:"power3.inOut"},3.0);
+tl.fromTo("#dz-panel",{x:800},{x:0,duration:.6,ease:"expo.out"},3.2);
+tl.fromTo("#dz-head",{opacity:0,y:-40},{opacity:1,y:0,duration:.35,ease:"power3.out"},3.5);
+tl.fromTo("#dz-foot",{opacity:0},{opacity:1,duration:.25},3.55);
+const press=t=>{tl.to("#dz-cur",{scale:.8,duration:.06},t-.06);tl.to("#dz-cur",{scale:1,duration:.12},t)};
+let prev="#dz-t00";const van=(id,t,lag=0)=>{tl.set(id,{visibility:"visible"},t);tl.set(prev,{visibility:"hidden"},t+lag);prev=id};
+const show=(id,t)=>tl.set(id,{opacity:1},t);
+tl.set("#dz-cur",{x:1500,y:760},3.4);tl.to("#dz-cur",{opacity:1,duration:.12},3.55);
+tl.to("#dz-cur",{x:1500,y:215,duration:.42,ease:"power2.inOut"},3.62);press(4.10);
+show("#dz-on-b",4.10);tl.set("#dz-n-b",{color:"#16233D"},4.10);
+van("#dz-t01",4.10,.32);tl.fromTo("#dz-t01",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.3,ease:"power2.inOut"},4.10);
+tl.to("#dz-cur",{x:1730,y:472,duration:.34,ease:"power2.inOut"},4.24);press(4.64);
+const flip=(k,t)=>{show("#dz-tr-"+k,t);tl.to("#dz-kn-"+k,{x:28,duration:.12,ease:"power2.out"},t);tl.set("#dz-in-"+k,{borderColor:"#E8F338"},t)};
+flip("name",4.64);
+tl.to("#dz-inner",{scale:2.05,duration:.6,ease:"power2.inOut"},4.45);
+tl.set("#dz-caret",{opacity:1,x:0},4.64);
+for(let i=1;i<=16;i++){const t=4.76+(i-1)*.088,id=String(i).padStart(2,"0");show("#dz-c"+i,t);van("#dz-n"+id,t);}
+tl.set("#dz-caret",{opacity:0},4.72);
+tl.set("#dz-in-name",{borderColor:"rgba(245,247,250,.25)"},6.5);
+tl.to("#dz-cur",{x:1212,y:564,duration:.2,ease:"power2.inOut"},6.58);press(6.82);flip("logo",6.82);show("#dz-va-logo",6.82);van("#dz-t02",6.82);
+tl.to("#dz-cur",{x:1212,y:678,duration:.2,ease:"power2.inOut"},7.11);press(7.35);flip("tag",7.35);show("#dz-va-tag",7.35);van("#dz-t03",7.35);
+tl.to("#dz-cur",{x:1212,y:792,duration:.2,ease:"power2.inOut"},7.38);press(7.62);flip("phone",7.62);show("#dz-va-phone",7.62);van("#dz-t04",7.62);
+tl.to("#dz-cur",{x:1212,y:906,duration:.2,ease:"power2.inOut"},7.66);press(7.9);flip("list",7.9);show("#dz-va-list",7.9);van("#dz-t05",7.9);
+// finished van takes the frame
+tl.to("#dz-cur",{opacity:0,duration:.1},8.14);
+tl.to("#dz-inner",{scale:1,duration:.5,ease:"power2.inOut"},8.26);
+tl.to("#dz-panel",{x:800,duration:.36,ease:"power3.in"},8.2);
+tl.to(["#dz-head","#dz-foot"],{opacity:0,duration:.18},8.2);
+tl.to("#dz-stage",{...FULL,clipPath:C0,duration:.52,ease:"power3.inOut"},8.26);
+tl.set("#dz-pick",{opacity:1},8.7);
+tl.fromTo("#dz-p1",{opacity:0,x:-60,filter:"blur(8px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.22,ease:"expo.out"},8.7);
+tl.fromTo("#dz-p2",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.3,ease:"power4.out"},9.24); // beat-grid 9.29
+van("#dz-d-tail-slashes",9.23,.26);tl.fromTo("#dz-d-tail-slashes",{clipPath:"polygon(100% 0%,100% 0%,100% 100%,100% 100%)"},{clipPath:"polygon(-12% 0%,100% 0%,100% 100%,0% 100%)",duration:.24,ease:"power2.inOut"},9.23); // beat-grid 9.29
+van("#dz-d-hot-rod",9.77,.26);tl.fromTo("#dz-d-hot-rod",{clipPath:"polygon(100% 0%,100% 0%,100% 100%,100% 100%)"},{clipPath:"polygon(-12% 0%,100% 0%,100% 100%,0% 100%)",duration:.24,ease:"power2.inOut"},9.77); // beat-grid 9.83
+van("#dz-d-race-number",10.32,.26);tl.fromTo("#dz-d-race-number",{clipPath:"polygon(100% 0%,100% 0%,100% 100%,100% 100%)"},{clipPath:"polygon(-12% 0%,100% 0%,100% 100%,0% 100%)",duration:.24,ease:"power2.inOut"},10.32); // beat-grid 10.38
+van("#dz-d-number-roundel",10.87,.26);tl.fromTo("#dz-d-number-roundel",{clipPath:"polygon(100% 0%,100% 0%,100% 100%,100% 100%)"},{clipPath:"polygon(-12% 0%,100% 0%,100% 100%,0% 100%)",duration:.24,ease:"power2.inOut"},10.87); // beat-grid 10.93
+van("#dz-d-shard-sweep",11.41,.26);tl.fromTo("#dz-d-shard-sweep",{clipPath:"polygon(100% 0%,100% 0%,100% 100%,100% 100%)"},{clipPath:"polygon(-12% 0%,100% 0%,100% 100%,0% 100%)",duration:.24,ease:"power2.inOut"},11.41); // beat-grid 11.47
+
+window.__timelines["dz"]=tl;
+})();
+</script>
+</template>

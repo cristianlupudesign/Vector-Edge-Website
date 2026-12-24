@@ -1,0 +1,34 @@
+<template>
+<style>
+@font-face{font-family:"VE Display";font-weight:900;font-style:italic;src:url("assets/fonts/barlow-condensed-latin-900-italic.woff2") format("woff2")}
+@font-face{font-family:"VE Display";font-weight:700;font-style:normal;src:url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:500;src:url("assets/fonts/archivo-narrow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"VE Text";font-weight:700;src:url("assets/fonts/archivo-narrow-latin-700-normal.woff2") format("woff2")}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"VE Text",sans-serif;color:#F5F7FA}
+.jb-h{font-family:"VE Display",sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+.jb-hl{display:inline-block;background:#E8F338;color:#16233D;padding:0 .14em}
+.jb-eb{font-family:"VE Display",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.jb-full{position:absolute;inset:0}
+#jb-band{background:#E8F338}#jb-world{background:#16233D}
+#jb-t{position:absolute;left:96px;top:92px}#jb-t p{font-size:30px;color:#E8F338;margin:0 0 14px}#jb-t h2{font-size:136px;margin:0}
+#jb-row{position:absolute;left:96px;top:528px;display:flex;gap:24px}
+.jb-c{position:relative;width:560px;height:440px;overflow:hidden;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}.jb-c img{position:absolute}
+</style>
+<div id="root" data-composition-id="jb" data-width="1920" data-height="1080">
+<div id="jb-band" class="jb-full"></div><div id="jb-world" class="jb-full">
+<div id="jb-t"><p class="jb-eb">Our work · West London</p><h2 class="jb-h">Fitted on your driveway,<br/><span class="jb-hl" id="jb-hl">yard or depot.</span></h2></div>
+<div id="jb-row"><div class="jb-c" id="jb-c1"><img src="assets/jobs/nt.jpg" alt="" style="width:600px;left:-8px;top:-10px"/></div><div class="jb-c" id="jb-c2"><img src="assets/jobs/vo.jpg" alt="" style="width:600px;left:-30px;top:-6px"/></div><div class="jb-c" id="jb-c3"><img src="assets/jobs/bb.jpg" alt="" style="width:600px;left:-16px;top:-10px"/></div></div></div>
+</div>
+<script>
+(function(){
+const tl=gsap.timeline({paused:true});
+const A="polygon(114% 0%,130% 0%,130% 100%,100% 100%)",B="polygon(0% 0%,130% 0%,130% 100%,-14% 100%)";
+tl.fromTo("#jb-band",{clipPath:A},{clipPath:B,duration:.42,ease:"power2.inOut"},0);
+tl.fromTo("#jb-world",{clipPath:A},{clipPath:B,duration:.42,ease:"power2.inOut"},.09);
+tl.fromTo("#jb-hl",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.3,ease:"power4.out"},.42);
+[.3,.54,.8].forEach((t,i)=>{tl.fromTo("#jb-c"+(i+1),{x:700,rotation:4},{x:0,rotation:0,duration:.5,ease:"expo.out"},t)}); // beat-grid 12.56, 12.82 landings
+tl.fromTo("#jb-row",{x:0},{x:-18,duration:2.4,ease:"none"},1.3);
+window.__timelines["jb"]=tl;
+})();
+</script>
+</template>
