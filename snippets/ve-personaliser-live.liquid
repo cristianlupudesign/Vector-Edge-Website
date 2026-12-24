@@ -1,0 +1,61 @@
+{%- comment -%}
+  Link from a product page to the online designer that really makes the same thing.
+  No good match? Leave it out: these people are ready to buy.
+{%- endcomment -%}
+{%- liquid
+  assign live_url = ''
+  assign live_page = ''
+  assign live_key = ''
+  case kind
+    when 'kit', 'mascot'
+      assign live_url = '/pages/van-designer'
+      assign live_label = 'See your name on it first, in the Van Designer'
+      if product.title contains 'Luton'
+        assign live_url = '/pages/get-a-quote'
+        assign live_label = 'Want to see it first? Get a free mockup'
+      endif
+    when 'contact', 'webdecal'
+      assign live_page = 'van-lettering'
+      assign live_key = 'vehicle-lettering'
+      assign live_label = 'Know the size? See it on a van, with the price'
+    when 'magnet'
+      assign live_page = 'magnetic-signs'
+      assign live_key = 'magnetic-signs'
+      assign live_label = 'Rather see it first? Design it online, same prices'
+    when 'rota'
+      assign live_page = 'price-lists'
+      assign live_key = 'price-lists'
+      assign live_label = 'Type your rows and see the sign first, same prices'
+    when 'printed'
+      assign live_url = '/pages/sticker-editor'
+      assign live_label = 'Got your logo? Upload it, pick a size and see the price'
+    when 'qr'
+      assign live_url = '/pages/qr-code-stickers'
+      assign live_label = 'Make the code and see it here'
+    when 'numbers'
+      assign live_url = '/pages/fleet-numbers'
+      assign live_label = 'Numbering a whole fleet? Paste your list and see the price'
+    when 'workwear', 'fronttee', 'frontback'
+      assign live_url = '/pages/workwear'
+      assign live_label = 'Ordering for a team? Pick every size in one go'
+    when 'sticker'
+      assign live_url = '/pages/sticker-editor'
+      assign live_label = 'Rather see it first? Design it yourself online'
+    when 'tag'
+      assign live_url = '/pages/nfc-tags'
+      assign live_label = 'Want your logo printed on them? Design them online'
+    when 'fleettag'
+      assign live_url = '/pages/id-labels'
+      assign live_label = 'Got a list? Paste it into the ID label designer'
+  endcase
+  # a designer's own page, or the page of all designers while its own is still hidden
+  if live_page != ''
+    assign live_url = pages[live_page].url | default: ''
+    if live_url == ''
+      assign live_url = '/pages/design-online?p=' | append: live_key
+    endif
+  endif
+-%}
+{%- if live_url != '' -%}
+  <a class="ve-personaliser__live" href="{{ live_url }}">{{ live_label }}</a>
+{%- endif -%}

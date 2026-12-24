@@ -1,0 +1,165 @@
+{%- comment -%}
+  VECTOR EDGE - <title> and meta description for every page type
+  Used with {% include %} from layout/theme.liquid so seo_title / seo_desc
+  reach the layout and meta-tags. Priority:
+    1. hand-written copy for designers and core pages (below)
+    2. the SEO fields set in admin (page_description / page_title)
+    3. a sensible pattern built from the product / collection / article itself
+  Titles get " | Vector Edge" unless they already carry the name.
+{%- endcomment -%}
+{%- assign seo_title = '' -%}
+{%- assign seo_desc = '' -%}
+{%- assign seo_key = '' -%}
+
+{%- if request.page_type == 'page' -%}
+  {%- case page.handle -%}
+    {%- when 'design-online' -%}{%- assign seo_key = 'design-online' -%}
+    {%- when 'window-lettering' -%}{%- assign seo_key = 'window-lettering' -%}
+    {%- when 'opening-hours' -%}{%- assign seo_key = 'opening-hours' -%}
+    {%- when 'frosted-decals' -%}{%- assign seo_key = 'frosted-decals' -%}
+    {%- when 'frosted-window-film' -%}{%- assign seo_key = 'frosted-graphics' -%}
+    {%- when 'window-posters' -%}{%- assign seo_key = 'window-posters' -%}
+    {%- when 'one-way-vision' -%}{%- assign seo_key = 'one-way-vision' -%}
+    {%- when 'small-signs' -%}{%- assign seo_key = 'small-signage' -%}
+    {%- when 'floor-graphics' -%}{%- assign seo_key = 'floor-graphics' -%}
+    {%- when 'canvas-prints' -%}{%- assign seo_key = 'canvas' -%}
+    {%- when 'two-sided-stickers' -%}{%- assign seo_key = 'two-sided-stickers' -%}
+    {%- when 'hard-hat-stickers' -%}{%- assign seo_key = 'hard-hat-stickers' -%}
+    {%- when 'id-labels' -%}{%- assign seo_key = 'id-labels' -%}
+    {%- when 'nfc-tags' -%}{%- assign seo_key = 'nfc-tags' -%}
+    {%- when 'glass-door-safety-bands' -%}{%- assign seo_key = 'glass-door-bands' -%}
+    {%- when 'acrylic-plaques' -%}{%- assign seo_key = 'acrylic-plaques' -%}
+    {%- when 'qr-code-stickers' -%}{%- assign seo_key = 'qr-codes' -%}
+    {%- when 'building-signs', 'flat-door-numbers', 'bay-numbers', 'postbox-labels', 'hot-desk-numbers', 'seat-numbers', 'door-name-signs', 'wayfinding-signs', 'fire-door-tags', 'warehouse-locations' -%}{%- assign seo_key = 'building-signs' -%}
+    {%- when 'venue-qr', 'table-qr', 'fault-qr' -%}{%- assign seo_key = 'venue-qr' -%}
+    {%- when 'glow-markers' -%}{%- assign seo_key = 'glow-markers' -%}
+    {%- when 'club-member-stickers' -%}{%- assign seo_key = 'club-stickers' -%}
+    {%- when 'kit-numbers' -%}{%- assign seo_key = 'kit-numbers' -%}
+    {%- when 'marshal-vests' -%}{%- assign seo_key = 'marshal-vests' -%}
+    {%- when 'delivery-box-decals' -%}{%- assign seo_key = 'delivery-box' -%}
+    {%- when 'moped-graphics' -%}{%- assign seo_key = 'moped-graphics' -%}
+    {%- when 'driving-school-signs' -%}{%- assign seo_key = 'driving-school' -%}
+    {%- when 'fleet-numbers' -%}{%- assign seo_key = 'fleet-numbers' -%}
+    {%- when 'drive-stickers' -%}{%- assign seo_key = 'drive-stickers' -%}
+    {%- when 'cab-height' -%}{%- assign seo_key = 'cab-height' -%}
+    {%- when 'vehicle-check-qr' -%}{%- assign seo_key = 'vehicle-check-qr' -%}
+    {%- when 'chevron-kits' -%}{%- assign seo_key = 'chevron-kits' -%}
+    {%- when 'van-designer' -%}{%- assign seo_key = 'van-designer' -%}
+    {%- when '4x4-designer' -%}{%- assign seo_key = '4x4' -%}
+    {%- when 'cut-vinyl-editor' -%}{%- assign seo_key = 'cut-vinyl' -%}
+    {%- when 'sticker-editor' -%}{%- assign seo_key = 'sticker' -%}
+    {%- when 'workwear' -%}{%- assign seo_key = 'workwear' -%}
+    {%- when 'banner-editor' -%}{%- assign seo_key = 'banner' -%}
+    {%- when 'review-plate-designer' -%}{%- assign seo_key = 'review-plate' -%}
+    {%- when 'social-media-tag' -%}{%- assign seo_key = 'social-tag' -%}
+    {%- when 'magnetic-signs' -%}{%- assign seo_key = 'magnetic-signs' -%}
+    {%- when 'van-lettering' -%}{%- assign seo_key = 'vehicle-lettering' -%}
+    {%- when 'fridge-magnets' -%}{%- assign seo_key = 'fridge-magnets' -%}
+    {%- when 'site-boards' -%}{%- assign seo_key = 'site-boards' -%}
+    {%- when 'price-lists' -%}{%- assign seo_key = 'price-lists' -%}
+    {%- when 'show-boards' -%}{%- assign seo_key = 'show-boards' -%}
+    {%- when 'service-labels' -%}{%- assign seo_key = 'service-labels' -%}
+    {%- when 'weight-stack-labels' -%}{%- assign seo_key = 'weight-stack-labels' -%}
+    {%- when 'parking-permits' -%}{%- assign seo_key = 'parking-permits' -%}
+    {%- when 'sticker-sheets' -%}{%- assign seo_key = 'sticker-sheets' -%}
+    {%- when 'van-trades' -%}{%- assign seo_key = 'van-trades' -%}
+    {%- when 'car-canvas' -%}{%- assign seo_key = 'car-canvas' -%}
+    {%- when 'services' -%}
+      {%- assign seo_title = "Signwriting & Vehicle Graphics Services, West London" -%}
+      {%- assign seo_desc = "Van and fleet graphics, shop signs, window graphics, hoardings and workwear — designed, printed and fitted by a mobile signwriter across West London. Free mockup in 48 hours." -%}
+    {%- when 'our-work' -%}
+      {%- assign seo_title = "Our Work: Vans Lettered by Vector Edge, West London" -%}
+      {%- assign seo_desc = "Photos of real vans lettered by Vector Edge, including Voltorb Electrical, Vertex Roofing Group and B&B Services. Fitted at the customer's address." -%}
+    {%- when 'get-a-quote', 'quote' -%}
+      {%- assign seo_title = "Get a Free Mockup & Price in 48 Hours" -%}
+      {%- assign seo_desc = "Tell us what you need on your van, shop window, office glass, sign or stickers. We send a free mockup and a firm price within 48 hours, and fit anywhere in West London." -%}
+    {%- when 'contact' -%}
+      {%- assign seo_title = "Contact Vector Edge, Signwriters in Ruislip, West London" -%}
+      {%- assign seo_desc = "Call 07348 580 359 or email support@vectoredge.co.uk. Mobile signwriting and vehicle graphics from Ruislip, HA4, covering West London and Middlesex." -%}
+    {%- when 'about' -%}
+      {%- assign seo_title = "About Vector Edge: West London Signwriters" -%}
+      {%- assign seo_desc = "A small West London workshop that designs, prints and fits van graphics, signs and window graphics itself. Based in Ruislip, working across Middlesex and West London." -%}
+    {%- when 'faq' -%}
+      {%- assign seo_title = "Signwriting FAQ: Vans, Windows, Glass & Signs" -%}
+      {%- assign seo_desc = "How long vinyl lasts, what fitting involves, lead times, removal, areas covered and pricing — answers from a working West London signwriter." -%}
+    {%- when 'service-areas' -%}
+      {%- assign seo_title = "Areas We Cover: Mobile Signwriting Across West London" -%}
+      {%- assign seo_desc = "Ruislip, Harrow, Uxbridge, Hayes, Northwood, Pinner, Ealing, Wembley, Watford and the rest of West London. We come to you to fit vans, signs and windows." -%}
+    {%- when 'van-that-sells' -%}
+      {%- assign seo_title = "The Van That Sells: Van Graphics That Bring Work In" -%}
+      {%- assign seo_desc = "Van signwriting built to bring in calls, not just look nice. Fixed price bands, a job-sheet mockup before anything is cut, fitted at your address in West London." -%}
+    {%- when 'shop-window-graphics' -%}
+      {%- assign seo_title = "Shop Window Graphics & Lettering, West London" -%}
+      {%- assign seo_desc = "Window lettering, opening hours, one-way vision and seasonal displays, designed and fitted at your shop across West London. From £180 fitted. Free mockup in 48 hours." -%}
+    {%- when 'office-glass' -%}
+      {%- assign seo_title = "Office Glass Manifestation & Frosting, West London" -%}
+      {%- assign seo_desc = "Safety bands fitted at the Approved Document K heights, branded frost and privacy film for offices, clinics and schools. From £60 a door, fitted. Free mockup in 48 hours." -%}
+    {%- when 'prices' -%}
+      {%- assign seo_title = "Prices: Van Signwriting, Shop Windows & Office Glass" -%}
+      {%- assign seo_desc = "Starting prices for vans, shop windows, office glass, walls and signs, fitted across West London. No VAT to add. Every job starts with a free mockup." -%}
+    {%- when 'shipping-delivery' -%}
+      {%- assign seo_title = "Shipping, Delivery & Fitting" -%}
+      {%- assign seo_desc = "Royal Mail Tracked 48 on decals and stickers, courier on boards and banners, collection from Ruislip, and mobile fitting across West London." -%}
+    {%- when 'review' -%}
+      {%- assign seo_desc = "Had a job done by Vector Edge? Leave a quick Google review, or tell us if something is not right and we will sort it." -%}
+    {%- when 'rigid-sign' -%}
+      {%- assign seo_title = "Rigid Signs: Foamex & Dibond Panels, West London" -%}
+      {%- assign seo_desc = "Foamex and Dibond panel signs made in Ruislip and fitted across West London. Every sign is quoted individually, with a free mockup and price in 48 hours." -%}
+    {%- when 'returns-refunds' -%}
+      {%- assign seo_title = "Returns & Refunds" -%}
+      {%- assign seo_desc = "Custom-made graphics are cut to your order, so we proof first and put right anything that arrives wrong. How returns and refunds work at Vector Edge." -%}
+  {%- endcase -%}
+  {%- if page.handle contains 'vehicle-graphics-' -%}
+    {%- assign seo_town = page.handle | remove: 'vehicle-graphics-' | replace: '-', ' ' | capitalize -%}
+    {%- assign seo_title = 'Van Signwriting in ' | append: seo_town | append: ', Fitted at Your Address' -%}
+    {%- assign seo_desc = 'Van signwriting in ' | append: seo_town | append: ' from £149 fitted, full van package from £995. We come to you. Free mockup and fixed price in 48 hours. No VAT to add.' -%}
+  {%- endif -%}
+  {%- if seo_key != blank -%}
+    {%- assign key = seo_key -%}
+    {%- include 've-seo-copy' -%}
+  {%- endif -%}
+
+{%- elsif request.page_type == 'index' -%}
+  {%- assign seo_title = "Signwriting for Vans, Shop Windows & Office Glass, West London" -%}
+  {%- assign seo_desc = "Cut-vinyl signwriting for vans, shop windows and office glass, plus signs and stickers made to order. Free mockup and fixed price in 48 hours, fitted across West London. No VAT to add." -%}
+
+{%- elsif request.page_type == 'product' -%}
+  {%- assign seo_title = product.title -%}
+  {%- if product.metafields.global.description_tag != blank -%}
+    {%- assign seo_desc = product.metafields.global.description_tag -%}
+  {%- else -%}
+    {%- assign seo_desc = product.description | strip_html | strip_newlines | truncate: 152 -%}
+  {%- endif -%}
+  {%- if seo_desc == blank -%}{%- assign seo_desc = product.title | append: " made to order in our West London workshop. Proof before we cut, posted UK-wide or fitted across West London." -%}{%- endif -%}
+
+{%- elsif request.page_type == 'collection' -%}
+  {%- if collection.handle == 'all' -%}
+    {%- assign seo_title = "Shop Signs, Decals & Vehicle Graphics Online" -%}
+    {%- assign seo_desc = "Every ready-to-order product from our West London workshop: cut vinyl decals, stickers, window graphics, signs, banners and workwear. Posted UK-wide." -%}
+  {%- else -%}
+    {%- assign seo_title = collection.title | append: ", Made in West London" -%}
+    {%- assign seo_desc = collection.description | strip_html | strip_newlines | truncate: 152 -%}
+    {%- if seo_desc == blank -%}{%- assign seo_desc = collection.title | append: " designed, printed and cut in our West London workshop. Order online, posted UK-wide, or fitted by us across West London." -%}{%- endif -%}
+  {%- endif -%}
+
+{%- elsif request.page_type == 'list-collections' -%}
+  {%- assign seo_title = "Shop by Category" -%}
+  {%- assign seo_desc = "Vehicle graphics, window graphics, signs, stickers, labels and workwear — browse everything Vector Edge makes to order in West London." -%}
+
+{%- elsif request.page_type == 'blog' -%}
+  {%- assign seo_title = blog.title | append: ": Signwriting Tips & News" -%}
+  {%- assign seo_desc = "Practical advice on van graphics, shop signs, vinyl care and getting noticed, from a working West London signwriter." -%}
+
+{%- elsif request.page_type == 'article' -%}
+  {%- assign seo_title = article.title -%}
+  {%- assign seo_desc = article.excerpt_or_content | strip_html | strip_newlines | truncate: 152 -%}
+  {%- if seo_desc == blank -%}{%- assign seo_desc = article.title | append: ': practical advice from a working West London signwriter.' -%}{%- endif -%}
+{%- endif -%}
+
+{%- comment -%} admin SEO fields win over patterns, never over the hand-written copy above {%- endcomment -%}
+{%- if seo_key == blank and request.page_type != 'index' -%}
+  {%- if page_description != blank and seo_desc == blank -%}{%- assign seo_desc = page_description -%}{%- endif -%}
+{%- endif -%}
+{%- if seo_title == blank -%}{%- assign seo_title = page_title -%}{%- endif -%}
+{%- if seo_desc == blank -%}{%- assign seo_desc = page_description | default: shop.description -%}{%- endif -%}
+{%- unless seo_title contains 'Vector Edge' -%}{%- assign seo_title = seo_title | append: ' | Vector Edge' -%}{%- endunless -%}

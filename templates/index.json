@@ -1,0 +1,1072 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ve-hero",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",
+        "fallback_image_url": "https://cdn.shopify.com/s/files/1/0791/4894/1629/files/ve-voltorb-side.jpg?v=1782201105",
+        "eyebrow": "",
+        "heading": "Your van, your window, your door. <em>Make them sell.</em>",
+        "subheading": "Cut-vinyl signwriting for vans, shop windows and office glass. Designed and cut in our Ruislip workshop, then fitted at your address across West London.",
+        "button_label": "Get a Free Mockup",
+        "button_link": "/pages/get-a-quote",
+        "button_label_2": "See prices",
+        "button_link_2": "#prices",
+        "usp_1": "Free mockup & price in 48 hours",
+        "usp_2": "We fit at your van, shop or office",
+        "usp_3": "No VAT to add",
+        "min_height": 640,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "heading_2": "",
+        "heading_3": "",
+        "heading_4": "",
+        "doors_label": "Or start with",
+        "door_label_1": "I’ve got a van",
+        "door_link_1": "/pages/van-that-sells",
+        "door_label_2": "I’ve got a shop",
+        "door_link_2": "/pages/shop-window-graphics",
+        "door_label_3": "I’ve got an office",
+        "door_link_3": "/pages/office-glass",
+        "door_label_4": "Stickers, labels, posters",
+        "door_link_4": "/pages/design-online",
+        "image_caption": "Vertex Roofing Group"
+      }
+    },
+    "marquee": {
+      "type": "ve-marquee",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "items": "Vehicle Signwriting, Window Graphics, Workwear, Fleet Lettering, Smart Tags, Shopfront Signs, Magnetic Signs, Chapter 8 Chevrons, Mobile Fitting",
+        "speed": 40,
+        "pad": 18
+      },
+      "disabled": true
+    },
+    "trust": {
+      "type": "ve-trust",
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Mockup & price in 48 hrs",
+            "subtitle": "Fast, no-obligation"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Mobile fitting",
+            "subtitle": "Vans, shops & offices"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "West London based",
+            "subtitle": "UK-wide on request"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "title": "Trade-grade vinyl",
+            "subtitle": "Built to last"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "padding_top": 28,
+        "padding_bottom": 28
+      },
+      "disabled": true
+    },
+    "services": {
+      "type": "ve-services",
+      "blocks": {
+        "s1": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/ve-voltorb-side.jpg",
+            "title": "Vans & Vehicles",
+            "text": "Lettering from £149, the full van package from £995 fitted. Fleet numbers, chevrons and cab height notices too.",
+            "link": "/pages/van-that-sells",
+            "link_label": "See van graphics"
+          }
+        },
+        "s2": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/ve-tile-shop-real.jpg",
+            "title": "Shop Windows",
+            "text": "Window lettering from £180 fitted, opening hours from £75, one-way vision and seasonal displays.",
+            "link": "/pages/shop-window-graphics",
+            "link_label": "See shop windows"
+          }
+        },
+        "s3": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/ve-tile-office-real.jpg",
+            "title": "Office Glass",
+            "text": "Safety bands fitted at the Approved Document K heights from £60 a door, branded frost and privacy film.",
+            "link": "/pages/office-glass",
+            "link_label": "See office glass"
+          }
+        },
+        "s4": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/ve-tile-stickers-real.jpg",
+            "title": "Stickers & Labels",
+            "text": "Design online, see it to scale and see the price before you pay. Decals, labels, QR codes and review plates, posted UK-wide.",
+            "link": "/pages/design-online",
+            "link_label": "Design online"
+          }
+        },
+        "s5": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/ve-tile-signs-kervo.jpg",
+            "title": "Signs",
+            "text": "Panel signs from £120, building numbers, acrylic plaques, site boards and wall lettering.",
+            "link": "/collections/signs-displays",
+            "link_label": "See signs"
+          }
+        },
+        "s6": {
+          "type": "service",
+          "settings": {
+            "image": "shopify://shop_images/ve-tile-workwear-kervo.jpg",
+            "title": "Workwear",
+            "text": "Your logo printed on t-shirts, hoodies and hi-vis, to match the van.",
+            "link": "/collections/workwear",
+            "link_label": "See workwear"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "eyebrow": "",
+        "title": "What we make",
+        "intro": "One local workshop for the van, the window, the office and the sign outside. The van is a real job. The others are example designs.",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "stats": {
+      "type": "ve-stats",
+      "blocks": {
+        "x1": {
+          "type": "stat",
+          "settings": {
+            "number": "48h",
+            "label": "Free mockup & price"
+          }
+        },
+        "x2": {
+          "type": "stat",
+          "settings": {
+            "number": "5–7yr",
+            "label": "Cast vinyl durability"
+          }
+        },
+        "x3": {
+          "type": "stat",
+          "settings": {
+            "number": "0",
+            "label": "Garage drop-offs — we come to you"
+          }
+        },
+        "x4": {
+          "type": "stat",
+          "settings": {
+            "number": "West",
+            "label": "London base, UK-wide on request"
+          }
+        }
+      },
+      "block_order": [
+        "x1",
+        "x2",
+        "x3",
+        "x4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "padding_top": 56,
+        "padding_bottom": 56
+      },
+      "disabled": true
+    },
+    "tiers": {
+      "type": "ve-tiers",
+      "blocks": {
+        "t1": {
+          "type": "tier",
+          "settings": {
+            "number": "01",
+            "name": "Vans & Vehicles",
+            "price_from": "£149",
+            "price_note": "lettering, fitted",
+            "description": "The full van package (design, print and fitting) from £995. Fleets of 3+ get 10% off.",
+            "features": "Name, phone & services\nFitted at your address\nFree mockup first",
+            "cta_label": "Van prices",
+            "cta_url": "/pages/van-that-sells"
+          }
+        },
+        "t2": {
+          "type": "tier",
+          "settings": {
+            "number": "02",
+            "name": "Shop Windows",
+            "price_from": "£180",
+            "price_note": "from, fitted",
+            "description": "Window lettering with your name, services and phone. Opening hours door decal from £75.",
+            "features": "Fitted around your opening hours\nOutdoor-rated vinyl\nMinimum fitted job £120",
+            "cta_label": "Window prices",
+            "cta_url": "/pages/shop-window-graphics",
+            "featured": true
+          }
+        },
+        "t3": {
+          "type": "tier",
+          "settings": {
+            "number": "03",
+            "name": "Office Glass",
+            "price_from": "£60",
+            "price_note": "a door, fitted",
+            "description": "Two frosted safety bands per door at the Approved Document K heights. Branded frost from £45 a metre.",
+            "features": "Your logo cut into the frost\nPrivacy frosting for rooms\nComes off again when you move",
+            "cta_label": "Glass prices",
+            "cta_url": "/pages/office-glass"
+          }
+        },
+        "t4": {
+          "type": "tier",
+          "settings": {
+            "number": "04",
+            "name": "Stickers & Labels",
+            "price_from": "From £5",
+            "price_note": "printed stickers, plus £5.99 delivery",
+            "description": "Design online, see it to scale and see the price before you pay. Made in Ruislip, posted UK-wide.",
+            "features": "Stickers, decals and labels\nQR codes and review plates\nNo minimum design fee",
+            "cta_label": "Design online",
+            "cta_url": "/pages/design-online"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "eyebrow": "Prices · no VAT to add",
+        "title": "What it costs",
+        "intro": "Starting prices for our most common jobs. Every job starts with a free mockup and a fixed price, so you know the cost before you commit.",
+        "footnote": "Fitted prices include fitting in HA1 to HA6, UB8 to UB10 and WD3. We’re not VAT registered, so there’s no VAT to add. Every price is on the Prices page.",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "disabled": true
+    },
+    "steps": {
+      "type": "ve-steps",
+      "blocks": {
+        "p1": {
+          "type": "step",
+          "settings": {
+            "title": "Get a free mockup & price",
+            "text": "Send your vehicle, wording and logo. We reply with a free mockup and a fixed price within 48 hours."
+          }
+        },
+        "p2": {
+          "type": "step",
+          "settings": {
+            "title": "We design & proof",
+            "text": "You see your van or window mocked up, with two rounds of changes included. Nothing is cut until you approve it."
+          }
+        },
+        "p3": {
+          "type": "step",
+          "settings": {
+            "title": "Fitted or shipped",
+            "text": "We fit on-site across West London, or ship supply-only anywhere in the UK."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "title": "How it works",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "work": {
+      "type": "ve-gallery",
+      "blocks": {
+        "w1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-voltorb-rear.jpg",
+            "caption": "Voltorb Electrical"
+          }
+        },
+        "w2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-bb-services-van.jpg",
+            "caption": "B&B Services"
+          }
+        },
+        "w3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-hero-gr8-guard.jpg",
+            "caption": "GR8 Guard"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "columns": 3,
+        "eyebrow": "",
+        "title": "Real vans, real customers",
+        "intro": "Fitted at the customer’s own address.",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "layout": "feature",
+        "link_label": "See all our work",
+        "link_url": "/pages/our-work"
+      }
+    },
+    "coverage": {
+      "type": "ve-coverage",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "eyebrow": "",
+        "heading": "Mobile signwriting across West London",
+        "copy": "Every job is fitted where you work: your yard, driveway, shop or office. No garage drop-offs, no closing up for the day. We bring the workshop to you.",
+        "points": "Vans fitted on your driveway, yard or depot\nShop windows fitted around your opening hours\nOffice glass fitted around your working day\nWeekend and evening slots available",
+        "panel_label": "Core postcodes",
+        "panel_title": "We come to you",
+        "postcodes": "HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3",
+        "places": "Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip",
+        "note": "<p>Outside these postcodes, travel is £25 or less up to an hour away, and £50 up to 90 minutes. It is shown in your fixed price.</p>",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "reviews": {
+      "type": "ve-reviews",
+      "disabled": true,
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "quote": "Sent me a digital proof the next morning. Two small tweaks, fitted on the Friday. Sharp work and proper trade pricing.",
+            "name": "Dave H.",
+            "trade": "Landscaper — Uxbridge",
+            "source": "Google"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "quote": "Came to my driveway and did both my Vivaros in one morning. Vans look smart, customers commented within a week.",
+            "name": "Trevor M.",
+            "trade": "Plumber — Northwood",
+            "source": "Google"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "quote": "Used a sign shop in town last time, was a faff dropping off the van. This was easier — fitted on site, fixed quote, no surprises.",
+            "name": "Adam C.",
+            "trade": "Builder — Pinner",
+            "source": "Google"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "quote": "Premium livery with NICEIC and Gas Safe badges, all properly aligned and matched. Looks better than I imagined.",
+            "name": "Sam K.",
+            "trade": "Electrician — Eastcote",
+            "source": "Google"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "quote": "Three vans done across two weeks at our depot. Consistent across the fleet, lads did not have to swap vehicles in.",
+            "name": "Jess R.",
+            "trade": "Fleet manager — Hayes",
+            "source": "Google"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "quote": "Reasonable price, did not try to upsell me on a wrap I did not need. Lettering and a small logo was all I wanted.",
+            "name": "Ben P.",
+            "trade": "Carpenter — Rickmansworth",
+            "source": "Google"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "eyebrow": "What customers say",
+        "heading": "Trusted by trades across West London",
+        "featured_quote": "Turned up at the yard on a Tuesday, van was branded by lunchtime. Looks ten times more professional than my old lettering — and I did not lose a day's work.",
+        "featured_name": "Marcus",
+        "featured_trade": "Electrician, Ruislip",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "faq": {
+      "type": "ve-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you actually come to me?",
+            "answer": "<p>Yes. We come to you. We fit on driveways, depots, work sites, even residential streets if there is safe access. No need to drop your van anywhere. For fleets we run rolling installs on-site over a few days if needed.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "How long does fitting take?",
+            "answer": "<p>Lettering takes an hour or two. A full van package takes half a day to a day. We confirm the time when you book.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "Will the vinyl last?",
+            "answer": "<p>We use Orafol outdoor vinyl on vans. Its maker gives about five years outdoors in black and white and four in most colours. Printed parts get a clear laminate over them.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "What areas do you cover?",
+            "answer": "<p>There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3: Ruislip, Eastcote, Northwood, Pinner, Harrow, Uxbridge, Hillingdon, Ickenham and Rickmansworth. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. Your fixed price shows it before you book.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "Can signwriting be removed later?",
+            "answer": "<p>Yes. The vinyl comes off with a little heat, which suits lease vehicles. If any glue stays behind, adhesive remover lifts it. Plan lease removals a few weeks before handback.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "How soon can you fit me in?",
+            "answer": "<p>Free mockup and price within 48 hours, fitting usually booked within 5–7 working days. Urgent work this week is often possible — just flag it on your request.</p>"
+          }
+        },
+        "q7": {
+          "type": "qa",
+          "settings": {
+            "question": "What if I want changes after the proof?",
+            "answer": "<p>Two rounds of changes are included, and most jobs need one or two. Once you approve the proof, the vinyl is cut, and changes after that are quoted.</p>"
+          }
+        },
+        "q8": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you do full or half wraps?",
+            "answer": "<p>No. We do cut-vinyl signwriting: crisp lettering, numbers and logos. For most businesses it does the same job as a wrap for far less, and it comes off with a little heat when you sell or hand back the van. Ask for a free mockup and we’ll show you.</p>"
+          }
+        },
+        "qa_shop": {
+          "type": "qa",
+          "settings": {
+            "question": "Do you do shop windows and office glass?",
+            "answer": "<p>Yes. Window lettering, opening hours, one-way vision and seasonal displays for shops, and safety bands, frosting and logos on glass for offices. Same free mockup, fitted at your premises. See <a href=\"/pages/shop-window-graphics\">shop windows</a> and <a href=\"/pages/office-glass\">office glass</a>.</p>"
+          }
+        },
+        "qa_plan": {
+          "type": "qa",
+          "settings": {
+            "question": "Do I need planning permission for window graphics?",
+            "answer": "<p>Graphics on the inside of a shop window usually have deemed consent, so no application is needed. Some councils discourage covering the whole window, so we design to keep your shop visible. Illuminated signs and fascias are different, so ask us if you’re unsure.</p>"
+          }
+        },
+        "qa_online": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I order stickers and labels online?",
+            "answer": "<p>Yes. <a href=\"/pages/design-online\">Design them online</a>, see them to scale and see the price before you pay. Made in our Ruislip workshop and posted anywhere in the UK.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "qa_shop",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "qa_plan",
+        "qa_online"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "eyebrow": "",
+        "heading": "Frequently asked",
+        "intro": "What customers usually want to know before booking.",
+        "open_first": true,
+        "cta_text": "Question not covered? Ask when you request your mockup.",
+        "cta_label": "Get a free mockup",
+        "cta_url": "/pages/get-a-quote",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "shop_teaser": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "vehicle-signwriting",
+        "products_to_show": 4,
+        "title": "Popular signwriting",
+        "heading_size": "h1",
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-3",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "disabled": true
+    },
+    "cta": {
+      "type": "ve-cta",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "title": "Plain vans and blank windows don’t get calls.",
+        "text": "Tell us about your van, shop window, office glass or stickers. Free mockup and fixed price back within 48 hours. No VAT to add.",
+        "button_label": "Get a Free Mockup",
+        "button_link": "/pages/get-a-quote",
+        "button_label_2": "Design stickers online",
+        "button_link_2": "/pages/design-online",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "stickers": {
+      "type": "ve-sticker-shop",
+      "blocks": {
+        "id-labels": {
+          "type": "tile",
+          "settings": {
+            "title": "ID and asset labels",
+            "price": "From £15",
+            "text": "Numbered, barcode or QR, from your own list.",
+            "url": "/pages/id-labels",
+            "link_label": "Design yours",
+            "asset": "ve-listing-custom-asset-id-labels.png",
+            "image": "shopify://shop_images/ve-prod-labels.jpg"
+          }
+        },
+        "posters": {
+          "type": "tile",
+          "settings": {
+            "title": "Window posters",
+            "price": "From £8",
+            "text": "Offers and announcements printed for the glass, inside or out, A4 to A0.",
+            "url": "/pages/window-posters",
+            "link_label": "Design yours",
+            "asset": "ve-listing-custom-window-posters.png",
+            "image": "shopify://shop_images/ve-prod-posters.jpg"
+          }
+        },
+        "lettering": {
+          "type": "tile",
+          "settings": {
+            "title": "Window lettering",
+            "price": "From £12",
+            "text": "Type your words, pick a font, colour and size.",
+            "url": "/pages/window-lettering",
+            "link_label": "Design yours",
+            "asset": "ve-hub-window-lettering.jpg"
+          }
+        },
+        "cut-vinyl": {
+          "type": "tile",
+          "settings": {
+            "title": "Cut vinyl decals",
+            "price": "From £6.50",
+            "text": "Your logo in one vinyl colour, no background. 40+ colours.",
+            "url": "/pages/cut-vinyl-editor",
+            "link_label": "Design yours",
+            "asset": "ve-listing-custom-cut-vinyl-decals.png",
+            "image": "shopify://shop_images/ve-prod-website.jpg"
+          }
+        },
+        "canvas": {
+          "type": "tile",
+          "settings": {
+            "title": "Canvas prints",
+            "price": "From £16",
+            "text": "Your photo on a stretched canvas, ready to hang.",
+            "url": "/pages/canvas-prints",
+            "link_label": "Design yours",
+            "asset": "ve-hub-canvas.jpg"
+          }
+        },
+        "hard-hat": {
+          "type": "tile",
+          "settings": {
+            "title": "Hard hat stickers",
+            "price": "10 from £17",
+            "text": "Your logo on every helmet on site. Laminated to curve round the shell.",
+            "url": "/pages/hard-hat-stickers",
+            "link_label": "Design yours",
+            "asset": "ve-listing-custom-hard-hat-stickers.png",
+            "image": "shopify://shop_images/ve-prod-hardhat.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "id-labels",
+        "posters",
+        "lettering",
+        "cut-vinyl",
+        "canvas",
+        "hard-hat"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "",
+        "title": "Design it online",
+        "intro": "Set it up, see it to scale and see the price before you pay. Made in our Ruislip workshop and posted anywhere in the UK.",
+        "all_label": "See all designers",
+        "all_url": "/pages/design-online",
+        "note": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "prices": {
+      "type": "ve-estimator",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "title": "See your price now",
+        "intro": "Pick the job and see what it costs. There is no VAT to add.",
+        "quote_link": "/pages/get-a-quote",
+        "button_label": "Get my free mockup",
+        "after": "No obligation. You see your design and a fixed price before you decide.",
+        "footnote": "<p>There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. The smallest fitted shop window job is £120. <a href=\"/pages/prices\">See every price</a>.</p>",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "v1": {
+          "type": "option",
+          "settings": {
+            "group": "van",
+            "name": "Lettering",
+            "detail": "Name, phone and services",
+            "amount": 149,
+            "prefix": "from",
+            "unit": "fitted"
+          }
+        },
+        "v2": {
+          "type": "option",
+          "settings": {
+            "group": "van",
+            "name": "Small van package",
+            "detail": "Caddy, Connect, Combo, Berlingo, Partner",
+            "amount": 995,
+            "unit": "designed, printed and fitted",
+            "qty_label": "How many vans?"
+          }
+        },
+        "v3": {
+          "type": "option",
+          "settings": {
+            "group": "van",
+            "name": "Medium van package",
+            "detail": "Transit Custom, Transporter, Vito, Vivaro, Trafic",
+            "amount": 1295,
+            "unit": "designed, printed and fitted",
+            "qty_label": "How many vans?"
+          }
+        },
+        "v4": {
+          "type": "option",
+          "settings": {
+            "group": "van",
+            "name": "Large van package",
+            "detail": "Transit LWB, Sprinter, Crafter, Master",
+            "amount": 1595,
+            "unit": "designed, printed and fitted",
+            "qty_label": "How many vans?",
+            "extra_label": "High roof (+£150 each)",
+            "extra_amount": 150
+          }
+        },
+        "v5": {
+          "type": "option",
+          "settings": {
+            "group": "van",
+            "name": "Luton or box van",
+            "detail": "Full package",
+            "amount": 1895,
+            "unit": "designed, printed and fitted",
+            "qty_label": "How many vans?"
+          }
+        },
+        "v6": {
+          "type": "option",
+          "settings": {
+            "group": "van",
+            "name": "Car or pickup",
+            "detail": "Priced from your photo",
+            "amount": 795,
+            "prefix": "from",
+            "unit": "fitted"
+          }
+        },
+        "s1": {
+          "type": "option",
+          "settings": {
+            "group": "shop",
+            "name": "Window lettering",
+            "detail": "Name, services and phone",
+            "amount": 180,
+            "prefix": "from",
+            "unit": "fitted"
+          }
+        },
+        "s2": {
+          "type": "option",
+          "settings": {
+            "group": "shop",
+            "name": "Opening hours decal",
+            "detail": "Added to another job. £120 minimum on its own",
+            "amount": 75,
+            "prefix": "from",
+            "unit": "added to another job. The minimum shop visit is £120"
+          }
+        },
+        "s3": {
+          "type": "option",
+          "settings": {
+            "group": "shop",
+            "name": "Printed window graphics",
+            "detail": "Promotions, photos and seasonal displays",
+            "amount": 55,
+            "prefix": "from",
+            "suffix": "/m²",
+            "unit": "per square metre, fitted. The smallest job is £120"
+          }
+        },
+        "s4": {
+          "type": "option",
+          "settings": {
+            "group": "shop",
+            "name": "One-way vision",
+            "detail": "Privacy inside, advertising outside",
+            "amount": 65,
+            "prefix": "from",
+            "suffix": "/m²",
+            "unit": "per square metre, fitted. The smallest job is £120"
+          }
+        },
+        "f1": {
+          "type": "option",
+          "settings": {
+            "group": "office",
+            "name": "Safety bands",
+            "detail": "Two frosted bands on a glass door",
+            "amount": 60,
+            "prefix": "from",
+            "suffix": " a door",
+            "unit": "a door, fitted",
+            "qty_label": "How many doors?"
+          }
+        },
+        "f2": {
+          "type": "option",
+          "settings": {
+            "group": "office",
+            "name": "Branded frost band",
+            "detail": "Your logo or name cut out",
+            "amount": 45,
+            "prefix": "from",
+            "suffix": " a metre",
+            "unit": "a metre, fitted"
+          }
+        },
+        "f3": {
+          "type": "option",
+          "settings": {
+            "group": "office",
+            "name": "Privacy frosting",
+            "detail": "Meeting and treatment rooms",
+            "amount": 60,
+            "prefix": "from",
+            "suffix": "/m²",
+            "unit": "per square metre, fitted"
+          }
+        },
+        "f4": {
+          "type": "option",
+          "settings": {
+            "group": "office",
+            "name": "Small office",
+            "detail": "Entrance, reception logo and up to three rooms",
+            "amount": 600,
+            "prefix": "from",
+            "unit": "fitted"
+          }
+        },
+        "g1": {
+          "type": "option",
+          "settings": {
+            "group": "signs",
+            "name": "Panel sign",
+            "detail": "Foamex or Dibond",
+            "amount": 120,
+            "prefix": "from",
+            "unit": "fitted"
+          }
+        },
+        "g2": {
+          "type": "option",
+          "settings": {
+            "group": "signs",
+            "name": "Logo or values wall",
+            "detail": "Cut vinyl",
+            "amount": 150,
+            "prefix": "from",
+            "unit": "fitted"
+          }
+        },
+        "g3": {
+          "type": "option",
+          "settings": {
+            "group": "signs",
+            "name": "Printed wall graphics",
+            "detail": "Full-colour print",
+            "amount": 75,
+            "prefix": "from",
+            "suffix": "/m²",
+            "unit": "per square metre, fitted"
+          }
+        },
+        "g4": {
+          "type": "option",
+          "settings": {
+            "group": "signs",
+            "name": "Site board",
+            "detail": "Fitted to your hoarding",
+            "amount": 120,
+            "prefix": "from",
+            "suffix": " each",
+            "unit": "each, fitted",
+            "qty_label": "How many boards?"
+          }
+        },
+        "o1": {
+          "type": "option",
+          "settings": {
+            "group": "stickers",
+            "name": "ID and asset labels",
+            "detail": "Numbered, barcode or QR, from your own list",
+            "amount": 15,
+            "prefix": "from",
+            "unit": "plus delivery",
+            "link": "/pages/id-labels",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
+          }
+        },
+        "o2": {
+          "type": "option",
+          "settings": {
+            "group": "stickers",
+            "name": "Window posters",
+            "detail": "Your artwork, A4 to A0",
+            "amount": 8,
+            "prefix": "from",
+            "unit": "plus delivery",
+            "link": "/pages/window-posters",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
+          }
+        },
+        "o3": {
+          "type": "option",
+          "settings": {
+            "group": "stickers",
+            "name": "Window lettering",
+            "detail": "Posted to you, ready to stick on",
+            "amount": 12,
+            "prefix": "from",
+            "unit": "plus delivery",
+            "link": "/pages/window-lettering",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
+          }
+        },
+        "o4": {
+          "type": "option",
+          "settings": {
+            "group": "stickers",
+            "name": "Printed stickers",
+            "detail": "Full colour, cut round your artwork",
+            "amount": 5,
+            "prefix": "from",
+            "unit": "plus delivery",
+            "link": "/pages/sticker-editor",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
+          }
+        },
+        "o5": {
+          "type": "option",
+          "settings": {
+            "group": "stickers",
+            "name": "Cut vinyl decals",
+            "detail": "One vinyl colour, no background",
+            "amount": 6.5,
+            "prefix": "from",
+            "unit": "plus delivery",
+            "link": "/pages/cut-vinyl-editor",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
+          }
+        },
+        "o6": {
+          "type": "option",
+          "settings": {
+            "group": "stickers",
+            "name": "Hard hat stickers",
+            "detail": "Laminated to curve round the shell",
+            "amount": 17,
+            "prefix": "10 from",
+            "unit": "plus delivery",
+            "link": "/pages/hard-hat-stickers",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
+          }
+        },
+        "o7": {
+          "type": "option",
+          "settings": {
+            "group": "stickers",
+            "name": "Canvas prints",
+            "detail": "Your photo, ready to hang",
+            "amount": 16,
+            "prefix": "from",
+            "unit": "plus delivery",
+            "link": "/pages/canvas-prints",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "o7"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "stickers",
+    "work",
+    "prices",
+    "steps",
+    "services",
+    "coverage",
+    "faq",
+    "cta",
+    "marquee",
+    "trust",
+    "stats",
+    "tiers",
+    "reviews",
+    "shop_teaser"
+  ]
+}

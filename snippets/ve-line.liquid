@@ -1,0 +1,100 @@
+{%- comment -%}
+  VECTOR EDGE - A DESIGNER'S LINE IN THE CART
+  Every designer sells through one "Made to order" product, so the product's own name, picture and page say nothing
+  about what was ordered. Prints "address|name|same|tile", or nothing for an ordinary product:
+    address  where the line was designed
+    name     what to call it
+    same     printed when the line can be opened again with the customer's own settings (_design)
+    tile     assets/ve-hub-<tile>.jpg, shown when this browser has no picture of the design itself
+  Usage:  {%- capture ve_line -%}{%- render 've-line', item: item -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign p = item.properties
+  assign cut = p['Cut type'] | default: ''
+  assign ed = p['_editor'] | default: ''
+  assign url = ''
+  assign name = ''
+  assign tile = ''
+  if p['_designer'] != blank
+    assign key = p['_designer'] | url_encode
+    assign url = '/pages/design-online?p=' | append: key
+    assign name = 'Your design'
+    assign tile = p['_designer']
+    case tile
+      when 'flat-door-numbers', 'bay-numbers', 'postbox-labels', 'hot-desk-numbers', 'seat-numbers', 'door-name-signs', 'wayfinding-signs', 'fire-door-tags', 'warehouse-locations'
+        assign tile = 'building-signs'
+      when 'table-qr', 'fault-qr'
+        assign tile = 'venue-qr'
+      when 'chevron-kits'
+        assign tile = ''
+    endcase
+  elsif item.product.handle == 'custom-van-design' or ed == 'van'
+    assign url = '/pages/van-designer'
+    assign name = 'Van graphics'
+    if p['Vehicle'] == 'Trailer'
+      assign name = 'Trailer graphics'
+    endif
+    if p['Fitting'] contains 'Fitted by us'
+      assign name = name | append: ', fitted by us'
+    elsif p['Fitting'] contains 'Kit posted'
+      assign name = name | append: ' kit, posted'
+    endif
+    assign tile = 'van'
+  elsif cut contains 'Single-colour' or p['Oracal 651 code'] != blank and p['Source file type'] != blank
+    assign url = '/pages/cut-vinyl-editor'
+    assign name = 'Cut vinyl decals'
+    assign tile = 'cut-vinyl'
+  elsif ed contains 'sticker-sheets'
+    assign url = pages['sticker-sheets'].url | default: '/pages/design-online?view=sticker-sheets'
+    assign name = 'Sticker sheets'
+    assign tile = 'sticker-sheets'
+  elsif cut contains 'Contour'
+    assign url = '/pages/sticker-editor'
+    assign name = 'Printed stickers'
+    assign tile = 'sticker'
+  elsif p['Garment'] != blank and p['Size breakdown'] != blank
+    assign url = '/pages/workwear'
+    assign name = 'Printed workwear'
+    assign tile = 'workwear'
+  elsif p['Finishing'] != blank and p['Fold'] != blank
+    assign url = '/pages/banner-editor'
+    assign name = 'Banner'
+    assign tile = 'banner'
+  elsif ed contains 'social-tag'
+    assign url = '/pages/social-media-tag'
+    assign name = 'Social media tag'
+    assign tile = 'social-tag'
+  elsif p['_Editor version'] != blank
+    assign url = '/pages/review-plate-designer'
+    assign name = 'Review plate'
+    if p['Opens'] != blank
+      assign name = 'Tap plate'
+    endif
+    assign tile = 'review-plate'
+  elsif item.product.handle == 've-made-to-order'
+    assign url = '/pages/design-online'
+    assign name = 'Made to order'
+  endif
+  if url != blank
+    if p['_designer'] != blank and p['Product'] != blank
+      assign name = p['Product'] | replace: '|', ' '
+    endif
+    echo url
+    if p['_design'] != blank
+      if url contains '?'
+        echo '&design='
+      else
+        echo '?design='
+      endif
+      echo p['_design'] | url_encode
+    endif
+    echo '|'
+    echo name
+    echo '|'
+    if p['_design'] != blank
+      echo 'same'
+    endif
+    echo '|'
+    echo tile
+  endif
+-%}

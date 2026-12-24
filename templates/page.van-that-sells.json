@@ -15,8 +15,8 @@
         "stack-2": {
           "type": "stack",
           "settings": {
-            "title": "Premium cast vinyl, printed & laminated",
-            "line": "Rated 5–7 years outdoors. Won't peel at the jet wash.",
+            "title": "Outdoor vinyl, printed & laminated",
+            "line": "Made for outdoors. Hand wash is best.",
             "worth": "included",
             "included": true
           }
@@ -156,7 +156,7 @@
           "type": "faq",
           "settings": {
             "question": "How long does it last?",
-            "answer": "<p>The vinyl is rated 5–7 years outdoors and laminated against fuel, jet washes and UK weather.</p>"
+            "answer": "<p>It’s outdoor vinyl, with a clear laminate over the print. For the cut lettering, the maker gives about five years outdoors in black and white, four in most colours. Hand wash is best. With a jet wash, stay at least 75 cm away and never aim at an edge. Wipe spilt fuel off straight away.</p>"
           }
         },
         "faq-7": {
@@ -170,7 +170,14 @@
           "type": "faq",
           "settings": {
             "question": "What if I change the van?",
-            "answer": "<p>Vinyl removes cleanly, and your design stays on file — we'll re-fit it to the next van and you only pay for print and fitting.</p>"
+            "answer": "<p>Vinyl comes off with a little heat, and your design stays on file. We re-fit it to the next van and you only pay for print and fitting.</p>"
+          }
+        },
+        "faq-9": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it only vans?",
+            "answer": "<p>No. We also do cars, pickups, 4x4s, trailers and Luton vans. <a href=\"/pages/van-designer#v=eyJzdGFydCI6InRyYWlsZXIiLCJ2ZWgiOiJ0cmFpbGVyIn0=\">Design a trailer</a> or <a href=\"/pages/van-designer#v=eyJzdGFydCI6ImJveC12YW4iLCJ2ZWgiOiJib3gtdmFuIn0=\">a Luton van</a> online: you see it to scale, with the price. For a lorry, a boat or ribbed sides, <a href=\"/pages/get-a-quote\">send us a photo</a>.</p>"
           }
         },
         "proof-3": {
@@ -205,7 +212,8 @@
         "faq-5",
         "faq-6",
         "faq-7",
-        "faq-8"
+        "faq-8",
+        "faq-9"
       ],
       "settings": {
         "hero_image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",

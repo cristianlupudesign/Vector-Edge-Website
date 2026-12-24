@@ -1,0 +1,77 @@
+/* VECTOR EDGE - STICKER SHEETS: only what the shared editor styles (ve-editor.css, ve-editor-brand.css) don't have */
+.se-root.ve-sheets .ss-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.se-root.ve-sheets #se-laminations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ve-sheets .se-fcard { min-width: 0; }
+.ve-sheets .se-fcard .head { hyphens: manual; }
+
+/* the three sheets, drawn to the same scale */
+.ve-sheets #ss-sheets .se-fcard { min-height: 0; padding: 10px 12px; }
+.ve-sheets .ss-paper { display: flex; align-items: flex-end; height: 46px; margin-bottom: 4px; }
+.ve-sheets .ss-paper::before { content: ""; width: var(--w); height: var(--h); background: #F5F7FA; border: 1.5px solid #F5F7FA; }
+.ve-sheets .is-active .ss-paper::before { background: #16233D; border-color: #16233D; }
+
+/* the stage: what it is, in words, stays in sight on a phone too */
+.ve-sheets .ss-cap { margin: 8px 0 0; font: 400 15px/1.3 "Archivo Narrow", sans-serif; color: #EAF0FB; }
+.ve-sheets #se-overlay-work { background: rgba(22, 35, 61, .82); }
+.ve-sheets .ss-cap b { color: #E8F338; }
+.ve-sheets .ss-work { color: #F5F7FA; font: 600 16px/1.3 "Archivo Narrow", sans-serif; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* their pictures: a tile each, the open one underneath with its choices */
+.ve-sheets .ss-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 12px; }
+.ve-sheets .ss-tile { position: relative; aspect-ratio: 1; padding: 0; border: 2px solid transparent; background: #16233D; cursor: pointer; }
+.ve-sheets .ss-tile canvas { display: block; width: 100%; height: 100%; }
+.ve-sheets .ss-tile b { position: absolute; left: 0; top: 0; min-width: 20px; padding: 2px 5px; background: #16233D; color: #E8F338; font: italic 800 15px/1.1 "Barlow Condensed", sans-serif; }
+.ve-sheets .ss-tile i { display: none; position: absolute; right: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: #FDB022; color: #16233D; font: 700 15px/20px "Archivo Narrow", sans-serif; }
+.ve-sheets .ss-tile.is-bad i { display: block; }
+.ve-sheets .ss-tile:hover { border-color: rgba(245, 247, 250, .6); }
+.ve-sheets .ss-tile.is-active { border-color: #E8F338; }
+.ve-sheets .ss-tile:focus-visible, .ve-sheets .ss-tick input:focus-visible { outline: 3px solid #E8F338; outline-offset: 3px; }
+.ve-sheets .ss-open { margin-top: 12px; padding: 12px 14px 6px; background: #16233D; }
+.ve-sheets .ss-name { display: flex; gap: 8px; align-items: baseline; margin: 0; font: 600 16px/1.3 "Archivo Narrow", sans-serif; color: #F5F7FA; }
+.ve-sheets .ss-name b { font: italic 900 20px/1 "Barlow Condensed", sans-serif; color: #E8F338; }
+.ve-sheets .ss-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ve-sheets .ss-open .se-size-chips { margin: 8px 0; }
+.ve-sheets .ss-do { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; }
+.ve-sheets .ss-do .se-swap { min-width: 44px; text-align: left; }
+.ve-sheets .se-preset[aria-disabled] { opacity: .5; cursor: not-allowed; }
+.ve-sheets .se-note.ss-warn { border-left-color: #FDB022; background: rgba(253, 176, 34, .12); }
+.ve-sheets .se-note .se-swap { padding: 6px 0; }
+
+/* how many of each: the size it gives stands under the number */
+.ve-sheets .ss-counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.ve-sheets .ss-counts .se-preset { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 5px 8px; border-radius: 12px; text-align: center; }
+.ve-sheets .ss-counts small { font: 400 13px/1.2 "Archivo Narrow", sans-serif; opacity: .85; white-space: nowrap; }
+.ve-sheets .ss-own { margin-top: 12px; }
+.ve-sheets .ss-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 8px; }
+.ve-sheets .ss-row canvas { width: 48px; height: 48px; }
+.ve-sheets .ss-head { margin-bottom: 4px; }
+.ve-sheets .ss-head, .ve-sheets .ss-lab { font: 600 13px/1.2 "Archivo Narrow", sans-serif; color: var(--ved-muted); }
+.ve-sheets .ss-lab { display: none; }
+html .ve-sheets .ss-row .se-qty-row { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+html .ve-sheets .ss-row .se-qty-row input { min-width: 0; padding: 8px 0; }
+
+.ve-sheets .se-notes { display: block; width: 100%; box-sizing: border-box; min-height: 92px; padding: 10px 12px; resize: vertical; background: var(--ved-field); color: var(--ved-text); border: 1.5px solid var(--ved-line); border-radius: 0; font: 400 16px/1.4 var(--ved-body); }
+.ve-sheets .se-notes::placeholder { color: var(--ved-muted); }
+.ve-sheets .se-notes:focus { outline: none; border-color: var(--ved-yellow); }
+.ve-sheets .ss-tick { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 12px; border: 1.5px solid var(--ved-line); color: #F5F7FA; font: 400 16px/1.4 "Archivo Narrow", sans-serif; cursor: pointer; }
+.ve-sheets .ss-tick input { -webkit-appearance: none; appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid #F5F7FA; border-radius: 0; background: #16233D; cursor: pointer; }
+.ve-sheets .ss-tick input:checked { border-color: #E8F338; background: #E8F338 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 10.5l4.5 4.5L16.5 5.5' fill='none' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E") center/20px no-repeat; }
+.ve-sheets .ss-look { margin: 6px 24px 0; font: 400 16px/1.4 "Archivo Narrow", sans-serif; color: #F5F7FA; }
+
+@media (max-width: 1023px) {
+  .ve-sheets .ss-look { margin: 6px 16px 0; }
+  .ve-sheets .se-note .se-swap { display: block; min-height: 44px; margin-bottom: -8px; padding: 0; text-align: left; }   /* a line of its own, high enough for a thumb */
+  .ve-sheets .se-note .se-swap + br { display: none; }
+  .ve-sheets .ss-cap { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .ve-sheets .se-fcard { padding: 10px; }
+  .ve-sheets .se-fcard .head { font-size: 18px; }
+}
+@media (max-width: 339px) {
+  .ve-sheets .ss-head { display: none; }
+  .ve-sheets .ss-row { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 8px; margin-bottom: 14px; }
+  .ve-sheets .ss-row canvas { grid-row: 1 / span 4; }
+  .ve-sheets .ss-row .ss-lab { display: block; margin-top: 4px; }
+  .ve-sheets .ss-lab, .ve-sheets .ss-row .se-qty-row { grid-column: 2; }
+}

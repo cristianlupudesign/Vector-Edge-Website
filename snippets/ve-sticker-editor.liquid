@@ -1,0 +1,1374 @@
+{%- comment -%}
+============================================================
+  STICKER EDITOR — DIE-CUT · CUSTOMER PREVIEW
+  File: templates/page.sticker-editor.liquid
+============================================================
+
+  SETUP
+  -----
+  1. Upload this file to your theme: templates/page.sticker-editor.liquid
+  2. Orders bill through ve-piece.js: one cart line, the "price each" variant
+     x the real quantity. The product below only parks files for the quote route.
+  3. Note the product handle and set PRODUCT_HANDLE below.
+  4. Edit prices / tiers in CONFIG_JSON.
+
+  CUT LINE
+  --------
+  Contour cut only. The trim line sits 3 mm outside the artwork, in magenta on
+  the preview so it is never mistaken for art.
+    • PNG / SVG / WebP with transparent background → contour follows the
+      visible (non-transparent) pixels.
+    • JPG / opaque PNG on a PLAIN background → the background is flood-filled
+      away from the edges (no model download), then contoured the same way.
+    • Photo / busy background → the contour follows the outer edge of the image.
+  Customers get the best result uploading a PNG or SVG with a transparent
+  background. There is a visible note in the UI saying so.
+
+  WHITE BASE LAYER
+  ----------------
+  buildSilhouette() tints the artwork's alpha to white at draw size, then grows
+  it by 3 mm by stamping that tint around a ring of offsets. draw() lays this
+  under the artwork, so the white runs to the trim line all round.
+
+  PRICES ARE PLACEHOLDERS: pricePerCm2, lamMultipliers, airMult, minOrder.
+
+  ARTWORK FILE HANDLING
+  ---------------------
+  Only the filename is sent in cart line item properties. Capture the print-
+  ready file via email after order, or plug in a Cloudinary unsigned preset
+  in the upload handler to attach a URL property automatically.
+{%- endcomment -%}
+
+{%- assign PRODUCT_HANDLE = 'custom-sticker' -%}
+{%- assign sticker_product = all_products[PRODUCT_HANDLE] -%}
+{%- assign sticker_variant_id = sticker_product.variants.first.id -%}
+
+{%- capture CONFIG_JSON -%}
+{
+  "variantId": {{ sticker_variant_id | default: 0 | json }},
+  "currency": "£",
+  "minMm": 25,
+  "minLongestMm": 40,
+  "maxMm": 580,
+  "maxLongMm": 3000,
+  "bleedMm": 0,
+  "borderMm": 3,
+  "defaultWidthMm": 75,
+  "pricePerCm2": {
+    "standard":    0.026,
+    "holographic": 0.045,
+    "reflective":  0.052,
+    "chrome":      0.058
+  },
+  "lamMultipliers": {
+    "none":   1.00,
+    "glossy": 1.30,
+    "matte":  1.40
+  },
+  "minPricePerSticker": 0.25,
+  "minOrder": 5,
+  "airMult": 1.2,
+  "tiers": [
+    { "min": 1,   "mult": 1.00, "label": "1–9"     },
+    { "min": 10,  "mult": 0.68, "label": "10–24"   },
+    { "min": 25,  "mult": 0.50, "label": "25–49"   },
+    { "min": 50,  "mult": 0.45, "label": "50–99"   },
+    { "min": 100, "mult": 0.35, "label": "100–249" },
+    { "min": 250, "mult": 0.28, "label": "250–499" },
+    { "min": 500, "mult": 0.23, "label": "500+"    }
+  ],
+  "presets": [40, 50, 75, 100, 125, 150, 200, 300, 400, 580],
+  "bases": [
+    {
+      "key": "standard",
+      "head": "STANDARD",
+      "sub":  "White vinyl, for most jobs",
+      "cartName": "Standard white vinyl"
+    },
+    {
+      "key": "holographic",
+      "head": "HOLOGRAPHIC",
+      "sub":  "Rainbow shine as it catches the light",
+      "cartName": "Holographic base"
+    },
+    {
+      "key": "reflective",
+      "head": "REFLECTIVE",
+      "sub":  "Shines back in headlights",
+      "cartName": "Reflective base"
+    },
+    {
+      "key": "chrome",
+      "head": "CHROME",
+      "sub":  "Mirror finish",
+      "cartName": "Chrome base"
+    }
+  ],
+  "laminations": [
+    {
+      "key": "none",
+      "head": "NONE",
+      "sub":  "Indoors, dry places",
+      "cartName": "None"
+    },
+    {
+      "key": "glossy",
+      "head": "GLOSSY",
+      "sub":  "Shiny, for outdoors",
+      "cartName": "Gloss laminate"
+    },
+    {
+      "key": "matte",
+      "head": "MATTE",
+      "sub":  "No glare, for outdoors",
+      "cartName": "Matte laminate"
+    }
+  ]
+}
+{%- endcapture -%}
+
+<script>
+  /* Orders go on one line priced each (ve-piece.js). This map is only the line
+     VEFiles.toQuote parks the customer's file on when an order goes to a quote. */
+  window.VE_PRICE_VARIANTS = {};
+  {%- for v in sticker_product.variants -%}
+    window.VE_PRICE_VARIANTS[Math.round(parseFloat('{{ v.price | money_without_currency | remove: "," }}'))] = {{ v.id }};
+  {%- endfor -%}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+{{ 've-editor.css' | asset_url | stylesheet_tag }}
+{%- render 've-editor-brand' -%}
+
+<style>
+  /* Vector Edge — matches the Van Designer exactly (deep navy #16233D, lime #E8F338, theme fonts) */
+
+
+
+
+  /* ====== HERO HEADLINE ====== */
+
+
+
+
+
+
+  @media (max-width: 880px) {
+    .se-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- CANVAS ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .se-swatch.is-white { background: #fff; border-color: #fff; }
+
+
+  /* ---------- CONTROLS ---------- */
+
+
+
+
+
+
+  /* Upload */
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Width picker (input + slider + chips) */
+
+
+
+
+  .se-size-input input::-webkit-outer-spin-button,
+  .se-size-input input::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+
+
+
+
+
+  /* Slider */
+
+
+
+
+
+
+
+  /* Quick-pick chips */
+
+
+
+
+
+  /* Finish cards (3 options) */
+
+
+  @media (max-width: 1080px) and (min-width: 880px) {
+    .se-fcards { grid-template-columns: 1fr 1fr; }
+    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .se-fcards { grid-template-columns: 1fr 1fr; }
+    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Quantity */
+
+
+
+
+  .se-qty-row input::-webkit-outer-spin-button,
+  .se-qty-row input::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+
+
+
+
+
+  /* Summary + cart */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Body wrapper for the grid */
+
+  /* size: the slider is back, the height follows the artwork */
+  .se-root .se-slider-wrap { display: block; }
+  .se-root .se-size-derived { display: flex; }
+  /* air release and notes */
+  .se-root .se-chips-tight { margin-bottom: 6px; }
+  .se-root .se-notes { display: block; width: 100%; box-sizing: border-box; min-height: 92px; padding: 10px 12px; resize: vertical; background: var(--ved-field); color: var(--ved-text); border: 1.5px solid var(--ved-line); border-radius: 0; font: 400 16px/1.4 var(--ved-body); }
+  .se-root .se-notes::placeholder { color: var(--ved-muted); }
+  .se-root .se-notes:focus { outline: none; border-color: var(--ved-yellow); }
+</style>
+
+<div class="se-root">
+  <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
+
+  <section class="se-hero">
+    <h1 class="se-headline">Die-Cut <span class="hi">Stickers</span></h1>
+    <p class="se-sub">Upload your artwork, pick a size and finish. Printed on premium vinyl, shipped UK-wide.</p>
+  </section>
+
+  <div class="se-body">
+  <div class="se-grid">
+
+    <section class="se-canvas-area">
+      <div class="se-canvas-wrap">
+        <canvas id="se-canvas" width="1500" height="1000" aria-label="Sticker preview"></canvas>
+        <label class="se-overlay" for="se-file" id="se-overlay-start">
+          {%- assign se_eg = all_products['custom-printed-stickers'].featured_image -%}
+          {%- if se_eg.width == 1600 and se_eg.height == 1000 -%}
+            <img class="se-eg" src="{{ se_eg | image_url: width: 1200, height: 800, crop: 'region', crop_left: 160, crop_top: 20, crop_width: 1280, crop_height: 853 }}" alt="Example: {{ se_eg.alt | default: 'printed stickers' | escape }}" width="1200" height="800">
+            <span class="se-eg-tag"><b>Example.</b> Upload yours to see it here</span>
+          {%- else -%}
+            <span class="big">Upload artwork</span>
+          {%- endif -%}
+          <span class="small">PNG · SVG · JPG · WEBP · MAX 20 MB</span>
+          <span class="small" style="opacity:0.7">CONTOUR CUT · FOLLOWS YOUR ARTWORK</span>
+        </label>
+        <div class="se-overlay is-hidden" id="se-overlay-work">
+          <span class="big" id="se-work-label">PROCESSING</span>
+          <span class="small" id="se-work-sub">Loading model · first run only</span>
+          <div class="se-progress"><div class="se-progress-bar" id="se-work-bar"></div></div>
+        </div>
+      </div>
+      <div class="se-legend">
+        <span class="se-legend-item"><span class="se-swatch is-white"></span> WHITE BORDER · 3 MM</span>
+        <span class="se-legend-item"><span class="se-swatch" style="background:#EC008C;border-color:#EC008C"></span> TRIM LINE · WHERE WE CUT</span>
+        <span class="se-legend-item"><span class="se-swatch is-rule"></span> SIZE</span>
+      </div>
+    </section>
+
+    <aside class="se-controls">
+      <div class="se-block">
+        <label class="se-label"><b>01</b> / ARTWORK</label>
+        <input type="file" id="se-file" class="se-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.pdf,.ai,.eps">
+        <label for="se-file" class="se-upload-btn">
+          <span>UPLOAD ARTWORK</span>
+          <span class="hint">PNG · SVG · JPG · WEBP · PDF · AI</span>
+        </label>
+        <div class="se-filename is-empty" id="se-filename">No file selected</div>
+        <p class="se-note" id="se-shape-note" role="status" hidden></p>
+        <p class="se-note" id="se-bg-note" role="status" hidden></p>
+        <p class="se-note"><b>Any file works.</b> We cut each sticker round the outline of your logo, 3&nbsp;mm outside it. The pink line shows where.</p>
+        <p class="se-note"><b>No artwork?</b> <a href="/pages/get-a-quote">Get a free mockup and price</a> and we’ll design it for you. Only want words in one colour? <a href="/pages/window-lettering">Type them here</a>.</p>
+        <p class="se-subnote" id="se-cut-note" hidden>This image has a busy background, so the cut follows its outer edge. For a shaped cut, upload a PNG with a transparent background.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>02</b> / SHAPE AND WIDTH</label>
+        <div class="se-size-chips se-chips-tight se-shape" id="se-shape" role="group" aria-label="Shape">
+          <button type="button" class="se-preset" data-round="">FOLLOWS YOUR LOGO</button>
+          <button type="button" class="se-preset" data-round="" data-corners="1">ROUNDED CORNERS</button>
+          <button type="button" class="se-preset" data-round="1">ROUND</button>
+        </div>
+        <div id="se-part" hidden>
+          <p class="se-subnote">A circle can’t show all of this photo. Which part should stay?</p>
+          <div class="se-size-chips se-chips-tight se-shape" role="group" aria-label="Which part of the photo stays"></div>
+        </div>
+        <div class="se-size-row">
+          <div class="se-size-input">
+            <input type="number" id="se-width-input" min="2.5" max="58" step="0.1" value="7.5" inputmode="decimal" aria-label="Width in centimetres">
+            <span class="unit">CM</span>
+          </div>
+          <div class="se-size-derived">
+            <span class="lab">HEIGHT</span>
+            <span class="val" id="se-height-out">7.5 CM</span>
+            <input class="se-height-in" id="se-height-in" type="number" min="2.5" step="0.1" inputmode="decimal" aria-label="Height in centimetres" hidden>
+          </div>
+        </div>
+        <div class="se-slider-wrap">
+          <input type="range" id="se-width-slider" class="se-slider" min="25" max="580" step="1" value="75" aria-label="Width">
+          <div class="se-slider-ticks" id="se-ticks">
+            <span>2.5</span><span>21</span><span>39.5</span><span>58</span>
+          </div>
+        </div>
+        <div class="se-size-chips" id="se-presets"></div>
+        <p class="se-note" id="se-size-note" role="status" hidden></p>
+        <p class="se-subnote">For scale: a £1 coin is 2.3&nbsp;cm across, a bank card 8.6&nbsp;cm wide and a sheet of A4 21&nbsp;cm wide.</p>
+        <p class="se-subnote">Height follows your artwork. Up to 58&nbsp;cm on the shorter side, the width of our cutter; the longer side can run on. Bigger? <a href="/pages/get-a-quote">Get a free mockup and price</a>.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>03</b> / VINYL BASE</label>
+        <div class="se-fcards" id="se-bases"></div>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>04</b> / LAMINATION</label>
+        <div class="se-fcards se-fcards-lam" id="se-laminations"></div>
+        <p class="se-subnote">Lamination is a clear film over the print. With it, stickers are waterproof and stand up to sun and scratches outdoors.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>05</b> / AIR RELEASE VINYL</label>
+        <div class="se-size-chips se-chips-tight" id="se-air">
+          <button type="button" class="se-preset is-active" data-air="No">NO</button>
+          <button type="button" class="se-preset" data-air="Yes">YES <span id="se-air-extra"></span></button>
+        </div>
+        <p class="se-subnote">Easier to put on yourself, most of all on bigger ones: tiny channels in the glue let trapped air out, so it goes on without bubbles.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>06</b> / QUANTITY</label>
+        <div class="se-qty-row">
+          <button type="button" class="se-qty-btn" data-step="-1">−</button>
+          <input type="number" id="se-qty" value="10" min="1" step="1">
+          <button type="button" class="se-qty-btn" data-step="1">+</button>
+        </div>
+        <div class="se-tiers" id="se-tiers"></div>
+        <p class="se-subnote">A few each of several pictures? Put them together on one <a href="/pages/sticker-sheets">sticker sheet</a>.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label" for="se-notes"><b>07</b> / NOTES FOR US</label>
+        <textarea class="se-notes" id="se-notes" maxlength="400" placeholder="What is it going on? A helmet, a laptop, a curved panel, a deadline…"></textarea>
+      </div>
+
+      <p class="se-post" id="se-post"></p>
+      <div class="ve-paybar">
+      <div class="se-summary">
+        <div class="se-summary-row">
+          <span>PRICE EACH</span><span class="val" id="se-unit-price">£0.00</span>
+        </div>
+        <div class="se-summary-row is-total">
+          <span id="se-total-lab">TOTAL</span><span class="val" id="se-total">£0.00</span>
+        </div>
+      </div>
+      <button type="button" class="se-cart" id="se-cart">
+        <span>Add to cart</span>
+        <span class="arrow">→</span>
+      </button>
+      </div>
+
+      <div class="se-flash" id="se-flash" role="status"></div>
+
+      <div class="se-disclaimer">Preview is indicative: colour, gloss and final cut may vary slightly.</div>
+    </aside>
+  </div>
+  </div>
+</div>
+
+<script type="module">
+(function() {
+  'use strict';
+
+  const CONFIG = {{ CONFIG_JSON }};
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  // ---------- DOM ----------
+  const canvas    = $('#se-canvas');
+  const ctx       = canvas.getContext('2d');
+  const fileInput = $('#se-file');
+  const ovStart   = $('#se-overlay-start');
+  const ovWork    = $('#se-overlay-work');
+  const workLabel = $('#se-work-label');
+  const workSub   = $('#se-work-sub');
+  const workBar   = $('#se-work-bar');
+  const fileName  = $('#se-filename');
+  const shapeNote = $('#se-shape-note');
+  const widthInput  = $('#se-width-input');
+  const widthSlider = $('#se-width-slider');
+  const heightOut   = $('#se-height-out');
+  const heightIn    = $('#se-height-in');
+  const ticks       = $('#se-ticks');
+  const qInput    = $('#se-qty');
+  const presetWrap= $('#se-presets');
+  const baseWrap  = $('#se-bases');
+  const lamWrap   = $('#se-laminations');
+  const tierWrap  = $('#se-tiers');
+  const unitOut   = $('#se-unit-price');
+  const totOut    = $('#se-total');
+  const cartBtn   = $('#se-cart');
+  const flash     = $('#se-flash');
+
+  // ---------- State ----------
+  const state = {
+    image:    null,
+    imageName: null,
+    hasAlpha: false,
+    aspect: 1,
+    width:  CONFIG.defaultWidthMm,
+    height: CONFIG.defaultWidthMm,
+    qty: 10,
+    baseKey: CONFIG.bases[0].key,        // standard vinyl
+    lamKey:  CONFIG.laminations[1].key,  // glossy laminate
+    air: false
+  };
+  /* the next design (or a Back press) starts from the last size, vinyl, laminate and quantity */
+  const KEEP = ['width', 'baseKey', 'lamKey', 'air', 'qty', 'round', 'keepBg'], last = VEFiles.start('sticker');
+  KEEP.push('part', 'corners');
+  KEEP.forEach(k => { if (last[k] != null) state[k] = last[k]; });
+  /* A page or an advert can open the editor on a film or a shape: /pages/sticker-editor?base=holographic, or ?shape=rounded. A word
+     that isn't in these lists changes nothing. Refresh, Back and a design from the cart keep what the customer picked since. */
+  const link = new URLSearchParams(location.search), way = (performance.getEntriesByType('navigation')[0] || {}).type, returned = way === 'reload' || way === 'back_forward';
+  const asks = (word, key, list) => {
+    const hit = Object.entries(list).find(([w]) => w === (link.get(word) || '').trim().toLowerCase());
+    if (hit && !link.get('design') && !(returned && last[key] != null)) state[key] = hit[1];
+  };
+  asks('base', 'baseKey', { white: 'standard', standard: 'standard', holographic: 'holographic', holo: 'holographic', chrome: 'chrome', reflective: 'reflective' });
+  asks('shape', 'round', { round: true, circle: true, logo: false, rounded: false, rectangle: false });
+  asks('shape', 'corners', { rounded: true, rectangle: true, logo: false, round: false, circle: false });
+  qInput.value = state.qty;
+  if (last.notes) $('#se-notes').value = last.notes;
+  document.querySelectorAll('#se-air .se-preset').forEach(b => b.classList.toggle('is-active', (b.dataset.air === 'Yes') === state.air));
+
+  const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const showFlash = (msg, kind) => {
+    flash.textContent = msg;
+    flash.className = 'se-flash is-' + (kind || 'error');
+    clearTimeout(showFlash.t);
+    if (kind === 'success') showFlash.t = setTimeout(() => { flash.className = 'se-flash'; }, 8000);
+    else VEFiles.until(() => { flash.className = 'se-flash'; });
+  };
+  const showWork = (label, sub, pct) => {
+    ovStart.classList.add('is-hidden');
+    ovWork.classList.remove('is-hidden');
+    workLabel.textContent = label;
+    workSub.textContent = sub || '';
+    workBar.style.width = (pct != null ? Math.max(0, Math.min(100, pct)) : 0) + '%';
+  };
+  const hideWork = () => {
+    ovStart.classList.add('is-hidden');
+    ovWork.classList.add('is-hidden');
+  };
+
+  // ---------- Build UI bits ----------
+  CONFIG.presets.forEach(mm => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-preset';
+    b.dataset.size = mm;
+    b.textContent = (mm / 10) + ' CM';
+    presetWrap.appendChild(b);
+  });
+
+  CONFIG.bases.forEach((bs) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-fcard' + (bs.key === state.baseKey ? ' is-active' : '');
+    b.dataset.key = bs.key;
+    b.innerHTML =
+      '<span class="head">' + bs.head + '</span>' +
+      '<span class="sub">' + bs.sub + '</span>' +
+      '<span class="pct"></span>';
+    baseWrap.appendChild(b);
+  });
+
+  CONFIG.laminations.forEach((lm) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-fcard' + (lm.key === state.lamKey ? ' is-active' : '');
+    b.dataset.key = lm.key;
+    b.innerHTML =
+      '<span class="head">' + lm.head + '</span>' +
+      '<span class="sub">' + lm.sub + '</span>' +
+      '<span class="pct"></span>';
+    lamWrap.appendChild(b);
+  });
+
+  CONFIG.tiers.forEach((t, i) => {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'se-tier';
+    row.dataset.idx = i;
+    tierWrap.appendChild(row);
+  });
+  /* a quantity row sets that quantity */
+  tierWrap.addEventListener('click', (e) => {
+    const r = e.target.closest('.se-tier'); if (!r) return;
+    qInput.value = CONFIG.tiers[r.dataset.idx].min;
+    qInput.dispatchEvent(new Event('input'));
+  });
+
+  // ---------- Pricing ----------
+  /* PLACEHOLDER PRICES, first pass: pricePerCm2, minOrder and airMult in CONFIG.
+     minOrder is what one piece costs at least: the set-up rides on the first piece, so
+     every extra piece still adds its own price and 3 can never cost the same as 5. */
+  function tierFor(qty) {
+    let chosen = CONFIG.tiers[0], idx = 0;
+    for (let i = 0; i < CONFIG.tiers.length; i++) {
+      if (qty >= CONFIG.tiers[i].min) { chosen = CONFIG.tiers[i]; idx = i; }
+    }
+    return { tier: chosen, idx };
+  }
+  const airMult = () => state.air ? CONFIG.airMult : 1;
+  function baseUnit() {
+    const areaCm2 = (state.width / 10) * (state.height / 10);
+    const baseRate = CONFIG.pricePerCm2[state.baseKey] || CONFIG.pricePerCm2.standard;
+    const lamMult  = CONFIG.lamMultipliers[state.lamKey] || 1;
+    return Math.max(areaCm2 * baseRate * lamMult, CONFIG.minPricePerSticker);
+  }
+  /* Bracket (marginal) pricing. Each tier multiplier applies ONLY to the units that
+     fall inside that band, like tax bands. Previously the band rate was applied
+     retroactively to EVERY unit, so crossing a threshold made the whole order
+     cheaper -- 9 units cost more than 10, 99 cost more than 100. Marginal banding
+     means every extra unit adds a positive amount, so the total can never fall as
+     quantity rises. */
+  function rawTotal(qty) {
+    const base = baseUnit();
+    const T = CONFIG.tiers;
+    let total = 0;
+    for (let i = 0; i < T.length && qty >= T[i].min; i++) {
+      const bandEnd = (i + 1 < T.length) ? T[i + 1].min - 1 : Infinity;
+      const units   = Math.min(qty, bandEnd) - T[i].min + 1;
+      total += units * Math.max(base * T[i].mult, CONFIG.minPricePerSticker);
+    }
+    return (total + Math.max(0, CONFIG.minOrder - base)) * airMult();
+  }
+  /* price each to the penny: one cart line, the variant for that price x the real quantity */
+  function quote() {
+    return VEPiece.quote(rawTotal, state.qty);
+  }
+  function refreshPricing() {
+    VEFiles.keep('sticker', Object.fromEntries(KEEP.map(k => [k, state[k]])));
+    const q = quote(), extra = (k, v) => VEFiles.extra(state, k, v, () => quote().total);
+    unitOut.textContent = fmt(q.each);
+    totOut.textContent  = fmt(q.total);
+    unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
+    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'TOTAL FOR ' + q.qty : 'TOTAL';
+    document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
+    baseWrap.querySelectorAll('.se-fcard').forEach(b => { b.querySelector('.pct').textContent = extra('baseKey', b.dataset.key); });
+    lamWrap.querySelectorAll('.se-fcard').forEach(b => { b.querySelector('.pct').textContent = extra('lamKey', b.dataset.key); });
+    $('#se-air-extra').textContent = '\u00a0' + extra('air', true);
+    const { idx } = tierFor(state.qty);
+    tierWrap.querySelectorAll('.se-tier').forEach(el => {
+      const from = CONFIG.tiers[el.dataset.idx].min, at = VEPiece.quote(rawTotal, from);
+      el.classList.toggle('is-active', Number(el.dataset.idx) === idx);
+      el.innerHTML = '<span>' + from + (from === 1 ? ' sticker' : ' stickers') + '</span><b>' + (from > 1 ? fmt(at.each) + ' each · ' : '') + fmt(at.total) + '</b>';
+    });
+  }
+
+  // ---------- Image loading helpers ----------
+  function readAsDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = () => rej(new Error('File read failed'));
+      r.readAsDataURL(file);
+    });
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => res(img);
+      img.onerror = () => rej(new Error('Image decode failed'));
+      img.src = src;
+    });
+  }
+  // Returns true if the image has any meaningfully transparent pixels.
+  // SVGs, PNGs/WebPs with alpha → true. JPGs and opaque PNGs → false.
+  function hasTransparency(img) {
+    const W = 200;
+    const aspect = img.height / img.width;
+    const H = Math.max(1, Math.round(W * aspect));
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0, W, H);
+    const data = cx.getImageData(0, 0, W, H).data;
+    let transparent = 0;
+    const step = 4 * 4;
+    for (let i = 3; i < data.length; i += step) {
+      if (data[i] < 240) { transparent++; if (transparent > 30) return true; }
+    }
+    return false;
+  }
+  /* how much of the artwork is white: we don't print white, so that part shows as bare vinyl */
+  function whiteShare(img) {
+    const w = 160, h = Math.max(1, Math.round(w * img.height / img.width)), c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+    const p = x.getImageData(0, 0, w, h).data; let seen = 0, pale = 0;
+    for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 200) { seen++; if (Math.min(p[i], p[i + 1], p[i + 2]) > 235) pale++; }
+    return seen ? pale / seen : 0;
+  }
+  /* Round. A logo sits whole on a disc of that colour; a photo (no colour given) fills it. */
+  function onDisc(art, colour) {
+    const w = art.width, h = art.height;
+    let d = Math.min(w, h, 2000), k = d / Math.min(w, h);
+    if (colour) {   /* the disc clears the furthest corner of the artwork itself; a logo that is round already gets no extra ring */
+      const s = Math.min(1, 300 / Math.max(w, h)), tw = Math.max(1, Math.round(w * s)), th = Math.max(1, Math.round(h * s));
+      const t = document.createElement('canvas'); t.width = tw; t.height = th;
+      const x = t.getContext('2d'); x.drawImage(art, 0, 0, tw, th);
+      const p = x.getImageData(0, 0, tw, th).data; let r = 0, inked = 0;
+      for (let i = 3; i < p.length; i += 4) if (p[i] > 20) { const n = (i - 3) / 4; inked++; r = Math.max(r, Math.hypot(n % tw + 0.5 - tw / 2, Math.floor(n / tw) + 0.5 - th / 2)); }
+      d = Math.ceil(2 * r / s * (inked > 0.85 * Math.PI * r * r ? 1 : 1.12)); k = 1;
+    }
+    const c = document.createElement('canvas'); c.width = c.height = d;
+    const x = c.getContext('2d');
+    x.beginPath(); x.arc(d / 2, d / 2, d / 2, 0, Math.PI * 2); x.clip();
+    if (colour) { x.fillStyle = colour; x.fillRect(0, 0, d, d); }
+    const at = colour ? .5 : { Top: 0, Left: 0, Bottom: 1, Right: 1 }[state.part] ?? .5;   /* a photo: the part they want to keep */
+    x.drawImage(art, (d - w * k) * at, (d - h * k) * at, w * k, h * k);
+    return c;
+  }
+  /* Rounded corners. A photo, or a picture that keeps its background, only loses its corners; a logo (colour given) sits on a card
+     of that colour with some room round it. The corners turn at 9% of the shorter side, and the white border goes round that. */
+  function onCard(art, colour) {
+    const long = Math.max(art.width, art.height), m = colour ? long * .07 : 0, k = Math.min(1, 2400 / (long + 2 * m)), c = document.createElement('canvas');
+    const w = c.width = Math.round((art.width + 2 * m) * k), h = c.height = Math.round((art.height + 2 * m) * k), r = Math.min(w, h) * .09, x = c.getContext('2d');
+    x.beginPath(); x.moveTo(r, 0); x.arcTo(w, 0, w, h, r); x.arcTo(w, h, 0, h, r); x.arcTo(0, h, 0, 0, r); x.arcTo(0, 0, w, 0, r); x.closePath(); x.clip();
+    if (colour) { x.fillStyle = colour; x.fillRect(0, 0, w, h); }
+    x.drawImage(art, m * k, m * k, art.width * k, art.height * k); c.of = k;   /* of = how much smaller than the picture itself */
+    return c;
+  }
+  /* What is printed and cut: the logo without its plain background (cutout) or the whole picture, as it is, on a card or on a disc */
+  function shapeUp() {
+    const cut = state.cutout, art = cut && !state.keepBg ? cut.art : state.whole;
+    $('#se-cut-note').hidden = !state.busy || !!state.round || !!state.corners;
+    const tall = art && state.round && state.busy ? art.height / art.width : 1, parts = tall > 1.03 ? ['Top', 'Middle', 'Bottom'] : tall < .97 ? ['Left', 'Middle', 'Right'] : [];
+    if (!parts.includes(state.part)) state.part = 'Middle';
+    $('#se-part').hidden = !parts.length;
+    $('#se-part div').innerHTML = parts.map(p => '<button type="button" class="se-preset' + (p === state.part ? ' is-active' : '') + '" data-part="' + p + '">' + p.toUpperCase() + '</button>').join('');
+    if (!art) { state.aspect = state.round ? 1 : state.fileAspect || 1; return; }
+    state.image = state.corners && !state.round ? onCard(art, state.busy || state.keepBg ? '' : '#FFFFFF') : !state.round ? art : state.busy ? onDisc(art) : onDisc(cut ? cut.art : art, state.keepBg ? cut.bg : '#FFFFFF');
+    state.dots = state.image.of ? state.image.width / state.image.of * (art === state.whole ? 1 : cut.up) : state.image.width * (cut && state.image !== state.whole ? cut.up : state.busy && state.round ? Math.min(art.width, art.height) / state.image.width : 1);
+    state.aspect = state.image.width / state.image.height;
+    /* only the artwork itself counts: not a background that is printed too, nor a photo with a lot of light in it */
+    const white = state.keepBg && !cut.white ? 0 : whiteShare(cut ? cut.art : art), pale = white > (state.busy ? 0.97 : 0.6);
+    state.blank = white > 0.97;
+    const again = t => ' <button type="button" class="se-swap">' + t + '</button>';
+    $('#se-bg-note').hidden = !cut && !pale;
+    $('#se-bg-note').innerHTML = (pale ? (state.blank ? 'Your artwork is white and we don’t print white, so it' : 'Most of your artwork is white and we don’t print white, so that part') + ' won’t show. Upload a darker version, or one with its background colour.'
+      : !state.keepBg ? 'We took the plain background away.' : cut.white ? 'The white background stays, so we cut round the whole picture.' : 'Your background colour is printed too.') +
+      (!cut ? '' : state.keepBg ? again('Take the background away') : again('Keep the background'));
+    const tag = fileName.querySelector('.tag'); if (tag) tag.textContent = state.busy || state.keepBg ? 'CUT FOLLOWS THE IMAGE EDGE' : 'CONTOUR CUT';
+  }
+  /* Thin magenta line on the outer edge of the cut shape: dilate by ~1.5 px,
+     knock the shape itself back out, tint what is left. */
+  function trimLine(sil) {
+    const c = document.createElement('canvas'); c.width = sil.canvas.width; c.height = sil.canvas.height;
+    const x = c.getContext('2d');
+    for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) x.drawImage(sil.canvas, Math.cos(a) * 1.6, Math.sin(a) * 1.6);
+    x.globalCompositeOperation = 'destination-out'; x.drawImage(sil.canvas, 0, 0);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#EC008C'; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+  // Crop a transparent image to the bounding box of its visible pixels.
+  // Returns { canvas, w, h } or null if image has no visible pixels.
+  function cropToAlphaBBox(img) {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth || img.width;
+    c.height = img.naturalHeight || img.height;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0);
+    const data = cx.getImageData(0, 0, c.width, c.height).data;
+    let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+    for (let y = 0; y < c.height; y++) {
+      for (let x = 0; x < c.width; x++) {
+        if (data[(y * c.width + x) * 4 + 3] > 20) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) return null;
+    const pad = Math.max(4, Math.round(Math.max(maxX - minX, maxY - minY) * 0.02));
+    const x = Math.max(0, minX - pad);
+    const y = Math.max(0, minY - pad);
+    const w = Math.min(c.width  - x, maxX - minX + 1 + pad * 2);
+    const h = Math.min(c.height - y, maxY - minY + 1 + pad * 2);
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    out.getContext('2d').drawImage(c, -x, -y);
+    return { canvas: out, w, h };
+  }
+
+  // ---------- Silhouette helpers (die-cut rendering) ----------
+  function buildSilhouette(srcImg, drawW, drawH, dilatePx, color) {
+    const margin = Math.ceil(dilatePx) + 4;
+    const W = Math.ceil(drawW) + margin * 2;
+    const H = Math.ceil(drawH) + margin * 2;
+
+    // 1) tinted silhouette of source at target size
+    const sil = document.createElement('canvas');
+    sil.width = W; sil.height = H;
+    const sx = sil.getContext('2d');
+    sx.drawImage(srcImg, margin, margin, drawW, drawH);
+    sx.globalCompositeOperation = 'source-in';
+    sx.fillStyle = color;
+    sx.fillRect(0, 0, W, H);
+
+    if (dilatePx <= 0.5) return { canvas: sil, margin };
+
+    // 2) dilate by drawing the silhouette around a ring of offsets
+    const out = document.createElement('canvas');
+    out.width = W; out.height = H;
+    const ox = out.getContext('2d');
+    const steps = Math.max(24, Math.ceil(dilatePx * 3));
+    for (let i = 0; i < steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      ox.drawImage(sil, Math.cos(a) * dilatePx, Math.sin(a) * dilatePx);
+    }
+    // fill any pinholes by also stamping at center
+    ox.drawImage(sil, 0, 0);
+    // recolor uniformly (in case alpha stacking made it look uneven)
+    ox.globalCompositeOperation = 'source-in';
+    ox.fillStyle = color;
+    ox.fillRect(0, 0, W, H);
+
+    return { canvas: out, margin };
+  }
+
+  // alpha bounds of an image (in image-pixel coords)
+  function alphaBounds(img) {
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0);
+    const data = cx.getImageData(0, 0, img.width, img.height).data;
+    let minX = img.width, minY = img.height, maxX = 0, maxY = 0;
+    let found = false;
+    for (let y = 0; y < img.height; y++) {
+      for (let x = 0; x < img.width; x++) {
+        if (data[(y * img.width + x) * 4 + 3] > 16) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          found = true;
+        }
+      }
+    }
+    if (!found) return { x: 0, y: 0, w: img.width, h: img.height };
+    return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+  }
+
+  // ---------- Canvas: dimension callout ----------
+  function dimLine(c, x1, y1, x2, y2, label) {
+    const u = canvas.width / (canvas.clientWidth || canvas.width);   /* canvas dots per screen dot, so labels read the same on a phone */
+    c.save();
+    c.strokeStyle = '#FFFFFF';
+    c.fillStyle = '#FFFFFF';
+    c.lineWidth = Math.max(1.2, 0.8 * u);
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+
+    const isH = y1 === y2, k = 4 * u;
+    c.beginPath();
+    if (isH) { c.moveTo(x1, y1 - k); c.lineTo(x1, y1 + k); c.moveTo(x2, y2 - k); c.lineTo(x2, y2 + k); }
+    else { c.moveTo(x1 - k, y1); c.lineTo(x1 + k, y1); c.moveTo(x2 - k, y2); c.lineTo(x2 + k, y2); }
+    c.stroke();
+
+    c.font = '600 ' + Math.round(14 * u) + 'px "Barlow Condensed", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+    const tw = c.measureText(label).width + 10 * u, th = 19 * u;
+    c.fillStyle = '#16233D'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
+    c.fillStyle = '#E8F338'; c.fillText(label, cx, cy + 1);
+    c.restore();
+  }
+
+  // ---------- Main draw ----------
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Reserve canvas margin for dimension labels and bleed ring
+    const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
+    const padL = 16 * u, padT = 26 * u;
+    const availW = W - padL - 58 * u;
+    const availH = H - padT - 42 * u;
+
+    if (!state.image) return;   // empty: the ground and the upload prompt
+
+    // The user-chosen W×H mm is the physical sticker size INCLUDING the
+    // white cut border. We map width = mm of the bounding silhouette.
+    // To preview that, we compute display rect from image aspect ratio,
+    // then scale border + bleed to match the chosen mm size.
+    const ar = state.image.width / state.image.height;
+    const targetAr = state.width / state.height;
+
+    // Fit the (silhouette + border + bleed) bounding box to availW x availH
+    // Approach: draw original image scaled to a tentative size, then dilation
+    // adds to outer bounds. Solve iteratively but simply: scale image so that
+    // image_w + 2*(border+bleed) <= availW and image_h + 2*(border+bleed) <= availH.
+
+    // First decide image draw size using image aspect ratio
+    let imgW, imgH;
+    if (ar >= 1) {
+      imgW = availW;
+      imgH = imgW / ar;
+      if (imgH > availH) { imgH = availH; imgW = imgH * ar; }
+    } else {
+      imgH = availH;
+      imgW = imgH * ar;
+      if (imgW > availW) { imgW = availW; imgH = imgW / ar; }
+    }
+
+    // Translate chosen sticker width (state.width mm) into pixels-per-mm.
+    // We treat the longer side of the displayed image as state.width or state.height
+    // depending on what the user picked. Most straightforward: map the longer side
+    // of the image to the longer side of the chosen physical dimensions.
+    const physLong = Math.max(state.width, state.height);
+    const dispLong = Math.max(imgW, imgH);
+    const mmToPx = dispLong / physLong;
+
+    const borderPx = CONFIG.borderMm * mmToPx;
+    const expand   = borderPx;
+
+    // Shrink image so outer (image + border) fits inside avail*
+    const scale = Math.min(
+      (availW - expand * 2) / imgW,
+      (availH - expand * 2) / imgH,
+      1
+    );
+    if (scale > 0 && scale < 1) { imgW *= scale; imgH *= scale; }
+
+    const imgX = padL + (availW - imgW) / 2;
+    const imgY = padT + (availH - imgH) / 2;
+
+    // The cut shape: the artwork's outline grown by the white border
+    const cutSil = buildSilhouette(state.image, imgW, imgH, borderPx, '#FFFFFF');
+
+    // Soft drop shadow (from cut silhouette, drawn first)
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 10;
+    ctx.drawImage(cutSil.canvas, imgX - cutSil.margin, imgY - cutSil.margin);
+    ctx.restore();
+
+    // White cut border
+    ctx.drawImage(cutSil.canvas, imgX - cutSil.margin, imgY - cutSil.margin);
+
+    // Image on top
+    ctx.drawImage(state.image, imgX, imgY, imgW, imgH);
+
+    // Finish overlay — clipped to the cut silhouette via a temp canvas.
+    // Built in two layers: (1) the vinyl base look, (2) the lamination on top.
+    const overlay = document.createElement('canvas');
+    overlay.width = cutSil.canvas.width;
+    overlay.height = cutSil.canvas.height;
+    const oc = overlay.getContext('2d');
+
+    // ===== Layer 1: vinyl base =====
+    if (state.baseKey === 'holographic') {
+      const g = oc.createLinearGradient(0, 0, overlay.width, overlay.height);
+      g.addColorStop(0.00, 'rgba(255, 70, 200, 0.42)');
+      g.addColorStop(0.18, 'rgba(255, 150, 60, 0.36)');
+      g.addColorStop(0.36, 'rgba(255, 230, 70, 0.34)');
+      g.addColorStop(0.54, 'rgba(80, 220, 160, 0.36)');
+      g.addColorStop(0.72, 'rgba(70, 170, 255, 0.40)');
+      g.addColorStop(0.90, 'rgba(180, 90, 255, 0.42)');
+      g.addColorStop(1.00, 'rgba(255, 70, 200, 0.42)');
+      oc.fillStyle = g;
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+    } else if (state.baseKey === 'reflective') {
+      oc.fillStyle = 'rgba(220, 230, 245, 0.18)';
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+      const g = oc.createLinearGradient(0, 0, overlay.width, overlay.height);
+      g.addColorStop(0.00, 'rgba(255,255,255,0.40)');
+      g.addColorStop(0.25, 'rgba(255,255,255,0.10)');
+      g.addColorStop(0.50, 'rgba(180,200,225,0.18)');
+      g.addColorStop(0.75, 'rgba(255,255,255,0.10)');
+      g.addColorStop(1.00, 'rgba(255,255,255,0.35)');
+      oc.fillStyle = g;
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+    } else if (state.baseKey === 'chrome') {
+      const g = oc.createLinearGradient(0, 0, 0, overlay.height);
+      g.addColorStop(0.00, 'rgba(255,255,255,0.55)');
+      g.addColorStop(0.30, 'rgba(180,195,215,0.35)');
+      g.addColorStop(0.50, 'rgba(60,75,95,0.45)');
+      g.addColorStop(0.70, 'rgba(180,195,215,0.35)');
+      g.addColorStop(1.00, 'rgba(255,255,255,0.55)');
+      oc.fillStyle = g;
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+    }
+    // standard base contributes no overlay — print artwork stands alone.
+
+    // ===== Layer 2: lamination =====
+    if (state.lamKey === 'glossy') {
+      // soft diagonal gloss + sheen streak
+      const g = oc.createLinearGradient(0, 0, overlay.width, overlay.height);
+      g.addColorStop(0,    'rgba(255,255,255,0.30)');
+      g.addColorStop(0.25, 'rgba(255,255,255,0.10)');
+      g.addColorStop(0.55, 'rgba(255,255,255,0)');
+      g.addColorStop(0.85, 'rgba(0,0,0,0.04)');
+      g.addColorStop(1,    'rgba(0,0,0,0.10)');
+      oc.fillStyle = g;
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+
+      const streak = oc.createLinearGradient(0, 0, overlay.width * 0.6, overlay.height * 0.6);
+      streak.addColorStop(0.42, 'rgba(255,255,255,0)');
+      streak.addColorStop(0.50, 'rgba(255,255,255,0.22)');
+      streak.addColorStop(0.58, 'rgba(255,255,255,0)');
+      oc.fillStyle = streak;
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+    } else if (state.lamKey === 'matte') {
+      // warm haze + radial vignette to soften the substrate
+      oc.fillStyle = 'rgba(244,242,238,0.22)';
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+      const g = oc.createRadialGradient(
+        overlay.width/2, overlay.height/2, overlay.width * 0.1,
+        overlay.width/2, overlay.height/2, overlay.width * 0.6
+      );
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(0,0,0,0.10)');
+      oc.fillStyle = g;
+      oc.fillRect(0, 0, overlay.width, overlay.height);
+    }
+    // 'none' lamination contributes no extra overlay.
+
+    // mask to cut silhouette
+    oc.globalCompositeOperation = 'destination-in';
+    oc.drawImage(cutSil.canvas, 0, 0);
+    ctx.drawImage(overlay, imgX - cutSil.margin, imgY - cutSil.margin);
+
+    // Laminated inner sheen frame (thin highlight just inside cut edge) — only when laminated
+    if (state.lamKey !== 'none') {
+      // build a thin ring by subtracting an inner silhouette from cut silhouette
+      const innerDilate = Math.max(0, borderPx - 4);
+      const innerSil = buildSilhouette(state.image, imgW, imgH, innerDilate, '#000');
+      const ring = document.createElement('canvas');
+      ring.width = cutSil.canvas.width; ring.height = cutSil.canvas.height;
+      const rc = ring.getContext('2d');
+      rc.drawImage(cutSil.canvas, 0, 0);
+      rc.globalCompositeOperation = 'destination-out';
+      // align inner silhouette inside cut silhouette
+      const off = cutSil.margin - innerSil.margin;
+      rc.drawImage(innerSil.canvas, off, off);
+      rc.globalCompositeOperation = 'source-in';
+      rc.fillStyle = 'rgba(255,255,255,0.55)';
+      rc.fillRect(0, 0, ring.width, ring.height);
+      ctx.drawImage(ring, imgX - cutSil.margin, imgY - cutSil.margin);
+    }
+
+    // Trim line: where the blade runs, 3 mm outside the artwork
+    ctx.drawImage(trimLine(cutSil), imgX - cutSil.margin, imgY - cutSil.margin);
+
+    // Dimension callouts based on outer cut bounding box
+    const outerL = imgX - cutSil.margin + 4;
+    const outerR = imgX + imgW + cutSil.margin - 4;
+    const outerT = imgY - cutSil.margin + 4;
+    const outerB = imgY + imgH + cutSil.margin - 4;
+
+    // Width (below)
+    dimLine(ctx, outerL, outerB + 24 * u, outerR, outerB + 24 * u, toCm(state.width) + ' CM');
+    // Height (right)
+    dimLine(ctx, outerR + 28 * u, outerT, outerR + 28 * u, outerB, toCm(state.height) + ' CM');
+
+    // Finish badge top-right — base · lamination
+    ctx.save();
+    const baseDef = CONFIG.bases.find(b => b.key === state.baseKey);
+    const lamDef  = CONFIG.laminations.find(l => l.key === state.lamKey);
+    const badge = (baseDef ? baseDef.head : '')
+                + (lamDef && lamDef.key !== 'none' ? ' · ' + lamDef.head : '');
+    ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif';
+    const mm = ctx.measureText(badge);
+    const bx = Math.max(6 * u, outerR - mm.width - 4 * u);
+    const by = Math.max(4, outerT - 22 * u);
+    ctx.fillStyle = '#E8F338';
+    ctx.fillRect(bx - 4 * u, by, mm.width + 8 * u, 16 * u);
+    ctx.fillStyle = '#16233D';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badge, bx, by + 8.5 * u);
+    ctx.restore();
+  }
+
+  // ---------- File handling ----------
+  /* PDF, AI and EPS can’t be drawn here, but they carry their page size: price that shape, not the last one */
+  async function pageShape(file) {
+    const t = new TextDecoder('latin1').decode(await file.arrayBuffer());
+    const m = /\/MediaBox\s*\[([^\]]+)\]/.exec(t) || /%%BoundingBox:([^\r\n]+)/.exec(t);
+    const b = m ? m[1].trim().split(/\s+/).map(Number) : [];
+    const w = b[2] - b[0], h = b[3] - b[1];
+    return w > 0 && h > 0 ? (/\/Rotate\s+(90|270)\b/.test(t) ? h / w : w / h) : 0;
+  }
+  /* no shape in the file: the customer types the height, so the price is never a guess */
+  function askHeight(ask) {
+    heightIn.hidden = !ask; heightOut.hidden = ask;
+    if (ask) heightIn.value = toCm(state.height);
+  }
+  heightIn.addEventListener('change', () => {
+    const h = parseFloat(heightIn.value) * 10;
+    if (h > 0) { state.aspect = state.fileAspect = state.width / h; applyWidth(state.width); heightIn.value = toCm(state.height); refreshPricing(); }
+  });
+  async function processFile(file, was) {   /* was = the design it was sold with, when it comes back from the cart */
+    if (!file) return;
+    const still = state.file ? ' We still have ' + state.imageName + '.' : '';
+    if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(file.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(file.type) || !file.size) {
+      showFlash((file.size ? 'We can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'That file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showFlash('That file is over 20 MB, so it wasn’t added. Save a smaller copy and upload that.' + still, 'error');
+      return;
+    }
+    state.file = file;
+    state.imageName = file.name;
+    state.whole = state.cutout = null; state.keepBg = state.busy = state.blank = false;
+    shapeNote.hidden = true; $('#se-bg-note').hidden = true; askHeight(false);
+    try {
+      showWork('READING IMAGE', file.name, 30);
+      const dataUrl = await readAsDataURL(file);
+      const origImg = await loadImage(dataUrl);
+
+      const hasAlpha = hasTransparency(origImg);
+
+      // For transparent images we crop to the visible bounding box so the
+      // displayed sticker matches the artwork tightly (no acres of dead alpha).
+      // For opaque images we keep the full rectangle — the cut follows it.
+      let finalImg = origImg;
+      if (hasAlpha) {
+        const cropped = cropToAlphaBBox(origImg);
+        if (cropped) finalImg = cropped.canvas;
+      }
+
+      /* the contour follows the artwork; a photo has no outline to find, so it follows the image edge.
+         A plain white background comes off; a coloured one is part of the design until they say otherwise. */
+      state.imageName = file.name;
+      state.hasAlpha  = hasAlpha;
+      state.whole     = finalImg;
+      state.cutout    = hasAlpha ? null : VEFiles.cutout(origImg);
+      state.busy      = !hasAlpha && !state.cutout;
+      state.keepBg    = !!state.cutout && (was ? !!was.keepBg : !state.cutout.white);
+
+      fileName.classList.remove('is-empty');
+      fileName.innerHTML = '<span class="tag"></span>' + file.name;
+      shapeUp();
+      // Re-derive H from the new image's aspect using the width they asked for.
+      applyWidth(state.want, { again: 1 });
+
+      cartBtn.disabled = false;
+      hideWork();
+      refreshPricing();
+      draw();
+    } catch (e) {
+      console.error(e);
+      /* no preview for this one, but the file itself still goes with the order */
+      state.image = state.whole = state.cutout = null;
+      fileName.classList.remove('is-empty');
+      fileName.innerHTML = '<span class="tag">NO PREVIEW</span>' + file.name;
+      cartBtn.disabled = false;
+      const shape = await pageShape(file);
+      state.fileAspect = shape || (was && was.fileAspect) || 1;
+      shapeUp();
+      applyWidth(state.want, { again: 1 });
+      askHeight(!shape && !state.round);
+      shapeNote.hidden = false;
+      shapeNote.textContent = shape
+        ? 'We can’t show this file here, but it comes to us with your order. The price covers the whole page of the file, white space included. To pay for the artwork alone, upload it as a PNG.'
+        : 'We can’t show this file or read its shape. Type its height below, next to the width, so the price is right.';
+      hideWork();
+      refreshPricing();
+      draw();
+    }
+  }
+
+  fileInput.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) processFile(f);
+  });
+  $('#se-bg-note').addEventListener('click', (e) => {
+    if (!e.target.closest('.se-swap')) return;
+    state.keepBg = !state.keepBg;
+    shapeUp(); applyWidth(state.want, { again: 1 }); refreshPricing(); draw();
+  });
+  const shapeBtns = () => document.querySelectorAll('#se-shape .se-preset').forEach(b => b.classList.toggle('is-active', !!b.dataset.round === !!state.round && !!b.dataset.corners === (!!state.corners && !state.round)));
+  $('#se-shape').addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    state.round = !!b.dataset.round; state.corners = !!b.dataset.corners;
+    shapeBtns(); shapeUp(); askHeight(!!state.file && !state.image && !state.round && /Type its height/.test(shapeNote.textContent));
+    applyWidth(state.want, { again: 1 }); refreshPricing(); draw();
+  });
+  shapeBtns();
+  $('#se-part').addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    state.part = b.dataset.part;
+    shapeUp(); refreshPricing(); draw();
+    $('#se-part .is-active').focus({ preventScroll: true });
+  });
+
+  // ---------- Size (width is the controlling dimension) ----------
+  function clampInt(el, min, max, fallback) {
+    let v = parseInt(el.value, 10);
+    if (isNaN(v)) v = fallback;
+    v = Math.max(min, Math.min(max, v));
+    el.value = v;
+    return v;
+  }
+  const toCm = mm => String(Math.round(mm) / 10);
+  /* The cutter takes 58 cm, so the SHORTER side stops there and the longer side runs on along the roll. */
+  function widestMm() {
+    const ar = state.aspect || 1;
+    return Math.floor(ar >= 1 ? Math.min(CONFIG.maxMm * ar, CONFIG.maxLongMm) : Math.min(CONFIG.maxMm, CONFIG.maxLongMm * ar));
+  }
+  function applyWidth(widthMm, opts) {
+    opts = opts || {};
+    const ar = state.aspect || 1;
+    // every side at least minMm, the longest side at least minLongestMm, the blade sets the top
+    const lo = Math.ceil(Math.max(CONFIG.minMm, CONFIG.minMm * ar, CONFIG.minLongestMm * Math.min(ar, 1)));
+    const hi = Math.max(lo, widestMm());
+    if (!opts.again) state.want = widthMm;   /* what they asked for: another shape or file starts from that, not from where the last one had to stop */
+    const w = Math.max(lo, Math.min(hi, Math.round(widthMm)));
+    const h = Math.round(w / ar);
+    state.width  = w;
+    state.height = h;
+    // Reflect into the controls (skip the source field to avoid caret jumping).
+    if (widthInput) { widthInput.min = lo / 10; widthInput.max = hi / 10; }
+    if (widthInput  && opts.from !== 'input')  widthInput.value  = toCm(w);
+    if (widthSlider) {
+      widthSlider.min = lo; widthSlider.max = hi;
+      if (opts.from !== 'slider') widthSlider.value = w;
+      widthSlider.style.setProperty('--filled', (hi > lo ? ((w - lo) / (hi - lo)) * 100 : 100) + '%');
+    }
+    presetWrap.querySelectorAll('.se-preset').forEach(b => { b.style.display = (Number(b.dataset.size) < lo || Number(b.dataset.size) > hi) ? 'none' : ''; });
+    Array.from(ticks.children).forEach((t, i) => { t.textContent = toCm(lo + (hi - lo) * i / 3); });
+    if (heightOut) heightOut.textContent = toCm(h) + ' CM';
+    syncPresets();
+    sizeNote(opts.from === 'input' ? 0 : widthMm);
+  }
+  /* under 40 dots per cm (100 dpi) a picture prints soft; an SVG never does */
+  function sizeNote(asked) {
+    const n = $('#se-size-note'), soft = state.image && !/\.svg$/i.test(state.imageName || '') && state.dots / (state.width / 10) < 40;
+    const moved = asked && Math.abs(asked - state.width) >= 1;
+    n.hidden = !soft && !moved;
+    n.textContent = (moved ? (asked < state.width ? 'The smallest' : 'The biggest') + ' we can cut this artwork is ' + toCm(state.width) + ' cm wide. ' : '') +
+      (soft ? 'This picture is too small for ' + toCm(state.width) + ' cm and will print blurry. Upload a bigger one, or an SVG or PDF.' : '');
+  }
+  /* typing: a half-typed number must not jump about, so the box is only tidied on leaving it */
+  widthInput.addEventListener('input', () => {
+    const v = parseFloat(widthInput.value) * 10;
+    if (isNaN(v)) return;
+    applyWidth(v, { from: 'input' });
+    refreshPricing(); draw();
+  });
+  widthInput.addEventListener('change', () => {
+    applyWidth((parseFloat(widthInput.value) * 10) || CONFIG.defaultWidthMm);
+    refreshPricing(); draw();
+  });
+  widthSlider.addEventListener('input', () => {
+    applyWidth(Number(widthSlider.value), { from: 'slider' });
+    refreshPricing(); draw();
+  });
+  presetWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    applyWidth(Number(b.dataset.size));
+    refreshPricing(); draw();
+  });
+  function syncPresets() {
+    presetWrap.querySelectorAll('.se-preset').forEach(b => {
+      b.classList.toggle('is-active', Number(b.dataset.size) === state.width);
+    });
+  }
+
+  // ---------- Base + Lamination ----------
+  baseWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-fcard'); if (!b) return;
+    baseWrap.querySelectorAll('.se-fcard').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    state.baseKey = b.dataset.key;
+    refreshPricing(); draw();
+  });
+  lamWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-fcard'); if (!b) return;
+    lamWrap.querySelectorAll('.se-fcard').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    state.lamKey = b.dataset.key;
+    refreshPricing(); draw();
+  });
+
+  // ---------- Air release ----------
+  $('#se-air').addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    state.air = b.dataset.air === 'Yes';
+    $('#se-air').querySelectorAll('.se-preset').forEach(x => x.classList.toggle('is-active', x === b));
+    refreshPricing();
+  });
+
+  // ---------- Quantity ----------
+  /* typing: an empty box is on its way to a number, so it is left alone and only tidied on leaving it */
+  qInput.addEventListener('input', () => {
+    const v = parseInt(qInput.value, 10);
+    if (v >= 1) { state.qty = Math.min(v, 99999); refreshPricing(); }
+  });
+  qInput.addEventListener('change', () => { state.qty = clampInt(qInput, 1, 99999, state.qty); refreshPricing(); });
+  document.querySelectorAll('.se-qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const step = parseInt(btn.dataset.step, 10);
+      qInput.value = Math.max(1, (parseInt(qInput.value, 10) || 1) + step);
+      qInput.dispatchEvent(new Event('input'));
+    });
+  });
+
+  // ---------- Cart ----------
+  cartBtn.addEventListener('click', async () => {
+    if (!state.file || state.blank) { showFlash(state.file ? 'Your artwork is white, so these would arrive blank. Upload a darker version, or one with its background colour.' : 'Upload your artwork first.', 'error'); $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
+    const q = quote();
+    const notes = $('#se-notes').value.trim();
+    const baseDef = CONFIG.bases.find(b => b.key === state.baseKey);
+    const lamDef  = CONFIG.laminations.find(l => l.key === state.lamKey);
+    const props = {
+      'Product': 'Printed stickers',
+      'Shape':            state.round ? 'Round, ' + toCm(state.width) + ' cm across' : state.corners ? 'Rectangle with rounded corners' : '',
+      'Width (cm)':       toCm(state.width),
+      'Height (cm)':      toCm(state.height),
+      'Vinyl base':       baseDef ? baseDef.cartName : state.baseKey,
+      'Lamination':       lamDef  ? lamDef.cartName  : state.lamKey,
+      'Unit price':       fmt(q.each),
+      'Price':            fmt(q.total),
+      'Artwork filename': state.imageName || 'untitled',
+      'Cut type':         'Contour cut · ' + (state.round ? 'circle, ' + (state.busy ? 'filled with the picture' + ($('#se-part').hidden ? '' : ', ' + state.part.toLowerCase() + ' of it kept') : state.keepBg ? 'background colour printed to the edge' : 'white behind the artwork') : state.corners ? 'rectangle, corners rounded to ' + Math.round((Math.min(state.width, state.height) - 2 * CONFIG.borderMm) * .09 + CONFIG.borderMm) + ' mm, ' + (!state.image ? '3 mm outside the page of the file' : state.busy || state.keepBg ? '3 mm outside the whole picture' : 'plain vinyl round the artwork') : '3 mm outside the ' + (state.busy || state.keepBg ? 'whole picture' : 'artwork')),
+      '_preview_at':      new Date().toISOString()
+    };
+    if (state.air) props['Air release vinyl'] = 'Yes';
+    if (notes) props['Notes'] = notes;
+    const files = state.file ? [{ label: 'Artwork', file: state.file, name: state.imageName }] : [];
+    if (!q.variant) {
+      showFlash('That one needs pricing by hand — taking you to the quote form with your file.', 'success');
+      VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom stickers', 'Quantity: ' + q.qty].concat(VEFiles.lines(props)), files: files });
+      return;
+    }
+    cartBtn.classList.add('is-busy');
+    cartBtn.disabled = true;
+    props._design = VEFiles.hold('sticker', Object.assign(Object.fromEntries(KEEP.concat('aspect', 'fileAspect', 'keepBg').map(k => [k, state[k]])), { notes }), state.file, () => VEPics.shrink(canvas, canvas.width, canvas.height));
+
+    try {
+      const body = VEFiles.form(q.variant, props, files.concat(VEFiles.shot(canvas)));
+      body.set('quantity', q.qty);
+      const r = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: body
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.description || 'Cart error');
+      }
+      VEFiles.added({ what: q.qty + (q.qty > 1 ? ' stickers, ' : ' sticker, ') + toCm(state.width) + ' × ' + toCm(state.height) + ' cm, ' + fmt(q.total), more: 'Add another design', again: nextDesign });
+    } catch (e) {
+      showFlash(VEFiles.sorry(e), 'error');
+    }
+    cartBtn.classList.remove('is-busy');
+    cartBtn.disabled = false;
+  });
+  /* another design: same size, vinyl, laminate and quantity, new artwork */
+  function nextDesign() {
+    state.file = state.image = state.imageName = state.whole = state.cutout = null;
+    state.busy = state.blank = false;
+    fileInput.value = ''; $('#se-bg-note').hidden = $('#se-cut-note').hidden = true;
+    fileName.className = 'se-filename is-empty';
+    fileName.textContent = 'Size, vinyl and quantity kept. Upload the next design.';
+    ovStart.classList.remove('is-hidden');
+    draw();
+    $('.se-upload-btn').scrollIntoView({ block: 'center' });
+  }
+
+  // ---------- Init ----------
+  if (last.aspect) state.aspect = last.aspect;   /* the price is right before their file is back */
+  applyWidth(state.width);
+  refreshPricing();
+  draw();
+  /* after Back the browser still holds the file: put it back on the page */
+  window.addEventListener('pageshow', () => { if (!state.file && fileInput.files[0]) processFile(fileInput.files[0]); });
+  VEFiles.reopen(f => { if (!state.file) processFile(f, last); });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 120);
+  });
+})();
+</script>
+
+{%- comment -%} Server-rendered copy, FAQ and schema for search engines {%- endcomment -%}
+{%- assign key = 'sticker' -%}{%- include 've-seo-block' -%}

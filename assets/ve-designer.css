@@ -1,0 +1,244 @@
+/* ============================================================
+   VECTOR EDGE - UNIFIED DESIGNER SHELL
+   One layout for every online designer: header / to-scale stage /
+   numbered steps / price bar / limit notice.
+   Colour jobs: yellow = the customer's choice, cobalt = add to cart.
+   Sizes are px on purpose: the theme sets 1rem = 10px.
+   ============================================================ */
+.ved {
+  --ved-ink: var(--ve-ink, #0E1826);
+  --ved-panel: var(--ve-navy, #1A2740);
+  --ved-field: var(--ve-navy-2, #22375C);
+  --ved-stage: #0A121D;
+  --ved-text: #EAF0FB;
+  --ved-muted: rgba(234, 240, 251, .68);
+  --ved-line: rgba(234, 240, 251, .16);
+  --ved-yellow: var(--ve-yellow, #E8F338);
+  --ved-go: var(--ve-blue, #2A6BFF);
+  --ved-danger: #FF7A6B;
+  --ved-display: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+  --ved-body: "Archivo Narrow", "Inter", system-ui, sans-serif;
+  --ved-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color: var(--ved-text);
+  font-family: var(--ved-body);
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+}
+.ved *, .ved *::before, .ved *::after { box-sizing: border-box; }
+.ved [hidden] { display: none !important; }
+.ved a { color: var(--ved-text); text-underline-offset: 3px; }
+.ved :focus-visible { outline: 2px solid var(--ved-yellow); outline-offset: 2px; }
+.ved-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ved-muted); }
+.ved-mono { font-family: var(--ved-mono); font-size: 12px; letter-spacing: .04em; }
+.ved-sub { font-size: 13px; line-height: 1.4; color: var(--ved-muted); }
+
+/* ---------- shell ---------- */
+.ved-back { display: inline-flex; gap: 6px; font-size: 14px; color: var(--ved-muted); margin-bottom: 14px; }
+.ved-shell { background: var(--ved-panel); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.ved-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; padding: 22px 24px 18px; border-bottom: 1px solid var(--ved-line); }
+.ved-head .ved-name { font: italic 900 38px/1 var(--ved-display); color: var(--ved-text); -webkit-text-fill-color: var(--ved-text); margin: 4px 0 0; letter-spacing: -.01em; }
+.ved-facts { color: var(--ved-muted); font-size: 15px; max-width: 520px; }
+.ved-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.ved-stagecol { padding: 24px; display: flex; flex-direction: column; gap: 12px; border-right: 1px solid var(--ved-line); }
+.ved-stagewrap { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ved-stage { background: var(--ved-stage); border: 1px solid var(--ved-line); aspect-ratio: 3 / 2; max-width: 100%; }
+.ved-stage svg { display: block; width: 100%; height: 100%; }
+.ved-stagefoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; color: var(--ved-muted); }
+.ved-stagefoot b { color: var(--ved-text); font-weight: 500; }
+.ved-rail { display: flex; flex-direction: column; min-width: 0; }
+
+.ved-step { padding: 16px 24px 18px; border-bottom: 1px solid var(--ved-line); display: flex; flex-direction: column; gap: 10px; }
+.ved-label { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ved-muted); }
+.ved-label b { color: var(--ved-yellow); font-weight: 700; }
+.ved-label .ved-opt { letter-spacing: .06em; text-transform: none; font-weight: 400; }
+
+/* ---------- controls ---------- */
+.ved-field, .ved-area, .ved-select {
+  width: 100%; background: var(--ved-field); color: var(--ved-text); border: 1.5px solid var(--ved-line);
+  border-radius: 0; padding: 11px 12px; font: 500 17px/1.3 var(--ved-body); box-shadow: none; min-height: 0; margin: 0;
+}
+.ved-field::placeholder, .ved-area::placeholder { color: rgba(234, 240, 251, .6); }
+.ved-field:focus, .ved-area:focus, .ved-select:focus { outline: none; border-color: var(--ved-yellow); box-shadow: 0 0 0 2px var(--ved-yellow); }
+.ved-area { min-height: 110px; resize: vertical; font-family: var(--ved-mono); font-size: 14px; }
+.ved-select option { color: #0E1826; background: #fff; }
+.ved-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; align-items: center; }
+.ved-dayrow { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+.ved-shut { grid-column: 2 / -1; padding: 10px 8px; color: var(--ved-muted); font-size: 15px; }
+.ved-dayrow .ved-field { padding: 8px 8px; font-size: 15px; color-scheme: dark; }
+/* a zoomed page or a very small phone: the day on its own row, so the times are never cut off */
+@media (max-width: 355px), (min-width: 560px) and (max-width: 810px) and (orientation: landscape) {
+  .ved-dayrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ved-day, .ved-shut { grid-column: 1 / -1; }
+}
+.ved-count { align-self: flex-end; }
+
+.ved-dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.ved-dim { display: flex; align-items: baseline; gap: 8px; background: var(--ved-field); border: 1.5px solid var(--ved-line); padding: 6px 12px; margin: 0; }
+.ved-dim:focus-within { border-color: var(--ved-yellow); }
+.ved-dim input { width: 100%; min-width: 0; background: transparent; border: 0; color: var(--ved-yellow); font: italic 900 34px/1.1 var(--ved-display); padding: 0; box-shadow: none; -moz-appearance: textfield; }
+.ved-dim input::-webkit-outer-spin-button, .ved-dim input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ved-dim input:focus { outline: none; box-shadow: none; }
+.ved-dim span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ved-muted); white-space: nowrap; }
+
+.ved-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.ved-card { text-align: left; background: transparent; border: 1.5px solid var(--ved-line); color: var(--ved-text); padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; border-radius: 0; font-family: var(--ved-body); }
+.ved-card:hover { border-color: var(--ved-text); }
+.ved-card .h { font: 700 19px/1.05 var(--ved-display); text-transform: uppercase; letter-spacing: .02em; }
+.ved-card .s { font: 400 13px/1.3 var(--ved-body); color: var(--ved-muted); }
+.ved-card .x { font: 700 14px/1.3 var(--ved-body); color: var(--ved-yellow); margin-top: 2px; }
+.ved-card svg { width: 100%; height: 56px; display: block; margin-bottom: 4px; }
+.ved-card[aria-pressed="true"] { background: var(--ved-yellow); border-color: var(--ved-yellow); color: #0E1826; }
+.ved-card[aria-pressed="true"] .s, .ved-card[aria-pressed="true"] .x { color: rgba(14, 24, 38, .75); }
+.ved-card[disabled] { opacity: .38; cursor: not-allowed; }
+.ved-picker { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.ved-picker .ved-card { align-items: center; text-align: center; padding: 8px 6px; }
+.ved-picker .ved-card .h { font-size: 14px; letter-spacing: .04em; }
+
+.ved-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ved-chip { font: 600 14px/1.2 var(--ved-body); padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--ved-line); background: transparent; color: var(--ved-text); cursor: pointer; }
+.ved-chip:hover { border-color: var(--ved-text); }
+.ved-chip[aria-pressed="true"] { background: var(--ved-yellow); border-color: var(--ved-yellow); color: #0E1826; }
+.ved-fonts .ved-chip { font-size: 17px; font-weight: 400; padding: 6px 14px; }
+/* what this choice would add to the order, next to its name */
+.ved .ved-chip small { font: 700 13px/1 var(--ved-body); letter-spacing: 0; color: var(--ved-yellow); margin-left: 4px; white-space: nowrap; }
+.ved .ved-chip[aria-pressed="true"] small { color: #0E1826; }
+.ved .ved-same { align-self: flex-start; }
+/* a button that reads as a link, inside a sentence */
+.ved .ved-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ved .ved-stuck a { white-space: nowrap; font-weight: 700; }
+.ved .ved-all { margin-top: 8px; }
+.ved .ved-all summary { padding: 12px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.ved .ved-all p { margin: 8px 0 0; max-height: 240px; overflow: auto; }
+
+.ved-swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ved-sw { width: 28px; height: 28px; border-radius: 0; border: 1.5px solid var(--ved-line); cursor: pointer; padding: 0; position: relative; }
+.ved-sw-custom { background: conic-gradient(#f33, #fd3, #3d5, #3cf, #36f, #c3f, #f33); overflow: hidden; }
+.ved-sw-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.ved-sw[aria-pressed="true"] { outline: 2px solid var(--ved-yellow); outline-offset: 2px; }
+/* where the keyboard is: white, so it is never taken for the chosen one (yellow) */
+.ved .ved-sw:focus-visible { outline: 3px solid #F5F7FA; outline-offset: 3px; }
+/* out of the flow: when it went away, everything below jumped up and the press landed beside the button */
+.ved-swatches, .ved-fonts { position: relative; }
+.ved-swatches:has(button:focus-visible)::after, .ved-fonts:has(button:focus-visible)::after { content: "Arrow keys move along, Enter picks"; position: absolute; right: 0; bottom: 100%; padding: 0 0 10px; font: 400 14px/1.4 var(--ved-body); color: var(--ved-text); pointer-events: none; }
+.ved-sw[data-prem]::after { content: ""; position: absolute; right: 0; top: 0; border: 5px solid transparent; border-top-color: var(--ved-yellow); border-right-color: var(--ved-yellow); }
+
+.ved-upload { border: 1.5px dashed var(--ved-yellow); padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; color: var(--ved-yellow); font: italic 700 19px/1.1 var(--ved-display); text-transform: uppercase; letter-spacing: .02em; cursor: pointer; margin: 0; }
+.ved-upload small { font: 400 12px var(--ved-mono); color: var(--ved-muted); font-style: normal; text-transform: none; }
+.ved-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ved-upload:focus-within { outline: 2px solid var(--ved-yellow); outline-offset: 2px; }
+.ved-file { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.ved-file button { background: none; border: 0; color: var(--ved-muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+
+.ved-qty { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.ved-qty > button { width: 44px; border: 1.5px solid var(--ved-line); background: transparent; color: var(--ved-text); font: 700 22px var(--ved-display); cursor: pointer; border-radius: 0; }
+.ved-qty > button:hover { border-color: var(--ved-text); }
+.ved-qty input { width: 90px; text-align: center; }
+.ved-tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; font-size: 13px; line-height: 1.4; color: var(--ved-muted); }
+.ved-tiers > span, .ved-tier.is-tip { grid-column: 1 / -1; }
+.ved-tier { min-height: 50px; padding: 6px 10px; text-align: left; border: 1.5px solid var(--ved-line); border-radius: 0; background: transparent; color: var(--ved-text); font: 400 13px/1.3 var(--ved-body); cursor: pointer; }
+.ved-tier b { display: block; font: 700 17px/1.15 var(--ved-display); }
+.ved-tier:hover { border-color: var(--ved-text); }
+.ved-tier.is-tip { border-color: var(--ved-yellow); }
+.ved-tier[aria-pressed="true"] { background: var(--ved-yellow); border-color: var(--ved-yellow); color: #0E1826; }
+.ved-tiers:empty { display: none; }
+
+.ved-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; cursor: pointer; margin: 0; }
+.ved-check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: #E8F338; flex: none; }
+
+.ved-note { border-left: 3px solid var(--ved-yellow); background: rgba(232, 243, 56, .10); padding: 10px 12px; font-size: 14px; line-height: 1.45; color: var(--ved-text); }
+.ved-note a { font-weight: 700; }
+.ved-note.is-error { border-left-color: var(--ved-danger); background: rgba(255, 122, 107, .12); }
+.ved-note.is-info { border-left-color: var(--ved-line); background: rgba(234, 240, 251, .06); color: var(--ved-muted); }
+
+/* ---------- price bar ---------- */
+.ved-pricebar { margin-top: auto; padding: 18px 24px 22px; display: flex; flex-direction: column; gap: 12px; background: rgba(10, 18, 29, .45); }
+.ved-msgs { display: flex; flex-direction: column; gap: 8px; }
+.ved-pricerow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ved-total { font: italic 900 44px/1 var(--ved-display); color: var(--ved-text); font-variant-numeric: tabular-nums; }
+.ved-unit { font-size: 14px; color: var(--ved-muted); text-align: right; }
+.ved-btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; border-radius: 999px; border: 0; background: var(--ved-go); color: #fff; font: 700 17px/1.2 var(--ved-body); letter-spacing: .02em; padding: 15px 24px; cursor: pointer; text-decoration: none; transition: transform .2s ease-out, box-shadow .2s ease-out; }
+.ved-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(10, 18, 38, .4); }
+.ved-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.ved-btn[aria-disabled="true"] { opacity: .6; }   /* something is still missing: pressing it says what */
+.ved-btn.is-quote { background: transparent; border: 1.5px solid var(--ved-text); }
+.ved-fitted { font-size: 14px; color: var(--ved-muted); }
+
+/* under the pay bar: one more design with the same settings */
+.ved-pricebar { padding-bottom: 12px; }
+.ved-next { display: flex; flex-direction: column; gap: 8px; padding: 0 24px 22px; background: #16233D; }
+.ved-next .ved-sub, .ved-note .ved-sub { text-align: center; }
+.ved-next .ved-fitted { margin-top: 6px; }
+.ved-hello { margin: 16px 24px 0; }
+
+/* ---------- hub ---------- */
+.ved-hubhead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.ved-hubhead h1 { font: italic 900 56px/.95 var(--ved-display); margin: 0; color: var(--ved-text); -webkit-text-fill-color: var(--ved-text); }
+.ved-hubhead h1 em { background: var(--ved-yellow); color: #0E1826; -webkit-text-fill-color: #0E1826; padding: 0 .12em; font-style: italic; }
+.ved-hubhead p { margin: 0; color: var(--ved-muted); max-width: 60ch; font-size: 18px; }
+.ved-group { margin: 26px 0 10px; scroll-margin-top: 90px; }
+.ved a.ved-chip { text-decoration: none; }
+.ved-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ved-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--ved-panel); border: 1.5px solid transparent; text-decoration: none; }
+.ved-tile:hover { border-color: var(--ved-yellow); }
+.ved-tile .h { font: italic 900 24px/1.05 var(--ved-display); color: var(--ved-text); }
+.ved-tile .s { font-size: 14px; color: var(--ved-muted); }
+.ved-tile-img { display: block; width: calc(100% + 32px); max-width: none; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin: -16px -16px 10px; background: #16233D; }
+
+@media (max-width: 860px) {
+  .ved { padding: 16px 16px 48px; }
+  .ved-grid { grid-template-columns: minmax(0, 1fr); }
+  .ved-stagecol { border-right: 0; border-bottom: 1px solid var(--ved-line); padding: 16px; position: sticky; top: 0; z-index: 3; background: var(--ved-panel); }
+  .ved-stagewrap { position: static; }
+  .ved-stage { aspect-ratio: 2 / 1; }
+  .ved-step, .ved-head { padding-left: 16px; padding-right: 16px; }
+  .ved-head .ved-name { font-size: 32px; }
+  .ved-pricebar { position: sticky; bottom: 0; z-index: 4; background: #0A121D; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--ved-line); gap: 8px; }
+  .ved-pricebar .ved-fitted { display: none; }
+  .ved-total { font-size: 34px; }
+  .ved-hubhead h1 { font-size: 42px; }
+}
+@media (max-width: 560px) {
+  .ved-hub { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ved-tile { padding: 10px 10px 12px; }
+  .ved-tile-img { width: calc(100% + 20px); margin: -10px -10px 8px; }
+  .ved-tile .h { font-size: 18px; }
+  .ved-tile .s { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .ved-btn { transition: none; } .ved-btn:hover { transform: none; } }
+
+/* ---------- before the script has drawn the designer (sections/ve-designer.liquid) ---------- */
+.ved-wait { min-height: 100vh; }   /* the text further down stays out of sight, so nothing jumps when the designer comes */
+.ved-wait .ved-stage { display: grid; place-items: center; }
+.ved-wait .ved-stage p { margin: 0; padding: 16px; text-align: center; font-size: 17px; line-height: 1.4; color: var(--ved-text); }
+.ved-wait .ved-stage span { display: block; margin-top: 8px; visibility: hidden; animation: ved-late 0s 12s forwards; }
+.ved-wait .ved-stage a { color: inherit; }
+@keyframes ved-late { to { visibility: visible; } }
+
+/* ---------- photo scenes (the "in place" preview) ---------- */
+.ved-stage { position: relative; overflow: hidden; }
+.ved-scene { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ved-scene img { display: block; width: 100%; height: 100%; max-width: none; }
+.ved-scene .ved-scene-over, .ved-scene-tint { position: absolute; pointer-events: none; }
+.ved-scene-tint { inset: 0; mix-blend-mode: multiply; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.ved-scene-art { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ved-stage .ved-scene-art svg { width: 100%; height: 100%; overflow: visible; }
+.ved-views { display: flex; flex-wrap: wrap; gap: 8px; }
+.ved-views[hidden] { display: none; }
+.ved-scene div.ved-scene-tint { display: block; }   /* the theme hides div:empty (0,1,1), so this has to outrank it */
+
+/* the price with UK delivery, under the total */
+.ved .ved-post { font-size: 14px; line-height: 1.35; text-align: right; color: #EAF0FB; }
+
+/* All designers: jump links in one row, the six most used on top, a price on every tile */
+.ved-jump { margin: 0 0 8px; }
+.ved .ved-jump .ved-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; }
+h2.ved-group { font-family: var(--ved-body); }
+.ved-hub.is-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ved-tile .p { font: 700 15px/1.2 var(--ved-body); color: var(--ved-yellow); }
+@media (min-width: 1100px) { .ved-hub.is-top { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 749px) { .ved-jump { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding: 0 16px 6px 0; } .ved .ved-jump .ved-chip { flex: none; } }
+@media (max-width: 560px) { .ved-hub.is-top { grid-template-columns: 1fr 1fr; } .ved-hello { margin: 12px 16px 0; } }

@@ -1,0 +1,1999 @@
+{%- comment -%}
+============================================================
+  WORKWEAR / APPAREL CUSTOMISER — CUSTOMER PREVIEW
+  File: templates/page.workwear-editor.liquid
+============================================================
+
+  SETUP
+  -----
+  1. Upload this file to your theme: templates/page.workwear-editor.liquid
+  2. Create a Shopify product (e.g. "Custom Workwear — Quote") with one
+     variant at £1.00 (cart anchor — reconcile via draft order).
+  3. Note the product handle and set PRODUCT_HANDLE below.
+  4. Edit prices / garments / decorations in CONFIG_JSON.
+
+  RULE (agreed 2026-09-17): every garment is printed the same way in the
+  workshop, and the method is NEVER named to the customer - not on the
+  page, not in the preview, not on the order. It is just "printed".
+  There is therefore one entry in "decorations" and no method step.
+
+  CUSTOMER INPUT
+  --------------
+  Pick a garment, garment colour, one or more
+  placement zones (left chest, centre back, sleeves), upload an
+  optional logo, then specify size breakdown — units per size.
+
+  FRONT / BACK VIEW
+  -----------------
+  mockup.url (or urlByCode per colour) = the front image, mockup.back.url
+  (or urlByCode) = the back image, same size and framing as the front.
+  Back is empty for now, so the back is the front SVG with mockup.back.drop
+  taken out and mockup.back.add put in. Fill in back.url and those are
+  ignored. A PNG has no colour tokens, so use urlByCode: one file per colour.
+  mockup.zones are fractions of the image, written as the image reads:
+  a "left_chest" zone is the left of the picture. The draw swaps left and
+  right on the front view, where the wearer's left is the picture's right.
+
+  PRICE - FIRST PASS, review it
+  -----------------------------
+  minPricePerOrder is what one garment costs at least: the set-up rides on
+  the first piece, so every extra garment adds to the total.
+{%- endcomment -%}
+
+{%- assign PRODUCT_HANDLE = 'custom-workwear-quote' -%}
+{%- assign sticker_product = all_products[PRODUCT_HANDLE] -%}
+{%- assign sticker_variant_id = sticker_product.variants.first.id -%}
+
+{%- capture CONFIG_JSON -%}
+{
+  "variantId": {{ sticker_variant_id | default: 0 | json }},
+  "currency": "£",
+  "minPricePerOrder": 35.00,
+  "tiers": [
+    { "min": 1,   "mult": 1.00, "label": "1–4"    },
+    { "min": 5,   "mult": 0.92, "label": "5–9"    },
+    { "min": 10,  "mult": 0.82, "label": "10–24"  },
+    { "min": 25,  "mult": 0.72, "label": "25–49"  },
+    { "min": 50,  "mult": 0.62, "label": "50–99"  },
+    { "min": 100, "mult": 0.55, "label": "100+"   }
+  ],
+  "garments": [
+    {
+      "key": "hoodie",      "head": "HOODIE",      "sub": "Pullover, heavy 280 gsm",
+      "base": 22.00, "shape": "hoodie",
+      "mockup": {
+        "url": "{{ 'mockup-hoodie.svg' | asset_url }}",
+        "tintable": true,
+        "back": { "url": null, "urlByCode": null, "drop": ["M322 615","M322 618","M348 208 C 352","M348 208 C 358","M400 262","M450 262","cx=\"399\"","cx=\"451\""], "add": "<path fill='__BODY_M__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M312 206 C 300 262 360 322 425 326 C 490 322 550 262 538 206 C 500 196 350 196 312 206 Z'/><path fill='none' stroke='#000000' stroke-opacity='0.14' stroke-width='2.5' d='M425 200 L 425 324'/>" },
+        "zones": {
+          "left_chest":   { "x": 0.31,  "y": 0.33, "w": 0.13,  "h": 0.09 },
+          "right_chest":  { "x": 0.56,  "y": 0.33, "w": 0.13,  "h": 0.09 },
+          "large_front":  { "x": 0.33,  "y": 0.36, "w": 0.34,  "h": 0.22 },
+          "centre_back":  { "x": 0.33,  "y": 0.33, "w": 0.34,  "h": 0.28 },
+          "upper_back":   { "x": 0.32,  "y": 0.30, "w": 0.36,  "h": 0.05 },
+          "left_sleeve":  { "x": 0.095, "y": 0.44, "w": 0.085, "h": 0.085 },
+          "right_sleeve": { "x": 0.82,  "y": 0.44, "w": 0.085, "h": 0.085 }
+        }
+      },
+      "colours": [
+        { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
+        { "code": "NVY", "name": "Navy",         "hex": "#1F2A44" },
+        { "code": "GRY", "name": "Grey marl",    "hex": "#8A8E92" },
+        { "code": "CHA", "name": "Charcoal",     "hex": "#383C40" },
+        { "code": "WHT", "name": "White",        "hex": "#FFFFFF" },
+        { "code": "BTL", "name": "Bottle green", "hex": "#1F3D2E" },
+        { "code": "BUR", "name": "Burgundy",     "hex": "#5C1A28" },
+        { "code": "RED", "name": "Red",          "hex": "#B91D29" },
+        { "code": "RYL", "name": "Royal blue",   "hex": "#1F4FA8" }
+      ]
+    },
+    {
+      "key": "hoodie_zip",  "head": "HOODIE ZIP",  "sub": "Full zip, heavy 280 gsm",
+      "base": 26.00, "shape": "hoodie_zip",
+      "mockup": {
+        "url": "{{ 'mockup-hoodie-zip.svg' | asset_url }}",
+        "tintable": true,
+        "back": { "url": null, "urlByCode": null, "drop": ["M322 615","M528 615","M322 618","x=\"419\"","M425 274","M348 208 C 352","M348 208 C 358","M394 262","M456 262","cx=\"393\"","cx=\"457\""], "add": "<path fill='__BODY_M__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M312 206 C 300 262 360 322 425 326 C 490 322 550 262 538 206 C 500 196 350 196 312 206 Z'/><path fill='none' stroke='#000000' stroke-opacity='0.14' stroke-width='2.5' d='M425 200 L 425 324'/>" },
+        "zones": {
+          "left_chest":   { "x": 0.285, "y": 0.33, "w": 0.125, "h": 0.09 },
+          "right_chest":  { "x": 0.59,  "y": 0.33, "w": 0.125, "h": 0.09 },
+          "centre_back":  { "x": 0.33,  "y": 0.33, "w": 0.34,  "h": 0.28 },
+          "upper_back":   { "x": 0.32,  "y": 0.30, "w": 0.36,  "h": 0.05 },
+          "left_sleeve":  { "x": 0.095, "y": 0.44, "w": 0.085, "h": 0.085 },
+          "right_sleeve": { "x": 0.82,  "y": 0.44, "w": 0.085, "h": 0.085 }
+        }
+      },
+      "colours": [
+        { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
+        { "code": "NVY", "name": "Navy",         "hex": "#1F2A44" },
+        { "code": "GRY", "name": "Grey marl",    "hex": "#8A8E92" },
+        { "code": "CHA", "name": "Charcoal",     "hex": "#383C40" },
+        { "code": "RED", "name": "Red",          "hex": "#B91D29" }
+      ]
+    },
+    {
+      "key": "tshirt",      "head": "T-SHIRT",     "sub": "Short sleeve cotton, 180 gsm",
+      "base": 9.50, "shape": "tshirt",
+      "mockup": {
+        "url": "{{ 'mockup-tshirt.svg' | asset_url }}",
+        "tintable": true,
+        "back": { "url": null, "urlByCode": null, "drop": ["M338 132 C 345","M356 125"], "add": "<path fill='__BODY_L__' d='M336 130 C 345 180 382 203 425 203 C 468 203 505 180 514 130 Z'/><path fill='__BODY_M__' stroke='__LINE__' stroke-width='2.5' stroke-linejoin='round' d='M338 132 C 380 120 470 120 512 132 C 490 152 360 152 338 132 Z'/>" },
+        "zones": {
+          "left_chest":   { "x": 0.29,  "y": 0.30,  "w": 0.145, "h": 0.10 },
+          "right_chest":  { "x": 0.565, "y": 0.30,  "w": 0.145, "h": 0.10 },
+          "large_front":  { "x": 0.31,  "y": 0.27,  "w": 0.38,  "h": 0.34 },
+          "centre_back":  { "x": 0.31,  "y": 0.33,  "w": 0.38,  "h": 0.34 },
+          "upper_back":   { "x": 0.30,  "y": 0.245, "w": 0.40,  "h": 0.065 },
+          "left_sleeve":  { "x": 0.10,  "y": 0.24,  "w": 0.12,  "h": 0.09 },
+          "right_sleeve": { "x": 0.78,  "y": 0.24,  "w": 0.12,  "h": 0.09 }
+        }
+      },
+      "colours": [
+        { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
+        { "code": "WHT", "name": "White",        "hex": "#FFFFFF" },
+        { "code": "NVY", "name": "Navy",         "hex": "#1F2A44" },
+        { "code": "GRY", "name": "Grey",         "hex": "#8A8E92" },
+        { "code": "RED", "name": "Red",          "hex": "#B91D29" },
+        { "code": "BTL", "name": "Bottle green", "hex": "#1F3D2E" },
+        { "code": "RYL", "name": "Royal blue",   "hex": "#1F4FA8" },
+        { "code": "YEL", "name": "Yellow",       "hex": "#FFD500" },
+        { "code": "BUR", "name": "Burgundy",     "hex": "#5C1A28" }
+      ]
+    },
+    {
+      "key": "polo",        "head": "POLO",        "sub": "Pique cotton, 200 gsm",
+      "base": 14.00, "shape": "polo",
+      "mockup": {
+        "url": "{{ 'mockup-polo.svg' | asset_url }}",
+        "tintable": true,
+        "back": { "url": null, "urlByCode": null, "drop": ["M402 196","M425 200 L","cx=\"436\"","M322 176","M340 128","M348 136"], "add": "<path fill='__BODY_L__' d='M335 128 C 355 160 380 184 399 198 L 399 340 L 451 340 L 451 198 C 470 184 495 160 515 128 Z'/><path fill='__BODY_L__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M332 134 C 372 114 478 114 518 134 L 508 166 C 470 154 380 154 342 166 Z'/>" },
+        "zones": {
+          "left_chest":   { "x": 0.29,  "y": 0.34, "w": 0.13, "h": 0.095 },
+          "right_chest":  { "x": 0.575, "y": 0.34, "w": 0.13, "h": 0.095 },
+          "centre_back":  { "x": 0.31,  "y": 0.36, "w": 0.38, "h": 0.32 },
+          "upper_back":   { "x": 0.30,  "y": 0.26, "w": 0.40, "h": 0.06 },
+          "left_sleeve":  { "x": 0.10,  "y": 0.24, "w": 0.12, "h": 0.09 },
+          "right_sleeve": { "x": 0.78,  "y": 0.24, "w": 0.12, "h": 0.09 }
+        }
+      },
+      "colours": [
+        { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
+        { "code": "WHT", "name": "White",        "hex": "#FFFFFF" },
+        { "code": "NVY", "name": "Navy",         "hex": "#1F2A44" },
+        { "code": "GRY", "name": "Grey",         "hex": "#8A8E92" },
+        { "code": "RED", "name": "Red",          "hex": "#B91D29" },
+        { "code": "RYL", "name": "Royal blue",   "hex": "#1F4FA8" }
+      ]
+    },
+    {
+      "key": "hivis_vest",  "head": "HI-VIS VEST", "sub": "Class 2, EN ISO 20471",
+      "base": 12.00, "shape": "hivis_vest",
+      "mockup": {
+        "url": null,
+        "urlByCode": {
+          "HVY": "{{ 'mockup-hivis-vest-yellow.svg' | asset_url }}",
+          "HVO": "{{ 'mockup-hivis-vest-orange.svg' | asset_url }}"
+        },
+        "tintable": false,
+        "back": { "url": null, "urlByCode": null, "drop": ["M317 152","x=\"420\"","M425 223","x=\"419\"","fill=\"none\" stroke=\"rgba(10,15,31,0.45)\""], "add": "<path fill='__FILL__' d='M313 148 C 348 190 392 214 425 220 C 458 214 502 190 537 148 C 480 176 370 176 313 148 Z'/><path fill='none' stroke='rgba(10,15,31,0.45)' stroke-width='3' d='M315 150 C 370 176 480 176 535 150'/>" },
+        "zones": {
+          "left_chest":   { "x": 0.27,  "y": 0.30,  "w": 0.145, "h": 0.105 },
+          "right_chest":  { "x": 0.585, "y": 0.30,  "w": 0.145, "h": 0.105 },
+          "centre_back":  { "x": 0.27,  "y": 0.29,  "w": 0.46,  "h": 0.245 },
+          "upper_back":   { "x": 0.28,  "y": 0.235, "w": 0.44,  "h": 0.05 },
+          "name_front":   { "x": 0.384, "y": 0.30,  "w": 0.103, "h": 0.105 },
+          "name_back":    { "x": 0.384, "y": 0.235, "w": 0.232, "h": 0.05 }
+        }
+      },
+      "colours": [
+        { "code": "HVY", "name": "Hi-vis yellow", "hex": "#E8E92B" },
+        { "code": "HVO", "name": "Hi-vis orange", "hex": "#F26A1C" }
+      ]
+    },
+    {
+      "key": "hivis_jacket", "head": "HI-VIS JACKET", "sub": "Class 3, EN ISO 20471. Lined, waterproof",
+      "base": 42.00, "shape": "hivis_jacket",
+      "mockup": {
+        "url": null,
+        "urlByCode": {
+          "HVY": "{{ 'mockup-hivis-jacket-yellow.svg' | asset_url }}",
+          "HVO": "{{ 'mockup-hivis-jacket-orange.svg' | asset_url }}",
+          "HVN": "{{ 'mockup-hivis-jacket-navy.svg' | asset_url }}"
+        },
+        "tintable": false,
+        "back": { "url": null, "urlByCode": null, "drop": ["M275 480","M470 472","x=\"419\"","M425 210","x=\"418\""], "add": "" },
+        "zones": {
+          "left_chest":   { "x": 0.30,  "y": 0.35, "w": 0.13,  "h": 0.09 },
+          "right_chest":  { "x": 0.57,  "y": 0.35, "w": 0.13,  "h": 0.09 },
+          "centre_back":  { "x": 0.31,  "y": 0.34, "w": 0.38,  "h": 0.19 },
+          "upper_back":   { "x": 0.30,  "y": 0.27, "w": 0.40,  "h": 0.055 },
+          "left_sleeve":  { "x": 0.115, "y": 0.39, "w": 0.095, "h": 0.09 },
+          "right_sleeve": { "x": 0.79,  "y": 0.39, "w": 0.095, "h": 0.09 },
+          "name_front":   { "x": 0.414, "y": 0.35, "w": 0.073, "h": 0.09 },
+          "name_back":    { "x": 0.414, "y": 0.27, "w": 0.172, "h": 0.055 }
+        }
+      },
+      "colours": [
+        { "code": "HVY", "name": "Hi-vis yellow", "hex": "#E8E92B" },
+        { "code": "HVO", "name": "Hi-vis orange", "hex": "#F26A1C" },
+        { "code": "HVN", "name": "Navy / hi-vis", "hex": "#1F2A44", "ground": "#E8E92B" }
+      ]
+    }
+  ],
+  "decorations": [
+    {
+      "key": "print",     "head": "PRINTED",         "sub": "Full colour",
+      "mult": 1.00, "cartName": "Printed"
+    }
+  ],
+  "placements": [
+    { "key": "left_chest", "view": "front",  "head": "LEFT CHEST",  "sub": "Up to 10 × 8 cm", "price": 4.00 },
+    { "key": "right_chest", "view": "front", "head": "RIGHT CHEST", "sub": "Up to 10 × 8 cm", "price": 4.00 },
+    { "key": "large_front", "view": "front", "head": "LARGE FRONT", "sub": "Up to 28 × 28 cm, 28 × 22 on a hoodie. Takes the place of a chest logo", "price": 9.00 },
+    { "key": "centre_back", "view": "back", "head": "CENTRE BACK", "sub": "Up to 28 × 28 cm", "price": 9.00 },
+    { "key": "left_sleeve", "view": "both", "head": "LEFT SLEEVE", "sub": "Up to 8 × 6 cm", "price": 3.50 },
+    { "key": "right_sleeve", "view": "both","head": "RIGHT SLEEVE", "sub": "Up to 8 × 6 cm", "price": 3.50 },
+    { "key": "upper_back", "view": "back",  "head": "UPPER BACK",  "sub": "Across the shoulders, up to 28 × 8 cm", "price": 6.00 }
+  ],
+  "sizes": [
+    { "key": "XS",  "label": "XS",  "extra": 0.00 },
+    { "key": "S",   "label": "S",   "extra": 0.00 },
+    { "key": "M",   "label": "M",   "extra": 0.00 },
+    { "key": "L",   "label": "L",   "extra": 0.00 },
+    { "key": "XL",  "label": "XL",  "extra": 0.00 },
+    { "key": "2XL", "label": "2XL", "extra": 1.50 },
+    { "key": "3XL", "label": "3XL", "extra": 2.50 },
+    { "key": "4XL", "label": "4XL", "extra": 3.50 }
+  ]
+}
+{%- endcapture -%}
+
+<script>
+  /* only used to carry an uploaded file on the quote route, see VEFiles.toQuote */
+  window.VE_PRICE_VARIANTS = {};
+  {%- for v in sticker_product.variants -%}
+    window.VE_PRICE_VARIANTS[Math.round(parseFloat('{{ v.price | money_without_currency | remove: "," }}'))] = {{ v.id }};
+  {%- endfor -%}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+{{ 've-editor.css' | asset_url | stylesheet_tag }}
+{%- render 've-editor-brand' -%}
+
+<style>
+
+
+
+
+  /* ====== HERO HEADLINE ====== */
+
+
+
+
+
+
+
+  @media (max-width: 880px) {
+    .se-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- CANVAS ---------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* ---------- CONTROLS ---------- */
+
+
+
+
+
+
+  /* Upload */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Dimension pair (unused blocks kept for safety) */
+
+
+
+
+
+  .se-size-input input::-webkit-outer-spin-button,
+  .se-size-input input::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+
+
+
+
+
+  /* Colour readout */
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Multi-select checkmark (placements) */
+  .se-fcard.is-multi.is-active::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 10px;
+    width: 15px; height: 15px;
+    background: var(--ve-blue);
+    border-radius: var(--se-r-tile);
+  }
+  .se-fcard.is-multi.is-active::after {
+    content: '✓';
+    position: absolute;
+    top: 7px; left: 13px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ve-white);
+    font-weight: 900;
+  }
+  .se-fcard.is-multi { padding-top: 32px; }
+  .se-fcard.is-multi.is-active::before { top: 9px; }
+  .se-fcard.is-multi.is-active::after { top: 8px; }
+  .se-fcard.is-multi .pct { top: 10px; }
+
+  /* Size breakdown counters */
+  .se-sizes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .se-size-cell {
+    display: flex; flex-direction: column;
+    border: 1.5px solid var(--ve-border);
+    border-radius: var(--se-r-panel);
+    background: var(--ve-white);
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .se-size-cell .lab {
+    font-family: var(--ve-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--ve-fg3);
+    text-align: center;
+    padding: 6px 0 4px;
+    border-bottom: 1px solid var(--ve-border);
+    text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+  }
+  .se-size-cell .lab .extra {
+    color: var(--ve-blue);
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .se-size-cell .counter {
+    display: grid;
+    grid-template-columns: 28px 1fr 28px;
+    align-items: stretch;
+  }
+  .se-size-cell .counter button {
+    border: 0;
+    background: transparent;
+    color: var(--ve-fg2);
+    font-family: var(--ve-display);
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .se-size-cell .counter button:hover {
+    background: var(--ve-blue-100);
+    color: var(--ve-blue);
+  }
+  .se-size-cell .counter input {
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-family: var(--ve-display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ve-fg1);
+    width: 100%;
+    padding: 8px 0;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .se-size-cell .counter input::-webkit-outer-spin-button,
+  .se-size-cell .counter input::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+  .se-size-cell.has-units { border-color: var(--ve-blue); }
+  .se-size-cell.has-units .lab {
+    background: var(--ve-blue);
+    color: var(--ve-white);
+  }
+  .se-size-cell.has-units .lab .extra { color: #16233D; }
+
+  .se-size-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px;
+    border: 1.5px solid var(--ve-blue);
+    border-radius: var(--se-r-panel);
+    background: var(--ve-blue-100);
+    margin-bottom: 8px;
+  }
+  .se-size-total .lab {
+    font-family: var(--ve-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ve-fg2);
+  }
+  .se-size-total .val {
+    font-family: var(--ve-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--ve-blue);
+    line-height: 1;
+  }
+
+  /* Slider (unused but kept) */
+
+
+
+
+
+
+
+  /* Quick-pick chips */
+
+
+
+
+
+  /* Option cards */
+
+
+  @media (max-width: 1080px) and (min-width: 880px) {
+    .se-fcards { grid-template-columns: 1fr 1fr; }
+    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .se-fcards { grid-template-columns: 1fr 1fr; }
+    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Quantity (unused but kept) */
+
+
+
+
+  .se-qty-row input::-webkit-outer-spin-button,
+  .se-qty-row input::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+
+
+
+
+
+  /* Summary + cart — dark ink panel, brand footer pattern */
+
+
+
+
+
+
+
+  .se-cart-wrap {
+    padding: 14px 18px 18px;
+    background: var(--ve-ink);
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Body wrapper for the grid */
+
+  /* Front / Back switch, on the stage */
+  .se-views { position: absolute; top: 10px; left: 10px; z-index: 3; display: flex; }
+  .se-view { min-height: 36px; padding: 0 14px; border: 1.5px solid var(--ved-line); background: var(--ved-field); color: var(--ved-text); font: 600 13px/1 var(--ved-body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .se-view + .se-view { border-left: 0; }
+  .se-view.is-active { background: var(--ved-yellow); border-color: var(--ved-yellow); color: #16233D; }
+  @media (max-width: 880px) { .se-view { min-height: 44px; } }
+  /* stacked in the margin beside the garment, so it never sits on a sleeve */
+  @media (max-width: 480px) {
+    .se-views { top: 6px; left: 6px; flex-direction: column; }
+    .se-view { padding: 0 8px; font-size: 12px; }
+    .se-view + .se-view { border-left: 1.5px solid var(--ved-line); border-top: 0; }
+  }
+
+  /* Notes */
+  .se-notes { width: 100%; box-sizing: border-box; min-height: 92px; padding: 10px 12px; resize: vertical; background: var(--ved-field); border: 1.5px solid var(--ved-line); border-radius: 0; color: var(--ved-text); font: 400 16px/1.4 var(--ved-body); }
+  .se-root .se-tip .se-swap { margin-right: 14px; }
+  html .se-root .ve-paybar .se-summary-row:first-child .val.is-one::after { content: none; }
+  .se-notes:focus { border-color: var(--ved-yellow); outline: none; }
+
+  /* A name on each */
+  .se-ask { display: block; margin: 16px 0 7px; color: var(--ved-text); font: 600 14px/1.3 var(--ved-body); }
+  .se-read { max-height: 238px; overflow: auto; margin-top: 10px; }
+  .se-read:empty { display: none; }
+  .se-root .se-preset:disabled, .se-root .se-fcard:disabled, .se-size-cell .counter :disabled { opacity: .5; cursor: not-allowed; }
+
+</style>
+
+<div class="se-root">
+  <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
+
+  <section class="se-hero">
+    <h1 class="se-headline">Printed <span class="hi">Workwear</span></h1>
+    <p class="se-sub">Pick a garment, a colour and where the logo sits, then order your sizes. Branded in our West London workshop.</p>
+  </section>
+
+  <div class="se-body">
+  <div class="se-grid">
+
+    <section class="se-canvas-area">
+      <div class="se-canvas-wrap">
+        <canvas id="se-canvas" width="1500" height="1000" aria-label="Garment preview"></canvas>
+        <div class="se-views" id="se-views" role="group" aria-label="Garment view">
+          <button type="button" class="se-view is-active" data-view="front">Front</button>
+          <button type="button" class="se-view" data-view="back">Back</button>
+        </div>
+        <div class="se-overlay" id="se-overlay-start">
+          <span class="big">Loading preview</span>
+        </div>
+        <div class="se-overlay is-hidden" id="se-overlay-work">
+          <span class="big" id="se-work-label">PROCESSING</span>
+          <span class="small" id="se-work-sub">Loading model · first run only</span>
+          <div class="se-progress"><div class="se-progress-bar" id="se-work-bar"></div></div>
+        </div>
+      </div>
+      <div class="se-legend">
+        <span class="se-legend-item"><span class="se-swatch is-cut"></span> <span id="se-legend">WHERE YOUR LOGO GOES</span></span>
+      </div>
+    </section>
+
+    <aside class="se-controls">
+      <div class="se-block">
+        <label class="se-label"><b>01</b> / GARMENT</label>
+        <div class="se-fcards" id="se-garments"></div>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>02</b> / GARMENT COLOUR</label>
+        <div class="se-colour-readout">
+          <span class="swatch has-fill" id="se-colour-swatch"></span>
+          <div class="info">
+            <span class="name" id="se-colour-name">—</span>
+          </div>
+        </div>
+        <div class="se-colour-grid" id="se-colours"></div>
+        <p class="se-subnote">Colours depend on the garment. Want one you can’t see here? Ask us in the notes.</p>
+      </div>
+
+      {%- comment -%} Method step removed on purpose. The container stays (hidden) because the script builds into it. {%- endcomment -%}
+      <div id="se-decorations" hidden style="display:none"></div>
+
+      <div class="se-block">
+        <label class="se-label"><b>03</b> / LOGO PLACEMENT <span class="se-opt">(pick one or more)</span></label>
+        <div class="se-fcards" id="se-placements"></div>
+        <p class="se-note se-tip" id="se-place-tip" role="status" hidden></p>
+        <p class="se-subnote">Left and right are the wearer’s. The same logo goes on every place you pick, unless you tell us in the notes.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>04</b> / LOGO <span class="se-opt">(optional)</span></label>
+        <input type="file" id="se-file" class="se-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.ai,.eps">
+        <label for="se-file" class="se-upload-btn">
+          <span>UPLOAD LOGO</span>
+          <span class="hint">SVG · PNG · PDF · JPG</span>
+        </label>
+        <div class="se-filename is-empty" id="se-filename">No logo selected</div>
+        <p class="se-note se-tip" id="se-logo-tip" role="status" hidden></p>
+        <p class="se-subnote">Only artwork you own or have permission to use: no bands, clubs or makers’ badges that aren’t yours.</p>
+        <p class="se-note"><b>No logo file yet?</b> Leave this empty and we’ll sort it out with you by email. Any PNG or JPG works; SVG and PDF print sharpest.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>05</b> / A NAME ON EACH <span class="se-opt">(optional)</span></label>
+        <div class="se-fcards" id="se-naming"></div>
+        <div id="se-naming-more" hidden>
+          <label class="se-ask" for="se-names">Your list, one garment on each line: name, then size</label>
+          <textarea id="se-names" class="se-notes" rows="5" autocomplete="off" spellcheck="false" placeholder="Dan, M&#10;Sam Okafor, L&#10;Lee, 2XL"></textarea>
+          <p class="se-note se-tip" id="se-names-tip" role="status" hidden></p>
+          <div class="se-size-chips se-read" id="se-names-read"></div>
+          <p class="se-subnote">You can paste it from a spreadsheet. More than one for somebody: Dan, M, 3. One without a name: just its size. We print the names exactly as you type them.</p>
+          <span class="se-ask">Where the name goes</span>
+          <div class="se-size-chips" id="se-name-at"></div>
+          <span class="se-ask">Colour of the name</span>
+          <div class="se-size-chips" id="se-name-ink"></div>
+          <p class="se-note se-tip" id="se-name-ink-tip" role="status" hidden></p>
+          <p class="se-subnote">Another colour or other letters? Tell us in the notes.</p>
+        </div>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>06</b> / SIZE BREAKDOWN</label>
+        <div class="se-sizes" id="se-sizes"></div>
+        <p class="se-subnote" id="se-sizes-from" hidden>Counted from your list of names. To change a size, change the list.</p>
+        <div class="se-size-total">
+          <span class="lab">GARMENTS IN TOTAL</span>
+          <span class="val" id="se-size-total">0</span>
+        </div>
+        <div class="se-tiers" id="se-tiers"></div>
+        <p class="se-subnote" id="se-first"></p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label" for="se-notes"><b>07</b> / NOTES FOR US <span class="se-opt">(optional)</span></label>
+        <textarea id="se-notes" class="se-notes" rows="3" maxlength="600" placeholder="A different logo per placement, a colour to match, a deadline…"></textarea>
+      </div>
+
+      <p class="se-post" id="se-post"></p>
+      <div class="ve-paybar">
+      <div class="se-summary">
+        <div class="se-summary-row">
+          <span id="se-each-lab">PRICE EACH</span><span class="val" id="se-unit-price">£0.00</span>
+        </div>
+        <div class="se-summary-row is-total">
+          <span id="se-total-lab">TOTAL</span><span class="val" id="se-total">£0.00</span>
+        </div>
+      </div>
+      <div class="se-cart-wrap">
+        <button type="button" class="se-cart" id="se-cart">
+          <span>Add to cart</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+      </div>
+
+      <div class="se-flash" id="se-flash" role="status"></div>
+
+      <div class="se-disclaimer">The garment here is a drawing. We send a digital proof before anything is printed.</div>
+    </aside>
+  </div>
+  </div>
+</div>
+
+<script type="module">
+(function() {
+  'use strict';
+
+  const CONFIG = {{ CONFIG_JSON }};
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  // ---------- DOM ----------
+  const canvas    = $('#se-canvas');
+  const ctx       = canvas.getContext('2d');
+  const fileInput = $('#se-file');
+  const ovStart   = $('#se-overlay-start');
+  const ovWork    = $('#se-overlay-work');
+  const workLabel = $('#se-work-label');
+  const workSub   = $('#se-work-sub');
+  const workBar   = $('#se-work-bar');
+  const fileName  = $('#se-filename');
+  const viewWrap      = $('#se-views');
+  const notesIn       = $('#se-notes');
+  const namesIn       = $('#se-names');
+  const garmentWrap   = $('#se-garments');
+  const decWrap       = $('#se-decorations');
+  const placementWrap = $('#se-placements');
+  const colourGrid    = $('#se-colours');
+  const colourSwatch  = $('#se-colour-swatch');
+  const colourName    = $('#se-colour-name');
+  const sizesWrap     = $('#se-sizes');
+  const sizeTotalEl   = $('#se-size-total');
+  const tierWrap  = $('#se-tiers');
+  const unitOut   = $('#se-unit-price');
+  const totOut    = $('#se-total');
+  const cartBtn   = $('#se-cart');
+  const flash     = $('#se-flash');
+
+  // ---------- State ----------
+  const initialGarment = CONFIG.garments[2]; // t-shirt by default
+  const state = {
+    image:    null,
+    imageName: null,
+    view:          'front',                   // 'front' or 'back'
+    garmentKey:    initialGarment.key,
+    decorationKey: CONFIG.decorations[0].key, // single entry: "Printed"
+    placements:    new Set(['left_chest']),
+    colourCode:    initialGarment.colours[0].code,
+    colourHex:     initialGarment.colours[0].hex,
+    colourName:    initialGarment.colours[0].name,
+    sizes: {},       // { S: 0, M: 2, L: 4, ... }
+    logoBg: '',      // a logo on a plain background: 'keep', 'off', or 'all' (off, inside the letters too)
+    logoTint: '',    // the whole logo in one colour: 'white' or 'black'
+    naming: false,   // a name on each garment, from the list in names
+    names: '', nameAt: 'right_chest', nameInk: '',   // nameInk '' = whichever of black and white shows best
+    byHand: null     // the sizes counted by hand, while the list counts them
+  };
+  /* leaving the page and coming back, or "Change this design" in the cart, finds everything as it was */
+  const KEEP = ['garmentKey', 'colourCode', 'colourHex', 'colourName', 'sizes', 'view', 'logoBg', 'logoTint', 'naming', 'names', 'nameAt', 'nameInk', 'byHand'], last = VEFiles.start('workwear');
+  if (CONFIG.garments.some(g => g.key === last.garmentKey)) {
+    KEEP.forEach(k => { if (last[k] != null) state[k] = last[k]; });
+    state.placements = new Set(last.placements);
+    notesIn.value = last.notes || '';
+  }
+  /* a link can open the page ready set: ?start=tee-front. Only once: it leaves the address, so a refresh keeps what they changed since */
+  const START = { 'tee-front': 'tshirt', 'hoodie-front': 'hoodie' }, ask = new URLSearchParams(location.search), ready = CONFIG.garments.find(g => g.key === START[ask.get('start')]);
+  if (ready) {
+    if (state.garmentKey !== ready.key) { const c = ready.colours.find(c => c.code === state.colourCode) || ready.colours[0]; Object.assign(state, { garmentKey: ready.key, colourCode: c.code, colourHex: c.hex, colourName: c.name }); }
+    state.placements = new Set(['large_front']); state.view = 'front';
+    ask.delete('start'); try { history.replaceState(null, '', location.pathname + (String(ask) ? '?' + ask : '') + location.hash); } catch (e) {}
+  }
+  CONFIG.sizes.forEach(s => { state.sizes[s.key] = state.sizes[s.key] | 0; });
+  namesIn.value = state.names;
+  const settings = () => Object.assign(Object.fromEntries(KEEP.map(k => [k, state[k]])), { placements: Array.from(state.placements) });
+
+  const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const showFlash = (msg, kind) => {
+    flash.textContent = msg;
+    flash.className = 'se-flash is-' + (kind || 'error');
+    clearTimeout(showFlash.t);
+    if (kind === 'success') showFlash.t = setTimeout(() => { flash.className = 'se-flash'; }, 8000);
+    else VEFiles.until(() => { flash.className = 'se-flash'; });
+  };
+  const showWork = (label, sub, pct) => {
+    ovStart.classList.add('is-hidden');
+    ovWork.classList.remove('is-hidden');
+    workLabel.textContent = label;
+    workSub.textContent = sub || '';
+    workBar.style.width = (pct != null ? Math.max(0, Math.min(100, pct)) : 0) + '%';
+  };
+  const hideWork = () => {
+    ovStart.classList.add('is-hidden');
+    ovWork.classList.add('is-hidden');
+  };
+
+  // ---------- Helpers ----------
+  function totalUnits() {
+    let n = 0;
+    CONFIG.sizes.forEach(s => { n += (state.sizes[s.key] | 0); });
+    return n;
+  }
+  function activeGarment() { return CONFIG.garments.find(g => g.key === state.garmentKey); }
+  function activeDecoration() { return CONFIG.decorations.find(d => d.key === state.decorationKey); }
+  /* the colour we print on: the navy hi-vis jacket is yellow where the logo goes */
+  const ground = () => (activeGarment().colours.find(c => c.code === state.colourCode) || {}).ground || state.colourHex;
+  function isLightHex(hex) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+    return (0.299*r + 0.587*g + 0.114*b) > 200;
+  }
+
+  // ---------- Mockup image cache (optional photo backgrounds) ----------
+  // CONFIG.garments[i].mockup carries { url, urlByCode, tintable, zones }.
+  // The mockup file is an SVG. For tintable garments the SVG contains the
+  // sentinel tokens __BODY_L__, __BODY_M__, __BODY_D__ and __BODY_X__ at
+  // each body-fill position (light → dark). We string-replace each sentinel
+  // with the chosen brand colour at four brightness levels so the recoloured
+  // garment keeps its shading depth. The result is loaded as an Image and
+  // drawn into the canvas like any other photo. Non-tintable garments
+  // (hi-vis) load their SVG directly with no substitution.
+  // Failed loads silently fall back to the canvas-drawn silhouette.
+  const svgTextCache = {};       // url → raw SVG text
+  const tintedImageCache = {};   // 'url#hex' → loaded Image
+  // Two shade sets: dark garments get LIGHTER accents (multiplying a
+  // near-black just hides all detail), light garments get darker ones.
+  const SHADES_LIGHT = { '__BODY_L__': 1.00, '__BODY_M__': 0.86, '__BODY_D__': 0.68, '__BODY_X__': 0.42 };
+  const SHADES_DARK  = { '__BODY_L__': 1.00, '__BODY_M__': 1.45, '__BODY_D__': 1.90, '__BODY_X__': 0.50 };
+  function lumOf(hex) {
+    const h = hex.replace('#', '');
+    return 0.299 * parseInt(h.substr(0,2),16) + 0.587 * parseInt(h.substr(2,2),16) + 0.114 * parseInt(h.substr(4,2),16);
+  }
+
+  function shadeHex(hex, mult) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substr(0,2),16) || 0;
+    const g = parseInt(h.substr(2,2),16) || 0;
+    const b = parseInt(h.substr(4,2),16) || 0;
+    const cl = v => Math.max(0, Math.min(255, Math.round(v * mult)));
+    const to2 = n => n.toString(16).padStart(2, '0').toUpperCase();
+    return '#' + to2(cl(r)) + to2(cl(g)) + to2(cl(b));
+  }
+
+  /* The image for the view on show. With no back image of its own the back is built from the
+     front SVG, so src.back carries what to change. */
+  function mockupFor(garment, colourCode, colourHex) {
+    const m = garment && garment.mockup;
+    if (!m) return null;
+    const b = state.view === 'back' ? (m.back || {}) : null;
+    const own = b && ((b.urlByCode && b.urlByCode[colourCode]) || b.url);
+    const url = own || (m.urlByCode && m.urlByCode[colourCode]) || m.url;
+    if (!url) return null;
+    return { url, tint: !!m.tintable, back: b && !own ? b : null, key: url + (m.tintable ? '#' + colourHex : '') + (b ? '#back' : '') };
+  }
+  /* front SVG to back: front-only details out (zip, pocket, collar opening), back details in */
+  function backOf(svg, b) {
+    const body = (svg.match(/fill="([^"]+)"/) || [])[1];
+    return svg
+      .replace(/<(path|rect|circle|polygon)\b[^>]*>/g, m => {
+        const el = m.replace(/\s+/g, ' ');
+        return (b.drop || []).some(d => el.indexOf(d) > -1) ? '' : m;
+      })
+      .replace('</svg>', (b.add || '').split('__FILL__').join(body) + '</svg>');
+  }
+
+  function fetchSvgText(url) {
+    if (svgTextCache[url] !== undefined) return Promise.resolve(svgTextCache[url]);
+    return fetch(url)
+      .then(r => r.ok ? r.text() : null)
+      .then(t => { svgTextCache[url] = t; return t; })
+      .catch(() => { svgTextCache[url] = null; return null; });
+  }
+
+  function loadImageFromText(svgText) {
+    return new Promise((res) => {
+      const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload  = () => { URL.revokeObjectURL(blobUrl); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(blobUrl); res(null); };
+      img.src = blobUrl;
+    });
+  }
+
+  // Returns a Promise resolving to the (possibly tinted) Image, or null on failure.
+  function getMockupImage(garment, colourCode, colourHex) {
+    const src = mockupFor(garment, colourCode, colourHex);
+    if (!src) return Promise.resolve(null);
+
+    const cacheKey = src.key;
+    if (tintedImageCache[cacheKey] !== undefined) {
+      return Promise.resolve(tintedImageCache[cacheKey]);
+    }
+
+    /* a PNG or JPG export is drawn as it is */
+    if (!/\.svg(\?|$)/i.test(src.url)) {
+      return loadImage(src.url).catch(() => null).then(img => { tintedImageCache[cacheKey] = img; return img; });
+    }
+
+    return fetchSvgText(src.url).then(text => {
+      if (!text) { tintedImageCache[cacheKey] = null; return null; }
+      let svg = src.back ? backOf(text, src.back) : text;
+      if (src.tint) {
+        const lum = lumOf(colourHex);
+        const shades = lum < 60 ? SHADES_DARK : SHADES_LIGHT;
+        for (const sentinel in shades) {
+          if (svg.indexOf(sentinel) === -1) continue;
+          svg = svg.split(sentinel).join(shadeHex(colourHex, shades[sentinel]));
+        }
+        const line = lum < 90 ? 'rgba(255,255,255,0.38)' : 'rgba(22,35,61,0.42)';
+        svg = svg.split('__LINE__').join(line);
+      }
+      return loadImageFromText(svg).then(img => {
+        tintedImageCache[cacheKey] = img;
+        return img;
+      });
+    });
+  }
+
+  // Pre-load whichever mockup applies to the current state. When done, redraw.
+  function ensureCurrentMockup() {
+    const g = activeGarment();
+    getMockupImage(g, state.colourCode, state.colourHex).then(() => { draw(); hideWork(); });
+  }
+
+  // ---------- Which places go together ----------
+  /* a large front print covers both chests, so the one picked last takes the other's place. The back and the sleeves stay as they are */
+  const CHEST = ['left_chest', 'right_chest'], headOf = k => (CONFIG.placements.find(p => p.key === k) || {}).head;
+  const without = k => k === 'large_front' ? CHEST : CHEST.includes(k) ? ['large_front'] : [];
+  const picked = k => new Set(Array.from(state.placements).filter(p => !without(k).includes(p)).concat(k));   /* the places once k is picked */
+  const placesOn = g => { const s = Array.from(state.placements).filter(k => g.mockup.zones[k]); return new Set(s.length ? s : ['left_chest']); };   /* the places once this garment is picked */
+  let parked = false;   /* a large front print, waiting while a garment without room for it is on show */
+  /* what changed with the places, and one press to have it back */
+  const placeTip = $('#se-place-tip');
+  let spotWas = '';   /* where the names were in the last drawing */
+  function sayPlace(html, back) {
+    const spot = state.naming ? nameSpot() : '';
+    if (state.naming && spotWas && spot !== spotWas) html = (html ? html + ' ' : '') + (spot ? 'The names go on the ' + NAMES.at[spot].say.toLowerCase() + ' now.' : FULL);
+    placeTip.innerHTML = html ? html + (back ? ' <button type="button" class="se-swap">' + back.say + '</button>' : '') : '';
+    placeTip.hidden = !html; placeTip.back = back ? back.to : null;
+  }
+  placeTip.addEventListener('click', (e) => {
+    if (!e.target.closest('.se-swap') || !placeTip.back) return;
+    state.placements = new Set(placeTip.back); state.view = 'front'; parked = false; sayPlace('');
+    syncViews(); refreshPricing(); ensureCurrentMockup();
+  });
+  // ---------- A name on each ----------
+  /* one line of the list is one garment (or more of the same): its name and its size. So the list fills in the counters too */
+  const NAMES = { price: 3, most: 24, face: '"Barlow Condensed", "Arial Narrow", sans-serif', at: { right_chest: { say: 'Right chest', wide: 10, high: 1.6 }, upper_back: { say: 'Upper back', wide: 28, high: 3 } } };
+  const nameWide = k => k === 'upper_back' && activeGarment().mockup.zones.name_back ? 24 : NAMES.at[k].wide;   /* on hi-vis it stays between the reflective strips */
+  const COLUMN = /^((first|last|full|staff|employee)? ?names?|surnames?|staff|person|people|employees?|((t-?)?shirt |garment )?sizes?|qty|quantity|how many|number|no\.?)$/i;
+  let list = [], show = 0, lastList = '';
+  const esc = t => t.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  /* "large", "X-Large", "XXL" and "(2xl)" are sizes as well */
+  const sizeOf = t => {
+    const k = t.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^SIZE/, '').replace(/EXTRA/g, 'X').replace('SMALL', 'S').replace(/MEDIUM|MED$/, 'M').replace('LARGE', 'L').replace(/^X{2,}(?=L$)/, x => x.length + 'X');
+    return CONFIG.sizes.some(s => s.key === k) ? k : '';
+  };
+  /* the parts of one line: commas, semicolons or tabs. A part that starts with a " runs to the next one, as spreadsheets write it */
+  function parts(l) {
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < l.length; i++) {
+      const c = l[i];
+      if (c === '"' && (q || !cur.trim())) { if (q && l[i + 1] === '"') { cur += c; i++; } else q = !q; }
+      else if (!q && /[,;\t]/.test(c)) { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+    return out.concat(cur).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  }
+  /* [{ n: its line, name, size, many }], and bad: what to put right. The numbers or dots of a copied list are left out */
+  function readNames() {
+    list = [];
+    namesIn.value.split(/\r\n?|\n/).forEach((raw, i) => {
+      const f = parts(raw.replace(/^\s*(?:[•●▪*·–—-]+|\d{1,3}[.)])\s+(?=\S)/, '')), x = { n: i + 1, raw: raw.trim(), name: '', size: '', many: 1 };
+      if (!f.length || (!list.length && f.every(c => COLUMN.test(c)))) return;   /* an empty line, or the column names of a spreadsheet */
+      const c = f[0].match(/^(?:([1-9]\d?)\s+[x×*]\s+)?(.*)$/i), first = c[2].replace(/\s*\d.*$/, '');   /* 4 x M */
+      x.many = +c[1] || 1; f[0] = c[2];
+      const m = f[f.length - 1].match(/^(.*?)(?:^|\s)([x×*]?)\s?([1-9]\d?)$/i);   /* Dan, M x 3 */
+      if (m && (m[2] || sizeOf(m[1].split(' ').pop()))) { x.many = +m[3]; f.pop(); if (m[1].trim()) f.push(m[1].trim()); }
+      else if (f.length > 1 && /^[1-9]\d?$/.test(f[f.length - 1])) x.many = +f.pop();   /* Dan, M, 3 */
+      for (let k = f.length - 1; k >= 0 && !x.size; k--) if (sizeOf(f[k])) x.size = sizeOf(f.splice(k, 1)[0]);
+      if (x.size && f.length > 1 && /^[1-9]\d?$/.test(f[f.length - 1])) x.many = +f.pop();   /* Dan, 3, M */
+      for (let k = 3; k && f.length && !x.size; k--) {   /* no comma: Dan M, Dan (XL), Dan - extra large */
+        const w = f[f.length - 1].split(' '); if (w.length < k || !sizeOf(w.slice(-k).join(' '))) continue;
+        x.size = sizeOf(w.splice(-k).join(' ')); f[f.length - 1] = w.join(' ');
+      }
+      x.name = f.join(' ').replace(/[\s:;,–—-]+$/, '').trim();
+      const only = x.name.match(/^([1-9]\d?) ?[x×*]?$/i); if (only && x.size) { x.many = +only[1]; x.name = ''; }   /* 4 M */
+      if (!x.size) x.bad = 'add the size after a comma, from ' + CONFIG.sizes[0].key + ' to ' + CONFIG.sizes[CONFIG.sizes.length - 1].key + '. For example: ' + (first && first.length < 25 ? first : 'Dan') + ', M.';
+      else if (x.name.length > NAMES.most) x.bad = 'that name has ' + x.name.length + ' letters. Up to ' + NAMES.most + ' fit, so shorten it.';
+      list.push(x);
+    });
+    state.names = namesIn.value;
+    if (!list[show] || !list[show].name) show = Math.max(0, list.findIndex(x => x.name));
+  }
+  /* the counters follow the list. What was counted by hand before comes back when the names go */
+  function countNames() {
+    const on = state.naming && list.length > 0, hand = state.byHand;
+    if (on) {
+      if (!hand) state.byHand = Object.assign({}, state.sizes);
+      CONFIG.sizes.forEach(s => { state.sizes[s.key] = list.reduce((n, x) => n + (x.size === s.key ? x.many : 0), 0); });
+    } else if (hand) {
+      if (state.naming || Object.values(hand).some(Boolean)) state.sizes = hand;
+      state.byHand = null;
+    }
+    sizesWrap.querySelectorAll('input').forEach(i => { i.value = state.sizes[i.dataset.size]; });
+    sizesWrap.querySelectorAll('input, button').forEach(b => { b.disabled = on; });
+    $('#se-sizes-from').hidden = !on;
+  }
+  const named = () => !state.naming ? 0 : list.length ? list.reduce((n, x) => n + (x.name && x.size ? x.many : 0), 0) : totalUnits();
+  /* a name goes where there is no logo: the place they picked, else the other one */
+  const nameFits = k => !state.placements.has(k) && !(k === 'right_chest' && state.placements.has('large_front'));
+  const nameSpot = () => [state.nameAt, 'right_chest', 'upper_back'].find(nameFits) || '';
+  const nameInk = () => state.nameInk || (light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.23 ? 'black' : 'white');
+  const FULL = 'There’s no room left for a name: your logo is on the front and on the upper back. Take one of them off.';
+  /* what still has to be put right before the names can be ordered */
+  function namesWrong() {
+    const bad = list.filter(x => x.bad), b = bad[0];
+    if (!state.naming) return '';
+    if (!nameSpot()) return FULL;
+    if (!list.length) return 'Type the names first, one on each line with the size, like Dan, M. Or choose No names.';
+    if (b) return 'Line ' + b.n + ', “' + (b.raw.length > 40 ? b.raw.slice(0, 38).trim() + '…' : b.raw) + '”: ' + b.bad + (bad.length > 1 ? ' ' + (bad.length - 1) + (bad.length > 2 ? ' more lines need' : ' more line needs') + ' a look too.' : '');
+    return named() ? '' : 'There’s no name in your list yet, only sizes. Put a name in front of a size, like Dan, M. Or choose No names.';
+  }
+  const fill = (el, html) => { if (el.dataset.said !== html) { el.dataset.said = html; el.innerHTML = html; } };
+  /* the block on the page. Runs with every drawing, so it always goes with the garment on show */
+  function showNames() {
+    const on = state.naming, spot = nameSpot(), ink = nameInk(), wrong = on && list.length ? namesWrong() : on && !spot ? FULL : '';
+    const pill = (k, v, t, act, off) => '<button type="button" class="se-preset' + (act ? ' is-active' : '') + '" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + act + '"' + (off ? ' disabled' : '') + '>' + t + '</button>';
+    const full = !spot && !on, cards = namingWrap.querySelectorAll('.se-fcard');
+    cards.forEach(b => { const a = (b.dataset.key === 'yes') === on; b.classList.toggle('is-active', a); b.setAttribute('aria-pressed', a); });
+    cards[1].disabled = full; cards[1].querySelector('.sub').textContent = full ? 'No room left: your logo is on the front and on the upper back' : '£' + NAMES.price + ' a garment, from your list';
+    $('#se-naming-more').hidden = !on; $('#se-legend').textContent = on ? 'WHERE YOUR LOGO AND THE NAME GO' : 'WHERE YOUR LOGO GOES';
+    spotWas = on ? spot : '';
+    if (!on) return;
+    const again = !namesIn.value.trim() && lastList;
+    fill($('#se-names-tip'), wrong ? esc(wrong) : again ? 'For the same people again? <button type="button" class="se-swap" data-k="again">Use your last list</button>' : ''); $('#se-names-tip').hidden = !wrong && !again;
+    fill($('#se-names-read'), list.map((x, i) => { const t = (i + 1) + '. ' + (x.name ? esc(x.name) : 'No name') + ' · ' + x.size + (x.many > 1 ? ' × ' + x.many : ''); return x.bad ? '' : x.name ? pill('show', i, t, i === show) : '<span class="se-preset">' + t + '</span>'; }).join(''));
+    fill($('#se-name-at'), Object.keys(NAMES.at).map(k => pill('nameAt', k, NAMES.at[k].say + (nameFits(k) ? ', up to ' + nameWide(k) + ' cm wide' : k === 'right_chest' && state.placements.has('large_front') ? ': the large front print is there' : ': your logo is there'), k === spot, !nameFits(k))).join(''));
+    fill($('#se-name-ink'), ['white', 'black'].map(k => pill('nameInk', k, k === 'white' ? 'White' : 'Black', k === ink)).join(''));
+    const a = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))), b = light(ink === 'white' ? [255, 255, 255] : [17, 17, 17]), lost = Math.max(a, b) / Math.min(a, b) < 1.8, best = ink === 'white' ? 'black' : 'white';
+    fill($('#se-name-ink-tip'), lost ? (ink === 'white' ? 'White' : 'Black') + ' letters will be hard to read on ' + (ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow') + '. <button type="button" class="se-swap" data-k="nameInk" data-v="' + best + '">Print them in ' + best + '</button>' : ''); $('#se-name-ink-tip').hidden = !lost;
+  }
+  /* a name in the picture, to scale: as wide as its place at most, and no higher than high */
+  function letters(t, x, y, wide, high) {
+    ctx.font = '700 100px ' + NAMES.face;
+    ctx.font = '700 ' + Math.min(wide / ctx.measureText(t).width * 100, high / 0.7) + 'px ' + NAMES.face;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = nameInk() === 'white' ? '#FFFFFF' : '#111111'; ctx.fillText(t, x, y);
+  }
+  const sample = () => (list[show] && list[show].name || 'NAME').slice(0, NAMES.most);
+  const facing = () => { const v = nameSpot() === 'upper_back' ? 'back' : 'front'; if (state.naming && nameSpot() && state.view !== v) state.view = v; };   /* turn the garment to the name */
+  namesIn.addEventListener('input', () => {
+    readNames(); countNames();
+    const n = namesIn.value.slice(0, namesIn.selectionStart).split('\n').length, at = list.findIndex(x => x.n === n && x.name); if (at > -1) show = at;   /* the garment shows the line being typed */
+    refreshPricing(); draw();
+  });
+  $('#se-naming-more').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    if (b.dataset.k === 'show') { if (list[b.dataset.v].name) show = +b.dataset.v; }
+    else if (b.dataset.k === 'again') { namesIn.value = lastList; namesIn.dispatchEvent(new Event('input', { bubbles: true })); return; }
+    else state[b.dataset.k] = b.dataset.v;
+    if (b.dataset.k !== 'nameInk') facing();
+    const box = b.parentNode, i = Array.from(box.children).indexOf(b);
+    syncViews(); refreshPricing(); ensureCurrentMockup(); showNames();
+    if (box.children[i]) box.children[i].focus({ preventScroll: true });
+  });
+  // ---------- Front / Back view ----------
+  function placementShows(pl, view) { return pl.view === 'both' || pl.view === view; }
+  /* each tab shows how many placements sit on that view, so one out of sight isn't forgotten */
+  function syncViews() {
+    const zones = activeGarment().mockup.zones;   // a vest has no sleeve zones
+    /* so a sleeve print can't be bought for one */
+    placementWrap.querySelectorAll('.se-fcard').forEach(b => {
+      const ok = !!zones[b.dataset.key];
+      b.hidden = !ok;
+    });
+    state.placements = placesOn(activeGarment());
+    placementWrap.querySelectorAll('.se-fcard').forEach(b => { const on = state.placements.has(b.dataset.key); b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
+    viewWrap.querySelectorAll('.se-view').forEach(b => {
+      const v = b.dataset.view, on = v === state.view;
+      const n = CONFIG.placements.filter(p => state.placements.has(p.key) && zones[p.key] && placementShows(p, v)).length;
+      const s = state.naming && nameSpot(), all = n + (s && v === (s === 'upper_back' ? 'back' : 'front') ? 1 : 0);
+      b.textContent = v + (all ? ' · ' + all : '');
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+  }
+  function setView(v) {
+    state.view = v;
+    syncViews();
+    ensureCurrentMockup();
+  }
+  viewWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-view');
+    if (b) setView(b.dataset.view);
+  });
+
+  // ---------- Build UI: cards ----------
+  function buildFcards(wrap, items, activeKey, multi) {
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const isActive = multi ? state.placements.has(it.key) : (it.key === activeKey);
+      b.className = 'se-fcard' + (multi ? ' is-multi' : '') + (isActive ? ' is-active' : '');
+      b.dataset.key = it.key;
+      b.innerHTML =
+        '<span class="head">' + it.head + '</span>' +
+        '<span class="sub">' + it.sub + '</span>' +
+        '<span class="pct"></span>';
+      wrap.appendChild(b);
+    });
+  }
+  buildFcards(garmentWrap,   CONFIG.garments,    state.garmentKey,    false);
+  buildFcards(decWrap,       CONFIG.decorations, state.decorationKey, false);
+  buildFcards(placementWrap, CONFIG.placements,  null,                true);
+  const namingWrap = $('#se-naming');
+  buildFcards(namingWrap, [{ key: 'no', head: 'NO NAMES', sub: 'The same on every garment' }, { key: 'yes', head: 'A NAME ON EACH', sub: '' }], '', false);
+  namingWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-fcard'); if (!b || (b.dataset.key === 'yes') === state.naming) return;
+    state.naming = b.dataset.key === 'yes'; sayPlace('');
+    countNames(); facing(); syncViews(); refreshPricing(); showNames(); ensureCurrentMockup();
+  });
+
+  // ---------- Build UI: garment colour swatches (rebuilt when garment changes) ----------
+  function rebuildColourGrid() {
+    colourGrid.innerHTML = '';
+    const g = activeGarment();
+    // Ensure current colour is valid for this garment; fall back to first
+    if (!g.colours.find(c => c.code === state.colourCode)) {
+      const c0 = g.colours[0];
+      state.colourCode = c0.code;
+      state.colourHex  = c0.hex;
+      state.colourName = c0.name;
+    }
+    g.colours.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'se-swatch-btn' + (isLightHex(c.hex) ? ' is-light' : '') + (c.code === state.colourCode ? ' is-active' : '');
+      b.dataset.code = c.code;
+      b.style.background = c.hex;
+      b.title = c.name;
+      b.setAttribute('aria-label', b.title);
+      colourGrid.appendChild(b);
+    });
+    updateColourReadout();
+  }
+  function updateColourReadout() {
+    colourSwatch.style.background = state.colourHex;
+    colourName.textContent  = state.colourName;
+  }
+  rebuildColourGrid();
+
+  // ---------- Build UI: size cells ----------
+  CONFIG.sizes.forEach(s => {
+    const cell = document.createElement('div');
+    cell.className = 'se-size-cell';
+    cell.dataset.size = s.key;
+    const extraLabel = s.extra > 0 ? '<span class="extra">+£' + s.extra.toFixed(2) + '</span>' : '';
+    cell.innerHTML =
+      '<span class="lab">' + s.label + extraLabel + '</span>' +
+      '<div class="counter">' +
+        '<button type="button" data-size="' + s.key + '" data-step="-1">−</button>' +
+        '<input type="number" data-size="' + s.key + '" min="0" max="999" value="' + state.sizes[s.key] + '" inputmode="numeric" aria-label="How many ' + s.label + '">' +
+        '<button type="button" data-size="' + s.key + '" data-step="1">+</button>' +
+      '</div>';
+    sizesWrap.appendChild(cell);
+  });
+
+  // ---------- Build UI: tiers ----------
+  CONFIG.tiers.forEach((t, i) => {
+    const row = document.createElement('div');
+    row.className = 'se-tier';
+    row.dataset.idx = i;
+    tierWrap.appendChild(row);
+  });
+
+  // ---------- Pricing ----------
+  function tierFor(qty) {
+    let chosen = CONFIG.tiers[0], idx = 0;
+    for (let i = 0; i < CONFIG.tiers.length; i++) {
+      if (qty >= CONFIG.tiers[i].min) { chosen = CONFIG.tiers[i]; idx = i; }
+    }
+    return { tier: chosen, idx };
+  }
+  function placementsPrice() {
+    let p = 0;
+    state.placements.forEach(key => {
+      const pl = CONFIG.placements.find(x => x.key === key);
+      if (pl) p += pl.price;
+    });
+    return p;
+  }
+  function unitPriceForSize(sizeKey) {
+    const g = activeGarment();
+    const d = activeDecoration();
+    const sz = CONFIG.sizes.find(s => s.key === sizeKey);
+    const garmentCost = g.base + (sz ? sz.extra : 0);
+    const decoCost = placementsPrice() * d.mult;
+    return garmentCost + decoCost;
+  }
+  function orderSubtotalBeforeTier() {
+    let s = 0;
+    CONFIG.sizes.forEach(sz => {
+      const n = state.sizes[sz.key] | 0;
+      if (n > 0) s += unitPriceForSize(sz.key) * n;
+    });
+    return s;
+  }
+  /* average garment for the sizes in this order, so the size extras are in the price each. No sizes yet: a medium one */
+  function averageUnit() {
+    const qty = totalUnits();
+    return (qty ? orderSubtotalBeforeTier() / qty : unitPriceForSize('M')) + (state.naming ? NAMES.price * (qty ? Math.min(1, named() / qty) : 1) : 0);   /* a garment without a name doesn't pay for one */
+  }
+  /* set-up rides on the first piece, so a single garment pays for itself and every extra one
+     adds to the total */
+  function setUp() { return Math.max(0, CONFIG.minPricePerOrder - averageUnit()); }
+  /* raw total for q garments. Marginal bands, like the banner and the designer engine: a tier
+     only applies to the garments inside it. Applied to the whole order, 25 cost less than 24
+     and the next few added next to nothing. */
+  function rawTotal(q) {
+    const unit = averageUnit(), T = CONFIG.tiers;
+    let total = 0;
+    for (let i = 0; i < T.length && q >= T[i].min; i++) {
+      const bandEnd = (i + 1 < T.length) ? T[i + 1].min - 1 : Infinity;
+      total += (Math.min(q, bandEnd) - T[i].min + 1) * unit * T[i].mult;
+    }
+    return total + setUp();
+  }
+  /* { qty, each, total, variant }: one cart line of qty x the price each, null variant = quote */
+  function quote() {
+    const qty = totalUnits();
+    return qty ? VEPiece.quote(rawTotal, qty) : { qty: 0, each: 0, total: 0, variant: null };
+  }
+  /* what the page shows: the order, or one garment while no sizes are picked yet */
+  const shown = () => totalUnits() ? quote() : VEPiece.quote(rawTotal, 1);
+  /* what a choice adds, under its name. Before any sizes are picked the page prices one garment, and that sits on the
+     minimum, so a dearer choice would read "Same price": say the most it can add to each garment instead */
+  function adds(set, undo) {
+    const was = shown().total, unit = averageUnit(); set();
+    const more = shown().total - was, each = averageUnit() - unit; undo();
+    if (totalUnits() || Math.abs(each) < .005) return VEFiles.worth(more);
+    return 'Up to ' + fmt(Math.abs(each)) + (each > 0 ? ' more' : ' less') + ' per garment';
+  }
+  function refreshPricing() {
+    const q = quote(), now = shown();
+    const qty = q.qty;
+    VEFiles.keep('workwear', settings());
+    sizeTotalEl.textContent = qty;
+    unitOut.textContent = qty ? fmt(q.each) : 'for one garment';
+    unitOut.classList.toggle('is-one', !qty);
+    $('#se-each-lab').textContent = qty ? 'PRICE EACH' : 'PRICE';
+    totOut.textContent  = fmt(now.total);
+    if (qty) unitOut.dataset.n = qty; else delete unitOut.dataset.n;   /* the bar on a phone reads "10 × £1.66 each" */
+    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'TOTAL FOR ' + q.qty : 'TOTAL';
+    const swaps = (g, places) => { const had = state.garmentKey, was = state.placements; return adds(() => { state.garmentKey = g.key; state.placements = places; }, () => { state.garmentKey = had; state.placements = was; }); };
+    garmentWrap.querySelectorAll('.se-fcard').forEach(b => { const k = b.dataset.key, had = state.garmentKey; b.querySelector('.pct').textContent = k === had ? '' : swaps(CONFIG.garments.find(g => g.key === k), placesOn(CONFIG.garments.find(g => g.key === k))); });
+    placementWrap.querySelectorAll('.se-fcard').forEach(b => {
+      const k = b.dataset.key;
+      b.querySelector('.pct').textContent = state.placements.has(k) ? '' : swaps(activeGarment(), picked(k));
+    });
+    namingWrap.querySelectorAll('.se-fcard').forEach(b => { const yes = b.dataset.key === 'yes', had = state.naming; b.querySelector('.pct').textContent = yes === had || (yes && !nameSpot()) ? '' : adds(() => { state.naming = yes; }, () => { state.naming = had; }); });
+    $('#se-first').textContent = (setUp() > 0.005 ? 'One garment costs ' + fmt(VEPiece.quote(rawTotal, 1).total) + ' because it covers setting up your logo. Every extra one adds about ' + fmt(averageUnit()) + '. ' : '') + 'The more you order, the less each one costs.';
+    document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
+    const { idx } = tierFor(qty);
+    tierWrap.querySelectorAll('.se-tier').forEach(el => {
+      const i = Number(el.dataset.idx), n = CONFIG.tiers[i].min, p = VEPiece.quote(rawTotal, n);
+      el.classList.toggle('is-active', i === idx && qty > 0);
+      el.innerHTML = '<span>' + n + (n > 1 ? ' garments' : ' garment') + '</span><b>' + (p.variant ? (n > 1 ? fmt(p.each) + ' each · ' : '') + fmt(p.total) : 'Ask us') + '</b>';
+    });
+    // Tint size cells with units
+    sizesWrap.querySelectorAll('.se-size-cell').forEach(cell => {
+      cell.classList.toggle('has-units', (state.sizes[cell.dataset.size] | 0) > 0);
+    });
+  }
+
+  // ---------- Image helpers ----------
+  function readAsDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = () => rej(new Error('File read failed'));
+      r.readAsDataURL(file);
+    });
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => rej(new Error('Image decode failed'));
+      img.src = src;
+    });
+  }
+
+  // ---------- Will the logo show on this garment? ----------
+  /* the logo at 96 px: its solid pixels, and whether all four corners are filled (a logo in a box) */
+  function logoInk(img) {
+    const w = 96, h = Math.max(2, Math.min(96, Math.round(96 * img.height / img.width) || 96)), c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, at = i => d[i * 4 + 3] > 120, ink = [];
+    for (let i = 0; i < w * h; i++) if (at(i)) ink.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+    return { ink, box: at(0) && at(w - 1) && at(w * h - w) && at(w * h - 1) };
+  }
+  const light = c => { const f = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2] + 0.05; };
+  /* the logo as it will print: with its plain background or without it, in its own colours or all in one */
+  function logoUp() {
+    const cut = state.cut, art = !cut || state.logoBg === 'keep' ? state.whole : state.logoBg === 'all' ? (cut.bare = cut.bare || VEFiles.cutout(state.whole, true).art) : cut.art;
+    state.image = art;
+    if (art && state.logoTint && !(cut ? state.logoBg === 'keep' : state.boxed)) {
+      const c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = art.width; c.height = art.height;
+      x.drawImage(art, 0, 0, c.width, c.height); VEFiles.insides(art, c); x.globalCompositeOperation = 'source-in'; x.fillStyle = state.logoTint === 'white' ? '#FFFFFF' : '#111111'; x.fillRect(0, 0, c.width, c.height);
+      state.image = c;
+    } else state.logoTint = '';
+    try { state.logoInk = art ? logoInk(state.image) : null; } catch (e) { state.logoInk = null; }
+  }
+  /* what is happening to the logo, and one tap to have it the other way */
+  function logoTip() {
+    const tip = document.getElementById('se-logo-tip'), g = [1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16)), L = state.image && state.logoInk, cut = state.cut, say = [];
+    const tap = (k, v, t) => ' <button type="button" class="se-swap" data-k="' + k + '" data-v="' + v + '">' + t + '</button>', pale = light(g) > 0.75;
+    if (L && cut) {
+      if (state.logoBg === 'keep') say.push('Your logo prints with its background, as a box.' + tap('logoBg', 'off', 'Take the background off'));
+      else say.push((state.logoBg === 'all' ? 'We took the background off, inside the letters too.' : 'We took the plain background off.') + tap('logoBg', 'keep', 'Keep it')
+        + (cut.inside < 0.004 || (pale && cut.white) || state.logoTint ? '' : state.logoBg === 'all' ? tap('logoBg', 'off', 'Put the inside back') : tap('logoBg', 'all', 'Take it out inside the letters too')));
+    } else if (L && state.boxed) say.push('This picture has a solid background, so it will print as a box. If you don’t want that, upload a PNG with a clear background or tell us in the notes.');
+    const big = ['large_front', 'centre_back'].some(k => state.placements.has(k)), px = L && state.whole ? Math.max(state.whole.width, state.whole.height) : 0;
+    if (big && px && px < 800 && !/svg/i.test(state.file ? state.file.type || state.file.name : '')) say.push('This picture is small (' + state.whole.width + ' × ' + state.whole.height + ' px), so it may look soft printed this large. A bigger picture or a PDF is safer.');
+    if (state.logoTint) say.push('Your logo prints all in ' + state.logoTint + '.' + tap('logoTint', '', 'Use its own colours'));
+    if (L && L.ink.length && !L.box) {
+      const lost = L.ink.filter(p => { const a = light(p), b = light(g); return Math.max(a, b) / Math.min(a, b) < 1.5; }).length / L.ink.length, best = light(g) > 0.23 ? 'black' : 'white';
+      if (lost > 0.12) say.push('Part of your logo is close to ' + (ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow') + ' and will be hard to see.' + (state.logoTint === best ? '' : tap('logoTint', best, 'Print it all in ' + best)));
+    }
+    const html = say.join('<br>');
+    if (tip.dataset.said !== html) { tip.dataset.said = html; tip.innerHTML = html; }
+    tip.hidden = !say.length;
+  }
+  $('#se-logo-tip').addEventListener('click', (e) => {
+    const b = e.target.closest('.se-swap'); if (!b) return;
+    state[b.dataset.k] = b.dataset.v;
+    logoUp(); refreshPricing(); draw();
+    const next = $('#se-logo-tip .se-swap'); if (next) next.focus({ preventScroll: true });
+  });
+
+  // ---------- Garment silhouettes ----------
+  // Each shape draws a front or back view into a bounding box and returns
+  // a map of placement zones (x, y, w, h) in canvas coordinates so logos
+  // can be overlaid at the right spot. Only used if a mockup fails to load.
+  function drawGarment(c, shape, x, y, w, h, bodyFill, view) {
+    const isBack = view === 'back';
+    c.save();
+    c.fillStyle = bodyFill;
+    c.strokeStyle = 'rgba(0,0,0,0.4)';
+    c.lineWidth = 1.5;
+
+    const isLight = isLightHex(bodyFill);
+    const shade = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
+    const zones = {};
+
+    // Common reference points
+    const cx = x + w / 2;
+    const shoulderY = y + h * 0.18;
+    const hemY = y + h * 0.96;
+
+    if (shape === 'hoodie' || shape === 'hoodie_zip') {
+      // Hood + body + sleeves
+      // Hood
+      c.beginPath();
+      c.moveTo(cx - w * 0.18, y + h * 0.05);
+      c.bezierCurveTo(cx - w * 0.05, y, cx + w * 0.05, y, cx + w * 0.18, y + h * 0.05);
+      c.lineTo(cx + w * 0.20, y + h * 0.22);
+      c.lineTo(cx - w * 0.20, y + h * 0.22);
+      c.closePath();
+      c.fill(); c.stroke();
+      // Body + sleeves
+      c.beginPath();
+      c.moveTo(x + w * 0.08, shoulderY);                    // left shoulder out
+      c.lineTo(x, y + h * 0.32);                            // left sleeve top
+      c.lineTo(x + w * 0.04, y + h * 0.62);                 // sleeve cuff start
+      c.lineTo(x + w * 0.15, y + h * 0.58);                 // sleeve cuff end
+      c.lineTo(x + w * 0.22, y + h * 0.35);                 // armpit
+      c.lineTo(x + w * 0.22, hemY);                         // side
+      c.lineTo(x + w * 0.78, hemY);                         // hem
+      c.lineTo(x + w * 0.78, y + h * 0.35);                 // side
+      c.lineTo(x + w * 0.85, y + h * 0.58);                 // sleeve cuff start
+      c.lineTo(x + w * 0.96, y + h * 0.62);                 // sleeve cuff end
+      c.lineTo(x + w, y + h * 0.32);                        // right sleeve top
+      c.lineTo(x + w * 0.92, shoulderY);                    // right shoulder
+      c.lineTo(x + w * 0.62, y + h * 0.22);                 // neckline right
+      c.lineTo(x + w * 0.38, y + h * 0.22);                 // neckline left
+      c.closePath();
+      c.fill(); c.stroke();
+      if (!isBack) {
+        // Pouch / pocket front (decorative)
+        c.fillStyle = shade;
+        c.beginPath();
+        c.moveTo(x + w * 0.30, y + h * 0.55);
+        c.lineTo(x + w * 0.70, y + h * 0.55);
+        c.lineTo(x + w * 0.68, y + h * 0.78);
+        c.lineTo(x + w * 0.32, y + h * 0.78);
+        c.closePath();
+        c.fill();
+        // Zip line if hoodie_zip
+        if (shape === 'hoodie_zip') {
+          c.strokeStyle = 'rgba(0,0,0,0.4)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(cx, y + h * 0.22);
+          c.lineTo(cx, hemY);
+          c.stroke();
+        }
+        // Drawstrings
+        c.strokeStyle = isLight ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.55)';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(x + w * 0.43, y + h * 0.22);
+        c.lineTo(x + w * 0.45, y + h * 0.36);
+        c.moveTo(x + w * 0.57, y + h * 0.22);
+        c.lineTo(x + w * 0.55, y + h * 0.36);
+        c.stroke();
+      }
+
+      // Zones
+      zones.left_chest   = { x: x + w * 0.27, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
+      zones.right_chest  = { x: x + w * 0.59, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
+      if (shape === 'hoodie') zones.large_front = { x: x + w * 0.335, y: y + h * 0.325, w: w * 0.33, h: h * 0.22 };
+      zones.centre_back  = { x: x + w * 0.30, y: y + h * 0.32, w: w * 0.40, h: h * 0.35 };
+      zones.upper_back   = { x: x + w * 0.28, y: y + h * 0.26, w: w * 0.44, h: h * 0.08 };
+      zones.left_sleeve  = { x: x + w * 0.04, y: y + h * 0.40, w: w * 0.13, h: h * 0.10 };
+      zones.right_sleeve = { x: x + w * 0.83, y: y + h * 0.40, w: w * 0.13, h: h * 0.10 };
+
+    } else if (shape === 'tshirt' || shape === 'polo') {
+      // Short-sleeve tee body
+      c.beginPath();
+      c.moveTo(x + w * 0.10, shoulderY);                    // left shoulder
+      c.lineTo(x, y + h * 0.30);                            // sleeve outer
+      c.lineTo(x + w * 0.10, y + h * 0.40);                 // sleeve hem
+      c.lineTo(x + w * 0.22, y + h * 0.36);                 // armpit
+      c.lineTo(x + w * 0.20, hemY);                         // side
+      c.lineTo(x + w * 0.80, hemY);                         // hem
+      c.lineTo(x + w * 0.78, y + h * 0.36);                 // armpit
+      c.lineTo(x + w * 0.90, y + h * 0.40);                 // sleeve hem
+      c.lineTo(x + w, y + h * 0.30);                        // sleeve outer
+      c.lineTo(x + w * 0.90, shoulderY);                    // right shoulder
+      // Neckline
+      if (shape === 'polo' && !isBack) {
+        c.lineTo(x + w * 0.62, y + h * 0.21);
+        c.lineTo(x + w * 0.55, y + h * 0.32);               // collar V right
+        c.lineTo(x + w * 0.45, y + h * 0.32);               // collar V left
+        c.lineTo(x + w * 0.38, y + h * 0.21);
+      } else {
+        c.bezierCurveTo(
+          x + w * 0.62, y + h * 0.20,
+          x + w * 0.38, y + h * 0.20,
+          x + w * 0.38, shoulderY
+        );
+      }
+      c.closePath();
+      c.fill(); c.stroke();
+      // Polo collar visualised
+      if (shape === 'polo' && !isBack) {
+        c.strokeStyle = 'rgba(0,0,0,0.4)';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(x + w * 0.38, y + h * 0.21);
+        c.lineTo(x + w * 0.30, y + h * 0.28);
+        c.moveTo(x + w * 0.62, y + h * 0.21);
+        c.lineTo(x + w * 0.70, y + h * 0.28);
+        c.stroke();
+        // Placket
+        c.beginPath();
+        c.moveTo(cx, y + h * 0.32);
+        c.lineTo(cx, y + h * 0.48);
+        c.stroke();
+      }
+
+      zones.left_chest   = { x: x + w * 0.26, y: y + h * 0.38, w: w * 0.14, h: h * 0.10 };
+      zones.right_chest  = { x: x + w * 0.60, y: y + h * 0.38, w: w * 0.14, h: h * 0.10 };
+      if (shape === 'tshirt') zones.large_front = { x: x + w * 0.29, y: y + h * 0.27, w: w * 0.42, h: h * 0.35 };
+      zones.centre_back  = { x: x + w * 0.28, y: y + h * 0.38, w: w * 0.44, h: h * 0.35 };
+      zones.upper_back   = { x: x + w * 0.26, y: y + h * 0.30, w: w * 0.48, h: h * 0.08 };
+      zones.left_sleeve  = { x: x + w * 0.02, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
+      zones.right_sleeve = { x: x + w * 0.85, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
+
+    } else if (shape === 'hivis_vest') {
+      // Sleeveless vest with reflective bands
+      c.beginPath();
+      c.moveTo(x + w * 0.15, shoulderY);
+      c.lineTo(x + w * 0.10, y + h * 0.35);
+      c.lineTo(x + w * 0.10, hemY);
+      c.lineTo(x + w * 0.90, hemY);
+      c.lineTo(x + w * 0.90, y + h * 0.35);
+      c.lineTo(x + w * 0.85, shoulderY);
+      c.bezierCurveTo(
+        x + w * 0.62, y + h * 0.20,
+        x + w * 0.38, y + h * 0.20,
+        x + w * 0.15, shoulderY
+      );
+      c.closePath();
+      c.fill(); c.stroke();
+      // Reflective bands — horizontal silver across torso
+      c.fillStyle = 'rgba(220,225,235,0.85)';
+      c.fillRect(x + w * 0.10, y + h * 0.55, w * 0.80, h * 0.06);
+      c.fillRect(x + w * 0.10, y + h * 0.72, w * 0.80, h * 0.06);
+      // Vertical bands on shoulders
+      c.fillRect(x + w * 0.30, y + h * 0.22, w * 0.05, h * 0.30);
+      c.fillRect(x + w * 0.65, y + h * 0.22, w * 0.05, h * 0.30);
+      // Zip line down centre
+      if (!isBack) {
+        c.strokeStyle = 'rgba(0,0,0,0.5)';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(cx, y + h * 0.24);
+        c.lineTo(cx, hemY);
+        c.stroke();
+      }
+
+      zones.left_chest   = { x: x + w * 0.16, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
+      zones.right_chest  = { x: x + w * 0.70, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
+      zones.centre_back  = { x: x + w * 0.18, y: y + h * 0.30, w: w * 0.64, h: h * 0.20 };
+      zones.upper_back   = { x: x + w * 0.16, y: y + h * 0.24, w: w * 0.68, h: h * 0.08 };
+      // No sleeves
+      zones.left_sleeve  = null;
+      zones.right_sleeve = null;
+
+    } else if (shape === 'hivis_jacket') {
+      // Long-sleeve hi-vis bomber with reflective bands
+      c.beginPath();
+      c.moveTo(x + w * 0.08, shoulderY);
+      c.lineTo(x + w * 0.02, y + h * 0.32);
+      c.lineTo(x + w * 0.05, y + h * 0.70);
+      c.lineTo(x + w * 0.18, y + h * 0.68);
+      c.lineTo(x + w * 0.22, y + h * 0.40);
+      c.lineTo(x + w * 0.22, hemY);
+      c.lineTo(x + w * 0.78, hemY);
+      c.lineTo(x + w * 0.78, y + h * 0.40);
+      c.lineTo(x + w * 0.82, y + h * 0.68);
+      c.lineTo(x + w * 0.95, y + h * 0.70);
+      c.lineTo(x + w * 0.98, y + h * 0.32);
+      c.lineTo(x + w * 0.92, shoulderY);
+      c.lineTo(x + w * 0.62, y + h * 0.22);
+      c.lineTo(x + w * 0.38, y + h * 0.22);
+      c.closePath();
+      c.fill(); c.stroke();
+      // Reflective bands torso
+      c.fillStyle = 'rgba(220,225,235,0.85)';
+      c.fillRect(x + w * 0.22, y + h * 0.58, w * 0.56, h * 0.05);
+      c.fillRect(x + w * 0.22, y + h * 0.75, w * 0.56, h * 0.05);
+      // Reflective bands sleeves
+      c.fillRect(x + w * 0.02, y + h * 0.55, w * 0.20, h * 0.04);
+      c.fillRect(x + w * 0.78, y + h * 0.55, w * 0.20, h * 0.04);
+      // Collar
+      c.strokeStyle = 'rgba(0,0,0,0.4)';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(x + w * 0.38, y + h * 0.22);
+      c.lineTo(x + w * 0.42, y + h * 0.30);
+      c.lineTo(x + w * 0.58, y + h * 0.30);
+      c.lineTo(x + w * 0.62, y + h * 0.22);
+      c.stroke();
+      // Zip
+      if (!isBack) {
+        c.beginPath();
+        c.moveTo(cx, y + h * 0.30);
+        c.lineTo(cx, hemY);
+        c.stroke();
+      }
+
+      zones.left_chest   = { x: x + w * 0.27, y: y + h * 0.34, w: w * 0.14, h: h * 0.10 };
+      zones.right_chest  = { x: x + w * 0.59, y: y + h * 0.34, w: w * 0.14, h: h * 0.10 };
+      zones.centre_back  = { x: x + w * 0.28, y: y + h * 0.36, w: w * 0.44, h: h * 0.20 };
+      zones.upper_back   = { x: x + w * 0.26, y: y + h * 0.30, w: w * 0.48, h: h * 0.06 };
+      zones.left_sleeve  = { x: x + w * 0.03, y: y + h * 0.42, w: w * 0.16, h: h * 0.10 };
+      zones.right_sleeve = { x: x + w * 0.81, y: y + h * 0.42, w: w * 0.16, h: h * 0.10 };
+    }
+
+    c.restore();
+    return zones;
+  }
+
+  /* where the garment is in its drawing: the files have a wide empty border, so it is drawn larger without it */
+  function inkOf(img) {
+    if (img.ink) return img.ink;
+    const w = 170, h = Math.max(1, Math.round(w * img.height / img.width)), c = document.createElement('canvas'), x = c.getContext('2d');
+    let l = w, r = 0, t = h, b = 0;
+    c.width = w; c.height = h;
+    try {
+      x.drawImage(img, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data;
+      for (let i = 3; i < d.length; i += 4) {
+        if (d[i] < 13) continue;
+        const px = (i >> 2) % w, py = Math.floor((i >> 2) / w);
+        l = Math.min(l, px); r = Math.max(r, px + 1); t = Math.min(t, py); b = Math.max(b, py + 1);
+      }
+    } catch (e) {}
+    return (img.ink = r > l && b > t ? { x: l / w, y: t / h, w: (r - l) / w, h: (b - t) / h } : { x: 0, y: 0, w: 1, h: 1 });
+  }
+
+  // ---------- Main draw ----------
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const g = activeGarment();
+    if (!g) return;
+    logoTip(); showNames();
+
+    // Fit a portrait-style box in the canvas
+    const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
+    const padT = 24 * u;
+    const availW = W - 16 * u;
+    const availH = H - padT - 12 * u;
+    const aspect = 0.85;
+    let bw, bh;
+    bh = availH;
+    bw = bh * aspect;
+    if (bw > availW) { bw = availW; bh = bw / aspect; }
+    const bx = (W - bw) / 2;
+    const by = padT + (availH - bh) / 2;
+
+    // Resolve mockup image. For tintable SVG garments the cache key includes
+    // the chosen colour hex so each colour gets its own pre-recoloured image.
+    // The SVG sentinel substitution happens upstream in getMockupImage()
+    // before the image is rasterised, so no canvas tinting is needed here.
+    const src       = mockupFor(g, state.colourCode, state.colourHex);
+    const mockupImg = src ? tintedImageCache[src.key] : null;
+    const usePhoto  = !!mockupImg;
+
+    let zones, wide = bw;
+    if (usePhoto) {
+      // The garment as large as the picture allows, preserving its aspect; pw × ph is the whole drawing at that size
+      const ink = inkOf(mockupImg);
+      const fit = Math.min(availH / (mockupImg.height * ink.h), availW * 0.66 / (mockupImg.width * ink.w));
+      const pw = mockupImg.width * fit, ph = mockupImg.height * fit;
+      wide = pw * ink.w;
+      const px = (W - wide) / 2 - ink.x * pw;
+      const py = padT + (availH - ph * ink.h) / 2 - ink.y * ph;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(22,35,61,0.22)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 12;
+      ctx.drawImage(mockupImg, px, py, pw, ph);
+      ctx.restore();
+
+      // Build zone map in canvas coordinates from percentage zones on the photo
+      zones = {};
+      const zdef = (g.mockup && g.mockup.zones) || {};
+      Object.keys(zdef).forEach(k => {
+        const z = zdef[k];
+        if (!z) return;
+        zones[k] = { x: px + z.x * pw, y: py + z.y * ph, w: z.w * pw, h: z.h * ph };
+      });
+    } else {
+      // Silhouette fallback — canvas-drawn garment shape with its built-in zones
+      zones = drawGarment(ctx, g.shape, bx, by, bw, bh, state.colourHex, state.view);
+    }
+
+    // Draw placement zones — outlined yellow boxes, filled with the logo if uploaded.
+    // Left and right mean the wearer's, so on the front view they are the other way round.
+    const mark = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.4 ? '#16233D' : '#E8F338';   /* yellow can't be seen on white or hi-vis */
+    const SWAP = { left_chest: 'right_chest', right_chest: 'left_chest', left_sleeve: 'right_sleeve', right_sleeve: 'left_sleeve' };
+    state.placements.forEach(key => {
+      if (!placementShows(CONFIG.placements.find(p => p.key === key), state.view)) return;
+      const z = zones[state.view === 'front' ? (SWAP[key] || key) : key];
+      if (!z) return;
+      // Outline box
+      ctx.save();
+      ctx.strokeStyle = mark;
+      ctx.lineWidth = Math.max(1.5, u);
+      ctx.setLineDash([4 * u, 3 * u]);
+      ctx.strokeRect(z.x, z.y, z.w, z.h);
+      ctx.setLineDash([]);
+      // Logo inside, fitted
+      if (state.image) {
+        const ar = state.image.width / state.image.height;
+        let lw, lh;
+        if (ar >= z.w / z.h) { lw = z.w * 0.92; lh = lw / ar; }
+        else                  { lh = z.h * 0.92; lw = lh * ar; }
+        ctx.drawImage(state.image, z.x + (z.w - lw) / 2, z.y + (z.h - lh) / 2, lw, lh);
+      } else {
+        // Placeholder label inside the zone
+        ctx.fillStyle = mark;
+        ctx.font = '600 ' + Math.round(10 * u) + 'px "Barlow Condensed", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const label = (CONFIG.placements.find(p => p.key === key) || {}).head || key;
+        const say = [state.file ? 'YOUR LOGO' : label, 'LOGO'].find(w => ctx.measureText(w).width < z.w - 4 * u);   // the box alone when neither fits
+        if (say) ctx.fillText(say, z.x + z.w / 2, z.y + z.h / 2);
+      }
+      ctx.restore();
+    });
+
+    /* the name in its place, to scale */
+    const spot = state.naming && nameSpot(), side = spot === 'upper_back' ? 'back' : 'front', nz = spot && state.view === side ? zones['name_' + side] || zones[SWAP[spot] || spot] : null;
+    if (nz) {
+      const h = Math.min(NAMES.at[spot].high * nz.w / nameWide(spot), nz.h * 0.75), box = Math.min(h * 1.9, nz.h), cy = Math.min(nz.y + nz.h / 2, side === 'back' && state.placements.has('centre_back') ? zones.centre_back.y - box / 2 - 3 * u : H);   /* above a logo on the back */
+      ctx.save();
+      ctx.strokeStyle = mark; ctx.lineWidth = Math.max(1.5, u); ctx.setLineDash([4 * u, 3 * u]);
+      ctx.strokeRect(nz.x, cy - box / 2, nz.w, box); ctx.setLineDash([]);
+      letters(sample(), nz.x + nz.w / 2, cy + h * 0.04, nz.w * 0.94, h);
+      ctx.restore();
+    }
+
+    /* a chest logo is a few millimetres wide on a phone, so it is shown again beside the garment, close up */
+    const room = Math.max((W - wide) / 2 - 18 * u, 78 * u);   /* on a phone it may sit over the hem, where no logo goes */
+    if (state.image) {
+      const w = Math.min(room, 170 * u), h = w * 0.7, x = W - w - 10 * u, y = H - h - 10 * u, k = Math.min(w * 0.84 / state.image.width, h * 0.8 / state.image.height);
+      ctx.save();
+      ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = '#E8F338'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
+      ctx.drawImage(state.image, x + (w - state.image.width * k) / 2, y + (h - state.image.height * k) / 2, state.image.width * k, state.image.height * k);
+      ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#E8F338';
+      if (!nz) ctx.fillText('CLOSE UP', x, y - 5 * u);
+      ctx.restore();
+    }
+    if (nz) {   /* and so is a name, on top of it */
+      const w = Math.min(room, 170 * u), h = w * 0.36, x = W - w - 10 * u, y = H - h - 10 * u - (state.image ? w * 0.7 + 6 * u : 0);
+      ctx.save();
+      ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = '#E8F338'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
+      letters(sample(), x + w / 2, y + h * 0.52, w * 0.86, h * 0.46);
+      ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#16233D'; ctx.fillRect(x - ctx.lineWidth / 2, y - 17 * u, ctx.measureText('CLOSE UP').width + 8 * u, 16 * u);   /* it may sit on a sleeve */
+      ctx.fillStyle = '#E8F338'; ctx.fillText('CLOSE UP', x + 3 * u, y - 5 * u);
+      ctx.restore();
+    }
+
+    // Top-right badge — garment · decoration · placement count
+    ctx.save();
+    const d = activeDecoration();
+    const badge = g.head + ' · ' + state.colourName.toUpperCase() + ' · ' + state.placements.size + ' LOGO' + (state.placements.size === 1 ? '' : 'S') + (state.naming ? ' + NAME' : '');
+    ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif';
+    const mm = ctx.measureText(badge);
+    const tbx = W - mm.width - 12 * u;   // top right: Front and Back sit top left
+    const tby = 8 * u;
+    ctx.fillStyle = '#E8F338';
+    ctx.fillRect(tbx - 4 * u, tby, mm.width + 8 * u, 16 * u);
+    ctx.fillStyle = '#16233D';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badge, tbx, tby + 8.5 * u);
+    ctx.restore();
+  }
+
+  // ---------- File handling (optional logo) ----------
+  async function processFile(file, was) {   /* was = the design it was sold with, when it comes back from the cart */
+    if (!file) return;
+    const still = state.file ? ' We still have ' + state.imageName + '.' : '';
+    if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(file.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(file.type) || !file.size) {
+      showFlash((file.size ? 'We can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'That file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showFlash('That file is over 20 MB, so it wasn’t added. Save a smaller copy and upload that.' + still, 'error');
+      return;
+    }
+    state.file = file;
+    state.imageName = file.name;
+    state.whole = state.cut = state.image = state.logoInk = null; state.boxed = false;
+    try {
+      showWork('READING LOGO', file.name, 30);
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (isPdf) {
+        state.image = null;
+        state.imageName = file.name;
+        fileName.classList.remove('is-empty');
+        fileName.innerHTML = '<span class="tag">PDF · NO PREVIEW</span>' + file.name;
+      } else {
+        const dataUrl = await readAsDataURL(file);
+        const img = await loadImage(dataUrl);
+        state.whole = VEFiles.snug(img);
+        state.boxed = logoInk(img).box;
+        /* a plain white background comes off; a coloured one stays until they say otherwise */
+        state.cut = state.boxed ? VEFiles.cutout(img) : null;
+        state.logoBg = !state.cut ? '' : was && was.logoBg ? was.logoBg : state.cut.white ? 'off' : 'keep';
+        if (!was) state.logoTint = '';
+        logoUp();
+        state.imageName = file.name;
+        fileName.classList.remove('is-empty');
+        fileName.innerHTML = '<span class="tag">LOGO</span>' + file.name;
+      }
+      hideWork();
+      refreshPricing();
+      draw();
+    } catch (e) {
+      console.error(e);
+      /* no preview for this one, but the file itself still goes with the order */
+      state.image = null;
+      fileName.classList.remove('is-empty');
+      fileName.innerHTML = '<span class="tag">NO PREVIEW</span>' + file.name;
+      showFlash('We can’t preview this file, but it will come to us with your order.', 'success');
+      hideWork();
+      draw();
+    }
+  }
+  fileInput.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) processFile(f);
+  });
+
+  // ---------- Single-select cards (garment, decoration) ----------
+  garmentWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-fcard'); if (!b) return;
+    garmentWrap.querySelectorAll('.se-fcard').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    const large = state.placements.has('large_front');
+    state.garmentKey = b.dataset.key;
+    const g = activeGarment(), fits = !!g.mockup.zones.large_front, name = g.key === 'hoodie_zip' ? 'zip hoodie' : g.head.toLowerCase();
+    sayPlace('');
+    if (parked && fits) { state.placements = parked; parked = false; }
+    else if (large && !fits) { parked = new Set(state.placements); sayPlace('A large front print doesn’t fit on a ' + name + ', so ' + (Array.from(state.placements).some(k => k !== 'large_front' && g.mockup.zones[k]) ? 'we took it off for now.' : 'your logo is on the left chest for now.')); }
+    rebuildColourGrid();
+    syncViews();
+    refreshPricing();
+    ensureCurrentMockup();
+  });
+  decWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-fcard'); if (!b) return;
+    decWrap.querySelectorAll('.se-fcard').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    state.decorationKey = b.dataset.key;
+    refreshPricing();
+  });
+
+  // ---------- Multi-select cards (placements) ----------
+  placementWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-fcard'); if (!b) return;
+    const key = b.dataset.key;
+    parked = false;
+    if (state.placements.has(key)) {
+      // Don't allow removing the last placement
+      if (state.placements.size === 1) {
+        showFlash('At least one placement zone is required.', 'error');
+        return;
+      }
+      state.placements.delete(key);
+      sayPlace('');
+    } else {
+      const was = Array.from(state.placements), off = without(key).filter(k => state.placements.has(k));
+      state.placements = picked(key);
+      sayPlace(!off.length ? '' : key === 'large_front' ? 'A large front print takes the place of a chest logo.' : 'A chest logo takes the place of the large front print.', off.length && { say: key === 'large_front' ? 'Back to the ' + off.map(k => headOf(k).toLowerCase()).join(' and ') : 'Back to the large front print', to: was });
+      /* turn the garment round to the placement just picked */
+      const pl = CONFIG.placements.find(p => p.key === key);
+      if (!placementShows(pl, state.view)) state.view = pl.view;
+    }
+    syncViews(); refreshPricing(); ensureCurrentMockup();
+  });
+
+  // ---------- Colour pick ----------
+  colourGrid.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-swatch-btn'); if (!b) return;
+    const g = activeGarment();
+    const c = g.colours.find(x => x.code === b.dataset.code);
+    if (!c) return;
+    state.colourCode = c.code;
+    state.colourHex  = c.hex;
+    state.colourName = c.name;
+    colourGrid.querySelectorAll('.se-swatch-btn').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    updateColourReadout();
+    ensureCurrentMockup();
+  });
+
+  // ---------- Size counters ----------
+  sizesWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-step]');
+    if (!btn) return;
+    const sizeKey = btn.dataset.size;
+    const step = parseInt(btn.dataset.step, 10);
+    const next = Math.max(0, Math.min(999, (state.sizes[sizeKey] | 0) + step));
+    state.sizes[sizeKey] = next;
+    const input = sizesWrap.querySelector('input[data-size="' + sizeKey + '"]');
+    if (input) input.value = next;
+    refreshPricing();
+  });
+  sizesWrap.addEventListener('input', (e) => {
+    const input = e.target.closest('input[data-size]');
+    if (!input) return;
+    let v = parseInt(input.value, 10);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > 999) v = 999;
+    input.value = v;
+    state.sizes[input.dataset.size] = v;
+    refreshPricing();
+  });
+
+  // ---------- Cart ----------
+  /* the names as we print them. ends: only the first and the last, to find the file by */
+  function everyName(ends) {
+    const all = list.map((x, i) => (i + 1) + '. ' + (x.name || '(no name)') + ' | ' + x.size + (x.many > 1 ? ' | ' + x.many + ' garments' : ''));
+    return ends ? all[0] + ' … ' + all[all.length - 1] + ' (all of them in the file)' : all.join(';\n');
+  }
+  cartBtn.addEventListener('click', async () => {
+    const wrong = namesWrong();
+    if (wrong) {
+      showFlash(wrong, 'error');
+      namesIn.scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (totalUnits() === 0) {
+      showFlash('Tell us how many of each size first.', 'error');
+      sizesWrap.scrollIntoView({ block: 'center' });
+      return;
+    }
+    const q = quote();
+    const notes = notesIn.value.trim();
+    const g = activeGarment();
+    const d = activeDecoration();
+    const placementList = Array.from(state.placements)
+      .map(k => CONFIG.placements.find(p => p.key === k))
+      .filter(Boolean);
+    const sizeBreakdown = CONFIG.sizes
+      .filter(s => (state.sizes[s.key] | 0) > 0)
+      .map(s => s.key + ': ' + state.sizes[s.key])
+      .join(', ');
+
+    const props = {
+      'Product': 'Printed workwear',
+      'Garment':            g.head + ' (' + g.sub + ')',
+      'Garment colour':     state.colourName + ' [' + state.colourCode + ']',
+      'Logo placements':    placementList.map(p => p.head + (p.key === 'large_front' ? ' (up to ' + (g.key === 'hoodie' ? '28 x 22' : '28 x 28') + ' cm)' : '')).join(', '),
+      'Number of zones':    placementList.length,
+      'Size breakdown':     sizeBreakdown,
+      'Total units':        q.qty,
+      'Names':              !state.naming ? '' : named() + ' x ' + CONFIG.currency + NAMES.price.toFixed(2) + ', ' + headOf(nameSpot()) + ', up to ' + nameWide(nameSpot()) + ' cm wide, in ' + nameInk(),
+      'Full list, name | size': !state.naming ? '' : everyName(),
+      'Price each':         CONFIG.currency + q.each.toFixed(2),
+      'Price':              CONFIG.currency + q.total.toFixed(2),
+      'Logo filename':      state.imageName || 'TO FOLLOW BY EMAIL',
+      'Logo background':    !state.cut ? '' : { keep: 'Printed, as a box', off: 'Taken off', all: 'Taken off, inside the letters too' }[state.logoBg],
+      'Logo colour':        state.logoTint ? 'All in ' + state.logoTint : '',
+      'Notes':              notes,
+      '_preview_at':        new Date().toISOString()
+    };
+    const files = state.file ? [{ label: 'Logo', file: state.file, name: state.imageName }] : [], long = 'Full list, name | size';
+    if (!q.variant) {
+      showFlash('That one needs pricing by hand — taking you to the quote form with your file.', 'success');
+      VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom workwear'].concat(VEFiles.lines(props)), files: files });
+      return;
+    }
+    /* a long list goes with the order as a text file */
+    if (props[long].length > 400) { files.push({ label: 'Full list (file)', file: new File([props[long]], 'names-and-sizes.txt', { type: 'text/plain' }) }); props[long] = everyName(1); }
+    cartBtn.classList.add('is-busy');
+    cartBtn.disabled = true;
+    props._design = VEFiles.hold('workwear', Object.assign(settings(), { notes }), state.file, () => VEPics.shrink(canvas, canvas.width, canvas.height));
+
+    try {
+      const body = VEFiles.form(q.variant, props, files.concat(VEFiles.shot(canvas)));
+      body.set('quantity', q.qty);   // VEFiles.form writes 1: this line is qty x the price each
+      const r = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: body
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.description || 'Cart error');
+      }
+      VEFiles.added({ what: q.qty + ' × ' + g.head.toLowerCase() + ', ' + sizeBreakdown + ', ' + fmt(q.total), more: 'Add another garment', again: nextGarment });
+    } catch (e) {
+      showFlash(VEFiles.sorry(e), 'error');
+    }
+    cartBtn.classList.remove('is-busy');
+    cartBtn.disabled = false;
+  });
+  /* another garment: the logo and where it goes stay, the sizes start again */
+  function nextGarment() {
+    if (state.naming && list.length) { lastList = namesIn.value; namesIn.value = ''; namesIn.dispatchEvent(new Event('input', { bubbles: true })); }
+    CONFIG.sizes.forEach(s => { state.sizes[s.key] = 0; });
+    sizesWrap.querySelectorAll('input').forEach(i => { i.value = 0; });
+    refreshPricing();
+    garmentWrap.scrollIntoView({ block: 'center' });
+  }
+
+  // ---------- Init ----------
+  readNames();
+  if (state.naming) countNames();
+  try { document.fonts.load('700 40px "Barlow Condensed"').then(draw); } catch (e) {}   /* the letters of the names */
+  syncViews();
+  refreshPricing();
+  draw();
+  ensureCurrentMockup();
+  /* after Back the browser still holds the file: put it back on the page */
+  window.addEventListener('pageshow', () => { if (!state.file && fileInput.files[0]) processFile(fileInput.files[0], last); });
+  VEFiles.reopen(f => { if (!state.file) processFile(f, last); });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 120);
+  });
+})();
+</script>
+
+{%- comment -%} Server-rendered copy, FAQ and schema for search engines {%- endcomment -%}
+{%- assign key = 'workwear' -%}{%- include 've-seo-block' -%}

@@ -1,0 +1,147 @@
+{%- comment -%}
+  Vector Edge: van graphics by trade (page /pages/van-trades).
+  One card per trade: a picture, the van, the price, what is in that price, and a link that opens the van designer with that van filled in.
+  A link is "/pages/van-designer#v=" and the starting point in base64 (see ve-van-trades.js). It goes onto what the customer typed before.
+  To make a link for another trade: fill in the van designer, press "Save or send this picture" and copy the link it gives.
+  Prices here are typed by hand: change them when the prices of the van designer change.
+{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-vt { padding:{{ section.settings.padding_top }}px 2rem {{ section.settings.padding_bottom }}px; }
+  #shopify-section-{{ section.id }} .ve-vt__inner { width:100%; max-width:calc(var(--page-width, 120rem) - 10rem); margin:0 auto; }
+  #shopify-section-{{ section.id }} .ve-vt__head { max-width:760px; margin-bottom:2.8rem; }
+  #shopify-section-{{ section.id }} .ve-vt__eyebrow { color:rgb(var(--color-button)); text-transform:uppercase; letter-spacing:.14em; font-family:var(--font-heading-family); font-size:1.3rem; }
+  #shopify-section-{{ section.id }} .ve-vt__title { font-size:clamp(3rem,4vw,4.6rem); text-transform:uppercase; margin:.8rem 0 1rem; }
+  #shopify-section-{{ section.id }} .ve-vt__intro { font-size:1.6rem; line-height:1.55; margin:0; color:rgba(var(--color-foreground),.8); }
+  #shopify-section-{{ section.id }} .ve-vt__jump { display:none; }
+  #shopify-section-{{ section.id }} .ve-vt__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2rem; }
+  #shopify-section-{{ section.id }} .ve-vt-card { position:relative; display:flex; flex-direction:column; border:1px solid rgba(var(--color-foreground),.14); background:rgba(var(--color-foreground),.03); transition:border-color .2s; scroll-margin-top:12rem; }
+  #shopify-section-{{ section.id }} .ve-vt-card:hover { border-color:rgb(var(--color-button)); }
+  #shopify-section-{{ section.id }} .ve-vt-card__pic { aspect-ratio:16/9; background:#f7f7f8; }
+  #shopify-section-{{ section.id }} .ve-vt-card__pic img { width:100%; height:100%; object-fit:cover; display:block; }
+  #shopify-section-{{ section.id }} .ve-vt-card__body { padding:1.8rem; display:flex; flex-direction:column; flex:1; }
+  #shopify-section-{{ section.id }} .ve-vt-card__title { font-family:var(--font-heading-family); text-transform:uppercase; font-size:2.1rem; line-height:1.15; margin:0 0 .4rem; }
+  #shopify-section-{{ section.id }} .ve-vt-card__van { margin:0; font-size:1.4rem; line-height:1.4; color:rgba(var(--color-foreground),.75); }
+  #shopify-section-{{ section.id }} .ve-vt-card__price { margin:1rem 0 0; font-size:1.4rem; line-height:1.4; }
+  #shopify-section-{{ section.id }} .ve-vt-card__price b { font-family:var(--font-heading-family); font-size:2.6rem; line-height:1.1; margin-right:.6rem; }
+  #shopify-section-{{ section.id }} .ve-vt-card__in { list-style:none; margin:1rem 0 1.8rem; padding:0; flex:1; font-size:1.4rem; line-height:1.45; color:rgba(var(--color-foreground),.85); }
+  #shopify-section-{{ section.id }} .ve-vt-card__in li { position:relative; padding:.3rem 0 .3rem 2.2rem; }
+  #shopify-section-{{ section.id }} .ve-vt-card__in li::before { content:''; position:absolute; left:.3rem; top:.85rem; width:1.1rem; height:.55rem; border:solid rgb(var(--color-button)); border-width:0 0 2px 2px; transform:rotate(-45deg); }
+  #shopify-section-{{ section.id }} .ve-vt-card__go { display:flex; align-items:center; justify-content:center; min-height:4.6rem; border-radius:999px; padding:.8rem 1.2rem; text-align:center; text-decoration:none; font-weight:700; font-size:1.5rem; line-height:1.2; background:rgb(var(--color-button)); color:rgb(var(--color-button-text)); }
+  #shopify-section-{{ section.id }} .ve-vt-card__go::after { content:''; position:absolute; inset:0; }
+  #shopify-section-{{ section.id }} .ve-vt__note { max-width:80ch; margin:2.4rem 0 0; font-size:1.5rem; line-height:1.6; color:rgba(var(--color-foreground),.85); }
+  #shopify-section-{{ section.id }} .ve-vt__note a { font-weight:700; color:rgb(var(--color-button)); text-underline-offset:.3rem; }
+  #shopify-section-{{ section.id }} .ve-vt__ways { margin-top:5.6rem; }
+  #shopify-section-{{ section.id }} .ve-vt__ways h2 { font-size:clamp(2.6rem,3.4vw,3.8rem); text-transform:uppercase; margin:0 0 2rem; }
+  #shopify-section-{{ section.id }} .ve-vt__two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+  #shopify-section-{{ section.id }} .ve-vt-way { display:flex; flex-direction:column; align-items:flex-start; padding:2.4rem; border:1px solid rgba(var(--color-foreground),.14); border-top:3px solid rgb(var(--color-button)); }
+  #shopify-section-{{ section.id }} .ve-vt-way h3 { font-size:2.1rem; line-height:1.25; margin:0 0 .9rem; }
+  #shopify-section-{{ section.id }} .ve-vt-way p { flex:1; margin:0 0 1.8rem; font-size:1.5rem; line-height:1.6; color:rgba(var(--color-foreground),.8); }
+  #shopify-section-{{ section.id }} .ve-vt-way a { display:inline-flex; align-items:center; min-height:4.4rem; font-weight:700; font-size:1.5rem; color:rgb(var(--color-button)); text-underline-offset:.4rem; }
+  @media (max-width:1100px){ #shopify-section-{{ section.id }} .ve-vt__grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:749px){
+    #shopify-section-{{ section.id }} .ve-vt__grid, #shopify-section-{{ section.id }} .ve-vt__two { grid-template-columns:minmax(0,1fr); }
+    /* one van under the other here: a way to jump to your own trade */
+    #shopify-section-{{ section.id }} .ve-vt__jump { display:flex; flex-wrap:wrap; gap:.8rem; margin:0 0 2.4rem; }
+    #shopify-section-{{ section.id }} .ve-vt__jump a { display:flex; align-items:center; min-height:4.4rem; padding:0 1.4rem; font-size:1.5rem; text-decoration:none; color:rgb(var(--color-foreground)); border:1px solid rgba(var(--color-foreground),.3); border-radius:999px; }
+    #shopify-section-{{ section.id }} .ve-vt__ways { margin-top:4.4rem; }
+    #shopify-section-{{ section.id }} .ve-vt-way { padding:2rem 1.8rem; }
+  }
+</style>
+<div class="ve-vt color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-vt__inner">
+    <div class="ve-vt__head">
+      {%- if section.settings.eyebrow != blank -%}<span class="ve-vt__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      {%- if section.settings.title_h1 -%}<h1 class="ve-vt__title">{{ section.settings.title }}</h1>{%- else -%}<h2 class="ve-vt__title">{{ section.settings.title }}</h2>{%- endif -%}
+      {%- if section.settings.intro != blank -%}<p class="ve-vt__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 3 -%}
+      <nav class="ve-vt__jump" aria-label="{{ section.settings.jump_label | escape }}">
+        {%- for block in section.blocks -%}<a href="#van-{{ block.settings.name | handleize }}">{{ block.settings.name }}</a>{%- endfor -%}
+      </nav>
+    {%- endif -%}
+    <div class="ve-vt__grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <article class="ve-vt-card" id="van-{{ b.name | handleize }}" {{ block.shopify_attributes }}>
+          <div class="ve-vt-card__pic">
+            {%- if b.image -%}
+              <img src="{{ b.image | image_url: width: 900 }}" alt="{{ b.image.alt | default: b.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="960" height="540">
+            {%- elsif b.picture != 'none' -%}
+              <img src="{{ 've-van-trade-' | append: b.picture | append: '.svg' | asset_url }}" alt="{{ b.alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="960" height="540">
+            {%- endif -%}
+          </div>
+          <div class="ve-vt-card__body">
+            <h2 class="ve-vt-card__title">{{ b.name }}</h2>
+            <p class="ve-vt-card__van">{{ b.van }}</p>
+            <p class="ve-vt-card__price"><b>{{ b.price }}</b>{{ b.price_note }}</p>
+            {%- assign lines = b.in_price | newline_to_br | split: '<br />' -%}
+            <ul class="ve-vt-card__in">
+              {%- for line in lines -%}{%- assign t = line | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+            </ul>
+            <a class="ve-vt-card__go" href="{{ b.link | default: '/pages/van-designer' }}">{{ b.link_label }}</a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.note != blank -%}<div class="ve-vt__note">{{ section.settings.note }}</div>{%- endif -%}
+    {%- if section.settings.ways_title != blank -%}
+      <div class="ve-vt__ways">
+        <h2>{{ section.settings.ways_title }}</h2>
+        <div class="ve-vt__two">
+          {%- for i in (1..2) -%}
+            {%- assign w = 'way' | append: i -%}{%- assign wt = w | append: '_title' -%}{%- assign wx = w | append: '_text' -%}{%- assign wl = w | append: '_label' -%}{%- assign wu = w | append: '_link' -%}
+            <div class="ve-vt-way">
+              <h3>{{ section.settings[wt] }}</h3>
+              <p>{{ section.settings[wx] }}</p>
+              {%- if section.settings[wl] != blank -%}<a href="{{ section.settings[wu] | default: '/pages/van-designer' }}">{{ section.settings[wl] }}</a>{%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "VE Vans by trade",
+  "tag": "section",
+  "class": "ve-section ve-section--van-trades",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
+    { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Vans & vehicles" },
+    { "type":"text","id":"title","label":"Title","default":"Van graphics by trade" },
+    { "type":"checkbox","id":"title_h1","label":"Main heading of the page","default":true },
+    { "type":"textarea","id":"intro","label":"Intro" },
+    { "type":"text","id":"jump_label","label":"Name of the trade buttons on phones (read out, not shown)","default":"Jump to your trade" },
+    { "type":"richtext","id":"note","label":"Note under the vans" },
+    { "type":"header","content":"Two ways to do it" },
+    { "type":"text","id":"ways_title","label":"Title (empty: leave this part out)","default":"Two ways to do it" },
+    { "type":"text","id":"way1_title","label":"First way: title" },
+    { "type":"textarea","id":"way1_text","label":"First way: text" },
+    { "type":"text","id":"way1_label","label":"First way: button" },
+    { "type":"url","id":"way1_link","label":"First way: link" },
+    { "type":"text","id":"way2_title","label":"Second way: title" },
+    { "type":"textarea","id":"way2_text","label":"Second way: text" },
+    { "type":"text","id":"way2_label","label":"Second way: button" },
+    { "type":"url","id":"way2_link","label":"Second way: link" },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":40 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64 }
+  ],
+  "blocks": [ { "type":"trade","name":"Trade","settings":[
+    { "type":"text","id":"name","label":"Trade","default":"Electrician" },
+    { "type":"text","id":"van","label":"Van" },
+    { "type":"text","id":"price","label":"Price","info":"The price the van designer shows for this van. Change it here when it changes there." },
+    { "type":"text","id":"price_note","label":"Words after the price" },
+    { "type":"textarea","id":"in_price","label":"What is in the price, one per line" },
+    { "type":"text","id":"link","label":"Link into the van designer","info":"For another design: fill in the van designer, press Save or send this picture and paste its link here." },
+    { "type":"text","id":"link_label","label":"Button","default":"Start with this van" },
+    { "type":"select","id":"picture","label":"Ready picture","default":"none","options":[
+      { "value":"none","label":"None" }, { "value":"electrician","label":"Electrician" }, { "value":"plumber","label":"Plumber" }, { "value":"gardener","label":"Gardener" }, { "value":"cleaner","label":"Cleaner" },
+      { "value":"dog-walker","label":"Dog walker" }, { "value":"mechanic","label":"Mobile mechanic" }, { "value":"valeter","label":"Valeter" }, { "value":"kitchen-sprayer","label":"Kitchen sprayer" } ] },
+    { "type":"image_picker","id":"image","label":"Your own picture (used in place of the ready one)" },
+    { "type":"text","id":"alt","label":"What the picture shows, for people who cannot see it" }
+  ] } ],
+  "max_blocks": 16,
+  "presets": [ { "name":"VE Vans by trade" } ]
+}
+{% endschema %}

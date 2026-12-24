@@ -1,0 +1,140 @@
+{%- comment -%}
+  Words a customer types -> the designers and pages that do that job, best first, at most `max` (3 if not given).
+  Returns keys for ve-designer-tile, comma separated, or nothing.
+
+    {%- capture keys -%}{%- render 've-designer-match', terms: search.terms -%}{%- endcapture -%}
+
+  One rule per line:  words > keys
+    ,  between words means "or"          +  means "both, in any order"
+    Words match from the start of a word: "letter" also finds "lettering" and "letters".
+    A full stop means the whole word only: "car." finds "car" but not "card".
+  The first rule that fits is used on its own, so keep the exact jobs above the general ones.
+  A rule with no keys means "show no box": the products are already the right answer, or we don't make it.
+{%- endcomment -%}
+{%- capture rules -%}
+number plate,reg plate,registration plate >
+phone number,telephone,your number,contact.,contact us,contact details,whatsapp,speak to,call you > svc-contact,window-lettering
+refund,return,cancel > svc-returns,svc-contact
+permit,parking+disc,parking+sticker,residents+park,staff+park > parking-permits,small-signage
+no parking,permit to work,permit+sign,permit+board,permit holder > small-signage,parking-permits
+permit,park+stick,park+label,park+badge,park+pass,windscreen pass > parking-permits,club-stickers,small-signage
+club+stick > club-stickers,sticker
+park+number,bay+number,bay+mark,car park,carpark,parkin. > building-signs,small-signage,parking-permits
+street+name,road+name > small-signage,building-signs
+chevron,chapter 8 >
+magnet+driving,l plate,learner,driving school,driving instructor > driving-school
+magnet+fridge,fridge,magnet+logo,magnet+small > fridge-magnets,magnetic-signs
+magnet > magnetic-signs,fridge-magnets,driving-school
+hard hat,hardhat,helmet,site hat > hard-hat-stickers,id-labels
+driving+my,hows my,how s my,blind spot,no tools,dash cam,dashcam,tail lift,frequent stop,speed limit > drive-stickers,fleet-numbers
+cab height,height notice,height sticker > cab-height
+vehicle check,van check,walkaround,defect > vehicle-check-qr,fleet-numbers
+van+letter,vehicle+letter,car+letter,truck+letter,lorry+letter,trailer+letter,boat,horsebox,horse box,caravan,camper,motorhome,trailer. > vehicle-lettering,van,svc-van
+fleet+number,van+number,vehicle+number,truck+number,trailer+number,unit number > fleet-numbers,drive-stickers,vehicle-check-qr
+motorbike,motorcycle,motor bike,blood bike > moped-graphics,vehicle-lettering,fleet-numbers
+moped,scooter,deliveroo,uber eats,just eat,delivery+bike,delivery+box,food+bike,food+delivery,food+box,takeaway,courier,bike box > delivery-box,moped-graphics
+google,review,trustpilot,testimonial > review-plate,nfc-tags,qr-codes
+nfc,tap to,smart tag,contactless > nfc-tags,review-plate,qr-codes
+weight+label,weight+stick,weight+number,weight stack,weight plate,gym+label,gym+stick,gym machine,gym equipment > weight-stack-labels,id-labels
+service label,service stick,serviced by,service due,next due,next service,boiler+label,boiler+stick,tested by,installed by,maintenance label,write on > service-labels,id-labels
+label+qr,qr+asset,qr+tag > id-labels,qr-codes,nfc-tags
+loyalty,stamp card,reward card > qr-codes,nfc-tags
+price list,pricelist,price board,price sign,price+salon,price+barber,tariff,barber,salon,nail bar,hairdress,treatment,menu board,menu sign,menu poster > price-lists,opening-hours,window-lettering
+table+qr,menu,restaurant,cafe,pub > venue-qr,review-plate,qr-codes
+wifi,wi fi,scan to pay,tap plate,booking page,appointment > review-plate,qr-codes,nfc-tags,price-lists
+loyalty > nfc-tags,qr-codes,venue-qr
+wifi,wi fi > qr-codes,venue-qr
+qr > qr-codes,id-labels,venue-qr
+service+label,service+sticker,serviced by,tested by,installed by,repaired by,next due,service+due,servicing,inspection,boiler,oil change,test label,test sticker,engineer+label > service-labels,id-labels
+weight stack,weight+label,weight+sticker,gym,dumbbell > weight-stack-labels,floor-graphics,canvas
+asset,barcode,bar code,serial,id label,id tag,equipment label,equipment tag,inventory,numbered,sequential > id-labels,qr-codes
+name+number,squad,football,shirt number,kit number,sponsor+shirt,sponsor+kit,club badge,team badge,team kit > kit-numbers,workwear
+marshal,steward > marshal-vests,workwear
+hi vis,hivis,hiviz,high vis,vest > workwear,marshal-vests
+staff names,name+shirt,name+uniform > workwear,kit-numbers
+hoodie,hoody,t shirt,tshirt,tee,polo,workwear,uniform,clothing,jacket,fleece,sweatshirt,work wear > workwear,kit-numbers
+instagram,facebook,tiktok,social > social-tag,qr-codes
+sheet,kiss cut,kisscut,sticker+pack,sticker+set,sticker+mixed,different+stick,several+stick > sticker-sheets,sticker
+holograph,hologram,chrome,mirror,glitter,rainbow > sticker
+taxi,minicab,private hire > magnetic-signs,vehicle-lettering,fleet-numbers
+reflect > fleet-numbers,vehicle-lettering,small-signage
+wedding,birthday,party > banner,sticker-sheets,sticker
+land rover,defender,4x4,offroad,off road,jeep > 4x4,van
+canvas+car,canvas+van,canvas+bike,picture+car,photo+car,photo+van > car-canvas,canvas
+canvas,photo print,wall art > canvas,car-canvas,window-posters
+poster > window-posters,canvas,banner
+banner > banner,window-posters,floor-graphics
+floor > floor-graphics
+glow,photolum,fire exit > glow-markers,small-signage
+safety band,manifestation,glass door > glass-door-bands,frosted-graphics,svc-office
+one way,contra vision,contravision,perforated,see through > one-way-vision,frosted-graphics
+frost,etched,privacy,sandblast,glass+office > frosted-graphics,frosted-decals,svc-office
+opening,opens,open+time,closing,shop hours,business hours,hours > opening-hours,window-lettering
+open sign,open closed,open+stick,we re open > two-sided-stickers,opening-hours
+site board,site sign,building site,scaffold,hoarding,fence+sign,fence+board,correx,corex,for sale,to let,estate agent,sold sign,sold board > site-boards,banner,small-signage
+show board,show+car,show+classic,show+bike,car show,display board,info board,information board > show-boards,car-canvas
+a board,aboard,a frame,pavement,shopfront sign,fascia,shop sign,shop+sign,panel sign > svc-quote,small-signage,site-boards
+plaque,plaqu,plack,name plate,nameplate,metal plate,plastic plate,brass,engrave,company plate,business plate,reception sign,office sign,meeting room,room name,room sign,door name,door plaque > acrylic-plaques,building-signs,small-signage
+house number,door number,building,door sign,name sign,wayfinding,wall sign,letterbox,postbox > building-signs,small-signage,acrylic-plaques
+parking,street sign,roadside,road side,driveway,arrow,direction,notice,dibond,foamex,aluminium,warning,caution,beware,smoking,cctv,private > small-signage,building-signs
+two sided,double sided,2 sided > two-sided-stickers,window-posters
+van+stick,van+decal,car+stick,car+decal,vehicle+stick,vehicle+decal,bumper > cut-vinyl,vehicle-lettering,sticker
+window+stick,window+decal > window-posters,two-sided-stickers,window-lettering
+plumb,electrician,builder,roofer,gardener,landscap,cleaner,cleaning,painter,decorator,joiner,carpenter,plasterer,handyman,mechanic,locksmith,valet,dog walk,trade.,trades.,tradesm > van-trades,site-boards,workwear
+van+price,van+cost,van+much,van+quote,vehicle+price > svc-prices,svc-van,van
+luton,box van,trailer > van,svc-van,svc-quote
+van,vehicle,car.,cars.,truck,lorry,transit,sprinter,crafter,caddy,vivaro,trafic,vito,berlingo,fleet,livery,wrap > svc-van,van,vehicle-lettering,magnetic-signs
+signwrit,sign writ > svc-van,svc-shop,svc-office
+window,shop,glass,letter,lettr,leter > window-lettering,window-posters,opening-hours
+office > svc-office,frosted-graphics,acrylic-plaques
+sign > small-signage,building-signs,svc-quote
+label,lable > id-labels,sticker,qr-codes
+number > fleet-numbers,building-signs,kit-numbers
+decal,cut vinyl,vinyl,vynil,vinal > cut-vinyl,sticker,window-lettering
+sticker,stick,stik,transfer > sticker,sticker-sheets,cut-vinyl
+logo,artwork > sticker,cut-vinyl,workwear
+sponsor > kit-numbers,banner,workwear
+club,event,rally,race > club-stickers,marshal-vests,kit-numbers
+door,gate.,entrance > building-signs,window-lettering,opening-hours
+fitting,fitter,fitted,install > svc-quote,svc-van,svc-shop
+delivery,shipping,postage > svc-delivery
+price,pricing,cost,how much,quote,mockup,estimate > svc-prices,svc-quote,svc-all
+design,online,editor,custom > svc-all,sticker,window-lettering
+{%- endcapture -%}
+{%- liquid
+  assign most = max | default: 3
+  assign q = terms | downcase | replace: '-', ' ' | replace: '’', ' ' | replace: "'", ' ' | replace: '"', ' ' | replace: ',', ' ' | replace: '.', ' ' | replace: '*', ' ' | strip
+  assign q = ' ' | append: q | append: ' '
+  assign found = ''
+  assign done = false
+  assign lines = rules | strip | newline_to_br | split: '<br />'
+  for line in lines
+    if done
+      break
+    endif
+    assign parts = line | strip | split: '>'
+    assign words = parts[0] | split: ','
+    for word in words
+      assign bits = word | strip | split: '+'
+      assign all = true
+      for bit in bits
+        assign need = ' ' | append: bit | replace: '.', ' '
+        unless q contains need
+          assign all = false
+        endunless
+      endfor
+      if all and bits.size > 0
+        assign found = parts[1] | strip
+        assign done = true
+        break
+      endif
+    endfor
+  endfor
+  assign list = found | split: ','
+  for k in list limit: most
+    unless forloop.first
+      echo ','
+    endunless
+    echo k
+  endfor
+-%}

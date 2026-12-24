@@ -1,0 +1,74 @@
+{%- comment -%} Vector Edge FAQ accordion {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-faq { padding:{{ section.settings.padding_top }}px 2rem {{ section.settings.padding_bottom }}px; }
+  #shopify-section-{{ section.id }} .ve-faq__inner { width:100%; max-width:980px; margin:0 auto; }
+  #shopify-section-{{ section.id }} .ve-faq__head { margin-bottom:3rem; }
+  #shopify-section-{{ section.id }} .ve-faq__eyebrow { color:rgb(var(--color-button)); text-transform:uppercase; letter-spacing:.14em; font-family:var(--font-heading-family); font-size:1.3rem; }
+  #shopify-section-{{ section.id }} .ve-faq__title { font-size:clamp(2.8rem,4vw,4.4rem); text-transform:uppercase; margin:.8rem 0 1rem; }
+  #shopify-section-{{ section.id }} .ve-faq__intro { font-size:1.6rem; color:rgba(var(--color-foreground),.8); }
+  #shopify-section-{{ section.id }} details { border-bottom:1px solid rgba(var(--color-foreground),.16); }
+  #shopify-section-{{ section.id }} summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:1.5rem; padding:2rem 0; font-family:var(--font-heading-family); text-transform:uppercase; font-size:1.9rem; letter-spacing:.02em; }
+  #shopify-section-{{ section.id }} summary::-webkit-details-marker { display:none; }
+  #shopify-section-{{ section.id }} summary .ve-faq__ico { flex:none; width:2.4rem; height:2.4rem; position:relative; }
+  #shopify-section-{{ section.id }} summary .ve-faq__ico::before, #shopify-section-{{ section.id }} summary .ve-faq__ico::after { content:''; position:absolute; background:rgb(var(--color-button)); transition:transform .25s; }
+  #shopify-section-{{ section.id }} summary .ve-faq__ico::before { top:50%; left:0; width:100%; height:3px; transform:translateY(-50%); }
+  #shopify-section-{{ section.id }} summary .ve-faq__ico::after { left:50%; top:0; height:100%; width:3px; transform:translateX(-50%); }
+  #shopify-section-{{ section.id }} details[open] summary .ve-faq__ico::after { transform:translateX(-50%) scaleY(0); }
+  #shopify-section-{{ section.id }} .ve-faq__a { padding:0 0 2rem; font-size:1.5rem; line-height:1.65; color:rgba(var(--color-foreground),.8); max-width:80ch; }
+  #shopify-section-{{ section.id }} .ve-faq__a p { margin:0 0 1rem; }
+  #shopify-section-{{ section.id }} .ve-faq__a a { color:inherit; text-underline-offset:.3rem; }
+  #shopify-section-{{ section.id }} .ve-faq__cta { margin-top:2.8rem; display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap; font-size:1.5rem; }
+</style>
+<div class="ve-faq color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-faq__inner">
+    <div class="ve-faq__head">
+      <span class="ve-faq__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ve-faq__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<p class="ve-faq__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    {%- for block in section.blocks -%}
+    <details {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+      <summary>{{ block.settings.question }}<span class="ve-faq__ico"></span></summary>
+      <div class="ve-faq__a">{{ block.settings.answer }}</div>
+    </details>
+    {%- endfor -%}
+    {%- if section.settings.cta_label != blank -%}<div class="ve-faq__cta"><span>{{ section.settings.cta_text }}</span><a href="{{ section.settings.cta_url }}" class="button button--primary">{{ section.settings.cta_label }}</a></div>{%- endif -%}
+  </div>
+</div>
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+{%- for block in section.blocks -%}
+  { "@type": "Question", "name": {{ block.settings.question | strip_html | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+] }
+</script>
+{%- endif -%}
+
+{% schema %}
+{ "name":"VE FAQ", "tag":"section", "class":"ve-section ve-section--faq",
+  "settings":[
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-2"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Questions worth asking"},
+    {"type":"text","id":"heading","label":"Heading","default":"Frequently asked"},
+    {"type":"textarea","id":"intro","label":"Intro","default":"The stuff trade customers usually want to know before booking."},
+    {"type":"checkbox","id":"open_first","label":"Open first","default":true},
+    {"type":"text","id":"cta_text","label":"CTA text","default":"Question not covered? Ask when you request your mockup — we will answer in the reply."},
+    {"type":"text","id":"cta_label","label":"CTA label","default":"Get a free mockup"},
+    {"type":"url","id":"cta_url","label":"CTA url"},
+    {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64},
+    {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64}
+  ],
+  "blocks":[{"type":"qa","name":"Q&A","settings":[{"type":"text","id":"question","label":"Question","default":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],
+  "max_blocks":12,
+  "presets":[{"name":"VE FAQ","blocks":[
+    {"type":"qa","settings":{"question":"Do you actually come to me?","answer":"<p>Yes — that is the whole model. We fit on driveways, depots, work sites, even residential streets if there is safe access. No need to drop your van anywhere. For fleets we run rolling installs on-site over a few days if needed.</p>"}},
+    {"type":"qa","settings":{"question":"How long does fitting take?","answer":"<p>Vehicle lettering: 1–2 hours. Standard signwriting: 2–3 hours. Premium livery: 3–5 hours. We confirm the timing window when booking so you can plan around it.</p>"}},
+    {"type":"qa","settings":{"question":"Will the vinyl last?","answer":"<p>We use Orafol outdoor vinyl on vans. Its maker gives about five years outdoors in black and white and four in most colours. Printed parts get a clear laminate over them.</p>"}},
+    {"type":"qa","settings":{"question":"What areas do you cover?","answer":"<p>Core area: HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3 and WD3 — Ruislip, Eastcote, Northwood, Pinner, Harrow, Uxbridge, Hillingdon, Ickenham and Rickmansworth. Outside these we still travel; a small mileage charge may apply.</p>"}},
+    {"type":"qa","settings":{"question":"Can signwriting be removed later?","answer":"<p>Yes. The vinyl comes off with a little heat, which suits lease vehicles. If any glue stays behind, adhesive remover lifts it. Plan lease removals a few weeks before handback.</p>"}},
+    {"type":"qa","settings":{"question":"How soon can you fit me in?","answer":"<p>Free mockup and price within 48 hours, fitting usually booked within 5–7 working days. Urgent work this week is often possible — just flag it on your request.</p>"}},
+    {"type":"qa","settings":{"question":"What if I want changes after the proof?","answer":"<p>Revisions on the digital proof are free until you are happy — most jobs go through 1–2 rounds. Once you approve the proof, the vinyl is cut and we do not change it without re-quoting.</p>"}},
+    {"type":"qa","settings":{"question":"Do you do full or half wraps?","answer":"<p>No — we do signwriting only: crisp cut-vinyl lettering, numbers and logos. We do not do full or half wraps. For most trades signwriting is cheaper, faster to fit and just as eye-catching — and it comes off with a little heat.</p>"}}
+  ]}] }
+{% endschema %}

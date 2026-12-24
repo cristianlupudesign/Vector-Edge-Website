@@ -1,0 +1,206 @@
+{
+  "sections": {
+    "categories": {
+      "type": "ve-shop-categories",
+      "blocks": {
+        "c1": {
+          "type": "cat",
+          "settings": {
+            "collection": "vehicle-signwriting"
+          }
+        },
+        "c2": {
+          "type": "cat",
+          "settings": {
+            "collection": "window-glass-graphics",
+            "note": "Design online",
+            "asset": "ve-hub-window-lettering.jpg"
+          }
+        },
+        "c3": {
+          "type": "cat",
+          "settings": {
+            "collection": "workwear"
+          }
+        },
+        "c4": {
+          "type": "cat",
+          "settings": {
+            "collection": "signs-displays"
+          }
+        },
+        "c5": {
+          "type": "cat",
+          "settings": {
+            "collection": "fleet-id-compliance"
+          }
+        },
+        "c6": {
+          "type": "cat",
+          "settings": {
+            "collection": "smart-tags"
+          }
+        },
+        "c7": {
+          "type": "cat",
+          "settings": {
+            "collection": "stickers-labels"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "title": "Shop by category",
+        "hint": "Choose a category, or filter & sort below",
+        "show_all": true,
+        "columns": 8,
+        "padding_top": 28,
+        "padding_bottom": 16
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 48,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "designers": {
+      "type": "ve-designer-strip",
+      "blocks": {
+        "window_glass_graphics": {
+          "type": "category",
+          "settings": {
+            "collection": "window-glass-graphics",
+            "title": "Made to fit your glass",
+            "line": "Set the size and see the price before you pay. Or we fit it for you.",
+            "keys": "window-lettering,window-posters,opening-hours,price-lists,frosted-graphics,frosted-decals,one-way-vision,glass-door-bands"
+          }
+        },
+        "stickers_labels": {
+          "type": "category",
+          "settings": {
+            "collection": "stickers-labels",
+            "title": "Design it online",
+            "line": "Your logo, words or numbers. See it and the price before you pay.",
+            "keys": "sticker,sticker-sheets,cut-vinyl,id-labels,service-labels,club-stickers,hard-hat-stickers,qr-codes,nfc-tags,two-sided-stickers,fridge-magnets,social-tag"
+          }
+        },
+        "vehicle_signwriting": {
+          "type": "category",
+          "settings": {
+            "collection": "vehicle-signwriting",
+            "title": "See it on your van first",
+            "line": "Design it online, or have us design and fit it.",
+            "keys": "van,svc-van,vehicle-lettering,magnetic-signs,van-trades,fleet-numbers,driving-school,delivery-box"
+          }
+        },
+        "signs_displays": {
+          "type": "category",
+          "settings": {
+            "collection": "signs-displays",
+            "title": "Signs made to your size",
+            "line": "Upload your artwork or type the words. For a shopfront sign or an A-board, ask for a price.",
+            "keys": "small-signage,site-boards,acrylic-plaques,banner,price-lists,show-boards,building-signs,floor-graphics,canvas,venue-qr,glow-markers,svc-quote"
+          }
+        },
+        "workwear": {
+          "type": "category",
+          "settings": {
+            "collection": "workwear",
+            "title": "See your logo on it first",
+            "line": "",
+            "keys": "workwear,marshal-vests,kit-numbers,hard-hat-stickers"
+          }
+        },
+        "fleet_id_compliance": {
+          "type": "category",
+          "settings": {
+            "collection": "fleet-id-compliance",
+            "title": "Made for your fleet",
+            "line": "Your own numbers, heights and links, one per vehicle.",
+            "keys": "fleet-numbers,vehicle-check-qr,cab-height,drive-stickers,service-labels,parking-permits,id-labels,hard-hat-stickers"
+          }
+        },
+        "smart_tags": {
+          "type": "category",
+          "settings": {
+            "collection": "smart-tags",
+            "title": "Tap or scan, made with your link",
+            "line": "",
+            "keys": "nfc-tags,qr-codes,review-plate,venue-qr"
+          }
+        },
+        "design_services": {
+          "type": "category",
+          "settings": {
+            "collection": "design-services",
+            "title": "Start with a free mockup",
+            "line": "",
+            "keys": "svc-quote,svc-van,svc-shop,svc-office"
+          }
+        },
+        "everything_else": {
+          "type": "category",
+          "settings": {
+            "title": "Design it online",
+            "line": "See it and the price before you pay. Posted UK-wide for £5.99, free from £50.",
+            "keys": "id-labels,window-posters,window-lettering,cut-vinyl,canvas,hard-hat-stickers,sticker,svc-all"
+          }
+        }
+      },
+      "block_order": [
+        "window_glass_graphics",
+        "stickers_labels",
+        "vehicle_signwriting",
+        "signs_displays",
+        "workwear",
+        "fleet_id_compliance",
+        "smart_tags",
+        "design_services",
+        "everything_else"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 8,
+        "padding_bottom": 32
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "designers",
+    "categories",
+    "product-grid"
+  ]
+}

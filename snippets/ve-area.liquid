@@ -1,0 +1,176 @@
+{%- comment -%}
+  Vector Edge - town page layout. Used by sections/main-page.liquid for every page whose
+  handle starts "vehicle-graphics-". The opening paragraph still comes from the page text
+  in admin. Postcodes, neighbours and travel wording are set per town below.
+{%- endcomment -%}
+{%- liquid
+  assign slug = page.handle | remove_first: 'vehicle-graphics-'
+  assign town = slug | replace: '-', ' ' | capitalize
+  assign free = false
+  case slug
+    when 'ruislip'
+      assign codes = 'HA4, HA5, HA6'
+      assign near = 'Northwood, Pinner, Ickenham and Eastcote'
+      assign free = true
+    when 'harrow'
+      assign codes = 'HA1, HA2, HA3'
+      assign near = 'Wealdstone, Kenton and Pinner'
+      assign free = true
+    when 'uxbridge'
+      assign codes = 'UB8, UB9, UB10'
+      assign near = 'Cowley, Hillingdon and Ickenham'
+      assign free = true
+    when 'hillingdon'
+      assign codes = 'UB8, UB10'
+      assign near = 'Uxbridge, Ickenham and Hayes'
+      assign free = true
+    when 'hayes'
+      assign codes = 'UB3, UB4'
+      assign near = 'Southall, Yeading and Hillingdon'
+    when 'northolt'
+      assign codes = 'UB5'
+      assign near = 'Greenford, South Ruislip and Ealing'
+    when 'ealing'
+      assign codes = 'W5, W7, W13, UB6'
+      assign near = 'Acton, Hanwell, Greenford and Southall'
+    when 'wembley'
+      assign codes = 'HA0, HA9'
+      assign near = 'Alperton, Neasden and Harrow'
+    else
+      assign codes = town
+      assign near = 'the rest of West London'
+  endcase
+  assign h1 = 'Van signwriting in ' | append: town
+  assign intro = page.content | split: '</h1>' | last | split: '</p>' | first | strip_html | strip
+  if free
+    assign travel = 'There is no travel charge in ' | append: codes | append: '.'
+  else
+    assign travel = 'We fit in ' | append: codes | append: '. Travel is usually £25 or less, and it is shown in your fixed price before you book.'
+  endif
+  assign q1 = 'Do you come to us in ' | append: town | append: '?'
+  assign a1 = 'Yes. We fit on your driveway, at your yard or at your premises in ' | append: town | append: ', and around ' | append: near | append: '. ' | append: travel
+  assign q2 = 'How much does van signwriting cost in ' | append: town | append: '?'
+  assign a2 = 'Lettering starts at £149 fitted. The full van package is £995 for a small van, £1,295 for a medium van and £1,595 for a large van. We are not VAT registered, so there is no VAT to add.'
+  assign q3 = 'Do you do van wraps?'
+  assign a3 = 'No. We do cut-vinyl signwriting: lettering, logos and stripes. It costs far less than a wrap and comes off with a little heat when you sell or hand back the van.'
+  assign q4 = 'How soon can you fit it?'
+  assign a4 = 'Your free mockup and price arrive within 48 hours. Fitting is usually booked within 5 to 7 working days.'
+  assign wa = 'Hi Vector Edge, I am in ' | append: town | append: ' and would like a free mockup for my van.' | url_encode
+  assign hero = images['ve-voltorb-rear.jpg']
+  assign shots = 've-hero-vertex-roofing.jpg|Vertex Roofing Group~ve-bb-services-van.jpg|B&B Services, painting and decorating~ve-hero-gr8-guard.jpg|GR8 Guard, security patrol car' | split: '~'
+-%}
+<style>
+  .ve-area { color:var(--ve-paper); background:var(--ve-ink); }
+  .ve-area__w { width:100%; max-width:calc(var(--page-width, 120rem) - 10rem); margin:0 auto; }
+  .ve-area__band { padding:6.4rem 2rem; }
+  .ve-area__band--light { background:var(--ve-paper); color:var(--ve-ink); }
+  .ve-area__hero { display:grid; grid-template-columns:1fr 1.05fr; gap:4.8rem; align-items:center; }
+  .ve-area h1 { font-size:clamp(4rem,6vw,6.8rem); text-transform:uppercase; margin:0 0 1.8rem; color:inherit; }
+  .ve-area h2 { font-size:clamp(3rem,4vw,4.4rem); text-transform:uppercase; margin:0 0 2.4rem; color:inherit; }
+  .ve-area p { font-size:1.75rem; line-height:1.55; max-width:62ch; margin:0 0 1.6rem; }
+  .ve-area__travel { font-weight:700; }
+  .ve-area__ctas { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:2.6rem; }
+  .ve-area__btn { display:inline-flex; align-items:center; justify-content:center; min-height:5.2rem; padding:1rem 2.6rem; border-radius:var(--ve-radius-pill); font-weight:700; font-size:1.7rem; text-decoration:none; background:var(--ve-yellow); color:var(--ve-ink); }
+  .ve-area__btn--line { background:transparent; color:inherit; border:2px solid currentColor; }
+  .ve-area__btn:focus-visible, .ve-area a:focus-visible, .ve-area summary:focus-visible { outline:3px solid var(--ve-yellow); outline-offset:3px; box-shadow:none; }
+  .ve-area__photo { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; clip-path:polygon(9% 0,100% 0,100% 100%,0 100%); }
+  .ve-area__shots { display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+  .ve-area__shots figure { margin:0; }
+  .ve-area__shots img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+  .ve-area__shots figcaption { font-size:1.5rem; font-weight:700; margin-top:.8rem; }
+  .ve-area__prices { width:100%; border-collapse:collapse; background:none; box-shadow:none; }
+  .ve-area__prices td, .ve-area__prices th { padding:1.5rem 0; border:0; border-bottom:1px solid rgba(22,35,61,.18); font-size:1.75rem; text-align:left; font-weight:400; color:var(--ve-ink); vertical-align:baseline; }
+  .ve-area__prices th strong { display:block; }
+  .ve-area__prices td { text-align:right; font-family:var(--font-heading-family); font-weight:700; font-size:2.6rem; white-space:nowrap; padding-left:2rem; }
+  .ve-area__two { display:grid; grid-template-columns:1.2fr .8fr; gap:5.6rem; align-items:start; }
+  .ve-area__steps { margin:0; padding:0 0 0 2.4rem; }
+  .ve-area__steps li { font-size:1.75rem; line-height:1.5; margin:0 0 1.6rem; padding-left:.6rem; }
+  .ve-area details { border-bottom:1px solid rgba(245,247,250,.25); max-width:86rem; }
+  .ve-area summary { cursor:pointer; padding:1.8rem 0; font-size:1.9rem; font-weight:700; display:flex; justify-content:space-between; gap:2rem; list-style:none; }
+  .ve-area summary::-webkit-details-marker { display:none; }
+  .ve-area summary::after { content:"+"; color:var(--ve-yellow); font-size:2.6rem; line-height:1; }
+  .ve-area details[open] summary::after { content:"\2212"; }
+  .ve-area__also { list-style:none; margin:0; padding:0; max-width:72rem; }
+  .ve-area__also li { display:flex; justify-content:space-between; gap:2rem; padding:1.3rem 0; border-bottom:1px solid rgba(22,35,61,.18); font-size:1.75rem; }
+  .ve-area__also a { color:inherit; font-weight:700; text-underline-offset:3px; }
+  .ve-area__also span { text-align:right; }
+  .ve-area__towns { display:flex; flex-wrap:wrap; gap:1rem; list-style:none; padding:0; margin:3.2rem 0 0; }
+  .ve-area__towns a { display:inline-flex; align-items:center; min-height:4.4rem; padding:.6rem 1.8rem; border:1px solid rgba(245,247,250,.45); border-radius:var(--ve-radius-pill); color:inherit; text-decoration:none; font-size:1.55rem; }
+  .ve-area__towns a:hover { background:var(--ve-yellow); color:var(--ve-ink); }
+  @media (max-width:989px){ .ve-area__hero, .ve-area__two { grid-template-columns:1fr; gap:3.2rem; } }
+  @media (max-width:749px){ .ve-area__band { padding:4rem 1.6rem; } .ve-area__shots { grid-template-columns:1fr; gap:2.4rem; } .ve-area__ctas .ve-area__btn { flex:1 1 100%; } .ve-area__photo { clip-path:none; } }
+</style>
+<div class="ve-area">
+  <div class="ve-area__band"><div class="ve-area__w ve-area__hero">
+    <div>
+      <h1>{{ h1 }}</h1>
+      <p>{{ intro }}</p>
+      <p class="ve-area__travel">{{ travel }}</p>
+      <div class="ve-area__ctas">
+        <a class="ve-area__btn" href="/pages/get-a-quote?service=van">Get a free mockup</a>
+        <a class="ve-area__btn ve-area__btn--line" href="https://wa.me/447348580359?text={{ wa }}" target="_blank" rel="noopener">WhatsApp a photo of your van</a>
+      </div>
+    </div>
+    <div>{%- if hero -%}{{ hero | image_url: width: 1600 | image_tag: widths: '480,750,1000,1400,1600', sizes: '(min-width: 990px) 560px, 100vw', class: 've-area__photo', loading: 'eager', fetchpriority: 'high', alt: 'Voltorb Electrical van signwritten in cut vinyl by Vector Edge' }}{%- endif -%}</div>
+  </div></div>
+  <div class="ve-area__band ve-area__band--light"><div class="ve-area__w ve-area__two">
+    <div>
+      <h2>Van prices, fitted</h2>
+      <table class="ve-area__prices"><tbody>
+        <tr><th scope="row"><strong>Lettering</strong>Your name, phone and services</th><td>from £149</td></tr>
+        <tr><th scope="row"><strong>Small van package</strong>Caddy, Connect, Combo, Berlingo</th><td>£995</td></tr>
+        <tr><th scope="row"><strong>Medium van package</strong>Transit Custom, Transporter, Vito, Vivaro</th><td>£1,295</td></tr>
+        <tr><th scope="row"><strong>Large van package</strong>Transit LWB, Sprinter, Crafter. High roof +£150</th><td>£1,595</td></tr>
+        <tr><th scope="row"><strong>Three or more matching vans</strong>On one invoice</th><td>10% off</td></tr>
+      </tbody></table>
+      <p style="margin-top:2rem">Fitting it yourself? <a href="/collections/vehicle-graphics-kits" style="color:inherit">Van lettering kits</a> are posted from £49. <a href="/pages/prices" style="color:inherit">See all prices</a>, including shop windows and office glass.</p>
+    </div>
+    <div>
+      <h2>How it works</h2>
+      <ol class="ve-area__steps">
+        <li>Send a photo of the van and your logo. WhatsApp is fine.</li>
+        <li>We send a free mockup and a fixed price within 48 hours.</li>
+        <li>You approve the design. Nothing is cut before that.</li>
+        <li>We come to you in {{ town }} and fit it.</li>
+      </ol>
+    </div>
+  </div></div>
+  <div class="ve-area__band ve-area__band--light" style="padding-top:0"><div class="ve-area__w">
+    <h2>We also fit in {{ town }}</h2>
+    <ul class="ve-area__also" role="list">
+      <li><a href="/pages/shop-window-graphics">Shop window lettering</a><span>from £180 fitted</span></li>
+      <li><a href="/pages/office-glass">Office glass and safety bands</a><span>from £60 a door</span></li>
+      <li><a href="/pages/fleet-numbers">Fleet numbers</a><span>design online</span></li>
+      <li><a href="/collections/signs-displays">Signs</a><span>panel signs from £120 fitted</span></li>
+      <li><a href="/collections/workwear">Printed workwear</a><span>to match the van</span></li>
+    </ul>
+  </div></div>
+  <div class="ve-area__band"><div class="ve-area__w">
+    <h2>Vans and cars we have lettered</h2>
+    <div class="ve-area__shots">
+      {%- for s in shots -%}{%- assign sp = s | split: '|' -%}{%- assign fn = sp[0] -%}{%- assign im = images[fn] -%}{%- if im -%}
+      <figure>{{ im | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(min-width: 750px) 360px, 100vw', loading: 'lazy', alt: sp[1] }}<figcaption>{{ sp[1] | escape }}</figcaption></figure>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </div></div>
+  <div class="ve-area__band" style="padding-top:0"><div class="ve-area__w">
+    <h2>Common questions</h2>
+    <details open><summary>{{ q1 }}</summary><p>{{ a1 }}</p></details>
+    <details><summary>{{ q2 }}</summary><p>{{ a2 }}</p></details>
+    <details><summary>{{ q3 }}</summary><p>{{ a3 }}</p></details>
+    <details><summary>{{ q4 }}</summary><p>{{ a4 }}</p></details>
+    <div class="ve-area__ctas"><a class="ve-area__btn" href="/pages/get-a-quote?service=van">Get a free mockup</a><a class="ve-area__btn ve-area__btn--line" href="tel:+447348580359">Call 07348 580 359</a></div>
+    <ul class="ve-area__towns" role="list" aria-label="Other areas we cover">
+      {%- assign towns = 'ruislip,harrow,uxbridge,hillingdon,hayes,northolt,ealing,wembley' | split: ',' -%}
+      {%- for t in towns -%}{%- unless t == slug -%}<li><a href="/pages/vehicle-graphics-{{ t }}">{{ t | capitalize }}</a></li>{%- endunless -%}{%- endfor -%}
+      <li><a href="/pages/service-areas">All areas</a></li>
+    </ul>
+  </div></div>
+</div>
+<script type="application/ld+json">
+{ "@context":"https://schema.org", "@graph":[
+  { "@type":"Service", "name":{{ h1 | json }}, "serviceType":"Van signwriting", "url":{{ canonical_url | json }}, "areaServed":{ "@type":"Place", "name":{{ town | json }} }, "provider":{ "@type":"LocalBusiness", "@id":{{ shop.url | append: '/#business' | json }}, "name":"Vector Edge", "telephone":"+447348580359", "url":{{ shop.url | json }}, "address":{ "@type":"PostalAddress", "addressLocality":"Ruislip", "addressRegion":"London", "postalCode":"HA4", "addressCountry":"GB" } } },
+  { "@type":"BreadcrumbList", "itemListElement":[ { "@type":"ListItem", "position":1, "name":"Home", "item":{{ shop.url | json }} }, { "@type":"ListItem", "position":2, "name":"Service areas", "item":{{ shop.url | append: '/pages/service-areas' | json }} }, { "@type":"ListItem", "position":3, "name":{{ town | json }} } ] },
+  { "@type":"FAQPage", "mainEntity":[ { "@type":"Question", "name":{{ q1 | json }}, "acceptedAnswer":{ "@type":"Answer", "text":{{ a1 | json }} } }, { "@type":"Question", "name":{{ q2 | json }}, "acceptedAnswer":{ "@type":"Answer", "text":{{ a2 | json }} } }, { "@type":"Question", "name":{{ q3 | json }}, "acceptedAnswer":{ "@type":"Answer", "text":{{ a3 | json }} } }, { "@type":"Question", "name":{{ q4 | json }}, "acceptedAnswer":{ "@type":"Answer", "text":{{ a4 | json }} } } ] }
+] }
+</script>
