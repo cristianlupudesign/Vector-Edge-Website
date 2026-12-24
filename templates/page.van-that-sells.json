@@ -8,7 +8,8 @@
           "settings": {
             "title": "Custom design + two revision rounds",
             "line": "Your logo, colours and layout drawn for your exact van.",
-            "worth": "worth £350"
+            "worth": "included",
+            "included": true
           }
         },
         "stack-2": {
@@ -16,7 +17,8 @@
           "settings": {
             "title": "Premium cast vinyl, printed & laminated",
             "line": "Rated 5–7 years outdoors. Won't peel at the jet wash.",
-            "worth": "worth £595"
+            "worth": "included",
+            "included": true
           }
         },
         "stack-3": {
@@ -24,15 +26,8 @@
           "settings": {
             "title": "Mobile fitting at your address",
             "line": "Half a day to a day. You keep working, the van stays home.",
-            "worth": "worth £350"
-          }
-        },
-        "stack-4": {
-          "type": "stack",
-          "settings": {
-            "title": "Tracked QR + phone decal",
-            "line": "See every enquiry the van pulls. No guessing.",
-            "worth": "worth £95"
+            "worth": "included",
+            "included": true
           }
         },
         "stack-5": {
@@ -40,14 +35,6 @@
           "settings": {
             "title": "Before/after photo pack",
             "line": "Shot on the day, yours for your own socials.",
-            "worth": "worth £75"
-          }
-        },
-        "stack-6": {
-          "type": "stack",
-          "settings": {
-            "title": "The 90-day enquiry guarantee",
-            "line": "Detailed below, in plain English.",
             "worth": "included",
             "included": true
           }
@@ -99,7 +86,7 @@
           "settings": {
             "after": "shopify://shop_images/ve-bb-services-van.jpg",
             "result": "B&B Services",
-            "caption": "Small van"
+            "caption": "Small van. Logo, services and contact details in one colour"
           }
         },
         "addon-1": {
@@ -141,7 +128,7 @@
           "type": "faq",
           "settings": {
             "question": "How long does fitting take?",
-            "answer": "<p>Small vans half a day, most vans a day. At your address — you keep working.</p>"
+            "answer": "<p>Lettering takes an hour or two. A full package takes half a day to a day. We fit at your address, so there is no drop-off.</p>"
           }
         },
         "faq-3": {
@@ -155,7 +142,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>We’re based in Ruislip and the prices shown include fitting in HA1 to HA6, UB8 to UB10 and WD3. Further away, <a href=\"/pages/service-areas\">check your postcode</a>: any travel is in your fixed price before you book.</p>"
+            "answer": "<p>We are based in Ruislip and come to you. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "faq-5": {
@@ -199,9 +186,7 @@
         "stack-1",
         "stack-2",
         "stack-3",
-        "stack-4",
         "stack-5",
-        "stack-6",
         "band-1",
         "band-2",
         "band-3",
@@ -224,7 +209,27 @@
       ],
       "settings": {
         "hero_image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",
-        "hero_image_caption": "Vertex Roofing Group"
+        "hero_image_caption": "Vertex Roofing Group",
+        "way1_image": "shopify://shop_images/ve-prod-cutvinyl.jpg",
+        "way2_image": "shopify://shop_images/ve-prod-vandesigner.jpg",
+        "way3_image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",
+        "hero_sub": "Your name, phone and services from £149. The full van package, designed, printed and fitted at your address, from £995. No VAT to add.",
+        "trust_1": "We come to you",
+        "trust_3": "Free mockup in 48 hours",
+        "maths_body": "£400? £2,000? If two customers find you through your van over the next five years, it can pay for itself. Spread over five years, a £1,295 package works out at about 71p a day.",
+        "stack_h2": "WHAT’S IN THE FULL PACKAGE",
+        "stack_subtotal": "",
+        "stack_stamp": "THE FULL PACKAGE FROM £995, FITTED",
+        "stack_stamp_note": "The price depends on the size of the van.",
+        "guarantee_h2": "FITTED RIGHT, OR WE PUT IT RIGHT",
+        "guarantee_body": "If any lettering we fit lifts, bubbles or isn’t straight, tell us and we’ll come back and fix it free.",
+        "step_3": "We fit it at your address. Lettering takes an hour or two, a full package half a day to a day.",
+        "step_4": "Something not right? Tell us and we come back.",
+        "form_sub": "No cost, no obligation.",
+        "proof_h2": "VANS AND CARS WE HAVE LETTERED",
+        "bands_h2": "THE FULL PACKAGE, BY SIZE OF VAN",
+        "bands_footnote": "Cars and pickups from £795, priced from your photo. Three or more matching vans: 10% off. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes.",
+        "way3_text": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes."
       }
     }
   },

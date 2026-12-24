@@ -112,13 +112,16 @@
   #shopify-section-{{ section.id }} .vts-price__note{ font-size:1.35rem; font-weight:600; color:var(--ve-blue); margin-top:.6rem; }
   #shopify-section-{{ section.id }} #vts-ways{ padding-bottom:0; scroll-margin-top:8rem; }
   #shopify-section-{{ section.id }} .vts-ways{ grid-template-columns:repeat(3,1fr); }
+  /* the top four fifths: the shop's example photos carry a caption strip along the bottom */
+  #shopify-section-{{ section.id }} .vts-way{ display:block; width:calc(100% + 4rem); max-width:none; height:auto; margin:-2.6rem -2rem 1.6rem; aspect-ratio:2/1; object-fit:cover; object-position:50% 0; }
+  #shopify-section-{{ section.id }} .vts-price--pop .vts-way{ object-position:50% 45%; }
   #shopify-section-{{ section.id }} .vts-ways .vts-price__name{ text-transform:uppercase; }
   #shopify-section-{{ section.id }} .vts-ways .vts-price__ex{ flex:1; }
   #shopify-section-{{ section.id }} .vts-ways .vts-price__fig{ font-size:3.8rem; }
   #shopify-section-{{ section.id }} .vts-ways a{ display:inline-block; padding:1.2rem 0 .8rem; font-size:1.6rem; }
   #shopify-section-{{ section.id }} .vts .vts-hero__ways{ margin:-1.2rem 0 2.6rem; }
   @media (max-width:900px){ #shopify-section-{{ section.id }} .vts-ways{ grid-template-columns:1fr; } #shopify-section-{{ section.id }} .vts-ways .vts-price__ex{ min-height:0; } }
-  #shopify-section-{{ section.id }} .vts-bands__foot{ margin:2.6rem 0 0; font-size:1.5rem; color:rgba(22,35,61,.75); max-width:820px; }
+  #shopify-section-{{ section.id }} .vts .vts-bands__foot{ margin:2.4rem 0 0; font-size:1.5rem; color:rgba(22,35,61,.75); max-width:820px; }
 
   /* How it works */
   #shopify-section-{{ section.id }} .vts-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; counter-reset:vts; list-style:none; padding:0; margin:0; }
@@ -188,7 +191,7 @@
     #shopify-section-{{ section.id }} .vts-hero__photo figcaption{ margin:.6rem 2rem 0; }
   }
   @media (max-width:600px){
-    #shopify-section-{{ section.id }} .vts-band{ padding:4.8rem 0; }
+    #shopify-section-{{ section.id }} .vts-band:not(.vts-hero){ padding:4.8rem 0; }
     #shopify-section-{{ section.id }} .vts-bands{ grid-template-columns:1fr; }
     #shopify-section-{{ section.id }} .vts-steps{ grid-template-columns:1fr; }
     #shopify-section-{{ section.id }} .vts-hero__ctarow .vts-btn{ flex:1 1 100%; }
@@ -247,9 +250,10 @@
     <div class="vts__wrap">
       <h2 class="vts-h2">{{ section.settings.ways_h2 }}</h2>
       <div class="vts-bands vts-ways">
-        <div class="vts-price"><div class="vts-price__name">Lettering</div><div class="vts-price__ex">{{ section.settings.way1_text }}</div><div class="vts-price__fig">{{ section.settings.way1_price }}</div><div class="vts-price__note"><a href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></div></div>
-        <div class="vts-price"><div class="vts-price__name">Design your own</div><div class="vts-price__ex">{{ section.settings.way2_text }}</div><div class="vts-price__fig">{{ section.settings.way2_price }}</div><div class="vts-price__note"><a href="/pages/van-designer">See your name on a van</a></div></div>
-        <div class="vts-price vts-price--pop"><div class="vts-price__name">The Van That Sells</div><div class="vts-price__ex">{{ section.settings.way3_text }}</div><div class="vts-price__fig">{{ section.settings.way3_price }}</div><div class="vts-price__note"><a href="#{{ form_anchor }}">Get a free mockup</a></div></div>
+        {%- assign way_sizes = '(min-width: 1200px) 380px, (min-width: 901px) 32vw, 100vw' -%}
+        <div class="vts-price">{% if section.settings.way1_image != blank %}{{ section.settings.way1_image | image_url: width: 900 | image_tag: class: 'vts-way', loading: 'lazy', widths: '400, 600, 900', sizes: way_sizes }}{% endif %}<div class="vts-price__name">Lettering</div><div class="vts-price__ex">{{ section.settings.way1_text }}</div><div class="vts-price__fig">{{ section.settings.way1_price }}</div><div class="vts-price__note"><a href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></div></div>
+        <div class="vts-price">{% if section.settings.way2_image != blank %}{{ section.settings.way2_image | image_url: width: 900 | image_tag: class: 'vts-way', loading: 'lazy', widths: '400, 600, 900', sizes: way_sizes }}{% endif %}<div class="vts-price__name">Design your own</div><div class="vts-price__ex">{{ section.settings.way2_text }}</div><div class="vts-price__fig">{{ section.settings.way2_price }}</div><div class="vts-price__note"><a href="/pages/van-designer">See your name on a van</a></div></div>
+        <div class="vts-price vts-price--pop">{% if section.settings.way3_image != blank %}{{ section.settings.way3_image | image_url: width: 900 | image_tag: class: 'vts-way', loading: 'lazy', widths: '400, 600, 900', sizes: way_sizes }}{% endif %}<div class="vts-price__name">The full package</div><div class="vts-price__ex">{{ section.settings.way3_text }}</div><div class="vts-price__fig">{{ section.settings.way3_price }}</div><div class="vts-price__note"><a href="#{{ form_anchor }}">Get a free mockup</a></div></div>
       </div>
     </div>
   </section>
@@ -279,7 +283,7 @@
           </div>
           {%- endif -%}
         {%- endfor -%}
-        <div class="vts-sheet__subtotal"><span>{{ section.settings.stack_subtotal_label }}</span><s>{{ section.settings.stack_subtotal }}</s></div>
+        {%- if section.settings.stack_subtotal != blank -%}<div class="vts-sheet__subtotal"><span>{{ section.settings.stack_subtotal_label }}</span><s>{{ section.settings.stack_subtotal }}</s></div>{%- endif -%}
       </div>
       <div class="vts-stamp">
         <div class="vts-stamp__big">{{ section.settings.stack_stamp }}</div>
@@ -312,7 +316,6 @@
   {%- comment -%} 5. GUARANTEE {%- endcomment -%}
   <section class="vts-band vts-band--dark">
     <div class="vts__wrap">
-      <span class="vts-eyebrow">90-day promise</span>
       <h2 class="vts-h2">{{ section.settings.guarantee_h2 }}</h2>
       <p class="vts-maths__body">{{ section.settings.guarantee_body }}</p>
     </div>
@@ -432,9 +435,9 @@
         <div class="vts-form">
           {%- form 'contact', data-ve-event: 'mockup_submit' -%}
             {%- if form.posted_successfully? -%}
-              <p class="vts-form__ok">{{ section.settings.form_success }}</p>
+              <p class="vts-form__ok" data-posted role="status">{{ section.settings.form_success }}</p>
             {%- elsif form.errors -%}
-              <p class="vts-form__err">{{ form.errors | default_errors }}</p>
+              <div class="vts-form__err" role="alert">{{ form.errors | default_errors }}</div>
             {%- endif -%}
             <input type="hidden" name="contact[subject]" value="{{ section.settings.form_subject }}">
             <div class="vts-field">
@@ -509,14 +512,17 @@
     { "type": "text", "id": "trust_2", "label": "Trust item 2", "default": "5–7 year laminated cast vinyl" },
     { "type": "text", "id": "trust_3", "label": "Trust item 3", "default": "90-day enquiry guarantee" },
 
-    { "type": "header", "content": "1b · Which one (leave the heading empty to hide it)" },
+    { "type": "header", "content": "1b · Which one (empty heading hides it)" },
     { "type": "text", "id": "ways_h2", "label": "Heading", "default": "WHICH ONE DO YOU NEED?" },
+    { "type": "image_picker", "id": "way1_image", "label": "Lettering: photo" },
+    { "type": "image_picker", "id": "way2_image", "label": "Design your own: photo" },
+    { "type": "image_picker", "id": "way3_image", "label": "The full package: photo" },
     { "type": "text", "id": "way1_price", "label": "Lettering: price", "default": "from £149" },
     { "type": "textarea", "id": "way1_text", "label": "Lettering: what you get", "default": "Your name, phone and services in cut vinyl, fitted at your address." },
     { "type": "text", "id": "way2_price", "label": "Design your own: price", "default": "from £169" },
     { "type": "textarea", "id": "way2_text", "label": "Design your own: what you get", "default": "Pick a design, add your logo and see it on a van. Posted to you as a kit. We can fit it too, for £80 to £140 more by postcode." },
-    { "type": "text", "id": "way3_price", "label": "The Van That Sells: price", "default": "from £995" },
-    { "type": "textarea", "id": "way3_text", "label": "The Van That Sells: what you get", "default": "Printed graphics drawn for your exact van, fitted, with a tracked QR code and phone number and the 90-day guarantee." },
+    { "type": "text", "id": "way3_price", "label": "The full package: price", "default": "from £995" },
+    { "type": "textarea", "id": "way3_text", "label": "The full package: what you get", "default": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes." },
     { "type": "header", "content": "2 · The maths" },
     { "type": "text", "id": "maths_h2", "label": "Heading", "default": "WHAT'S ONE JOB WORTH TO YOU?" },
     { "type": "textarea", "id": "maths_body", "label": "Body", "default": "£400? £2,000? If your van brings in two customers over the next five years, it's paid for itself. An advert stops the day you stop paying for it. Your van works every job site, every school run, every night it's parked on the drive. Over five years that's about 70p a day — for advertising you own." },
