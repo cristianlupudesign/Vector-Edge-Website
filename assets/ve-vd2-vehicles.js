@@ -124,7 +124,7 @@
   V.VD2_VEHICLES = [
     { k: 'small-van', side: 'van-s', n: 'Small van', d: 'Caddy, Berlingo, Citan', price: 169, views: ['426556226'] },
     { k: 'medium-van', side: 'van-m', n: 'Medium van', d: 'Transit Custom, Vito', price: 189, views: ['427511376', '427511367'] },
-    { k: 'medium-panel', side: 'van-p', n: 'Medium van, no side windows', d: 'Transit Custom, Vito panel van', price: 189, views: ['medium-panel-side', 'medium-panel-front'] },
+    { k: 'medium-panel', side: 'van-p', n: 'Medium van without side windows', d: 'Transit Custom, Vito', price: 189, views: ['medium-panel-side', 'medium-panel-front'] },
     { k: 'large-van', side: 'van-l', n: 'Large van', d: 'Sprinter, Transit, Ducato', price: 219, views: ['427084105', '427084098'] },
     { k: 'pickup', side: 'pickup', n: 'Pickup', d: 'Ranger, Hilux, L200', price: 189, views: ['pickup'] },
     { k: 'car', side: 'estate', n: 'Car / estate', d: 'Golf, Octavia, Astra', price: 169, views: ['estate'] },
@@ -182,8 +182,12 @@
     { p: [[609, 252.6], [805, 187.6, 14], [1014, 223.4], [833, 286.6], [832.6, 283.4], [812, 279], [799.6, 282.8]], t: [615, 251, 646, 346],
       w: [[0, '#DFE0E7'], [.5, '#E8E9EE'], [1, '#EEEFF3']], k: [[0, '#464649'], [.5, '#5E5E60'], [1, '#737375']] }
   ]);
-  /* the same van to lay out, with the big closed panel of the sliding door for the name */
-  V.SIDES['van-p'] = Object.assign({}, V.SIDES['van-m'], { top: 110, panels: [{ id: 'door-blank', x: 2345, y: 165, w: 1150, h: 380, main: true }].concat(V.SIDES['van-m'].panels.map(function (p) { return Object.assign({}, p, { main: false }); })) });
+  /* the same van to lay out: the name on the big closed panel of the sliding door, the services on the blank panel behind it (a little
+     narrower than that panel, so that nothing reaches its round corner). fit: as big as the panel allows, in one or two columns */
+  V.SIDES['van-p'] = Object.assign({}, V.SIDES['van-m'], { top: 110, low: 28, panels: [{ id: 'door-blank', x: 2345, y: 165, w: 1150, h: 380, main: true },
+    { id: 'rear-pressed', x: 3595, y: 155, w: 575, h: 375, mark: true, list: true, fit: true }].concat(V.SIDES['van-m'].panels.filter(function (p) { return p.id !== 'rear-pressed'; }).map(function (p) {
+    return Object.assign({}, p, { main: false, mark: p.id === 'front-recess', fit: true });
+  })) });
 
   /* ---------- trailers and box vans: the customer types the flat part of one side and of the back (cm) ----------
      The body is drawn round those sizes, true to scale; panel units are mm (mm: 1). The cab and the wheels are cut from our own

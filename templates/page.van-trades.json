@@ -10,7 +10,7 @@
             "van": "Large van: Sprinter, Transit, Ducato",
             "price": "£219",
             "price_note": "posted, or from £299 fitted",
-            "in_price": "Your name, logo and a line under it\n6 services, phone and website\nStripes and slashes in yellow and white\nBoth sides and the back, delivery included",
+            "in_price": "Your name, logo and a line under it\nUp to 8 services, phone and website\nStripes and slashes in yellow and white\nBoth sides and the back, delivery included",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImVsZWN0cmljaWFuIiwidmVoIjoibGFyZ2UtdmFuIiwiZGVzaWduIjoidGFpbC1zbGFzaGVzIiwicGlja3MiOnt9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6IkVsZWN0cmljYWwgY29udHJhY3RvcnMifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IlJld2lyZXNcbkZ1c2UgYm9hcmRzXG5MaWdodGluZ1xuRVYgY2hhcmdlcnNcblRlc3RpbmdcblJlcGFpcnMifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with this van",
             "picture": "electrician",
@@ -21,11 +21,11 @@
           "type": "trade",
           "settings": {
             "name": "Plumber",
-            "van": "Medium van: Transit Custom, Vito",
+            "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
             "price_note": "posted, or from £269 fitted",
-            "in_price": "Your name, logo and a line under it\n6 services, phone and website\nBox round the phone number and a stripe, in blue\nBoth sides and the back, delivery included",
-            "link": "/pages/van-designer#v=eyJzdGFydCI6InBsdW1iZXIiLCJ2ZWgiOiJtZWRpdW0tdmFuIiwiZGVzaWduIjoiY2FsbC1ib3giLCJwaWNrcyI6eyJsZXR0ZXIiOiJEYXJrIEJsdWUiLCJhY2NlbnQiOiJCbHVlIiwiZ3JhcGhpYyI6IkJsdWUifSwiRSI6eyJsb2dvIjp7Im9uIjp0cnVlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJQbHVtYmluZyAmIGhlYXRpbmcifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IkxlYWtzXG5CYXRocm9vbXNcblJhZGlhdG9yc1xuVGFwc1xuVG9pbGV0c1xuRHJhaW5zIn0sInBob25lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJ3ZWIiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX19fQ==",
+            "in_price": "Your name, logo and a line under it\nUp to 8 services, phone and website\nBox round the phone number and a stripe, in blue\nBoth sides and the back, delivery included",
+            "link": "/pages/van-designer#v=eyJzdGFydCI6InBsdW1iZXIiLCJ2ZWgiOiJtZWRpdW0tcGFuZWwiLCJkZXNpZ24iOiJjYWxsLWJveCIsInBpY2tzIjp7ImxldHRlciI6IkRhcmsgQmx1ZSIsImFjY2VudCI6IkJsdWUiLCJncmFwaGljIjoiQmx1ZSJ9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6IlBsdW1iaW5nICYgaGVhdGluZyJ9LCJsaXN0Ijp7Im9uIjp0cnVlLCJ2IjoiTGVha3NcbkJhdGhyb29tc1xuUmFkaWF0b3JzXG5EcmFpbnMifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with this van",
             "picture": "plumber",
             "alt": "White medium van with a plumber’s name, services, website and a boxed phone number in blue"
@@ -35,11 +35,11 @@
           "type": "trade",
           "settings": {
             "name": "Gardener",
-            "van": "Medium van: Transit Custom, Vito",
+            "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
             "price_note": "posted, or from £269 fitted",
-            "in_price": "Your name, logo and a line under it\n6 services, phone and website\nUpright bar and stripe in lime green\nBoth sides and the back, delivery included",
-            "link": "/pages/van-designer#v=eyJzdGFydCI6ImdhcmRlbmVyIiwidmVoIjoibWVkaXVtLXZhbiIsImRlc2lnbiI6ImFjY2VudC1iYXIiLCJwaWNrcyI6eyJsZXR0ZXIiOiJEYXJrIEdyZWVuIiwiYWNjZW50IjoiTGltZSBHcmVlbiIsImdyYXBoaWMiOiJMaW1lIEdyZWVuIn0sIkUiOnsibG9nbyI6eyJvbiI6dHJ1ZX0sIm5hbWUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sInNlcnZpY2VzIjp7Im9uIjp0cnVlLCJ2IjoiR2FyZGVuIGNhcmUgJiBsYW5kc2NhcGluZyJ9LCJsaXN0Ijp7Im9uIjp0cnVlLCJ2IjoiTGF3bnNcbkhlZGdlc1xuUGxhbnRpbmdcbkZlbmNpbmdcblBhdGlvc1xuQ2xlYXJhbmNlIn0sInBob25lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJ3ZWIiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX19fQ==",
+            "in_price": "Your name, logo and a line under it\nUp to 8 services, phone and website\nUpright bar and stripe in lime green\nBoth sides and the back, delivery included",
+            "link": "/pages/van-designer#v=eyJzdGFydCI6ImdhcmRlbmVyIiwidmVoIjoibWVkaXVtLXBhbmVsIiwiZGVzaWduIjoiYWNjZW50LWJhciIsInBpY2tzIjp7ImxldHRlciI6IkRhcmsgR3JlZW4iLCJhY2NlbnQiOiJMaW1lIEdyZWVuIiwiZ3JhcGhpYyI6IkxpbWUgR3JlZW4ifSwiRSI6eyJsb2dvIjp7Im9uIjp0cnVlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJHYXJkZW4gY2FyZSAmIGxhbmRzY2FwaW5nIn0sImxpc3QiOnsib24iOnRydWUsInYiOiJMYXduc1xuSGVkZ2VzXG5GZW5jaW5nXG5QYXRpb3MifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with this van",
             "picture": "gardener",
             "alt": "White medium van with a gardener’s name, services, phone number and website in dark and lime green"
@@ -52,7 +52,7 @@
             "van": "Small van: Caddy, Berlingo, Citan",
             "price": "£169",
             "price_note": "posted, or from £249 fitted",
-            "in_price": "Your name, logo and a line under it\n6 services, phone and website\nStripe that starts as dots, in light blue\nBoth sides and the back, delivery included",
+            "in_price": "Your name, logo and a line under it\nUp to 8 services, phone and website\nStripe that starts as dots, in light blue\nBoth sides and the back, delivery included",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImNsZWFuZXIiLCJ2ZWgiOiJzbWFsbC12YW4iLCJkZXNpZ24iOiJkb3QtZmFkZSIsInBpY2tzIjp7fSwiRSI6eyJsb2dvIjp7Im9uIjp0cnVlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJIb21lICYgb2ZmaWNlIGNsZWFuaW5nIn0sImxpc3QiOnsib24iOnRydWUsInYiOiJSZWd1bGFyIGNsZWFuc1xuRGVlcCBjbGVhbnNcbkVuZCBvZiB0ZW5hbmN5XG5DYXJwZXRzXG5PdmVuc1xuV2luZG93cyJ9LCJwaG9uZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwid2ViIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9fX0=",
             "link_label": "Start with this van",
             "picture": "cleaner",
@@ -66,7 +66,7 @@
             "van": "Small van: Caddy, Berlingo, Citan",
             "price": "£169",
             "price_note": "posted, or from £249 fitted",
-            "in_price": "Your name on a violet label, logo and a line under it\n4 services, phone and website\nStripe in violet\nBoth sides and the back, delivery included",
+            "in_price": "Your name on a violet label, logo and a line under it\nUp to 8 services, phone and website\nStripe in violet\nBoth sides and the back, delivery included",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImRvZy13YWxrZXIiLCJ2ZWgiOiJzbWFsbC12YW4iLCJkZXNpZ24iOiJtYXNjb3QtYmFkZ2UiLCJwaWNrcyI6eyJhY2NlbnQiOiJWaW9sZXQiLCJncmFwaGljIjoiVmlvbGV0In0sIkUiOnsibG9nbyI6eyJvbiI6dHJ1ZX0sIm5hbWUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sInNlcnZpY2VzIjp7Im9uIjp0cnVlLCJ2IjoiRG9nIHdhbGtpbmcgJiBncm9vbWluZyJ9LCJsaXN0Ijp7Im9uIjp0cnVlLCJ2IjoiRG9nIHdhbGtpbmdcbkdyb29taW5nXG5QdXBweSB2aXNpdHNcblBldCBzaXR0aW5nIn0sInBob25lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJ3ZWIiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX19fQ==",
             "link_label": "Start with this van",
             "picture": "dog-walker",
@@ -77,11 +77,11 @@
           "type": "trade",
           "settings": {
             "name": "Mobile mechanic",
-            "van": "Medium van: Transit Custom, Vito",
+            "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
             "price_note": "posted, or from £269 fitted",
-            "in_price": "Your name, logo and a red bar with your trade\n6 services, phone and website\nStripe in red\nBoth sides and the back, delivery included",
-            "link": "/pages/van-designer#v=eyJzdGFydCI6Im1lY2hhbmljIiwidmVoIjoibWVkaXVtLXZhbiIsImRlc2lnbiI6ImhlYWRsaW5lLWJhciIsInBpY2tzIjp7fSwiRSI6eyJsb2dvIjp7Im9uIjp0cnVlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJNb2JpbGUgbWVjaGFuaWMifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IlNlcnZpY2luZ1xuRGlhZ25vc3RpY3NcbkJyYWtlc1xuQmF0dGVyaWVzXG5DbHV0Y2hlc1xuQnJlYWtkb3ducyJ9LCJwaG9uZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwid2ViIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9fX0=",
+            "in_price": "Your name, logo and a red bar with your trade\nUp to 8 services, phone and website\nStripe in red\nBoth sides and the back, delivery included",
+            "link": "/pages/van-designer#v=eyJzdGFydCI6Im1lY2hhbmljIiwidmVoIjoibWVkaXVtLXBhbmVsIiwiZGVzaWduIjoiaGVhZGxpbmUtYmFyIiwicGlja3MiOnt9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6Ik1vYmlsZSBtZWNoYW5pYyJ9LCJsaXN0Ijp7Im9uIjp0cnVlLCJ2IjoiU2VydmljaW5nXG5EaWFnbm9zdGljc1xuQnJha2VzXG5CcmVha2Rvd25zIn0sInBob25lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJ3ZWIiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX19fQ==",
             "link_label": "Start with this van",
             "picture": "mechanic",
             "alt": "White medium van with a mechanic’s name, services, phone number and website in red and black"
@@ -91,11 +91,11 @@
           "type": "trade",
           "settings": {
             "name": "Valeter",
-            "van": "Medium van: Transit Custom, Vito",
+            "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
             "price_note": "posted, or from £269 fitted",
-            "in_price": "Your name and a line under it, and your logo if you have one\n4 services, phone and website\nBar and three thin lines in light blue\nBoth sides and the back, delivery included",
-            "link": "/pages/van-designer#v=eyJzdGFydCI6InZhbGV0ZXIiLCJ2ZWgiOiJtZWRpdW0tdmFuIiwiZGVzaWduIjoibmVvbiIsInBpY2tzIjp7fSwiRSI6eyJsb2dvIjp7Im9uIjpmYWxzZX0sIm5hbWUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sInNlcnZpY2VzIjp7Im9uIjp0cnVlLCJ2IjoiTW9iaWxlIHZhbGV0aW5nICYgZGV0YWlsaW5nIn0sImxpc3QiOnsib24iOnRydWUsInYiOiJGdWxsIHZhbGV0XG5NYWNoaW5lIHBvbGlzaFxuQ2VyYW1pYyBjb2F0aW5nXG5JbnRlcmlvciBkZWVwIGNsZWFuIn0sInBob25lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJ3ZWIiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX19fQ==",
+            "in_price": "Your name and a line under it, and your logo if you have one\nUp to 8 services, phone and website\nBar and three thin lines in light blue\nBoth sides and the back, delivery included",
+            "link": "/pages/van-designer#v=eyJzdGFydCI6InZhbGV0ZXIiLCJ2ZWgiOiJtZWRpdW0tcGFuZWwiLCJkZXNpZ24iOiJuZW9uIiwicGlja3MiOnt9LCJFIjp7ImxvZ28iOnsib24iOmZhbHNlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJNb2JpbGUgdmFsZXRpbmcgJiBkZXRhaWxpbmcifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IkZ1bGwgdmFsZXRcbk1hY2hpbmUgcG9saXNoXG5DZXJhbWljIGNvYXRpbmdcbkludGVyaW9yIGRlZXAgY2xlYW4ifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with this van",
             "picture": "valeter",
             "alt": "Black medium van with a valeter’s name, services, phone number and website in white and light blue"
@@ -108,7 +108,7 @@
             "van": "Large van: Sprinter, Transit, Ducato",
             "price": "£219",
             "price_note": "posted, or from £299 fitted",
-            "in_price": "Your name in a flowing script, logo and a line under it\n5 services, phone and website\nTwo thin stripes in gold and black\nBoth sides and the back, delivery included",
+            "in_price": "Your name in a flowing script, logo and a line under it\nUp to 8 services, phone and website\nTwo thin stripes in gold and black\nBoth sides and the back, delivery included",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImtpdGNoZW4tc3ByYXllciIsInZlaCI6ImxhcmdlLXZhbiIsImRlc2lnbiI6InNjcmlwdCIsInBpY2tzIjp7ImxldHRlciI6IkJsYWNrIiwiYWNjZW50IjoiR29sZCIsImdyYXBoaWMiOiJHb2xkIiwiZ3JhcGhpYzIiOiJCbGFjayJ9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6IktpdGNoZW4gJiBmdXJuaXR1cmUgc3ByYXlpbmcifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IktpdGNoZW4gZG9vcnNcbldhcmRyb2Jlc1xuRnJvbnQgZG9vcnNcbnVQVkMgd2luZG93c1xuU2hvcCBmcm9udHMifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with this van",
             "picture": "kitchen-sprayer",
@@ -161,7 +161,7 @@
           "type": "qa",
           "settings": {
             "question": "My van is another size. What does it cost?",
-            "answer": "<p>The price goes by the van, not by the trade. Posted: small van £169, medium van £189, large van £219, pickup £189, car or estate £169. A trailer is £169 up to 250 cm wide and £219 up to 500 cm, a Luton or box van £259: you type the size of the flat side. Change the van in the designer and the design moves onto it.</p>"
+            "answer": "<p>The price goes by the van, not by the trade. Posted: small van £169, medium van £189 with or without side windows, large van £219, pickup £189, car or estate £169. A trailer is £169 up to 250 cm wide and £219 up to 500 cm, a Luton or box van £259: you type the size of the flat side. Change the van in the designer and the design moves onto it.</p>"
           }
         },
         "mine": {

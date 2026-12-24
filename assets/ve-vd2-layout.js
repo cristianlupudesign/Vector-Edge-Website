@@ -214,13 +214,24 @@
     return out;
   };
   /* the services list in a panel of its own: ticked rows (two columns when wide), or one line */
+  /* p.fit: the rows as big as the panel allows, all letters the same size, in one column or two: [row height, columns, rows] */
+  function listRows(S, D, r, mm) {
+    var l = V.listItems(S), o = Object.assign(txtOpts(S, D, mm), { weight: '600' }), long = l.reduce(function (a, b) { return b.length > a.length ? b : a; });
+    var t = (l.length > 3 ? [1, 2] : [1]).map(function (c) {
+      var n = Math.ceil(l.length / c), h = Math.min(r.h / (n + (n - 1) * .3), 75 / mm), i = 0;
+      while (i++ < 40 && V.line(0, 0, r.w / c - (c > 1 ? h * .6 : 0), h, ['tick'], long, o).fs() < h * .73) h *= .95;
+      return [h, c, n];
+    });
+    return t[1] && t[1][0] > t[0][0] * 1.1 ? t[1] : t[0];
+  }
   V.listGroup = function (S, D, r, mm) {
     var items = V.listItems(S), o = Object.assign(txtOpts(S, D, mm), { weight: '600', align: 'left' }), out = [];
     var cols = items.length > 3 && r.w > r.h * 3.2 ? 2 : 1, per = Math.ceil(items.length / cols);
     var rh = Math.min(r.h / (per + (per - 1) * .3), (r.cap || 90) / mm);
+    if (r.fit) { var q = listRows(S, D, r, mm); rh = q[0]; cols = q[1]; per = q[2]; }
     /* too low for one column: two columns before falling back to one line */
-    if (rh * mm < 38 && cols === 1 && items.length > 3 && r.w * mm >= 400) { cols = 2; per = Math.ceil(items.length / 2); rh = Math.min(r.h / (per + (per - 1) * .3), 90 / mm); }
-    if (rh * mm < 38) { var h = Math.min(r.h, 90 / mm); out.push(V.line(r.x, r.y + (r.h - h) / 2, r.w, h, [], items.join('  ·  '), o)); return out; }
+    else if (rh * mm < 38 && cols === 1 && items.length > 3 && r.w * mm >= 400) { cols = 2; per = Math.ceil(items.length / 2); rh = Math.min(r.h / (per + (per - 1) * .3), 90 / mm); }
+    if (rh * mm < 38 && !r.fit) { var h = Math.min(r.h, 90 / mm); out.push(V.line(r.x, r.y + (r.h - h) / 2, r.w, h, [], items.join('  ·  '), o)); return out; }
     var cw = r.w / cols, y0 = r.y + (r.h - (per * rh + (per - 1) * rh * .3)) / 2;
     items.forEach(function (t, i) {
       var c = Math.floor(i / per), row = i % per;
@@ -262,7 +273,7 @@
 
   /* the layout with the biggest name and logo. make(o) lays it out with o.lines (the name over 2 or 3 lines), o.tight (lower
      name rows) or o.above (the logo above the name) */
-  V.biggest = function (S, make) {
+  V.biggest = function (S, make, low) {   /* low: a size that is always big enough for the smaller lines */
     var long = on(S, 'name') && val(S, 'name').trim().length > 12, base = best({});
     /* the width holds a long name back, not the height: with lower rows our own mark beside it comes down too, and the name
        and the other lines get the room */
@@ -281,7 +292,7 @@
       if (long) [2, 3].forEach(function (n) {
         var v = Object.assign({ lines: n }, o), r = V.nameLines(val(S, 'name'), n) && make(v);
         if (r && fsOf(r, 'name') >= fsOf(b, 'name') * 1.25 && minOther(r) < minOther(first) * .7) r = snug(v, r);
-        if (r && r.lost <= b.lost && fsOf(r, 'name') >= fsOf(b, 'name') * 1.25 && minOther(r) >= minOther(first) * .7) { b = r; at = v; }
+        if (r && r.lost <= b.lost && fsOf(r, 'name') >= fsOf(b, 'name') * 1.25 && minOther(r) >= Math.min(minOther(first) * .7, low || Infinity)) { b = r; at = v; }
       });
       return long ? snug(at, b) : b;
     }
@@ -299,7 +310,7 @@
      tagline to the panel next to the main one and/or the logo to the logo spot, when that cuts
      name + tagline at least 10% bigger (neither smaller) and loses no extra or slashes. Only with the logo "as the design has it". */
   V.composePanels = function (D, S, P) {
-    if (!P.spread) return V.biggest(S, function (o) { return compose(D, S, P, o); });
+    if (!P.spread) return V.biggest(S, function (o) { return compose(D, S, P, o); }, P.low);
     var base = compose(D, S, P, {});
     if (!on(S, 'name')) return base;
     var vars = [{ sub: 1 }];
@@ -315,9 +326,13 @@
   V.composeWith = function (D, S, P, opt) { return compose(D, S, P, opt); };   /* test helper */
   function compose(D, S, P, opt) {
     var mm = P.mm || 1, cap = 550 / mm, C = S.C, F = S.font, out = [], dropped = [], lost = 0;
-    var free = P.panels.map(function (p) { var i = Math.min(30, p.h * .12, p.w * .08); return { id: p.id, x: p.x + i, y: p.y + i, w: p.w - 2 * i, h: p.h - 2 * i, main: p.main, mark: p.mark, kind: p.kind, cap: p.cap }; }), own = P.own || {};
+    var free = P.panels.map(function (p) { var i = Math.min(30, p.h * .12, p.w * .08); return { id: p.id, x: p.x + i, y: p.y + i, w: p.w - 2 * i, h: p.h - 2 * i, main: p.main, mark: p.mark, list: p.list, fit: p.fit, kind: p.kind, cap: p.cap }; }), own = P.own || {};
     var main = take(free, function (p) { return p.main ? 1e15 : p.w * p.h * Math.min(1, p.h * mm / 300); });
-    var logoAt = opt.logo ? 'mark' : opt.above ? 'above' : S.logoAt || P.logoAt || D.logo || 'lockup', hasLogo = on(S, 'logo'), markP = null, sP = null;
+    var logoAt = opt.logo ? 'mark' : opt.above ? 'above' : S.logoAt || P.logoAt || D.logo || 'lockup', hasLogo = on(S, 'logo'), markP = null, sP = null, lP = null;
+    if (on(S, 'list') && V.listItems(S).length && !D.livery && (D.extras || []).indexOf('slashes') < 0) {
+      free.forEach(function (p) { if (p.fit) { p.rows = listRows(S, D, p, mm)[0]; if (p.list && p.rows * mm >= 45) p.rows = 1e9; if (!lP || p.rows > lP.rows) lP = p; } });
+      if (lP) free.splice(free.indexOf(lP), 1);
+    }
     if (hasLogo && logoAt === 'mark') {
       markP = take(free, function (p) { return Math.min(p.w, p.h) * mm >= 120 ? (p.mark ? 1e15 : Math.min(p.w, p.h * V.logoAspect(S)) * p.h) : -Infinity; }, 'mark');
       if (!markP) logoAt = 'above';
@@ -326,12 +341,12 @@
     /* race-style designs: the number big, in the best panel after the identity */
     var numP = on(S, 'number') && D.number ? take(free, function (p) { var s = D.number === 'block' ? Math.min(p.h, p.w / 2.4) : Math.min(p.w, p.h); return s * mm >= 150 ? s : -Infinity; }, 'number') : null;
     /* contact and services: in the main panel when it is tall enough, else in panels of their own */
-    var roomy = main.h * mm >= 420, nC = contactKeys(S).length + (on(S, 'social') ? 1 : 0), nL = on(S, 'list') ? V.listItems(S).length : 0, cP = null, lP = null;
+    var roomy = main.h * mm >= 420, nC = contactKeys(S).length + (on(S, 'social') ? 1 : 0), nL = on(S, 'list') ? V.listItems(S).length : 0, cP = null;
     if (nC && (!roomy || own.contact || (P.twin && !on(S, 'qr') && !D.frame))) cP = take(free, function (p) { return rowsFit(p, D.contact === 'big' ? 2 : nC, mm) || lineFit(p, mm) ? p.w * p.h : -Infinity; }, 'contact');
     /* race-style kits: their first decal group comes before the services list and the extras */
     var acc0 = (D.extras || []).filter(function (k) { return k !== 'slashes' && V.ACCENTS.indexOf(k) > -1; })[0];
     var aP = acc0 ? take(free, function (p) { return extraFit(acc0, p, mm); }, acc0) : null;
-    if (nL && (!roomy || own.list || D.listSpot)) lP = take(free, function (p) { return listFit(p, nL, mm) ? p.w * p.h : -Infinity; }, 'list');
+    if (nL && !lP && (!roomy || own.list || D.listSpot)) lP = take(free, function (p) { return listFit(p, nL, mm) ? p.w * p.h : -Infinity; }, 'list');
     var Sid = without(S, (cP ? ['phone', 'web', 'email', 'social'] : []).concat(lP ? ['list'] : [], sP ? ['services'] : []));
     /* the identity, in the main panel */
     var B = { x: main.x, y: main.y, w: main.w, h: main.h }, col = null;
@@ -488,7 +503,7 @@
 
   V.low = function (G) { return G.top < G.belt ? (G.top + G.belt) / 2 : G.belt; };
   V.sq = function (z, f) { var s = Math.min(z.w, z.h) * (f || 1); return { x: z.x + (z.w - s) / 2, y: z.y + (z.h - s) / 2, w: s, h: s }; };
-  V.sidePanels = function (G) { return { panels: G.panels, band: G.band, seams: G.seams, span: [G.archF[1] + 40, G.archR[0] - 40], mm: G.mm, keepOut: G.keepOut, spread: G.spread, twin: G.twin,
+  V.sidePanels = function (G) { return { panels: G.panels, band: G.band, seams: G.seams, span: [G.archF[1] + 40, G.archR[0] - 40], mm: G.mm, low: G.low, keepOut: G.keepOut, spread: G.spread, twin: G.twin,
     area: { x: G.nose, y: G.top, w: G.tail - G.nose, h: G.sill - G.top },
     /* wheel arches as three stepped boxes following the curve, 3 cm clear */
     arches: [G.archF, G.archR].reduce(function (l, a) {

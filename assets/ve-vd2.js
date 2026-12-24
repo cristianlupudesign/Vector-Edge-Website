@@ -154,7 +154,7 @@
   var pics = {}, drawn = {};
   function pic(src) { return pics[src] || (pics[src] = load(src)); }
   function viewImages(v) {
-    /* a trailer or box van: drawn to the size it has now */
+    /* drawn here: a trailer or box van to the size it has now, the medium van without side windows once */
     if (v.draw) {
       if (!drawn[v.id] || drawn[v.id].stamp !== v.stamp) drawn[v.id] = { stamp: v.stamp, imgs: Promise.all(v.pics.map(pic)).then(function (l) { return v.draw(l); }) };
       return drawn[v.id].imgs;

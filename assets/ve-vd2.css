@@ -178,6 +178,8 @@
 .vd2 .vd2-sizel { margin: 0; font: 600 16px/1.4 var(--v4-body); color: #F5F7FA; }
 .vd2 .vd2-sizel.bad { color: #FFB27A; }
 @media (max-width: 600px) { .vd2.vd2-sized #vd2-tip { display: none; } }   /* the hint would cover the logo */
+/* an odd number of vehicles: the last card takes the whole row */
+#vd2-vehicles .v4-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* several vans the same: how many, a number on each, the registrations */
 .vd2 .vd2-many { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 400px; margin: 0 0 10px; }
