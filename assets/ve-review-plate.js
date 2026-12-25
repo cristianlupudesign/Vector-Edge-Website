@@ -5,7 +5,8 @@
    editor, so the logo file is on it and the plate opens again from
    the cart. The plate opens reviews, or a menu, a booking or payment
    page, any other page, or the Wi-Fi (OPENS). No order without a real
-   https link, or the name and password of the Wi-Fi.
+   https link, or the name and password of the Wi-Fi. The order brings
+   the file we print from, made here from the same drawing (printFile).
    ============================================================ */
 (function () {
   'use strict';
@@ -250,6 +251,7 @@
   function drawNow() {
     var d = data();
     $('ve-rpe-svg').innerHTML = VERP.render(state.design, d);
+    tiny();
     var tiles = document.querySelectorAll('#ve-rpe-styles .rp-thumb');
     for (var i = 0; i < tiles.length; i++) tiles[i].innerHTML = VERP.render(tiles[i].getAttribute('data-design'), d);
     if (shown !== d.icon) { shown = d.icon; $('rp-ph-top').innerHTML = shown ? VERP.icon(shown) : '★★★★★'; }
@@ -308,6 +310,7 @@
     $('rp-headcustom').hidden = !state.headCustom;
     if (!state.subEdited) $('ve-rpe-sub').value = subline();
     $('ve-rpe-subc').textContent = $('ve-rpe-sub').value.length;
+    full();
   }
   function buildSteps() {
     $('rp-opens').innerHTML = OPENS.map(function (o) { return '<button type="button" class="rp-chip" data-o="' + o.key + '">' + VERP.icon(o.icon) + esc(o.name) + '</button>'; }).join('');
@@ -321,6 +324,12 @@
     $('rp-tiers').innerHTML = PRICE.tiers.map(function (t) { return '<button type="button" class="se-tier" data-q="' + t[0] + '"></button>'; }).join('');
     $('rp-sizes').innerHTML = SIZES.map(function (c) { return '<button type="button" class="rp-chip" data-cm="' + c + '">' + c + ' cm</button>'; }).join('');
   }
+  /* capitals under 1.4 mm are hard to read on a plate: said where the size is picked */
+  function tiny() {
+    var tall = Math.min.apply(null, ($('ve-rpe-svg').innerHTML.match(/font-size="[\d.]+/g) || []).map(function (t) { return t.slice(11) * 0.7 * state.cm / 48; }));
+    var say = tall < 1.4 ? 'Your smallest letters come out ' + tall.toFixed(1) + ' mm tall on this size. Fewer words or a bigger plate makes them bigger.' : '';
+    if ($('rp-tiny').textContent !== say) $('rp-tiny').textContent = say;
+  }
   function setSize(cm) {
     state.cm = Math.min(MAX_CM, Math.max(MIN_CM, Math.round(cm) || 12));
     $('rp-size').value = state.cm; $('rp-stage').style.setProperty('--cm', state.cm);
@@ -328,6 +337,7 @@
     for (var i = 0; i < all.length; i++) all[i].classList.toggle('is-active', Number(all[i].getAttribute('data-cm')) === state.cm);
     showLink(false);
     refreshPrice();
+    tiny();
   }
   function setQty(q) {
     state.qty = Math.min(MAX_QTY, Math.max(1, Math.floor(q) || 1));
@@ -345,7 +355,7 @@
 
   /* ---------- the logo ---------- */
   function clearLogo() {
-    state.logo = null; state.file = null; state.card = ''; state.pale = false;
+    state.logo = null; state.art = null; state.file = null; state.card = ''; state.pale = false;
     $('ve-rpe-file').value = '';
     var fn = $('ve-rpe-filename');
     fn.className = 've-rpe-filename is-empty';
@@ -353,9 +363,10 @@
     draw();
   }
   /* the logo as the plate shows it: its plain background and empty edges off, so it fills its space, and small enough to draw eight
-     times. card = that background, when it was a colour. pale = most of the logo is white or nearly. The order carries the file as it came */
-  function readLogo(im, vector) {
-    var w = im.naturalWidth || 600, h = im.naturalHeight || 600, k = 900 / Math.max(w, h), c = document.createElement('canvas'), x = c.getContext('2d'), d, i, a, n = 0, pale = 0, clear = 0, l, t, r = -1, b = -1, cut;
+     times. card = that background, when it was a colour. pale = most of the logo is white or nearly. The order carries the file as it came.
+     side = the same picture again with this as its longest side, for the print file */
+  function readLogo(im, vector, side) {
+    var w = im.naturalWidth || 600, h = im.naturalHeight || 600, k = (side || 900) / Math.max(w, h), c = document.createElement('canvas'), x = c.getContext('2d'), d, i, a, n = 0, pale = 0, clear = 0, l, t, r = -1, b = -1, cut;
     if (!vector) k = Math.min(1, k);
     c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); x.drawImage(im, 0, 0, c.width, c.height);
     d = x.getImageData(0, 0, c.width, c.height).data;
@@ -370,6 +381,8 @@
     if (!n) return null;
     var art = document.createElement('canvas');
     art.width = r - l + 1; art.height = b - t + 1; art.getContext('2d').drawImage(c, -l, -t);
+    if (side) return art;
+    state.art = art; state.finer = function (px) { return readLogo(im, vector, px); };
     state.shape = art.width / art.height;
     state.card = cut && !cut.white ? cut.bg : '';
     state.pale = (clear > 0 || !!cut) && pale / n > 0.3;
@@ -425,24 +438,43 @@
       'Colours': state.colourName + ' · ' + state.main + ' + ' + state.pop,
       'Size': state.cm + ' × ' + state.cm + ' cm',
       'Material': '3 mm acrylic, NFC chip + QR code',
+      'Font': 'Poppins, the main line ExtraBold',
       'Unit price': money(q.each),
       'Price': money(q.total),
-      'Business name': state.business.trim(),
+      'Business name': state.business.trim() + (state.logo && state.business.trim() ? ' (not printed: the logo is in its place)' : ''),
       'Website': state.foot.trim(),
       'Notes': $('ve-rpe-notes').value.trim()
     };
   }
   function files() { return state.file ? [{ label: 'Logo', file: state.file, name: state.file.name }] : []; }
+  /* the file we print from, of the plate as it is now: { files, lines } for the order. It never fails and never keeps an order waiting for long: without a
+     file the order says why. A PDF logo isn't in our drawing, and without Poppins the letters would be others */
+  function printFile() {
+    var d = data(), look = state.design, cm = state.cm, art = state.art, finer = state.finer, words = 'Aa' + d.headline + d.sub + d.foot + d.business, name = state.opens + '-plate-' + cm + 'x' + cm + 'cm-plus-' + VERP.OVER + 'mm-all-round';
+    var none = function (why) { return { files: [], lines: { 'Print file': 'None: ' + why } }; };
+    /* a logo that comes out wider than the small one we have, px dots, is read once more */
+    var logo = function (px) { try { return px > art.width * 1.1 && finer(Math.min(2000, Math.ceil(900 * px / art.width))) || art; } catch (e) { return art; } };
+    if (state.file && !d.logo) return Promise.resolve(none('the logo is a PDF, so we set this plate by hand, with the logo where the business name would be'));
+    return Promise.resolve().then(function () { return Promise.race([
+      Promise.all([500, 600, 700, 800].map(function (w) { return document.fonts.load(w + ' 40px Poppins', words).then(function (f) { if (!f.length) throw 0; }); })),
+      new Promise(function (ok, no) { setTimeout(no, 4000); })
+    ]); }).then(function () { return new Promise(function (ok) { setTimeout(ok, 30); }); })   /* first the button shows that it heard them */
+      .then(function () {
+        var f = VERP.file(look, d, cm, logo, name), size = cm * 10 + VERP.OVER * 2;
+        if (f.size >= MAX_FILE) throw 0;
+        return { files: [{ label: 'Print file', file: f }], lines: { 'Print size (mm)': size + ' x ' + size + ', which is ' + cm + ' x ' + cm + ' cm + ' + VERP.OVER + ' mm all round. The print file is the right way round: mirror it for printing behind the face' } };
+      }).catch(function () { return none('we set this plate by hand from these lines'); });
+  }
   function firstVariant() { var k = Object.keys(VEPiece.MAP || {})[0]; return k ? VEPiece.MAP[k] : null; }
   function toQuote(q) {
     VEFiles.toQuote({ variant: firstVariant(), lines: [orderFields(q).Product, 'Quantity: ' + q.qty].concat(VEFiles.lines(orderFields(q))), files: files() });
   }
   function toCart(q) {
-    var F = orderFields(q), b = $('ve-rpe-add');
+    var F = orderFields(q), b = $('ve-rpe-add'), up = files(), print = printFile();
     F['_Editor version'] = 'v3';
     F._design = VEFiles.hold('review-plate', settings(), state.file, cartPic);
     b.classList.add('is-busy'); b.disabled = true;
-    fetch('/cart/add.js', { method: 'POST', headers: { Accept: 'application/json' }, body: VEFiles.form(q.variant, F, files(), q.qty) })
+    print.then(function (P) { return fetch('/cart/add.js', { method: 'POST', headers: { Accept: 'application/json' }, body: VEFiles.form(q.variant, Object.assign(F, P.lines), up.concat(P.files), q.qty) }); })
       .then(function (r) { if (r.ok) return r.json(); return r.json().catch(function () { return {}; }).then(function (e) { throw new Error(e.description || 'please try again'); }); })
       .then(function () {
         VEFiles.added({ what: q.qty + ' ' + F.Product.toLowerCase() + (q.qty > 1 ? 's, ' : ', ') + F.Size + ', ' + F.Price, more: 'Add another plate', again: function () { $('rp-linkblock').scrollIntoView({ block: 'center' }); } });
@@ -464,6 +496,16 @@
     }
     var q = quoteNow();
     if (q.variant === null) toQuote(q); else toCart(q);
+  }
+
+  /* a box that is full may have cut a longer text that was pasted in. The browser does that without a word, so we say it (the shared designers: VED.filled) */
+  function full() {
+    [].forEach.call($('ve-rpe-form').querySelectorAll('[maxlength]'), function (el) {
+      var at = el.closest('.rp-field') || el, p = at.nextElementSibling;
+      if (!p || !p.classList.contains('rp-full')) { p = document.createElement('p'); p.className = 've-rpe-help rp-full'; p.setAttribute('role', 'status'); at.parentNode.insertBefore(p, at.nextSibling); }
+      var say = at.hidden || el.value.length < el.maxLength ? '' : 'We stopped at ' + el.maxLength + (/[a-z]{3}/i.test(el.value) ? ' letters' : ' characters') + ', the most this box takes. Check that nothing is missing.';
+      if (p.textContent !== say) p.textContent = say;
+    });
   }
 
   /* ---------- wire up ---------- */
@@ -543,6 +585,7 @@
     on('rp-minus', 'click', function () { setQty(state.qty - 1); });
     on('rp-plus', 'click', function () { setQty(state.qty + 1); });
     on('ve-rpe-form', 'submit', onSubmit);
+    on('ve-rpe-form', 'input', full);
 
     /* the plate leans a touch towards the mouse. Phones get the slow float only */
     if (!calm) {

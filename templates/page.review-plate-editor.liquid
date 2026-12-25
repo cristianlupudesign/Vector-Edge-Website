@@ -87,6 +87,8 @@
   .ve-rpe-help{margin:8px 0 0;}
   .ve-rpe-help a,.rp-status a{color:#E8F338;}
   .ve-rpe-help b{color:var(--ved-text);font-weight:600;}
+  .ve-rpe-root .rp-full{color:#E8F338;}
+  .rp-full:empty{display:none;}
   .rp-word{margin:12px 0 5px;font:600 13px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ved-muted);display:flex;justify-content:space-between;}
   .rp-word:first-child{margin-top:0;}
   .rp-word span{letter-spacing:0;}
@@ -196,7 +198,7 @@
         <div class="rp-word" id="rp-linkword">Your review link</div>
         <div class="rp-chips" id="rp-plats"></div>
         <div id="rp-otherwrap" style="margin-top:10px;" hidden>
-          <input class="ve-rpe-input" id="rp-othername" maxlength="16" placeholder="Name of the site, e.g. Yell" aria-label="Name of the review site">
+          <input class="ve-rpe-input" id="rp-othername" maxlength="30" placeholder="Name of the site, e.g. Yell" aria-label="Name of the review site">
         </div>
         <div class="rp-field" id="rp-linkfield">
           <input class="ve-rpe-input" id="ve-rpe-review" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-label="Your review link" aria-describedby="rp-status">
@@ -238,17 +240,17 @@
       <!-- 4. WORDS -->
       <div class="ve-rpe-block">
         <span class="ve-rpe-label"><b>04</b> / Your words</span>
-        <div class="rp-word" style="margin-top:0;">Business name <span><span id="ve-rpe-bizc">0</span>/24</span></div>
-        <input class="ve-rpe-input" id="ve-rpe-biz" maxlength="24" aria-label="Business name" placeholder="e.g. Ruislip Barbers">
+        <div class="rp-word" style="margin-top:0;">Business name <span><span id="ve-rpe-bizc">0</span>/36</span></div>
+        <input class="ve-rpe-input" id="ve-rpe-biz" maxlength="36" aria-label="Business name" placeholder="e.g. Ruislip Barbers">
         <div class="rp-word">Main line</div>
         <div class="rp-chips" id="rp-heads"></div>
         <div id="rp-headcustom" style="margin-top:8px;" hidden>
-          <input class="ve-rpe-input" id="ve-rpe-headcustom" maxlength="26" placeholder="Your own line" aria-label="Your own main line">
+          <input class="ve-rpe-input" id="ve-rpe-headcustom" maxlength="40" placeholder="Your own line" aria-label="Your own main line">
         </div>
-        <div class="rp-word">Small line <span><span id="ve-rpe-subc">0</span>/40</span></div>
-        <input class="ve-rpe-input" id="ve-rpe-sub" maxlength="40" aria-label="Small line">
-        <div class="rp-word">Website <span>optional · <span id="ve-rpe-footc">0</span>/28</span></div>
-        <input class="ve-rpe-input" id="ve-rpe-foot" maxlength="28" aria-label="Website" placeholder="www.yourshop.co.uk">
+        <div class="rp-word">Small line <span><span id="ve-rpe-subc">0</span>/60</span></div>
+        <input class="ve-rpe-input" id="ve-rpe-sub" maxlength="60" aria-label="Small line">
+        <div class="rp-word">Website <span>optional · <span id="ve-rpe-footc">0</span>/40</span></div>
+        <input class="ve-rpe-input" id="ve-rpe-foot" maxlength="40" aria-label="Website" placeholder="www.yourshop.co.uk">
       </div>
 
       <!-- 5. LOGO -->
@@ -267,6 +269,7 @@
         <div class="rp-sizehead"><span>Plate size</span><b id="rp-sizeval">12 × 12 cm</b></div>
         <input type="range" class="rp-range" id="rp-size" min="10" max="30" step="1" value="12" aria-label="Plate size in centimetres">
         <div class="rp-chips" id="rp-sizes"></div>
+        <p class="ve-rpe-help rp-full" id="rp-tiny" role="status"></p>
         <div class="rp-qty">
           <button type="button" id="rp-minus" aria-label="One fewer">&minus;</button>
           <input type="number" id="rp-qty" min="1" max="500" value="1" aria-label="Quantity">
