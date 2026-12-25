@@ -272,9 +272,33 @@
                 role="list"
               >
                 {%- assign skip_card_product_styles = false -%}
+                {%- assign ve_more = '' -%}
+                {%- assign ve_shown = ',' -%}
+                {%- if paginate.current_page == 1 -%}{%- assign ve_shown = ve_match | prepend: ',' | append: ',' -%}{%- endif -%}
                 {%- for item in search.results -%}
                   {%- assign ve_hide = ",ve-made-to-order,custom-sticker,custom-cut-vinyl-decal,custom-banner-quote,custom-rigid-sign-quote,custom-workwear-quote,custom-van-design,elaris-orlando-vinyl-kit," -%}{%- assign ve_key = "," | append: item.handle | append: "," -%}
                   {%- if item.object_type == "product" and ve_hide contains ve_key -%}{%- continue -%}{%- endif -%}
+                  {%- comment -%} pages and news go under the products, as tiles {%- endcomment -%}
+                  {%- if item.object_type == 'page' -%}
+                    {%- capture ve_k -%}{%- render 've-page-key', handle: item.handle -%}{%- endcapture -%}
+                    {%- assign ve_k = ve_k | strip -%}
+                    {%- assign ve_k_in = ',' | append: ve_k | append: ',' -%}
+                    {%- if ve_k == blank or ve_shown contains ve_k_in -%}{%- else -%}{%- assign ve_shown = ve_shown | append: ve_k | append: ',' -%}
+                      {%- capture ve_more -%}{{ ve_more }}<li>{%- render 've-designer-tile', key: ve_k -%}</li>{%- endcapture -%}
+                    {%- endif -%}
+                    {%- if ve_k == blank -%}
+                      {%- capture ve_more -%}{{ ve_more }}<li><a class="ve-dt ve-dt--svc" href="{{ item.url }}"><span class="ve-dt__body"><span class="ve-dt__name">{{ item.title | split: ' — ' | first | split: ' | ' | first | escape }}</span><span class="ve-dt__go" aria-hidden="true">Open the page<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span></span></a></li>{%- endcapture -%}
+                    {%- endif -%}
+                    {%- continue -%}
+                  {%- elsif item.object_type == 'article' -%}
+                    {%- capture ve_more -%}{{ ve_more }}<li><a class="ve-dt{% unless item.image %} ve-dt--svc{% endunless %}" href="{{ item.url }}">
+                      {%- if item.image -%}<img class="ve-dt__img" src="{{ item.image | image_url: width: 580 }}" alt="" width="580" height="435" loading="lazy">{%- endif -%}
+                      <span class="ve-dt__body"><span class="ve-dt__name">{{ item.title | escape }}</span>
+                        {%- if section.settings.article_show_date or section.settings.article_show_author -%}<span class="ve-dt__text">{% if section.settings.article_show_date %}{{ item.published_at | date: '%-d %B %Y' }}{% endif %}{% if section.settings.article_show_author %} {{ item.author | escape }}{% endif %}</span>{%- endif -%}
+                        <span class="ve-dt__go" aria-hidden="true">Read it<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span></span></a></li>
+                    {%- endcapture -%}
+                    {%- continue -%}
+                  {%- endif -%}
                   {% assign lazy_load = false %}
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
@@ -301,42 +325,17 @@
                           product_view_context: 'search'
                         %}
                         {%- assign skip_card_product_styles = true -%}
-                      {%- when 'article' -%}
-                        {% render 'article-card',
-                          article: item,
-                          show_image: true,
-                          show_date: section.settings.article_show_date,
-                          show_author: section.settings.article_show_author,
-                          show_badge: true,
-                          media_aspect_ratio: 1,
-                          lazy_load: lazy_load
-                        %}
-                      {%- when 'page' -%}
-                        <div class="article-card-wrapper card-wrapper underline-links-hover">
-                          <div
-                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
-                            style="--ratio-percent: 34%;"
-                          >
-                            <div class="card__content">
-                              <div class="card__information">
-                                <h3 class="card__heading">
-                                  <a href="{{ item.url }}" class="full-unstyled-link">
-                                    {{ item.title | truncate: 50 | escape }}
-                                  </a>
-                                </h3>
-                              </div>
-                              <div class="card__badge {{ settings.badge_position }}">
-                                <span class="badge color-{{ settings.color_schemes | first }}">
-                                  {{- 'templates.search.page' | t -}}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
                     {%- endcase -%}
                   </li>
                 {%- endfor -%}
               </ul>
+              {%- if ve_more != blank -%}
+                {{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
+                <div class="ve-more">
+                  <div class="ve-dts__head"><h2 class="ve-headline">Also on the site</h2></div>
+                  <ul class="ve-dts" role="list">{{ ve_more }}</ul>
+                </div>
+              {%- endif -%}
               {%- if paginate.pages > 1 -%}
                 {% render 'pagination', paginate: paginate %}
               {%- endif -%}

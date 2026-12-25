@@ -119,6 +119,15 @@ h1, .h0, .h1, .banner__heading {
   line-height: 1.02;
 }
 
+/* every page's title has one size; the offer pages' heroes set their own */
+h1, .h0, .h1 {
+  font-size: clamp(3rem, 5vw, 5.2rem);
+}
+
+@media screen and (max-width: 749px) {
+  h2, .h2 { font-size: 2.4rem; }
+}
+
 /* Everything below them is upright */
 h3, .h3, h4, .h4, h5, .h5, h6 {
   font-weight: 700;
@@ -130,10 +139,11 @@ p, li, dd { text-wrap: pretty; }
 /* The highlighter: an italic phrase in a headline (use italics in the theme
    editor) gets a yellow block. The words stay on the line; the yellow sticks
    out on both sides of them, on every line the phrase runs over. */
-:is(h1, h2, h3, .h0, .h1, .h2, .banner__heading, .rich-text__heading, .title, .ve-hi):has(em) { word-spacing: .08em; }
+:is(h1, h2, h3, .h0, .h1, .h2, .banner__heading, .rich-text__heading, .title, .ve-hi):has(em) { word-spacing: .05em; }
 
 :is(h1, h2, h3, .h0, .h1, .h2, .banner__heading, .rich-text__heading, .title, .ve-hi) em {
   font-style: inherit;
+  word-spacing: 0;
   color: var(--ve-ink);
   -webkit-text-fill-color: var(--ve-ink);
   padding: 0 .15em 0 .1em;
@@ -179,8 +189,10 @@ p, li, dd { text-wrap: pretty; }
 }
 
 /* The order proof page: the proof app's two buttons in the shop's own style. Only how they look: when they show is up to the app */
-:where(#pf_action_buttons_row) { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+:where(#pf_action_buttons_row) { display: flex; flex-wrap: wrap; }
+#pf_action_buttons_row { margin-left: 0; padding-left: 0; }
 #pf_content_div .btn {
+  margin: 0 1.2rem 1.2rem 0;
   min-height: 4.8rem;
   padding: .8rem 2.6rem;
   border: 2px solid rgb(var(--color-button));
@@ -194,6 +206,21 @@ p, li, dd { text-wrap: pretty; }
 }
 #pf_content_div .btn span { font: inherit; color: inherit; }
 #pf_content_div .pf-button-reject { border-color: currentColor; background: transparent; color: rgb(var(--color-secondary-button-text)); }
+/* its message box opens over the page: it kept a white ground but took the page's white words, so nobody could read it */
+.blocker { background-color: rgb(11 19 34 / .8); }
+.blocker > .modal {
+  --color-foreground: 22, 35, 61;
+  --color-background: 245, 247, 250;
+  --color-button: 37, 99, 235;
+  --color-button-text: 255, 255, 255;
+  --color-secondary-button-text: 22, 35, 61;
+  border-radius: 0;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  box-shadow: 0 1.2rem 4rem rgb(11 19 34 / .5);
+}
+.blocker > .modal :is(h1, h2, h3, h4, p, label) { color: inherit; }
+.blocker > .modal :is(h1, h2, h3) { font-size: 2.4rem; line-height: 1.2; }
 
 /* Links: underline offset on hover, utilitarian */
 a:hover {
@@ -287,7 +314,7 @@ a:hover {
   text-transform: uppercase;
 }
 
-:is(.ve-q__title, .ve-c__title, .ve-cta__title, .ve-headline--page) {
+:is(.ve-q__title, .ve-c__title, .ve-cta__title, .ve-headline--page, h1:is(.ve-g__title, .ve-svc__title, .ve-vt__title)) {
   margin: 0 0 1.4rem;
   font-size: clamp(3rem, 5vw, 5.2rem);
   line-height: 1.04;

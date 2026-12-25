@@ -1498,7 +1498,7 @@ a.product__text {
    VECTOR EDGE: the page's words, in the shop's own type (tokens in ve-brand.css)
    ============================================================ */
 .product__title > h1 {
-  font-size: clamp(3rem, 3.6vw, 4.8rem);
+  font-size: clamp(3rem, 3.6vw, 4.4rem);
   line-height: 1.04;
 }
 

@@ -21,7 +21,7 @@
     display: block; margin: 0 0 1.4rem; font: 700 1.3rem/1.4 var(--font-heading-family);
     letter-spacing: .14em; text-transform: uppercase; color: var(--ve-accent);
   }
-  .ve-hero__title { font-size: clamp(3.8rem, 5.2vw, 6.4rem); line-height: 1.02; margin: 0 0 1.8rem; }
+  .ve-hero__title { font-size: clamp(3.6rem, 5.2vw, 6.4rem); line-height: 1.02; margin: 0 0 1.8rem; }
   .ve-hero__sub { font-size: 1.8rem; line-height: 1.5; margin: 0 0 2.4rem; color: rgba(var(--color-foreground), .9); }
   .ve-hero__ctas { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 2.4rem; }
   .ve-hero__ctas .button { margin: 0; }
@@ -51,10 +51,12 @@
   }
   @media (max-width: 749px) {
     .ve-hero__ctas .button { flex: 1 1 100%; }
-    .ve-hero__doors-list { gap: 1rem var(--ve-gap); max-width: none; }
-    .ve-hero__door { padding: .8rem 1.4rem; }
+    .ve-hero__doors-list { grid-template-columns: repeat(2, auto); gap: 1rem var(--ve-gap); max-width: none; }
+    .ve-hero__door { justify-content: center; padding: .8rem 1.4rem; }
+    .ve-hero__door span { display: none; }
   }
   @media (max-width: 374px) { .ve-hero__door { padding: .8rem 1rem; font-size: 1.5rem; } }
+  @media (max-width: 339px) { .ve-hero__doors-list { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <div class="ve-hero color-{{ section.settings.color_scheme }} gradient">

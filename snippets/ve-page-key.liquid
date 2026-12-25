@@ -1,0 +1,14 @@
+{%- comment -%}
+  A page's handle -> the key of its tile in ve-designer-tile.liquid, or nothing when the page has no tile.
+    {%- capture k -%}{%- render 've-page-key', handle: item.handle -%}{%- endcapture -%}
+  Used by the search page. A new tile, or a tile with a new address: add or change it here too (handle:key).
+{%- endcomment -%}
+{%- liquid
+  assign map = ',id-labels:id-labels,window-posters:window-posters,window-lettering:window-lettering,cut-vinyl-editor:cut-vinyl,canvas-prints:canvas,hard-hat-stickers:hard-hat-stickers,sticker-editor:sticker,qr-code-stickers:qr-codes,nfc-tags:nfc-tags,two-sided-stickers:two-sided-stickers,review-plate-designer:review-plate,social-media-tag:social-tag,opening-hours:opening-hours,frosted-window-film:frosted-graphics,frosted-decals:frosted-decals,one-way-vision:one-way-vision,glass-door-safety-bands:glass-door-bands,van-designer:van,fleet-numbers:fleet-numbers,drive-stickers:drive-stickers,vehicle-check-qr:vehicle-check-qr,cab-height:cab-height,driving-school-signs:driving-school,delivery-box-decals:delivery-box,moped-graphics:moped-graphics,4x4-designer:4x4,small-signs:small-signage,building-signs:building-signs,acrylic-plaques:acrylic-plaques,floor-graphics:floor-graphics,venue-qr:venue-qr,glow-markers:glow-markers,banner-editor:banner,workwear:workwear,kit-numbers:kit-numbers,marshal-vests:marshal-vests,club-member-stickers:club-stickers,magnetic-signs:magnetic-signs,van-lettering:vehicle-lettering,fridge-magnets:fridge-magnets,site-boards:site-boards,price-lists:price-lists,show-boards:show-boards,service-labels:service-labels,weight-stack-labels:weight-stack-labels,parking-permits:parking-permits,sticker-sheets:sticker-sheets,van-trades:van-trades,car-canvas:car-canvas,van-that-sells:svc-van,shop-window-graphics:svc-shop,office-glass:svc-office,prices:svc-prices,get-a-quote:svc-quote,shipping-delivery:svc-delivery,contact:svc-contact,returns-refunds:svc-returns,design-online:svc-all,'
+  assign want = ',' | append: handle | append: ':'
+  if map contains want
+    assign rest = map | split: want
+    assign found = rest[1] | split: ','
+    echo found[0]
+  endif
+-%}

@@ -5,6 +5,7 @@
 .ve-dts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ve-dts__head { margin: 0 0 2rem; }
 .ve-dts__head p { margin: .4rem 0 0; }
+.ve-more { margin: 4.8rem 0 0; }   /* search: pages and news under the products */
 .section + .ve-section--designers { margin-top: 0; }   /* straight under the category's title */
 .ve-dt { height: 100%; }
 .ve-dt__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -12,6 +13,7 @@
 .ve-dt__price { margin-top: .4rem; font-size: 1.6rem; font-weight: 700; line-height: 1.3; color: var(--ve-accent); }
 .ve-dt .ve-dt__text { margin: .8rem 0 1.6rem; }
 .ve-dt__go { margin-top: auto; }
+.ve-dt__name + .ve-dt__go { margin-top: 1.2rem; }
 @media screen and (max-width: 989px) {
   .ve-dts, .ve-dts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ve-dt__body { padding: 1.6rem; }
