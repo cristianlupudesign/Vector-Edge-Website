@@ -381,10 +381,10 @@
     scene: function (E, s, api, c) {
       var e = E[0] || { c: [] }, st = F.at(s, e), sh = has(st, 'Shorts number'), w = sh ? WITH : 262, h = w * KH / KW, k = w / KW, sw = SW, sh2 = SH, y = sh ? 78 : 42, gap = (600 - w * 2 - (sh ? sw : 0)) / (sh ? 4 : 3), o = '';
       var name = function (x) { return [x.c[0], x.c[1]].filter(Boolean).join(' '); };
-      var shirt = function (x, label, path, print) { return D.note(label, y - 8 + 0, c.light).replace('x="300"', 'x="' + (x + w / 2) + '"') + '<g transform="translate(' + x + ' ' + y + ') scale(' + k.toFixed(5) + ')">' + garment(path, SHIRT[st.shirt], KW) + print + '</g>'; };
+      var shirt = function (x, label, path, print) { return D.note(label, y - 8 + 0, c.light, x + w / 2) + '<g transform="translate(' + x + ' ' + y + ') scale(' + k.toFixed(5) + ')">' + garment(path, SHIRT[st.shirt], KW) + print + '</g>'; };
       o += shirt(gap, 'BACK', shirtPath(KW, KH, .1), kitBack(e, st, api, KW, KH)) + shirt(gap * 2 + w, 'FRONT', shirtPath(KW, KH, .18), kitFront(e, st, api, KW, KH));
-      if (sh) { var x = gap * 3 + w * 2, y2 = y + 30; o += D.note('SHORTS', y2 - 8, c.light).replace('x="300"', 'x="' + (x + sw / 2) + '"') + '<g transform="translate(' + x + ' ' + y2 + ')">' + garment(shortsPath(sw, sh2), SHIRT[st.shorts], sw) + shortsNo(e, st, api) + '</g>'; }
-      return o + (E.length > 1 ? D.note('FIRST ' + name(E[0]) + ' · LAST ' + name(E[E.length - 1]), 374, c.light) : '');
+      if (sh) { var x = gap * 3 + w * 2, y2 = y + 30; o += D.note('SHORTS', y2 - 8, c.light, x + sw / 2) + '<g transform="translate(' + x + ' ' + y2 + ')">' + garment(shortsPath(sw, sh2), SHIRT[st.shorts], sw) + shortsNo(e, st, api) + '</g>'; }
+      return o + (E.length > 1 ? D.note('FIRST ' + name(E[0]) + ' · LAST ' + name(E[E.length - 1]), 390 - 16 * D.big, c.light) : '');
     },
     /* shirt and shorts, back and front, one photo. Plain white in the PSD: tint = shirt, plane 0 = shorts, plane 1 = collar and cuffs, 2-4 = prints
        (5 is the back of the shorts: the number they pay for is on the front). near = px to the unit: the shorts stand a little nearer than the shirt */

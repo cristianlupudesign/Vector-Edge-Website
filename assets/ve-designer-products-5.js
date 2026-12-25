@@ -225,7 +225,7 @@
     draw: function (s, api) {
       var W = s.sz_w, H = this.hcm(s), L = LOOK[s.look], win = s.use === 'Window decal', real = payload(s), data = real || 'https://vectoredge.co.uk', th = theme(s, api), f = api.file('logo');
       var o = win ? D.SCENE + '<rect width="600" height="400" fill="#9CC4DC" opacity=".16"/><path d="M0 8H600M0 392H600M8 0V400M592 0V400" stroke="#20262F" stroke-width="16"/>' : D.frame(false);
-      var r = D.box(1, L.h, 300, 322, 300, 182), u = r.w, p = L.panel, px = r.x + p[0] * u, py = r.y + p[1] * u, cs = p[2] * u, q = QR.make(data, this.ecc(s, api));
+      var r = D.box(1, L.h, 300, 340 - 18 * D.big, 300, 172 + 10 * D.big), u = r.w, p = L.panel, px = r.x + p[0] * u, py = r.y + p[1] * u, cs = p[2] * u, q = QR.make(data, this.ecc(s, api));
       o += outline(L, { x: r.x + 3, y: r.y + 5, w: r.w, h: r.h }, 'fill="rgba(0,0,0,.34)"') + outline(L, r, 'fill="' + (L.fill ? th.frame : '#FFFFFF') + '"');
       if (L.notch) o += '<path d="M' + (r.x + u * .07) + ' ' + (r.y + u) + 'H' + (r.x + u * .93) + '" stroke="' + th.text + '" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="5 5"/>';
       o += '<rect x="' + px + '" y="' + py + '" width="' + cs + '" height="' + cs + '" rx="' + (plain(s) ? 0 : u * .025) + '" fill="#FFFFFF"/>';
@@ -234,8 +234,8 @@
         var n = q.getModuleCount(), c = cs / (n + 8);
         o += codeArt(q, px, py, cs, th.code, s.mod);
         if (f && f.url) { var lg = Math.round(n * .24) * c, lx = px + cs / 2 - lg / 2, ly = py + cs / 2 - lg / 2; o += '<rect x="' + (lx - c) + '" y="' + (ly - c) + '" width="' + (lg + 2 * c) + '" height="' + (lg + 2 * c) + '" rx="' + c + '" fill="#FFFFFF"/><image href="' + D.esc(f.url) + '" x="' + lx + '" y="' + ly + '" width="' + lg + '" height="' + lg + '" preserveAspectRatio="xMidYMid meet"/>'; }
-      } else o += D.text(300, py + cs / 2 + 5, QR.ok() ? 'TOO MUCH FOR ONE CODE' : 'QR PREVIEW LOADING', 14, 'rgba(14,24,38,.5)', 'Barlow');
-      return o + (win ? D.plate(r.x, r.y + r.h + 6, r.w, 28) : '') + D.dimH(r.x, r.x + r.w, r.y + r.h + 14, W + ' CM') + D.note(!real ? 'SAMPLE CODE · ADD YOUR DETAILS TO MAKE YOURS' : win ? (s.fit === 'Outside the glass' ? 'SEEN FROM THE STREET · FITTED OUTSIDE' : 'SEEN FROM THE STREET · FITTED INSIDE') : 'SCAN THE PREVIEW WITH YOUR PHONE TO TEST IT', 16, false);
+      } else o += D.text(300, py + cs / 2 + 5, QR.ok() ? 'TOO MUCH FOR ONE CODE' : 'QR PREVIEW LOADING', 14 * D.big, 'rgba(14,24,38,.5)', 'Barlow');
+      return o + (win ? D.plate(r.x, r.y + r.h + 6, r.w, 15 + 13 * D.big) : '') + D.dimH(r.x, r.x + r.w, r.y + r.h + 14, W + ' CM') + D.note(!real ? 'SAMPLE CODE · ADD YOUR DETAILS TO MAKE YOURS' : win ? (s.fit === 'Outside the glass' ? 'SEEN FROM THE STREET · FITTED OUTSIDE' : 'SEEN FROM THE STREET · FITTED INSIDE') : 'SCAN THE PREVIEW WITH YOUR PHONE TO TEST IT', 16, false);
     }
   });
 })(window.VED);

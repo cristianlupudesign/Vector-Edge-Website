@@ -15,8 +15,7 @@
     .ve-g--banner .ve-g__cell:first-child { grid-column:1 / -1; }
     .ve-g--banner .ve-g__cell:first-child img { aspect-ratio:16/9; }
   }
-  .ve-g__more { margin:2.4rem 0 0; font-size:1.7rem; }
-  .ve-g__more a { display:inline-block; padding:.8rem 0; color:inherit; font-weight:700; text-underline-offset:4px; }
+  .ve-g__more { margin:2rem 0 0; }
   /* a phone shows two across, and one across on the page that is there for the photos */
   @media (max-width:749px){
     #shopify-section-{{ section.id }} .ve-g__grid { grid-template-columns:{% if section.settings.title_h1 %}minmax(0,1fr){% else %}repeat(2,minmax(0,1fr)){% endif %}; gap:1.6rem var(--ve-gap); }
@@ -59,7 +58,7 @@
       </div>
       {%- endfor -%}
     </div>
-    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}<p class="ve-g__more"><a href="{{ section.settings.link_url }}">{{ section.settings.link_label }}</a></p>{%- endif -%}
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}<p class="ve-g__more"><a class="ve-link" href="{{ section.settings.link_url }}">{{ section.settings.link_label }}</a></p>{%- endif -%}
   </div>
 </div>
 {% schema %}

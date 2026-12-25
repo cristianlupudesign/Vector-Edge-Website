@@ -65,7 +65,8 @@
 .vd2-pcrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; }
 .vd2 .vd2-pcrow .ved-btn { width: auto; }
 /* postcodes, numbers and registrations: a zero with a slash is never read as an O */
-.vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs) { font-family: var(--ve-code-family); text-transform: uppercase; }
+.vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs, [data-k="number"] .ved-field) { font-family: var(--ve-code-family); }
+.vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs) { text-transform: uppercase; }
 
 /* ---------- 03 what goes on it: a tick, the name, its field under it on the same edge ---------- */
 .vd2-elements { display: grid; }
@@ -75,7 +76,6 @@
 .vd2 .vd2-tg { font-weight: 700; }
 .vd2-eb { display: grid; gap: 1rem; min-width: 0; transition: opacity .2s var(--ve-ease); }
 .vd2-eb > * { margin: 0; }
-.vd2-el.off .vd2-eb { opacity: .5; }   /* one fade for the whole line, not one for each thing in it */
 .vd2-at { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 .vd2-at > span { display: grid; place-items: center; padding: 0 1.4rem; border: 1px solid var(--ve-field-line); border-right: 0; font: 700 1.6rem/1 var(--font-body-family); color: var(--ve-muted); }
 .vd2-list { display: grid; gap: .8rem; }
@@ -89,9 +89,9 @@
 .vd2 .vd2-dcard .h { font-size: 1.6rem; }
 .vd2-dcard[aria-pressed="true"] canvas { width: calc(100% + 2 * var(--ps) - 2px); margin: calc(2px - var(--pt)) calc(1px - var(--ps)) .7rem; }
 /* one under the other (very small phones): the picture in front of the name */
-.vd2-designs[data-c="1"] > .vd2-dcard { grid-template-columns: 10.4rem minmax(0, 1fr); }
-.vd2-designs[data-c="1"] > .vd2-dcard canvas { grid-row: 1 / span 2; width: 10.4rem; margin: calc(1px - var(--pt)) 0 calc(1px - var(--pb)) calc(1px - var(--ps)); align-self: center; }
-.vd2-designs[data-c="1"] > .vd2-dcard :is(.h, .s) { grid-column: 2; }
+.vd2 .vd2-designs[data-c="1"] > .vd2-dcard { grid-template-columns: 10.4rem minmax(0, 1fr); }
+.vd2 .vd2-designs[data-c="1"] > .vd2-dcard canvas { grid-row: 1 / span 2; width: 10.4rem; margin: calc(1px - var(--pt)) 0 calc(1px - var(--pb)) calc(1px - var(--ps)); align-self: center; }
+.vd2 .vd2-designs[data-c="1"] > .vd2-dcard :is(.h, .s) { grid-column: 2; }
 
 /* ---------- the pay bar: the price, buy it, ask us ---------- */
 .vd2 .vd2-buy { grid-template-columns: minmax(0, 1fr) auto auto; gap: .8rem 1rem; }

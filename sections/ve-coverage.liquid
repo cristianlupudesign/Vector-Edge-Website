@@ -2,7 +2,7 @@
 <style>
   #shopify-section-{{ section.id }} .ve-cov { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
   /* the panel stands on the third of the page's three columns */
-  .ve-cov__inner { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
+  .ve-cov__inner { display:grid; grid-template-columns:var(--ve-two) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
   .ve-cov__title { margin-bottom:1.4rem; }
   .ve-cov__copy { max-width:var(--ve-measure); margin:0 0 2rem; font-size:1.7rem; line-height:1.6; color:var(--ve-muted); }
   .ve-cov__points { list-style:none; padding:0; margin:0; }
@@ -21,6 +21,7 @@
   .ve-cov__check div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; }
   .ve-cov__check input { min-width:0; height:4.8rem; padding:0 1.4rem; border:0; border-radius:0; background:var(--ve-paper); color:var(--ve-ink); color-scheme:light; font:700 1.9rem var(--ve-code-family); letter-spacing:.03em; text-transform:uppercase; }
   .ve-cov__check input:focus-visible { outline-offset:0; }
+  .ve-cov__check input::placeholder { color:rgba(22,35,61,.7); opacity:1; }
   .ve-cov__check button { height:4.8rem; padding:0 2.4rem; border:0; border-radius:var(--ve-radius-pill); background:var(--ve-yellow); color:var(--ve-ink); font:700 1.6rem var(--font-body-family); white-space:nowrap; cursor:pointer; }
   .ve-cov__check p { font-size:1.65rem; line-height:1.45; margin:1.2rem 0 0; }
   .ve-cov__check p:empty { display:none; }

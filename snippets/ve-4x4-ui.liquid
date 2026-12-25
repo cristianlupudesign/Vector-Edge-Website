@@ -17,7 +17,7 @@
 -%}
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Barlow+Condensed:wght@700&family=Bebas+Neue&family=Exo+2:wght@600;800&family=Montserrat:wght@600;800&family=Orbitron:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Righteous&family=Roboto+Slab:wght@700&family=Russo+One&family=Teko:wght@600&display=swap" rel="stylesheet">
 {%- capture ask -%}<button type="button" class="ved-btn v4-cta" id="v4-quote" data-quote="{{ quote_url | default: '/pages/get-a-quote' }}">{{ quote_label | default: 'Request this design — free mockup &amp; price' }}</button>{%- endcapture -%}
-{%- capture save -%}<button type="button" class="ved-btn v4-cta ghost" id="v4-save">Save this picture</button>{%- endcapture -%}
+{%- capture save -%}<button type="button" class="ved-btn v4-cta ghost" id="v4-save">Save This Picture</button>{%- endcapture -%}
 {%- capture message -%}<div class="v4-msg" id="v4-msg"></div>{%- endcapture -%}
 {%- capture steps -%}
 <div class="ved-rail v4-controls">
@@ -72,7 +72,7 @@
       {%- else %}
       <input type="file" id="v4-logo" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg">
       {%- endif %}
-      <p class="ved-sub v4-note" id="v4-logo-name">No logo yet{% if ve %}:{% else %} —{% endif %} the design's own mark shows.</p>
+      <p class="ved-sub v4-note" id="v4-logo-name">No logo yet{% if ve %}:{% else %} —{% endif %} the design’s own mark shows.</p>
       <button type="button" id="v4-logo-clear" class="ved-link v4-hide">Remove logo</button>
     </div>
   </div>

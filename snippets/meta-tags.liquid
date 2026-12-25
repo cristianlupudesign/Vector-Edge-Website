@@ -7,6 +7,7 @@
     3. anything else: the sharing picture set in the admin, or the home page's card
   A new card needs its file in assets and its name in og_cards.
 {%- endcomment -%}
+{%- capture og_clean -%}{%- if request.page_type == 'product' and product.featured_image != blank -%}{%- render 've-clean', image: product.featured_image -%}{%- endif -%}{%- endcapture -%}
 {%- liquid
   assign og_title = seo_title | default: page_title | default: shop.name | remove: ' | Vector Edge'
   assign og_url = canonical_url | default: request.origin
@@ -75,6 +76,9 @@
     assign og_url_small = og_photo | image_url: width: 100
     if og_url_small contains '/ve-prod-' and og_photo.width == 1600 and og_photo.height == 1000
       assign og_image = og_photo | image_url: width: 1200, height: 630, crop: 'region', crop_left: 0, crop_top: 20, crop_width: 1600, crop_height: 840, format: 'jpg'
+      if og_clean != blank
+        assign og_image = og_clean | append: '&width=1200&height=630&crop=region&crop_left=0&crop_top=20&crop_width=1600&crop_height=840&format=jpg'
+      endif
     else
       assign og_image = og_photo | image_url: width: 1200, height: 630, crop: 'center', format: 'jpg'
     endif

@@ -31,7 +31,7 @@
       var d = this.dims(s), o = D.frame(false), kind = s.shape === 'Square' ? 'Rect' : s.shape === 'Rectangle' ? 'Rect' : s.shape, f = api.file('front'), b = s.back === 'Same as the front' ? f : api.file('backart');
       [[136, 'FRONT', f], [370, 'BACK', b]].forEach(function (p, i) {
         var r = D.box(d[0], d[1], 204, 204, p[0], 186), id = 'veds2' + i;
-        o += '<defs><clipPath id="' + id + '">' + D.shape(kind, r, '') + '</clipPath></defs>' + D.shape(kind, r, 'fill="#FFFFFF"') + (p[2] && p[2].url ? D.image(p[2], r, id) : D.text(p[0], 188, p[2] ? 'PDF' : 'ARTWORK', 20, 'rgba(14,24,38,.35)', 'Barlow')) + D.note(p[1], r.y - 16).replace('x="300"', 'x="' + p[0] + '"');
+        o += '<defs><clipPath id="' + id + '">' + D.shape(kind, r, '') + '</clipPath></defs>' + D.shape(kind, r, 'fill="#FFFFFF"') + (p[2] && p[2].url ? D.image(p[2], r, id) : D.text(p[0], 188, p[2] ? 'PDF' : 'ARTWORK', 20, 'rgba(14,24,38,.35)', 'Barlow')) + D.note(p[1], r.y - 16, false, p[0]);
         if (!i) o += D.dimH(r.x, r.x + r.w, r.y + r.h + 18, d[0] + ' CM'); else o += D.known(484, 106, r.y + r.h, r.k);
       });
       return o;
@@ -92,7 +92,7 @@
     steps: [
       { t: 'chips', id: 'what', free: true, label: 'What goes on it', v: 'My logo', opts: ['My logo', 'Words only', NAMES], help: 'Words only is for roles, like FIRST AIDER or FIRE MARSHAL. A name on each is for your crew: type or paste the list.' },
       { t: 'upload', id: 'logo', label: 'Your logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', when: function (s) { return !hatWords(s); }, help: 'A picture or a PDF. We print it on white and cut it to the shape below.' },
-      { t: 'text', id: 'words', label: 'Your words', req: true, reqName: 'the words', v: '', demo: 'FIRST AIDER', ph: 'FIRST AIDER', max: 24, when: hatRole, help: 'The same words on every sticker in this line. For another role, use “Add this and do another”.' },
+      { t: 'text', id: 'words', label: 'Your words', req: true, reqName: 'the words', v: '', demo: 'FIRST AIDER', ph: 'FIRST AIDER', max: 24, when: hatRole, help: 'The same words on every sticker in this line. For another role, use “Add This and Do Another”.' },
       { t: 'area', id: 'names', label: 'The names', v: '', demo: 'DAVE\nPRIYA\nSAM K', ph: 'DAVE\nPRIYA\nSAM K', req: true, reqName: 'the names', when: hatNames, help: 'One name on each line, up to 18 letters and 200 names. You can paste them from a list. They are printed in capitals, all the same height.' },
       { t: 'chips', id: 'each', label: 'How many of each name', v: '2', opts: ['1', '2', '4'], when: hatNames, help: function (s) { return 'Two is one for each side of the hat.' + (hatList(s).length ? ' You get ' + hatCount(s) + '.' : ''); } },
       { t: 'colour', id: 'ink', label: 'Colour of the words', palette: 'print', v: 'White', when: hatWords },
@@ -110,7 +110,7 @@
       var L = hatNames(s) ? hatList(s) : [], out = [], cap = L.length && hatCap(s, api), long = L.filter(function (x) { return x.length > 18; }), once = L.filter(function (x, i) { return L.indexOf(x) === i; }), twice = once.filter(function (x) { return L.indexOf(x) !== L.lastIndexOf(x); });
       var say = function (level, msg) { out.push({ id: 'names', near: true, level: level, msg: msg }); }, list = function (a) { return a.slice(0, 3).map(function (x) { return '“' + api.esc(x) + '”'; }).join(', ') + (a.length > 3 ? ' and ' + (a.length - 3) + ' more' : ''); };
       if (hatNames(s) && !L.length && String(s.names).trim()) say('error', 'Type at least one name.');
-      if (L.length > 200) say('error', 'Your list has ' + L.length + ' names, and one order takes 200. Keep the first 200 here, then order the rest with “Add this and do another”.');
+      if (L.length > 200) say('error', 'Your list has ' + L.length + ' names, and one order takes 200. Keep the first 200 here, then order the rest with “Add This and Do Another”.');
       if (long.length) say('error', list(long) + (long.length > 1 ? ' are' : ' is') + ' over 18 letters, the most you can still read on a hat. Shorten ' + (long.length > 1 ? 'them' : 'it') + ', and put each name on its own line.');
       else if (L.length && cap < 5) say('warn', 'All the letters come out ' + cap.toFixed(1) + ' mm high, because ' + list([hatLong(s)]) + ' has to fit. Make the stickers wider, or shorten that name.');
       if (twice.length) say('warn', list(twice) + (twice.length > 1 ? ' are' : ' is') + ' in your list more than once, and we print every line. Fine if two people share the name. <button type="button" class="ved-chip" data-set="names" data-v="' + api.esc(once.join('\n')) + '">Take the repeats out</button>');
@@ -424,7 +424,7 @@
       show.forEach(function (e, i) {
         var w = e.w * k, h = e.h * k, lx = across ? x : 300 - w / 2;
         o += '<rect x="' + (lx + 2) + '" y="' + (y + 3) + '" width="' + w + '" height="' + h + '" rx="' + Math.min(w, h) * .05 + '" fill="rgba(0,0,0,.35)"/><g transform="translate(' + lx.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + k.toFixed(4) + ')">' + labelArt(e, fitId) + '</g>';
-        if (i === 1 && n > 3 && !across) o += D.note('· · ·  ' + (n - 3) + ' MORE  · · ·', y + h + 17);
+        if (i === 1 && n > 3 && !across) o += D.note('· · ·  ' + (n - 3) + ' MORE  · · ·', y + h + 13 + 4 * D.big);
         if (across) x += w + gap; else y += h + gap;
       });
       if (across) { y = 182 + H * k / 2 + gap; if (n > 3) o += D.note('· · ·  ' + (n - 3) + ' MORE  · · ·', 382); }
@@ -477,7 +477,7 @@
       if (cta) { var px = D.fit(cta, 'Barlow', R * 1.5, R * (logo ? .3 : .44)); o += D.text(cx, logo ? cy + R * .58 : cy + px * .34, cta, px, ink, 'Barlow'); }
       /* a phone beside it, opening the link */
       o += '<g fill="none" stroke="#E8F338" stroke-width="3.4" stroke-linecap="round"><path d="M' + (cx + R + 22) + ' 172a20 20 0 0 1 0 28"/><path d="M' + (cx + R + 32) + ' 162a34 34 0 0 1 0 48"/></g>';
-      o += '<rect x="432" y="84" width="118" height="214" rx="17" fill="#0C1320" stroke="#3A5A90" stroke-width="2"/><rect x="439" y="98" width="104" height="186" rx="6" fill="#F5F7FA"/><rect x="446" y="108" width="90" height="20" rx="10" fill="#E3E8EF"/>' + D.text(491, 122, host, D.fit(host, 'Barlow', 80, 12), '#16233D', 'Barlow') + '<rect x="450" y="144" width="82" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="160" width="64" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="192" width="82" height="48" rx="5" fill="#DDE3EB"/>';
+      o += '<rect x="432" y="84" width="118" height="214" rx="17" fill="#0C1320" stroke="#3A5A90" stroke-width="2"/><rect x="439" y="98" width="104" height="186" rx="6" fill="#F5F7FA"/><rect x="446" y="108" width="90" height="20" rx="10" fill="#E3E8EF"/>' + D.text(491, 118 + 4 * D.big, host, D.fit(host, 'Barlow', 80, 12 * D.big), '#16233D', 'Barlow') + '<rect x="450" y="144" width="82" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="160" width="64" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="192" width="82" height="48" rx="5" fill="#DDE3EB"/>';
       return o + D.dimH(cx - R, cx + R, cy + R + 16, mm + ' MM') + D.note('ROUND STICKER · SHOWN LARGER THAN LIFE', 386);
     }
   });

@@ -1,0 +1,123 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "New kits. First to know.",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>No spam. New kits and offers — that’s it.</p>"
+          }
+        },
+        "email-form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email-form"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 56
+      },
+      "disabled": true
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "company_info": {
+          "type": "text",
+          "settings": {
+            "heading": "Vector Edge",
+            "subtext": "<p>Signwriting for vans, shop windows and office glass, plus signs and stickers — designed, cut and fitted in-house.</p><p>Ruislip, West London · HA4<br><a href='mailto:support@vectoredge.co.uk'>support@vectoredge.co.uk</a><br><a href='tel:+447348580359'>07348 580 359</a></p><p>Mon–Fri 9–5:30 · Sat 9–1</p>"
+          }
+        },
+        "company_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": "footer-2026"
+          }
+        },
+        "support_links": {
+          "type": "text",
+          "settings": {
+            "heading": "Support",
+            "subtext": "<p><a href='/pages/shipping-delivery'>Shipping &amp; Delivery</a><br><a href='/pages/returns-refunds'>Returns &amp; Refunds</a><br><a href='/pages/faq'>FAQ</a></p>"
+          }
+        },
+        "legal_links": {
+          "type": "text",
+          "settings": {
+            "heading": "Legal",
+            "subtext": "<p><a href='/policies/privacy-policy'>Privacy Policy</a><br><a href='/policies/terms-of-service'>Terms of Service</a><br><a href='/policies/refund-policy'>Refund Policy</a><br><a href='/policies/shipping-policy'>Shipping Policy</a><br><a href='/policies/contact-information'>Contact Information</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "company_info",
+        "company_links",
+        "support_links",
+        "legal_links"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "newsletter_enable": true,
+        "newsletter_heading": "Offers by email",
+        "enable_follow_on_shop": false,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": false,
+        "margin_top": 0,
+        "padding_top": 44,
+        "padding_bottom": 40
+      }
+    },
+    "business-schema": {
+      "type": "ve-schema",
+      "settings": {
+        "name": "Vector Edge",
+        "description": "Cut-vinyl signwriting for vans, shop windows and office glass, plus signs and stickers made to order. Designed, cut and fitted from Ruislip across West London. Free mockup and fixed price in 48 hours.",
+        "email": "support@vectoredge.co.uk",
+        "phone_e164": "+447348580359",
+        "locality": "Ruislip",
+        "region": "London",
+        "postcode": "HA4",
+        "areas": "West London, Ruislip, Uxbridge, Hillingdon, Harrow, Ealing, Wembley, Watford, Slough, Hayes, Northwood",
+        "instagram_url": "https://www.instagram.com/vectoredge.co.uk",
+        "hours": "Mo-Fr 09:00-17:30, Sa 09:00-13:00",
+        "image_url": "https://cdn.shopify.com/s/files/1/0791/4894/1629/files/ve-voltorb-rear.jpg?v=1782201105&width=1200"
+      }
+    }
+  },
+  "order": [
+    "newsletter",
+    "footer",
+    "business-schema"
+  ]
+}

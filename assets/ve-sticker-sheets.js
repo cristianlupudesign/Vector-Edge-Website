@@ -23,6 +23,7 @@
   function say(k, o) { return (WORDS[k] || '').replace(/\{(\w+)\}/g, function (_, n) { return n === 'bigger' ? WORDS[S.sheet === CFG.sheets[CFG.sheets.length - 1].key ? 'noBigger' : 'bigger'] : o && o[n] != null ? o[n] : ''; }); }
   function cm(n) { return String(Math.round(n * 10) / 10); }
   function money(n) { return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function neat(n) { return money(n).replace(/\.00$/, ''); }   /* on the page £203, on the order £203.00 */
   function many(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
   function breathe() { return new Promise(function (ok) { setTimeout(ok, 0); }); }   /* lets the page answer a finger between two jobs */
   function canvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
@@ -479,13 +480,13 @@
   function cards(sel, list, key) { all(sel + ' .se-fcard').forEach(function (b) { b.classList.toggle('is-active', b.dataset.key === S[key]); b.querySelector('.pct').textContent = quote().variant ? VEFiles.extra(S, key, b.dataset.key, function () { return quote().total; }) : ''; }); }
   function showPrice() {
     var q = quote(), ask = !q.variant, u = $('#se-unit-price'), n = L ? L.it.length : 0;
-    u.textContent = ask ? '' : money(q.each); u.dataset.n = ask ? 1 : q.qty;
-    $('#se-total').textContent = ask ? say('byQuote') : money(q.total); $('#se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
+    u.textContent = ask ? '' : neat(q.each); u.dataset.n = ask ? 1 : q.qty;
+    $('#se-total').textContent = ask ? say('byQuote') : neat(q.total); $('#se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     $('#se-post').textContent = VEFiles.post(ask ? 0 : q.total);
     if (!busy && !VEFiles.swapping()) btn.firstElementChild.textContent = say(ask ? 'askPrice' : 'cart');
     cards('#ss-sheets', CFG.sheets, 'sheet'); cards('#se-bases', CFG.films, 'film'); cards('#se-laminations', CFG.laminates, 'lam');
     $('#ss-nowhite').hidden = S.film === 'standard';
-    all('#ss-qtys .se-tier').forEach(function (b) { var k = +b.dataset.qty, a = quote(k); b.classList.toggle('is-active', k === S.qty); b.innerHTML = a.variant ? '<b>' + k + ' for ' + money(a.total) + '</b>' + (k > 1 ? '<span>' + money(a.each) + ' each</span>' : '') : '<b>' + k + '</b><span>' + say('byQuote').toLowerCase() + '</span>'; });
+    all('#ss-qtys .se-tier').forEach(function (b) { var k = +b.dataset.qty, a = quote(k); b.classList.toggle('is-active', k === S.qty); b.innerHTML = a.variant ? '<b>' + k + ' for ' + neat(a.total) + '</b>' + (k > 1 ? '<span>' + neat(a.each) + ' each</span>' : '') : '<b>' + k + '</b><span>' + say('byQuote').toLowerCase() + '</span>'; });
     $('#ss-cap').innerHTML = !L ? '' : (S.pics.length ? '' : '<b>' + say('example') + '</b> ') + many(n, 'sticker') + (n ? ', ' + span(L) + ' cm' : '') + ', ' + S.sheet + ', ' + find(CFG.films, S.film).name.toLowerCase() + ', ' + find(CFG.laminates, S.lam).name.toLowerCase() + (S.pics.length ? '' : '. ' + say('example2'));
   }
   function plan() {
@@ -698,11 +699,11 @@
     return { 'Product': 'Sticker sheet', 'Sheet size': S.sheet + ', ' + cm(z.w) + ' × ' + cm(z.h) + ' cm', 'Sheets': q.qty + (q.qty > 1 ? ', all the same' : ''), 'Stickers on each sheet': n || '', 'Did not fit': n && L.over ? L.over + ' of ' + L.n : '', 'Film': film.name, 'Laminate': lam.cart, 'Pictures': used.join('\n'),
       'Unit price': q.variant ? money(q.each) : '', 'Price': q.variant ? money(q.total) : '', 'Notes': $('#se-notes').value.trim(), '_editor': 'sticker-sheets v1' };
   }
-  /* what is still missing before it can go in the cart: a message and where to look */
-  function missing() {
+  /* what is still missing before it can go in the cart: a message and where to look. look = show the picture it is about */
+  function missing(look) {
     var i;
     if (!S.pics.length) return [say('needPics'), '.se-upload-btn'];
-    for (i = 0; i < S.pics.length; i++) if (printed(S.pics[i]).blank && sizeOf(S.pics[i])) { on = S.pics[i].id; show(); return [say('needInk', { no: i + 1 }), '#ss-open']; }
+    for (i = 0; i < S.pics.length; i++) if (printed(S.pics[i]).blank && sizeOf(S.pics[i])) { if (look) { on = S.pics[i].id; show(); } return [say('needInk', { no: i + 1 }), '#ss-open']; }
     if (S.each !== 'own' && !L.fine) return [say('thin'), '#ss-pics'];
     if (!L.n) return [say('none'), '#ss-counts'];
     if (L.over) return [say('needFit', { sheet: S.sheet }), '#ss-fit'];
@@ -711,7 +712,7 @@
   }
   function order(ask) {   /* ask = they want us to look at it first: then nothing has to be right yet */
     if (busy) { flashUp(say('wait')); return; }
-    var q = quote(), props, made = [], state, code, sent = [], left = [], no; ask = ask === true || !q.variant; no = !ask && missing();
+    var q = quote(), props, made = [], state, code, sent = [], left = [], no; ask = ask === true || !q.variant; no = !ask && missing(true);
     if (ask && !S.pics.length && !docs.length) { location.href = '/pages/get-a-quote'; return; }
     if (no) { flashUp(no[0]); $(no[1]).scrollIntoView({ block: 'center' }); return; }
     busy = true; btn.disabled = true; btn.classList.add('is-busy'); props = details(q);
@@ -816,6 +817,7 @@
   var way = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
   want = Array.isArray(last.pics) && (code || !last.sent || way === 'reload' || way === 'back_forward') ? last.pics : [];
   btn.disabled = false; showPrice(); busy = !!want.length;
+  VEFiles.ready(function () { return quote().variant && missing(); });
   VEFiles.reopen(function () {});   /* says "this is the design from your cart"; the pictures come back below, all of them */
   if (want.length) {
     working(say('back'), '', .1);

@@ -2,7 +2,7 @@
 <style>
   #shopify-section-{{ section.id }} .ve-c { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
   /* the words stand on the first of the page's three columns, the map on the other two */
-  .ve-c__grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--ve-gap); align-items:start; }
+  .ve-c__grid { display:grid; grid-template-columns:minmax(0,1fr) var(--ve-two); gap:var(--ve-gap); align-items:start; }
   .ve-c__row { display:flex; align-items:center; gap:1rem; min-height:4.8rem; font-size:1.7rem; }
   .ve-c__row svg { width:2.2rem; height:2.2rem; color:var(--ve-accent); flex:none; }
   .ve-c__row a { color:rgb(var(--color-foreground)); text-decoration:none; font-weight:700; }

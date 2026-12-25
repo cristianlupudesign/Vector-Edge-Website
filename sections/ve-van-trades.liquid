@@ -11,28 +11,26 @@
   .ve-vt__head { margin-bottom:3.2rem; }
   .ve-vt__jump { display:none; }
   .ve-vt__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--ve-gap); }
-  .ve-vt-card { position:relative; display:flex; flex-direction:column; border:1px solid var(--ve-line); background:var(--ve-fill); transition:border-color .2s var(--ve-ease); scroll-margin-top:12rem; }
+  .ve-vt-card { position:relative; display:flex; flex-direction:column; border:1px solid var(--ve-line); background:var(--ve-fill); clip-path:var(--ve-cut-shape); transition:border-color .2s var(--ve-ease); scroll-margin-top:12rem; }
   .ve-vt-card:hover { border-color:var(--ve-accent); }
   .ve-vt-card__pic { aspect-ratio:16/9; background:var(--ve-paper); }
   .ve-vt-card__pic img { width:100%; height:100%; object-fit:cover; display:block; }
   .ve-vt-card__body { padding:var(--ve-pad); display:flex; flex-direction:column; flex:1; }
   .ve-vt-card__van { margin:.4rem 0 0; font-size:1.5rem; font-weight:500; line-height:1.4; color:var(--ve-muted); }
   .ve-vt-card__price { margin:1rem 0 0; font-size:1.5rem; font-weight:500; line-height:1.4; }
-  .ve-vt-card__price b { font:700 2.8rem/1.1 var(--font-heading-family); margin-right:.6rem; }
+  .ve-vt-card__price b { font:700 2.8rem/1.1 var(--font-heading-family); margin-right:.6rem; color:var(--ve-accent); }
   .ve-vt-card__in { list-style:none; margin:1rem 0 2rem; padding:0; flex:1; font-size:1.5rem; font-weight:500; line-height:1.45; }
   .ve-vt-card__in li { position:relative; padding:.3rem 0 .3rem 2.2rem; }
   .ve-vt-card__in li::before { content:''; position:absolute; left:0; top:.85rem; width:1.1rem; height:.55rem; border:solid var(--ve-accent); border-width:0 0 2px 2px; transform:rotate(-45deg); }
   .ve-vt-card__go { display:flex; align-items:center; justify-content:center; min-height:4.8rem; border-radius:var(--ve-radius-pill); padding:.8rem 1.2rem; text-decoration:none; white-space:nowrap; font-weight:700; font-size:1.6rem; line-height:1.2; background:var(--ve-accent); color:var(--ve-on-accent); }
   .ve-vt-card__go::after { content:''; position:absolute; inset:0; }
   .ve-vt__note { max-width:var(--ve-measure); margin:2.4rem 0 0; font-size:1.6rem; line-height:1.6; }
-  .ve-vt__note a { font-weight:700; color:var(--ve-accent); text-underline-offset:.3rem; }
   .ve-vt__ways { margin-top:5.6rem; }
   .ve-vt__ways h2 { margin:0 0 2.4rem; font-size:clamp(2.8rem,4vw,4.4rem); line-height:1.2; }
   .ve-vt__two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ve-gap); }
-  .ve-vt-way { display:flex; flex-direction:column; align-items:flex-start; padding:var(--ve-pad); border-top:3px solid var(--ve-accent); background:var(--ve-fill); }
-  .ve-vt-way h3 { font-size:2rem; line-height:1.25; margin:0 0 .9rem; }
+  .ve-vt-way { display:flex; flex-direction:column; align-items:flex-start; padding:var(--ve-pad); border-top:3px solid var(--ve-accent); background:var(--ve-fill); clip-path:var(--ve-cut-shape); }
+  .ve-vt-way h3 { font-size:2rem; line-height:1.25; text-transform:uppercase; margin:0 0 .9rem; }
   .ve-vt-way p { flex:1; margin:0 0 1.6rem; font-size:1.6rem; line-height:1.6; }
-  .ve-vt-way a { display:inline-flex; align-items:center; min-height:4.8rem; font-weight:700; font-size:1.6rem; color:var(--ve-accent); text-underline-offset:.4rem; }
   @media (min-width:1101px){ .ve-vt-card__van { min-height:2.8em; } }   /* four side by side: the prices stay on one line */
   @media (max-width:1100px){ .ve-vt__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:749px){
@@ -89,7 +87,7 @@
             <div class="ve-vt-way">
               <h3>{{ section.settings[wt] }}</h3>
               <p>{{ section.settings[wx] }}</p>
-              {%- if section.settings[wl] != blank -%}<a href="{{ section.settings[wu] | default: '/pages/van-designer' }}">{{ section.settings[wl] }}</a>{%- endif -%}
+              {%- if section.settings[wl] != blank -%}<a class="ve-link" href="{{ section.settings[wu] | default: '/pages/van-designer' }}">{{ section.settings[wl] }}</a>{%- endif -%}
             </div>
           {%- endfor -%}
         </div>
@@ -130,7 +128,7 @@
     { "type":"text","id":"price_note","label":"Words after the price" },
     { "type":"textarea","id":"in_price","label":"What is in the price, one per line" },
     { "type":"text","id":"link","label":"Link into the van designer","info":"For another design: fill in the van designer, press Save or send this picture and paste its link here." },
-    { "type":"text","id":"link_label","label":"Button","default":"Start with this van" },
+    { "type":"text","id":"link_label","label":"Button","default":"Start with This Van" },
     { "type":"select","id":"picture","label":"Ready picture","default":"none","options":[
       { "value":"none","label":"None" }, { "value":"electrician","label":"Electrician" }, { "value":"plumber","label":"Plumber" }, { "value":"gardener","label":"Gardener" }, { "value":"cleaner","label":"Cleaner" },
       { "value":"dog-walker","label":"Dog walker" }, { "value":"mechanic","label":"Mobile mechanic" }, { "value":"valeter","label":"Valeter" }, { "value":"kitchen-sprayer","label":"Kitchen sprayer" } ] },

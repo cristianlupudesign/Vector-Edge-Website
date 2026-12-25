@@ -30,7 +30,7 @@
 .ve-o-ticks svg { flex: none; width: 1.9rem; height: 1.9rem; color: var(--ve-accent); }
 
 /* what is in it: the list on two columns, the price beside it on the third */
-.ve-o-sheet { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--ve-gap); align-items: start; }
+.ve-o-sheet { display: grid; grid-template-columns: var(--ve-two) minmax(0, 1fr); gap: var(--ve-gap); align-items: start; }
 .ve-o-sheet .ve-title { display: block; font-size: 1.9rem; }
 .ve-o-sheet .ve-text { display: block; margin-top: .3rem; }
 .ve-o-sheet b { flex: none; font: 700 2rem/1.2 var(--font-heading-family); color: var(--ve-accent); white-space: nowrap; }
@@ -41,16 +41,16 @@
 
 /* price cards */
 .ve-o-cards { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ve-gap); }
-.ve-o-card { position: relative; display: flex; flex-direction: column; padding: var(--ve-pad); border: 1px solid var(--ve-line); background: var(--ve-fill); }
-.ve-o-card.is-pop { border-color: var(--ve-accent); box-shadow: inset 0 0 0 1px var(--ve-accent); }
+.ve-o-card { position: relative; display: flex; flex-direction: column; --in: var(--ve-pad); padding: var(--in); border: 1px solid var(--ve-line); background: var(--ve-fill); }
+.ve-o-card.is-pop { --in: calc(var(--ve-pad) - 1px); border: 2px solid var(--ve-accent); }
 .ve-o-card__badge { position: absolute; top: -1.4rem; left: calc(var(--ve-pad) - 1.2rem); padding: .5rem 1.2rem; border-radius: var(--ve-radius-pill); background: var(--ve-yellow); color: var(--ve-ink); font-size: 1.3rem; font-weight: 700; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
-.ve-o-card__pic { display: block; width: calc(100% + 2 * var(--ve-pad)); max-width: none; height: auto; margin: calc(-1 * var(--ve-pad)) calc(-1 * var(--ve-pad)) 1.8rem; aspect-ratio: 4/3; object-fit: cover; }
+.ve-o-card__pic { display: block; width: calc(100% + 2 * var(--in)); max-width: none; height: auto; margin: calc(-1 * var(--in)) calc(-1 * var(--in)) 1.8rem; aspect-ratio: 4/3; object-fit: cover; }
 .ve-o-card__pic--wide { aspect-ratio: 2/1; object-position: 50% 0; }   /* the example photos carry a caption strip along the bottom */
 .ve-o-card.is-pop .ve-o-card__pic--wide { object-position: 50% 45%; }
 .ve-o-card .ve-text { flex: 1; margin: .6rem 0 1.4rem; }
 .ve-o-card__price { font: 700 3.8rem/1 var(--font-heading-family); }
 .ve-o-card__note { margin: .8rem 0 0; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
-.ve-o-card__note a { display: inline-block; padding: .8rem 0; color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
+.ve-o-card__note a:not(.ve-link) { color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
 
 /* side by side: names, words, prices and notes each stand on one line across all the cards */
 @media (min-width: 750px) {
@@ -74,7 +74,7 @@
 .ve-o-narrow { max-width: 98rem; }
 
 /* the form: the promise on the first column, the fields on the other two */
-.ve-o-form { scroll-margin-top: 4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--ve-gap); align-items: start; }
+.ve-o-form { scroll-margin-top: 4rem; display: grid; grid-template-columns: minmax(0, 1fr) var(--ve-two); gap: var(--ve-gap); align-items: start; }
 .ve-o-form__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--ve-gap); }
 .ve-o-form__fields > :is(.is-full, .ve-o-msg) { grid-column: 1 / -1; }
 .ve-o-form__fields .button { justify-self: start; margin: 0; }
@@ -85,11 +85,12 @@
 .ve-o-msg ul { margin: .6rem 0 0; padding-left: 2rem; }
 
 @media (max-width: 989px) {
-  .ve-o-cards, .ve-o-steps, .ve-o-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ve-o-cards, .ve-o-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ve-o-sheet, .ve-o-form { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
 }
 @media (min-width: 750px) and (max-width: 989px) {
   .ve-o-card:nth-child(n + 3) { margin-top: 2.8rem; }
+  .ve-o-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 749px) {
   .ve-o { padding-top: 4.8rem; padding-bottom: 4.8rem; }
@@ -99,6 +100,7 @@
   .ve-o-hero figure { order: -1; }   /* on a phone the picture comes first */
   .ve-o-hero figure img { aspect-ratio: 16/10; }
   .ve-o-hero__cta .button { width: 100%; }
+  .ve-o-card:has(> .ve-o-card__badge) { padding-top: 2.6rem; }   /* the badge stands on the frame: keep the name clear of it */
   .ve-o-cards, .ve-o-steps, .ve-o-photos, .ve-o-form__fields { grid-template-columns: minmax(0, 1fr); }
   .ve-o-cards { row-gap: 2rem; }
   .ve-o-card__badge + .ve-title { margin-top: .8rem; }

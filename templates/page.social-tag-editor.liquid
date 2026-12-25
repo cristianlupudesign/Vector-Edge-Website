@@ -212,7 +212,7 @@
         </div>
 
         <button type="button" class="se-cart" id="smt-cart">
-          <span id="smt-cartlabel">Add to cart</span>
+          <span id="smt-cartlabel">Add to Cart</span>
         </button>
         </div>
 
@@ -403,6 +403,7 @@
     });
   }
   function fmt(n) { return CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function neat(n) { return fmt(n).replace(/\.00$/, ''); }   /* on the page £203, on the order £203.00 */
   function plat(k) { for (var i = 0; i < PLATFORMS.length; i++) if (PLATFORMS[i].key === k) return PLATFORMS[i]; return null; }
   function font() { for (var i = 0; i < FONTS.length; i++) if (FONTS[i].key === state.font) return FONTS[i]; return FONTS[0]; }
   function oracal(code) { for (var i = 0; i < ORACAL.length; i++) if (ORACAL[i].code === code) return ORACAL[i]; return ORACAL[1]; }
@@ -1018,12 +1019,12 @@
   function refreshPricing() {
     var q = priceNow(), qty = state.qty, extra = function (k, v) { return VEFiles.extra(state, k, v, function () { return priceNow().total; }); };
     keep();
-    $('#smt-unit').textContent = fmt(q.each);
-    $('#smt-total').textContent = fmt(q.total);
+    $('#smt-unit').textContent = neat(q.each);
+    $('#smt-total').textContent = neat(q.total);
     $('#smt-unit').dataset.n = q.qty;
     $('#se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     $('#se-post').textContent = VEFiles.post(q.total);
-    $('#smt-cartlabel').textContent = q.variant === null ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the change' : 'Add to cart';
+    $('#smt-cartlabel').textContent = q.variant === null ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the Change' : 'Add to Cart';
     document.querySelectorAll('#smt-mat .se-fcard').forEach(function (b) { b.querySelector('.pct').textContent = extra('material', b.dataset.mat); });
     document.querySelectorAll('#smt-air .se-fcard').forEach(function (b) { b.querySelector('.pct').textContent = b.disabled ? '' : extra('air', b.dataset.air === '1'); });
     $('#smt-metal').textContent = oracal(state.colourCode).premium ? ('This is a metallic colour. A plain one: ' + extra('colourCode', '010')) + TRUE : 'Metallic colours have a yellow corner: ' + extra('colourCode', METAL) + TRUE;
@@ -1031,7 +1032,7 @@
     document.querySelectorAll('#smt-tiers .se-tier').forEach(function (el, i) {
       var n = CONFIG.tiers[i].min, at = VEPiece.quote(rawTotal, n);
       el.classList.toggle('is-active', i === idx);
-      el.innerHTML = at.variant === null ? '<b>' + n + '</b><span>by quote</span>' : '<b>' + n + ' for ' + fmt(at.total) + '</b>' + (n > 1 ? '<span>' + fmt(at.each) + ' each</span>' : '');
+      el.innerHTML = at.variant === null ? '<b>' + n + '</b><span>by quote</span>' : '<b>' + n + ' for ' + neat(at.total) + '</b>' + (n > 1 ? '<span>' + neat(at.each) + ' each</span>' : '');
     });
   }
   var METAL = (ORACAL.filter(function (c) { return c.premium; })[0] || {}).code;
@@ -1254,6 +1255,7 @@
     $('#smt-notes').addEventListener('input', function (e) { state.notes = e.target.value; keep(); });
 
     $('#smt-cart').addEventListener('click', function () { addToCart(); });
+    VEFiles.ready(missing);
 
     /* the type comes from Google Fonts, so measure again once it has arrived */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { buildStyles(); reflow(); });
@@ -1304,10 +1306,14 @@
     return props;
   }
 
+  function noName(r) { return !handleOf(r.p.key); }
+  function noPostcode() { return state.fit && state.postcode.trim().length < 5; }
+  function missing() { var R = rows(); return !R.length || R.some(noName) || noPostcode() || !fits(state.width); }
+
   function addToCart() {
     var R = rows();
     if (!R.length) { showFlash('Still to do: tick at least one platform.', 'error'); return; }
-    var miss = R.filter(function (r) { return !handleOf(r.p.key); });
+    var miss = R.filter(noName);
     if (miss.length) {
       var words = !state.same && miss.every(function (r) { return r.p.pre === ''; });
       showFlash(words ? 'Still to do: type what goes next to ' + miss.map(function (r) { return r.p.name; }).join(' and ') + (miss.length > 1 ? ', or untick them.' : ', or untick it.') : 'Still to do: add your username.', 'error');
@@ -1316,7 +1322,7 @@
       if (first) first.focus();
       return;
     }
-    if (state.fit && state.postcode.trim().length < 5) {
+    if (noPostcode()) {
       showFlash('Still to do: add the postcode for your fitting quote.', 'error');
       $('#smt-postcode').focus();
       return;
@@ -1344,7 +1350,7 @@
       });
       return r.json();
     }).then(function () {
-      VEFiles.added({ what: q.qty + (q.qty === 1 ? ' tag, ' : ' tags, ') + props['Width (cm)'] + ' × ' + props['Height (cm)'] + ' cm, ' + props['Price'], more: 'Add another tag', again: function () { $('#smt-names').scrollIntoView({ block: 'center' }); } });
+      VEFiles.added({ what: q.qty + (q.qty === 1 ? ' tag, ' : ' tags, ') + props['Width (cm)'] + ' × ' + props['Height (cm)'] + ' cm, ' + props['Price'], more: 'Add Another Tag', again: function () { $('#smt-names').scrollIntoView({ block: 'center' }); } });
     }).catch(function (e) {
       showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }).then(function () {

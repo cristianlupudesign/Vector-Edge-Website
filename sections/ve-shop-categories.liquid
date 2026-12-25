@@ -2,15 +2,17 @@
 <style>
   #shopify-section-{{ section.id }} .ve-cat { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
   .ve-cat__head { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem 2rem; margin-bottom:1.6rem; flex-wrap:wrap; }
-  .ve-cat__title { font:700 2.4rem/1.2 var(--font-heading-family); letter-spacing:0; text-transform:uppercase; margin:0; }
   .ve-cat__hint { font-size:1.5rem; font-weight:500; color:var(--ve-muted); }
   .ve-cat__grid { display:grid; gap:var(--ve-gap); }
   @media (min-width:990px){ #shopify-section-{{ section.id }} .ve-cat__grid { grid-template-columns:repeat(auto-fit,minmax(calc((100% - var(--ve-gap) * {{ section.settings.columns | minus: 1 }}) / {{ section.settings.columns }}),1fr)); } }
   /* the picture in full light with the words under it, like the designers' cards */
   .ve-cat__card { display:flex; flex-direction:column; text-decoration:none; border:1px solid var(--ve-line); background:var(--ve-fill); color:rgb(var(--color-foreground)); transition:border-color .2s var(--ve-ease); }
   .ve-cat__card:hover { border-color:var(--ve-accent); }
+  @media (min-width:750px){ .ve-cat__card { clip-path:var(--ve-cut-shape); } }
   .ve-cat__card img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
-  .ve-cat__card.is-active { border-color:var(--ve-accent); box-shadow:inset 0 0 0 1px var(--ve-accent); }
+  .ve-cat__card.is-active { position:relative; border-color:var(--ve-accent); box-shadow:inset 0 0 0 1px var(--ve-accent); }
+  /* the frame of the category you are in goes along the cut corner too */
+  @media (min-width:750px){ .ve-cat__card.is-active::after { content:''; position:absolute; top:-1px; right:-1px; width:var(--ve-cut); height:var(--ve-cut); background:linear-gradient(45deg, transparent calc(50% - 2px), var(--ve-accent) calc(50% - 2px)); } }
   .ve-cat__label { display:grid; gap:.2rem; padding:1rem 1.2rem 1.2rem; }
   .ve-cat__name { font:700 1.7rem/1.15 var(--font-heading-family); text-transform:uppercase; }
   .ve-cat__count { font-size:1.4rem; font-weight:600; line-height:1.3; color:var(--ve-accent); }
@@ -36,7 +38,7 @@
 <div class="ve-cat color-{{ section.settings.color_scheme }} gradient">
   <div class="ve-cat__inner">
     <div class="ve-cat__head">
-      <h2 class="ve-cat__title">{{ section.settings.title }}</h2>
+      <h2 class="ve-headline">{{ section.settings.title }}</h2>
       {%- comment -%} the filter and sort bar is hidden when a category has only designers in it {%- endcomment -%}
       {%- if section.settings.hint != blank and collection.all_products_count != 0 -%}<span class="ve-cat__hint">{{ section.settings.hint }}</span>{%- endif -%}
     </div>

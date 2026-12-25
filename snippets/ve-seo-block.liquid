@@ -21,11 +21,11 @@
     .ved-seo p { max-width: var(--ve-measure); margin: 0 0 1.2rem; }
     .ved-seo a:not(.button) { color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
     .ved-seo h3 { margin: 0 0 1.2rem; font-size: 2.1rem; text-transform: uppercase; }
-    .ved-seo__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3.2rem var(--ve-gap); margin-top: 3.2rem; }
+    .ved-seo__grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--ve-two); gap: 3.2rem var(--ve-gap); margin-top: 3.2rem; }
     .ved-seo ul { margin: 0; padding: 0; list-style: none; }
     .ved-seo__points li { position: relative; padding: 0 0 .8rem 2.6rem; font-size: 1.65rem; line-height: 1.5; }
     .ved-seo__points li::before { content: ''; position: absolute; left: 0; top: .4em; width: 1.2rem; height: .7rem; border: solid var(--ve-accent); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
-    .ved-seo table { width: 100%; max-width: 80rem; border-collapse: collapse; box-shadow: none; font-size: 1.6rem; }
+    .ved-seo table { width: 100%; border-collapse: collapse; box-shadow: none; font-size: 1.6rem; }
     .ved-seo table :is(th, td) { padding: .9rem 0; border: 0; border-bottom: 1px solid var(--ve-line); text-align: left; vertical-align: top; }
     .ved-seo table th { width: 30%; padding-right: var(--ve-gap); font-weight: 700; }
     .ved-seo__faq { max-width: 98rem; }
@@ -46,13 +46,13 @@
     {%- if points != blank -%}
     <div>
       <h3>What you get</h3>
-      <ul class="ved-seo__points">{%- assign pts = points | split: '|' -%}{%- for p in pts -%}<li>{{ p | strip }}</li>{%- endfor -%}</ul>
+      <ul class="ved-seo__points">{%- assign pts = points | split: '|' -%}{%- for p in pts -%}<li>{{ p | strip | replace: ' × ', '&nbsp;×&nbsp;' | replace: ' mm', '&nbsp;mm' | replace: ' cm', '&nbsp;cm' }}</li>{%- endfor -%}</ul>
     </div>
     {%- endif -%}
     {%- if specs != blank -%}
     <div>
       <h3>The details</h3>
-      <table>{%- assign rows = specs | split: '|' -%}{%- for r in rows -%}{%- assign kv = r | split: '::' -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ kv[1] | strip }}</td></tr>{%- endfor -%}</table>
+      <table>{%- assign rows = specs | split: '|' -%}{%- for r in rows -%}{%- assign kv = r | split: '::' -%}<tr><th scope="row">{{ kv[0] | strip }}</th><td>{{ kv[1] | strip | replace: ' × ', '&nbsp;×&nbsp;' | replace: ' mm', '&nbsp;mm' | replace: ' cm', '&nbsp;cm' }}</td></tr>{%- endfor -%}</table>
     </div>
     {%- endif -%}
   </div>
@@ -62,7 +62,7 @@
     <h2 class="ve-headline">Questions worth <em>asking</em></h2>
     {%- assign qa = faqs | split: '|' -%}
     {%- for item in qa -%}{%- assign q = item | split: '::' -%}
-    <details class="ve-fold"{% if forloop.first %} open{% endif %}><summary>{{ q[0] | strip }}</summary><div class="ve-fold__a"><p>{{ q[1] | strip }}</p></div></details>
+    <details class="ve-fold"{% if forloop.first %} open{% endif %}><summary>{{ q[0] | strip }}</summary><div class="ve-fold__a"><p>{{ q[1] | strip | replace: ' × ', '&nbsp;×&nbsp;' | replace: ' mm', '&nbsp;mm' | replace: ' cm', '&nbsp;cm' }}</p></div></details>
     {%- endfor -%}
   </div>
   {%- endif -%}
@@ -81,7 +81,7 @@
 
   <div class="ved-seo__cta ve-cut color-scheme-2">
     <p><strong>Bigger, different, or want it fitted?</strong> Send the job over — free mockup and price within 48 hours, and we come to you across West London.</p>
-    <a class="button button--primary" href="{{ quote_url }}">Get a free mockup and price</a>
+    <a class="button button--primary" href="{{ quote_url }}">Get a Free Mockup</a>
   </div>
   </div>
 </section>

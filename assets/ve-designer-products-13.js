@@ -151,7 +151,7 @@
   /* the whole set on one wall, numbered as in the list */
   var together = function (s, api, R) {
     var d = pdims(s), n = Math.min(SHOWN, R.length), few = n < 16, G = grid(d, n, 16, 14, 568, 346, few ? 20 : 10, few ? 26 : 10, Math.min(400 / d[0], 240 / d[1])), L = light(s);
-    return DEFS + wallBg(s) + several(s, api, R.slice(0, n), G, 'vedpl', G.k * d[0] > 250 ? .7 : .35) + (few ? G.at.map(function (c, i) { return D.note(String(i + 1), c[1] + d[1] * G.k / 2 + 16, L).replace('x="300"', 'x="' + c[0].toFixed(2) + '"'); }).join('') : '') +
+    return DEFS + wallBg(s) + several(s, api, R.slice(0, n), G, 'vedpl', G.k * d[0] > 250 ? .7 : .35) + (few ? G.at.map(function (c, i) { return D.note(String(i + 1), c[1] + d[1] * G.k / 2 + 11 + 5 * D.big, L, c[0].toFixed(2)); }).join('') : '') +
       D.note((n < R.length ? 'THE FIRST ' + n + ' OF ' + R.length : R.length) + ' PLAQUES, EACH ' + d[0] * 10 + ' × ' + d[1] * 10 + ' MM', 390, L);
   };
   /* one of them large, with the whole set small underneath */
@@ -164,7 +164,7 @@
       o += D.note('PLAQUE ' + (i + 1) + ' OF ' + R.length, 26, L) + several(s, api, R.slice(0, n), G, 'vedpm', .2);
       if (G.at[i]) o += '<rect x="' + (G.at[i][0] - d[0] * G.k / 2 - 2.5) + '" y="' + (G.at[i][1] - d[1] * G.k / 2 - 2.5) + '" width="' + (d[0] * G.k + 5) + '" height="' + (d[1] * G.k + 5) + '" fill="none" stroke="' + D.ink(L) + '" stroke-width="2"/>';
     }
-    return o + D.dimH(300 - w / 2, 300 + w / 2, cy + h / 2 + 22, d[0] * 10 + ' MM', L) + D.dimV(Math.min(585, 300 + w / 2 + 18), cy - h / 2, cy + h / 2, d[1] * 10 + ' MM', L);
+    return o + D.dimH(300 - w / 2, 300 + w / 2, cy + h / 2 + 22, d[0] * 10 + ' MM', L) + D.dimV(300 + w / 2 + 18, cy - h / 2, cy + h / 2, d[1] * 10 + ' MM', L);
   };
   /* ---------- one plaque: its place on the stage, and what is printed on it ----------
      svg = the logo and the words, or their own design. says = the same in mm, for the order: measured where it is drawn, so they can't differ */
@@ -251,7 +251,7 @@
       var P = spot(s), d = P.d, k = P.k, w = P.w, h = P.h, x = P.x, y = P.y, wall = WALLS[s.wall] || '#9BA3AD', o = DEFS + wallBg(s) + under(s, 300, 180, k, 1) + front(s, api).svg;
       o += over(s, 300, 180, k, 1);
       var L = D.lum(wall) > 140;
-      return o + D.known(10, x - 26, y + h, k, ['plug', 'coin'], L) + D.dimH(x, x + w, Math.min(384, y + h + 22), d[0] * 10 + ' MM', L) + D.dimV(Math.min(585, x + w + 18), y, y + h, d[1] * 10 + ' MM', L);
+      return o + D.known(10, x - 26, y + h, k, ['plug', 'coin'], L) + D.dimH(x, x + w, y + h + 22, d[0] * 10 + ' MM', L) + D.dimV(x + w + 18, y, y + h, d[1] * 10 + ' MM', L);
     }
   });
 })(window.VED);

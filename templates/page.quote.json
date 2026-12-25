@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "quote": {
+      "type": "ve-quote",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_form": true,
+        "eyebrow": "Free · No obligation",
+        "title": "Get a free mockup & price",
+        "intro": "Van, shop window, office glass, signs or stickers: tell us what you need and we will send a free mockup and a fixed price within 48 hours. No VAT to add. You deal straight with the person who designs and fits it.",
+        "button_label": "Send My Request",
+        "phone_display": "07348 580 359",
+        "phone_e164": "+447348580359",
+        "email": "support@vectoredge.co.uk",
+        "wa_text": "Hi Vector Edge, I would like a free mockup for my",
+        "padding_top": 64,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": ["quote"]
+}

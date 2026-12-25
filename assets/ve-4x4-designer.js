@@ -129,7 +129,7 @@
     if (!more) return;
     var l = [].slice.call(dwrap.children), at = V.DESIGNS.indexOf(sel);
     l.forEach(function (c, i) { c.hidden = !all && i !== at && i >= FEW - (at >= FEW ? 1 : 0); });
-    more.textContent = 'Show all ' + l.length + ' designs'; more.classList.toggle('v4-hide', all || l.length <= FEW);
+    more.textContent = 'Show All ' + l.length + ' Designs'; more.classList.toggle('v4-hide', all || l.length <= FEW);
   }
   if (more) more.addEventListener('click', function () {
     var was = [].filter.call(dwrap.children, function (c) { return c.hidden; })[0];

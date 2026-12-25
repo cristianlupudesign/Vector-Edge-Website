@@ -287,7 +287,7 @@
         <button type="button" class="ved-tab se-view" data-view="back" aria-pressed="false">Back</button>
       </div>
       <div class="se-legend">
-        <span class="se-legend-item"><span class="se-swatch is-cut"></span> <span id="se-legend">Where your logo goes</span></span>
+        <span class="se-legend-item"><span class="se-swatch is-box" id="se-box"></span> <span id="se-legend">Where your logo goes</span></span>
       </div>
     </section>
 
@@ -379,7 +379,7 @@
       </div>
       <div class="se-cart-wrap">
         <button type="button" class="se-cart" id="se-cart">
-          <span>Add to cart</span>
+          <span>Add to Cart</span>
         </button>
       </div>
       </div>
@@ -464,6 +464,7 @@
   const settings = () => Object.assign(Object.fromEntries(KEEP.map(k => [k, state[k]])), { placements: Array.from(state.placements) });
 
   const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const neat = n => fmt(n).replace(/\.00$/, '');   /* on the page £203, on the order £203.00 */
   const showFlash = (msg, kind) => {
     VEFiles.tell(flash, msg);
     flash.className = 'se-flash is-' + (kind || 'error');
@@ -848,7 +849,7 @@
     const cell = document.createElement('div');
     cell.className = 'se-size-cell';
     cell.dataset.size = s.key;
-    const extraLabel = s.extra > 0 ? '<span class="extra">+£' + s.extra.toFixed(2) + '</span>' : '';
+    const extraLabel = s.extra > 0 ? '<span class="extra">+£' + s.extra.toFixed(2).replace(/\.00$/, '') + '</span>' : '';
     cell.innerHTML =
       '<span class="lab">' + s.label + extraLabel + '</span>' +
       '<div class="counter">' +
@@ -939,10 +940,10 @@
     const qty = q.qty;
     VEFiles.keep('workwear', settings());
     sizeTotalEl.textContent = qty;
-    unitOut.textContent = qty ? fmt(q.each) : 'for one garment';
+    unitOut.textContent = qty ? neat(q.each) : 'for one garment';
     unitOut.classList.toggle('is-one', !qty);
     $('#se-each-lab').textContent = qty ? 'Price each' : 'Price';
-    totOut.textContent  = fmt(now.total);
+    totOut.textContent  = neat(now.total);
     if (qty) unitOut.dataset.n = qty; else delete unitOut.dataset.n;   /* the bar on a phone reads "10 × £1.66 each" */
     document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     const swaps = (g, places) => { const had = state.garmentKey, was = state.placements; return adds(() => { state.garmentKey = g.key; state.placements = places; }, () => { state.garmentKey = had; state.placements = was; }); };
@@ -952,13 +953,13 @@
       b.querySelector('.pct').textContent = state.placements.has(k) ? '' : swaps(activeGarment(), picked(k));
     });
     namingWrap.querySelectorAll('.se-fcard').forEach(b => { const yes = b.dataset.key === 'yes', had = state.naming; b.querySelector('.pct').textContent = yes === had || (yes && !nameSpot()) ? '' : adds(() => { state.naming = yes; }, () => { state.naming = had; }); });
-    $('#se-first').textContent = (setUp() > 0.005 ? 'One garment costs ' + fmt(VEPiece.quote(rawTotal, 1).total) + ' because it covers setting up your logo. Every extra one adds about ' + fmt(averageUnit()) + '. ' : '') + 'The more you order, the less each one costs.';
+    $('#se-first').textContent = (setUp() > 0.005 ? 'One garment costs ' + neat(VEPiece.quote(rawTotal, 1).total) + ' because it covers setting up your logo. Every extra one adds about ' + neat(averageUnit()) + '. ' : '') + 'The more you order, the less each one costs.';
     document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
     const { idx } = tierFor(qty);
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const i = Number(el.dataset.idx), n = CONFIG.tiers[i].min, p = VEPiece.quote(rawTotal, n);
       el.classList.toggle('is-active', i === idx && qty > 0);
-      el.innerHTML = p.variant ? '<b>' + n + ' for ' + fmt(p.total) + '</b>' + (n > 1 ? '<span>' + fmt(p.each) + ' each</span>' : '') : '<b>' + n + '</b><span>by quote</span>';
+      el.innerHTML = p.variant ? '<b>' + n + ' for ' + neat(p.total) + '</b>' + (n > 1 ? '<span>' + neat(p.each) + ' each</span>' : '') : '<b>' + n + '</b><span>by quote</span>';
     });
     // Tint size cells with units
     sizesWrap.querySelectorAll('.se-size-cell').forEach(cell => {
@@ -1352,6 +1353,7 @@
     // Draw placement zones — outlined yellow boxes, filled with the logo if uploaded.
     // Left and right mean the wearer's, so on the front view they are the other way round.
     const mark = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.4 ? '#16233D' : '#E8F338';   /* yellow can't be seen on white or hi-vis */
+    $('#se-box').style.cssText = '--box:' + ground() + ';--line:' + mark;
     const SWAP = { left_chest: 'right_chest', right_chest: 'left_chest', left_sleeve: 'right_sleeve', right_sleeve: 'left_sleeve' };
     state.placements.forEach(key => {
       if (!placementShows(CONFIG.placements.find(p => p.key === key), state.view)) return;
@@ -1419,17 +1421,9 @@
     }
 
     // What is on show, in the corner: garment, colour, how many logos
-    ctx.save();
-    const d = activeDecoration();
     const badge = g.head + ' · ' + state.colourName + ' · ' + state.placements.size + (state.placements.size === 1 ? ' logo' : ' logos') + (state.naming ? ' + name' : '');
-    ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif';
-    const mm = ctx.measureText(badge);
-    ctx.fillStyle = '#E8F338';
-    ctx.fillRect(0, 0, mm.width + 20 * u, 24 * u);
-    ctx.fillStyle = '#16233D';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(badge, 10 * u, 12.5 * u);
-    ctx.restore();
+    const at = W / u > 500 ? 12 * u : 5 * u;   /* on a phone the shoulder starts right below it */
+    VEFiles.badge(ctx, badge, at, at, u);
   }
 
   // ---------- File handling (optional logo) ----------
@@ -1580,16 +1574,12 @@
     const all = list.map((x, i) => (i + 1) + '. ' + (x.name || '(no name)') + ' | ' + x.size + (x.many > 1 ? ' | ' + x.many + ' garments' : ''));
     return ends ? all[0] + ' … ' + all[all.length - 1] + ' (all of them in the file)' : all.join(';\n');
   }
+  const missing = () => namesWrong() || (totalUnits() === 0 ? 'Still to do: tell us how many of each size.' : '');
+  VEFiles.ready(missing);
   cartBtn.addEventListener('click', async () => {
-    const wrong = namesWrong();
-    if (wrong) {
-      showFlash(wrong, 'error');
-      namesIn.scrollIntoView({ block: 'center' });
-      return;
-    }
-    if (totalUnits() === 0) {
-      showFlash('Still to do: tell us how many of each size.', 'error');
-      sizesWrap.scrollIntoView({ block: 'center' });
+    if (missing()) {
+      showFlash(missing(), 'error');
+      (namesWrong() ? namesIn : sizesWrap).scrollIntoView({ block: 'center' });
       return;
     }
     const q = quote();
@@ -1647,7 +1637,7 @@
         const err = await r.json().catch(() => ({}));
         throw new Error(err.description || 'Cart error');
       }
-      VEFiles.added({ what: q.qty + ' × ' + g.head.toLowerCase() + ', ' + sizeBreakdown + ', ' + fmt(q.total), more: 'Add another garment', again: nextGarment });
+      VEFiles.added({ what: q.qty + ' × ' + g.head.toLowerCase() + ', ' + sizeBreakdown + ', ' + neat(q.total), more: 'Add Another Garment', again: nextGarment });
     } catch (e) {
       showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }

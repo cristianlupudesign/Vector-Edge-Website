@@ -1,0 +1,101 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gallery": {
+      "type": "ve-gallery",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "columns": 2,
+        "eyebrow": "",
+        "title": "Vans and cars we have lettered",
+        "intro": "Real jobs for local businesses, cut in Ruislip and fitted at the customer’s address.",
+        "title_h1": true,
+        "layout": "banner"
+      },
+      "blocks": {
+        "g7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-voltorb-rear.jpg",
+            "caption": "Voltorb Electrical, long Transit"
+          }
+        },
+        "g5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",
+            "caption": "Vertex Roofing Group, tipper"
+          }
+        },
+        "g2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-bb-services-van.jpg",
+            "caption": "B&B Services, small van"
+          }
+        },
+        "g8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-hero-gr8-guard.jpg",
+            "caption": "GR8 Guard, security patrol car"
+          }
+        },
+        "g6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-voltorb-front.jpg",
+            "caption": "Voltorb Electrical, bonnet"
+          }
+        },
+        "g1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-voltorb-side.jpg",
+            "caption": "Voltorb Electrical, side"
+          }
+        },
+        "g4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ve-voltorb-fleet.jpg",
+            "caption": "Voltorb Electrical, back doors"
+          }
+        }
+      },
+      "block_order": [
+        "g7",
+        "g5",
+        "g2",
+        "g8",
+        "g6",
+        "g1",
+        "g4"
+      ]
+    },
+    "cta": {
+      "type": "ve-cta",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "title": "Want your van to look like this?",
+        "text": "Free mockup and fixed price within 48 hours.",
+        "button_label": "Get a Free Mockup",
+        "button_link": "/pages/get-a-quote?service=van",
+        "button_label_2": "See Prices",
+        "button_link_2": "/pages/prices"
+      }
+    }
+  },
+  "order": [
+    "gallery",
+    "cta"
+  ]
+}

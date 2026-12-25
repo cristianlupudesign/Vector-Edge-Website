@@ -64,9 +64,35 @@
   /* ---------- helpers ---------- */
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var cv = document.createElement('canvas').getContext('2d');
+  /* one redraw asks for the same widths over and over: each is worked out once, and forgotten when the redraw is done (a font may still be on its way) */
+  var kept = null, once = function (key, work) {
+    if (!kept) { kept = {}; Promise.resolve().then(function () { kept = null; }); }
+    return key in kept ? kept[key] : (kept[key] = work());
+  };
   var HAS = {};   /* the letters of each font, from where it is loaded */
   var D = VED.D = {
     odd: {},
+    /* The words a drawing adds itself: sizes, "bank card", notes. A phone shows the whole picture smaller, so they are drawn
+       bigger by `big`, which the engine works out from the picture's real size: never under 11px. 1 = as drawn on a computer.
+       `said` is where they stand, so the ground's chevrons can make way (D.room). */
+    big: 1,
+    said: [],
+    px: function (px) { return Math.round((D.big > 1 ? Math.max(12, px) : px) * D.big * 10) / 10; },
+    wide: function (s, px) { return D.measure(s, 'Barlow', px) + s.length; },
+    word: function (x, y, s, px, fill, at, light) {
+      s = String(s); px = D.px(px); var w = D.wide(s, px), l = at === 'end' ? x - w : at === 'start' ? x : x - w / 2, T = VED.STAGE || {};
+      D.said.push([l, y - px * .74, l + w, y]);
+      return '<text x="' + x + '" y="' + y + '"' + (at === 'start' ? '' : ' text-anchor="' + (at || 'middle') + '"') + ' fill="' + fill + '" font-family="' + (light && T.noteFont || 'Barlow Condensed, sans-serif') + '" font-weight="600" letter-spacing="1" font-size="' + px + '">' + esc(s) + '</text>';
+    },
+    /* a line too long for the picture, in two: at a dot, a comma or a full stop near the middle, or between two words */
+    halves: function (s) {
+      var best = null;
+      [/ · /g, /[,.] /g, / /g].some(function (re) {
+        var m; while ((m = re.exec(s))) { var a = s.slice(0, m.index + (/^[,.]/.test(m[0]) ? 1 : 0)), b = s.slice(m.index + m[0].length), off = Math.abs(a.length - b.length); if (!best || off < best.off) best = { off: off, l: [a, b] }; }
+        return best && best.off < s.length * .45;
+      });
+      return best ? best.l : [s];
+    },
     /* Letters a font doesn't have. The browser borrows them from some other font without a word, so the preview isn't what we would
        make. text() notes them in odd = { letter: font }. A font that claims every letter there is tells us nothing: skip it.
        A plain arrow, star or tick is one colour and can be cut; followed by FE0F it is an emoji */
@@ -79,9 +105,9 @@
     esc: esc,
     lum: function (h) { var n = parseInt(h.slice(1), 16); return .299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255); },
     /* text width in px for a font key at a px size */
-    measure: function (t, font, px) { var f = VED.FONTS[font] || VED.FONTS.Barlow; cv.font = f.w + ' ' + px + 'px ' + f.css; return cv.measureText(t).width; },
+    measure: function (t, font, px) { return once(font + '|' + px + '|' + t, function () { var f = VED.FONTS[font] || VED.FONTS.Barlow; cv.font = f.w + ' ' + px + 'px ' + f.css; return cv.measureText(t).width; }); },
     /* cap height as a fraction of the font size (measured, .72 fallback) */
-    cap: function (font) { var f = VED.FONTS[font] || VED.FONTS.Barlow; cv.font = f.w + ' 100px ' + f.css; var m = cv.measureText('H'); return m.actualBoundingBoxAscent ? m.actualBoundingBoxAscent / 100 : .72; },
+    cap: function (font) { return once('cap|' + font, function () { var f = VED.FONTS[font] || VED.FONTS.Barlow; cv.font = f.w + ' 100px ' + f.css; var m = cv.measureText('H'); return m.actualBoundingBoxAscent ? m.actualBoundingBoxAscent / 100 : .72; }); },
     /* real length in cm of a run of text at a given cap height */
     runCm: function (t, font, capCm) { return D.measure(t || ' ', font, 100) / (D.cap(font) * 100) * capCm; },
     frame: function (light) {
@@ -106,12 +132,28 @@
       if (D.grounds[light ? 1 : 0]) return D.grounds[light ? 1 : 0];   /* the same picture for every redraw: made once */
       var id = light ? 'l' : 'd', a = light ? '#FFFFFF' : '#2E4A7A', b = light ? '#EAEEF4' : '#16233D', c = light ? '#CFD9E7' : '#3A5A90', y = light ? '#2563EB' : '#E8F338';
       var ch = '<path d="M-3 17l10 15l44-30M-63 17l10 15l44-30M57 17l10 15l44-30" fill="none" stroke-width="2.4" stroke="';
-      var tile = function (n, col) { return '<pattern id="' + n + id + '" width="60" height="44" patternUnits="userSpaceOnUse" patternTransform="translate(0 6)">' + ch + col + '"/></pattern>'; };
-      return D.grounds[light ? 1 : 0] = '<defs><linearGradient id="vedb' + id + '" x1="0" y1="0" x2="1" y2="1">' + D.fade(a, b, 0, .9) + '</linearGradient>' +
+      var tile = function (n, col) { return '<pattern id="' + n + id + '" width="60" height="44" patternUnits="userSpaceOnUse" patternTransform="translate(4.5 6)">' + ch + col + '"/></pattern>'; };
+      return D.grounds[light ? 1 : 0] = '<defs><linearGradient id="vedb' + id + '" gradientUnits="userSpaceOnUse" gradientTransform="scale(600 400)" x1="0" y1="0" x2="1" y2="1">' + D.fade(a, b, 0, .9) + '</linearGradient>' +
         tile('vedc', c) + tile('vedk', y) +
         '<radialGradient id="vedf' + id + '" cx=".46" cy=".46" r=".78">' + D.fade('#000000', '#ffffff', .24, 1) + '</radialGradient><mask id="vedm' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedf' + id + ')"/></mask>' +
         '<linearGradient id="vedy' + id + '" x1="1" y1="1" x2=".8" y2=".62">' + D.fade('#ffffff', '#000000', 0, 1) + '</linearGradient><mask id="vedn' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedy' + id + ')"/></mask></defs>' +
         '<rect width="600" height="400" fill="url(#vedb' + id + ')"/><rect width="600" height="400" fill="url(#vedc' + id + ')" mask="url(#vedm' + id + ')"/><rect width="600" height="400" fill="url(#vedk' + id + ')" mask="url(#vedn' + id + ')"/>';
+    },
+    /* no chevron runs through a letter: each one that touches a word is left out whole */
+    CHEV: (function () { var P = [], i; for (i = 0; i <= 5; i++) P.push([-3 + 2 * i, 17 + 3 * i]); for (i = 1; i <= 15; i++) P.push([7 + 44 * i / 15, 32 - 2 * i]); return P; })(),
+    room: function (svg) {
+      D.grounds.forEach(function (g, n) {
+        if (!g || svg.indexOf(g) < 0) return;
+        var gone = {}, p = '';
+        D.said.forEach(function (b) {
+          for (var j = Math.floor((b[1] - 46) / 44); j <= Math.floor(b[3] / 44); j++) for (var i = Math.floor((b[0] - 60) / 60); i <= Math.floor((b[2] + 10) / 60); i++) {
+            if (gone[i + ' ' + j] || !D.CHEV.some(function (q) { var x = 60 * i + 4.5 + q[0], y = 44 * j + 6 + q[1]; return x > b[0] - 7 && x < b[2] + 7 && y > b[1] - 6 && y < b[3] + 6; })) continue;
+            gone[i + ' ' + j] = 1; p += 'M' + (60 * i - .5) + ' ' + (44 * j + 6) + 'h59v35h-59z';
+          }
+        });
+        if (p) svg = svg.replace(g, function () { return g + '<path d="' + p + '" fill="url(#vedb' + (n ? 'l' : 'd') + ')"/>'; });
+      });
+      return svg;
     },
     /* A lit room seen through glass. Frost only reads as frost when there is something
        behind it to blur, so the frosted products draw this sharp, then again blurred and
@@ -136,12 +178,28 @@
     /* stage flips light when the vinyl is too dark to see */
     isLight: function (hex) { return D.lum(hex) < 85; },
     ink: function (light) { return light ? '#16233D' : '#E8F338'; },
-    dimH: function (x1, x2, y, label, light) { var c = D.ink(light); return '<path d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + x1 + ' ' + (y - 5) + 'v10M' + x2 + ' ' + (y - 5) + 'v10" stroke="' + c + '" stroke-width="1.2" fill="none"/><text x="' + (x1 + x2) / 2 + '" y="' + (y + 17) + '" text-anchor="middle" fill="' + c + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="13">' + esc(label) + '</text>'; },
-    dimV: function (x, y1, y2, label, light) { var c = D.ink(light); return '<path d="M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - 5) + ' ' + y1 + 'h10M' + (x - 5) + ' ' + y2 + 'h10" stroke="' + c + '" stroke-width="1.2" fill="none"/><text transform="translate(' + (x + 15) + ' ' + (y1 + y2) / 2 + ') rotate(90)" text-anchor="middle" fill="' + c + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="13">' + esc(label) + '</text>'; },
+    /* a size line and its size, both kept inside the picture */
+    dimH: function (x1, x2, y, label, light) { var c = D.ink(light), t = 4 + 13 * D.big; y = Math.min(y, 396 - t); return '<path d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + x1 + ' ' + (y - 5) + 'v10M' + x2 + ' ' + (y - 5) + 'v10" stroke="' + c + '" stroke-width="' + 1.2 * D.big + '" fill="none"/>' + D.word((x1 + x2) / 2, y + t, label, 13, c); },
+    dimV: function (x, y1, y2, label, light) {
+      var c = D.ink(light), t = 19 - 4 * D.big, px = Math.round(130 * D.big) / 10, m = (y1 + y2) / 2, w = D.wide(String(label), px) / 2; x = Math.min(x, 598 - t - px * .74);
+      D.said.push([x + t, m - w, x + t + px * .74, m + w]);
+      return '<path d="M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - 5) + ' ' + y1 + 'h10M' + (x - 5) + ' ' + y2 + 'h10" stroke="' + c + '" stroke-width="' + 1.2 * D.big + '" fill="none"/><text transform="translate(' + (x + t) + ' ' + m + ') rotate(90)" text-anchor="middle" fill="' + c + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="' + px + '">' + esc(label) + '</text>';
+    },
+    /* how high one row of letters is, beside it. besideX: the line's place, right of the letters with room left for the widest size */
+    besideX: function (x, most, rows) { return Math.min(x, most, 590 - Math.max.apply(null, rows.map(function (r) { return D.wide(r[2] + ' CM', 12 * D.big); }).concat(0))); },
+    dimR: function (x, r, label, c, left) { return '<path d="M' + x + ' ' + r[0] + 'V' + r[1] + '" stroke="' + c + '" stroke-width="' + 1.2 * D.big + '" fill="none"/>' + D.word(left ? x - 5 : x + 5, (r[0] + r[1]) / 2 + 4 * D.big, label, 12, c, left ? 'end' : 'start'); },
     text: function (x, y, s, px, fill, font, anchor, extra) { var f = VED.FONTS[font] || VED.FONTS.Barlow; D.lacks(String(s), font).forEach(function (c) { D.odd[c] = font; }); return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" fill="' + fill + '" font-family=\'' + f.css + '\' font-weight="' + f.w + '" font-size="' + px + '" ' + (extra || '') + '>' + esc(s) + '</text>'; },
     /* largest px size at which the text fits maxW, capped at maxPx */
     fit: function (t, font, maxW, maxPx) { var w = D.measure(t || ' ', font, 100); return Math.max(6, Math.min(maxPx, maxW / w * 100)); },
-    note: function (s, y, light) { return '<text x="300" y="' + (y || 388) + '" text-anchor="middle" fill="' + ((VED.STAGE || {}).note || (light ? 'rgba(22,35,61,.72)' : 'rgba(245,247,250,.72)')) + '" font-family="' + ((VED.STAGE || {}).noteFont || 'Barlow Condensed, sans-serif') + '" font-weight="600" letter-spacing="1" font-size="12">' + esc(s) + '</text>'; },
+    /* a line of small print, in the middle or centred on x. One too long for the picture goes in two, the second where it would have stood */
+    note: function (s, y, light, x, px) {
+      px = px || 12; y = Math.max(y || 388, px * D.big * .95); s = String(s);
+      var L = D.big > 1 && !x && D.wide(s, px * D.big) > 580 ? D.halves(s) : [s], fill = (VED.STAGE || {}).note || (light ? 'rgba(22,35,61,.72)' : 'rgba(245,247,250,.72)');
+      return L.map(function (t, i) { return D.word(x || 300, y - (L.length - 1 - i) * px * D.big * 1.25, t, px, fill, '', true); }).join('');
+    },
+    /* the same on a dark strip along the foot of a photo-like picture */
+    foot: function (s, y, half) { y = y || 387; half = Math.min(294, (half || 150) * D.big); return D.plate(300 - half, y - 15 * D.big, 2 * half, 22 * D.big) + D.note(s, y); },
+    strip: function (s) { var a = D.said.length, n = D.note(s, 395), h = D.said.length - a > 1 ? 34 * D.big : 7 + 12 * D.big; return '<rect y="' + (400 - h) + '" width="600" height="' + h + '" fill="#16233D" opacity=".82"/>' + n; },
     /* fit a w x h (real units) rectangle into a box, centred; returns px rect */
     box: function (w, h, bw, bh, cx, cy) { var k = Math.min(bw / w, bh / h); return { x: (cx || 292) - w * k / 2, y: (cy || 188) - h * k / 2, w: w * k, h: h * k, k: k }; },
     /* A thing everyone knows the size of, at the item's own scale (k = px per cm): the biggest of `what` that fits a space
@@ -154,7 +212,7 @@
       if (t === 'card') o += box(0, 0, a, b, r * .08, '#8FA3BF') + box(0, b * .16, a, b * .2, 0, '#2E3B50') + box(a * .08, b * .66, a * .4, b * .09, 0, '#EAF0FB');
       if (t === 'sheet') { o += box(0, 0, a, b, 0, '#EDF1F6'); for (var i = 0; i < 6; i++) o += box(a * .12, b * (.12 + i * .13), a * (i === 5 ? .4 : .76), Math.max(1, b * .025), 0, '#A9B4C4'); }
       if (t === 'plug') o += box(0, 0, a, b, r * .06, '#F4F6F9') + box(a * .36, b * .3, a * .28, b * .4, r * .03, '#D5DBE3') + box(a * .36, b * .3, a * .28, b * .19, r * .03, '#E6EAF0');
-      return o + '</g>' + D.note(T[t][0], base + 14, light).replace('x="300"', 'x="' + mid + '"').replace('font-size="12"', 'font-size="11"');
+      return o + '</g>' + (D.big > 1.2 ? T[t][0].split(' ') : [T[t][0]]).map(function (w, i) { return D.note(w, base + 3 + 11 * D.big * (1 + 1.15 * i), light, mid, 11); }).join('');
     },
     /* the customer's picture fills the shape, or (D.whole, set by the engine while it draws) sits inside it with nothing cut off: its corners must clear a circle's edge */
     whole: '',

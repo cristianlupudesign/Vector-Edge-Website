@@ -262,7 +262,7 @@
     return DRAWN[s.look]({ n: LOOK[s.look].n, a: hex('col'), b: hex('acc'), name: tidy(s.name), line: tidy(s.line), phone: tidy(s.phone), web: short(s.web), big: bigWord(s), logo: api && api.file('logo') }, W, H, edge([W, H]) + 1.2);
   }
   /* words on a dark strip along the foot of a photo-like picture */
-  function tag(t) { var w = D.measure(t, 'Barlow', 13) + 60; return '<rect x="' + (300 - w / 2) + '" y="374" width="' + w + '" height="22" fill="#16233D" opacity=".85"/>' + D.note(t, 389); }
+  function tag(t) { var w = D.measure(t, 'Barlow', 13 * D.big) + 60; return '<rect x="' + (300 - w / 2) + '" y="' + (396 - 22 * D.big) + '" width="' + w + '" height="' + 22 * D.big + '" fill="#16233D" opacity=".85"/>' + D.note(t, 396 - 7 * D.big); }
 
   /* ---------- where it hangs ----------
      A plain fence at the board's own scale, k px to the cm: site mesh for Correx (wires 3.8 cm apart), timber for aluminium (boards 12 cm wide) */

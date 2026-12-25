@@ -200,10 +200,10 @@
   };
   F.listSteps = function (o) {
     var L = o.list, M = modesOf(o), st = [], on = function (m) { return function (s) { return modeOf(o, s) === m; }; }, same = M.indexOf(NONE) > -1 ? NONE : SAME;
-    var n0 = L.n0 || '1', w = /^0\d/.test(n0) ? n0.length : 0, code = (L.rules || [])[0] === 'code', from = L.from || (L.pre || '') + n0, to = L.to || (L.pre || '') + pad((parseInt(n0, 10) || 0) + (parseInt(L.nn, 10) || 10) - 1, w);
+    var n0 = L.n0 || '1', w = /^0\d/.test(n0) ? n0.length : 0, code = /^(code|num)$/.test((L.rules || [])[0]), from = L.from || (L.pre || '') + n0, to = L.to || (L.pre || '') + pad((parseInt(n0, 10) || 0) + (parseInt(L.nn, 10) || 10) - 1, w);
     if (M.length > 1) st.push({ t: 'chips', id: 'nums', free: true, label: L.label || 'Numbers', v: M[0], opts: M, help: L.help || (M.indexOf(RUN) > -1 ? 'Numbered run: every number from one to another, like 1 to 12. From my list: any numbers you like, one per line.' : '') });
     if (M.indexOf(RUN) > -1) st.push(
-      { t: 'text', id: 'from', label: 'From', v: from, max: 14, code: code, when: on(RUN), help: 'The first one, like ' + from + '. Letters before or after the number are kept: E301, 37T, ' + (L.prePh || 'VAN ') + '01.' },
+      { t: 'text', id: 'from', label: 'From', v: from, max: 14, code: code, when: on(RUN), help: 'The first one, like `' + from + '`. Letters before or after the number are kept: `E301`, `37T`, `' + (L.prePh || 'VAN ') + '01`.' },
       { t: 'text', id: 'to', label: 'To', v: to, max: 14, code: code, when: on(RUN), help: 'The last one, with the same letters around the number. Just one? Make it the same as From. Leading zeros in From are kept on every number.' });
     if (M.indexOf(same) > -1) st.push({ t: 'text', id: 'nn', label: 'How many', v: L.nn || '10', max: 4, rule: 'int', lo: 1, hi: L.max || 1000, when: on(same), help: 'Up to ' + (L.max || 1000) + ' online.' });
     if (M.indexOf(LIST) > -1) st.push(
@@ -411,12 +411,13 @@
           if (E.length > 1) {
             var y = top + bh + 22, pair = E.length > 2 ? [E[1], E[E.length - 1]] : [E[1]], sh = 0;
             pair.forEach(function (e, i) { var d = dims(at(s, e), api), sm = Math.min(190 / d[0], 82 / d[1]), sw = d[0] * sm; sh = Math.max(sh, d[1] * sm); out += one(e, pair.length === 1 ? 300 - sw / 2 : i ? 310 : 290 - sw, y, sw, i ? E.length - 1 : 1); });
-            if (E.length > 3) out += D.note('· ' + (E.length - 3) + ' MORE IN BETWEEN ·', y + sh + 16, light);
+            if (E.length > 3) out += D.note('· ' + (E.length - 3) + ' MORE IN BETWEEN ·', y + sh + 5 + 11 * D.big, light);
           }
         }
-        out += D.note(words(n).toUpperCase() + (isCut(s) ? ' · CUT VINYL, NO BACKGROUND' : o.note ? ' · ' + o.note(s, api) : ''), 390, light);
-        /* which background is picked, in the corner where it can't be missed */
-        if (cut) { var tag = isCut(s) ? tags[1] : tags[0], tw = tag.length * 6.7 + 22; out += '<rect x="10" y="10" width="' + tw + '" height="22" rx="11" fill="' + (isCut(s) ? '#E8F338' : 'rgba(14,24,38,.72)') + '"/><text x="' + (10 + tw / 2) + '" y="25" text-anchor="middle" fill="' + (isCut(s) ? '#0E1826' : '#EAF0FB') + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="11">' + tag + '</text>'; }
+        var tag = !cut ? '' : isCut(s) ? tags[1] : tags[0], phone = D.big > 1.2;
+        out += D.note(words(n).toUpperCase() + (isCut(s) ? ' · CUT VINYL, NO BACKGROUND' : o.note ? ' · ' + o.note(s, api) : phone && tag ? ' · ' + tag : ''), 390, light);
+        /* which background is picked, in the corner where it can't be missed. A phone's picture has no room for a second line: the one below says it */
+        if (cut && !phone) { var tw = tag.length * 6.7 + 22; out += '<rect x="10" y="10" width="' + tw + '" height="22" rx="11" fill="' + (isCut(s) ? '#E8F338' : 'rgba(14,24,38,.72)') + '"/><text x="' + (10 + tw / 2) + '" y="25" text-anchor="middle" fill="' + (isCut(s) ? '#0E1826' : '#EAF0FB') + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="11">' + tag + '</text>'; }
         return out;
       }
     };
@@ -561,7 +562,7 @@
     cut: { col: 'Black', rate: .01, min: 3, noText: 'Just the words and numbers, cut from one colour of vinyl — no QR code' },
     mid: [
       { t: 'chips', id: 'qr', label: 'QR code', v: 'No QR', opts: ['No QR', 'Add a QR code'], when: function (s) { return !F.isCut(s); }, help: 'Optional. Printed stickers only.' },
-      { t: 'text', id: 'url', label: 'QR link', v: '', max: 200, ph: 'https://brightbuild.co.uk/feedback', rule: 'url', when: driveQR, help: function (s) { return s.nums === NONE && isNotice(s) ? 'Every code opens this link.' : 'Each code adds its own fleet number to the link (…?id=VAN 12), so you know which vehicle it was. With No numbers every code opens the same link.'; } }
+      { t: 'text', id: 'url', label: 'QR link', v: '', max: 200, ph: 'https://brightbuild.co.uk/feedback', rule: 'url', when: driveQR, help: function (s) { return s.nums === NONE && isNotice(s) ? 'Every code opens this link.' : 'Each code adds its own fleet number to the link (…`?id=VAN 12`), so you know which vehicle it was. With No numbers every code opens the same link.'; } }
     ],
     list: Object.assign({}, FLEET, { modes: [RUN, LIST, NONE], label: 'Fleet numbers', help: function (s) { return isNotice(s) ? 'No numbers: every sticker is the same. With numbers, each vehicle’s own one stands small under the words.' : 'No numbers: every sticker is the same, without the “Quote 101” line.'; } }),
     sizes: { 'Standard': [300, 150] }, widths: { min: 15, max: 58, cm: true }, sayInk: true,
@@ -600,7 +601,7 @@
     facts: 'A QR tag in every cab that opens your daily walkaround or defect form · each code can carry that vehicle’s fleet number, or leave the numbers off',
     tile: 'Daily check QR codes, one per vehicle',
     top: [
-      { t: 'text', id: 'url', label: 'Your check form link', v: '', max: 200, ph: 'https://forms.office.com/…', req: true, reqName: 'the link to your check form', rule: 'url', help: 'Each code adds its own fleet number to the link (…?id=VAN 12), so every check is logged against the right vehicle. With No numbers every tag opens the same link.' },
+      { t: 'text', id: 'url', label: 'Your check form link', v: '', max: 200, ph: 'https://forms.office.com/…', req: true, reqName: 'the link to your check form', rule: 'url', help: 'Each code adds its own fleet number to the link (…`?id=VAN 12`), so every check is logged against the right vehicle. With No numbers every tag opens the same link.' },
       { t: 'text', id: 'cta', label: 'Heading', v: 'DAILY WALKAROUND CHECK', max: 28 },
       { t: 'text', id: 'biz', label: 'Company name', opt: true, v: '', max: 30, ph: 'Bright Build Ltd' }
     ],

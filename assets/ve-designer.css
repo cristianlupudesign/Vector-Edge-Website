@@ -64,6 +64,7 @@
 @media (max-width: 749px) {
   .ved-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ved-jump a { justify-content: center; padding: 0 1rem; font-size: 1.5rem; }
+  .ved-jump a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ved-group { margin-top: 4rem; }
 }
 @media (max-width: 359px) { .ved-jump, .ved-hub { grid-template-columns: minmax(0, 1fr); } }

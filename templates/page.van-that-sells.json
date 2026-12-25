@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -69,7 +78,7 @@
           "type": "band",
           "settings": {
             "name": "LUTON / BOX",
-            "examples": "The biggest billboard you'll ever own.",
+            "examples": "The biggest billboard you’ll ever own.",
             "price": "£1,895"
           }
         },
@@ -120,7 +129,7 @@
         "faq-1": {
           "type": "faq",
           "settings": {
-            "question": "My van's leased.",
+            "question": "My van’s leased.",
             "answer": "<p>No problem — the vinyl is fully removable and we design around your return conditions.</p>"
           }
         },
@@ -135,7 +144,7 @@
           "type": "faq",
           "settings": {
             "question": "Do I lose the van?",
-            "answer": "<p>No. That's the point of mobile fitting. It's often done while you're on the tools.</p>"
+            "answer": "<p>No. That’s the point of mobile fitting. It’s often done while you’re on the tools.</p>"
           }
         },
         "faq-4": {
@@ -148,8 +157,8 @@
         "faq-5": {
           "type": "faq",
           "settings": {
-            "question": "I don't have a logo.",
-            "answer": "<p>We'll set your name in proper signwriting as part of the design. Full logo design available if you want to go further.</p>"
+            "question": "I don’t have a logo.",
+            "answer": "<p>We’ll set your name in proper signwriting as part of the design. Full logo design available if you want to go further.</p>"
           }
         },
         "faq-6": {
@@ -163,7 +172,7 @@
           "type": "faq",
           "settings": {
             "question": "How does payment work?",
-            "answer": "<p>Deposit to book your print slot, balance on the day it's fitted. Card or bank transfer.</p>"
+            "answer": "<p>Deposit to book your print slot, balance on the day it’s fitted. Card or bank transfer.</p>"
           }
         },
         "faq-8": {

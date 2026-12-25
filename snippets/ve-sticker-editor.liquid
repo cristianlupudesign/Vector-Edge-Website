@@ -26,9 +26,9 @@
 
   WHITE BASE LAYER
   ----------------
-  buildSilhouette() tints the artwork's alpha to white at draw size, then grows
-  it by 3 mm by stamping that tint around a ring of offsets. draw() lays this
-  under the artwork, so the white runs to the trim line all round.
+  distances() works out, once per picture, how far every dot is from the
+  artwork. draw() paints everything up to 3 mm white and lays it under the
+  artwork, so the white runs to the trim line all round.
 
   PRICES ARE PLACEHOLDERS: pricePerCm2, lamMultipliers, airMult, minOrder.
 
@@ -156,7 +156,8 @@
         <label class="se-overlay" for="se-file" id="se-overlay-start">
           {%- assign se_eg = all_products['custom-printed-stickers'].featured_image -%}
           {%- if se_eg.width == 1600 and se_eg.height == 1000 -%}
-            <img class="se-eg" src="{{ se_eg | image_url: width: 1200, height: 800, crop: 'region', crop_left: 160, crop_top: 20, crop_width: 1280, crop_height: 853 }}" alt="Example: {{ se_eg.alt | default: 'printed stickers' | escape }}" width="1200" height="800">
+            {%- capture clean -%}{%- render 've-clean', image: se_eg -%}{%- endcapture -%}
+            <img class="se-eg" src="{% if clean != blank %}{{ clean }}&width=1200&height=800&crop=region&crop_left=160&crop_top=20&crop_width=1280&crop_height=853{% else %}{{ se_eg | image_url: width: 1200, height: 800, crop: 'region', crop_left: 160, crop_top: 20, crop_width: 1280, crop_height: 853 }}{% endif %}" alt="Example: {{ se_eg.alt | default: 'printed stickers' | escape }}" width="1200" height="800">
             <span class="se-eg-tag"><b>Example.</b> Upload yours to see it here</span>
           {%- else -%}
             <span class="big">Upload artwork</span>
@@ -171,7 +172,6 @@
       <div class="se-legend">
         <span class="se-legend-item"><span class="se-swatch is-white"></span> White border, 3&nbsp;mm</span>
         <span class="se-legend-item"><span class="se-swatch" style="background:#EC008C;border-color:#EC008C"></span> Trim line, where we cut</span>
-        <span class="se-legend-item"><span class="se-swatch is-rule"></span> Size</span>
       </div>
     </section>
 
@@ -272,7 +272,7 @@
         </div>
       </div>
       <button type="button" class="se-cart" id="se-cart">
-        <span>Add to cart</span>
+        <span>Add to Cart</span>
       </button>
       </div>
 
@@ -349,6 +349,7 @@
   document.querySelectorAll('#se-air .se-preset').forEach(b => b.classList.toggle('is-active', (b.dataset.air === 'Yes') === state.air));
 
   const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const neat = n => fmt(n).replace(/\.00$/, '');   /* on the page £203, on the order £203.00 */
   const showFlash = (msg, kind) => {
     VEFiles.tell(flash, msg);
     flash.className = 'se-flash is-' + (kind || 'error');
@@ -458,8 +459,8 @@
   function refreshPricing() {
     VEFiles.keep('sticker', Object.fromEntries(KEEP.map(k => [k, state[k]])));
     const q = quote(), extra = (k, v) => VEFiles.extra(state, k, v, () => quote().total);
-    unitOut.textContent = fmt(q.each);
-    totOut.textContent  = fmt(q.total);
+    unitOut.textContent = neat(q.each);
+    totOut.textContent  = neat(q.total);
     unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
     document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
@@ -470,7 +471,7 @@
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const from = CONFIG.tiers[el.dataset.idx].min, at = VEPiece.quote(rawTotal, from);
       el.classList.toggle('is-active', Number(el.dataset.idx) === idx);
-      el.innerHTML = '<b>' + from + ' for ' + fmt(at.total) + '</b>' + (from > 1 ? '<span>' + fmt(at.each) + ' each</span>' : '');
+      el.innerHTML = '<b>' + from + ' for ' + neat(at.total) + '</b>' + (from > 1 ? '<span>' + neat(at.each) + ' each</span>' : '');
     });
   }
 
@@ -491,6 +492,13 @@
       img.onerror = () => rej(new Error('Image decode failed'));
       img.src = src;
     });
+  }
+  /* an SVG has no size of its own in some browsers, so it is drawn once, large enough for a sharp preview */
+  function drawnBig(img) {
+    const nw = img.naturalWidth || 1000, nh = img.naturalHeight || 1000, k = 2000 / Math.max(nw, nh), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(nw * k)); c.height = Math.max(1, Math.round(nh * k));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
   }
   // Returns true if the image has any meaningfully transparent pixels.
   // SVGs, PNGs/WebPs with alpha → true. JPGs and opaque PNGs → false.
@@ -571,16 +579,6 @@
       (!cut ? '' : state.keepBg ? again('Take the background away') : again('Keep the background'));
     const tag = fileName.querySelector('.tag'); if (tag) tag.textContent = state.busy || state.keepBg ? 'Cut follows the image edge' : 'Contour cut';
   }
-  /* Thin magenta line on the outer edge of the cut shape: dilate by ~1.5 px,
-     knock the shape itself back out, tint what is left. */
-  function trimLine(sil) {
-    const c = document.createElement('canvas'); c.width = sil.canvas.width; c.height = sil.canvas.height;
-    const x = c.getContext('2d');
-    for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) x.drawImage(sil.canvas, Math.cos(a) * 1.6, Math.sin(a) * 1.6);
-    x.globalCompositeOperation = 'destination-out'; x.drawImage(sil.canvas, 0, 0);
-    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#EC008C'; x.fillRect(0, 0, c.width, c.height);
-    return c;
-  }
   // Crop a transparent image to the bounding box of its visible pixels.
   // Returns { canvas, w, h } or null if image has no visible pixels.
   function cropToAlphaBBox(img) {
@@ -613,64 +611,141 @@
     return { canvas: out, w, h };
   }
 
-  // ---------- Silhouette helpers (die-cut rendering) ----------
-  function buildSilhouette(srcImg, drawW, drawH, dilatePx, color) {
-    const margin = Math.ceil(dilatePx) + 4;
-    const W = Math.ceil(drawW) + margin * 2;
-    const H = Math.ceil(drawH) + margin * 2;
-
-    // 1) tinted silhouette of source at target size
-    const sil = document.createElement('canvas');
-    sil.width = W; sil.height = H;
-    const sx = sil.getContext('2d');
-    sx.drawImage(srcImg, margin, margin, drawW, drawH);
-    sx.globalCompositeOperation = 'source-in';
-    sx.fillStyle = color;
-    sx.fillRect(0, 0, W, H);
-
-    if (dilatePx <= 0.5) return { canvas: sil, margin };
-
-    // 2) dilate by drawing the silhouette around a ring of offsets
-    const out = document.createElement('canvas');
-    out.width = W; out.height = H;
-    const ox = out.getContext('2d');
-    const steps = Math.max(24, Math.ceil(dilatePx * 3));
-    for (let i = 0; i < steps; i++) {
-      const a = (i / steps) * Math.PI * 2;
-      ox.drawImage(sil, Math.cos(a) * dilatePx, Math.sin(a) * dilatePx);
-    }
-    // fill any pinholes by also stamping at center
-    ox.drawImage(sil, 0, 0);
-    // recolor uniformly (in case alpha stacking made it look uneven)
-    ox.globalCompositeOperation = 'source-in';
-    ox.fillStyle = color;
-    ox.fillRect(0, 0, W, H);
-
-    return { canvas: out, margin };
-  }
-
-  // alpha bounds of an image (in image-pixel coords)
-  function alphaBounds(img) {
-    const c = document.createElement('canvas');
-    c.width = img.width; c.height = img.height;
-    const cx = c.getContext('2d');
-    cx.drawImage(img, 0, 0);
-    const data = cx.getImageData(0, 0, img.width, img.height).data;
-    let minX = img.width, minY = img.height, maxX = 0, maxY = 0;
-    let found = false;
-    for (let y = 0; y < img.height; y++) {
-      for (let x = 0; x < img.width; x++) {
-        if (data[(y * img.width + x) * 4 + 3] > 16) {
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-          found = true;
-        }
+  // ---------- The cut shape (die-cut rendering) ----------
+  /* How far every dot round the artwork is from the artwork, worked out once per picture. A new size then only has to look up where the
+     3 mm ends, so the preview keeps up with the slider. F.near = dots along the picture's long side, F.n = the distances in eighths. */
+  const maps = new WeakMap(), sheet = () => document.createElement('canvas'), plate = sheet(), soft = sheet(), board = sheet();
+  function distances(img, long, border) {   /* both as drawn, in canvas dots */
+    let F = maps.get(img); const near = Math.round(Math.min(900, long, Math.sqrt(4.5e5 * Math.max(img.width / img.height, img.height / img.width))));
+    if (F && F.near > near * .85 && F.pad > border * F.near / long + 6) return F;
+    const copy = F ? F.copy : small(img), k = near / Math.max(img.width, img.height), pad = Math.ceil(near * Math.max(border / long, 1.2 * CONFIG.borderMm / Math.max(CONFIG.minMm, CONFIG.minLongestMm)) + 8);
+    const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k)), W = w + pad * 2, H = h + pad * 2, N = W * H;
+    const c = sheet(); c.width = W; c.height = H;
+    const cx = c.getContext('2d', { willReadFrequently: true }); cx.imageSmoothingQuality = 'high'; cx.drawImage(copy, pad, pad, w, h);
+    const px = cx.getImageData(0, 0, W, H).data, a = new Uint8Array(N), X = new Float32Array(N).fill(1e6), Y = new Float32Array(N).fill(1e6), n = new Uint16Array(N), far = pad * 8;
+    let i, x, y;
+    for (i = 0; i < N; i++) a[i] = px[i * 4 + 3];
+    /* X, Y = the nearest point of the outline each dot knows of. The outline runs between a dot that is mostly artwork and one that is
+       mostly not; how much of the edge dot is covered says where, so round corners stay round */
+    const nearer = (i, x, y, fx, fy) => { const p = x - X[i], q = y - Y[i], r = x - fx, s = y - fy; if (r * r + s * s < p * p + q * q) { X[i] = fx; Y[i] = fy; } };
+    const cross = (i, j, x, y, dx, dy) => { const A = a[i], B = a[j]; if (A > 127 === B > 127) return; const t = (127.5 - A) / (B - A), fx = x + dx * t, fy = y + dy * t; nearer(i, x, y, fx, fy); nearer(j, x + dx, y + dy, fx, fy); };
+    for (y = 0, i = 0; y < H; y++) for (x = 0; x < W; x++, i++) { if (x < W - 1) cross(i, i + 1, x, y, 1, 0); if (y < H - 1) cross(i, i + W, x, y, 0, 1); }
+    const spread = () => {
+      for (y = 0; y < H; y++) {
+        for (x = 0, i = y * W; x < W; x++, i++) { if (x) nearer(i, x, y, X[i - 1], Y[i - 1]); if (y) { nearer(i, x, y, X[i - W], Y[i - W]); if (x) nearer(i, x, y, X[i - W - 1], Y[i - W - 1]); if (x < W - 1) nearer(i, x, y, X[i - W + 1], Y[i - W + 1]); } }
+        for (x = W - 2, i = y * W + x; x >= 0; x--, i--) nearer(i, x, y, X[i + 1], Y[i + 1]);
       }
+      for (y = H - 2; y >= 0; y--) {
+        for (x = W - 1, i = y * W + x; x >= 0; x--, i--) { if (x < W - 1) { nearer(i, x, y, X[i + 1], Y[i + 1]); nearer(i, x, y, X[i + W + 1], Y[i + W + 1]); } nearer(i, x, y, X[i + W], Y[i + W]); if (x) nearer(i, x, y, X[i + W - 1], Y[i + W - 1]); }
+        for (x = 1, i = y * W + 1; x < W; x++, i++) nearer(i, x, y, X[i - 1], Y[i - 1]);
+      }
+    };
+    spread();
+    /* a glow or a soft shadow in the artwork is printed too: the cut goes round it */
+    let faint = 0;
+    for (y = 0, i = 0; y < H; y++) for (x = 0; x < W; x++, i++) if (a[i] > 20 && a[i] < 128 && Math.hypot(x - X[i], y - Y[i]) > 3) { X[i] = x; Y[i] = y; faint++; }
+    if (faint) spread();
+    for (y = 0, i = 0; y < H; y++) for (x = 0; x < W; x++, i++) n[i] = a[i] > 127 ? 0 : Math.min(far, Math.hypot(x - X[i], y - Y[i]) * 8);
+    F = { n, far, near, W, H, pad, dots: new ImageData(W, H), copy };
+    maps.set(img, F);
+    return F;
+  }
+  /* a phone photo is far bigger than the preview: every redraw starts from a copy that fits it */
+  function small(img) {
+    const k = 1500 / Math.max(img.width, img.height); if (k >= 1 && img.getContext) return img;
+    const c = sheet(), x = c.getContext('2d'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+    x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+  /* The finish over the whole sticker: (1) the vinyl base look, (2) the lamination on top. It is all smooth shading, so it is painted at an
+     eighth of the size, and kept until the finish changes: F.shine lies over the white border, F.shown is the artwork with it on */
+  function finished(F) {
+    const key = state.baseKey + '-' + state.lamKey; if (F.key === key) return; F.key = key;
+    const c = sheet(), oc = c.getContext('2d'), at = F.pad - F.near * .035, bw = F.W - at * 2, bh = F.H - at * 2, w = F.copy.width, h = F.copy.height, on = (d, dw, dh) => { const x = d.getContext('2d'); d.width = dw; d.height = dh; return x; };
+    c.width = Math.ceil(F.W / 8); c.height = Math.ceil(F.H / 8);
+    const kx = c.width / F.W, ky = c.height / F.H;
+    oc.scale(kx, ky); oc.translate(at, at);
+
+    // ===== Layer 1: vinyl base =====
+    if (state.baseKey === 'holographic') {
+      const g = oc.createLinearGradient(0, 0, bw, bh);
+      g.addColorStop(0.00, 'rgba(255, 70, 200, 0.42)');
+      g.addColorStop(0.18, 'rgba(255, 150, 60, 0.36)');
+      g.addColorStop(0.36, 'rgba(255, 230, 70, 0.34)');
+      g.addColorStop(0.54, 'rgba(80, 220, 160, 0.36)');
+      g.addColorStop(0.72, 'rgba(70, 170, 255, 0.40)');
+      g.addColorStop(0.90, 'rgba(180, 90, 255, 0.42)');
+      g.addColorStop(1.00, 'rgba(255, 70, 200, 0.42)');
+      oc.fillStyle = g;
+      oc.fillRect(-at, -at, F.W, F.H);
+    } else if (state.baseKey === 'reflective') {
+      oc.fillStyle = 'rgba(220, 230, 245, 0.18)';
+      oc.fillRect(-at, -at, F.W, F.H);
+      const g = oc.createLinearGradient(0, 0, bw, bh);
+      g.addColorStop(0.00, 'rgba(255,255,255,0.40)');
+      g.addColorStop(0.25, 'rgba(255,255,255,0.10)');
+      g.addColorStop(0.50, 'rgba(180,200,225,0.18)');
+      g.addColorStop(0.75, 'rgba(255,255,255,0.10)');
+      g.addColorStop(1.00, 'rgba(255,255,255,0.35)');
+      oc.fillStyle = g;
+      oc.fillRect(-at, -at, F.W, F.H);
+    } else if (state.baseKey === 'chrome') {
+      const g = oc.createLinearGradient(0, 0, 0, bh);
+      g.addColorStop(0.00, 'rgba(255,255,255,0.55)');
+      g.addColorStop(0.30, 'rgba(180,195,215,0.35)');
+      g.addColorStop(0.50, 'rgba(60,75,95,0.45)');
+      g.addColorStop(0.70, 'rgba(180,195,215,0.35)');
+      g.addColorStop(1.00, 'rgba(255,255,255,0.55)');
+      oc.fillStyle = g;
+      oc.fillRect(-at, -at, F.W, F.H);
     }
-    if (!found) return { x: 0, y: 0, w: img.width, h: img.height };
-    return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+    // standard base contributes no overlay — print artwork stands alone.
+
+    // ===== Layer 2: lamination =====
+    if (state.lamKey === 'glossy') {
+      // soft diagonal gloss + sheen streak
+      const g = oc.createLinearGradient(0, 0, bw, bh);
+      g.addColorStop(0,    'rgba(255,255,255,0.30)');
+      g.addColorStop(0.25, 'rgba(255,255,255,0.10)');
+      g.addColorStop(0.55, 'rgba(255,255,255,0)');
+      g.addColorStop(0.85, 'rgba(0,0,0,0.04)');
+      g.addColorStop(1,    'rgba(0,0,0,0.10)');
+      oc.fillStyle = g;
+      oc.fillRect(-at, -at, F.W, F.H);
+
+      const streak = oc.createLinearGradient(0, 0, bw * 0.6, bh * 0.6);
+      streak.addColorStop(0.42, 'rgba(255,255,255,0)');
+      streak.addColorStop(0.50, 'rgba(255,255,255,0.22)');
+      streak.addColorStop(0.58, 'rgba(255,255,255,0)');
+      oc.fillStyle = streak;
+      oc.fillRect(-at, -at, F.W, F.H);
+    } else if (state.lamKey === 'matte') {
+      // warm haze + radial vignette to soften the substrate
+      oc.fillStyle = 'rgba(244,242,238,0.22)';
+      oc.fillRect(-at, -at, F.W, F.H);
+      const g = oc.createRadialGradient(
+        bw/2, bh/2, bw * 0.1,
+        bw/2, bh/2, bw * 0.6
+      );
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(0,0,0,0.10)');
+      oc.fillStyle = g;
+      oc.fillRect(-at, -at, F.W, F.H);
+    }
+    // 'none' lamination contributes no extra overlay.
+    F.shine = sheet(); on(F.shine, F.W, F.H).drawImage(c, 0, 0, F.W, F.H);
+    F.shown = sheet(); const x = on(F.shown, w, h);
+    x.drawImage(F.copy, 0, 0);
+    x.globalCompositeOperation = 'source-atop'; x.drawImage(c, F.pad * kx, F.pad * ky, (F.W - F.pad * 2) * kx, (F.H - F.pad * 2) * ky, 0, 0, w, h);
+  }
+  /* one layer on the plate: tone(d) = its colour d dots away from the artwork, as 0xAABBGGRR. m = how far out there is anything to see */
+  function layer(F, m, tone) {
+    const lut = new Uint32Array(F.far + 1), to = new Uint32Array(F.dots.data.buffer), n = F.n, o = F.pad - m, w = F.W - o * 2, h = F.H - o * 2;
+    for (let i = 0; i < F.far; i++) lut[i] = tone(i / 8);
+    for (let y = o; y < o + h; y++) for (let i = y * F.W + o, end = i + w; i < end; i++) to[i] = lut[n[i]];
+    if (plate.width !== F.W || plate.height !== F.H) { plate.width = F.W; plate.height = F.H; }
+    plate.getContext('2d').putImageData(F.dots, 0, 0, o, o, w, h);
+    return (c, x, y, k) => c.drawImage(plate, o, o, w, h, x - m * k, y - m * k, w * k, h * k);   /* x, y = the artwork's corner */
   }
 
   // ---------- Canvas: dimension callout ----------
@@ -704,7 +779,7 @@
 
     // Reserve canvas margin for dimension labels and bleed ring
     const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
-    const padL = 16 * u, padT = 26 * u;
+    const padL = 16 * u, padT = 32 * u;
     const availW = W - padL - 58 * u;
     const availH = H - padT - 42 * u;
 
@@ -756,130 +831,40 @@
     const imgX = padL + (availW - imgW) / 2;
     const imgY = padT + (availH - imgH) / 2;
 
-    // The cut shape: the artwork's outline grown by the white border
-    const cutSil = buildSilhouette(state.image, imgW, imgH, borderPx, '#FFFFFF');
+    /* The cut shape, everything up to 3 mm from the artwork, on a board of its own with one dot per dot of the distances. The picture goes on top.
+       k = canvas dots per board dot, m = room for the shape and its lines, M = and for the shadow */
+    const long = Math.max(imgW, imgH), F = distances(state.image, long, borderPx), k = long / F.near, reach = borderPx / k;
+    const line = 1.6 / k, rim = state.lamKey === 'none' ? 0 : 4 / k, m = Math.min(F.pad, Math.ceil(reach + line + 1.5)), M = m + Math.ceil(50 / k);
+    const tint = (a, rgb) => (Math.round(Math.max(0, Math.min(1, a)) * 255) << 24 | rgb) >>> 0;
+    const bc = board.getContext('2d'), sc = soft.getContext('2d'), off = F.pad - m, bw = F.W - F.pad * 2 + M * 2, bh = F.H - F.pad * 2 + M * 2, tiny = k / 6;
+    finished(F);
+    board.width = bw; board.height = bh;
+    const white = layer(F, m, d => tint(reach + .5 - d, 0xFFFFFF));
+    white(bc, M, M, 1);
+    bc.globalCompositeOperation = 'source-atop';
+    bc.drawImage(F.shine, off, off, bw - (M - m) * 2, bh - (M - m) * 2, M - m, M - m, bw - (M - m) * 2, bh - (M - m) * 2);
+    bc.globalCompositeOperation = 'destination-over';
 
-    // Soft drop shadow (from cut silhouette, drawn first)
-    ctx.save();
-    ctx.shadowColor = 'rgba(11,19,34,0.45)';
-    ctx.shadowBlur = 28;
-    ctx.shadowOffsetY = 10;
-    ctx.drawImage(cutSil.canvas, imgX - cutSil.margin, imgY - cutSil.margin);
-    ctx.restore();
+    // Its soft shadow is made at a sixth of the size: nothing in it is sharp
+    soft.width = Math.ceil(bw * tiny); soft.height = Math.ceil(bh * tiny);
+    sc.shadowColor = 'rgba(11,19,34,0.45)'; sc.shadowBlur = 28 / 6; sc.shadowOffsetX = soft.width * 2; sc.shadowOffsetY = 10 / 6;
+    white(sc, M * tiny - soft.width * 2, M * tiny, tiny);
+    bc.drawImage(soft, 0, 0, soft.width / tiny, soft.height / tiny);
+    bc.globalCompositeOperation = 'source-over';
 
-    // White cut border
-    ctx.drawImage(cutSil.canvas, imgX - cutSil.margin, imgY - cutSil.margin);
+    // A thin highlight just inside the cut edge when it is laminated, and the trim line where the blade runs, 3 mm outside the artwork
+    layer(F, m, d => d > reach - .5 ? tint(Math.min(d - reach + .5, reach + line + .5 - d), 0x8C00EC) : rim && d > Math.max(0, reach - rim) ? tint(.55, 0xFFFFFF) : 0)(bc, M, M, 1);
+    ctx.drawImage(board, imgX - M * k, imgY - M * k, bw * k, bh * k);
 
     // Image on top
-    ctx.drawImage(state.image, imgX, imgY, imgW, imgH);
-
-    // Finish overlay — clipped to the cut silhouette via a temp canvas.
-    // Built in two layers: (1) the vinyl base look, (2) the lamination on top.
-    const overlay = document.createElement('canvas');
-    overlay.width = cutSil.canvas.width;
-    overlay.height = cutSil.canvas.height;
-    const oc = overlay.getContext('2d');
-
-    // ===== Layer 1: vinyl base =====
-    if (state.baseKey === 'holographic') {
-      const g = oc.createLinearGradient(0, 0, overlay.width, overlay.height);
-      g.addColorStop(0.00, 'rgba(255, 70, 200, 0.42)');
-      g.addColorStop(0.18, 'rgba(255, 150, 60, 0.36)');
-      g.addColorStop(0.36, 'rgba(255, 230, 70, 0.34)');
-      g.addColorStop(0.54, 'rgba(80, 220, 160, 0.36)');
-      g.addColorStop(0.72, 'rgba(70, 170, 255, 0.40)');
-      g.addColorStop(0.90, 'rgba(180, 90, 255, 0.42)');
-      g.addColorStop(1.00, 'rgba(255, 70, 200, 0.42)');
-      oc.fillStyle = g;
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-    } else if (state.baseKey === 'reflective') {
-      oc.fillStyle = 'rgba(220, 230, 245, 0.18)';
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-      const g = oc.createLinearGradient(0, 0, overlay.width, overlay.height);
-      g.addColorStop(0.00, 'rgba(255,255,255,0.40)');
-      g.addColorStop(0.25, 'rgba(255,255,255,0.10)');
-      g.addColorStop(0.50, 'rgba(180,200,225,0.18)');
-      g.addColorStop(0.75, 'rgba(255,255,255,0.10)');
-      g.addColorStop(1.00, 'rgba(255,255,255,0.35)');
-      oc.fillStyle = g;
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-    } else if (state.baseKey === 'chrome') {
-      const g = oc.createLinearGradient(0, 0, 0, overlay.height);
-      g.addColorStop(0.00, 'rgba(255,255,255,0.55)');
-      g.addColorStop(0.30, 'rgba(180,195,215,0.35)');
-      g.addColorStop(0.50, 'rgba(60,75,95,0.45)');
-      g.addColorStop(0.70, 'rgba(180,195,215,0.35)');
-      g.addColorStop(1.00, 'rgba(255,255,255,0.55)');
-      oc.fillStyle = g;
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-    }
-    // standard base contributes no overlay — print artwork stands alone.
-
-    // ===== Layer 2: lamination =====
-    if (state.lamKey === 'glossy') {
-      // soft diagonal gloss + sheen streak
-      const g = oc.createLinearGradient(0, 0, overlay.width, overlay.height);
-      g.addColorStop(0,    'rgba(255,255,255,0.30)');
-      g.addColorStop(0.25, 'rgba(255,255,255,0.10)');
-      g.addColorStop(0.55, 'rgba(255,255,255,0)');
-      g.addColorStop(0.85, 'rgba(0,0,0,0.04)');
-      g.addColorStop(1,    'rgba(0,0,0,0.10)');
-      oc.fillStyle = g;
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-
-      const streak = oc.createLinearGradient(0, 0, overlay.width * 0.6, overlay.height * 0.6);
-      streak.addColorStop(0.42, 'rgba(255,255,255,0)');
-      streak.addColorStop(0.50, 'rgba(255,255,255,0.22)');
-      streak.addColorStop(0.58, 'rgba(255,255,255,0)');
-      oc.fillStyle = streak;
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-    } else if (state.lamKey === 'matte') {
-      // warm haze + radial vignette to soften the substrate
-      oc.fillStyle = 'rgba(244,242,238,0.22)';
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-      const g = oc.createRadialGradient(
-        overlay.width/2, overlay.height/2, overlay.width * 0.1,
-        overlay.width/2, overlay.height/2, overlay.width * 0.6
-      );
-      g.addColorStop(0, 'rgba(0,0,0,0)');
-      g.addColorStop(1, 'rgba(0,0,0,0.10)');
-      oc.fillStyle = g;
-      oc.fillRect(0, 0, overlay.width, overlay.height);
-    }
-    // 'none' lamination contributes no extra overlay.
-
-    // mask to cut silhouette
-    oc.globalCompositeOperation = 'destination-in';
-    oc.drawImage(cutSil.canvas, 0, 0);
-    ctx.drawImage(overlay, imgX - cutSil.margin, imgY - cutSil.margin);
-
-    // Laminated inner sheen frame (thin highlight just inside cut edge) — only when laminated
-    if (state.lamKey !== 'none') {
-      // build a thin ring by subtracting an inner silhouette from cut silhouette
-      const innerDilate = Math.max(0, borderPx - 4);
-      const innerSil = buildSilhouette(state.image, imgW, imgH, innerDilate, '#000');
-      const ring = document.createElement('canvas');
-      ring.width = cutSil.canvas.width; ring.height = cutSil.canvas.height;
-      const rc = ring.getContext('2d');
-      rc.drawImage(cutSil.canvas, 0, 0);
-      rc.globalCompositeOperation = 'destination-out';
-      // align inner silhouette inside cut silhouette
-      const off = cutSil.margin - innerSil.margin;
-      rc.drawImage(innerSil.canvas, off, off);
-      rc.globalCompositeOperation = 'source-in';
-      rc.fillStyle = 'rgba(255,255,255,0.55)';
-      rc.fillRect(0, 0, ring.width, ring.height);
-      ctx.drawImage(ring, imgX - cutSil.margin, imgY - cutSil.margin);
-    }
-
-    // Trim line: where the blade runs, 3 mm outside the artwork
-    ctx.drawImage(trimLine(cutSil), imgX - cutSil.margin, imgY - cutSil.margin);
+    ctx.drawImage(F.shown, imgX, imgY, imgW, imgH);
+    const edge = Math.ceil(borderPx);
 
     // Dimension callouts based on outer cut bounding box
-    const outerL = imgX - cutSil.margin + 4;
-    const outerR = imgX + imgW + cutSil.margin - 4;
-    const outerT = imgY - cutSil.margin + 4;
-    const outerB = imgY + imgH + cutSil.margin - 4;
+    const outerL = imgX - edge;
+    const outerR = imgX + imgW + edge;
+    const outerT = imgY - edge;
+    const outerB = imgY + imgH + edge;
 
     // Width (below)
     dimLine(ctx, outerL, outerB + 24 * u, outerR, outerB + 24 * u, toCm(state.width) + ' cm');
@@ -887,21 +872,11 @@
     dimLine(ctx, outerR + 28 * u, outerT, outerR + 28 * u, outerB, toCm(state.height) + ' cm');
 
     // Finish badge top-right — base · lamination
-    ctx.save();
     const baseDef = CONFIG.bases.find(b => b.key === state.baseKey);
     const lamDef  = CONFIG.laminations.find(l => l.key === state.lamKey);
     const badge = (baseDef ? baseDef.head : '')
                 + (lamDef && lamDef.key !== 'none' ? ' · ' + lamDef.head : '');
-    ctx.font = '700 ' + Math.round(14 * u) + 'px "VE Zero", "Archivo Narrow", sans-serif';
-    const mm = ctx.measureText(badge);
-    const bx = Math.max(7 * u, outerR - mm.width - 7 * u);
-    const by = Math.max(4, outerT - 26 * u);
-    ctx.fillStyle = '#E8F338';
-    ctx.fillRect(bx - 7 * u, by, mm.width + 14 * u, 21 * u);
-    ctx.fillStyle = '#16233D';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(badge, bx, by + 11 * u);
-    ctx.restore();
+    VEFiles.badge(ctx, badge, outerR, Math.max(4, outerT - 29 * u), u, true);
   }
 
   // ---------- File handling ----------
@@ -940,7 +915,7 @@
     try {
       showWork('Reading your picture', file.name, 30);
       const dataUrl = await readAsDataURL(file);
-      const origImg = await loadImage(dataUrl);
+      const read = await loadImage(dataUrl), origImg = /svg/.test(file.type) || /\.svg$/i.test(file.name) ? drawnBig(read) : read;
 
       const hasAlpha = hasTransparency(origImg);
 
@@ -1131,8 +1106,10 @@
   });
 
   // ---------- Cart ----------
+  const missing = () => !state.file ? 'Still to do: upload your artwork.' : state.blank ? 'Fix this first: your artwork is white, so these would arrive blank. Upload a darker version, or one with its background colour.' : '';
+  VEFiles.ready(missing);
   cartBtn.addEventListener('click', async () => {
-    if (!state.file || state.blank) { showFlash(state.file ? 'Fix this first: your artwork is white, so these would arrive blank. Upload a darker version, or one with its background colour.' : 'Still to do: upload your artwork.', 'error'); $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
+    if (missing()) { showFlash(missing(), 'error'); $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
     const q = quote();
     const notes = $('#se-notes').value.trim();
     const baseDef = CONFIG.bases.find(b => b.key === state.baseKey);
@@ -1174,7 +1151,7 @@
         const err = await r.json().catch(() => ({}));
         throw new Error(err.description || 'Cart error');
       }
-      VEFiles.added({ what: q.qty + (q.qty > 1 ? ' stickers, ' : ' sticker, ') + toCm(state.width) + ' × ' + toCm(state.height) + ' cm, ' + fmt(q.total), more: 'Add another design', again: nextDesign });
+      VEFiles.added({ what: q.qty + (q.qty > 1 ? ' stickers, ' : ' sticker, ') + toCm(state.width) + ' × ' + toCm(state.height) + ' cm, ' + neat(q.total), more: 'Add Another Design', again: nextDesign });
     } catch (e) {
       showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }

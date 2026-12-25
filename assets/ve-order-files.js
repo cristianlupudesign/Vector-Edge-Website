@@ -118,7 +118,7 @@
     p.className = 'se-note ve-hello'; p.setAttribute('role', 'status');
     p.textContent = swap ? 'This is the design from your cart. Change what you need, then save it.' : 'Starting from your last design. Change what’s different and add it.';
     box.insertBefore(p, box.firstChild);
-    if (swap && b && b.firstElementChild) b.firstElementChild.textContent = 'Save the change';
+    if (swap && b && b.firstElementChild) b.firstElementChild.textContent = 'Save the Change';
     if (mine.file) VEPics.held(ask.get('design')).then(function (f) { if (Object.keys(f).length) take(f.file || f); else p.insertAdjacentHTML('beforeend', ' <b>Still to do:</b> add your file again.'); });
   }
   /* the design is in: on to the cart, once its file is safely kept. A changed design's old line goes first, and Back must not
@@ -136,7 +136,7 @@
     state[k] = v; d = total() - now; state[k] = was;
     return worth(d);
   }
-  function worth(d) { return Math.abs(d) < .005 ? 'Same price' : (d > 0 ? '+£' : '−£') + Math.abs(d).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function worth(d) { return Math.abs(d) < .005 ? 'Same price' : (d > 0 ? '+£' : '−£') + Math.abs(d).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\.00$/, ''); }
   /* artwork on a plain background, with that background taken off from the edges inwards. The inside of an "O" stays, because it does
      not touch the edge; all = that goes too. null when the edge is not one colour (a photo), or is see-through already.
      { art, bg, white: the background is white, inside: share of the picture that is that colour but shut in, up: how much it was scaled down } */
@@ -245,16 +245,45 @@
     c.width = Math.max(1, Math.round(r * k)); c.height = Math.max(1, Math.round(b * k)); x.drawImage(img, -l * k, -t * k, w * k, h * k);   /* all of it, moved: asked for a piece of an SVG with no size of its own, a browser gives the wrong piece */
     return c;
   }
+  /* the pay bar speaks for itself: what is missing, what went wrong and "added to your cart" are its first line, right above the button that was pressed */
+  var payBar = document.querySelector('.ve-paybar, .ve-rpe-cart'), payBtn = payBar && payBar.querySelector('.se-cart, .ve-rpe-addbtn'), missing = null;
+  if (payBar && document.querySelector('.se-flash')) payBar.insertBefore(document.querySelector('.se-flash'), payBar.firstChild);
+  /* the button is an outline until nothing is missing, as in the shared designers. fn gives what is still missing, or nothing. It can always be pressed: then the editor says it */
+  function ready(fn, btn) {
+    missing = fn; payBtn = btn || payBtn; check();
+    ['input', 'change', 'click', 'drop'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(check, 0); }); });
+  }
+  function check() { if (missing && payBtn) payBtn.setAttribute('aria-disabled', !!missing()); }
+  /* the box the keyboard jumps to stops clear of the pay bar, however tall its message makes it, and on a phone clear of the picture held at the top. The stylesheet has a fixed distance until this has run */
+  function clearOf() {
+    var bar = document.querySelector('.ved-pricebar, .ve-paybar, .ve-rpe-cart'), pic = document.querySelector('.ved-stagecol, .se-canvas-area, .ve-rpe-previewcol'), page = document.documentElement.style, eye;
+    if (!bar || !window.ResizeObserver) return;
+    eye = new ResizeObserver(function () {
+      page.scrollPaddingBottom = bar.offsetHeight + 20 + 'px';
+      page.scrollPaddingTop = pic && pic.offsetWidth > .9 * window.innerWidth ? pic.offsetHeight + 12 + 'px' : '';
+    });
+    eye.observe(bar); if (pic) eye.observe(pic);
+    /* a browser only shows the first line of a notes box, and nothing of the frame round a hidden file button: show all of it */
+    document.addEventListener('focusin', function (e) {
+      var t = e.target, box = t.type === 'file' ? t.closest('label') || t.parentNode : t.tagName === 'TEXTAREA' && t;
+      if (box && t.matches(':focus-visible')) box.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  if (document.readyState === 'complete') clearOf(); else window.addEventListener('load', clearOf);
   /* a line is in the cart: go there, or stay and make another. o = { what, more, again } */
   function added(o) {
     if (swap) return toCart();
-    var d = document.getElementById('ve-added') || document.body.appendChild(document.createElement('div'));
+    var d = document.getElementById('ve-added') || document.createElement('div'), all = ['input', 'change', 'click'];
     d.id = 've-added'; d.className = 've-added'; d.tabIndex = -1; d.setAttribute('role', 'status');
     document.querySelectorAll('.se-flash').forEach(function (f) { f.className = 'se-flash'; });
-    d.innerHTML = '<p><b>Added to your cart</b><span></span></p><a class="ve-added-go" href="/cart">Go to cart</a><button type="button"></button>';
-    d.querySelector('span').textContent = o.what;
+    d.innerHTML = '<p><b>Added to your cart</b><span></span></p><a class="ved-btn ve-added-go" href="/cart">View Cart</a><button type="button" class="ved-btn ghost"></button>';
+    d.querySelector('span').textContent = o.what.replace(/\.00$/, '');
     d.querySelector('button').textContent = o.more;
     d.querySelector('button').onclick = function () { d.remove(); left = {}; leave('file'); o.again(); var next = document.querySelector('.se-root input[type=file], .se-root input'); if (next) next.focus({ preventScroll: true }); };
+    /* it takes the place of the price and the button; whoever goes on changing the design gets them back */
+    (payBar || document.body).insertBefore(d, payBar && payBar.firstChild);
+    function gone(e) { if (d.contains(e.target)) return; all.forEach(function (ev) { document.removeEventListener(ev, gone, true); }); d.remove(); }
+    setTimeout(function () { all.forEach(function (ev) { document.addEventListener(ev, gone, true); }); }, 0);
     d.focus({ preventScroll: true });
     d.onkeydown = function (e) { if (e.key !== 'Escape') return; d.remove(); var b = document.querySelector('.se-cart, .ve-rpe-addbtn'); if (b) b.focus({ preventScroll: true }); };
     readCart();
@@ -277,7 +306,7 @@
   /* UK delivery. Keep these two the same as Settings > Shipping and delivery in Shopify. */
   var POST = 5.99, POST_FREE = 50, inCart = 0, shown = 0;
   function post(total) {
-    shown = total;
+    shown = total; check();
     /* the pay bar says it too, as in the shared designers: a total on its own looks like all there is to pay */
     var bar = document.querySelector('.ve-paybar .se-summary, .ve-rpe-price');
     if (bar) bar.dataset.post = !total ? '' : total >= POST_FREE ? 'Free UK delivery' : total + inCart >= POST_FREE ? 'Free UK delivery with your cart' : inCart ? 'One £' + POST + ' delivery for your whole cart' : '£' + (total + POST).toFixed(2) + ' with UK delivery';
@@ -306,5 +335,13 @@
     under.insertAdjacentHTML('afterend', '<p class="se-post se-ask">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener">ask on WhatsApp</a>.</p>');
     under.nextElementSibling.lastElementChild.addEventListener('click', function () { this.href = whatsapp([document.querySelector('.se-headline, .ve-rpe-title').textContent.trim() + ', ' + document.querySelector('#se-total, #smt-total, #rp-total').textContent.trim()]); });
   }
-  window.VEFiles = { whatsapp: whatsapp, post: post, until: until, sorry: sorry, tell: tell, form: form, shot: shot, toQuote: toQuote, lines: lines, snug: snug, keep: keep, start: start, hold: hold, reopen: reopen, swapping: function () { return !!swap; }, toCart: toCart, extra: extra, worth: worth, cutout: cutout, insides: insides, added: added };
+  /* a small yellow label on a drawing. x is its left end, or its right end when right is set; u = canvas dots per screen dot */
+  function badge(c, words, x, y, u, right) {
+    var r = 12 * u, w;
+    c.save(); c.font = '700 ' + Math.round(14 * u) + 'px "VE Zero", "Archivo Narrow", sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    w = c.measureText(words).width + 2 * r; if (right) x = Math.max(4 * u, x - w);
+    c.fillStyle = '#E8F338'; c.beginPath(); c.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); c.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
+    c.fillStyle = '#16233D'; c.fillText(words, x + r, y + r + u); c.restore();
+  }
+  window.VEFiles = { badge: badge, whatsapp: whatsapp, post: post, until: until, ready: ready, sorry: sorry, tell: tell, form: form, shot: shot, toQuote: toQuote, lines: lines, snug: snug, keep: keep, start: start, hold: hold, reopen: reopen, swapping: function () { return !!swap; }, toCart: toCart, extra: extra, worth: worth, cutout: cutout, insides: insides, added: added };
 })();

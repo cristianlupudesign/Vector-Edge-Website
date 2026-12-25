@@ -1,0 +1,80 @@
+{%- comment -%}
+  VECTOR EDGE - ONE PHOTO PER DESIGNER
+  Prints the address of the photo for a designer, cut 4:3 above the photo's caption strip. Prints nothing when there is
+  no right photo yet: the tile then keeps its drawing (assets/ve-hub-<key>.jpg).
+  Used by the designers' page (ve-hub-pics) and by every other tile (ve-designer-tile), so a product looks the same
+  wherever it is shown. Change a picture here and it changes everywhere.
+    {%- render 've-photo', key: 'id-labels', width: 580 -%}
+  item = the product whose first photo is used, file = a picture in Content > Files, box = left,top,width in the 1600 pixel wide photo
+  A house photo comes from the theme's copy without the dark strip: ve-clean.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign item = ''
+  assign file = ''
+  assign box = '231,20,1137'
+  case key
+    when 'id-labels'
+      assign item = 'custom-asset-id-labels'
+    when 'hard-hat-stickers'
+      assign item = 'custom-hard-hat-stickers'
+    when 'sticker'
+      assign item = 'custom-printed-stickers'
+    when 'two-sided-stickers'
+      assign item = 'custom-double-sided-window-stickers'
+    when 'nfc-tags'
+      assign item = 'nfc-tags'
+    when 'floor-graphics'
+      assign item = 'custom-floor-graphics-stickers'
+      assign box = '231,32,1137'
+    when 'window-posters'
+      assign item = 'custom-window-posters'
+    when 'one-way-vision'
+      assign item = 'custom-one-way-vision-window-film'
+    when 'cut-vinyl'
+      assign item = 'website-url-decals'
+    when 'opening-hours'
+      assign file = 've-photo-shop-window.jpg'
+      assign box = '1085,205,440'
+    when 'shop-lettering'
+      assign file = 've-photo-shop-window.jpg'
+      assign box = '215,150,760'
+    when 'workwear'
+      assign file = 've-photo-workwear.jpg'
+    when 'small-signage'
+      assign file = 've-photo-signs.jpg'
+      assign box = '520,20,900'
+    when 'svc-van'
+      assign file = 've-voltorb-rear.jpg'
+    when 'svc-shop'
+      assign file = 've-photo-shop-window.jpg'
+      assign box = '228,0,1173'
+    when 'svc-office'
+      assign file = 've-photo-office-glass.jpg'
+  endcase
+  assign pic = nil
+  if item != ''
+    assign pic = all_products[item].featured_image
+  elsif file != ''
+    assign pic = images[file]
+  endif
+-%}
+{%- capture clean -%}{%- if pic and item != '' -%}{%- render 've-clean', image: pic -%}{%- endif -%}{%- endcapture -%}
+{%- if pic and pic.width == 1600 and pic.height >= 880 and pic.height <= 1000 -%}
+  {%- liquid
+    assign n = box | split: ','
+    assign l = n[0] | plus: 0
+    assign t = n[1] | plus: 0
+    assign w = n[2] | plus: 0
+    assign h = w | times: 0.75 | round
+    assign tall = width | times: 0.75 | round
+  -%}
+  {%- if clean != blank -%}
+    {{- clean }}&width={{ width }}&height={{ tall }}&crop=region&crop_left={{ l }}&crop_top={{ t }}&crop_width={{ w }}&crop_height={{ h -}}
+  {%- else -%}
+    {{- pic | image_url: width: width, height: tall, crop: 'region', crop_left: l, crop_top: t, crop_width: w, crop_height: h -}}
+  {%- endif -%}
+{%- elsif pic and file != '' -%}
+  {%- comment -%} a photo of a real job: no caption strip to cut off {%- endcomment -%}
+  {%- assign tall = width | times: 0.75 | round -%}
+  {{- pic | image_url: width: width, height: tall, crop: 'center' -}}
+{%- endif -%}

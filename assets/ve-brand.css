@@ -46,6 +46,7 @@
   --ve-radius-input: 0;
   --ve-radius-pill: 999px;
   --ve-cut: 16px;
+  --ve-two: calc((200% - var(--ve-gap)) / 3);   /* two of three columns and the gap between them */
   --ve-cut-shape: polygon(0 0, calc(100% - var(--ve-cut)) 0, 100% var(--ve-cut), 100% 100%, 0 100%);
 
   --ve-gutter: 2rem;       /* screen edge to content, on every page and every screen */
@@ -188,6 +189,11 @@ p, li, dd { text-wrap: pretty; }
   .button { padding-left: 1.6rem; padding-right: 1.6rem; }
 }
 
+/* phones: a button on its own line is as wide as the column */
+@media screen and (max-width: 749px) {
+  :is(.ve-stk__all, .ve-c__wa, .ve-q__wa, .ve-faq__cta .button, .ve-pg__foot .button, .cart__warnings > .button) { width: 100%; }
+}
+
 /* The order proof page: the proof app's two buttons in the shop's own style. Only how they look: when they show is up to the app */
 :where(#pf_action_buttons_row) { display: flex; flex-wrap: wrap; }
 #pf_action_buttons_row { margin-left: 0; padding-left: 0; }
@@ -249,9 +255,15 @@ p, li, dd { text-wrap: pretty; }
   font: 400 1.6rem/1.5 var(--font-body-family);
 }
 
-/* Links: underline offset on hover, utilitarian */
+/* Links. In a sentence: bold and underlined, in the section's own colour. On their own: .ve-link, small capitals with an arrow. */
 a:hover {
   text-underline-offset: 3px;
+}
+main :is(.rte, .ve-fold > div, .ve-est__foot, .ve-note, .ve-vt__note, .ve-area__more, .ve-area__also, .verg__small, .product__tax, .product__text) a:not(.button, .ve-link, [style*="display:"]) {
+  color: var(--ve-accent);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-underline-offset: .3rem;
 }
 
 /* Nav: a touch more weight for the trade feel */
@@ -272,6 +284,7 @@ a:hover {
   font-size: 1em;
   font-variant-numeric: tabular-nums slashed-zero;
 }
+main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: var(--ve-code-family); }
 
 /* ------------------------------------------------------------
    Quote marks hang outside the text, so the words line up
@@ -414,6 +427,10 @@ a:hover {
   color: var(--ve-accent);
 }
 .ve-go { white-space: nowrap; }
+.ve-link { display: inline-block; padding: .8rem 0; text-decoration: none; }
+.ve-link::after { content: '\00a0\2192'; }
+.rte .ve-link { color: var(--ve-accent); }
+.ve-link:hover { text-decoration: underline; text-underline-offset: .4rem; }
 @media (max-width: 359px) {
   :is(.ve-svc-card__link, .ve-stk-card__link, .ve-dt__go, .ve-link) { font-size: 1.35rem; }
   .ve-go { display: none; }
@@ -452,14 +469,13 @@ a:hover {
 .ve-fold > div { max-width: 80ch; padding: 0 0 2rem; font-size: 1.6rem; line-height: 1.6; color: var(--ve-muted); }
 .ve-fold > div > * { margin: 0 0 1rem; }
 .ve-fold > div > :last-child { margin-bottom: 0; }
-.ve-fold > div a:not(.button) { color: rgb(var(--color-foreground)); text-underline-offset: .3rem; }
 @media (prefers-reduced-motion: reduce) { .ve-fold > summary::after { transition: none; } }
 
 /* A plain list of rows: words left, price right */
 .ve-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ve-line); }
 .ve-rows > * { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--ve-line); font-size: 1.7rem; line-height: 1.4; }
 .ve-rows b { flex: none; font-weight: 700; text-align: right; white-space: nowrap; }
-@media (max-width: 374px) { .ve-rows b { flex: 0 1 auto; white-space: normal; } }
+@media (max-width: 374px) { .ve-rows b { max-width: 52%; white-space: normal; } }   /* a short price stays on one line, a long one takes two */
 
 /* small print under a section */
 :is(.ve-stk__note, .ve-est__foot, .ve-ti__foot, .ve-note) {
@@ -596,13 +612,13 @@ a:hover {
    as one column runs off the bottom of the screen and cannot scroll.
    Any dropdown with 10+ items flows into three columns instead.
    ------------------------------------------------------------ */
-.header__submenu.list-menu--disclosure:has(> li:nth-child(10)) {
+.header__submenu.list-menu--disclosure.is-long {
   column-count: 3;
   column-gap: 0;
   width: 66rem;
   max-width: 92vw;
 }
-.header__submenu.list-menu--disclosure:has(> li:nth-child(10)) > li {
+.header__submenu.list-menu--disclosure.is-long > li {
   break-inside: avoid;
 }
 
@@ -636,6 +652,7 @@ a:hover {
 .ve-pagecopy div[style*="background:#E8F338" i] { clip-path: var(--ve-cut-shape); }
 .ve-pagecopy [style*="background:#E8F338" i] :is(h2, h3) { color: inherit; }   /* a heading in a yellow box: dark, like the text beside it */
 .rte [style*="background:#E8F338" i] :is(h2, h3), .rte [style*="background:#e3fc02" i] :is(h2, h3) { color: var(--ve-ink); }
+@media screen and (min-width: 750px) { .page-width--narrow:has(.ve-fq) > * { max-width: 98rem; } }
 .ve-pagecopy a[style*="display:block"] { transition: border-color 150ms ease; }
 .ve-pagecopy a[style*="display:block"]:hover { border-color: var(--ve-yellow) !important; }
 
@@ -652,18 +669,20 @@ a:hover {
 .product-card-wrapper:hover .card--card,
 .article-card-wrapper:hover .card--card { border-color: var(--ve-accent); transform: translateY(-3px); }
 .product-card-wrapper .card__heading,
-.article-card-wrapper .card__heading { font: 700 1.9rem/1.2 var(--font-heading-family); letter-spacing: 0; text-transform: uppercase; }
+.article-card-wrapper .card__heading { font: 700 2.1rem/1.2 var(--font-heading-family); letter-spacing: 0; text-transform: uppercase; }
 .product-card-wrapper .card__heading a { text-decoration: none; }
-.card__information { padding: 1.2rem 1.4rem; }
+:is(.product-card-wrapper, .article-card-wrapper) .card--card > .card__content { padding: 0; }
+:is(.product-card-wrapper, .article-card-wrapper) .card .card__information { padding: 2.4rem var(--ve-pad); }
 @media (prefers-reduced-motion: reduce) { :is(.product-card-wrapper, .article-card-wrapper) .card--card, :is(.product-card-wrapper, .article-card-wrapper):hover .card--card { transform: none; transition: none; } }
 @media screen and (max-width: 749px) {
   .product-card-wrapper .card__heading { font-size: 1.7rem; }
-  .product-card-wrapper .card__information { padding: .6rem .4rem .8rem; }
+  .product-card-wrapper .card .card__information { padding: 1.4rem 1.4rem 1.6rem; }
 }
 
 /* ------------------------------------------------------------
    Footer: one link style in every column
    ------------------------------------------------------------ */
+.footer.footer { border-top: 1px solid var(--ve-line); }
 .footer-block__heading { font-size: 2rem; font-weight: 700; font-style: normal; letter-spacing: 0; line-height: 1.2; }
 .copyright__content { font-size: 1.4rem; font-weight: 500; letter-spacing: 0; }
 .footer-block__details-content .list-menu__item--link,

@@ -153,7 +153,7 @@
         {{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
         <div class="page-width" style="margin-bottom:4.8rem">
           <div class="ve-dts__head"><h2 class="ve-headline">{{ ve_title }}</h2></div>
-          <ul class="ve-dts ve-dts--3" role="list">
+          <ul class="ve-dts{% if search.results_count == 0 %} ve-dts--3{% endif %}" role="list">
             {%- assign ve_keys = ve_match | split: ',' -%}
             {%- for k in ve_keys -%}<li>{%- render 've-designer-tile', key: k -%}</li>{%- endfor -%}
           </ul>

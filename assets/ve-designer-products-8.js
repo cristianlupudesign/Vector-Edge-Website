@@ -106,16 +106,16 @@
       var dm = get('Door magnet'), rp = get('Roof panel'), rm = get('Rear magnet'), k = .9;   /* px per cm on the car */
       if (dm) { var dw = dm[1] * k * 1.1, dh = dm[2] * k * 1.1; o += face(dm, 300 - dw / 2, 172 - dh / 2, dw, dh); }
       if (rp) { var rw = Math.min(110, rp[1] * 1.6), rh = rw * rp[2] / rp[1]; o += '<path d="M' + (318 - rw / 2) + ' 96h' + rw + 'l-6 ' + -8 + 'h' + (-rw + 12) + 'z" fill="#B8C0CB"/>' + face(rp, 318 - rw / 2, 88 - rh, rw, rh, true); }
-      if (rm) o += '<path d="M118 196V158Q120 150 132 150" fill="none" stroke="#E8F338" stroke-width="2" stroke-dasharray="4 3"/>' + D.text(130, 140, 'REAR', 10, '#E8F338', 'Mono');
+      if (rm) o += '<path d="M118 196V158Q120 150 132 150" fill="none" stroke="#E8F338" stroke-width="2" stroke-dasharray="4 3"/>' + D.text(130, 140, 'REAR', 10 * D.big, '#E8F338', 'Mono');
       /* every piece flat, to one scale: no taller than leaves room for the words under it, and no piece gets less width than its own
          caption, so no two captions touch */
-      var says = function (p) { return p[3] + ' × ' + p[0].toUpperCase() + ' ' + p[1] + '×' + p[2]; }, sum = function (f) { return P.reduce(function (t, p) { return t + f(p); }, (P.length - 1) * 20); };
-      var sc = Math.min(3.4, (520 - (P.length - 1) * 20) / Math.max(1, P.reduce(function (t, p) { return t + p[1]; }, 0)), 112 / Math.max.apply(null, P.map(function (p) { return p[2]; }).concat(1)));
-      var room = function (p) { return Math.max(p[1] * sc, D.measure(says(p), 'Barlow', 10) + says(p).length); }, left;
+      var says = function (p) { return p[3] + ' × ' + p[0].toUpperCase() + (D.big > 1.2 ? '' : ' ' + p[1] + '×' + p[2]); }, sum = function (f) { return P.reduce(function (t, p) { return t + f(p); }, (P.length - 1) * 20); };
+      var sc = Math.min(3.4, (520 - (P.length - 1) * 20) / Math.max(1, P.reduce(function (t, p) { return t + p[1]; }, 0)), (136 - 24 * D.big) / Math.max.apply(null, P.map(function (p) { return p[2]; }).concat(1)));
+      var room = function (p) { return Math.max(p[1] * sc, D.wide(says(p), D.px(10))); }, left;
       while (sum(room) > 520.5 && sc > .2) sc *= .97;
       left = 300 - sum(room) / 2;
-      P.forEach(function (p) { var w = p[1] * sc, h = p[2] * sc, y = 246, x = left + (room(p) - w) / 2; o += face(p, x, y, w, h, p[0] === 'Roof panel') + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="rgba(234,240,251,.35)"/>' + '<text x="' + (x + w / 2) + '" y="' + (y + h + 15) + '" text-anchor="middle" fill="#E8F338" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="10">' + VED.esc(says(p)) + '</text>'; left += room(p) + 20; });
-      if (!P.length) o += D.text(300, 300, 'PICK THE SIGNS YOU NEED', 16, 'rgba(234,240,251,.5)', 'Barlow');
+      P.forEach(function (p) { var w = p[1] * sc, h = p[2] * sc, y = 246, x = left + (room(p) - w) / 2; o += face(p, x, y, w, h, p[0] === 'Roof panel') + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="rgba(234,240,251,.35)"/>' + D.word(x + w / 2, y + h + 5 + 10 * D.big, says(p), 10, '#E8F338'); left += room(p) + 20; });
+      if (!P.length) o += D.text(300, 300, 'PICK THE SIGNS YOU NEED', 16 * D.big, 'rgba(234,240,251,.5)', 'Barlow');
       return o + D.note('CAR IS A SCHEMATIC · PANELS BELOW ARE TO SCALE', 392);
     }
   });
@@ -159,8 +159,8 @@
   var LIST_SAMPLE = ['Number,Name,Car,Background colour,Text colour', '1,Dave Smith,MG B GT,Navy,White', '2,Sue Brown,Jaguar E-Type,Navy,White', '7,Raj Patel,Triumph Spitfire,Signal Red,White', '12,"O\'Neill, Pat",Austin Healey 3000,Safety Yellow,Black', '101A,Ana Costa,Morris Minor,,'].join('\n') + '\n';
   var listSteps = [
     { t: 'chips', id: 'nums', free: true, label: 'Numbers', v: RUN, opts: [RUN, LIST, UP, NONE], help: 'Numbered run: every number from one to another, like 1 to 50. From my list: your own numbers, with names if you like.' },
-    { t: 'text', id: 'from', label: 'From', v: '1', max: 12, when: function (s) { return s.nums === RUN; }, help: 'The first number, like 1, 001 or E301.' },
-    { t: 'text', id: 'to', label: 'To', v: '50', max: 12, when: function (s) { return s.nums === RUN; }, help: 'The last number, with the same letters around it, like 50, 120 or E504.' },
+    { t: 'text', id: 'from', label: 'From', v: '1', max: 12, code: true, when: function (s) { return s.nums === RUN; }, help: 'The first number, like `1`, `001` or `E301`.' },
+    { t: 'text', id: 'to', label: 'To', v: '50', max: 12, code: true, when: function (s) { return s.nums === RUN; }, help: 'The last number, with the same letters around it, like `50`, `120` or `E504`.' },
     { t: 'text', id: 'nn', label: 'How many', v: '50', max: 4, rule: 'int', lo: 1, hi: 1000, when: function (s) { return s.nums === NONE; }, help: 'Up to 1,000 online.' },
     { t: 'area', id: 'list', label: 'Your list', v: '', ph: '1, Dave Smith, MG B GT\n2, Sue Brown, Jaguar E-Type\n7, Raj Patel, Triumph Spitfire', when: function (s) { return s.nums === LIST; }, help: 'One per line: the number first, then the name and car if you want them printed. Copy it straight from your spreadsheet.' },
     { t: 'upload', id: 'listfile', cap: 'Upload your list', prop: 'List file', accept: '.csv,.txt', types: '.CSV or .TXT · one row each', readText: true, when: function (s) { return s.nums === UP; }, sample: function () { return LIST_SAMPLE; } },
@@ -189,7 +189,7 @@
       var sm = Math.min(190 / w, 80 / h), sw = w * sm, sh = h * sm, y = 24 + bh + 26, pair = E.length > 2 ? [E[1], E[E.length - 1]] : [E[1]];
       /* the big one made small, not drawn again: tiny type has a smallest size, and would run over the edge */
       pair.forEach(function (e, i) { var x = pair.length === 1 ? 300 - sw / 2 : (i ? 310 : 290 - sw); o += '<g transform="translate(' + x + ' ' + y + ') scale(' + sm / big + ')">' + one(e, 0, 0, bw, bh) + '</g>'; });
-      if (E.length > 3) o += D.note('· ' + (E.length - 3) + ' MORE IN BETWEEN ·', y + sh + 16, light);
+      if (E.length > 3) o += D.note('· ' + (E.length - 3) + ' MORE IN BETWEEN ·', y + sh + 5 + 11 * D.big, light);
     }
     return o;
   };

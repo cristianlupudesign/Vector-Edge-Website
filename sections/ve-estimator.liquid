@@ -6,7 +6,7 @@
   #shopify-section-{{ section.id }} .ve-est { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
   .ve-est__intro { margin:0 0 2.8rem; }
   /* the panel stands on the third of the page's three columns */
-  .ve-est__grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:calc(var(--ve-gap) + 1.2rem); align-items:start; }
+  .ve-est__grid { display:grid; grid-template-columns:calc(var(--ve-two) - 1.2rem) minmax(0,1fr); gap:calc(var(--ve-gap) + 1.2rem); align-items:start; }
   .ve-est__tabs { display:flex; flex-wrap:wrap; gap:.8rem; margin:0 0 1.6rem; }
   .ve-est__tab { min-height:4.8rem; padding:.8rem 1.8rem; border:2px solid rgb(var(--color-foreground)); background:transparent; color:rgb(var(--color-foreground)); font:700 1.6rem/1.2 var(--font-body-family); white-space:nowrap; cursor:pointer; border-radius:var(--ve-radius-pill); }
   .ve-est__tab[aria-pressed="true"] { background:rgb(var(--color-foreground)); color:rgb(var(--color-background)); }
@@ -40,7 +40,6 @@
   .ve-est__go { display:flex; align-items:center; justify-content:center; min-height:5.2rem; padding:1rem 2rem; background:var(--ve-yellow); color:var(--ve-ink); font-weight:700; font-size:1.7rem; white-space:nowrap; text-decoration:none; border-radius:var(--ve-radius-pill); transition:transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease); }
   .ve-est__go:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(11,19,34,.5); }
   .ve-est__after { font-size:1.5rem; font-weight:500; line-height:1.5; margin:1.6rem 0 0; color:var(--ve-muted); }
-  .ve-est__foot a { color:inherit; }
   @media (max-width:989px){ .ve-est__grid { grid-template-columns:minmax(0,1fr); gap:2.4rem; } .ve-est__panel { position:static; } }
   @media (max-width:749px){ .ve-est__tabs { display:grid; grid-template-columns:1fr 1fr; gap:.8rem var(--ve-gap); } .ve-est__tab { padding:.8rem 1rem; } .ve-est__tab:last-child:nth-child(odd) { grid-column:1 / -1; } .ve-est__opt { gap:1.1rem; } .ve-est__price { font-size:2rem; } .ve-est__panel { padding:2rem; } }
   @media (max-width:359px){ .ve-est__tab { font-size:1.5rem; padding:.8rem .4rem; } .ve-est__go { font-size:1.6rem; padding:1rem; } }
@@ -90,7 +89,7 @@
     {"type":"text","id":"title","label":"Title","default":"See your price now"},
     {"type":"textarea","id":"intro","label":"Intro"},
     {"type":"text","id":"quote_link","label":"Quote page path","default":"/pages/get-a-quote"},
-    {"type":"text","id":"button_label","label":"Button label","default":"Get my free mockup"},
+    {"type":"text","id":"button_label","label":"Button label","default":"Get a Free Mockup"},
     {"type":"textarea","id":"after","label":"Text under the button"},
     {"type":"richtext","id":"footnote","label":"Footnote"},
     {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":72},

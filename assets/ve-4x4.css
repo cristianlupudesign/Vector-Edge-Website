@@ -121,6 +121,7 @@
 .v4d:not(.v4d--sa) .v4-plate input:focus { outline: none; }   /* the ring goes round the whole plate */
 /* the first six designs, then this button for the rest */
 .v4d:not(.v4d--sa) .v4-all { justify-self: start; align-self: flex-start; width: auto; }
+@media (max-width: 749px) { .v4d:not(.v4d--sa) .v4-all { width: 100%; } }
 .v4d:not(.v4d--sa) .v4-slots { display: grid; gap: 1.8rem; }
 .v4d:not(.v4d--sa) .v4-logo-box { display: grid; gap: 1rem; justify-items: start; }
 .v4d:not(.v4d--sa) .v4-logo-box > * { margin: 0; }

@@ -78,25 +78,25 @@ Phone number|Phone number|tel|yes|07…|Add the phone number you want on the veh
 Website|Website (optional)|web|no|www…|||120
 Service line|What you do (optional)|text|no|e.g. Extensions · Loft conversions · Roofing|||120
 {{ vehicle_line }}
-Vinyl colour|Lettering colour|As in the picture;Match my logo;{{ vinyl }}|yes||Pick a lettering colour. If you can't decide, choose "Not sure, advise me".
+Vinyl colour|Lettering colour|As in the picture;Match my logo;{{ vinyl }}|yes||Pick a lettering colour. If you can’t decide, choose “Not sure, advise me”.
 Notes|Anything else we should know? (optional)|area|no|e.g. phone number large on the back doors|||500
 {%- when 'contact' -%}
 Phone number|The number to cut|tel|yes|07…|Add the phone number you want cut.||40
-Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can't decide, choose "Not sure, advise me".
-Apply to|Where will it go?|Both sides;Both sides and the back;The back;One side;Somewhere else (say where below)|yes||Tell us where it's going, so we size it to fit.
-Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we'll size it to your panel.|20
+Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can’t decide, choose “Not sure, advise me”.
+Apply to|Where will it go?|Both sides;Both sides and the back;The back;One side;Somewhere else (say where below)|yes||Tell us where it’s going, so we size it to fit.
+Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we’ll size it to your panel.|20
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
 {%- when 'webdecal' -%}
 Website|The web address to cut|web|yes|www…|Add the web address you want cut.||120
-Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can't decide, choose "Not sure, advise me".
-Apply to|Where will it go?|The back;Both sides;Both sides and the back;One side;Somewhere else (say where below)|yes||Tell us where it's going, so we size it to fit.
-Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we'll size it to your panel.|20
+Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can’t decide, choose “Not sure, advise me”.
+Apply to|Where will it go?|The back;Both sides;Both sides and the back;One side;Somewhere else (say where below)|yes||Tell us where it’s going, so we size it to fit.
+Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we’ll size it to your panel.|20
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
 {%- when 'printed' -%}
-Going on|What is it going on?|text|yes|e.g. driver's door of a white Ford Transit 2020|Tell us what it's going on, so we size it to fit.|A vehicle, a machine, a toolbox. Say which part.|120
-Width|How wide should it be?|text|yes|e.g. 60 cm|Add a width in cm, or put "advise me".|Not sure? Put "advise me" and we'll show a size on your proof.|40
+Going on|What is it going on?|text|yes|e.g. driver’s door of a white Ford Transit 2020|Tell us what it’s going on, so we size it to fit.|A vehicle, a machine, a toolbox. Say which part.|120
+Width|How wide should it be?|text|yes|e.g. 60 cm|Add a width in cm, or put “advise me”.|Not sure? Put “advise me” and we’ll show a size on your proof.|40
 Notes|Anything else we should know? (optional)|area|no|e.g. two copies, one for each door|||500
 {%- when 'magnet' -%}
 Business name|Business name|text|logo|e.g. Bright Build Cleaning|Add your business name, or upload your logo.||80
@@ -104,16 +104,16 @@ Phone number|Phone number|tel|logo|07…|Add the phone number for the sign, or u
 Website|Website (optional)|web|no|www…|||120
 Service line|What you do (optional)|text|no|e.g. Homes · Offices · End of tenancy|||120
 Colours|Colours (optional)|text|no|e.g. white on dark blue|||80
-Vehicle|Your vehicle (optional)|text|no|e.g. grey Ford Fiesta 2019||Magnets only hold on steel. If a fridge magnet won't stick to your door, these won't either.|100
+Vehicle|Your vehicle (optional)|text|no|e.g. grey Ford Fiesta 2019||Magnets only hold on steel. If a fridge magnet won’t stick to your door, these won’t either.|100
 Notes|Anything else we should know? (optional)|area|no||||500
 {%- when 'windscreen' -%}
 Wording|What should it say?|text|yes|e.g. Bright Build, or www.brightbuild.co.uk|Add the words for your windscreen, exactly as you want them.||100
-Colours|Colours|text|yes|e.g. white letters, or yellow on black|Tell us the colours, or put "advise me".||80
+Colours|Colours|text|yes|e.g. white letters, or yellow on black|Tell us the colours, or put “advise me”.||80
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no||||500
 {%- when 'chevron' -%}
 {{ vehicle_line }}
-Back of vehicle|What is on the back?|Two doors;Tailgate;Roller shutter;Tail lift;Not sure, I'll send a photo|yes||Pick what's on the back, so we cut round it.
+Back of vehicle|What is on the back?|Two doors;Tailgate;Roller shutter;Tail lift;Not sure, I’ll send a photo|yes||Pick what’s on the back, so we cut round it.
 Back size|Size of the back in cm (optional)|text|no|e.g. 156 wide × 186 high|||60
 Notes|Anything else we should know? (optional)|area|no|e.g. logo or number to leave clear, more than one vehicle|||500
 {%- when 'numbers' -%}
@@ -121,14 +121,14 @@ First number|First number|num|run|e.g. 101|Add your first number, or list them b
 Last number|Last number|num|run|e.g. 112|Add your last number. Just one? Use the same number twice.||8
 Number list|Not in a run? List them (optional)|area|no|e.g. 4, 9, 15, 22|||500
 Prefix|Letters in front (optional)|text|no|e.g. VAN|||12
-Colour|Colour|{% if product.handle contains 'reflective' or product.title contains 'Reflective' %}White;Yellow;Orange;Red;Green;Blue;Not sure, advise me{% else %}{{ vinyl }}{% endif %}|yes||Pick a colour. If you can't decide, choose "Not sure, advise me".
-Number height (cm)|Number height in cm (optional)|text|no|e.g. 15||Not sure? Leave it blank and we'll show a size on your proof.|20
+Colour|Colour|{% if product.handle contains 'reflective' or product.title contains 'Reflective' %}White;Yellow;Orange;Red;Green;Blue;Not sure, advise me{% else %}{{ vinyl }}{% endif %}|yes||Pick a colour. If you can’t decide, choose “Not sure, advise me”.
+Number height (cm)|Number height in cm (optional)|text|no|e.g. 15||Not sure? Leave it blank and we’ll show a size on your proof.|20
 Notes|Anything else we should know? (optional)|area|no|e.g. which vehicles, and where the numbers go|||500
 {%- when 'rota' -%}
 Sign for|What is it for?|Opening hours;Weekly rota;Job schedule;Something else|yes||Pick what the sign is for.
 Wording|What should it say?|area|logo|Days, times, names or column headings, exactly as you want them|Add the wording, or upload a sketch or file.||800
 Layout|Which way up? (optional)|Upright;Sideways|no
-Fixing|How will you fix it up?|Self-adhesive;Pre-drilled holes;Not sure, advise me|yes||Pick how you'll fix it up.
+Fixing|How will you fix it up?|Self-adhesive;Pre-drilled holes;Not sure, advise me|yes||Pick how you’ll fix it up.
 Colours|Colours (optional)|text|no|e.g. black on white|||80
 {%- when 'table' -%}
 Wording|What should it say?|area|logo|Exactly as you want it to read|Add the wording, or upload your artwork.||800
@@ -137,42 +137,42 @@ Layout|Which way up? (optional)|Upright;Sideways|no
 Colours|Colours (optional)|text|no|e.g. black on white|||80
 {%- when 'sign' -%}
 Wording|What should it say?|area|logo|Exactly as you want it to read|Add the wording, or upload your artwork.||800
-Fixing|How will you fix it up?|Self-adhesive;Pre-drilled holes;Free-standing;Not sure, advise me|yes||Pick how you'll fix it up.
+Fixing|How will you fix it up?|Self-adhesive;Pre-drilled holes;Free-standing;Not sure, advise me|yes||Pick how you’ll fix it up.
 Colours|Colours (optional)|text|no|e.g. black on white|||80
 {%- when 'fleettag' -%}
 First number|First number|text|yes|e.g. 001|Add the number you want to start from.|We number up from here, one per tag.|20
-Destination link|What should each tag open?|text|yes|e.g. www.yoursite.co.uk/van-check|Tell us what should open. One link for every tag is fine, or put "I'll send a list".|One link for every tag, or put "I'll send a list".|250
+Destination link|What should each tag open?|text|yes|e.g. www.yoursite.co.uk/van-check|Tell us what should open. One link for every tag is fine, or put “I’ll send a list”.|One link for every tag, or put “I’ll send a list”.|250
 Tag type|How will people read it?|QR code (phone camera);NFC (phone tap);Both|yes||Pick QR, NFC or both.
 Fixing|How will you attach it?|Self-adhesive;Keyring|yes||Pick self-adhesive or keyring.
 Business name|Name on the tag (optional)|text|no|e.g. Bright Build|||60
 {%- when 'tag' -%}
-Destination link|Where should it open?|web|yes|e.g. www.yoursite.co.uk or your Google reviews link|Add the link people should land on when they tap.|Works on glass, plastic, wood and card. It can't be read on metal, so on a van stick it to a window.|250
+Destination link|Where should it open?|web|yes|e.g. www.yoursite.co.uk or your Google reviews link|Add the link people should land on when they tap.|Works on glass, plastic, wood and card. It can’t be read on metal, so on a van stick it to a window.|250
 Label text|Words on the tag (optional)|text|no|e.g. Tap to review us|||60
 {%- when 'qr' -%}
 Destination link|Where should it open?|web|yes|e.g. www.yoursite.co.uk or your Google reviews link|Add the link people should land on when they scan.||250
-Side of glass|Which side of the glass?|Outside;Inside, facing out;Not sure, advise me|yes||Pick which side of the glass it's going on.
-Width|How wide should it be?|text|yes|e.g. 20 cm|Add a width in cm, or put "advise me".||40
+Side of glass|Which side of the glass?|Outside;Inside, facing out;Not sure, advise me|yes||Pick which side of the glass it’s going on.
+Width|How wide should it be?|text|yes|e.g. 20 cm|Add a width in cm, or put “advise me”.||40
 Label text|Words under the code (optional)|text|no|e.g. Scan to book|||60
 Colours|Colours (optional)|text|no|e.g. dark blue on white|||80
 {%- when 'sticker' -%}
 Text|What should it say?|text|logo|e.g. Bright Build 07…|Add the words for your decals, or upload your logo.||120
-Shape|Shape|Cut to the shape of my logo;Circle;Square;Rectangle;Not sure, advise me|yes||Pick a shape. If you can't decide, choose "Not sure, advise me".
+Shape|Shape|Cut to the shape of my logo;Circle;Square;Rectangle;Not sure, advise me|yes||Pick a shape. If you can’t decide, choose “Not sure, advise me”.
 Colours|Colours (optional)|text|no|e.g. white on black|||80
 Notes|Anything else we should know? (optional)|area|no|e.g. a different name on some: 10 Dan, 10 Sam, 5 Lee|||500
 {%- when 'workwear' -%}
-Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you'd like.|We'll check we can get it before we print.|60
+Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you’d like.|We’ll check we can get it before we print.|60
 Print text|What should we print?|text|logo|e.g. Bright Build|Add the words to print, or upload your logo.||120
 Print position|Where should it go?|Left chest;Front centre;Back;Front and back|yes||Pick where the print goes.
 Print colour|Print colour (optional)|text|no|e.g. white|||60
 Notes|Anything else we should know? (optional)|area|no||||500
 {%- when 'fronttee' -%}
-Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you'd like.|We'll check we can get it before we print.|60
+Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you’d like.|We’ll check we can get it before we print.|60
 Print text|What should we print?|text|logo|e.g. Bright Build|Add the words to print, or upload your logo.||120
 Print position|Where should it go?|Left chest;Front centre|yes||Pick where the print goes.|Want the back printed too? Choose the Front &amp; Back tee instead.
 Print colour|Print colour (optional)|text|no|e.g. white|||60
 Notes|Anything else we should know? (optional)|area|no||||500
 {%- when 'frontback' -%}
-Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you'd like.|We'll check we can get it before we print.|60
+Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you’d like.|We’ll check we can get it before we print.|60
 Print text|What goes on the front?|text|logo|e.g. Bright Build|Add the words for the front, or upload your logo.||120
 Print position|Where on the front?|Left chest;Front centre|yes||Pick where the front print goes.
 Back print|What goes on the back?|text|logo|e.g. Plumbing & Heating 07…|Add the words for the back, or upload artwork that shows it.||160
@@ -180,7 +180,7 @@ Print colour|Print colour (optional)|text|no|e.g. white|||60
 Notes|Anything else we should know? (optional)|area|no||||500
 {%- when 'window' -%}
 Wording|What should it say?|area|logo|Exactly as you want it to read|Add the wording, or upload your artwork.||800
-Finish|Finish|Cut vinyl lettering;Frosted film;Full-colour print;One-way vision;Not sure, advise me|yes||Pick a finish. If you can't decide, choose "Not sure, advise me".
+Finish|Finish|Cut vinyl lettering;Frosted film;Full-colour print;One-way vision;Not sure, advise me|yes||Pick a finish. If you can’t decide, choose “Not sure, advise me”.
 Approx size|Size of the glass in cm|text|yes|e.g. 100 wide × 50 high|Add the rough size of the glass.||60
 Colour|Colours (optional)|text|no|e.g. white text, blue logo|||80
 {%- when 'design' -%}
@@ -218,7 +218,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   {%- if product.options contains 'Installation' -%}
     <div class="ve-pf__row" data-need="fitted" hidden>
       <label for="ve-pf-pc-{{ section.id }}">Postcode for fitting</label>
-      <p class="ve-pf__hint" id="ve-pf-pc-h-{{ section.id }}" role="status">We check it's in the zone you picked.</p>
+      <p class="ve-pf__hint" id="ve-pf-pc-h-{{ section.id }}" role="status">We check it’s in the zone you picked.</p>
       <input id="ve-pf-pc-{{ section.id }}" type="text" name="properties[Fitting postcode]" form="{{ pf }}" maxlength="10" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. HA4 8NQ" aria-describedby="ve-pf-pc-h-{{ section.id }} ve-pf-pc-e-{{ section.id }}" disabled data-label="Postcode for fitting" data-msg="Add the postcode where the vehicle will be. It sets the fitting price.">
       <p class="ve-pf__err" id="ve-pf-pc-e-{{ section.id }}" hidden></p>
     </div>
@@ -281,8 +281,8 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   {%- endif -%}
 
   <div class="ve-pf__later">
-    <label class="ve-check"><input type="checkbox" id="ve-pf-later-{{ section.id }}" name="properties[Details]" value="To follow after ordering" form="{{ pf }}"><span>I'll send my details after I order</span></label>
-    <p class="ve-pf__hint" hidden>That's fine. Reply to your order email, or WhatsApp 07348 580 359. We start once we have them and you've approved your proof.</p>
+    <label class="ve-check"><input type="checkbox" id="ve-pf-later-{{ section.id }}" name="properties[Details]" value="To follow after ordering" form="{{ pf }}"><span>I’ll send my details after I order</span></label>
+    <p class="ve-pf__hint" hidden>That’s fine. Reply to your order email, or WhatsApp 07348 580 359. We start once we have them and you’ve approved your proof.</p>
   </div>
   <div class="ve-pf__sum" role="alert" hidden></div>
 </div>

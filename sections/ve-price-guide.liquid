@@ -10,10 +10,9 @@
   .ve-pg { padding-top:6.4rem; padding-bottom:6.4rem; }
   .ve-pg__head { max-width:var(--ve-measure); }
   /* a group: its name on the page's first column, its prices on the other two */
-  .ve-pg__group { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--ve-gap); align-items:start; margin-top:4.8rem; padding-top:2.4rem; border-top:3px solid var(--ve-accent); }
+  .ve-pg__group { display:grid; grid-template-columns:minmax(0,1fr) var(--ve-two); gap:var(--ve-gap); align-items:start; margin-top:4.8rem; padding-top:2.4rem; border-top:3px solid var(--ve-accent); }
   .ve-pg__group .ve-headline { margin-bottom:.8rem; }
   .ve-pg__side p { margin:0 0 1rem; }
-  .ve-pg__side a { display:inline-block; padding:.8rem 0; text-decoration:underline; text-underline-offset:.4rem; }
   .ve-pg .ve-rows { border-top:0; }
   .ve-pg .ve-rows > li:first-child { padding-top:.4rem; }
   .ve-pg__name { display:block; font-size:1.8rem; font-weight:700; }
@@ -79,7 +78,7 @@
     { "type": "text", "id": "title", "label": "Heading", "default": "WHAT IT COSTS" },
     { "type": "textarea", "id": "lead", "label": "Intro" },
     { "type": "textarea", "id": "footnote", "label": "Footnote" },
-    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get a free mockup" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get a Free Mockup" },
     { "type": "url", "id": "cta_url", "label": "Button link" }
   ],
   "blocks": [

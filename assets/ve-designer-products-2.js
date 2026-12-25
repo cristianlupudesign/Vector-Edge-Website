@@ -161,7 +161,7 @@
         o += typedF(s) ? VED.wordsSvg(floorArt(s, api), r, kind) : f && f.url ? D.image(f, r, 'vedfl') : D.text(292, r.y + r.h / 2 + 8, f ? f.name : 'YOUR ARTWORK', Math.min(24, r.w / 8), 'rgba(14,24,38,.35)', 'Barlow');
       }
       if (typedF(s) && s.sym === 'None' && !String(s.words).trim()) o += D.note('EXAMPLE ONLY · YOUR WORDS GO HERE', r.y - 12);
-      return o + D.plate(r.x - 8, r.y + r.h + 10, r.w + 16, 30) + D.dimH(r.x, r.x + r.w, r.y + r.h + 20, d[0] + ' CM') + D.plate(r.x + r.w + 8, r.y - 6, 34, r.h + 12) + D.dimV(r.x + r.w + 18, r.y, r.y + r.h, d[1] + ' CM');
+      return o + D.plate(r.x - 8, r.y + r.h + 10, r.w + 16, 17 + 13 * D.big) + D.dimH(r.x, r.x + r.w, r.y + r.h + 20, d[0] + ' CM') + D.plate(r.x + r.w + 8, r.y - 6, 28 + 6 * D.big, r.h + 12) + D.dimV(r.x + r.w + 18, r.y, r.y + r.h, d[1] + ' CM');
     },
     /* on a shop floor at real size - the shoes give the scale */
     photoLabel: 'On the floor',

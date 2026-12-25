@@ -7,7 +7,7 @@
           channels in the glue show through it. PRICE IS A FIRST PASS.
    fit  = offers a fitting quote (no charge at checkout)
    self = nobody has this one fitted (worn, hung up, stuck on by hand): no "Want it fitted?" under the price
-   next = what "Add this and do another" empties (words and files), first one first. A choice or a size
+   next = what "Add This and Do Another" empties (words and files), first one first. A choice or a size
           in the list is only gone back to, not changed. Left out: the uploads the designer asks for
    ============================================================ */
 (function (VED) {

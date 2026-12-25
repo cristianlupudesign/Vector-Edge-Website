@@ -92,7 +92,7 @@
         "addon-1": {
           "type": "addon",
           "settings": {
-            "text": "QR \"Review us on Google\" window sticker — from £12"
+            "text": "QR “Review us on Google” window sticker — from £12"
           }
         },
         "addon-2": {
@@ -117,14 +117,14 @@
           "type": "faq",
           "settings": {
             "question": "Do I need planning permission?",
-            "answer": "<p>Graphics on the inside of a shop window usually have deemed consent, so no application is needed. Some councils discourage covering the whole window, so we design to keep your shop visible. Illuminated signs and fascias are different, so ask us if you're unsure.</p>"
+            "answer": "<p>Graphics on the inside of a shop window usually have deemed consent, so no application is needed. Some councils discourage covering the whole window, so we design to keep your shop visible. Illuminated signs and fascias are different, so ask us if you’re unsure.</p>"
           }
         },
         "faq-2": {
           "type": "faq",
           "settings": {
             "question": "Inside or outside the glass?",
-            "answer": "<p>Usually inside. It's protected from weather and vandalism and lasts longer. Some lettering reads better outside, and we'll say which on your mockup.</p>"
+            "answer": "<p>Usually inside. It’s protected from weather and vandalism and lasts longer. Some lettering reads better outside, and we’ll say which on your mockup.</p>"
           }
         },
         "faq-3": {
@@ -185,39 +185,40 @@
         "faq-7"
       ],
       "settings": {
-        "hero_eyebrow": "SHOP WINDOW GRAPHICS — RUISLIP & WEST LONDON",
+        "hero_eyebrow": "SHOP WINDOW GRAPHICS · RUISLIP & WEST LONDON",
         "hero_h1": "THE WINDOW THAT SELLS.",
         "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Most shopfronts from £180, fitted. No VAT to add.",
-        "hero_cta_label": "Get your free window mockup",
-        "hero_secondary": "or call 07348 580 359<br>Not in West London, or fitting it yourself? <a href=\"/pages/design-online#windows\">Design your window online</a> and we post it, UK-wide.",
+        "hero_cta_label": "Get a Free Mockup",
+        "hero_secondary": "or call 07348 580 359",
+        "hero_more": "Not in West London, or fitting it yourself? <a href=\"/pages/design-online#windows\">Design your window online</a> and we post it, UK-wide.",
         "trust_1": "Fitted at your shop",
         "trust_2": "Outdoor-rated vinyl",
         "trust_3": "Free mockup in 48 hours",
         "maths_h2": "YOUR WINDOW WORKS EVERY DAY",
-        "maths_body": "<p>Everyone who walks past your shop reads your window, whether you meant them to or not. A clear name, what you sell, your hours and your number turn some of them into customers. A faded or empty window can make people think you're closed. Fitted lettering does that job for years, for a one-off price.</p>",
-        "stack_h2": "WHAT'S INCLUDED",
+        "maths_body": "<p>Everyone who walks past your shop reads your window, whether you meant them to or not. A clear name, what you sell, your hours and your number turn some of them into customers. A faded or empty window can make people think you’re closed. Fitted lettering does that job for years, for a one-off price.</p>",
+        "stack_h2": "WHAT’S INCLUDED",
         "stack_subtotal": "",
         "stack_stamp": "SHOPFRONT LETTERING FROM £180, FITTED",
         "stack_stamp_small": "Exact price on your free mockup. No VAT to add.",
         "bands_h2": "PRICED BY THE JOB",
         "bands_footnote": "All prices are from, and include fitting in HA1 to HA6, UB8 to UB10 and WD3. Minimum fitted job £120. No VAT to add.",
         "guarantee_h2": "FITTED RIGHT, OR WE PUT IT RIGHT",
-        "guarantee_body": "If any lettering we fit lifts, bubbles or isn't straight, tell us and we'll come back and fix it free.",
+        "guarantee_body": "If any lettering we fit lifts, bubbles or isn’t straight, tell us and we’ll come back and fix it free.",
         "how_h2": "HOW IT WORKS",
         "step_1": "Send a photo of your shopfront, or just your address. Free mockup back within 48 hours.",
-        "step_2": "Tweak it until it's right. Two revision rounds included.",
+        "step_2": "Tweak it until it’s right. Two revision rounds included.",
         "step_3": "We cut it in Ruislip and fit it at your shop.",
         "step_4": "Want a Christmas or sale window next? Book it any time.",
         "proof_h2": "RECENT WINDOWS",
         "proof_empty": "New window jobs added every month. Follow us on Instagram @vectoredge.co.uk.",
-        "addons_h2": "WORTH ADDING WHILE WE'RE THERE",
+        "addons_h2": "WORTH ADDING WHILE WE’RE THERE",
         "faq_h2": "FREQUENTLY ASKED",
         "form_h2": "GET YOUR FREE WINDOW MOCKUP",
-        "form_sub": "No cost, no obligation. We'll reply and ask for a photo of your window.",
-        "form_submit_label": "Send me my mockup",
+        "form_sub": "No cost, no obligation. We’ll reply and ask for a photo of your window.",
+        "form_submit_label": "Send Me My Mockup",
         "form_subject": "Shop window — mockup request",
         "form_detail_label": "Shop name & postcode",
-        "form_success": "Thanks. Your window mockup request is in. We'll be in touch within 48 hours.",
+        "form_success": "Thanks. Your window mockup request is in. We’ll be in touch within 48 hours.",
         "tracking_page": "shop-window-graphics",
         "hero_image": "shopify://shop_images/ve-photo-shop-window.jpg",
         "hero_image_caption": "Example design"

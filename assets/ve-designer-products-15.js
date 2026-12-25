@@ -185,7 +185,7 @@
   /* a place with something on it, and one line of words under it */
   var place = function (Z, hex, art, label, words, ground) {
     return '<svg viewBox="0 0 600 400" role="img" aria-label="' + label + '">' + DEFS + '<rect width="600" height="400" fill="url(#vedbk)"/>' + (ground || '<rect y="366" width="600" height="34" fill="#A7B0BC"/><path d="M0 362H600V380Q300 392 0 380Z" fill="#000" opacity=".3" filter="url(#vedso)"/>') +
-      Z.svg(paint(hex)) + art + '<rect y="381" width="600" height="19" fill="#16233D" opacity=".82"/>' + D.note(words, 395) + '</svg>';
+      Z.svg(paint(hex)) + art + D.strip(words) + '</svg>';
   };
 
   /* one sign with its rounded corners, w x h px at x, y */
@@ -250,7 +250,7 @@
     photo: function (s, api) {
       var at = s.on === CAR && carFits(s) ? CAR : VAN, Z = DOORS[at], w = s.sz_w * CM, h = s.sz_h * CM, x = Z.c[0] - w / 2, y = Z.c[1] - h / 2;
       return place(Z, SILVER, '<rect x="' + (x + 2) + '" y="' + (y + 4) + '" width="' + w + '" height="' + h + '" rx="7" fill="#0A121D" opacity=".5" filter="url(#vedso)"/>' + sign(s, api, x, y, w, h, 'vedmp'),
-        'Your sign on a ' + at.toLowerCase(), s.sz_w + ' × ' + s.sz_h + ' CM ON A ' + at.toUpperCase() + ', TO SCALE. DOORS DIFFER: MEASURE YOURS');
+        'Your sign on a ' + at.toLowerCase(), s.sz_w + ' × ' + s.sz_h + ' CM ON A ' + at.toUpperCase() + ', TO SCALE. ' + (D.big > 1.2 ? '' : 'DOORS DIFFER: ') + 'MEASURE YOURS');
     },
     draw: function (s, api) {
       var r = D.box(s.sz_w, s.sz_h, 430, 270, 306, 172), rx = 2 * r.k;
@@ -389,8 +389,8 @@
       return place(P, PAINTS[s.body], P.water ? a.svg + P.water : a.svg, 'Your lettering on a ' + P.on, Math.round(z.W) + ' × ' + Math.round(z.H) + ' CM ON A ' + P.on.toUpperCase() + ', TO SCALE. MEASURE YOURS', P.water ? ' ' : '');
     },
     draw: function (s, api) {
-      var hex = PAINTS[s.body], L = D.lum(hex) > 128, c = D.ink(L), z = zone(s, api), k = Math.min(470 / Math.max(z.W, 1), 270 / Math.max(z.H, 1), 6), a = cutArt(z, s, api, api.colour(s.ink).hex, k, [288, 172]), x = Math.min(a.x2 + 12, 540), n = many(s);
-      return '<rect width="600" height="400" fill="' + hex + '"/>' + a.svg + D.dimH(a.x1, a.x2, a.y2 + 24, '≈ ' + Math.round(z.W) + ' CM', L) + a.rows.map(function (r) { return '<path d="M' + x + ' ' + r[0] + 'V' + r[1] + '" stroke="' + c + '" stroke-width="1.2" fill="none"/><text x="' + (x + 5) + '" y="' + ((r[0] + r[1]) / 2 + 4) + '" fill="' + c + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="12">' + r[2] + ' CM</text>'; }).join('') +
+      var hex = PAINTS[s.body], L = D.lum(hex) > 128, c = D.ink(L), z = zone(s, api), k = Math.min(470 / Math.max(z.W, 1), 270 / Math.max(z.H, 1), 6), a = cutArt(z, s, api, api.colour(s.ink).hex, k, [288, 172]), x = D.besideX(a.x2 + 12, 540, a.rows), n = many(s);
+      return '<rect width="600" height="400" fill="' + hex + '"/>' + a.svg + D.dimH(a.x1, a.x2, a.y2 + 24, '≈ ' + Math.round(z.W) + ' CM', L) + a.rows.map(function (r) { return D.dimR(x, r, r[2] + ' CM', c); }).join('') +
         D.note(n === 1 ? 'ONE SET' : n === 2 ? 'TWO OF THESE, ONE FOR EACH SIDE' : plainBack(s) ? 'TWO REFLECTIVE FOR THE SIDES, ONE ORDINARY FOR THE BACK' : 'THREE OF THESE, FOR BOTH SIDES AND THE BACK', 388, L);
     }
   });
@@ -526,7 +526,7 @@
       return '<svg viewBox="0 0 600 400" role="img" aria-label="Your magnet on a fridge">' + DEFS + '<rect width="600" height="400" fill="#A9C3BE"/><rect width="600" height="400" fill="url(#vedsh)" opacity=".55"/><path d="M0 30H600" stroke="#2A3A3C" stroke-width="6"/><path d="M0 34.5H600" stroke="#fff" stroke-width="2" opacity=".5"/>' +
         '<g transform="rotate(-1.6 262 150)"><rect x="129" y="138" width="273" height="385" fill="#000" opacity=".28" filter="url(#vedso)"/><rect x="126" y="132" width="273" height="385" fill="#FBFAF4"/><path d="M168 132V400" stroke="#E2A5A5" stroke-width="1.6"/>' + o + '</g>' +
         '<rect x="520" y="84" width="40" height="330" rx="16" fill="#0A121D" opacity=".32" filter="url(#vedso)"/><rect x="514" y="76" width="40" height="340" rx="16" fill="#D5DBE2"/><rect x="520" y="82" width="10" height="330" rx="5" fill="#fff" opacity=".75"/><rect x="541" y="82" width="8" height="330" rx="4" fill="#7E8997" opacity=".5"/>' +
-        shade + ' fill="#0A121D" opacity=".45" filter="url(#vedso)"/>' + oneMag(s, api, x, y, K, 'vedfg') + '<rect y="381" width="600" height="19" fill="#16233D" opacity=".82"/>' + D.note((s.shape === ROUND ? '8 CM ROUND' : s.shape.toUpperCase()) + ' ON A FRIDGE DOOR, TO SCALE', 395) + '</svg>';
+        shade + ' fill="#0A121D" opacity=".45" filter="url(#vedso)"/>' + oneMag(s, api, x, y, K, 'vedfg') + D.strip((s.shape === ROUND ? '8 CM ROUND' : s.shape.toUpperCase()) + ' ON A FRIDGE DOOR, TO SCALE') + '</svg>';
     },
     draw: function (s, api) {
       var z = MAGS[s.shape], r = D.box(z[0], z[1], 330, 256, 322, 172);

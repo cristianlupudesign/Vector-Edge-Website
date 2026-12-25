@@ -75,12 +75,12 @@
     /* one panel face: white vinyl with the artwork centred, or a dashed placeholder */
     face: function (f, w, h, label) {
       var r = { x: 0, y: 0, w: w, h: h };
-      return '<rect width="' + w + '" height="' + h + '" fill="#FFFFFF"/>' + (f && f.url ? D.image(f, r).replace('xMidYMid slice', 'xMidYMid meet') : '<rect x="6" y="6" width="' + (w - 12) + '" height="' + (h - 12) + '" fill="none" stroke="rgba(14,24,38,.25)" stroke-dasharray="5 5"/>' + D.text(w / 2, h / 2 + 5, f ? f.name : label, Math.min(14, w / 8), 'rgba(14,24,38,.4)', 'Barlow'));
+      return '<rect width="' + w + '" height="' + h + '" fill="#FFFFFF"/>' + (f && f.url ? D.image(f, r).replace('xMidYMid slice', 'xMidYMid meet') : '<rect x="6" y="6" width="' + (w - 12) + '" height="' + (h - 12) + '" fill="none" stroke="rgba(14,24,38,.25)" stroke-dasharray="5 5"/>' + D.text(w / 2, h / 2 + w / 24, f ? f.name : label, D.fit(f ? f.name : label, 'Barlow', w * .7, w / 8), 'rgba(14,24,38,.4)', 'Barlow'));
     },
     draw: function (s, api) {
       var me = this, d = BOX_CM, o = D.frame(false), on = function (p) { return s.panels.indexOf(p) > -1; }, col = api.colour(s.bc, 'print').hex;
       /* the box, three-quarter view from behind: back face, right side, lid */
-      var k = 170 / Math.max(d[0], d[2]), w = d[0] * k, h = d[2] * k, dx = d[1] * k * .55, dy = -d[1] * k * .38, x0 = 56, y0 = 170;
+      var k = 170 / Math.max(d[0], d[2]), w = d[0] * k, h = d[2] * k, dx = d[1] * k * .55, dy = -d[1] * k * .38, x0 = 56, y0 = 202 - 32 * D.big;   /* higher on a phone: its line of small print is two lines there */
       var fills = { 'Back': tone(col, .94), 'Right side': tone(col, .76), 'Lid': tone(col, 1.1) };
       /* the box colour on every face. A decal stops short of the edges, so the colour they picked shows round it: wider
          here than the 5 mm it really is, and a lid lip on the sides, or a covered box would read as white */
@@ -95,13 +95,13 @@
       o += '<path d="M' + x0 + ' ' + y0 + 'h' + w + 'v' + h + 'h-' + w + 'zM' + (x0 + w) + ' ' + y0 + 'l' + dx + ' ' + dy + 'v' + h + 'l-' + dx + ' ' + (-dy) + 'M' + x0 + ' ' + y0 + 'l' + dx + ' ' + dy + 'h' + w + '" fill="none" stroke="' + edge + '" stroke-width="1.5" stroke-linejoin="round"/>';
       o += D.dimH(x0, x0 + w, y0 + h + 30, d[0] + ' CM') + D.dimV(x0 - 34, y0, y0 + h, d[2] + ' CM');
       /* every panel flat, to scale, so the artwork sizes are clear */
-      var list = picked(s), cell = 104, gx = 352;
+      var list = picked(s), cell = 94 + 10 * D.big, gx = 352;
       list.forEach(function (p, i) {
         var a = panel(s, p), r = D.box(a[0], a[1], 82, 70, gx + (i % 2) * cell + 46, 62 + Math.floor(i / 2) * 112), pw = a[0] * 10, ph = a[1] * 10;
         o += '<g transform="matrix(' + [r.w / pw, 0, 0, r.h / ph, r.x, r.y].join(' ') + ')">' + me.face(artFor(s, p, api), pw, ph, '') + '</g><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="rgba(234,240,251,.35)"/>';
-        o += '<text x="' + (r.x + r.w / 2) + '" y="' + (r.y + r.h + 15) + '" text-anchor="middle" fill="#E8F338" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="10">' + VED.esc(p.toUpperCase() + ' ' + a[0] + '×' + a[1]) + '</text>';
+        o += D.word(r.x + r.w / 2, r.y + r.h + 5 + 10 * D.big, p.toUpperCase() + (D.big > 1.2 ? '' : ' ' + a[0] + '×' + a[1]), 10, '#E8F338');   /* a phone has room for the name; the size is on the box beside it */
       });
-      if (!list.length) o += D.text(458, 200, 'PICK THE PANELS TO COVER', 14, 'rgba(234,240,251,.5)', 'Barlow');
+      if (!list.length) o += D.text(458, 200, 'PICK THE PANELS TO COVER', D.fit('PICK THE PANELS TO COVER', 'Barlow', 270, 14 * D.big), 'rgba(234,240,251,.5)', 'Barlow');
       return o + D.note(api.colour(s.bc, 'print').name.toUpperCase() + ' BOX · ' + (own(s) ? 'DECALS ONLY' : 'FOLDABLE PANELS ONLY, NO BRACKET OR FIXINGS') + ' · SEEN FROM BEHIND', 390);
     }
   });
@@ -172,7 +172,7 @@
       if (isBike(s)) {   /* one flat panel, and one for the top box */
         var pw = box ? 350 : 420, px = box ? 36 : 90, flat = function (id, x, y, w, h, b, st) { return '<defs><clipPath id="' + id + '"><rect width="' + w + '" height="' + h + '" rx="16"/></clipPath></defs><g transform="translate(' + x + ' ' + y + ')"><rect width="' + w + '" height="' + h + '" rx="16" fill="' + api.colour(st.col, 'print').hex + '" stroke="' + line + '" stroke-width="2"/><g clip-path="url(#' + id + ')">' + this.panelArt(st, api, w, h, b) + '</g></g>'; }.bind(this);
         return D.frame(false) + flat('vedmflat', px, 90, pw, 190, { x: pw * .08, y: 24, w: pw * .84, h: 142 }, s) + (box ? flat('vedmbox', 414, 135, 150, 145, { x: 14, y: 22, w: 122, h: 100 }, Object.assign({}, s, { look: 'Logo and details', nums: 'No' })) + D.text(489, 308, 'TOP BOX', 15, '#9AA8C2', 'Barlow') : '') +
-          D.text(px + pw / 2, 308, 'A FLAT PANEL', 15, '#9AA8C2', 'Barlow') + D.note('MOTORBIKE · WE DRAW IT ON YOUR OWN BIKE', 374);
+          D.text(px + pw / 2, 308, 'A FLAT PANEL', 15, '#9AA8C2', 'Barlow') + D.note('MOTORBIKE · WE DRAW IT ON YOUR OWN BIKE', Math.min(392, 349 + 25 * D.big));
       }
       /* a stand-in scooter, side on, facing right, until the photo scene is in */
       o += '<circle cx="168" cy="292" r="46" fill="#1C2128" stroke="#4B5563" stroke-width="3"/><circle cx="168" cy="292" r="20" fill="#3A424E"/><circle cx="452" cy="292" r="46" fill="#1C2128" stroke="#4B5563" stroke-width="3"/><circle cx="452" cy="292" r="20" fill="#3A424E"/>';
@@ -184,7 +184,7 @@
       if (s.box !== 'No') o += '<rect x="96" y="96" width="86" height="66" rx="4" fill="#F4F6F9" stroke="#4B5563" stroke-width="2"/>';
       if (s.look === 'Every panel') o += '<path d="M436 156L426 236Q448 238 470 252L482 172Z" fill="' + api.colour(s.acc, 'print').hex + '"/>';
       o += '<g clip-path="url(#vedmside)"><g transform="translate(130 192)">' + this.panelArt(s, api, 200, 92, { x: 34, y: 10, w: 132, h: 70 }) + '</g></g><path d="' + side + '" fill="none" stroke="' + line + '" stroke-width="1.5"/>';
-      return o + D.note(s.type.toUpperCase() + ' · ILLUSTRATION · YOUR MOCKUP IS DRAWN ON YOUR OWN MODEL', 374);
+      return o + D.note(s.type.toUpperCase() + ' · ILLUSTRATION · YOUR MOCKUP IS DRAWN ON YOUR OWN MODEL', Math.min(392, 349 + 25 * D.big));
     }
   });
 })(window.VED);

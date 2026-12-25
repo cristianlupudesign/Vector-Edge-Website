@@ -176,7 +176,7 @@
     facts: 'A numbered tag for each fire door · door ID, location and a QR code to its inspection record',
     tile: 'Numbered fire door tags with an inspection QR',
     top: [
-      { t: 'text', id: 'url', label: 'Inspection record link', opt: true, v: '', max: 200, ph: 'https://yourapp.co.uk/doors', rule: 'url', help: 'Each code adds its own door ID to the link (…?id=FD-014). Leave blank for no QR.' },
+      { t: 'text', id: 'url', label: 'Inspection record link', opt: true, v: '', max: 200, ph: 'https://yourapp.co.uk/doors', rule: 'url', help: 'Each code adds its own door ID to the link (…`?id=FD-014`). Leave blank for no QR.' },
       { t: 'text', id: 'biz', label: 'Inspected by', opt: true, v: '', max: 30, ph: 'Bright Fire Doors Ltd' },
       { t: 'text', id: 'head', label: 'Heading', v: 'FIRE DOOR · KEEP SHUT', max: 28 }
     ],
@@ -203,7 +203,7 @@
     facts: 'Desk numbers with a check-in QR code for your booking app · each code carries its own desk number · your own line of text under it · removable vinyl, made to peel off cleanly',
     tile: 'Desk numbers with check-in QR codes',
     top: [
-      { t: 'text', id: 'url', label: 'Booking or check-in link', opt: true, when: function (s) { return !F.isCut(s); }, v: '', max: 200, ph: 'https://app.deskbooking.com/checkin', rule: 'url', help: 'Each code adds its own desk number (…?id=D-14). Leave blank for numbers only.' },
+      { t: 'text', id: 'url', label: 'Booking or check-in link', opt: true, when: function (s) { return !F.isCut(s); }, v: '', max: 200, ph: 'https://app.deskbooking.com/checkin', rule: 'url', help: 'Each code adds its own desk number (…`?id=D-14`). Leave blank for numbers only.' },
       { t: 'chips', id: 'cta', label: 'Line under the code', v: 'Scan to check in', opts: ['Scan to check in', 'Scan to book', OWNLINE, 'None'], when: function (s) { return !!deskQR(s); } },
       { t: 'text', id: 'own', label: 'Your line of text', opt: true, v: '', max: 30, ph: 'Bright Build · Floor 2', when: function (s) { return !deskQR(s) || s.cta === OWNLINE; }, help: 'Printed under the number on every sticker.' }
     ],
@@ -257,7 +257,7 @@
         { t: 'chips', id: 'how', label: 'Seats', v: 'Rows and seats', opts: ['Rows and seats', LIST] },
         { t: 'text', id: 'rows', label: 'Rows', v: 'A-H', max: 40, rule: 'ranges', when: function (s) { return s.how !== LIST; }, help: 'Like A-H, or A-K, M, N to skip a letter.' },
         { t: 'text', id: 'seats', label: 'Seats in each row', v: '1-20', max: 40, rule: 'ranges', when: function (s) { return s.how !== LIST; }, help: 'Like 1-20, or 101-124.' },
-        { t: 'area', id: 'list', label: 'Your seats', v: '', ph: 'A1\nA2\nB14', when: function (s) { return s.how === LIST; }, help: 'One seat per line: row letters then the number, like C12.' },
+        { t: 'area', id: 'list', label: 'Your seats', v: '', ph: 'A1\nA2\nB14', when: function (s) { return s.how === LIST; }, help: 'One seat per line: row letters then the number, like `C12`.' },
         { t: 'info', html: function (s, api) { var E = seatGen(s, api); return E.length ? '<b>' + E.length + ' seat labels</b>: ' + api.esc(E[0][0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1][0]) : '') + '.' : 'Nothing to make yet.'; } }
       ],
       check: function (s, api) {

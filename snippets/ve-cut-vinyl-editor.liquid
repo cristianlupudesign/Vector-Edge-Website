@@ -164,7 +164,7 @@
       <div class="se-canvas-wrap">
         <canvas id="se-canvas" width="1500" height="1000" aria-label="Preview of your decal"></canvas>
         <label class="se-overlay" for="se-file" id="se-overlay-start">
-          <span class="se-eg-tag"><b>Example.</b> Upload yours to see it here</span>
+          <span class="se-eg-tag is-low"><b>Example.</b> Upload yours to see it here</span>
         </label>
         <div class="se-overlay is-hidden" id="se-overlay-work">
           <span class="big" id="se-work-label"></span>
@@ -173,9 +173,6 @@
         </div>
         <span class="se-flag" id="se-thin-flag" hidden>Thin details thickened to 3&nbsp;mm</span>
         <span class="se-flag is-top" id="se-rough-flag" hidden>Check this: small picture, so its edges will look rough at this size</span>
-      </div>
-      <div class="se-legend">
-        <span class="se-legend-item"><span class="se-swatch is-rule"></span> Size</span>
       </div>
     </section>
 
@@ -278,7 +275,7 @@
         </div>
       </div>
       <button type="button" class="se-cart" id="se-cart">
-        <span>Add to cart</span>
+        <span>Add to Cart</span>
       </button>
       </div>
 
@@ -362,6 +359,7 @@
   document.querySelectorAll('#se-air .se-preset').forEach(b => b.classList.toggle('is-active', (b.dataset.air === 'Yes') === state.air));
 
   const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const neat = n => fmt(n).replace(/\.00$/, '');   /* on the page £203, on the order £203.00 */
   const showFlash = (msg, kind) => {
     VEFiles.tell(flash, msg);
     flash.className = 'se-flash is-' + (kind || 'error');
@@ -477,8 +475,8 @@
   function refreshPricing() {
     VEFiles.keep('cut-vinyl', Object.fromEntries(KEEP.map(k => [k, state[k]])));
     const q = quote(), extra = (k, v) => VEFiles.extra(state, k, v, () => quote().total);
-    unitOut.textContent = fmt(q.each);
-    totOut.textContent  = fmt(q.total);
+    unitOut.textContent = neat(q.each);
+    totOut.textContent  = neat(q.total);
     unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
     document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
@@ -489,7 +487,7 @@
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const from = CONFIG.tiers[el.dataset.idx].min, at = VEPiece.quote(rawTotal, from);
       el.classList.toggle('is-active', Number(el.dataset.idx) === idx);
-      el.innerHTML = '<b>' + from + ' for ' + fmt(at.total) + '</b>' + (from > 1 ? '<span>' + fmt(at.each) + ' each</span>' : '');
+      el.innerHTML = '<b>' + from + ' for ' + neat(at.total) + '</b>' + (from > 1 ? '<span>' + neat(at.each) + ' each</span>' : '');
     });
   }
 
@@ -675,6 +673,19 @@
     c.restore();
   }
 
+  /* The piece with its shadow, kept until the picture, its colour or its size on the page changes: moving the size slider only changes
+     the numbers round it, so the preview keeps up */
+  const kept = { c: document.createElement('canvas') };
+  function shaded(img, w, h) {
+    if (kept.img === img && kept.w === w && kept.h === h && kept.light === state.lightGround) return kept.c;
+    Object.assign(kept, { img, w, h, light: state.lightGround });
+    kept.c.width = w + 32; kept.c.height = h + 32;
+    const x = kept.c.getContext('2d');
+    x.shadowColor = state.lightGround ? 'rgba(22,35,61,0.38)' : 'rgba(11,19,34,0.6)'; x.shadowBlur = 9; x.shadowOffsetY = 3;
+    x.imageSmoothingQuality = 'high'; x.drawImage(img, 16, 16, w, h);
+    return kept.c;
+  }
+
   // ---------- Main draw ----------
   function draw() {
     const W = canvas.width, H = canvas.height;
@@ -682,7 +693,7 @@
 
     // Reserve canvas margin for dimension labels and bleed ring
     const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
-    const padL = 16 * u, padT = 26 * u;
+    const padL = 16 * u, padT = 32 * u;
     const availW = W - padL - 58 * u;
     const availH = H - padT - (thinFlag.hidden ? 42 : thinFlag.offsetHeight + 49) * u;   /* room for the note, so it covers nothing */
 
@@ -734,13 +745,8 @@
     const imgY = padT + (availH - imgH) / 2;
 
     // Nothing behind the letters: a thin soft shadow so it reads as a separate cut piece
-    ctx.save();
-    ctx.shadowColor = state.lightGround ? 'rgba(22,35,61,0.38)' : 'rgba(11,19,34,0.6)';
-    ctx.shadowBlur = 9;
-    ctx.shadowOffsetY = 3;
     const clear = Math.max(imgW, imgH) * MARGIN;   // state.image carries the clear space round the art
-    ctx.drawImage(state.image, imgX - clear, imgY - clear, imgW + clear * 2, imgH + clear * 2);
-    ctx.restore();
+    ctx.drawImage(shaded(state.image, Math.round(imgW + clear * 2), Math.round(imgH + clear * 2)), Math.round(imgX - clear) - 16, Math.round(imgY - clear) - 16);
 
     // Dimension callouts based on decal bounding box
     const outerL = imgX + 4;
@@ -754,18 +760,8 @@
     dimLine(ctx, outerR + 28 * u, outerT, outerR + 28 * u, outerB, toCm(state.height) + ' cm');
 
     // top right: which colour this is
-    ctx.save();
     const badge = 'Oracal 651, ' + state.colourCode + ' · ' + state.colourName + (state.isPremium ? ', metallic' : '');
-    ctx.font = '700 ' + Math.round(14 * u) + 'px "VE Zero", "Archivo Narrow", sans-serif';
-    const mm = ctx.measureText(badge);
-    const bx = Math.max(7 * u, outerR - mm.width - 7 * u);
-    const by = Math.max(4, outerT - 26 * u);
-    ctx.fillStyle = '#E8F338';
-    ctx.fillRect(bx - 7 * u, by, mm.width + 14 * u, 21 * u);
-    ctx.fillStyle = '#16233D';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(badge, bx, by + 11 * u);
-    ctx.restore();
+    VEFiles.badge(ctx, badge, outerR, Math.max(4, outerT - 29 * u), u, true);
   }
 
   // ---------- Cut-vinyl image conversion ----------
@@ -1327,10 +1323,11 @@
   });
 
   // ---------- Cart ----------
+  const missing = () => !state.file ? 'Still to do: upload your artwork.' : state.fit && !$('#se-fit-pc').value.trim() ? 'Still to do: add the postcode for the fitting quote.' : '';
+  VEFiles.ready(missing);
   cartBtn.addEventListener('click', async () => {
-    if (!state.file) { showFlash('Still to do: upload your artwork.', 'error'); $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
+    if (missing()) { showFlash(missing(), 'error'); if (state.file) $('#se-fit-pc').focus(); else $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
     const postcode = $('#se-fit-pc').value.trim().toUpperCase();
-    if (state.fit && !postcode) { showFlash('Still to do: add the postcode for the fitting quote.', 'error'); $('#se-fit-pc').focus(); return; }
     refreshThickness();
     const q = quote();
     const notes = $('#se-notes').value.trim();
@@ -1374,7 +1371,7 @@
         const err = await r.json().catch(() => ({}));
         throw new Error(err.description || 'Cart error');
       }
-      VEFiles.added({ what: q.qty + ' × ' + state.colourName + (q.qty > 1 ? ' decals, ' : ' decal, ') + toCm(state.width) + ' × ' + toCm(state.height) + ' cm, ' + fmt(q.total), more: 'Add another design', again: nextDesign });
+      VEFiles.added({ what: q.qty + ' × ' + state.colourName + (q.qty > 1 ? ' decals, ' : ' decal, ') + toCm(state.width) + ' × ' + toCm(state.height) + ' cm, ' + neat(q.total), more: 'Add Another Design', again: nextDesign });
     } catch (e) {
       showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }

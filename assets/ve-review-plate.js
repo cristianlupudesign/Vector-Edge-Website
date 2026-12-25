@@ -15,6 +15,7 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
   function money(n) { return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function neat(n) { return money(n).replace(/\.00$/, ''); }   /* on the page £203, on the order £203.00 */
 
   /* PRICES ARE A FIRST PASS. One 12 cm plate is the £24.95 it always was: the NFC chip plus the
      plate by area. Bands are marginal, so every extra plate adds to the total. */
@@ -219,22 +220,23 @@
   function refreshPrice() {
     var q = quoteNow(), size = state.cm + ' × ' + state.cm + ' cm', small = $('rp-small'), rows = document.querySelectorAll('#rp-tiers .se-tier');
     if (ready) VEFiles.keep('review-plate', settings());
-    $('rp-total').textContent = money(q.total);
-    small.textContent = q.qty > 1 ? q.qty + ' × ' + money(q.each) + ' each' : size;
+    $('rp-total').textContent = neat(q.total);
+    small.textContent = q.qty > 1 ? q.qty + ' × ' + neat(q.each) + ' each' : size;
     small.classList.toggle('is-many', q.qty > 1);
     $('se-post').textContent = VEFiles.post(q.total);
     $('rp-sizeval').textContent = size;
     PRICE.tiers.forEach(function (t, i) {
       var at = VEPiece.quote(raw, t[0]), next = PRICE.tiers[i + 1];
       rows[i].classList.toggle('is-active', q.qty >= t[0] && (!next || q.qty < next[0]));
-      rows[i].innerHTML = at.variant === null ? '<b>' + t[0] + '</b><span>by quote</span>' : '<b>' + t[0] + ' for ' + money(at.total) + '</b>' + (t[0] > 1 ? '<span>' + money(at.each) + ' each</span>' : '');
+      rows[i].innerHTML = at.variant === null ? '<b>' + t[0] + '</b><span>by quote</span>' : '<b>' + t[0] + ' for ' + neat(at.total) + '</b>' + (t[0] > 1 ? '<span>' + neat(at.each) + ' each</span>' : '');
     });
     $('rp-caption').textContent = size + ', next to a phone. 3 mm acrylic with an NFC chip and a QR code, the print sealed behind the face.';
-    $('ve-rpe-add').firstElementChild.textContent = q.variant === null ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the change' : 'Add to cart';
+    $('ve-rpe-add').firstElementChild.textContent = q.variant === null ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the Change' : 'Add to Cart';
     showGate();
   }
   function showGate(wrong) {
     var g = $('ve-rpe-gate'), ok = state.link.ok;
+    $('ve-rpe-add').setAttribute('aria-disabled', !ok);   /* an outline until the link is there; pressing it says what is missing */
     if (wrong) { g.className = 've-rpe-gate bad'; VEFiles.tell(g, wrong); return; }
     g.className = 've-rpe-gate' + (ok && reviews() ? ' ok' : '');   /* ok = nothing to say */
     VEFiles.tell(g, !ok ? 'Still to do: add your ' + (wifi() ? 'Wi-Fi name and password' : reviews() ? 'review link' : 'link') + ' in step 1.'
@@ -476,7 +478,7 @@
     print.then(function (P) { return fetch('/cart/add.js', { method: 'POST', headers: { Accept: 'application/json' }, body: VEFiles.form(q.variant, Object.assign(F, P.lines), up.concat(P.files), q.qty) }); })
       .then(function (r) { if (r.ok) return r.json(); return r.json().catch(function () { return {}; }).then(function (e) { throw new Error(e.description || 'please try again'); }); })
       .then(function () {
-        VEFiles.added({ what: q.qty + ' ' + F.Product.toLowerCase() + (q.qty > 1 ? 's, ' : ', ') + F.Size + ', ' + F.Price, more: 'Add another plate', again: function () { $('rp-linkblock').scrollIntoView({ block: 'center' }); } });
+        VEFiles.added({ what: q.qty + ' ' + F.Product.toLowerCase() + (q.qty > 1 ? 's, ' : ', ') + F.Size + ', ' + F.Price, more: 'Add Another Plate', again: function () { $('rp-linkblock').scrollIntoView({ block: 'center' }); } });
       })
       .catch(function (e) { showGate('Not in your cart yet: ' + VEFiles.sorry(e)); $('ve-rpe-gate').scrollIntoView({ block: 'center' }); VEFiles.until(function () { showGate(); }); })
       .then(function () { b.classList.remove('is-busy'); b.disabled = false; });

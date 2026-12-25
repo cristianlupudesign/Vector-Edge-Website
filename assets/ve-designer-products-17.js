@@ -147,7 +147,7 @@
       '<circle cx="66" cy="372" r="26" fill="#0E141E" stroke="#4B5A70" stroke-width="2.5"/><path d="M66 372L52 356" stroke="#F5F7FA" stroke-width="4" stroke-linecap="round"/><circle cx="534" cy="372" r="26" fill="#0E141E" stroke="#4B5A70" stroke-width="2.5"/><path d="M534 372L546 354" stroke="#F5F7FA" stroke-width="4" stroke-linecap="round"/>' +
       '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><rect width="' + P.W + '" height="' + P.H + '" rx="' + P.round + '" fill="#fff" filter="url(#vedsh)"/>' + asSvg(P) +
       P.write.map(function (w, i) { var t = PEN[w.what] || '', px = Math.min(6.4, w.h * .78); px = Math.min(px, px * (w.w - 2) / D.measure(t, 'Marker', px)); return '<g transform="rotate(' + (i % 2 ? .8 : -1.2) + ' ' + w.x + ' ' + w.y + ')">' + D.text(w.x + 1.6, w.y - .9, t, px.toFixed(2), '#1B2A6B', 'Marker', 'start') + '</g>'; }).join('') + '</g>' +
-      D.note('PEN SHOWN AS AN EXAMPLE', 368) + D.note('YOUR LABELS COME WITH THE LINES EMPTY', 384) + '</svg>';
+      D.note('PEN SHOWN AS AN EXAMPLE', 384 - 16 * D.big) + D.note('YOUR LABELS COME WITH THE LINES EMPTY', 384) + '</svg>';
   };
 
   var unit = 0, isOwn = function (s) { return s.head === OWN; }, hasLogo = function (s, api) { return !!api.file('logo'); };
@@ -208,7 +208,7 @@
     },
     photo: function (s, api) { return onBoiler(plan(s, api)); },
     draw: function (s, api) {
-      var P = plan(s, api), k = Math.min(400 / P.W, 276 / P.H, 5.4), x = 40 + (400 - P.W * k) / 2, y = 176 - P.H * k / 2, w = P.W * k, h = P.H * k;
+      var P = plan(s, api), k = Math.min(400 / P.W, 276 / P.H, 5.4), x = Math.max(12, 72 - 32 * D.big) + (400 - P.W * k) / 2, y = 176 - P.H * k / 2, w = P.W * k, h = P.H * k;
       return D.frame(false) + '<rect x="' + (x + 2) + '" y="' + (y + 4) + '" width="' + w + '" height="' + h + '" rx="' + P.round * k + '" fill="rgba(0,0,0,.35)"/><g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + asSvg(P) + '</g>' +
         D.dimH(x, x + w, y + h + 16, P.W + ' MM') + D.dimV(x + w + 14, y, y + h, P.H + ' MM') + D.known(462, 128, y + h, k * 10, ['card', 'coin']);
     }
@@ -314,7 +314,7 @@
       { t: 'colour', id: 'bg', label: 'Label colour', v: 'Black', palette: 'print', help: 'The numbers are white or black, whichever reads best on it.' },
       { t: 'text', id: 'gym', label: 'Your gym’s name under the number', opt: true, v: '', max: 40, ph: 'KERVO GYM' },
       { t: 'cards', id: 'lam', label: 'Laminate', ask: 'Clear laminate over the print?', v: 'No', opts: [['No', 'For home gyms and light use'], ['Yes', 'A clear film on top, for busy gyms']], help: 'They go on clean, smooth metal: wipe off oil and dust first. Powder-coated? Ask us for one label to try first.' },
-      { t: 'chips', id: 'sets', label: 'Machines with these numbers', ask: 'How many machines have these numbers', v: '1', opts: ['1', '2', '3', '4', '5', '6', '8', '10', MORE], help: function (s) { return 'One set of ' + setOf(s) + ' labels for each. Other machines? Use “Add this and do another” below.'; } },
+      { t: 'chips', id: 'sets', label: 'Machines with these numbers', ask: 'How many machines have these numbers', v: '1', opts: ['1', '2', '3', '4', '5', '6', '8', '10', MORE], help: function (s) { return 'One set of ' + setOf(s) + ' labels for each. Other machines? Use “Add This and Do Another” below.'; } },
       { t: 'text', id: 'setsx', label: 'How many machines', v: '', max: 3, ph: '12', req: true, reqName: 'how many machines', when: function (s) { return s.sets === MORE; } },
       { t: 'confirm', id: 'ok', text: 'I’ve checked the numbers and measured a plate.' }
     ],
@@ -430,7 +430,7 @@
       '<path d="M84 -10H196L46 400H-66Z" fill="#fff" opacity=".13"/><path d="M318 -10H438L288 400H168Z" fill="#fff" opacity=".1"/><path d="M462 -10H484L334 400H312Z" fill="#fff" opacity=".1"/></g>' +
       '<path d="M464 -10L560 302H610V-10Z" fill="url(#vedpp)"/><path d="M464 -10L560 302" stroke="#05070A" stroke-width="5"/><path d="M-10 348Q270 328 610 292V318Q290 350 -10 372Z" fill="#10151C"/>' +
       '<path d="M-10 336L372 302" stroke="#06080B" stroke-width="16" stroke-linecap="round"/><path d="M-10 330L368 297" stroke="#4A5563" stroke-width="2.4"/><path d="M168 320L64 412" stroke="#06080B" stroke-width="21" stroke-linecap="round"/><path d="M162 322L62 410" stroke="#3B4553" stroke-width="3"/>' +
-      '<text x="360" y="388" text-anchor="middle" fill="#2A3442" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1.4" font-size="11">INSIDE THE GLASS, READ FROM OUTSIDE</text></svg>';
+      D.word(380, 388, 'INSIDE THE GLASS, READ FROM OUTSIDE', 11, '#2A3442') + '</svg>';
   };
   VED.register('parking-permits', {
     name: 'Numbered parking permits', group: G, anchor: 'print', tiers: CLUB.tiers(STICKER), minTotal: CLUB.minTotal,
@@ -489,7 +489,7 @@
       var R = permits(s), big = widest(R), z = PSIZE[s.size], k = Math.min(330 / z[0], 226 / z[1]), w = z[0] * k, h = z[1] * k, x = 56 + (330 - w) / 2, y = 26, o = D.frame(false), round = 5 * z[1] / 70;
       var one = function (e, px, py, q) { return '<rect x="' + (px + 2) + '" y="' + (py + 4) + '" width="' + z[0] * q + '" height="' + z[1] * q + '" rx="' + round * q + '" fill="rgba(0,0,0,.35)"/><g transform="translate(' + px.toFixed(2) + ' ' + py.toFixed(2) + ') scale(' + q.toFixed(4) + ')">' + asSvg(permit(s, api, e, big)) + '</g>'; };
       o += one(R[0], x, y, k) + D.dimH(x, x + w, y + h + 14, z[0] + ' MM') + D.dimV(x + w + 13, y, y + h, z[1] + ' MM') + D.known(466, 96, y + h, k * 10, ['card', 'coin']);
-      if (R[1]) { var q = 96 / z[0], n = R.length, py = 300; o += one(R[1], x, py, q); if (n > 2) o += one(R[n - 1], x + w - 96, py, q); if (n > 3) o += '<text x="' + (x + w / 2) + '" y="' + (py + 38) + '" text-anchor="middle" fill="rgba(234,240,251,.7)" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="12">' + (n - 3) + ' MORE</text>'; }
+      if (R[1]) { var q = 96 / z[0], n = R.length, py = 300; o += one(R[1], x, py, q); if (n > 2) o += one(R[n - 1], x + w - 96, py, q); if (n > 3) o += D.note((n - 3) + ' MORE', py + 34 + 4 * D.big, false, x + w / 2); }
       return o;
     }
   });

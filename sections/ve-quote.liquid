@@ -1,7 +1,7 @@
 {%- comment -%} Vector Edge — Get a Quote. The "What do you need?" select reveals service-specific follow-up fields so quotes arrive with the details already in. Hidden groups are disabled so they never submit. {%- endcomment -%}
 <style>
   #shopify-section-{{ section.id }} .ve-q { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
-  .ve-q__grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
+  .ve-q__grid { display:grid; grid-template-columns:var(--ve-two) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
   .ve-q__form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem var(--ve-gap); }
   .ve-q__form [hidden], .ve-q .is-off { display:none !important; }
   .ve-q__full { grid-column:1 / -1; }
@@ -216,7 +216,7 @@
         {%- if section.settings.phone_e164 != blank -%}<a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ section.settings.wa_text | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
         <h2>We fit at your van, shop or office — travel</h2>
         <table class="ve-q__zones">
-          <tr><td>HA1 to HA6, UB8 to UB10, WD3</td><td>Free</td></tr>
+          <tr><td class="ve-code">HA1 to HA6, UB8 to UB10, WD3</td><td>Free</td></tr>
           <tr><td>Up to an hour away (Watford, Slough, Heathrow)</td><td>£25 or less</td></tr>
           <tr><td>Up to 90 minutes away (Reading, Luton, Guildford)</td><td>£50</td></tr>
           <tr><td>Further afield</td><td>Just ask</td></tr>
@@ -238,7 +238,7 @@
     { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Free · No obligation" },
     { "type":"text","id":"title","label":"Title","default":"Get a free mockup & price" },
     { "type":"textarea","id":"intro","label":"Intro","default":"Tell us what you need and we will send you a free mockup and a fixed price within 48 hours. No call centres — you deal straight with the fitter." },
-    { "type":"text","id":"button_label","label":"Submit label","default":"Send my request" },
+    { "type":"text","id":"button_label","label":"Submit label","default":"Send My Request" },
     { "type":"text","id":"phone_display","label":"Phone (display)","info":"Leave blank to hide" },
     { "type":"text","id":"phone_e164","label":"Phone / WhatsApp number (international, e.g. +447123456789)","info":"Enables call + WhatsApp buttons" },
     { "type":"text","id":"email","label":"Email","default":"support@vectoredge.co.uk" },

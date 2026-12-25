@@ -62,8 +62,8 @@
 <style>
   .ve-area { padding-top:5.6rem; padding-bottom:5.6rem; }
   .ve-area--next { padding-top:0; }                      /* follows a band of the same ground */
-  .ve-area__hero, .ve-area__two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--ve-gap); align-items:center; }
-  .ve-area__two { grid-template-columns:minmax(0,2fr) minmax(0,1fr); align-items:start; }
+  .ve-area__hero, .ve-area__two { display:grid; grid-template-columns:minmax(0,1fr) var(--ve-two); gap:var(--ve-gap); align-items:center; }
+  .ve-area__two { grid-template-columns:var(--ve-two) minmax(0,1fr); align-items:start; }
   .ve-area__hero p { margin:0 0 1.4rem; }
   .ve-area__travel { font-weight:700; }
   .ve-area__ctas { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:2.4rem; }
@@ -72,7 +72,6 @@
   .ve-area .ve-headline { margin-bottom:2rem; }
   .ve-area__what { display:block; font-size:1.5rem; font-weight:500; color:var(--ve-muted); }
   .ve-area__more { margin:2rem 0 0; font-size:1.6rem; line-height:1.6; }
-  .ve-area__more a, .ve-area__also a { color:inherit; font-weight:700; text-underline-offset:.3rem; }
   .ve-area__steps { counter-reset:s; list-style:none; margin:0; padding:0; border-top:1px solid var(--ve-line); }
   .ve-area__steps li { counter-increment:s; position:relative; padding:1.5rem 0 1.5rem 3.4rem; border-bottom:1px solid var(--ve-line); font-size:1.7rem; line-height:1.4; }
   .ve-area__steps li::before { content:counter(s); position:absolute; left:0; top:1.4rem; font:700 2.4rem/1 var(--font-heading-family); color:var(--ve-accent); }
@@ -100,8 +99,8 @@
     <p>{{ intro }}</p>
     <p class="ve-area__travel">{{ travel }}</p>
     <div class="ve-area__ctas">
-      <a class="button button--primary" href="/pages/get-a-quote?service=van">Get a free mockup</a>
-      <a class="button button--secondary" href="https://wa.me/447348580359?text={{ wa }}" target="_blank" rel="noopener">WhatsApp a photo of your van</a>
+      <a class="button button--primary" href="/pages/get-a-quote?service=van">Get a Free Mockup</a>
+      <a class="button button--secondary" href="https://wa.me/447348580359?text={{ wa }}" target="_blank" rel="noopener">WhatsApp a Photo of Your Van</a>
     </div>
   </div>
   <div>{%- if hero -%}{{ hero | image_url: width: 1600 | image_tag: widths: '480,750,1000,1400,1600', sizes: '(min-width: 990px) 66vw, (min-width: 750px) 50vw, 100vw', class: 've-area__photo', loading: 'eager', fetchpriority: 'high', alt: 'Voltorb Electrical van signwritten in cut vinyl by Vector Edge' }}{%- endif -%}</div>
@@ -160,7 +159,7 @@
     <details class="ve-fold"><summary>{{ q3 }}</summary><div><p>{{ a3 }}</p></div></details>
     <details class="ve-fold"><summary>{{ q4 }}</summary><div><p>{{ a4 }}</p></div></details>
   </div>
-  <div class="ve-area__ctas"><a class="button button--primary" href="/pages/get-a-quote?service=van">Get a free mockup</a><a class="button button--secondary" href="tel:+447348580359">Call 07348 580 359</a></div>
+  <div class="ve-area__ctas"><a class="button button--primary" href="/pages/get-a-quote?service=van">Get a Free Mockup</a><a class="button button--secondary" href="tel:+447348580359">Call 07348 580 359</a></div>
   <ul class="ve-area__towns" role="list" aria-label="Other areas we cover">
     {%- assign towns = 'ruislip,harrow,uxbridge,hillingdon,hayes,northolt,ealing,wembley' | split: ',' -%}
     {%- for t in towns -%}{%- unless t == slug -%}<li><a href="/pages/vehicle-graphics-{{ t }}">{{ t | capitalize }}</a></li>{%- endunless -%}{%- endfor -%}

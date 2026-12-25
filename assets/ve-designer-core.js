@@ -21,6 +21,8 @@
   var flash = null, busy = false, said = '', made = 0;   /* a note under one step; an add on its way; the messages on screen; designs added without leaving */
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var esc = VED.esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  /* a size box reads as one phrase: 60 cm wide. The step's own names (Width, Height) stay for messages and screen readers */
+  var READS = { Width: 'wide', Wide: 'wide', Height: 'high', High: 'high', 'Capital letter height': 'tall capitals', Size: '' };
   var together = function (t) { return t.replace(/(\d) (mm|cm|m)\b/g, '$1\u00a0$2'); };   // a number and its unit stay on one line
   var money = function (n) { return '£' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ''); };
   var quoteLink = function (t) { return '<a href="' + esc(opts.quote) + '">' + (t || 'Get a free mockup and price') + '</a>'; };
@@ -281,7 +283,8 @@
      Some already begin with what to do ("Check line 3: ...") */
   function note(level, msg, attrs) {
     var say = level === 'warn' ? 'Check this:' : level !== 'error' ? '' : /^(Enter|Upload|Type|Tell|Tick|Add|Pick|Choose|Paste)\b/.test(msg) ? 'Still to do:' : 'Fix this first:';
-    return '<div class="ved-note is-' + level + '"' + (attrs || '') + '>' + (say && !/^(Check|Please) /.test(msg) ? '<b>' + say + '</b> ' : '') + msg + '</div>';
+    if (say && !/^(Check|Please) /.test(msg)) msg = '<b>' + say + '</b> ' + msg.replace(/^(Enter|Upload|Type|Tell|Tick|Add|Pick|Choose|Paste|Keep|Your?|The|That|That’s|This|These|There|We|With|Without|An?|At|On|One|Three|Some|Every|None|Nothing|No|Only|Line|Posters|Stickers)(?=[ ’])/, function (w) { return w.toLowerCase(); });   /* it goes on after the colon */
+    return '<div class="ved-note is-' + level + '"' + (attrs || '') + '>' + msg + '</div>';
   }
 
   /* ---------- step controls ---------- */
@@ -301,7 +304,7 @@
       /* the width (or the only measurement) gets a slider; the box beside it still takes a typed size */
       var slid = st.fields.filter(function (f) { return /wid/i.test(f.l); })[0] || (st.fields.length === 1 ? st.fields[0] : null);
       var range = !slid || st.slider === false ? '' : '<input type="range" class="ved-range" id="' + ID(st, slid.k) + '-r" data-k="' + st.id + '_' + slid.k + '" data-size="' + st.id + '" min="' + val(slid.min, S) + '" max="' + val(slid.max, S) + '" step="' + (slid.slide || slid.step || 1) + '" value="' + S[st.id + '_' + slid.k] + '" aria-label="' + esc(slid.l) + '">';
-      return range + '<div class="ved-dims">' + st.fields.map(function (f) { return '<label class="ved-dim"><input type="number" inputmode="decimal" id="' + ID(st, f.k) + '" data-k="' + st.id + '_' + f.k + '" data-size="' + st.id + '" min="' + val(f.min, S) + '" max="' + val(f.max, S) + '" step="' + (f.step || 1) + '" value="' + S[st.id + '_' + f.k] + '"><span>' + (st.unit || 'cm') + ' ' + esc(f.l) + '</span></label>'; }).join('') + '</div>' + pre;
+      return range + '<div class="ved-dims">' + st.fields.map(function (f) { return '<label class="ved-dim"><input type="number" inputmode="decimal" id="' + ID(st, f.k) + '" data-k="' + st.id + '_' + f.k + '" data-size="' + st.id + '" min="' + val(f.min, S) + '" max="' + val(f.max, S) + '" step="' + (f.step || 1) + '" value="' + S[st.id + '_' + f.k] + '" aria-label="' + esc(f.l + ' in ' + (st.unit || 'cm')) + '"><span>' + (st.unit || 'cm') + ' ' + esc(f.l in READS ? READS[f.l] : f.l.toLowerCase()) + '</span></label>'; }).join('') + '</div>' + pre;
     },
     cards: function (st, picker) {
       return '<div class="ved-cards' + (picker ? ' ved-picker' : '') + '"' + tiles(val(st.opts, S).map(function (o) { return o[0]; }), 0, picker ? 104 : 164, picker ? 16 : 19) + '>' + val(st.opts, S).map(function (o) {
@@ -371,41 +374,46 @@
     if (o.nodeName === 'TEXTAREA' && o !== document.activeElement && o.value !== n.value) o.value = n.value;
     if (o.nodeName === 'INPUT') { if (o.type === 'checkbox') o.checked = n.checked; else if (o.type !== 'file' && o !== document.activeElement && o.value !== n.value) o.value = n.value; }
   }
+  /* one node (old, in o) is made to match c. What is the same already is not touched at all: a slow phone pays for every touch */
+  function match(o, old, c) {
+    if (old.nodeType === 3 && c.nodeType === 3) { if (old.data !== c.data) old.data = c.data; return; }
+    if (/ved-(swatches|fonts)/.test(o.className) && old.nodeType === 1 && c.nodeType === 1 && old.hasAttribute('tabindex')) c.setAttribute('tabindex', old.getAttribute('tabindex'));   /* one Tab stop for the row: ve-editor-a11y.js puts it there */
+    if (old.isEqualNode(c)) return;
+    if (old.nodeType === 1 && c.nodeType === 1 && old.nodeName === c.nodeName && !(old.nodeName === 'INPUT' && old.type !== c.type)) {
+      syncAttrs(old, c); syncKids(old, c);
+      if (old.nodeName === 'SELECT') old.selectedIndex = c.selectedIndex;
+      return;
+    }
+    if (old.parentNode === o) o.replaceChild(c, old);   /* a box that still has the cursor in it says so when it goes, and that redraws the steps from in here */
+  }
   function syncKids(o, n) {
     var nk = Array.prototype.slice.call(n.childNodes), ok = o.childNodes;
-    nk.forEach(function (c, i) {
-      var old = ok[i];
-      if (!old) return o.appendChild(c);
-      if (old.isEqualNode(c)) return;
-      if (old.nodeType === 1 && c.nodeType === 1 && old.nodeName === c.nodeName && !(old.nodeName === 'INPUT' && old.type !== c.type)) {
-        syncAttrs(old, c); syncKids(old, c);
-        if (old.nodeName === 'SELECT') old.selectedIndex = c.selectedIndex;
-        return;
-      }
-      if (old.parentNode === o) o.replaceChild(c, old);   /* a box that still has the cursor in it says so when it goes, and that redraws the steps from in here */
-    });
+    nk.forEach(function (c, i) { if (ok[i]) match(o, ok[i], c); else o.appendChild(c); });
     while (ok.length > nk.length) o.removeChild(o.lastChild);
   }
   function morph(el, html) { var t = document.createElement('div'); t.innerHTML = html; syncKids(el, t); }
 
   /* how wide the tiles can be: the steps' box without its side padding */
   function inner() { var s = $('.ved-steps'), c = getComputedStyle(s); one = parseFloat(getComputedStyle(document.documentElement).fontSize) / 10 || 1; return s.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); }
+  var drawn = [], draws = 0;   /* the HTML each step was last drawn from: a step that comes out the same is skipped */
   function renderSteps() {
     base = null; settle(); room = room || inner();
-    var n = 0, html = '', near = messages().filter(function (m) { return m.near; });
+    var n = 0, now = [], box = $('.ved-steps'), mine = ++draws, near = messages().filter(function (m) { return m.near; });
     cfg.steps.forEach(function (st) {
       if (st.when && !st.when(S, api)) return;
       var lab = st.t === 'qty' ? 'Quantity' : st.ask || (st.t === 'colour' && !/colour/i.test(st.label) ? st.label + ' colour' : st.label);   /* ask = the question on the page; label stays the name in lists and orders */
       if (lab) n++;
       var tall = /^(hours|cards|picker)$/.test(st.t), say = flash && flash.id && flash.id === st.id ? (flash.err ? note('error', flash.html, ' role="alert"') : '<div class="ved-note" role="status">' + flash.html + '</div>') : '';
-      var side = [val(st.opt, S) ? 'Optional' : '', st.t === 'text' && st.max ? '<span data-count="' + st.id + '">' + String(S[st.id]).length + ' / ' + st.max + '</span>' : ''].filter(Boolean).join(' · ');
+      var side = [val(st.opt, S) ? 'optional' : '', st.t === 'text' && st.max ? '<span data-count="' + st.id + '">' + String(S[st.id]).length + ' / ' + st.max + '</span>' : ''].filter(Boolean).join(' · ');
       /* the group name is read out with each choice: "Size, A4, not pressed" */
-      html += '<div class="ved-step" data-step="' + (st.id || '') + '"' + (lab && /^(chips|cards|picker|font|colour|size|hours|qty)$/.test(st.t) ? ' role="group" aria-label="' + esc(lab) + '"' : '') + '>' + (lab ? '<div class="ved-label"><span><b>' + ('0' + n).slice(-2) + '</b> ' + esc(lab) + (st.unit ? ', ' + st.unit : '') + '</span>' + (side ? '<span class="ved-opt">' + side + '</span>' : '') + '</div>' : '') +
-        (tall ? '<div class="ved-say">' + say + '</div>' : '') + C[st.t](st) + (st.help && val(st.help, S) ? '<span class="ved-sub">' + esc(val(st.help, S)).replace('Get a free mockup and price', quoteLink()) + '</span>' : '') +
-        (st.pages ? '<span class="ved-sub"><b>Several designs, all this size?</b> Send one PDF with a ' + st.pages + ' on each page and set the quantity to the number of pages: it costs less each. Separate pictures, or different sizes? Use “Add this and do another” at the end.</span>' : '') + (notes[st.id] ? '<div class="ved-note" role="status">' + notes[st.id] + '</div>' : '') +
-        near.filter(function (m) { return m.id === st.id && !say; }).map(function (m) { return note(m.level, m.msg); }).join('') + (tall ? '' : say) + '</div>';
+      now.push('<div class="ved-step" data-step="' + (st.id || '') + '"' + (lab && /^(chips|cards|picker|font|colour|size|hours|qty)$/.test(st.t) ? ' role="group" aria-label="' + esc(lab) + '"' : '') + '>' + (lab ? '<div class="ved-label"><span><b>' + ('0' + n).slice(-2) + '</b> ' + esc(lab) + (st.unit ? ', ' + st.unit : '') + '</span>' + (side ? '<span class="ved-opt">' + side + '</span>' : '') + '</div>' : '') +
+        (tall ? '<div class="ved-say">' + say + '</div>' : '') + C[st.t](st) + (st.help && val(st.help, S) ? '<span class="ved-sub">' + esc(val(st.help, S)).replace(/`([^`]+)`/g, '<span class="ved-code">$1</span>').replace('Get a free mockup and price', quoteLink()) + '</span>' : '') +
+        (st.pages ? '<span class="ved-sub"><b>Several designs, all this size?</b> Send one PDF with a ' + st.pages + ' on each page and set the quantity to the number of pages: it costs less each. Separate pictures, or different sizes? Use “Add This and Do Another” at the end.</span>' : '') + (notes[st.id] ? '<div class="ved-note" role="status">' + notes[st.id] + '</div>' : '') +
+        near.filter(function (m) { return m.id === st.id && !say; }).map(function (m) { return note(m.level, m.msg); }).join('') + (tall ? '' : say) + '</div>');
     });
-    morph($('.ved-steps'), html);
+    if (drawn.box !== box || drawn.length !== now.length || box.childNodes.length !== now.length) { drawn = now.slice(); drawn.box = box; morph(box, now.join('')); }
+    else now.forEach(function (h, i) { if (h === drawn[i]) return; drawn[i] = h; var t = document.createElement('div'); t.innerHTML = h; match(box, box.childNodes[i], t.firstChild); });
+    if (mine !== draws) { drawn = []; return renderSteps(); }   /* a box that went redrew the steps half way through this: once more, from the answers as they are now */
     Array.prototype.forEach.call(root.querySelectorAll('.ved-steps [data-tick]'), function (c) { c.checked = !!S[c.dataset.tick]; });   /* a tick made by hand is not in the HTML, so the redraw can't see it */
   }
 
@@ -500,46 +508,53 @@
      artwork plane onto its corners. Re-run after every paint (the stage HTML is rewritten) and
      whenever the stage changes size. */
   var stage = null;   /* the stage's size, measured again only when it changes: asking on every redraw costs a slow phone a third of the time */
+  function size() { var st = $('.ved-stage'); stage = stage || [st.clientWidth, st.clientHeight]; return stage; }
+  /* small print is 12 of the drawing's 600 across: how much bigger it has to be drawn to stand 11px high here (at most twice, 1 on a computer) */
+  function fine() { var k = Math.min(size()[0] / 600, stage[1] / 400); return k > 0 ? Math.max(1, Math.min(2, Math.round(1100 / 12 / k) / 100)) : 1; }
+  function clear(draw, v) { VED.D.said = []; return VED.D.room(draw.call(cfg, v, api)); }   /* a drawing whose words stand clear of the ground's chevrons */
   function fitScene() {
     var st = $('.ved-stage'), sc = st && st.querySelector('.ved-scene'); if (!sc) return;
     var Z = VED.SCENES[sc.dataset.scene], v = Z.view || [0, 0, Z.w, Z.h], w, h;
-    stage = stage || [st.clientWidth, st.clientHeight]; w = stage[0]; h = stage[1];
+    size(); w = stage[0]; h = stage[1];
     var k = Math.min(Math.max(w / Z.w, h / Z.h), w / (v[2] - v[0]), h / (v[3] - v[1]));
     var place = function (size, view, c) { var s = size * k; return s <= view ? (view - s) / 2 : Math.min(0, Math.max(view - s, view / 2 - c * k)); };
     sc.style.transform = 'translate(' + place(Z.w, w, (v[0] + v[2]) / 2) + 'px,' + place(Z.h, h, (v[1] + v[3]) / 2) + 'px) scale(' + k + ')';
     Array.prototype.forEach.call(sc.querySelectorAll('.ved-scene-art'), function (a) { var P = Z.planes[+a.dataset.plane]; a.style.transform = 'matrix3d(' + VED.D.homography(P.aw || 600, P.ah || 600, P.quad) + ')'; });
   }
+  function resized() { stage = null; if (Math.abs(fine() - VED.D.big) > .03) paint(); else fitScene(); }
   function views(on, avail) {
     var v = $('.ved-views'), eg = (VED.EG || {})[cfg.key], egOn = !!eg && S._view === 'eg', both = avail && !cfg.photoOnly; if (!v) return;
     var chip = function (k, name, pressed) { return '<button type="button" class="ved-tab" data-view="' + k + '" aria-pressed="' + pressed + '">' + esc(name) + '</button>'; };
     var html = (eg ? chip('eg', 'Example', egOn) : '') + (both ? chip('photo', cfg.photoLabel || 'In place', on && !egOn) + chip('flat', cfg.flatLabel || 'To scale', !on && !egOn) : eg ? chip('photo', 'Your design', !egOn) : '');
-    v.hidden = !html;
+    hide(v, !html);
     if (v.innerHTML !== html) v.innerHTML = html;
-    $('.ved-foot2').textContent = egOn ? 'A made-up example · yours shows here as you design it' : cfg.quoteOnly && !on ? 'A first idea · not to scale' : on && !cfg.flatLabel ? 'Shown in place · not to scale' : 'Preview to scale · not a print proof';
+    put('.ved-foot2', egOn ? 'A made-up example · yours shows here as you design it' : cfg.quoteOnly && !on ? 'A first idea · not to scale' : on && !cfg.flatLabel ? 'Shown in place · not to scale' : 'Preview to scale · not a print proof');
   }
 
+  function put(q, words) { var e = $(q); if (e.textContent !== words) e.textContent = words; }
+  function hide(e, off) { if (e.hidden !== !!off) e.hidden = !!off; }
   function paint() {
     settle(); keep(); stash();   /* every change ends in a paint, so this is where remembered answers are saved */
-    VED.D.odd = {};
-    var v = seen(), photo = cfg.photo && S._view !== 'flat' && VED.SCENES ? cfg.photo(v, api) : '', svg = '<svg viewBox="0 0 600 400" role="img" aria-label="' + esc(cfg.name) + ' preview">' + cfg.draw(v, api) + '</svg>';
+    VED.D.odd = {}; VED.D.big = fine();
+    var v = seen(), photo = cfg.photo && S._view !== 'flat' && VED.SCENES ? clear(cfg.photo, v) : '', svg = '<svg viewBox="0 0 600 400" role="img" aria-label="' + esc(cfg.name) + ' preview">' + clear(cfg.draw, v) + '</svg>';
     var eg = S._view === 'eg' && (VED.EG || {})[cfg.key];
     morph($('.ved-stage'), eg ? '<img class="ved-eg" src="' + esc(eg.src) + '" alt="' + esc(eg.alt) + '" width="1200" height="800">' : photo || svg);
     views(!!photo, !!photo || (cfg.photo && VED.SCENES && S._view === 'flat' && !!cfg.photo(v, api))); fitScene();
-    $('.ved-meta').innerHTML = eg ? '' : '<b>' + together(esc(cfg.meta(v, api))) + '</b>';
+    morph($('.ved-meta'), eg ? '' : '<b>' + together(esc(cfg.meta(v, api))) + '</b>');
     var p = priceNow(), msgs = messages(), blocked = msgs.some(function (m) { return m.level === 'error'; });
-    $('.ved-total').textContent = money(p.total);
-    $('.ved-post').textContent = p.variant ? withPost(p.total) : '';
-    var row = $('.ved-tiers'); if (row) { morph(row, breaks()); row.style.setProperty('--c', (bands.match(/\d+/) || [1])[0]); }
-    $('.ved-unit').textContent = p.qty > 1 ? p.qty + ' × ' + money(p.each) + ' each' : '';
+    put('.ved-total', money(p.total));
+    put('.ved-post', p.variant ? withPost(p.total) : '');
+    var row = $('.ved-tiers'), cols; if (row) { morph(row, breaks()); cols = String((bands.match(/\d+/) || [1])[0]); if (row.style.getPropertyValue('--c') !== cols) row.style.setProperty('--c', cols); }
+    put('.ved-unit', p.qty > 1 ? p.qty + ' × ' + money(p.each) + ' each' : '');
     var tell = function (h) { if (h !== said) $('.ved-msgs').innerHTML = said = h; }, words = msgs.filter(function (m) { return !m.quiet && !m.near; }).map(function (m) { return note(m.level, m.msg); }).join('');   /* only when it changes: a screen reader reads this box out */
     var btn = $('.ved-add'), q = $('.ved-quote');
-    btn.hidden = !p.variant || !!cfg.quoteOnly; q.hidden = !!p.variant && !cfg.quoteOnly;
-    var again = $('.ved-again'); again.hidden = $('.ved-made').hidden = btn.hidden || !!swap; again.disabled = busy; again.setAttribute('aria-disabled', blocked);
-    $('.ved-made').innerHTML = made ? '<b>' + made + (made === 1 ? ' design' : ' designs') + ' added.</b> <a href="/cart">Go to cart</a>' : 'Keeps your size and settings, ready for the next one.';
-    if (p.total + inCart < POST_FREE) $('.ved-made').insertAdjacentText('beforeend', (made ? '. One ' : ' One ') + money(POST) + ' delivery for your whole cart, free from ' + money(POST_FREE) + '.');
+    hide(btn, !p.variant || cfg.quoteOnly); hide(q, p.variant && !cfg.quoteOnly);
+    var again = $('.ved-again'); hide(again, btn.hidden || swap); hide($('.ved-made'), again.hidden); again.disabled = busy; again.setAttribute('aria-disabled', blocked);
+    morph($('.ved-made'), (made ? '<b>' + made + (made === 1 ? ' design' : ' designs') + ' added.</b> <a href="/cart">Go to cart</a>' : 'Keeps your size and settings, ready for the next one.') +
+      (p.total + inCart < POST_FREE ? (made ? '. One ' : ' One ') + money(POST) + ' delivery for your whole cart, free from ' + money(POST_FREE) + '.' : ''));
     btn.disabled = busy; btn.setAttribute('aria-disabled', blocked);   /* pressable even when something is missing: showMissing() says what */
     /* quoteOnly: nothing is priced online, the only way on is the quote button */
-    $('.ved-pricerow').hidden = !!cfg.quoteOnly; $('.ved-fitted').hidden = !!cfg.quoteOnly;   /* the first one: the phone line under it stays */
+    hide($('.ved-pricerow'), cfg.quoteOnly); hide($('.ved-fitted'), cfg.quoteOnly);   /* the first one: the phone line under it stays */
     if (cfg.quoteOnly) return tell(words);
     if (sent && !swap) words += '<div class="ved-note"><b>You have one of these in your cart already.</b> Spotted a mistake? <button type="button" class="ved-link" data-fix>Change the one in your cart</button>. Want another one? Carry on and add it.</div>';
     if (enquiry()) words += '<div class="ved-note">Happy with it? Send us this design and we’ll confirm the price and get it cut. Your design details are copied for you to paste into the message.</div>';
@@ -721,11 +736,12 @@
   /* ---------- cart ---------- */
   /* the flat drawing, with any uploaded picture shrunk into it: the cart shows it beside the line (ve-cart-pics.js) */
   function picture() {
-    var svg = '<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">' + cfg.draw(S, api) + '</svg>';
+    VED.D.big = 1;
+    var svg = '<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">' + clear(cfg.draw, S) + '</svg>';
     Object.keys(files).forEach(function (k) { var f = files[k]; if (f && f.img && svg.indexOf(f.url) > -1) svg = svg.split(f.url).join(VEPics.shrink(f.img, f.w, f.h)); });
     return svg;
   }
-  /* "Add this and do another": what makes this design its own goes, everything else stays as the customer set it, and the
+  /* "Add This and Do Another": what makes this design its own goes, everything else stays as the customer set it, and the
      page goes back to the first thing to fill in. VED.OPTIONS next lists what that is; without it, the required uploads. */
   function nextDesign() {
     var N = val(cfg.next, S) || ((VED.OPTIONS || {})[cfg.key] || {}).next || cfg.steps.filter(function (st) { return st.t === 'upload' && st.req; }).map(function (st) { return st.id; });
@@ -741,8 +757,8 @@
   }
   /* the count on the cart at the top of the page, as the theme's own add button does it */
   function cartCount(r) { try { $('#cart-icon-bubble', document).innerHTML = new DOMParser().parseFromString(r.sections['cart-icon-bubble'], 'text/html').querySelector('.shopify-section').innerHTML; } catch (e) {} }
-  function label() { return swap ? 'Save the change ' : 'Add to cart '; }
-  function sending(btn, on) { busy = on; ['.ved-add', '.ved-again'].forEach(function (c) { $(c).disabled = on; }); $('.ved-add').firstChild.textContent = on && !btn ? (swap ? 'Saving… ' : 'Adding… ') : label(); $('.ved-again').textContent = on && btn ? 'Adding…' : 'Add this and do another'; }
+  function label() { return swap ? 'Save the Change ' : 'Add to Cart '; }
+  function sending(btn, on) { busy = on; ['.ved-add', '.ved-again'].forEach(function (c) { $(c).disabled = on; }); $('.ved-add').firstChild.textContent = on && !btn ? (swap ? 'Saving… ' : 'Adding… ') : label(); $('.ved-again').textContent = on && btn ? 'Adding…' : 'Add This and Do Another'; }
   function addToCart(again) {
     var p = priceNow();
     if (busy || cfg.quoteOnly || !p.variant || showMissing()) return;
@@ -837,9 +853,9 @@
     ['input', 'change', 'click'].forEach(function (t) { steps.addEventListener(t, function (e) { if (flash && (t !== 'click' || e.target.closest('button'))) { flash = null; renderSteps(); } }); });
     $('.ved-views').addEventListener('click', function (e) { var b = e.target.closest('[data-view]'); if (!b) return; S._view = b.dataset.view; paint(); });
     if (window.ResizeObserver) {
-      new ResizeObserver(function () { stage = null; fitScene(); }).observe($('.ved-stage'));
+      new ResizeObserver(resized).observe($('.ved-stage'));
       new ResizeObserver(function () { var w = inner(); if (!(w > 0) || w === room) return; room = w; if (fam) familyPick(); renderSteps(); }).observe($('.ved-rail'));   /* the tiles' columns follow the width they have */
-    } else window.addEventListener('resize', function () { stage = null; fitScene(); });
+    } else window.addEventListener('resize', resized);
     $('.ved-add').addEventListener('click', function () { addToCart(false); });
     $('.ved-again').addEventListener('click', function () { addToCart(true); });
     /* Back from the cart can bring this page out of the browser's memory with the button still saying Adding… */
@@ -857,7 +873,7 @@
     root.addEventListener('click', function (e) {
       if (!e.target.closest('[data-fix]')) return;
       swap = sent; sending(false, false); readCart(); paint();
-      $('.ved-msgs').insertAdjacentHTML('afterbegin', '<div class="ved-note" role="status">You are changing the one in your cart. Put it right, tick the box, then press <b>Save the change</b>.</div>');
+      $('.ved-msgs').insertAdjacentHTML('afterbegin', '<div class="ved-note" role="status">You are changing the one in your cart. Put it right, tick the box, then press <b>Save the Change</b>.</div>');
       $('.ved-add').focus({ preventScroll: true });
     });
     var more = document.querySelector('.ved-seo__cta'); if (more) more.addEventListener('click', sendDesign);
@@ -882,8 +898,8 @@
     root.innerHTML = '<a class="ved-back" href="' + esc(opts.hub) + '">← All designers</a><div class="ved-shell">' + (root.dataset.head === 'off' ? '' : '<div class="ved-head"><div><span class="ved-eyebrow">' + esc((fam || cfg).eyebrow || 'Design online · Made in Ruislip') + '</span><h1 class="ved-name">' + headline(root.dataset.title || (fam || cfg).name) + '</h1></div><div class="ved-facts">' + esc((fam || cfg).facts).replace(/ \u00b7 /g, '\u00a0\u00b7 ') + '</div></div>') +   /* data-head="off": the page renders its own H1 */
       '<div class="ved-grid"><div class="ved-stagecol"><div class="ved-stagewrap"><div class="ved-stage"></div><div class="ved-views" role="group" aria-label="Preview view" hidden></div><div class="ved-stagefoot ved-mono"><span class="ved-meta"></span><span class="ved-foot2">Preview to scale · not a print proof</span></div></div></div>' +
       '<div class="ved-rail"><div class="ved-family"></div><div class="ved-steps"></div><div class="ved-msgs" aria-live="polite"></div><div class="ved-pricebar"><div class="ved-pricerow"><span class="ved-eyebrow">Total</span><span><span class="ved-total">£0</span><div class="ved-unit"></div><div class="ved-post"></div></span></div>' +
-      '<button class="ved-btn ved-add" type="button">' + label() + '</button><a class="ved-btn is-quote ved-quote" href="' + esc(opts.quote) + '" hidden>' + esc(root.dataset.quoteLabel || 'Get a free mockup and price') + '</a></div>' +
-      '<div class="ved-next"><button class="ved-btn is-quote ved-again" type="button">Add this and do another</button><span class="ved-sub ved-made"></span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span>' + fitline() + '<span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
+      '<button class="ved-btn ved-add" type="button">' + label() + '</button><a class="ved-btn is-quote ved-quote" href="' + esc(opts.quote) + '" hidden>' + esc(root.dataset.quoteLabel || 'Get a Free Mockup') + '</a></div>' +
+      '<div class="ved-next"><button class="ved-btn is-quote ved-again" type="button">Add This and Do Another</button><span class="ved-sub ved-made"></span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span>' + fitline() + '<span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
   }
   function hub() {
     var groups = {}, html = '<div class="ved-hubhead"><span class="ved-eyebrow">Design online · Made in Ruislip</span><h1>Design it here. <em>We make it.</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery ' + money(POST) + ', free from ' + money(POST_FREE) + '.</p></div>';
@@ -951,7 +967,7 @@
     if (o.air) c.unit = function (s, a) { return u.call(this, s, a) * (s.air === 'Yes' && glued(s, a) ? 1 + o.air : 1); };
     c.check = function (s, a) { var out = check ? check.call(this, s, a) || [] : []; if (String(s.notes || '').length > 1000) out = out.concat({ level: 'error', msg: 'Keep the notes under 1,000 characters.' });
       /* "the second one 60 cm wide" in the notes, with 2 ordered: every piece on this line is made and priced the same */
-      if (s.qty > 1 && String(s.notes || '').trim() && c.steps.some(function (st) { return st.t === 'qty' && (!st.when || st.when(s, a)); })) out = out.concat({ id: 'notes', near: true, level: 'info', msg: (s.qty > 2 ? 'All ' + s.qty : 'Both') + ' will be made the same. If one is different, give it a design of its own' + (swap ? '' : ' with “Add this and do another”') + ', so you see it and its price.' });
+      if (s.qty > 1 && String(s.notes || '').trim() && c.steps.some(function (st) { return st.t === 'qty' && (!st.when || st.when(s, a)); })) out = out.concat({ id: 'notes', near: true, level: 'info', msg: (s.qty > 2 ? 'All ' + s.qty : 'Both') + ' will be made the same. If one is different, give it a design of its own' + (swap ? '' : ' with “Add This and Do Another”') + ', so you see it and its price.' });
       return out; };
     c.props = function (s, a) {
       var r = p.call(this, s, a);

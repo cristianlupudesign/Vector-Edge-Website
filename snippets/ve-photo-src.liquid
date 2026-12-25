@@ -1,10 +1,12 @@
 {%- comment -%}
   VECTOR EDGE - A HOUSE PHOTO WITHOUT THE LETTERING PRINTED ON IT
-  The house product photos (ve-prod-*.jpg, 1600 x 1000) have a line of small lettering along the bottom. This prints the
-  photo's address cut just above that line: the whole width, 1600 x 880. Any other picture gets its normal address.
+  The house product photos (ve-prod-*.jpg, 1600 x 1000) have a dark strip with a line of small lettering along the bottom.
+  This prints the address of the theme's copy without the strip (ve-clean.liquid), or of the photo cut just above the lettering
+  when there is no copy: both are the whole width, 1600 x 880. Any other picture gets its normal address.
     src="{% render 've-photo-src', image: media.preview_image, width: 550 %}"
   ask: true prints "yes" for a house photo and nothing for any other picture, so the page can give it the right shape.
 {%- endcomment -%}
+{%- capture clean -%}{%- unless ask -%}{%- render 've-clean', image: image -%}{%- endunless -%}{%- endcapture -%}
 {%- liquid
   assign url = image | image_url: width: 100
   assign house = false
@@ -15,6 +17,8 @@
     if house
       echo 'yes'
     endif
+  elsif clean != blank
+    echo clean | append: '&width=' | append: width
   elsif house
     assign tall = width | times: 0.55 | round
     echo image | image_url: width: width, height: tall, crop: 'region', crop_left: 0, crop_top: 0, crop_width: 1600, crop_height: 880

@@ -1,0 +1,22 @@
+{%- comment -%}
+  VECTOR EDGE - A HOUSE PHOTO WITHOUT THE DARK STRIP
+  The house product photos (ve-prod-<name>.jpg, 1600 x 1000) have a dark strip with a line of lettering printed along the bottom.
+  The theme holds a copy of each without it: assets/ve-clean-<name>.jpg, 1600 x 880, the same picture from the same top left corner.
+  This prints the copy's address, or nothing for any other picture. Add the size and the piece you want at the end:
+    {%- capture clean -%}{%- render 've-clean', image: media -%}{%- endcapture -%}
+    {{ clean }}&width=540&height=432&crop=region&crop_left=275&crop_top=0&crop_width=1050&crop_height=840
+  have = name and version of the photos that were copied. Replace a photo in Content > Files and its version changes:
+  the shop then shows your new photo and forgets the copy.
+{%- endcomment -%}
+{%- liquid
+  assign have = '|battery.jpg?v=1795816455|chevron.jpg?v=1795869261|contact.jpg?v=1795816455|cutvinyl.jpg?v=1795816455|doublesided.jpg?v=1795816455|fleet.jpg?v=1795869261|fleettags.jpg?v=1795869261|floor.jpg?v=1795816455|hardhat.jpg?v=1795816455|hoodie.jpg?v=1795816455|jacket.jpg?v=1795816455|labels.jpg?v=1795816455|magnetic.jpg?v=1795869261|nfc.jpg?v=1795869261|oneway.jpg?v=1795816455|posters.jpg?v=1795816455|printed.jpg?v=1795816455|printedlogo.jpg?v=1795816455|qr.jpg?v=1795816455|reflective.jpg?v=1795869261|rota.jpg?v=1795869261|table.jpg?v=1795869261|tape.jpg?v=1795816455|tee.jpg?v=1795816455|tees.jpg?v=1795816455|toolbox.jpg?v=1795816455|vandesigner.jpg?v=1795869261|vest.jpg?v=1795816455|website.jpg?v=1795816455|windscreen.jpg?v=1795869261|ziphoodie.jpg?v=1795816455|'
+  assign url = image | image_url: width: 100
+  if url contains '/ve-prod-'
+    assign file = url | split: '/ve-prod-' | last | split: '&' | first
+    assign look = '|' | append: file | append: '|'
+    if have contains look
+      assign name = file | split: '.jpg' | first
+      echo 've-clean-' | append: name | append: '.jpg' | asset_url
+    endif
+  endif
+-%}

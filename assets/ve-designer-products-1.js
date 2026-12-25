@@ -353,14 +353,14 @@
   };
   /* the overall length under the stack, and each row's own height beside it */
   var stackDims = function (a, z, light, plate) {
-    var c = D.ink(light), x = Math.min(a.x2 + 12, 548), o = plate ? D.plate(a.x1 - 8, a.y2 + 14, a.x2 - a.x1 + 16, 30) : '';
+    var c = D.ink(light), x = D.besideX(a.x2 + 12, 548, a.rows.filter(function (r) { return !r[3]; })), o = plate ? D.plate(a.x1 - 8, a.y2 + 14, a.x2 - a.x1 + 16, 17 + 13 * D.big) : '';
     o += D.dimH(a.x1, a.x2, a.y2 + 24, '≈ ' + Math.round(z.W) + ' CM', light);
     a.rows.forEach(function (r) {
       var my = (r[0] + r[1]) / 2;
-      if (plate) o += D.plate(x - 4, my - 11, 44, 22);
+      if (plate) o += D.plate(x - 4, my - 11 * D.big, 44 * D.big, 22 * D.big);
       /* the height of an arch stands on the left: rows that go up into its hollow have theirs on the right */
-      if (r[3]) o += '<path d="M' + (a.x1 - 12) + ' ' + r[0] + 'V' + r[1] + '" stroke="' + c + '" stroke-width="1.2" fill="none"/><text x="' + (a.x1 - 17) + '" y="' + (my + 4) + '" text-anchor="end" fill="' + c + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="12">' + r[2] + ' CM</text>';
-      else o += '<path d="M' + x + ' ' + r[0] + 'V' + r[1] + '" stroke="' + c + '" stroke-width="1.2" fill="none"/><text x="' + (x + 5) + '" y="' + (my + 4) + '" fill="' + c + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="12">' + r[2] + ' CM</text>';
+      if (r[3]) o += D.dimR(a.x1 - 12, r, r[2] + ' CM', c, true);
+      else o += D.dimR(x, r, r[2] + ' CM', c);
     });
     return o;
   };
@@ -428,7 +428,7 @@
       var z = this.zone(s, api), out = stackCheck(z), A = z.A, T = listed(s) ? api.lines(s.svc) : [], long = T.filter(function (t) { return t.length > 40; })[0], h;
       if (A && Math.min(A.W, A.H) > CUT) { h = archMax(s); out.push({ id: 'arc', near: true, level: 'error', msg: 'This arch is ' + Math.round(A.H) + ' cm high, and the whole curve has to fit our ' + CUT + ' cm cutter. <button type="button" class="ved-link" data-preset="ln1" data-v="' + h + '">Make line 1 ' + h + ' cm tall</button>, or pick a lower arch.' }); }
       if (noLogo(s) && ARCS.indexOf(s.arc) > 0 && !A && tidy(s.l1)) out.push({ id: 'arc', near: true, level: 'info', msg: 'An arch needs a name of 3 letters or more, so this one stays straight. Nothing is added for it.' });
-      if (T.length > MOST) out.push({ id: 'svc', near: true, level: 'error', msg: 'A list can have up to ' + MOST + ' lines and yours has ' + T.length + '. Take ' + (T.length - MOST) + ' out, or make them a second design with “Add this and do another”.' });
+      if (T.length > MOST) out.push({ id: 'svc', near: true, level: 'error', msg: 'A list can have up to ' + MOST + ' lines and yours has ' + T.length + '. Take ' + (T.length - MOST) + ' out, or make them a second design with “Add This and Do Another”.' });
       if (long) out.push({ id: 'svc', near: true, level: 'error', msg: 'Keep each line of the list to 40 letters. This one has ' + long.length + ': “' + D.esc(long.slice(0, 40)) + '…”' });
       return out;
     },
@@ -603,7 +603,7 @@
     /* Drawn over a lit room: the decal is the room blurred and whitened, which is what etch film does. */
     draw: function (s, api) {
       var z = this.zone(s, api), a = stackArt(z, s.font, '#fff', [430, 262, 286, 166], frostLogo(api.file('logo')), 94);
-      return D.frost(a.svg, false) + stackDims(a, z, false, true) + D.plate(150, 372, 300, 22) + D.note('SHOWN ON GLASS WITH A LIT ROOM BEHIND', 387);
+      return D.frost(a.svg, false) + stackDims(a, z, false, true) + D.foot('SHOWN ON GLASS WITH A LIT ROOM BEHIND');
     },
     /* on the glass wall of the office mockup: the pane left of the door (artwork units 0-249 across) */
     photoLabel: 'On an office partition',
@@ -677,8 +677,8 @@
       if (s.band) { var by = r.y + r.h * { Top: .2, Middle: .5, Bottom: .8 }[s.pos], px = this.wording(s, r); mask += '<rect x="' + r.x + '" y="' + (by - px) + '" width="' + r.w + '" height="' + px * 2 + '" fill="#fff"/>' + D.text(r.x + r.w / 2, by + px * .36, s.band, px, '#000', s.font); }
       return D.frost(mask, false) +
         '<rect width="' + (r.x - 8) + '" height="400" fill="' + wall + '"/><rect x="' + (right + 8) + '" width="' + (600 - right - 8) + '" height="400" fill="' + wall + '"/><rect x="' + (r.x - 8) + '" width="8" height="400" fill="' + edge + '"/><rect x="' + right + '" width="8" height="400" fill="' + edge + '"/>' +
-        D.plate(r.x + r.w / 2 - 46, r.y + r.h + 10, 92, 30) + D.dimH(r.x + slim, right - slim, r.y + r.h + 20, s.sz_w + ' CM') + D.plate(right + 12, r.y - 6, 38, r.h + 12) + D.dimV(right + 18, r.y, r.y + r.h, s.sz_h + ' CM') +
-        D.plate(120, 372, 360, 22) + D.note(bot, 387);
+        D.plate(r.x + r.w / 2 - 46 * D.big, r.y + r.h + 10, 92 * D.big, 17 + 13 * D.big) + D.dimH(r.x + slim, right - slim, r.y + r.h + 20, s.sz_w + ' CM') + D.plate(right + 12, r.y - 6, 38, r.h + 12) + D.dimV(right + 18, r.y, r.y + r.h, s.sz_h + ' CM') +
+        D.foot(bot, 387, 180);
     }
   });
 
@@ -765,7 +765,7 @@
         h += W ? VED.wordsSvg(W, r) : f && f.url ? D.image(f, r) : D.text(r.x + r.w / 2, r.y + r.h / 2 + 8, f ? f.name : 'YOUR ARTWORK', Math.min(24, r.w / 9), 'rgba(14,24,38,.35)', 'Barlow');
         if (isFrame(s)) h += snap(r);
         else if (s.fit !== OUTSIDE) h += '<rect x="' + (r.x - 30) + '" y="' + (r.y - 26) + '" width="' + (r.w + 60) + '" height="' + (r.h + 52) + '" fill="rgba(156,196,220,.12)"/><path d="M' + (r.x - 10) + ' ' + (r.y + r.h * .7) + 'L' + (r.x + r.w * .45) + ' ' + (r.y - 26) + 'h40L' + (r.x - 30 + 40) + ' ' + (r.y + r.h + 26) + 'z" fill="rgba(255,255,255,.07)"/>';
-        return h + (tag ? D.note(tag, r.y - 34).replace('x="300"', 'x="' + (r.x + r.w / 2) + '"') : '');
+        return h + (tag ? D.note(tag, r.y - 34, false, r.x + r.w / 2) : '');
       };
       o += sheet(r, api.file('art'), dbl ? 'SIDE A' : '');
       if (dbl) { var b = { x: r.x + 280, y: r.y, w: r.w, h: r.h }; o += sheet(b, api.file(isTwo(s) ? 'artb' : 'art'), 'SIDE B'); }
@@ -813,7 +813,7 @@
       o += '<g clip-path="url(#vedowl)"><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff"/>' + (f && f.url ? D.image(f, r) : D.text(r.x + r.w / 2, r.y + r.h / 2 + 8, f ? f.name : 'YOUR ARTWORK', 24, 'rgba(14,24,38,.35)', 'Barlow')) + '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="url(#vedperf)" opacity=".28"/></g>';
       if (!out) o += '<g clip-path="url(#vedowr)"><svg x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">' + D.SCENE + '</svg><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#000" opacity=".32"/></g>';
       if (!out) o += '<path d="M' + (r.x + half) + ' ' + (r.y - 8) + 'v' + (r.h + 16) + '" stroke="#E8F338" stroke-width="2" stroke-dasharray="6 4"/>';
-      return o + D.known(10, r.x - 26, r.y + r.h, r.k) + D.note('FROM OUTSIDE', r.y - 12).replace('x="300"', 'x="' + (r.x + half / 2) + '"') + (out ? '' : D.note('FROM INSIDE', r.y - 12).replace('x="300"', 'x="' + (r.x + half * 1.5) + '"')) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, s.sz_w + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, s.sz_h + ' CM');
+      return o + D.known(10, r.x - 26, r.y + r.h, r.k) + D.note('FROM OUTSIDE', r.y - 12, false, r.x + half / 2) + (out ? '' : D.note('FROM INSIDE', r.y - 12, false, r.x + half * 1.5)) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, s.sz_w + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, s.sz_h + ' CM');
     }
   });
 })(window.VED);

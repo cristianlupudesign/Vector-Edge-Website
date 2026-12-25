@@ -85,7 +85,7 @@
       <div class="se-canvas-wrap">
         <canvas id="se-canvas" width="1500" height="1000" aria-label="Preview of your banner"></canvas>
         <label class="se-overlay" for="se-file" id="se-overlay-start">
-          <span class="se-eg-tag is-top"><b>Example.</b> Upload or type yours</span>
+          <span class="se-eg-tag"><b>Example.</b> Upload or type yours</span>
         </label>
         <div class="se-overlay is-hidden" id="se-overlay-work">
           <span class="big" id="se-work-label"></span>
@@ -94,7 +94,7 @@
         </div>
       </div>
       <div class="se-legend">
-        <span class="se-legend-item"><span class="se-swatch is-cut"></span> Fold line</span>
+        <span class="se-legend-item"><span class="se-swatch is-fold"></span> Fold line</span>
         <span class="se-legend-item"><span class="se-swatch is-rule"></span> Finished size</span>
       </div>
     </section>
@@ -191,7 +191,7 @@
         </div>
       </div>
       <button type="button" class="se-cart" id="se-cart" disabled>
-        <span>Add to cart</span>
+        <span>Add to Cart</span>
       </button>
       </div>
 
@@ -266,6 +266,7 @@
   const typed = () => wordsIn.value.split('\n').map(t => t.trim()).filter(Boolean);
 
   const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const neat = n => fmt(n).replace(/\.00$/, '');   /* on the page £203, on the order £203.00 */
   const showFlash = (msg, kind) => {
     VEFiles.tell(flash, msg);
     flash.className = 'se-flash is-' + (kind || 'error');
@@ -403,8 +404,8 @@
   function refreshPricing() {
     save();
     const q = quote();
-    unitOut.textContent = fmt(q.each);
-    totOut.textContent  = fmt(q.total);
+    unitOut.textContent = neat(q.each);
+    totOut.textContent  = neat(q.total);
     finWrap.querySelectorAll('.se-fcard').forEach(b => { b.querySelector('.pct').textContent = VEFiles.extra(state, 'finishingKey', b.dataset.key, () => quote().total); });
     unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
     document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
@@ -415,7 +416,7 @@
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const i = Number(el.dataset.idx), n = CONFIG.tiers[i].min, p = VEPiece.quote(rawTotal, n);
       el.classList.toggle('is-active', i === idx);
-      el.innerHTML = p.variant ? '<b>' + n + ' for ' + fmt(p.total) + '</b>' + (n > 1 ? '<span>' + fmt(p.each) + ' each</span>' : '') : '<b>' + n + '</b><span>by quote</span>';
+      el.innerHTML = p.variant ? '<b>' + n + ' for ' + neat(p.total) + '</b>' + (n > 1 ? '<span>' + neat(p.each) + ' each</span>' : '') : '<b>' + n + '</b><span>by quote</span>';
     });
   }
 
@@ -724,7 +725,7 @@
 
     // Reserve canvas margin for dimension labels
     const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
-    const padL = 16 * u, padT = 26 * u;
+    const padL = 16 * u, padT = 32 * u;
     const availW = W - padL - 58 * u;
     const availH = H - padT - 42 * u;
 
@@ -817,19 +818,9 @@
     dimLine(ctx, bx + bw + 28 * u, by + 4, bx + bw + 28 * u, by + bh - 4, hLabel);
 
     // Top-right badge: finishing
-    ctx.save();
     const fin = CONFIG.finishings.find(f => f.key === state.finishingKey);
     const badge = fin ? fin.head : '';
-    ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif';
-    const mm = ctx.measureText(badge);
-    const tbx = Math.max(7 * u, bx + bw - mm.width - 7 * u);
-    const tby = Math.max(4, by - 26 * u);
-    ctx.fillStyle = '#E8F338';
-    ctx.fillRect(tbx - 7 * u, tby, mm.width + 14 * u, 21 * u);
-    ctx.fillStyle = '#16233D';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(badge, tbx, tby + 11 * u);
-    ctx.restore();
+    if (!empty) VEFiles.badge(ctx, badge, bx + bw, by - 29 * u, u, true);   /* the example has a label of its own there */
   }
 
   // ---------- File handling (optional mockup) ----------
@@ -1018,6 +1009,9 @@
   });
 
   // ---------- Cart ----------
+  const noPostcode = () => state.fittingKey === 'quote' && !fitPc.value.trim();
+  const empty = () => !state.file && !typed().length && !notesIn.value.trim() && !state.askedEmpty;
+  VEFiles.ready(() => noPostcode() || empty());
   cartBtn.addEventListener('click', async () => {
     /* Last line of defence: never let an out-of-rule size reach the cart,
        whatever happened to the inputs (devtools, autofill, a stale field). */
@@ -1029,7 +1023,7 @@
       return;
     }
     const wantsFitting = state.fittingKey === 'quote', postcode = fitPc.value.trim();
-    if (wantsFitting && !postcode) {
+    if (noPostcode()) {
       showFlash('Still to do: add the postcode for the fitting quote.', 'error');
       fitPc.focus();
       return;
@@ -1037,7 +1031,7 @@
     const q = quote();
     const notes = notesIn.value.trim(), text = typed();
     /* an empty banner is asked about once; a second tap sends it, artwork to follow */
-    if (!state.file && !text.length && !notes && !state.askedEmpty) {
+    if (empty()) {
       state.askedEmpty = true;
       wordsIn.scrollIntoView({ block: 'center' });
       wordsIn.focus({ preventScroll: true });
@@ -1089,7 +1083,7 @@
         const err = await r.json().catch(() => ({}));
         throw new Error(err.description || 'Cart error');
       }
-      VEFiles.added({ what: q.qty + (q.qty === 1 ? ' banner, ' : ' banners, ') + wCm + ' × ' + hCm + ' cm, ' + fmt(q.total), more: 'Add another banner', again: nextDesign });
+      VEFiles.added({ what: q.qty + (q.qty === 1 ? ' banner, ' : ' banners, ') + wCm + ' × ' + hCm + ' cm, ' + neat(q.total), more: 'Add Another Banner', again: nextDesign });
     } catch (e) {
       showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }

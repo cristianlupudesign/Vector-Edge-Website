@@ -19,11 +19,11 @@
   .veg__cols { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--ve-gap); margin-top:2.8rem; }
   /* computers: the name on the page's first column, fitting it and looking after it on the other two */
   @media (min-width:990px){
-    .veg__guide { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); grid-template-rows:auto auto 1fr; column-gap:var(--ve-gap); }
+    .veg__guide { display:grid; grid-template-columns:calc((100% + 2 * var(--ve-pad) - 2 * var(--ve-gap)) / 3 - var(--ve-pad)) minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:var(--ve-gap); }
     .veg__guide > * { grid-column:1; }
-    .veg__guide > .veg__cols { grid-column:2; grid-row:1 / 4; margin-top:0; }
+    .veg__guide > .veg__cols { grid-column:2; grid-row:1 / 4; margin-top:0; grid-template-columns:calc((100% + var(--ve-pad) - var(--ve-gap)) / 2) minmax(0,1fr); }
   }
-  .veg h3 { font-size:2.1rem; margin:0 0 1.2rem; }
+  .veg h3 { font-size:2.1rem; line-height:1.25; text-transform:uppercase; margin:0 0 1.2rem; }
   .veg__steps { list-style:none; counter-reset:s; margin:0; padding:0; max-width:72ch; }
   .veg__steps li { counter-increment:s; position:relative; padding:0 0 1.4rem 3.4rem; font-size:1.65rem; line-height:1.5; }
   .veg__steps li::before { content:counter(s); position:absolute; left:0; top:0; font:700 2.4rem/1 var(--font-heading-family); color:var(--ve-accent); }
@@ -43,7 +43,7 @@
     <header>
       <p class="ve-eyebrow">Fitting &amp; care</p>
       <h1 class="ve-headline--page">Get it right <em>first time</em></h1>
-      <p class="ve-intro">Short, plain guides for everything we make. Find your product below, follow the steps, and it'll look right for years.</p>
+      <p class="ve-intro">Short, plain guides for everything we make. Find your product below, follow the steps, and it’ll look right for years.</p>
     </header>
 
     <nav class="veg__finder ve-cut ve-form color-scheme-2" aria-label="Find your product">
@@ -66,7 +66,7 @@
         <li><a href="#printed">ID &amp; asset labels</a></li>
         <li><a href="#printed">Club &amp; member stickers</a></li>
         <li><a href="#printed">Delivery box decals</a></li>
-        <li><a href="#printed">How's my driving stickers</a></li>
+        <li><a href="#printed">How’s my driving stickers</a></li>
         <li><a href="#printed">Cab height notices</a></li>
         <li><a href="#printed">Glow markers</a></li>
         <li><a href="#printed">Racking &amp; seat labels</a></li>
@@ -92,7 +92,7 @@
         <li><a href="#workwear">Kit names &amp; numbers</a></li>
         <li><a href="#fitted">Fitted by us</a></li>
       </ul>
-      <p class="veg__none" id="veg-none">Not on the list? WhatsApp us on 07348 580 359 and we'll tell you how.</p>
+      <p class="veg__none" id="veg-none">Not on the list? WhatsApp us on 07348 580 359 and we’ll tell you how.</p>
     </nav>
 
     <section class="veg__guide ve-cut color-scheme-3" id="cut-vinyl">
@@ -105,7 +105,7 @@
           <ol class="veg__steps">
             <li><b>Clean and dry.</b> Wash with soapy water, rinse, and dry fully. No polish or wax on the surface.</li>
             <li><b>Not too cold.</b> Fit above 10°C, out of the rain and wind.</li>
-            <li><b>Tape a hinge.</b> Hold it in place, check it's level, then run a strip of masking tape across the middle.</li>
+            <li><b>Tape a hinge.</b> Hold it in place, check it’s level, then run a strip of masking tape across the middle.</li>
             <li><b>One half at a time.</b> Lift one half, peel the backing away up to the hinge and cut it off. Lay the vinyl down and press it with a squeegee or card, from the hinge outwards, in firm overlapping strokes.</li>
             <li><b>Then the other half.</b> Remove the hinge tape, lift the other half, peel off the rest of the backing and press it down the same way.</li>
             <li><b>Peel the top tape.</b> Rub over it once more, then peel the clear tape back on itself at a sharp angle, slowly. If a letter comes up with it, lay the tape back down, press, and try again.</li>
@@ -135,7 +135,7 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Clean and dry.</b> Wipe off grease and dust and let it dry. Stickers won't hold on dirt.</li>
+            <li><b>Clean and dry.</b> Wipe off grease and dust and let it dry. Stickers won’t hold on dirt.</li>
             <li><b>Peel a corner.</b> Lift one edge off the backing, line it up and press that edge down.</li>
             <li><b>Smooth it out.</b> Peel the rest of the backing as you go, pressing from the stuck edge across with a card or your thumb.</li>
             <li><b>Curved surface?</b> On a hard hat or tool, start in the middle and smooth outwards. A little warmth from a hairdryer helps it settle.</li>
@@ -164,16 +164,16 @@
           <ol class="veg__steps">
             <li><b>Spotless glass.</b> Clean with glass cleaner, then a dry lint-free cloth. Any dust shows through.</li>
             <li><b>Which side?</b> One-way vision goes on the outside, print facing out. Two-sided stickers go on the inside of the glass. Posters can go inside or outside: you pick which when you order.</li>
-            <li><b>Self-adhesive:</b> tape it in place along the top, check it's straight, then peel the backing down as you press from the top with a squeegee or card.</li>
+            <li><b>Self-adhesive:</b> tape it in place along the top, check it’s straight, then peel the backing down as you press from the top with a squeegee or card.</li>
             <li><b>Static cling:</b> no glue. Lightly spray the glass with water, lay the cling on and squeegee the water out from the centre. It can be moved and used again.</li>
-            <li><b>Trimming one-way vision:</b> leave a 2–3 mm gap from rubber seals and frames, and use a sharp blade lightly so you don't score the glass.</li>
+            <li><b>Trimming one-way vision:</b> leave a 2–3 mm gap from rubber seals and frames, and use a sharp blade lightly so you don’t score the glass.</li>
           </ol>
         </div>
         <div>
           <h3>Looking after it</h3>
           <ul class="veg__ticks">
             <li>Soft cloth and soapy water only. No blades or scrapers.</li>
-            <li>On a vehicle, don't run the rear wiper over one-way vision.</li>
+            <li>On a vehicle, don’t run the rear wiper over one-way vision.</li>
             <li>Static cling: peel it off and put it back on its backing sheet to store.</li>
           </ul>
         </div>
@@ -198,7 +198,7 @@
           <h3>Looking after it</h3>
           <ul class="veg__ticks">
             <li>Damp mop with a mild cleaner. No scrubbing machines or harsh chemicals over it.</li>
-            <li>Lifting edge? Press it back down straight away so dirt can't get under.</li>
+            <li>Lifting edge? Press it back down straight away so dirt can’t get under.</li>
             <li>Replace it when the anti-slip surface wears smooth.</li>
           </ul>
         </div>
@@ -215,7 +215,7 @@
           <ol class="veg__steps">
             <li><b>Flat steel panel.</b> Magnets only hold on steel, so not on aluminium, plastic bumpers, creases, trims or handles.</li>
             <li><b>Clean and dry.</b> Both the panel and the back of the magnet.</li>
-            <li><b>Lay it on whole.</b> Hold it by the top edge and let it touch down in one go. Don't slide it on, it scratches.</li>
+            <li><b>Lay it on whole.</b> Hold it by the top edge and let it touch down in one go. Don’t slide it on, it scratches.</li>
             <li><b>No gaps.</b> Run your hand over it. Every edge should sit flat with no air under it.</li>
           </ol>
         </div>
@@ -224,7 +224,7 @@
           <ul class="veg__ticks">
             <li>Take it off once a week and wipe under it and the back of it.</li>
             <li>Take it off before a car wash.</li>
-            <li>Fresh paint? Wait until it's fully cured before using magnets.</li>
+            <li>Fresh paint? Wait until it’s fully cured before using magnets.</li>
             <li>Store it flat, never folded or rolled tight.</li>
           </ul>
         </div>
@@ -265,7 +265,7 @@
           <h3>Fitting it</h3>
           <ol class="veg__steps">
             <li><b>Keep the film on.</b> Leave the protective film on the face until the sign is up.</li>
-            <li><b>Mark it out.</b> Hold the sign in place, check it's level and mark the holes through it with a pencil.</li>
+            <li><b>Mark it out.</b> Hold the sign in place, check it’s level and mark the holes through it with a pencil.</li>
             <li><b>Right fixings.</b> Drill and use the right plugs for the wall: brick, plasterboard and wood all differ.</li>
             <li><b>Hand tight.</b> Screw the stand-off caps on by hand. Overtightening cracks acrylic.</li>
             <li><b>Self-adhesive pads?</b> Clean and dry the wall, peel the pads and press the sign firmly for 30 seconds.</li>
@@ -301,7 +301,7 @@
           <ul class="veg__ticks">
             <li>QR: open the phone camera and point it at the code.</li>
             <li>NFC: tap the top of the back of the phone on it. On Android, NFC has to be switched on.</li>
-            <li>Link changing? A printed code keeps its link, so tell us first and we'll sort new ones.</li>
+            <li>Link changing? A printed code keeps its link, so tell us first and we’ll sort new ones.</li>
           </ul>
         </div>
       </div>
@@ -345,7 +345,7 @@
             <li><b>Wash gently.</b> Soapy water and a soft cloth or brush. No solvents, polish or wax.</li>
             <li><b>Jet wash with care.</b> Hand washing is best. Keep the nozzle at least 75 cm away, straight on, never at an edge. No hot water or steam.</li>
             <li><b>No blades on glass.</b> No scrapers or razor blades over window graphics.</li>
-            <li><b>Edge lifting?</b> Don't pick at it. Call us and we'll take a look.</li>
+            <li><b>Edge lifting?</b> Don’t pick at it. Call us and we’ll take a look.</li>
           </ol>
         </div>
         <div>
@@ -359,12 +359,12 @@
     </section>
 
     <aside class="veg__help ve-cut color-scheme-4">
-      <h2 class="ve-headline">Stuck? We'll talk you through it</h2>
-      <p>Send us a photo on WhatsApp and we'll tell you what to do. If anything's wrong with your order, we'll sort it.</p>
+      <h2 class="ve-headline">Stuck? We’ll talk you through it</h2>
+      <p>Send us a photo on WhatsApp and we’ll tell you what to do. If anything’s wrong with your order, we’ll sort it.</p>
       <div class="veg__btns">
         <a class="button button--primary" href="https://wa.me/447348580359">WhatsApp 07348 580 359</a>
         <a class="button button--secondary" href="mailto:support@vectoredge.co.uk">support@vectoredge.co.uk</a>
-        <a class="button button--secondary" href="/pages/review">Leave us a review</a>
+        <a class="button button--secondary" href="/pages/review">Leave Us a Review</a>
       </div>
     </aside>
   </div>

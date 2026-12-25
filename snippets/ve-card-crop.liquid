@@ -1,0 +1,62 @@
+{%- comment -%}
+  VECTOR EDGE - PRODUCT CARD PICTURES
+  The house photos (ve-prod-*.jpg, 1600 x 1000) carry a caption strip along the bottom, and the product isn't always
+  in the middle. A plain crop cuts the words and sometimes the product. This cuts the picture out above the strip,
+  round the product, in the 5:4 shape the card shows, from the theme's copy without the strip (ve-clean.liquid) when there is one.
+  Prints the <img> or nothing, so any other photo keeps the normal code.
+  left,top,size are in pixels of the 1600 x 1000 original.
+{%- endcomment -%}
+{%- liquid
+  assign url = media | image_url: width: 100
+  assign box = ''
+  if url contains 've-prod-' and media.width == 1600 and media.height == 1000
+    assign box = '380,0,840'
+    assign boxes = 'magnetic.:720,0,860|tees.:480,0,880|doublesided.:436,30,850|fleettags.:454,0,840|nfc.:470,20,850|printed.:361,20,850|qr.:460,30,850|tape.:410,30,850|cutvinyl.:425,0,840|vest.:366,0,880|posters.:338,0,890|labels.:388,40,830|battery.:375,0,850|floor.:370,35,850|fleet.:400,35,845|windscreen.:375,0,850|website.:385,0,840' | split: '|'
+    for b in boxes
+      assign kv = b | split: ':'
+      assign name = 've-prod-' | append: kv[0]
+      if url contains name
+        assign box = kv[1]
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if box != '' -%}
+  {%- liquid
+    assign n = box | split: ','
+    assign l = n[0] | plus: 0
+    assign t = n[1] | plus: 0
+    assign s = n[2] | plus: 0
+    # the cards show a 5:4 picture (ve-brand.css): the same height, a quarter wider, kept inside the photo
+    assign w = s | times: 1.25 | round
+    assign grow = s | divided_by: 8 | floor
+    assign l = l | minus: grow
+    assign most = 1600 | minus: w
+    if l > most
+      assign l = most
+    endif
+    if l < 0
+      assign l = 0
+    endif
+  -%}
+  {%- capture clean -%}{%- render 've-clean', image: media -%}{%- endcapture -%}
+  {%- capture set -%}
+    {%- if clean != blank -%}
+      {%- capture cut -%}&crop=region&crop_left={{ l }}&crop_top={{ t }}&crop_width={{ w }}&crop_height={{ s }}{%- endcapture -%}
+      {{ clean }}&width=180&height=144{{ cut }} 180w, {{ clean }}&width=360&height=288{{ cut }} 360w, {{ clean }}&width=540&height=432{{ cut }} 540w, {{ clean }}&width=800&height=640{{ cut }} 800w
+    {%- else -%}
+      {{ media | image_url: width: 180, height: 144, crop: 'region', crop_left: l, crop_top: t, crop_width: w, crop_height: s }} 180w, {{ media | image_url: width: 360, height: 288, crop: 'region', crop_left: l, crop_top: t, crop_width: w, crop_height: s }} 360w, {{ media | image_url: width: 540, height: 432, crop: 'region', crop_left: l, crop_top: t, crop_width: w, crop_height: s }} 540w, {{ media | image_url: width: 800, height: 640, crop: 'region', crop_left: l, crop_top: t, crop_width: w, crop_height: s }} 800w
+    {%- endif -%}
+  {%- endcapture -%}
+  <img
+    srcset="{{ set }}"
+    src="{{ set | split: ' 540w' | first | split: ', ' | last }}"
+    sizes="{{ sizes }}"
+    alt="{{ media.alt | default: title | escape }}"
+    class="motion-reduce"
+    {% unless lazy == false %}loading="lazy"{% endunless %}
+    width="{{ w }}"
+    height="{{ s }}"
+  >
+{%- endif -%}

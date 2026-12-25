@@ -54,25 +54,25 @@
       <h2 class="ve-headline">{{ section.settings.ways_h2 }}</h2>
       <div class="ve-o-cards" style="--cols:3">
         <div class="ve-o-card">
-          {%- if section.settings.way1_image != blank -%}{{ section.settings.way1_image | image_url: width: 1100 | image_tag: class: 've-o-card__pic ve-o-card__pic--wide', loading: 'lazy', widths: '400, 600, 900, 1100', sizes: way_sizes }}{%- endif -%}
+          {%- if section.settings.way1_image != blank -%}{%- render 've-pic', image: section.settings.way1_image, class: 've-o-card__pic ve-o-card__pic--wide', sizes: way_sizes -%}{%- endif -%}
           <h3 class="ve-title">Lettering</h3>
           <p class="ve-text">{{ section.settings.way1_text }}</p>
           <div class="ve-o-card__price">{{ section.settings.way1_price }}</div>
-          <p class="ve-o-card__note"><a href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></p>
+          <p class="ve-o-card__note"><a class="ve-link" href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></p>
         </div>
         <div class="ve-o-card">
-          {%- if section.settings.way2_image != blank -%}{{ section.settings.way2_image | image_url: width: 1100 | image_tag: class: 've-o-card__pic ve-o-card__pic--wide', loading: 'lazy', widths: '400, 600, 900, 1100', sizes: way_sizes }}{%- endif -%}
+          {%- if section.settings.way2_image != blank -%}{%- render 've-pic', image: section.settings.way2_image, class: 've-o-card__pic ve-o-card__pic--wide', sizes: way_sizes -%}{%- endif -%}
           <h3 class="ve-title">Design your own</h3>
           <p class="ve-text">{{ section.settings.way2_text }}</p>
           <div class="ve-o-card__price">{{ section.settings.way2_price }}</div>
-          <p class="ve-o-card__note"><a href="/pages/van-designer">See your name on a van</a></p>
+          <p class="ve-o-card__note"><a class="ve-link" href="/pages/van-designer">See your name on a van</a></p>
         </div>
         <div class="ve-o-card is-pop">
-          {%- if section.settings.way3_image != blank -%}{{ section.settings.way3_image | image_url: width: 1100 | image_tag: class: 've-o-card__pic ve-o-card__pic--wide', loading: 'lazy', widths: '400, 600, 900, 1100', sizes: way_sizes }}{%- endif -%}
+          {%- if section.settings.way3_image != blank -%}{%- render 've-pic', image: section.settings.way3_image, class: 've-o-card__pic ve-o-card__pic--wide', sizes: way_sizes -%}{%- endif -%}
           <h3 class="ve-title">The full package</h3>
           <p class="ve-text">{{ section.settings.way3_text }}</p>
           <div class="ve-o-card__price">{{ section.settings.way3_price }}</div>
-          <p class="ve-o-card__note"><a href="#{{ form_anchor }}">Get a free mockup</a></p>
+          <p class="ve-o-card__note"><a class="ve-link" href="#{{ form_anchor }}">Get a free mockup</a></p>
         </div>
       </div>
     </div>
@@ -311,10 +311,10 @@
     { "type": "header", "content": "1 · Hero" },
     { "type": "image_picker", "id": "hero_image", "label": "Photo of a finished van" },
     { "type": "text", "id": "hero_image_caption", "label": "Photo caption (optional)" },
-    { "type": "text", "id": "hero_eyebrow", "label": "Eyebrow", "default": "MOBILE VAN SIGNWRITING — WEST LONDON" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Eyebrow", "default": "MOBILE VAN SIGNWRITING · WEST LONDON" },
     { "type": "text", "id": "hero_h1", "label": "H1", "default": "THE VAN THAT SELLS." },
     { "type": "textarea", "id": "hero_sub", "label": "Subheading", "default": "Designed, printed and fitted at your address — with a tracked number so you can see every enquiry it pulls. Most vans £1,295, fitted." },
-    { "type": "text", "id": "hero_cta", "label": "Primary CTA label", "default": "Get your free mockup" },
+    { "type": "text", "id": "hero_cta", "label": "Primary CTA label", "default": "Get a Free Mockup" },
     { "type": "text", "id": "hero_secondary", "label": "Secondary line", "default": "or text VAN to 07348 580 359" },
     { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "We come to you — van never off the road" },
     { "type": "text", "id": "trust_2", "label": "Trust item 2", "default": "Laminated outdoor vinyl" },
@@ -332,8 +332,8 @@
     { "type": "text", "id": "way3_price", "label": "The full package: price", "default": "from £995" },
     { "type": "textarea", "id": "way3_text", "label": "The full package: what you get", "default": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes." },
     { "type": "header", "content": "2 · The maths" },
-    { "type": "text", "id": "maths_h2", "label": "Heading", "default": "WHAT'S ONE JOB WORTH TO YOU?" },
-    { "type": "textarea", "id": "maths_body", "label": "Body", "default": "£400? £2,000? If your van brings in two customers over the next five years, it's paid for itself. An advert stops the day you stop paying for it. Your van works every job site, every school run, every night it's parked on the drive. Over five years that's about 70p a day — for advertising you own." },
+    { "type": "text", "id": "maths_h2", "label": "Heading", "default": "WHAT’S ONE JOB WORTH TO YOU?" },
+    { "type": "textarea", "id": "maths_body", "label": "Body", "default": "£400? £2,000? If your van brings in two customers over the next five years, it’s paid for itself. An advert stops the day you stop paying for it. Your van works every job site, every school run, every night it’s parked on the drive. Over five years that’s about 70p a day — for advertising you own." },
 
     { "type": "header", "content": "3 · The stack (headings)" },
     { "type": "text", "id": "stack_h2", "label": "Heading", "default": "EVERYTHING IN THE PACKAGE" },
@@ -348,12 +348,12 @@
 
     { "type": "header", "content": "5 · Guarantee" },
     { "type": "text", "id": "guarantee_h2", "label": "Heading", "default": "THE 90-DAY GUARANTEE, IN PLAIN ENGLISH" },
-    { "type": "textarea", "id": "guarantee_body", "label": "Body", "default": "Every van we fit carries a tracked QR code and phone number, so the enquiries are counted — not guessed. If your van hasn't pulled a single enquiry in its first 90 days on the road, we come back and refit your rear doors free. New design, new print, no charge." },
+    { "type": "textarea", "id": "guarantee_body", "label": "Body", "default": "Every van we fit carries a tracked QR code and phone number, so the enquiries are counted — not guessed. If your van hasn’t pulled a single enquiry in its first 90 days on the road, we come back and refit your rear doors free. New design, new print, no charge." },
 
     { "type": "header", "content": "6 · How it works" },
     { "type": "text", "id": "how_h2", "label": "Heading", "default": "HOW IT WORKS" },
     { "type": "textarea", "id": "step_1", "label": "Step 1", "default": "Send a photo of your van — or just the model. Free mockup back within 48 hours." },
-    { "type": "textarea", "id": "step_2", "label": "Step 2", "default": "Tweak it until it's right. Two revision rounds included." },
+    { "type": "textarea", "id": "step_2", "label": "Step 2", "default": "Tweak it until it’s right. Two revision rounds included." },
     { "type": "textarea", "id": "step_3", "label": "Step 3", "default": "We print and fit at your address. Half a day to a day." },
     { "type": "textarea", "id": "step_4", "label": "Step 4", "default": "Your tracked number goes live. Watch the enquiries land." },
 
@@ -361,7 +361,7 @@
     { "type": "text", "id": "proof_h2", "label": "Heading", "default": "RECENT FITS" },
 
     { "type": "header", "content": "8 · Add-ons (heading)" },
-    { "type": "text", "id": "addons_h2", "label": "Heading", "default": "WORTH ADDING WHILE WE'RE THERE" },
+    { "type": "text", "id": "addons_h2", "label": "Heading", "default": "WORTH ADDING WHILE WE’RE THERE" },
 
     { "type": "header", "content": "9 · FAQ (heading)" },
     { "type": "text", "id": "faq_h2", "label": "Heading", "default": "FAQ" },
@@ -370,8 +370,8 @@
     { "type": "text", "id": "form_h2", "label": "Heading", "default": "GET YOUR FREE MOCKUP" },
     { "type": "textarea", "id": "form_sub", "label": "Subheading", "default": "No cost, no obligation. You see your design and a fixed price before you decide." },
     { "type": "text", "id": "form_subject", "label": "Email subject prefix", "default": "Van That Sells — mockup request" },
-    { "type": "text", "id": "form_button", "label": "Submit button label", "default": "Send me my mockup" },
-    { "type": "textarea", "id": "form_success", "label": "Success message", "default": "Thanks — your mockup request is in. We'll be back to you within 48 hours with your free design." },
+    { "type": "text", "id": "form_button", "label": "Submit button label", "default": "Send Me My Mockup" },
+    { "type": "textarea", "id": "form_success", "label": "Success message", "default": "Thanks — your mockup request is in. We’ll be back to you within 48 hours with your free design." },
     { "type": "text", "id": "form_foot", "label": "Under-form line", "default": "Prefer to talk? Call or text 07348 580 359 · support@vectoredge.co.uk" },
 
     { "type": "header", "content": "Phone" },
@@ -441,18 +441,18 @@
         { "type": "band", "settings": { "name": "SMALL VAN", "examples": "Caddy · Connect · Combo · Berlingo · Partner", "price": "£995" } },
         { "type": "band", "settings": { "name": "MEDIUM VAN", "examples": "Transit Custom · Transporter · Vito · Vivaro · Trafic", "price": "£1,295", "badge": "MOST POPULAR" } },
         { "type": "band", "settings": { "name": "LARGE VAN", "examples": "Transit LWB · Sprinter · Crafter · Master · Ducato", "price": "£1,595", "note": "High roof +£150" } },
-        { "type": "band", "settings": { "name": "LUTON / BOX", "examples": "The biggest billboard you'll ever own.", "price": "£1,895" } },
+        { "type": "band", "settings": { "name": "LUTON / BOX", "examples": "The biggest billboard you’ll ever own.", "price": "£1,895" } },
         { "type": "addon", "settings": { "name": "Chapter 8 chevron pack", "price": "from £249" } },
         { "type": "addon", "settings": { "name": "See-through film for the rear windows", "price": "quoted with your mockup" } },
         { "type": "addon", "settings": { "name": "Number on the roof", "price": "quoted with your mockup" } },
         { "type": "addon", "settings": { "name": "Branded workwear to match the van", "price": "ask for the bundle" } },
-        { "type": "faq", "settings": { "question": "My van's leased.", "answer": "<p>No problem — the vinyl is fully removable and we design around your return conditions.</p>" } },
+        { "type": "faq", "settings": { "question": "My van’s leased.", "answer": "<p>No problem — the vinyl is fully removable and we design around your return conditions.</p>" } },
         { "type": "faq", "settings": { "question": "How long does fitting take?", "answer": "<p>Small vans half a day, most vans a day. At your address — you keep working.</p>" } },
-        { "type": "faq", "settings": { "question": "Do I lose the van?", "answer": "<p>No. That's the point of mobile fitting. It's often done while you're on the tools.</p>" } },
+        { "type": "faq", "settings": { "question": "Do I lose the van?", "answer": "<p>No. That’s the point of mobile fitting. It’s often done while you’re on the tools.</p>" } },
         { "type": "faq", "settings": { "question": "Do you cover my area?", "answer": "<p>Based in West London, we travel. <a href=\"/pages/service-areas\">Check your postcode</a>.</p>" } },
-        { "type": "faq", "settings": { "question": "I don't have a logo.", "answer": "<p>We'll set your name in proper signwriting as part of the design. Full logo design available if you want to go further.</p>" } },
+        { "type": "faq", "settings": { "question": "I don’t have a logo.", "answer": "<p>We’ll set your name in proper signwriting as part of the design. Full logo design available if you want to go further.</p>" } },
         { "type": "faq", "settings": { "question": "How long does it last?", "answer": "<p>It’s outdoor vinyl, with a clear laminate over the print. For the cut lettering, the maker gives about five years outdoors in black and white, four in most colours. Hand wash is best. With a jet wash, stay at least 75 cm away and never aim at an edge. Wipe spilt fuel off straight away.</p>" } },
-        { "type": "faq", "settings": { "question": "How does payment work?", "answer": "<p>Deposit to book your print slot, balance on the day it's fitted. Card or bank transfer.</p>" } },
+        { "type": "faq", "settings": { "question": "How does payment work?", "answer": "<p>Deposit to book your print slot, balance on the day it’s fitted. Card or bank transfer.</p>" } },
         { "type": "faq", "settings": { "question": "What if I change the van?", "answer": "<p>Vinyl comes off with a little heat, and your design stays on file. We re-fit it to the next van and you only pay for print and fitting.</p>" } }
       ]
     }
