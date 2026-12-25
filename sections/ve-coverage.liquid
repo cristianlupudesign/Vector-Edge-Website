@@ -31,13 +31,13 @@
 <div class="ve-cov color-{{ section.settings.color_scheme }} gradient">
   <div class="ve-cov__inner">
     <div>
-      <span class="ve-cov__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- if section.settings.eyebrow != blank -%}<span class="ve-cov__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       <h2 class="ve-cov__title">{{ section.settings.heading }}</h2>
       <p class="ve-cov__copy">{{ section.settings.copy }}</p>
       <ul class="ve-cov__points">{%- assign pts = section.settings.points | newline_to_br | split: '<br />' -%}{%- for p in pts -%}{%- assign pp = p | strip -%}{%- if pp != blank -%}<li>{% render 've-check' %}{{ pp }}</li>{%- endif -%}{%- endfor -%}</ul>
     </div>
     <div class="ve-cov__panel color-scheme-2">
-      <div class="ve-cov__panel-lab">{{ section.settings.panel_label }}</div>
+      {%- if section.settings.panel_label != blank -%}<div class="ve-cov__panel-lab">{{ section.settings.panel_label }}</div>{%- endif -%}
       <div class="ve-cov__panel-title">{{ section.settings.panel_title }}</div>
       <form class="ve-cov__check" data-ve-postcode data-free="{{ section.settings.postcodes | escape }}" id="postcode-check" action="/pages/get-a-quote">
         <label for="pc-{{ section.id }}">Check your postcode</label>
@@ -55,15 +55,15 @@
 { "name":"VE Coverage", "tag":"section", "class":"ve-section ve-section--coverage",
   "settings":[
     {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1"},
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Where we fit"},
+    { "type":"text","id":"eyebrow","label":"Small label above the title (leave empty for none)" },
     {"type":"text","id":"heading","label":"Heading","default":"Mobile signwriting across West London"},
-    {"type":"textarea","id":"copy","label":"Copy","default":"Every job is fitted at your yard, depot or driveway — wherever the van lives. No garage drop-offs, no overnight stays. We bring the workshop to you."},
-    {"type":"textarea","id":"points","label":"Points (one per line)","default":"Fitted on your driveway, yard or depot\nNo vehicle downtime — back to work same day\nWeekend and evening slots available\nFleet rolling installs scheduled around your workload"},
-    {"type":"text","id":"panel_label","label":"Panel label","default":"Core postcodes"},
+    {"type":"textarea","id":"copy","label":"Copy","default":"Every job is fitted at your yard, depot or driveway, wherever the van lives. No garage drop-offs, no overnight stays. We bring the workshop to you."},
+    {"type":"textarea","id":"points","label":"Points (one per line)","default":"Fitted on your driveway, yard or depot\nNo vehicle downtime: back to work same day\nWeekend and evening slots available\nFleet rolling installs scheduled around your workload"},
+    {"type":"text","id":"panel_label","label":"Small label above the panel title (leave empty for none)"},
     {"type":"text","id":"panel_title","label":"Panel title","default":"Free mobile fitting"},
     {"type":"text","id":"postcodes","label":"Postcodes (comma separated)","default":"HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3"},
     {"type":"textarea","id":"places","label":"Places","default":"Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip · Hayes · Yeading"},
-    {"type":"richtext","id":"note","label":"Note","default":"<p>Outside these postcodes? We still travel — a small mileage charge may apply. Ask for a mockup and we will confirm.</p>"},
+    {"type":"richtext","id":"note","label":"Note","default":"<p>Outside these postcodes? We still travel; a small mileage charge may apply. Ask for a mockup and we will confirm.</p>"},
     {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64},
     {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64}
   ], "presets":[{"name":"VE Coverage"}] }

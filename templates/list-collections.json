@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ve-shop-categories",
+      "blocks": {
+        "c1": {
+          "type": "cat",
+          "settings": {
+            "collection": "vehicle-signwriting",
+            "image": "shopify://shop_images/ve-job-tyre-van.jpg"
+          }
+        },
+        "c2": {
+          "type": "cat",
+          "settings": {
+            "collection": "window-glass-graphics",
+            "image": "shopify://shop_images/custom-double-sided-window-stickers.jpg",
+            "note": "Design online",
+            "asset": "ve-hub-window-lettering.jpg"
+          }
+        },
+        "c3": {
+          "type": "cat",
+          "settings": {
+            "collection": "workwear",
+            "image": "shopify://shop_images/branded-hoodie.jpg"
+          }
+        },
+        "c4": {
+          "type": "cat",
+          "settings": {
+            "collection": "signs-displays",
+            "image": "shopify://shop_images/schedule-rota-signs.jpg"
+          }
+        },
+        "c5": {
+          "type": "cat",
+          "settings": {
+            "collection": "fleet-id-compliance",
+            "image": "shopify://shop_images/ve-job-rear-chevrons.jpg"
+          }
+        },
+        "c6": {
+          "type": "cat",
+          "settings": {
+            "collection": "smart-tags",
+            "image": "shopify://shop_images/nfc-tags.jpg"
+          }
+        },
+        "c7": {
+          "type": "cat",
+          "settings": {
+            "collection": "stickers-labels",
+            "image": "shopify://shop_images/custom-printed-stickers.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "title": "Shop by category",
+        "hint": "",
+        "show_all": true,
+        "columns": 4,
+        "padding_top": 40,
+        "padding_bottom": 64,
+        "title_h1": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

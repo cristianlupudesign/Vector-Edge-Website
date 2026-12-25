@@ -26,7 +26,7 @@
 <div class="ve-ti color-{{ section.settings.color_scheme }} gradient">
   <div class="ve-ti__inner">
     <div class="ve-ti__head">
-      <span class="ve-ti__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- if section.settings.eyebrow != blank -%}<span class="ve-ti__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       <h2 class="ve-ti__title">{{ section.settings.title }}</h2>
       {%- if section.settings.intro != blank -%}<p class="ve-ti__intro">{{ section.settings.intro }}</p>{%- endif -%}
     </div>
@@ -50,9 +50,9 @@
 { "name":"VE Pricing tiers", "tag":"section", "class":"ve-section ve-section--tiers",
   "settings":[
     {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1"},
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Indicative pricing"},
+    { "type":"text","id":"eyebrow","label":"Small label above the title (leave empty for none)" },
     {"type":"text","id":"title","label":"Title","default":"Pick your level of signwriting"},
-    {"type":"textarea","id":"intro","label":"Intro","default":"From basic van lettering to full fleet branding. Every job is custom — these are starting points to give you a feel for cost."},
+    {"type":"textarea","id":"intro","label":"Intro","default":"From basic van lettering to full fleet branding. Every job is custom, so these are starting points to give you a feel for cost."},
     {"type":"text","id":"footnote","label":"Footnote","default":"Prices are starting points for mobile-fitted work in West London. Send your van and wording for a free mockup and fixed price within 48 hours."},
     {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64},
     {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64}

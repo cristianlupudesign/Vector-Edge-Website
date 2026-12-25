@@ -33,7 +33,7 @@
         <a class="ve-stk-card" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>
           <div class="ve-stk-card__media">
             {%- if block.settings.image != blank -%}
-              {%- comment -%} 3:2, cut above the caption strip the house photos carry {%- endcomment -%}
+              {%- comment -%} 3:2, a house photo from the theme's wide copy of it {%- endcomment -%}
               {%- liquid
                 assign im = block.settings.image
                 assign ch = im.height | times: 0.853 | round
@@ -41,7 +41,7 @@
                 assign cl = im.width | minus: cw | divided_by: 2 | floor
               -%}
               {%- capture clean -%}{%- render 've-clean', image: im -%}{%- endcapture -%}
-              <img src="{% if clean != blank %}{{ clean }}&width=800&height=533&crop=region&crop_left={{ cl }}&crop_top=0&crop_width={{ cw }}&crop_height={{ ch }}{% else %}{{ im | image_url: width: 800, height: 533, crop: 'region', crop_left: cl, crop_top: 0, crop_width: cw, crop_height: ch }}{% endif %}" alt="{{ im.alt | default: block.settings.title | escape }}" width="800" height="533" loading="lazy">
+              <img src="{% if clean != blank %}{{ clean }}&width=800&height=533&crop=region&crop_left=160&crop_top=0&crop_width=1280&crop_height=853{% else %}{{ im | image_url: width: 800, height: 533, crop: 'region', crop_left: cl, crop_top: 0, crop_width: cw, crop_height: ch }}{% endif %}" alt="{{ im.alt | default: block.settings.title | escape }}" width="800" height="533" loading="lazy">
             {%- elsif block.settings.asset != blank -%}
               <img{% if block.settings.asset contains 've-hub-' %} class="is-photo"{% endif %} src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="800" height="533" loading="lazy">
             {%- endif -%}
@@ -64,7 +64,7 @@
 { "name":"VE Sticker shop", "tag":"section", "class":"ve-section ve-section--stickers",
   "settings":[
     {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1"},
-    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Order online · posted UK-wide"},
+    { "type":"text","id":"eyebrow","label":"Small label above the title (leave empty for none)" },
     {"type":"text","id":"title","label":"Title","default":"Stickers and labels, designed online"},
     {"type":"textarea","id":"intro","label":"Intro","default":"Set it up, see it to scale and see the price before you pay. Made in our Ruislip workshop and posted anywhere in the UK."},
     {"type":"text","id":"all_label","label":"All designers link label","default":"See All Designers"},

@@ -74,11 +74,10 @@
   assign og_image = ''
   if og_photo != blank
     assign og_url_small = og_photo | image_url: width: 100
-    if og_url_small contains '/ve-prod-' and og_photo.width == 1600 and og_photo.height == 1000
+    if og_clean != blank
+      assign og_image = og_clean | append: '&width=1200&height=630&crop=region&crop_left=0&crop_top=20&crop_width=1600&crop_height=840&format=jpg'
+    elsif og_url_small contains '/ve-prod-' and og_photo.width == 1600 and og_photo.height == 1000
       assign og_image = og_photo | image_url: width: 1200, height: 630, crop: 'region', crop_left: 0, crop_top: 20, crop_width: 1600, crop_height: 840, format: 'jpg'
-      if og_clean != blank
-        assign og_image = og_clean | append: '&width=1200&height=630&crop=region&crop_left=0&crop_top=20&crop_width=1600&crop_height=840&format=jpg'
-      endif
     else
       assign og_image = og_photo | image_url: width: 1200, height: 630, crop: 'center', format: 'jpg'
     endif

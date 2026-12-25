@@ -131,7 +131,7 @@
     equipment: 'Goes on the equipment or machine. Matt write-on vinyl.',
     wall: 'Goes on a wall, door or cupboard. Matt write-on vinyl.'
   };
-  var REG = 'This label records that the work was done and when it’s next due. It isn’t a certificate — the person responsible for the inspection stays responsible for it, and for keeping the proper records.';
+  var REG = 'This label records that the work was done and when it’s next due. It isn’t a certificate: the person responsible for the inspection stays responsible for it, and for keeping the proper records.';
   var PACK = { '100 labels': 40, '250 labels': 75, '500 labels': 130, '1000 labels': 200 };
   var TALLX = 1.6;   /* a tall label uses two label spaces */
   var person = function () {
@@ -163,8 +163,8 @@
       { t: 'cards', id: 'design', label: 'Label', v: 'oil-filter-change', opts: function (s) { return inTrade(tradeKey(s.trade)).map(function (d) { return [d.id, d.title, isTall(d) ? 'Tall label' : '']; }); }, help: 'The layout is fixed; you add your details below.' },
       { t: 'info', when: function (s) { var d = byId(s.design); return d && d.reg; }, html: REG }
     ].concat(person(), [
-      { t: 'cards', id: 'mat', label: 'Material', v: 'Static cling', when: function (s) { var d = byId(s.design); return d && d.mount === 'windscreen'; }, opts: [['Static cling', 'No glue — clings to the inside of the screen'], ['Low-tack matt vinyl', 'Peels off clean, stays put in the sun']] },
-      { t: 'info', html: function (s) { var d = byId(s.design) || L.designs[0]; return '<b>Matt write-on surface</b> — takes a biro or marker without smearing. ' + MOUNT[d.mount]; } },
+      { t: 'cards', id: 'mat', label: 'Material', v: 'Static cling', when: function (s) { var d = byId(s.design); return d && d.mount === 'windscreen'; }, opts: [['Static cling', 'No glue, clings to the inside of the screen'], ['Low-tack matt vinyl', 'Peels off clean, stays put in the sun']] },
+      { t: 'info', html: function (s) { var d = byId(s.design) || L.designs[0]; return '<b>Matt write-on surface</b>: takes a biro or marker without smearing. ' + MOUNT[d.mount]; } },
       { t: 'cards', id: 'pack', label: 'Quantity', v: '100 labels', opts: function (s) { var d = byId(s.design) || L.designs[0], t = isTall(d); return Object.keys(PACK).map(function (k) { var n = parseInt(k, 10); return [k, n / (t ? 5 : 10) + ' sheets of ' + (t ? 5 : 10), '£' + Math.ceil(PACK[k] * (t ? TALLX : 1) / 5) * 5]; }); } },
       custom, SPELL
     ]),
@@ -201,20 +201,20 @@
       { t: 'info', html: function (s, api) { var P = picked(s); return '<b>' + P.length + ' of ' + SET_N + ' picked</b>' + (P.length ? ': ' + P.map(function (d) { return api.esc(d.title); }).join(' · ') : '') + '.'; } },
       { t: 'info', when: function (s) { return picked(s).some(function (d) { return d.reg; }); }, html: REG }
     ].concat(person(), [
-      { t: 'cards', id: 'mat', label: 'Windscreen labels', v: 'Static cling', when: function (s) { return picked(s).some(function (d) { return d.mount === 'windscreen'; }); }, opts: [['Static cling', 'No glue — clings to the inside of the screen'], ['Low-tack matt vinyl', 'Peels off clean, stays put in the sun']], help: 'For the designs that go on the windscreen. The rest are matt write-on vinyl.' },
-      { t: 'info', html: '<b>Matt write-on surface</b> — takes a biro or marker without smearing. 100 of each design: 10 sheets each (5 for a tall label).' },
+      { t: 'cards', id: 'mat', label: 'Windscreen labels', v: 'Static cling', when: function (s) { return picked(s).some(function (d) { return d.mount === 'windscreen'; }); }, opts: [['Static cling', 'No glue, clings to the inside of the screen'], ['Low-tack matt vinyl', 'Peels off clean, stays put in the sun']], help: 'For the designs that go on the windscreen. The rest are matt write-on vinyl.' },
+      { t: 'info', html: '<b>Matt write-on surface</b>: takes a biro or marker without smearing. 100 of each design: 10 sheets each (5 for a tall label).' },
       custom, SPELL
     ]),
     qty: function () { return 1; },
     unit: function (s) { return SET_PRICE + picked(s).filter(isTall).length * 25; },
     check: function (s, api) {
       var n = picked(s).length;
-      return (n === SET_N ? [] : [{ level: 'error', msg: n < SET_N ? 'Pick ' + (SET_N - n) + ' more — the set is six designs.' : 'That’s ' + n + '. Remove ' + (n - SET_N) + ' — the set is six designs.' }]).concat(lowRes(api)).concat(picked(s).some(isTall) ? [{ level: 'info', msg: 'Tall labels in your set add £25 each — they use two label spaces.' }] : []);
+      return (n === SET_N ? [] : [{ level: 'error', msg: n < SET_N ? 'Pick ' + (SET_N - n) + ' more: the set is six designs.' : 'That’s ' + n + '. Remove ' + (n - SET_N) + ': the set is six designs.' }]).concat(lowRes(api)).concat(picked(s).some(isTall) ? [{ level: 'info', msg: 'Tall labels in your set add £25 each because they use two label spaces.' }] : []);
     },
     meta: function (s) { return picked(s).length + ' of ' + SET_N + ' designs · 100 of each · matt write-on'; },
     props: function (s, api) {
       var P = picked(s);
-      return { Set: 'Starter set — 6 designs x 100', Designs: P.map(function (d) { return d.title; }).join(', '), 'Design IDs': P.map(function (d) { return d.id; }).join(', '), Business: s.biz, Phone: s.phone, 'Website or email': s.web, 'Header colour': s.accent, 'Windscreen material': P.some(function (d) { return d.mount === 'windscreen'; }) ? s.mat : '', _spec: spec(s, api, P.map(function (d) { return d.id; }), 100) };
+      return { Set: 'Starter set, 6 designs x 100', Designs: P.map(function (d) { return d.title; }).join(', '), 'Design IDs': P.map(function (d) { return d.id; }).join(', '), Business: s.biz, Phone: s.phone, 'Website or email': s.web, 'Header colour': s.accent, 'Windscreen material': P.some(function (d) { return d.mount === 'windscreen'; }) ? s.mat : '', _spec: spec(s, api, P.map(function (d) { return d.id; }), 100) };
     },
     draw: function (s, api) {
       var P = picked(s).slice(0, SET_N), o = labelOpts(s, api), out = D.frame(false), any = P.some(isTall), k = Math.min(1.72, (any ? 330 : 300) / (any ? TALL : STD)), gap = 8, tot = P.length * W * k + (P.length - 1) * gap, x = 300 - tot / 2;

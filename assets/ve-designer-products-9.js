@@ -223,7 +223,7 @@
   /* every list line against the column rules; the first few problems by line number */
   F.listCheck = function (o, s, api, E) {
     var L = o.list, m = modeOf(o, s), out = [];
-    if (L.gen) { (L.check ? L.check(s, api) : []).forEach(function (x) { out.push(x); }); if (!out.length && !E.length) out.push({ level: 'error', msg: 'Nothing to make yet — check the ranges.' }); return out; }
+    if (L.gen) { (L.check ? L.check(s, api) : []).forEach(function (x) { out.push(x); }); if (!out.length && !E.length) out.push({ level: 'error', msg: 'Nothing to make yet. Check the ranges.' }); return out; }
     if (m === RUN) { var r = VED.parseRun(s.from, s.to, L.max || 1000); if (r.err) return [{ level: 'error', msg: r.err }]; }
     if (!E.length) return [{ id: m === UP ? 'listfile' : m === LIST ? 'list' : 'nn', level: 'error', msg: m === UP ? 'Upload your list as a .csv or .txt file.' : m === LIST ? 'Add your list, one line per ' + o.word + '.' : 'Enter how many you need.' }];
     if (m !== LIST && m !== UP) {
@@ -242,7 +242,7 @@
       }
       (e.raw || []).forEach(function (p) { var c = cell(p[0], p[1], s, api); if (c.err || c.range) bad.push('line ' + e.line + ': ' + (c.err || c.range)); });
     });
-    if (bad.length) out.push({ id: m === UP ? 'listfile' : 'list', near: true, level: 'error', msg: 'Please fix your list — ' + bad.slice(0, 3).join('; ') + '.' + (m === LIST && cols.length > 1 && L.ph ? ' Write each line like this: ' + esc(L.ph.split('\n')[0]) + '.' : '') });
+    if (bad.length) out.push({ id: m === UP ? 'listfile' : 'list', near: true, level: 'error', msg: 'Please fix your list: ' + bad.slice(0, 3).join('; ') + '.' + (m === LIST && cols.length > 1 && L.ph ? ' Write each line like this: ' + esc(L.ph.split('\n')[0]) + '.' : '') });
     if ((o.memoOther || []).length) out.push({ level: 'warn', msg: 'We don’t use the column' + (o.memoOther.length > 1 ? 's ' : ' ') + o.memoOther.map(function (c) { return '“' + esc(c) + '”'; }).join(', ') + (m === UP ? ' in the preview. It still comes to us with your file.' : '. Put it in the notes if we need it.') });
     return out;
   };
@@ -287,7 +287,7 @@
     var bgOf = function (s, api) { return o.bg ? o.bg(s, api) : api.colour(s.bg, (o.colours && o.colours[0] && o.colours[0][3]) || pal).hex; };
     /* the background choice comes first, as two pictures: the number on a panel, or the number alone */
     var steps = cut ? [{ t: 'picker', id: 'style', label: 'Background', v: cut.cut ? CN[1] : CN[0], opts: [[CN[0], subs[0], '', '', ICON_BG], [CN[1], subs[1], '', '', ICON_NOBG]],
-      help: cut.help || 'No background: ' + low(cut.noText || 'Just the letters and numbers, cut from one colour of vinyl — nothing around them') + '. With background: ' + low(cut.withText || 'Printed in full colour' + (o.shapeWord ? ', ' + o.shapeWord : '')) + '.' }] : [];
+      help: cut.help || 'No background: ' + low(cut.noText || 'Just the letters and numbers, cut from one colour of vinyl, nothing around them') + '. With background: ' + low(cut.withText || 'Printed in full colour' + (o.shapeWord ? ', ' + o.shapeWord : '')) + '.' }] : [];
     steps = (o.first || []).concat(steps, o.top || []);
     steps = steps.concat(o.list ? (o.list.steps || F.listSteps(o)) : [], o.mid || []);
     if (Z) {
@@ -457,14 +457,14 @@
       var was = s.cutcol; s.cutcol = D.lum(api.colour(was, 'oracal').hex) < 110 ? 'Traffic Blue' : 'White';
       notes.film = 'Reflective doesn’t come in ' + was + ', so your numbers are now ' + s.cutcol + '. Pick another colour below if you like.';
     },
-    cut: { cut: true, col: 'Black', only: function (s) { return s.film === 'Standard vinyl' ? null : REFL; }, withText: 'The number printed on a panel in your colours, rounded corners', noText: 'Just the number, cut from one colour of vinyl — the vehicle shows around it' },
+    cut: { cut: true, col: 'Black', only: function (s) { return s.film === 'Standard vinyl' ? null : REFL; }, withText: 'The number printed on a panel in your colours, rounded corners', noText: 'Just the number, cut from one colour of vinyl, so the vehicle shows around it' },
     mid: [
       { t: 'chips', id: 'pos', label: 'Where on each vehicle', multi: true, v: ['Driver door', 'Passenger door'], opts: ['Driver door', 'Passenger door', 'Back', 'Bonnet', 'Roof'], help: 'One number is made for every place you pick, and each place adds to the price. Roof numbers are read from CCTV and the air, so they are made bigger.' },
       { t: 'size', id: 'h', label: 'Number height', fields: [{ k: 'h', l: 'Height', v: 15, min: 3, max: function (s) { return F.isCut(s) && fleetLine(s) ? 40 : CUT; }, why: 'the tallest we cut' }], help: 'Height of the digits on the doors, back and bonnet. With an extra line in cut vinyl it stops at 40 cm, so the piece still fits our 58 cm vinyl.' },
       { t: 'chips', id: 'rh', label: 'Roof number height', v: '45 cm', opts: ['30 cm', '45 cm', '58 cm'], when: function (s) { return s.pos.indexOf('Roof') > -1; } },
       { t: 'font', id: 'font', label: 'Font', v: 'Archivo Black' },
-      { t: 'chips', id: 'film', label: 'Vinyl', v: 'Standard vinyl', opts: function (s) { return ['Standard vinyl', 'Reflective'].concat(s.film === DOORS || (s.pos.some(isDoor) && !s.pos.every(isDoor)) ? DOORS : []); }, when: function (s) { return F.isCut(s); }, help: 'Reflective lights up in headlights and torchlight — easy to read at night and on CCTV. White, yellow, orange, red, green or blue.' },
-      { t: 'text', id: 'line', label: 'Extra line', opt: true, v: '', max: 30, ph: 'BRIGHT BUILD LTD', help: 'Under every number, a third of its height — a company name, depot or “FLEET NO.”. Leave blank for the number only.' }
+      { t: 'chips', id: 'film', label: 'Vinyl', v: 'Standard vinyl', opts: function (s) { return ['Standard vinyl', 'Reflective'].concat(s.film === DOORS || (s.pos.some(isDoor) && !s.pos.every(isDoor)) ? DOORS : []); }, when: function (s) { return F.isCut(s); }, help: 'Reflective lights up in headlights and torchlight, easy to read at night and on CCTV. White, yellow, orange, red, green or blue.' },
+      { t: 'text', id: 'line', label: 'Extra line', opt: true, v: '', max: 30, ph: 'BRIGHT BUILD LTD', help: 'Under every number, a third of its height: a company name, depot or “FLEET NO.”. Leave blank for the number only.' }
     ],
     colours: [['bg', 'Panel colour', 'White'], ['ink', 'Number colour', 'Black']],
     /* mm: the number, the extra line under it, and a margin all round */
@@ -559,7 +559,7 @@
       else if (drive.say === DRIVE) { drive.nums = s.nums; s.nn = String(F.entries(this, s, api).length || 3); s.nums = NONE; }
       drive.say = s.say;
     },
-    cut: { col: 'Black', rate: .01, min: 3, noText: 'Just the words and numbers, cut from one colour of vinyl — no QR code' },
+    cut: { col: 'Black', rate: .01, min: 3, noText: 'Just the words and numbers, cut from one colour of vinyl, no QR code' },
     mid: [
       { t: 'chips', id: 'qr', label: 'QR code', v: 'No QR', opts: ['No QR', 'Add a QR code'], when: function (s) { return !F.isCut(s); }, help: 'Optional. Printed stickers only.' },
       { t: 'text', id: 'url', label: 'QR link', v: '', max: 200, ph: 'https://brightbuild.co.uk/feedback', rule: 'url', when: driveQR, help: function (s) { return s.nums === NONE && isNotice(s) ? 'Every code opens this link.' : 'Each code adds its own fleet number to the link (…`?id=VAN 12`), so you know which vehicle it was. With No numbers every code opens the same link.'; } }
@@ -634,13 +634,13 @@
     sizes: { 'Standard': [150, 100] }, widths: { min: 10, max: 40, cm: true },
     mats: { 'Laminated vinyl': [1, 'For the dashboard or the cab header'] },
     colours: [['bg', 'Background', 'Safety Yellow'], ['ink', 'Text', 'Black']],
-    cut: { col: 'Black', rate: .012, min: 2, withText: 'Printed on a yellow or coloured notice', noText: 'Just the words and figures, cut from one colour of vinyl — straight onto the cab header' },
+    cut: { col: 'Black', rate: .012, min: 2, withText: 'Printed on a yellow or coloured notice', noText: 'Just the words and figures, cut from one colour of vinyl, straight onto the cab header' },
     rate: .015, minEach: 2,
     props: function (s, api, E) { var m = height(E[0] || { c: [] }, s), one = E.every(function (e) { return height(e, s) === m; }); return { "Travelling height": !one ? 'Each vehicle’s own, see the list' : m ? m.toFixed(2) + " m" : String(s.m || ""), "Feet and inches": one && m && s.show !== "Metres only" ? feet(m) : "", Show: s.show }; },  /* the height itself was missing from orders (2026-11-27) */
     check: function (s, api, E) { return E.some(function (e) { return !height(e, s); }) ? [{ level: 'error', msg: 'Every height must be a number in metres, like 3.60.' }] : []; },
     face: function (e, s, api, W, H) {
       var ink = F.ink(s, api, 'ink'), m = height(e, s), feetOn = s.show !== 'Metres only';
-      return T(W / 2, H * .14, 'MAXIMUM TRAVELLING HEIGHT', W * .9, H * .06, ink, 'Barlow') + T(W / 2, H * (feetOn ? .4 : .52), m ? m.toFixed(2) + ' m' : '—', W * .86, H * .28, ink, 'Archivo Black') +
+      return T(W / 2, H * .14, 'MAXIMUM TRAVELLING HEIGHT', W * .9, H * .06, ink, 'Barlow') + T(W / 2, H * (feetOn ? .4 : .52), m ? m.toFixed(2) + ' m' : '? m', W * .86, H * .28, ink, 'Archivo Black') +
         (feetOn && m ? T(W / 2, H * .72, feet(m), W * .86, H * .16, ink, 'Archivo Black') : '') + (e.c[0] ? T(W / 2, H * .91, e.c[0], W * .5, H * .05, ink, 'Barlow') : '');
     }
   });

@@ -1,20 +1,27 @@
 {%- comment -%}
   VECTOR EDGE - PRODUCT CARD PICTURES
-  The house photos (ve-prod-*.jpg, 1600 x 1000) carry a caption strip along the bottom, and the product isn't always
-  in the middle. A plain crop cuts the words and sometimes the product. This cuts the picture out above the strip,
-  round the product, in the 5:4 shape the card shows, from the theme's copy without the strip (ve-clean.liquid) when there is one.
+  In the house photos the product isn't always in the middle, so a plain crop sometimes cuts it. This cuts the picture
+  round the product, in the 5:4 shape the card shows, from the theme's wide copy of the photo (ve-clean.liquid).
   Prints the <img> or nothing, so any other photo keeps the normal code.
-  left,top,size are in pixels of the 1600 x 1000 original.
+  left,top,size are in pixels of the wide copy (1600 across).
 {%- endcomment -%}
+{%- capture clean -%}{%- render 've-clean', image: media -%}{%- endcapture -%}
 {%- liquid
   assign url = media | image_url: width: 100
   assign box = ''
-  if url contains 've-prod-' and media.width == 1600 and media.height == 1000
+  assign stem = ''
+  if clean != blank
+    assign url = clean
+    assign stem = 've-clean-'
+  elsif url contains 've-prod-' and media.width == 1600 and media.height == 1000
+    assign stem = 've-prod-'
+  endif
+  if stem != ''
     assign box = '380,0,840'
     assign boxes = 'magnetic.:720,0,860|tees.:480,0,880|doublesided.:436,30,850|fleettags.:454,0,840|nfc.:470,20,850|printed.:361,20,850|qr.:460,30,850|tape.:410,30,850|cutvinyl.:425,0,840|vest.:366,0,880|posters.:338,0,890|labels.:388,40,830|battery.:375,0,850|floor.:370,35,850|fleet.:400,35,845|windscreen.:375,0,850|website.:385,0,840' | split: '|'
     for b in boxes
       assign kv = b | split: ':'
-      assign name = 've-prod-' | append: kv[0]
+      assign name = stem | append: kv[0]
       if url contains name
         assign box = kv[1]
         break
@@ -40,7 +47,6 @@
       assign l = 0
     endif
   -%}
-  {%- capture clean -%}{%- render 've-clean', image: media -%}{%- endcapture -%}
   {%- capture set -%}
     {%- if clean != blank -%}
       {%- capture cut -%}&crop=region&crop_left={{ l }}&crop_top={{ t }}&crop_width={{ w }}&crop_height={{ s }}{%- endcapture -%}

@@ -287,7 +287,7 @@
                       {%- capture ve_more -%}{{ ve_more }}<li>{%- render 've-designer-tile', key: ve_k -%}</li>{%- endcapture -%}
                     {%- endif -%}
                     {%- if ve_k == blank -%}
-                      {%- capture ve_more -%}{{ ve_more }}<li><a class="ve-dt ve-dt--svc" href="{{ item.url }}"><span class="ve-dt__body"><span class="ve-dt__name">{{ item.title | split: ' — ' | first | split: ' | ' | first | escape }}</span><span class="ve-dt__go" aria-hidden="true">Open the page<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span></span></a></li>{%- endcapture -%}
+                      {%- capture ve_more -%}{{ ve_more }}<li><a class="ve-dt ve-dt--svc" href="{{ item.url }}"><span class="ve-dt__body"><span class="ve-dt__name">{{ item.title | split: ' | ' | first | split: ', West London' | first | split: ': West London' | first | escape }}</span><span class="ve-dt__go" aria-hidden="true">Open the page<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span></span></a></li>{%- endcapture -%}
                     {%- endif -%}
                     {%- continue -%}
                   {%- elsif item.object_type == 'article' -%}

@@ -24,7 +24,7 @@
         "paragraph": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>No spam. New kits and offers — that’s it.</p>"
+            "text": "<p>No spam. Just new kits and offers.</p>"
           }
         },
         "email-form": {
@@ -52,7 +52,7 @@
           "type": "text",
           "settings": {
             "heading": "Vector Edge",
-            "subtext": "<p>Signwriting for vans, shop windows and office glass, plus signs and stickers — designed, cut and fitted in-house.</p><p>Ruislip, West London · HA4<br><a href='mailto:support@vectoredge.co.uk'>support@vectoredge.co.uk</a><br><a href='tel:+447348580359'>07348 580 359</a></p><p>Mon–Fri 9–5:30 · Sat 9–1</p>"
+            "subtext": "<p>Signwriting for vans, shop windows and office glass, plus signs and stickers. Designed, cut and fitted in-house.</p><p>Ruislip, West London · HA4<br><a href='mailto:support@vectoredge.co.uk'>support@vectoredge.co.uk</a><br><a href='tel:+447348580359'>07348 580 359</a></p><p>Mon–Fri 9–5:30 · Sat 9–1</p>"
           }
         },
         "company_links": {

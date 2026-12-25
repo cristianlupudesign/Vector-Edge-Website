@@ -48,7 +48,7 @@
       { t: 'colour', id: 'bc', label: 'Box colour', v: 'White', palette: 'print' },
       { t: 'chips', id: 'panels', label: 'Panels to cover', multi: true, v: ['Left side', 'Right side', 'Back', 'Lid'], opts: PANELS, help: 'The back and the sides are what traffic sees. The front faces the rider.' },
       { t: 'chips', id: 'mode', label: 'Artwork', v: 'Same on every panel', opts: ['Same on every panel', 'Different lid', 'Different on each panel'] },
-      { t: 'upload', id: 'art', label: 'Artwork', req: true, reqName: 'your artwork', cap: 'Upload artwork', prop: 'Artwork', minpx: 1000, when: function (s) { return s.mode !== 'Different on each panel'; }, help: 'PDF, SVG or a 150 dpi image, square or at the panel size. Fill the background edge to edge — anything you leave blank prints white. ' + NOART },
+      { t: 'upload', id: 'art', label: 'Artwork', req: true, reqName: 'your artwork', cap: 'Upload artwork', prop: 'Artwork', minpx: 1000, when: function (s) { return s.mode !== 'Different on each panel'; }, help: 'PDF, SVG or a 150 dpi image, square or at the panel size. Fill the background edge to edge: anything you leave blank prints white. ' + NOART },
       perPanel('Lid'), perPanel('Left side'), perPanel('Right side'), perPanel('Back'), perPanel('Front'),
       { t: 'chips', id: 'lam', label: 'Finish', v: 'Gloss', opts: ['Gloss', 'Matt'], help: 'Both are laminated against scratches and rain.' },
       { t: 'qty', v: 1, presets: [1, 2, 5, 10, 20] },

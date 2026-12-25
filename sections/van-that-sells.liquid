@@ -237,7 +237,6 @@
   <section class="ve-frame ve-o color-scheme-2 gradient" id="{{ form_anchor }}">
     <div class="ve-frame__inner ve-o-form" id="vts-form">
       <div>
-        <span class="ve-eyebrow">Free, no obligation</span>
         <h2 class="ve-headline">{{ section.settings.form_h2 }}</h2>
         <p class="ve-o__text">{{ section.settings.form_sub }}</p>
         <p class="ve-o-form__foot">{{ section.settings.form_foot }}</p>
@@ -283,7 +282,7 @@
     var root = document.getElementById('shopify-section-{{ section.id }}');
     if(!root) return;
 
-    // dataLayer tracking — fail silently if GTM absent
+    // dataLayer tracking: does nothing if GTM is absent
     function push(label){
       try{ if(window.dataLayer && typeof window.dataLayer.push === 'function'){
         window.dataLayer.push({ event:'ve_cta', label:label, page:'van-that-sells' });
@@ -311,12 +310,12 @@
     { "type": "header", "content": "1 · Hero" },
     { "type": "image_picker", "id": "hero_image", "label": "Photo of a finished van" },
     { "type": "text", "id": "hero_image_caption", "label": "Photo caption (optional)" },
-    { "type": "text", "id": "hero_eyebrow", "label": "Eyebrow", "default": "MOBILE VAN SIGNWRITING · WEST LONDON" },
+    { "type":"text","id":"hero_eyebrow","label":"Small label above the title (leave empty for none)" },
     { "type": "text", "id": "hero_h1", "label": "H1", "default": "THE VAN THAT SELLS." },
-    { "type": "textarea", "id": "hero_sub", "label": "Subheading", "default": "Designed, printed and fitted at your address — with a tracked number so you can see every enquiry it pulls. Most vans £1,295, fitted." },
+    { "type": "textarea", "id": "hero_sub", "label": "Subheading", "default": "Designed, printed and fitted at your address, with a tracked number so you can see every enquiry it pulls. Most vans £1,295, fitted." },
     { "type": "text", "id": "hero_cta", "label": "Primary CTA label", "default": "Get a Free Mockup" },
     { "type": "text", "id": "hero_secondary", "label": "Secondary line", "default": "or text VAN to 07348 580 359" },
-    { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "We come to you — van never off the road" },
+    { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "We come to you, so your van stays on the road" },
     { "type": "text", "id": "trust_2", "label": "Trust item 2", "default": "Laminated outdoor vinyl" },
     { "type": "text", "id": "trust_3", "label": "Trust item 3", "default": "90-day enquiry guarantee" },
 
@@ -333,26 +332,26 @@
     { "type": "textarea", "id": "way3_text", "label": "The full package: what you get", "default": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes." },
     { "type": "header", "content": "2 · The maths" },
     { "type": "text", "id": "maths_h2", "label": "Heading", "default": "WHAT’S ONE JOB WORTH TO YOU?" },
-    { "type": "textarea", "id": "maths_body", "label": "Body", "default": "£400? £2,000? If your van brings in two customers over the next five years, it’s paid for itself. An advert stops the day you stop paying for it. Your van works every job site, every school run, every night it’s parked on the drive. Over five years that’s about 70p a day — for advertising you own." },
+    { "type": "textarea", "id": "maths_body", "label": "Body", "default": "£400? £2,000? If your van brings in two customers over the next five years, it’s paid for itself. An advert stops the day you stop paying for it. Your van works every job site, every school run, every night it’s parked on the drive. Over five years that’s about 70p a day for advertising you own." },
 
     { "type": "header", "content": "3 · The stack (headings)" },
     { "type": "text", "id": "stack_h2", "label": "Heading", "default": "EVERYTHING IN THE PACKAGE" },
     { "type": "text", "id": "stack_subtotal_label", "label": "Subtotal label", "default": "Bought separately:" },
     { "type": "text", "id": "stack_subtotal", "label": "Subtotal figure (struck through)", "default": "£1,465+" },
-    { "type": "text", "id": "stack_stamp", "label": "Price stamp", "default": "THE VAN THAT SELLS — £1,295 FITTED" },
+    { "type": "text", "id": "stack_stamp", "label": "Price stamp", "default": "THE VAN THAT SELLS: £1,295 FITTED" },
     { "type": "text", "id": "stack_stamp_note", "label": "Price stamp small print", "default": "Most vans. Exact price by van size below." },
 
     { "type": "header", "content": "4 · Price bands (headings)" },
     { "type": "text", "id": "bands_h2", "label": "Heading", "default": "PRICED BY VAN, NOT BY POSTCODE" },
-    { "type": "textarea", "id": "bands_footnote", "label": "Footnote", "default": "Cars & pickups from £795, quoted from your photo. Running 3+ identical vans? One invoice, 10% off — ask about fleet." },
+    { "type": "textarea", "id": "bands_footnote", "label": "Footnote", "default": "Cars & pickups from £795, quoted from your photo. Running 3+ identical vans? One invoice, 10% off. Ask about fleet." },
 
     { "type": "header", "content": "5 · Guarantee" },
     { "type": "text", "id": "guarantee_h2", "label": "Heading", "default": "THE 90-DAY GUARANTEE, IN PLAIN ENGLISH" },
-    { "type": "textarea", "id": "guarantee_body", "label": "Body", "default": "Every van we fit carries a tracked QR code and phone number, so the enquiries are counted — not guessed. If your van hasn’t pulled a single enquiry in its first 90 days on the road, we come back and refit your rear doors free. New design, new print, no charge." },
+    { "type": "textarea", "id": "guarantee_body", "label": "Body", "default": "Every van we fit carries a tracked QR code and phone number, so the enquiries are counted, not guessed. If your van hasn’t pulled a single enquiry in its first 90 days on the road, we come back and refit your rear doors free. New design, new print, no charge." },
 
     { "type": "header", "content": "6 · How it works" },
     { "type": "text", "id": "how_h2", "label": "Heading", "default": "HOW IT WORKS" },
-    { "type": "textarea", "id": "step_1", "label": "Step 1", "default": "Send a photo of your van — or just the model. Free mockup back within 48 hours." },
+    { "type": "textarea", "id": "step_1", "label": "Step 1", "default": "Send a photo of your van, or just the model. Free mockup back within 48 hours." },
     { "type": "textarea", "id": "step_2", "label": "Step 2", "default": "Tweak it until it’s right. Two revision rounds included." },
     { "type": "textarea", "id": "step_3", "label": "Step 3", "default": "We print and fit at your address. Half a day to a day." },
     { "type": "textarea", "id": "step_4", "label": "Step 4", "default": "Your tracked number goes live. Watch the enquiries land." },
@@ -369,9 +368,9 @@
     { "type": "header", "content": "10 · Final CTA + form" },
     { "type": "text", "id": "form_h2", "label": "Heading", "default": "GET YOUR FREE MOCKUP" },
     { "type": "textarea", "id": "form_sub", "label": "Subheading", "default": "No cost, no obligation. You see your design and a fixed price before you decide." },
-    { "type": "text", "id": "form_subject", "label": "Email subject prefix", "default": "Van That Sells — mockup request" },
+    { "type": "text", "id": "form_subject", "label": "Email subject prefix", "default": "Van That Sells: mockup request" },
     { "type": "text", "id": "form_button", "label": "Submit button label", "default": "Send Me My Mockup" },
-    { "type": "textarea", "id": "form_success", "label": "Success message", "default": "Thanks — your mockup request is in. We’ll be back to you within 48 hours with your free design." },
+    { "type": "textarea", "id": "form_success", "label": "Success message", "default": "Thanks, your mockup request is in. We’ll be back to you within 48 hours with your free design." },
     { "type": "text", "id": "form_foot", "label": "Under-form line", "default": "Prefer to talk? Call or text 07348 580 359 · support@vectoredge.co.uk" },
 
     { "type": "header", "content": "Phone" },
@@ -415,7 +414,7 @@
         { "type": "image_picker", "id": "before", "label": "Before photo (optional)" },
         { "type": "image_picker", "id": "after", "label": "Finished photo" },
         { "type": "text", "id": "result", "label": "Result line", "default": "\"11 enquiries in the first month\"" },
-        { "type": "text", "id": "caption", "label": "Caption", "default": "— plumber, HA5" }
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Plumber, HA5" }
       ]
     },
     {
@@ -446,8 +445,8 @@
         { "type": "addon", "settings": { "name": "See-through film for the rear windows", "price": "quoted with your mockup" } },
         { "type": "addon", "settings": { "name": "Number on the roof", "price": "quoted with your mockup" } },
         { "type": "addon", "settings": { "name": "Branded workwear to match the van", "price": "ask for the bundle" } },
-        { "type": "faq", "settings": { "question": "My van’s leased.", "answer": "<p>No problem — the vinyl is fully removable and we design around your return conditions.</p>" } },
-        { "type": "faq", "settings": { "question": "How long does fitting take?", "answer": "<p>Small vans half a day, most vans a day. At your address — you keep working.</p>" } },
+        { "type": "faq", "settings": { "question": "My van’s leased.", "answer": "<p>No problem. The vinyl is fully removable and we design around your return conditions.</p>" } },
+        { "type": "faq", "settings": { "question": "How long does fitting take?", "answer": "<p>Small vans half a day, most vans a day. We fit at your address, so you keep working.</p>" } },
         { "type": "faq", "settings": { "question": "Do I lose the van?", "answer": "<p>No. That’s the point of mobile fitting. It’s often done while you’re on the tools.</p>" } },
         { "type": "faq", "settings": { "question": "Do you cover my area?", "answer": "<p>Based in West London, we travel. <a href=\"/pages/service-areas\">Check your postcode</a>.</p>" } },
         { "type": "faq", "settings": { "question": "I don’t have a logo.", "answer": "<p>We’ll set your name in proper signwriting as part of the design. Full logo design available if you want to go further.</p>" } },

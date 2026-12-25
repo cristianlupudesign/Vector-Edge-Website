@@ -369,7 +369,7 @@
     if (bad.length) out.push({ level: 'error', msg: 'Your file has values we can’t use. ' + bad.slice(0, 3).map(function (e) { return 'Row ' + e.line + ': ' + api.esc(e.bad.join(', ')); }).join('. ') + (bad.length > 3 ? '. And ' + (bad.length - 3) + ' more rows' : '') + '. The filled-in example shows what each column takes.' });
     var pairs = {}; R.forEach(function (e) { var b = e.mat === 'Silver polyester' ? SILVER : VED.colour(e.bg, 'print').hex, i = VED.colour(e.ink, 'print').hex; if (Math.abs(D.lum(b) - D.lum(i)) < 60) pairs[i + b] = 1; });
     if (Object.keys(pairs).length) out.push({ level: 'warn', msg: 'The text and background colours are too close to read easily. Pick a lighter or darker text colour.' });
-    if (s.font !== 'Mono' && L.some(function (id) { return /[O0Il1]/.test(id) && /[A-Za-z]/.test(id) && /\d/.test(id); })) out.push({ level: 'info', msg: 'Your IDs mix letters and numbers. In this font 0 / O and 1 / I can look alike — Mono keeps them apart.' });
+    if (s.font !== 'Mono' && L.some(function (id) { return /[O0Il1]/.test(id) && /[A-Za-z]/.test(id) && /\d/.test(id); })) out.push({ level: 'info', msg: 'Your IDs mix letters and numbers. In this font 0 / O and 1 / I can look alike. Mono keeps them apart.' });
     return out.concat(sizeChecks(R));
   };
   /* the filled-in example behind "Download a filled-in example": every column the labels take */

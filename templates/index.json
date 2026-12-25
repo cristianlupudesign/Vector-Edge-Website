@@ -114,7 +114,7 @@
         "s2": {
           "type": "service",
           "settings": {
-            "image": "shopify://shop_images/ve-photo-shop-window.jpg",
+            "image": "shopify://shop_images/ve-job-rear-window.jpg",
             "title": "Shop Windows",
             "text": "Window lettering from £180 fitted, opening hours from £75, one-way vision and seasonal displays.",
             "link": "/pages/shop-window-graphics",
@@ -124,7 +124,7 @@
         "s3": {
           "type": "service",
           "settings": {
-            "image": "shopify://shop_images/ve-photo-office-glass.jpg",
+            "image": "shopify://shop_images/ve-job-side-window.jpg",
             "title": "Office Glass",
             "text": "Safety bands fitted at the Approved Document K heights from £60 a door, branded frost and privacy film.",
             "link": "/pages/office-glass",
@@ -174,7 +174,8 @@
         "color_scheme": "scheme-3",
         "eyebrow": "",
         "title": "What we make",
-        "intro": "One local workshop for the van, the window, the office and the sign outside. The van is a real job. The others are example designs.",
+        "intro": "One local workshop for the van, the window, the office and the sign outside.",
+        "note": "The van and the lettering on glass are our own jobs, the glass on two customers’ vehicles. Pictures with the KERVO name show example designs.",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -200,7 +201,7 @@
           "type": "stat",
           "settings": {
             "number": "0",
-            "label": "Garage drop-offs — we come to you"
+            "label": "Garage drop-offs. We come to you"
           }
         },
         "x4": {
@@ -289,9 +290,9 @@
       ],
       "settings": {
         "color_scheme": "scheme-3",
-        "eyebrow": "Prices · no VAT to add",
+        "eyebrow": "",
         "title": "What it costs",
-        "intro": "Starting prices for our most common jobs. Every job starts with a free mockup and a fixed price, so you know the cost before you commit.",
+        "intro": "Starting prices for our most common jobs, with no VAT to add. Every job starts with a free mockup and a fixed price, so you know the cost before you commit.",
         "footnote": "Fitted prices include fitting in HA1 to HA6, UB8 to UB10 and WD3. We’re not VAT registered, so there’s no VAT to add. Every price is on the Prices page.",
         "padding_top": 64,
         "padding_bottom": 64
@@ -386,7 +387,7 @@
         "heading": "Mobile signwriting across West London",
         "copy": "Every job is fitted where you work: your yard, driveway, shop or office. No garage drop-offs, no closing up for the day. We bring the workshop to you.",
         "points": "Vans fitted on your driveway, yard or depot\nShop windows fitted around your opening hours\nOffice glass fitted around your working day\nWeekend and evening slots available",
-        "panel_label": "Core postcodes",
+        "panel_label": "",
         "panel_title": "We come to you",
         "postcodes": "HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3",
         "places": "Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip",
@@ -404,7 +405,7 @@
           "settings": {
             "quote": "Sent me a digital proof the next morning. Two small tweaks, fitted on the Friday. Sharp work and proper trade pricing.",
             "name": "Dave H.",
-            "trade": "Landscaper — Uxbridge",
+            "trade": "Landscaper, Uxbridge",
             "source": "Google"
           }
         },
@@ -413,16 +414,16 @@
           "settings": {
             "quote": "Came to my driveway and did both my Vivaros in one morning. Vans look smart, customers commented within a week.",
             "name": "Trevor M.",
-            "trade": "Plumber — Northwood",
+            "trade": "Plumber, Northwood",
             "source": "Google"
           }
         },
         "r3": {
           "type": "review",
           "settings": {
-            "quote": "Used a sign shop in town last time, was a faff dropping off the van. This was easier — fitted on site, fixed quote, no surprises.",
+            "quote": "Used a sign shop in town last time, was a faff dropping off the van. This was easier: fitted on site, fixed quote, no surprises.",
             "name": "Adam C.",
-            "trade": "Builder — Pinner",
+            "trade": "Builder, Pinner",
             "source": "Google"
           }
         },
@@ -431,7 +432,7 @@
           "settings": {
             "quote": "Premium livery with NICEIC and Gas Safe badges, all properly aligned and matched. Looks better than I imagined.",
             "name": "Sam K.",
-            "trade": "Electrician — Eastcote",
+            "trade": "Electrician, Eastcote",
             "source": "Google"
           }
         },
@@ -440,7 +441,7 @@
           "settings": {
             "quote": "Three vans done across two weeks at our depot. Consistent across the fleet, lads did not have to swap vehicles in.",
             "name": "Jess R.",
-            "trade": "Fleet manager — Hayes",
+            "trade": "Fleet manager, Hayes",
             "source": "Google"
           }
         },
@@ -449,7 +450,7 @@
           "settings": {
             "quote": "Reasonable price, did not try to upsell me on a wrap I did not need. Lettering and a small logo was all I wanted.",
             "name": "Ben P.",
-            "trade": "Carpenter — Rickmansworth",
+            "trade": "Carpenter, Rickmansworth",
             "source": "Google"
           }
         }
@@ -464,9 +465,9 @@
       ],
       "settings": {
         "color_scheme": "scheme-3",
-        "eyebrow": "What customers say",
+        "eyebrow": "",
         "heading": "Trusted by trades across West London",
-        "featured_quote": "Turned up at the yard on a Tuesday, van was branded by lunchtime. Looks ten times more professional than my old lettering — and I did not lose a day’s work.",
+        "featured_quote": "Turned up at the yard on a Tuesday, van was branded by lunchtime. Looks ten times more professional than my old lettering, and I did not lose a day’s work.",
         "featured_name": "Marcus",
         "featured_trade": "Electrician, Ruislip",
         "padding_top": 64,
@@ -515,7 +516,7 @@
           "type": "qa",
           "settings": {
             "question": "How soon can you fit me in?",
-            "answer": "<p>Free mockup and price within 48 hours, fitting usually booked within 5–7 working days. Urgent work this week is often possible — just flag it on your request.</p>"
+            "answer": "<p>Free mockup and price within 48 hours, fitting usually booked within 5–7 working days. Urgent work this week is often possible. Just flag it on your request.</p>"
           }
         },
         "q7": {
@@ -605,7 +606,7 @@
     "cta": {
       "type": "ve-cta",
       "settings": {
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-4",
         "title": "Plain vans and blank windows don’t get calls.",
         "text": "Tell us about your van, shop window, office glass or stickers. Free mockup and fixed price back within 48 hours. No VAT to add.",
         "button_label": "Get a Free Mockup",

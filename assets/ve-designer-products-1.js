@@ -543,7 +543,7 @@
     real: function (s) { var P = this.plan(s, '#fff'), r = function (v) { return Math.round(v * 10) / 10; }; return { cap: r(P.cap), low: r(P.low), h: Math.round(P.h), logo: P.logo, lines: P.lines, more: P.more }; },
     unit: function (s, api) { return (12.5 + s.sz_w * .5) * prem(api.colour(s.col)) + added(s).length * 2.5 + (adds(s, LOGO_ON) ? 4 : 0); },
     check: function (s) {
-      var out = this.rows(s).every(function (r) { return r[1] === 'Closed'; }) ? [{ level: 'warn', msg: 'No opening times entered yet — every day reads Closed.' }] : [], r = this.real(s);
+      var out = this.rows(s).every(function (r) { return r[1] === 'Closed'; }) ? [{ level: 'warn', msg: 'No opening times entered yet, so every day reads Closed.' }] : [], r = this.real(s);
       if (added(s).filter(function (l) { return l.icon; }).length > 3) out.push({ id: 'add', near: true, level: 'error', msg: 'Three social names is the most we put on one. Press one again to take it off.' });
       added(s).filter(function (l) { return l.typed; }).forEach(function (l) {
         var need = Math.ceil(D.runCm(l.t, s.font, LEAST) + (l.icon ? 2 * LEAST : 0)), say = function (level, msg) { out.push({ id: l.id, near: true, level: level, msg: msg }); };
@@ -724,7 +724,7 @@
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', pages: 'poster', when: function (s) { return !typed(s); }, help: 'A picture or a PDF. Upload it the right way round: if it goes inside the glass, we do the mirroring. We email you a proof before we print.' },
       { t: 'chips', id: 'fmt', label: 'Size', v: 'A2', opts: ['A4', 'A3', 'A2', 'A1', 'A0', 'Custom'], off: function (o, s) { return o === 'Custom' && isFrame(s) ? 'posters for a frame come in A sizes' : ''; }, help: function (s) { return s.fmt === 'Custom' ? '' : s.fmt + ' is ' + ASIZE[s.fmt].join(' × ') + ' cm.' + (isFrame(s) ? ' Is your frame another size? Get a free mockup and price' : ''); } },
       { t: 'chips', id: 'ori', label: 'Orientation', v: 'Portrait', opts: ['Portrait', 'Landscape'], when: function (s) { return s.fmt !== 'Custom'; } },
-      { t: 'size', id: 'sz', label: 'Custom size', pairMax: PRINT, fields: [{ k: 'w', l: 'Width', v: 100, min: 10, max: 300, step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 70, min: 10, max: 300, step: .1, slide: 1 }], when: function (s) { return s.fmt === 'Custom'; }, help: 'One side up to 132 cm — that’s our print width — the other up to 300 cm.' },
+      { t: 'size', id: 'sz', label: 'Custom size', pairMax: PRINT, fields: [{ k: 'w', l: 'Width', v: 100, min: 10, max: 300, step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 70, min: 10, max: 300, step: .1, slide: 1 }], when: function (s) { return s.fmt === 'Custom'; }, help: 'One side up to 132 cm (our print width), the other up to 300 cm.' },
       { t: 'cards', id: 'fit', label: 'Where it goes', v: CLING, opts: Object.keys(PFIT).map(function (k) { return [k, PFIT[k][1]]; }), help: function (s) { return isFrame(s) ? 'We print the poster, the frame is yours. Measure the poster it takes: we trim to exactly that A size. Most frames cover about 1 cm all round, so ' + (typed(s) ? 'we keep your words 2 cm in from the edge.' : 'keep words and faces 2 cm in from the edge.') : ''; } },
       { t: 'chips', id: 'sides', label: 'Other side', v: 'Same artwork', opts: ['Same artwork', 'Different artwork'], when: function (s) { return isDouble(s) && !typed(s); } },
       { t: 'upload', id: 'artb', label: 'Side B artwork', req: true, reqName: 'the side B artwork', cap: 'Upload side B', prop: 'Side B artwork', when: isTwo },
@@ -784,7 +784,7 @@
     name: 'One-way vision', group: G, anchor: 'print', tiers: 'sign', minTotal: 20,
     facts: 'Perforated window film · your print from outside, a clear view out from inside · fits on the outside of the glass', tile: 'Printed window film you can still see out through',
     steps: [
-      { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', help: 'Bold shapes and big type work best — half the surface is holes, so fine detail is lost. We email a proof.' },
+      { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', help: 'Bold shapes and big type work best: half the surface is holes, so fine detail is lost. We email a proof.' },
       { t: 'chips', id: 'use', label: 'What it’s going on', v: 'Shop or office window', opts: ['Shop or office window', 'Vehicle rear window'] },
       { t: 'text', id: 'veh', label: 'Vehicle make, model and year', v: '', max: 50, ph: 'Ford Transit Custom 2022', when: function (s) { return s.use === 'Vehicle rear window'; }, help: 'So we can check your sizes against that window before we print.' },
       { t: 'size', id: 'sz', label: 'Glass size', fields: [{ k: 'w', l: 'Width', v: 120, min: 20, max: 128, why: 'the widest we make this film (the print adds 2 cm each side, 132 cm in all)', step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 60, min: 20, max: 300, step: .1, slide: 1 }], help: 'Measure the visible glass. Width up to 128 cm in a single piece. We add 2 cm all round to trim on the glass.' },
@@ -796,7 +796,7 @@
     check: function (s, api) {
       var out = [{ level: 'info', msg: 'It works when it’s brighter outside than in. At night with the lights on inside, people can see in.' }], f = api.file('art'), car = s.use === 'Vehicle rear window';
       if (!lamFits(s)) out.push({ level: 'info', msg: 'This size comes without clear laminate: we can only laminate up to 73 cm (29 in) on the shorter side.' });
-      if (car) out.push({ level: 'info', msg: 'Rear and rear-side windows only — never the windscreen or front door glass. The vehicle needs two door mirrors.' });
+      if (car) out.push({ level: 'info', msg: 'Rear and rear-side windows only, never the windscreen or front door glass. The vehicle needs two door mirrors.' });
       if (car && !lamOn(s)) out.push({ level: 'warn', msg: (lamFits(s) ? 'Without laminate' : 'With no laminate at this size,') + ' the holes fill with water in the rain and you lose the view out through the rear window.' + (lamFits(s) ? '' : ' Under 73 cm on the shorter side we can laminate it.') });
       if (VED.soft(this, 'art', s, 72)) out.push(VED.SOFT);
       return out;

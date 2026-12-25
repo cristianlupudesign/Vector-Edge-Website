@@ -49,7 +49,7 @@
       { t: 'cards', id: 'size', label: 'Size', unit: 'mm', v: '400 × 300', opts: function (s) { return Object.keys(SIGN[s.fam].sizes).map(function (k) { return [k]; }).concat([[OWN, 'Up to 120 cm']]); } },
       { t: 'size', id: 'cz', label: 'Your size', fields: [{ k: 'w', l: 'Width', v: 50, min: 15, max: 120, why: 'the widest board we make online' }, { k: 'h', l: 'Height', v: 30, min: 10, max: 120, why: 'the tallest board we make online' }], when: function (s) { return s.size === OWN; } },
       { t: 'chips', id: 'ori', label: 'Orientation', v: 'Landscape', opts: ['Landscape', 'Portrait'], when: function (s) { return !SIGN[s.fam].fixed && s.size !== OWN; } },
-      { t: 'chips', id: 'face', label: 'Standard or reflective', v: 'Standard', opts: ['Standard', 'Reflective'], help: 'Reflective lights up in headlights — the usual choice for driveways and car parks.' },
+      { t: 'chips', id: 'face', label: 'Standard or reflective', v: 'Standard', opts: ['Standard', 'Reflective'], help: 'Reflective lights up in headlights, the usual choice for driveways and car parks.' },
       { t: 'chips', id: 'corner', label: 'Corners', v: 'Rounded', opts: ['Rounded', 'Square'] },
       { t: 'cards', id: 'fix', label: 'Fixing', v: 'Drilled holes', opts: Object.keys(SFIX).map(function (k) { return [k, SFIX[k][1]]; }) },
       { t: 'qty', v: 1, presets: [1, 5, 10, 25, 50] },
@@ -207,7 +207,7 @@
     sizeKey: function (s) { return s.size.replace('″', ''); },
     dims: function (s) { var a = inches(this.sizeKey(s)); return s.ori === 'Landscape' ? [a[1], a[0]] : a; },
     unit: function (s) { return CSIZE[this.sizeKey(s)]; },
-    check: function (s) { return s.edge === 'Image wrap' ? [{ level: 'info', msg: 'Image wrap folds about 2 cm of the photo round each side — the dashed line shows what stays on the front.' }] : []; },
+    check: function (s) { return s.edge === 'Image wrap' ? [{ level: 'info', msg: 'Image wrap folds about 2 cm of the photo round each side. The dashed line shows what stays on the front.' }] : []; },
     meta: function (s) { var d = this.dims(s); return d[0] + ' × ' + d[1] + ' in (' + Math.round(d[0] * 2.54) + ' × ' + Math.round(d[1] * 2.54) + ' cm) · 18 mm frame · ' + s.edge.toLowerCase() + ' edges' + (capped(s) ? ' · words under the photo' : ''); },
     props: function (s) {
       var d = this.dims(s), o = { 'Size (in)': d[0] + ' x ' + d[1], 'Size (mm)': Math.round(d[0] * 25.4) + ' x ' + Math.round(d[1] * 25.4), 'Frame depth': '18 mm', Edges: s.edge }, B = band(s, d); if (!B) return o;

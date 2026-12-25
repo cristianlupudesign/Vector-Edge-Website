@@ -381,9 +381,9 @@
         "row-o9"
       ],
       "settings": {
-        "eyebrow": "PRICES · NO VAT TO ADD",
+        "eyebrow": "",
         "title": "WHAT IT COSTS",
-        "lead": "Starting prices for our most common jobs, fitted in HA1 to HA6, UB8 to UB10 and WD3. Every fitted job starts with a free mockup and a fixed price, so you know the exact cost before you commit.",
+        "lead": "Starting prices for our most common jobs, fitted in HA1 to HA6, UB8 to UB10 and WD3, with no VAT to add. Every fitted job starts with a free mockup and a fixed price, so you know the exact cost before you commit.",
         "footnote": "There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. Further than that, ask us. We are not VAT registered, so there is no VAT to add.",
         "cta_label": "Get a Free Mockup",
         "cta_url": "/pages/get-a-quote"

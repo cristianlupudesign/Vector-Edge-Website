@@ -13,7 +13,7 @@
       "type": "ve-services",
       "settings": {
         "color_scheme": "scheme-1",
-        "eyebrow": "Our services",
+        "eyebrow": "",
         "title": "What we do",
         "note": "Pictures with the KERVO name show example designs.",
         "intro": "Cut-vinyl signwriting for vans, shop windows and office glass, plus signs, stickers and workwear. Designed and cut in Ruislip, fitted across West London.",
@@ -97,7 +97,7 @@
       "settings": {
         "color_scheme": "scheme-2",
         "title": "Not sure what you need?",
-        "text": "Tell us about your job and we will recommend the right option — free mockup and price within 48 hours.",
+        "text": "Tell us about your job and we will recommend the right option, with a free mockup and price within 48 hours.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote",
         "button_label_2": "Browse the Shop",

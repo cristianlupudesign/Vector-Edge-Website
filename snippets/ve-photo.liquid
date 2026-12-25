@@ -1,12 +1,12 @@
 {%- comment -%}
   VECTOR EDGE - ONE PHOTO PER DESIGNER
-  Prints the address of the photo for a designer, cut 4:3 above the photo's caption strip. Prints nothing when there is
+  Prints the address of the photo for a designer, cut 4:3 round the product. Prints nothing when there is
   no right photo yet: the tile then keeps its drawing (assets/ve-hub-<key>.jpg).
   Used by the designers' page (ve-hub-pics) and by every other tile (ve-designer-tile), so a product looks the same
   wherever it is shown. Change a picture here and it changes everywhere.
     {%- render 've-photo', key: 'id-labels', width: 580 -%}
   item = the product whose first photo is used, file = a picture in Content > Files, box = left,top,width in the 1600 pixel wide photo
-  A house photo comes from the theme's copy without the dark strip: ve-clean.liquid.
+  A house photo comes from the theme's wide copy of it: ve-clean.liquid.
 {%- endcomment -%}
 {%- liquid
   assign item = ''
@@ -59,7 +59,13 @@
   endif
 -%}
 {%- capture clean -%}{%- if pic and item != '' -%}{%- render 've-clean', image: pic -%}{%- endif -%}{%- endcapture -%}
-{%- if pic and pic.width == 1600 and pic.height >= 880 and pic.height <= 1000 -%}
+{%- assign wide = false -%}
+{%- if clean != blank -%}
+  {%- assign wide = true -%}
+{%- elsif pic and pic.width == 1600 and pic.height >= 880 and pic.height <= 1000 -%}
+  {%- assign wide = true -%}
+{%- endif -%}
+{%- if wide -%}
   {%- liquid
     assign n = box | split: ','
     assign l = n[0] | plus: 0

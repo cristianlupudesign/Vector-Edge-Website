@@ -568,7 +568,7 @@
      on the customer's clipboard. */
   function enquiry() { return !Object.keys(anchors[cfg.anchor] || {}).length; }
   function summary() {
-    return wanted().concat(cfg.name + ' — ' + cfg.meta(S, api)).concat(cfg.quoteOnly ? [] : 'Price shown: ' + money(priceNow().total), 'Quantity: ' + qtyOf(), VEFiles.lines(cfg.props(S, api)), uploads().filter(function (f) { return !f.file; }).map(function (f) { return f.label + ': ' + f.name + ' (over 20 MB, I will email it)'; }));
+    return wanted().concat(cfg.name + ': ' + cfg.meta(S, api)).concat(cfg.quoteOnly ? [] : 'Price shown: ' + money(priceNow().total), 'Quantity: ' + qtyOf(), VEFiles.lines(cfg.props(S, api)), uploads().filter(function (f) { return !f.file; }).map(function (f) { return f.label + ': ' + f.name + ' (over 20 MB, I will email it)'; }));
   }
   function uploads() {
     var out = [];
@@ -626,7 +626,7 @@
       if (S[a] > st.pairMax && S[b] > st.pairMax) {
         var other = key === a ? b : a, of = st.fields[key === a ? 1 : 0];
         want[other] = S[other]; S[other] = st.pairMax;
-        msg = 'One side has to be ' + st.pairMax + ' cm or less — that’s the widest we ' + (st.pairVerb || (st.pairMax === VED.LIMITS.cut ? 'cut' : 'print')) + ' — so the ' + of.l.toLowerCase() + ' is now ' + st.pairMax + ' cm. Need both bigger? ' + quoteLink() + ' and your sizes go with you.';
+        msg = 'One side has to be ' + st.pairMax + ' cm or less (that’s the widest we ' + (st.pairVerb || (st.pairMax === VED.LIMITS.cut ? 'cut' : 'print')) + '), so the ' + of.l.toLowerCase() + ' is now ' + st.pairMax + ' cm. Need both bigger? ' + quoteLink() + ' and your sizes go with you.';
       }
     }
     notes[st.id] = msg;
@@ -892,17 +892,17 @@
   /* self in VED.OPTIONS: worn, hung up or stuck on by whoever ordered it. Nobody has that fitted, so the page doesn't offer it */
   function fitline() {
     var own = root.dataset.fitted || cfg.fitted;
-    return !own && ((VED.OPTIONS || {})[cfg.key] || {}).self ? '' : '<span class="ved-fitted">' + (own ? esc(own) : 'Supplied ready to fit. Want it fitted? ' + quoteLink('Get a free mockup') + ' — West London, we come to you.') + '</span>';
+    return !own && ((VED.OPTIONS || {})[cfg.key] || {}).self ? '' : '<span class="ved-fitted">' + (own ? esc(own) : 'Supplied ready to fit. Want it fitted? ' + quoteLink('Get a free mockup') + '. We come to you across West London.') + '</span>';
   }
   function shell() {
-    root.innerHTML = '<a class="ved-back" href="' + esc(opts.hub) + '">← All designers</a><div class="ved-shell">' + (root.dataset.head === 'off' ? '' : '<div class="ved-head"><div><span class="ved-eyebrow">' + esc((fam || cfg).eyebrow || 'Design online · Made in Ruislip') + '</span><h1 class="ved-name">' + headline(root.dataset.title || (fam || cfg).name) + '</h1></div><div class="ved-facts">' + esc((fam || cfg).facts).replace(/ \u00b7 /g, '\u00a0\u00b7 ') + '</div></div>') +   /* data-head="off": the page renders its own H1 */
+    root.innerHTML = '<a class="ved-back" href="' + esc(opts.hub) + '">← All designers</a><div class="ved-shell">' + (root.dataset.head === 'off' ? '' : '<div class="ved-head"><div><h1 class="ved-name">' + headline(root.dataset.title || (fam || cfg).name) + '</h1></div><div class="ved-facts">' + esc((fam || cfg).facts).replace(/ \u00b7 /g, '\u00a0\u00b7 ') + '</div></div>') +   /* data-head="off": the page renders its own H1 */
       '<div class="ved-grid"><div class="ved-stagecol"><div class="ved-stagewrap"><div class="ved-stage"></div><div class="ved-views" role="group" aria-label="Preview view" hidden></div><div class="ved-stagefoot ved-mono"><span class="ved-meta"></span><span class="ved-foot2">Preview to scale · not a print proof</span></div></div></div>' +
       '<div class="ved-rail"><div class="ved-family"></div><div class="ved-steps"></div><div class="ved-msgs" aria-live="polite"></div><div class="ved-pricebar"><div class="ved-pricerow"><span class="ved-eyebrow">Total</span><span><span class="ved-total">£0</span><div class="ved-unit"></div><div class="ved-post"></div></span></div>' +
       '<button class="ved-btn ved-add" type="button">' + label() + '</button><a class="ved-btn is-quote ved-quote" href="' + esc(opts.quote) + '" hidden>' + esc(root.dataset.quoteLabel || 'Get a Free Mockup') + '</a></div>' +
       '<div class="ved-next"><button class="ved-btn is-quote ved-again" type="button">Add This and Do Another</button><span class="ved-sub ved-made"></span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span>' + fitline() + '<span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
   }
   function hub() {
-    var groups = {}, html = '<div class="ved-hubhead"><span class="ved-eyebrow">Design online · Made in Ruislip</span><h1>Design it here. <em>We make it.</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery ' + money(POST) + ', free from ' + money(POST_FREE) + '.</p></div>';
+    var groups = {}, html = '<div class="ved-hubhead"><h1>Design it here. <em>We make it.</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery ' + money(POST) + ', free from ' + money(POST_FREE) + '.</p></div>';
     /* On a real designer page (its handle is mapped, or it is the hub) link to each designer's own
        page; anywhere else (?view=designer previews, the harness) fall back to ?p= on this page.
        VED.SOON = pages that are still hidden in the shop: those designers open with ?p= as well. */

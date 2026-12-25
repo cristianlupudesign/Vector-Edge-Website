@@ -25,7 +25,7 @@
 <div class="ve-g color-{{ section.settings.color_scheme }} gradient">
   <div class="ve-g__inner">
     <div class="ve-g__head">
-      <span class="ve-g__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- if section.settings.eyebrow != blank -%}<span class="ve-g__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       {%- if section.settings.title_h1 -%}<h1 class="ve-g__title">{{ section.settings.title }}</h1>{%- else -%}<h2 class="ve-g__title">{{ section.settings.title }}</h2>{%- endif -%}
       {%- if section.settings.intro != blank -%}<p class="ve-g__intro">{{ section.settings.intro }}</p>{%- endif -%}
     </div>
@@ -68,7 +68,7 @@
   "class": "ve-section ve-section--gallery",
   "settings": [
     { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
-    { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Our work" },
+    { "type":"text","id":"eyebrow","label":"Small label above the title (leave empty for none)" },
     { "type":"text","id":"title","label":"Title","default":"Recent jobs" },
     { "type":"checkbox","id":"title_h1","label":"Main heading of the page (not on the home page)","default":false },
     { "type":"textarea","id":"intro","label":"Intro","default":"A selection of vehicle and window signwriting fitted across West London." },

@@ -1,6 +1,6 @@
 {%- comment -%}
 ============================================================
-  STICKER EDITOR — DIE-CUT · CUSTOMER PREVIEW
+  STICKER EDITOR: DIE-CUT · CUSTOMER PREVIEW
   File: templates/page.sticker-editor.liquid
 ============================================================
 
@@ -155,8 +155,8 @@
         <canvas id="se-canvas" width="1500" height="1000" aria-label="Sticker preview"></canvas>
         <label class="se-overlay" for="se-file" id="se-overlay-start">
           {%- assign se_eg = all_products['custom-printed-stickers'].featured_image -%}
-          {%- if se_eg.width == 1600 and se_eg.height == 1000 -%}
-            {%- capture clean -%}{%- render 've-clean', image: se_eg -%}{%- endcapture -%}
+          {%- capture clean -%}{%- if se_eg != blank -%}{%- render 've-clean', image: se_eg -%}{%- endif -%}{%- endcapture -%}
+          {%- if clean != blank or se_eg.width == 1600 and se_eg.height == 1000 -%}
             <img class="se-eg" src="{% if clean != blank %}{{ clean }}&width=1200&height=800&crop=region&crop_left=160&crop_top=20&crop_width=1280&crop_height=853{% else %}{{ se_eg | image_url: width: 1200, height: 800, crop: 'region', crop_left: 160, crop_top: 20, crop_width: 1280, crop_height: 853 }}{% endif %}" alt="Example: {{ se_eg.alt | default: 'printed stickers' | escape }}" width="1200" height="800">
             <span class="se-eg-tag"><b>Example.</b> Upload yours to see it here</span>
           {%- else -%}
@@ -699,7 +699,7 @@
       oc.fillStyle = g;
       oc.fillRect(-at, -at, F.W, F.H);
     }
-    // standard base contributes no overlay — print artwork stands alone.
+    // standard base contributes no overlay: print artwork stands alone.
 
     // ===== Layer 2: lamination =====
     if (state.lamKey === 'glossy') {
@@ -871,7 +871,7 @@
     // Height (right)
     dimLine(ctx, outerR + 28 * u, outerT, outerR + 28 * u, outerB, toCm(state.height) + ' cm');
 
-    // Finish badge top-right — base · lamination
+    // Finish badge top-right: base · lamination
     const baseDef = CONFIG.bases.find(b => b.key === state.baseKey);
     const lamDef  = CONFIG.laminations.find(l => l.key === state.lamKey);
     const badge = (baseDef ? baseDef.head : '')
@@ -921,7 +921,7 @@
 
       // For transparent images we crop to the visible bounding box so the
       // displayed sticker matches the artwork tightly (no acres of dead alpha).
-      // For opaque images we keep the full rectangle — the cut follows it.
+      // For opaque images we keep the full rectangle: the cut follows it.
       let finalImg = origImg;
       if (hasAlpha) {
         const cropped = cropToAlphaBBox(origImg);

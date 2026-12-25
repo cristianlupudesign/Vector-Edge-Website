@@ -26,6 +26,7 @@
   endif
 -%}
 {%- if eg -%}
+  {%- capture clean -%}{%- render 've-clean', image: eg -%}{%- endcapture -%}
   {%- liquid
     assign ch = eg.height | times: 0.853 | round
     assign cw = ch | times: 1.5 | round
@@ -36,8 +37,7 @@
     assign cl = eg.width | minus: cw | divided_by: 2 | floor
     assign ct = eg.height | times: 0.02 | floor
   -%}
-{%- capture clean -%}{%- render 've-clean', image: eg -%}{%- endcapture -%}
-{%- capture shot -%}{%- if clean != blank -%}{{ clean }}&width=1200&height=800&crop=region&crop_left={{ cl }}&crop_top={{ ct }}&crop_width={{ cw }}&crop_height={{ ch }}{%- else -%}{{ eg | image_url: width: 1200, height: 800, crop: 'region', crop_left: cl, crop_top: ct, crop_width: cw, crop_height: ch }}{%- endif -%}{%- endcapture -%}
+{%- capture shot -%}{%- if clean != blank -%}{{ clean }}&width=1200&height=800&crop=region&crop_left=160&crop_top=20&crop_width=1280&crop_height=853{%- else -%}{{ eg | image_url: width: 1200, height: 800, crop: 'region', crop_left: cl, crop_top: ct, crop_width: cw, crop_height: ch }}{%- endif -%}{%- endcapture -%}
 <style>.ved-eg { display: block; width: 100%; height: 100%; object-fit: cover; }</style>
 <script>
   window.VED = window.VED || {};

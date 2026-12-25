@@ -137,7 +137,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "eyebrow": "Vans & vehicles",
+        "eyebrow": "",
         "title": "Van graphics by trade",
         "title_h1": true,
         "intro": "Eight vans to start from. Press yours, type your name and number, and see them on the van before you pay. You can change every word and colour.",
@@ -220,7 +220,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-2",
-        "eyebrow": "Before you order",
+        "eyebrow": "",
         "heading": "Questions about van kits",
         "intro": "",
         "open_first": true,

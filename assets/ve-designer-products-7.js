@@ -46,7 +46,7 @@
   /* "E301" to "E504", "37T" to "78T", "001" to "120": the same letters around a number, nothing guessed */
   VED.parseRun = function (a, b, cap) {
     var re = /^(.*?)(\d+)(\D*)$/, A = String(a || '').trim().match(re), B = String(b || '').trim().match(re), ok = /^[A-Za-z0-9 .\/#-]*$/;
-    if (!A || !B || !ok.test(A[1] + A[3]) || !ok.test(B[1] + B[3])) return { err: 'Use a number, with letters before or after it if you need them — like 1 to 50, E301 to E504 or 37T to 78T.' };
+    if (!A || !B || !ok.test(A[1] + A[3]) || !ok.test(B[1] + B[3])) return { err: 'Use a number, with letters before or after it if you need them, like 1 to 50, E301 to E504 or 37T to 78T.' };
     if (A[1].toUpperCase() !== B[1].toUpperCase() || A[3].toUpperCase() !== B[3].toUpperCase()) return { err: '“From” and “To” need the same letters around the number: E301 to E504 works, E301 to F504 doesn’t.' };
     var lo = parseInt(A[2], 10), hi = parseInt(B[2], 10), w = A[2].length > 1 && A[2][0] === '0' ? A[2].length : 0, out = [], n, t;
     if (hi < lo) return { err: '“To” has to be the same as or higher than “From”.' };
@@ -110,7 +110,7 @@
       { t: 'picker', id: 'pat', label: 'Pattern', v: 'Plain band', opts: function () { return Object.keys(PATS).map(function (k) { return [k, PATS[k][0], '', '', PATS[k][2]]; }); } },
       { t: 'text', id: 'text', label: 'Text on the band', v: '', demo: 'Bright Build', ph: 'Bright Build', max: 30, req: true, reqName: 'the text for the band', when: isText, help: 'Repeated along the band with a dot between.' },
       { t: 'font', id: 'font', label: 'Font', v: 'Montserrat', when: isText },
-      { t: 'upload', id: 'logo', label: 'Logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', minpx: 600, when: isLogo, help: 'Repeated along the band in one colour. Solid, simple shapes cut best — nothing finer than 1.5 mm. We send a proof first.' },
+      { t: 'upload', id: 'logo', label: 'Logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', minpx: 600, when: isLogo, help: 'Repeated along the band in one colour. Solid, simple shapes cut best, nothing finer than 1.5 mm. We send a proof first.' },
       Object.assign({}, VED.steps.GLASS, { when: function (s) { return isText(s) || isLogo(s); }, help: 'Outside is the side people read it from. Inside: we cut it mirrored, so it still reads the right way from outside.' }),
       { t: 'size', id: 'gl', label: 'Glass size', fields: [{ k: 'w', l: 'Width', v: 90, min: 30, max: 400, why: 'the widest pane we make online' }, { k: 'h', l: 'Height', v: 200, min: 100, max: 400, why: 'the tallest pane we make online' }, { k: 'f', l: 'Off floor', v: 5, min: 0, max: 120, why: 'as high as glass usually starts' }], help: 'The clear glass inside the frame, and how far its bottom edge is above the floor. Bands are cut 2 cm shorter than the width so they sit inside the edges.' },
       { t: 'size', id: 'bd', label: 'Band height', unit: 'mm', presets: [[50], [75], [100], [150]], fields: [{ k: 'h', l: 'Height', v: 100, min: 30, max: 300, step: 5, why: 'the deepest band we make online' }] },

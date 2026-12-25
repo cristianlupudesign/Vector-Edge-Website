@@ -75,7 +75,7 @@
   /* the customer's card label follows the kit that is really selected */
   var fitLabel = function (s) { var c = pick(s); return c ? fitName(fitOf(s, c), c) : ''; };
   VED.register('chevron-kits', {
-    name: 'Rear chevron kits', eyebrow: 'Order online · Made for your vehicle', group: GF, anchor: 'print', tiers: 'none',
+    name: 'Rear chevron kits', group: GF, anchor: 'print', tiers: 'none',
     facts: 'Red reflective and fluorescent yellow chevrons · made for your exact vehicle · red stripes numbered, with a fitting guide',
     tile: 'Chevron kits made for your vehicle, for road-working fleets',
     steps: [
@@ -171,11 +171,11 @@
       { t: 'picker', id: 'kind', label: 'What you need', v: 'Exit arrows', opts: function () { return Object.keys(GLOW).map(function (k) { return [k, GLOW[k][1], '', '', ICONS[k]]; }); } },
       { t: 'chips', id: 'dir', label: 'Arrow points', v: 'Left', opts: ['Left', 'Right', 'Up', 'Down'], when: function (s) { return gk(s) === 'arrows'; } },
       { t: 'chips', id: 'ast', label: 'Arrow style', v: 'Arrow and EXIT', opts: ['Arrow and EXIT', 'Arrow only'], when: function (s) { return gk(s) === 'arrows'; } }
-    ].concat(packSteps('dots', 'Dot size', '50 mm'), packSteps('arrows', 'Size', '20 × 7 cm'), packSteps('switch', 'Switch', 'Single', 'Fits a standard UK switch or socket plate, framing it.'), packSteps('strips', 'Strip size', '25 mm × 50 cm', 'Posted rolled. Not an anti-slip nosing — for edges, handrails and kerbs.'), [
+    ].concat(packSteps('dots', 'Dot size', '50 mm'), packSteps('arrows', 'Size', '20 × 7 cm'), packSteps('switch', 'Switch', 'Single', 'Fits a standard UK switch or socket plate, framing it.'), packSteps('strips', 'Strip size', '25 mm × 50 cm', 'Posted rolled. For edges, handrails and kerbs, not an anti-slip nosing.'), [
       { t: 'text', id: 'gtext', label: 'Your words', v: '', demo: 'PLANT ROOM', ph: 'PLANT ROOM', max: 30, req: true, reqName: 'your words', when: function (s) { return gk(s) === 'text'; } },
       { t: 'size', id: 'gh', label: 'Letter height', fields: [{ k: 'h', l: 'Height', v: 6, min: 2, max: 30 }], when: function (s) { return gk(s) === 'text'; } },
       { t: 'chips', id: 'lights', label: 'Preview', v: 'Lights off', opts: ['Lights off', 'Lights on'], help: 'In daylight it is a pale green-cream; in the dark it glows green.' },
-      { t: 'info', html: 'Charges in daylight or room light and glows for hours afterwards. A helpful extra — not a replacement for certified fire safety signs or emergency lighting.' },
+      { t: 'info', html: 'Charges in daylight or room light and glows for hours afterwards. A helpful extra, not a replacement for certified fire safety signs or emergency lighting.' },
       { t: 'qty', v: 1, presets: [1, 2, 3, 5], help: function (s) { return gk(s) === 'text' ? 'How many sets of these words.' : 'How many packs.'; } },
       SPELL
     ]),

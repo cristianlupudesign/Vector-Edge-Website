@@ -88,25 +88,29 @@
         "addon-1": {
           "type": "addon",
           "settings": {
-            "text": "Reception logo on glass or wall — quoted with your mockup"
+            "text": "Reception logo on glass or wall",
+            "price": "quoted with your mockup"
           }
         },
         "addon-2": {
           "type": "addon",
           "settings": {
-            "text": "Opening hours and door lettering — from £75"
+            "text": "Opening hours and door lettering",
+            "price": "from £75"
           }
         },
         "addon-3": {
           "type": "addon",
           "settings": {
-            "text": "Logo wall or values wall in cut vinyl — from £150"
+            "text": "Logo wall or values wall in cut vinyl",
+            "price": "from £150"
           }
         },
         "addon-4": {
           "type": "addon",
           "settings": {
-            "text": "Office Move-In pack: safety bands, branded frost, privacy and a reception logo — from £695"
+            "text": "Office Move-In pack: safety bands, branded frost, privacy and a reception logo",
+            "price": "from £695"
           }
         },
         "faq-1": {
@@ -181,7 +185,7 @@
         "faq-7"
       ],
       "settings": {
-        "hero_eyebrow": "SAFETY MARKING AND FROSTING FOR OFFICE GLASS",
+        "hero_eyebrow": "",
         "hero_h1": "MARK THE GLASS. MAKE IT YOUR BRAND.",
         "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school. From £60 a door, fitted. No VAT to add.",
         "hero_cta_label": "Get a Free Mockup",
@@ -211,7 +215,7 @@
         "form_h2": "GET YOUR FREE GLASS MOCKUP",
         "form_sub": "No cost, no obligation. Tell us roughly how many doors and screens you have, and we’ll reply to arrange photos or a visit.",
         "form_submit_label": "Send Me My Mockup",
-        "form_subject": "Office glass — mockup request",
+        "form_subject": "Office glass: mockup request",
         "form_detail_label": "Company & postcode",
         "form_success": "Thanks. Your glass mockup request is in. We’ll be in touch within 48 hours.",
         "tracking_page": "office-glass",

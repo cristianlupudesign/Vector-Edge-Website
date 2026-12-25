@@ -75,7 +75,7 @@
   /* ---------- Report-a-fault QR codes ---------- */
   F.register('fault-qr', {
     name: 'Report-a-fault QR stickers', group: G, word: 'sticker',
-    facts: 'A QR sticker on every machine — laundrettes, vending, arcades, hire kit — that reports a fault with its own machine number',
+    facts: 'A QR sticker on every machine (laundrettes, vending, arcades, hire kit) that reports a fault with its own machine number',
     tile: 'Fault-report QR codes, one per machine',
     top: [
       { t: 'text', id: 'url', label: 'Fault report link', v: '', max: 200, ph: 'https://forms.gle/abc123', req: true, reqName: 'your fault report link', rule: 'url', help: 'Each code adds its own machine ID (…`?id=M-014`), so you know which one to fix.' },

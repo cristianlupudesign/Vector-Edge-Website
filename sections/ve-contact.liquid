@@ -15,7 +15,7 @@
 <div class="ve-c color-{{ section.settings.color_scheme }} gradient">
   <div class="ve-c__inner">
     <div class="ve-c__head">
-      <span class="ve-c__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- if section.settings.eyebrow != blank -%}<span class="ve-c__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       <h1 class="ve-c__title">{{ section.settings.title }}</h1>
       <p class="ve-c__intro">{{ section.settings.intro }}</p>
     </div>
@@ -42,7 +42,7 @@
   "class": "ve-section ve-section--contact",
   "settings": [
     { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
-    { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Get in touch" },
+    { "type":"text","id":"eyebrow","label":"Small label above the title (leave empty for none)" },
     { "type":"text","id":"title","label":"Title","default":"Contact Vector Edge" },
     { "type":"textarea","id":"intro","label":"Intro","default":"Mobile vinyl signwriting based in Ruislip, covering West London and the surrounding areas. Call, WhatsApp or email and we will get straight back to you." },
     { "type":"text","id":"phone_display","label":"Phone (display)" },

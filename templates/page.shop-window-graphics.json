@@ -92,25 +92,29 @@
         "addon-1": {
           "type": "addon",
           "settings": {
-            "text": "QR “Review us on Google” window sticker — from £12"
+            "text": "QR “Review us on Google” window sticker",
+            "price": "from £12"
           }
         },
         "addon-2": {
           "type": "addon",
           "settings": {
-            "text": "Window Season Pass: four window changes a year — from £59 a month"
+            "text": "Window Season Pass: four window changes a year",
+            "price": "from £59 a month"
           }
         },
         "addon-3": {
           "type": "addon",
           "settings": {
-            "text": "Removal of old vinyl and a glass clean — from £40 a window"
+            "text": "Removal of old vinyl and a glass clean",
+            "price": "from £40 a window"
           }
         },
         "addon-4": {
           "type": "addon",
           "settings": {
-            "text": "Matching lettering for your van — see The Van That Sells"
+            "text": "Matching lettering for your van",
+            "price": "see The Van That Sells"
           }
         },
         "faq-1": {
@@ -185,7 +189,7 @@
         "faq-7"
       ],
       "settings": {
-        "hero_eyebrow": "SHOP WINDOW GRAPHICS · RUISLIP & WEST LONDON",
+        "hero_eyebrow": "",
         "hero_h1": "THE WINDOW THAT SELLS.",
         "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Most shopfronts from £180, fitted. No VAT to add.",
         "hero_cta_label": "Get a Free Mockup",
@@ -216,7 +220,7 @@
         "form_h2": "GET YOUR FREE WINDOW MOCKUP",
         "form_sub": "No cost, no obligation. We’ll reply and ask for a photo of your window.",
         "form_submit_label": "Send Me My Mockup",
-        "form_subject": "Shop window — mockup request",
+        "form_subject": "Shop window: mockup request",
         "form_detail_label": "Shop name & postcode",
         "form_success": "Thanks. Your window mockup request is in. We’ll be in touch within 48 hours.",
         "tracking_page": "shop-window-graphics",

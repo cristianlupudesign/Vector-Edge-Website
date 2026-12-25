@@ -34,13 +34,11 @@
 .ved-back { display: inline-flex; align-items: center; min-height: 4.4rem; margin: 0; font-size: 1.5rem; font-weight: 500; color: var(--ve-muted); text-decoration: none; }
 .ved-back:hover { color: rgb(var(--color-foreground)); text-decoration: underline; text-underline-offset: .3rem; }
 
-/* ---------- head: small line, name with one highlighted word, one sentence ---------- */
+/* ---------- head: the name with one highlighted word, then one sentence ---------- */
 :is(.ved-head, .se-hero, .ve-rpe-hero, .ved-hubhead) { display: block; margin: 0 0 2.4rem; padding: 0; background: none; border: 0; }
-.ved-eyebrow, .se-headline::before, .ve-rpe-title::before { display: block; margin: 0 0 1rem; font: 700 1.3rem/1.4 var(--font-heading-family); letter-spacing: .14em; word-spacing: 0; text-transform: uppercase; color: var(--ve-accent); -webkit-text-fill-color: currentColor; }
-.se-headline::before, .ve-rpe-title::before { content: "Design online · Made in Ruislip"; }
 :is(.ved-name, .se-headline, .ve-rpe-title, .ved-hubhead h1) { margin: 0; font: italic 900 clamp(3rem, 5vw, 5.2rem)/1.04 var(--font-heading-family); letter-spacing: -.01em; text-transform: uppercase; color: rgb(var(--color-foreground)); }
 :is(.ved-facts, .se-sub, .ve-rpe-subtitle) { max-width: var(--ve-measure); margin: 1.2rem 0 0; padding: 0; font: 400 1.7rem/1.55 var(--font-body-family); letter-spacing: 0; color: var(--ve-muted); text-wrap: pretty; }
-/* tall screens only, as before: the shop's logo over the small line, and its yellow band under the sentence.
+/* tall screens only, as before: the shop's logo over the name, and its yellow band under the sentence.
    Both are the owner's: ask before taking them out */
 @media (min-width: 700px) and (min-height: 1001px) {
   :is(.ved-head > div:first-child, .se-hero, .ve-rpe-hero)::before { content: ""; display: block; width: 13.8rem; height: 3.8rem; margin: 0 0 1.2rem; background: url("ve-logo-pill.svg") left center / contain no-repeat; }

@@ -40,7 +40,7 @@
     name: 'Floor and flat wayfinding signs', group: G, word: 'sign', tiers: 'single', minEach: 25,
     facts: 'A floor number for every stairwell and lift lobby, and a sign showing which flats are to the left and which to the right · set out floor by floor',
     tile: 'Floor numbers and left / right flat signs for blocks of flats',
-    top: [{ t: 'info', html: 'Tall residential blocks in England need a floor number in every stairwell and lift lobby, and signs showing which flats are on that floor and which way to go, so firefighters can find them. We make exactly what you set here — check the sizes against your fire risk assessment.' }],
+    top: [{ t: 'info', html: 'Tall residential blocks in England need a floor number in every stairwell and lift lobby, and signs showing which flats are on that floor and which way to go, so firefighters can find them. We make exactly what you set here, so check the sizes against your fire risk assessment.' }],
     cut: { col: 'White', rate: .01, min: 18 },
     shapeWord: 'on a sign plate',
     list: {
@@ -57,7 +57,7 @@
         { t: 'text', id: 'left', label: 'Of those, to the left of the stairs', v: '3', max: 3, rule: 'int', lo: 0, hi: 99, when: orderOn, help: 'The rest are to the right. Put all of them for a one-way sign.' },
         { t: 'text', id: 'first', label: 'First flat number on the lowest floor', v: '1', max: 4, rule: 'int', lo: 0, hi: 9999, when: orderOn },
         { t: 'area', id: 'list', label: 'Your floors', v: 'G, 1–3, 4–6\n1, 7–9, 10–12\n2, 13–15, 16–18', ph: 'G, 1–3, 4–6\n1, 7–9, 10–12', when: function (s) { return s.how === LIST; }, help: 'One floor per line: floor, flats to the left, flats to the right. Leave a side empty if there are none: 3, , 19–24.' },
-        { t: 'info', html: function (s, api) { var E = wfGen(s, api); return E.length ? '<b>' + E.length + ' floor' + (E.length === 1 ? '' : 's') + '</b>: ' + E.slice(0, 4).map(function (e) { return api.esc('Floor ' + e[0] + ' — ' + [e[1] ? '← flats ' + e[1] : '', e[2] ? 'flats ' + e[2] + ' →' : ''].filter(Boolean).join(', ')); }).join('<br>') + (E.length > 4 ? '<br>…' : '') : 'Nothing to make yet — check the floors.'; } }
+        { t: 'info', html: function (s, api) { var E = wfGen(s, api); return E.length ? '<b>' + E.length + ' floor' + (E.length === 1 ? '' : 's') + '</b>: ' + E.slice(0, 4).map(function (e) { return api.esc('Floor ' + e[0] + ': ' + [e[1] ? '← flats ' + e[1] : '', e[2] ? 'flats ' + e[2] + ' →' : ''].filter(Boolean).join(', ')); }).join('<br>') + (E.length > 4 ? '<br>…' : '') : 'Nothing to make yet. Check the floors.'; } }
       ],
       check: function (s, api) {
         if (s.how === LIST) {
@@ -153,7 +153,7 @@
   /* ---------- Postbox labels ---------- */
   F.register('postbox-labels', {
     name: 'Postbox labels', group: G, word: 'label', tiers: 'single', minEach: 8,
-    facts: 'A neat number and name label for your postbox — or a matching set for the whole block, from your list',
+    facts: 'A neat number and name label for your postbox, or a matching set for the whole block, from your list',
     tile: 'Number and name labels for postboxes',
     list: { modes: [LIST, RUN], cols: ['Flat', 'Name'], rules: ['code', 'name'], need: [true, false], ph: 'Flat 1, Smith', prePh: 'FLAT ', n0: '1', nn: '1', sample: [['Flat 1', 'Smith'], ['Flat 2', 'Patel'], ['Flat 3A', 'Nowak']] },
     mid: [fontStep('Barlow'), cornerStep],
@@ -212,7 +212,7 @@
     sizes: { 'Square': [70, 70], 'Strip': [150, 50] }, widths: { min: 50, max: 200 },
     mats: { 'Removable vinyl': [1, 'Made to peel off cleanly'], 'Matt laminate': [1.1, 'Anti-glare, wipe clean'] },
     colours: [['bg', 'Background', 'Navy'], ['ink', 'Text', 'White']],
-    cut: { col: 'White', rate: .02, min: 4, noText: 'Just the desk number, cut from one colour of vinyl — no QR code' },
+    cut: { col: 'White', rate: .02, min: 4, noText: 'Just the desk number, cut from one colour of vinyl, no QR code' },
     rate: .03, codes: deskQR,
     face: function (e, s, api, W, H) {
       var ink = F.ink(s, api, 'ink'), q = deskQR(s), id = e.c[0] || 'D-01', line = deskLine(e, s);

@@ -1,4 +1,4 @@
-{%- comment -%} Vector Edge — Get a Quote. The "What do you need?" select reveals service-specific follow-up fields so quotes arrive with the details already in. Hidden groups are disabled so they never submit. {%- endcomment -%}
+{%- comment -%} Vector Edge: Get a Quote. The "What do you need?" select reveals service-specific follow-up fields so quotes arrive with the details already in. Hidden groups are disabled so they never submit. {%- endcomment -%}
 <style>
   #shopify-section-{{ section.id }} .ve-q { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
   .ve-q__grid { display:grid; grid-template-columns:var(--ve-two) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
@@ -53,7 +53,7 @@
 <div class="ve-q ve-form color-{{ section.settings.color_scheme }} gradient">
   <div class="ve-q__inner">
     <div class="ve-q__head">
-      <span class="ve-q__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- if section.settings.eyebrow != blank -%}<span class="ve-q__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       <h1 class="ve-q__title">{{ section.settings.title }}</h1>
       <p class="ve-q__intro">{{ section.settings.intro }}</p>
     </div>
@@ -83,29 +83,29 @@
               <div class="ve-q__svc-title">A few details about the vehicle</div>
               <div><label for="q-v-make">Make &amp; model</label><input type="text" id="q-v-make" name="contact[Vehicle]" placeholder="e.g. Ford Transit Custom 2022"></div>
               <div><label for="q-v-colour">Vehicle colour</label><input type="text" id="q-v-colour" name="contact[Vehicle colour]" placeholder="e.g. white"></div>
-              <div><label for="q-v-scope">What do you want on it?</label><select id="q-v-scope" name="contact[Signwriting scope]"><option>Name &amp; phone number</option><option>Name, phone &amp; services</option><option>Logo + full layout</option><option>Not sure — advise me</option></select></div>
-              <div><label for="q-v-state">Vehicle right now</label><select id="q-v-state" name="contact[Vehicle state]"><option>Plain — never signwritten</option><option>Has old signwriting to remove</option><option>Partly done — adding to it</option></select></div>
+              <div><label for="q-v-scope">What do you want on it?</label><select id="q-v-scope" name="contact[Signwriting scope]"><option>Name &amp; phone number</option><option>Name, phone &amp; services</option><option>Logo + full layout</option><option>Not sure, advise me</option></select></div>
+              <div><label for="q-v-state">Vehicle right now</label><select id="q-v-state" name="contact[Vehicle state]"><option>Plain, never signwritten</option><option>Has old signwriting to remove</option><option>Partly done, adding to it</option></select></div>
             </div>
 
             <div class="ve-q__svc" data-step="2" data-svc="Shop window" hidden>
               <div class="ve-q__svc-title">A few details about the shop</div>
               <div><label for="q-w-shop">Shop name</label><input type="text" id="q-w-shop" name="contact[Shop name]" placeholder="e.g. The Corner Café"></div>
               <div><label for="q-w-size">Window size (roughly)</label><input type="text" id="q-w-size" name="contact[Window size]" placeholder="e.g. 3 m wide × 2 m tall"></div>
-              <div class="ve-q__full"><label for="q-w-finish">What do you want?</label><select id="q-w-finish" name="contact[Window job]"><option>Window lettering (name, services, phone)</option><option>Opening hours on the door</option><option>Printed promotion or seasonal display</option><option>One-way vision</option><option>Remove old vinyl</option><option>Not sure — advise me</option></select></div>
+              <div class="ve-q__full"><label for="q-w-finish">What do you want?</label><select id="q-w-finish" name="contact[Window job]"><option>Window lettering (name, services, phone)</option><option>Opening hours on the door</option><option>Printed promotion or seasonal display</option><option>One-way vision</option><option>Remove old vinyl</option><option>Not sure, advise me</option></select></div>
             </div>
 
             <div class="ve-q__svc" data-step="2" data-svc="Office glass" hidden>
               <div class="ve-q__svc-title">A few details about the glass</div>
               <div><label for="q-o-count">How many glass doors or screens?</label><input type="text" id="q-o-count" name="contact[Glass doors / screens]" placeholder="e.g. 4 doors, 2 screens"></div>
               <div><label for="q-o-where">Type of building</label><select id="q-o-where" name="contact[Building]"><option>Office</option><option>Clinic or salon</option><option>School or nursery</option><option>Gym or studio</option><option>Shop or showroom</option><option>Other</option></select></div>
-              <div class="ve-q__full"><label for="q-o-need">What do you need?</label><select id="q-o-need" name="contact[Glass job]"><option>Safety bands (Approved Document K heights)</option><option>Branded frost band with our logo</option><option>Privacy frosting for rooms</option><option>Reception logo on glass</option><option>A mix — advise me</option></select></div>
+              <div class="ve-q__full"><label for="q-o-need">What do you need?</label><select id="q-o-need" name="contact[Glass job]"><option>Safety bands (Approved Document K heights)</option><option>Branded frost band with our logo</option><option>Privacy frosting for rooms</option><option>Reception logo on glass</option><option>A mix, advise me</option></select></div>
             </div>
 
             <div class="ve-q__svc" data-step="2" data-svc="Workwear" hidden>
               <div class="ve-q__svc-title">A few details about the workwear</div>
               <div><label for="q-k-items">What and how many?</label><input type="text" id="q-k-items" name="contact[Garments]" placeholder="e.g. 5 hoodies + 10 tees"></div>
-              <div><label for="q-k-print">Decoration</label><select id="q-k-print" name="contact[Decoration]"><option>Print — front only</option><option>Print — front + back</option><option>Not sure — advise me</option></select></div>
-              <div class="ve-q__full"><label for="q-k-sizes">Sizes</label><select id="q-k-sizes" name="contact[Sizes]"><option>I know the size breakdown</option><option>Not yet — help me sort it</option></select></div>
+              <div><label for="q-k-print">Decoration</label><select id="q-k-print" name="contact[Decoration]"><option>Print, front only</option><option>Print, front and back</option><option>Not sure, advise me</option></select></div>
+              <div class="ve-q__full"><label for="q-k-sizes">Sizes</label><select id="q-k-sizes" name="contact[Sizes]"><option>I know the size breakdown</option><option>Not yet, help me sort it</option></select></div>
             </div>
 
             <div class="ve-q__svc" data-step="2" data-svc="Signs" hidden>
@@ -118,7 +118,7 @@
             <div class="ve-q__svc" data-step="2" data-svc="Fleet numbers &amp; safety markings" hidden>
               <div class="ve-q__svc-title">A few details about the fleet</div>
               <div><label for="q-f-count">How many vehicles?</label><input type="text" id="q-f-count" name="contact[Fleet size]" placeholder="e.g. 6"></div>
-              <div><label for="q-f-need">What do you need?</label><select id="q-f-need" name="contact[Fleet needs]"><option>Fleet numbers</option><option>Chapter 8 chevrons</option><option>Cab height notices</option><option>Full fleet signwriting</option><option>Mix — advise me</option></select></div>
+              <div><label for="q-f-need">What do you need?</label><select id="q-f-need" name="contact[Fleet needs]"><option>Fleet numbers</option><option>Chapter 8 chevrons</option><option>Cab height notices</option><option>Full fleet signwriting</option><option>A mix, advise me</option></select></div>
             </div>
 
             <div class="ve-q__svc" data-step="2" data-svc="Stickers &amp; labels" hidden>
@@ -146,7 +146,7 @@
             <div class="ve-q__full" data-step="3"><label for="q-heard">How did you hear about us? (optional)</label><select id="q-heard" name="contact[Heard about us]"><option value="">Choose one</option><option>Google search</option><option>Google Maps</option><option>Instagram</option><option>Facebook</option><option>Saw one of your vans</option><option>Recommended by someone</option><option>eBay</option><option>ChatGPT or another AI</option><option>Other</option></select></div>
             <input type="hidden" id="q-came-from" name="contact[Came from]" value="">
             {%- comment -%} Shopify's contact form cannot carry an attachment, and most people have the
-              logo in their phone rather than as a link — so send them straight to WhatsApp instead. {%- endcomment -%}
+              logo in their phone rather than as a link, so send them straight to WhatsApp instead. {%- endcomment -%}
             {%- if section.settings.phone_e164 != blank -%}
               <div class="ve-q__full ve-q__send" data-step="2">
                 <span>Got your logo or a photo of the van, window or glass on your phone? Send it straight over.</span>
@@ -214,7 +214,7 @@
           <a href="mailto:{{ section.settings.email }}">{% render 've-icon-mail' %}{{ section.settings.email }}</a>
         </div>
         {%- if section.settings.phone_e164 != blank -%}<a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ section.settings.wa_text | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
-        <h2>We fit at your van, shop or office — travel</h2>
+        <h2>Travel to your van, shop or office</h2>
         <table class="ve-q__zones">
           <tr><td class="ve-code">HA1 to HA6, UB8 to UB10, WD3</td><td>Free</td></tr>
           <tr><td>Up to an hour away (Watford, Slough, Heathrow)</td><td>£25 or less</td></tr>
@@ -235,9 +235,9 @@
   "settings": [
     { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
     { "type":"checkbox","id":"show_form","label":"Show form","default":true },
-    { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Free · No obligation" },
+    { "type":"text","id":"eyebrow","label":"Small label above the title (leave empty for none)" },
     { "type":"text","id":"title","label":"Title","default":"Get a free mockup & price" },
-    { "type":"textarea","id":"intro","label":"Intro","default":"Tell us what you need and we will send you a free mockup and a fixed price within 48 hours. No call centres — you deal straight with the fitter." },
+    { "type":"textarea","id":"intro","label":"Intro","default":"Tell us what you need and we will send you a free mockup and a fixed price within 48 hours. No call centres: you deal straight with the fitter." },
     { "type":"text","id":"button_label","label":"Submit label","default":"Send My Request" },
     { "type":"text","id":"phone_display","label":"Phone (display)","info":"Leave blank to hide" },
     { "type":"text","id":"phone_e164","label":"Phone / WhatsApp number (international, e.g. +447123456789)","info":"Enables call + WhatsApp buttons" },
