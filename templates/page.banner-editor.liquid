@@ -1,0 +1,1129 @@
+{%- comment -%} The banner page as it is in the theme, without the workshop notes at its top. {%- endcomment -%}
+
+{%- assign PRODUCT_HANDLE = 'custom-banner-quote' -%}
+{%- assign sticker_product = all_products[PRODUCT_HANDLE] -%}
+{%- assign sticker_variant_id = sticker_product.variants.first.id -%}
+
+{%- capture CONFIG_JSON -%}
+{
+  "variantId": {{ sticker_variant_id | default: 0 | json }},
+  "currency": "£",
+  "minCm": 50,
+  "maxShortCm": 132,
+  "maxLongCm": 300,
+  "rollCm": 137,
+  "foldCm": 2.5,
+  "defaultWidthCm": 200,
+  "defaultHeightCm": 100,
+  "quoteUrl": "/pages/get-a-quote",
+  "pricePerM2": 17.50,
+  "foldPerM": 1.50,
+  "finishingMultiplier": {
+    "hemmed":      1.00,
+    "eyelets":     1.10
+  },
+  "minPricePerBanner": 18.00,
+  "tiers": [
+    { "min": 1,  "mult": 1.00, "label": "1"      },
+    { "min": 2,  "mult": 0.90, "label": "2–4"    },
+    { "min": 5,  "mult": 0.78, "label": "5–9"    },
+    { "min": 10, "mult": 0.68, "label": "10–24"  },
+    { "min": 25, "mult": 0.58, "label": "25+"    }
+  ],
+  "finishings": [
+    {
+      "key": "hemmed",
+      "head": "Folded",
+      "sub":  "Edges folded back, no holes",
+      "cartName": "Folded edges only"
+    },
+    {
+      "key": "eyelets",
+      "head": "Eyelets",
+      "sub":  "Folded edges with ringed holes to hang it by",
+      "cartName": "Folded edges + eyelets"
+    }
+  ],
+  "fitting": [
+    {
+      "key": "supply",
+      "head": "Supply only",
+      "sub":  "We post it, ready to hang"
+    },
+    {
+      "key": "quote",
+      "head": "Fitting quote",
+      "sub":  "We price it after your order"
+    }
+  ]
+}
+{%- endcapture -%}
+
+<script>
+  /* only used to carry an uploaded file on the quote route, see VEFiles.toQuote */
+  window.VE_PRICE_VARIANTS = {};
+  {%- for v in sticker_product.variants -%}
+    window.VE_PRICE_VARIANTS[Math.round(parseFloat('{{ v.price | money_without_currency | remove: "," }}'))] = {{ v.id }};
+  {%- endfor -%}
+</script>
+
+{{ 've-editor.css' | asset_url | stylesheet_tag }}
+{%- render 've-editor-brand' -%}
+
+<div class="se-root">
+  <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
+
+  <section class="se-hero">
+    <h1 class="se-headline"><em>Banners</em></h1>
+    <p class="se-sub">Upload your artwork or type your words. Up to 300&nbsp;×&nbsp;132&nbsp;cm, with or without eyelets.</p>
+  </section>
+
+  <div class="se-body">
+  <div class="se-grid">
+
+    <section class="se-canvas-area">
+      <div class="se-canvas-wrap">
+        <canvas id="se-canvas" width="1500" height="1000" aria-label="Preview of your banner"></canvas>
+        <label class="se-overlay" for="se-file" id="se-overlay-start">
+          <span class="se-eg-tag is-top"><b>Example.</b> Upload or type yours</span>
+        </label>
+        <div class="se-overlay is-hidden" id="se-overlay-work">
+          <span class="big" id="se-work-label"></span>
+          <span class="small" id="se-work-sub"></span>
+          <div class="se-progress"><div class="se-progress-bar" id="se-work-bar"></div></div>
+        </div>
+      </div>
+      <div class="se-legend">
+        <span class="se-legend-item"><span class="se-swatch is-cut"></span> Fold line</span>
+        <span class="se-legend-item"><span class="se-swatch is-rule"></span> Finished size</span>
+      </div>
+    </section>
+
+    <aside class="se-controls">
+      <div class="se-block">
+        <label class="se-label"><b>01</b> Artwork or words</label>
+        <input type="file" id="se-file" class="se-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.ai,.eps">
+        <label for="se-file" class="se-upload-btn">
+          <span>Upload artwork</span>
+          <span class="hint">PDF · PNG · JPG · SVG</span>
+        </label>
+        <div class="se-filename is-empty" id="se-filename">No file selected</div>
+        <p class="se-note" id="se-pic-note" role="status" hidden></p>
+        <label class="se-lab" for="se-words">No artwork? Type your words</label>
+        <textarea id="se-words" class="se-notes se-words" rows="2" maxlength="160" placeholder="GRAND OPENING&#10;Saturday 10am"></textarea>
+        <div class="se-cols" id="se-bg" hidden><span class="se-lab">Banner colour: <i></i></span><div class="se-colour-grid"></div></div>
+        <div class="se-cols" id="se-ink" hidden><span class="se-lab">Letter colour: <i></i></span><div class="se-colour-grid"></div></div>
+        <p class="se-note" id="se-ink-note" role="status" hidden><b>Check this:</b> hard to read from a distance. Pick letters that stand out more from the banner.</p>
+        <p class="se-subnote">The first line is the biggest. File not ready? Email it to support@vectoredge.co.uk after you order.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>02</b> Size in centimetres</label>
+        <div class="se-dim-pair">
+          <div class="se-size-input">
+            <input type="number" id="se-width-input" min="50" max="300" step="1" value="200" inputmode="numeric">
+            <span class="unit">cm wide</span>
+          </div>
+          <span class="se-times">×</span>
+          <div class="se-size-input">
+            <input type="number" id="se-height-input" min="50" max="300" step="1" value="100" inputmode="numeric">
+            <span class="unit">cm high</span>
+          </div>
+        </div>
+        <div class="se-slider-wrap" hidden>
+          <input type="range" id="se-width-slider" class="se-slider" min="50" max="300" step="1" value="200">
+          <div class="se-slider-ticks">
+            <span>50</span><span>133</span><span>217</span><span>300</span>
+          </div>
+        </div>
+        <div class="se-slider-wrap" hidden>
+          <input type="range" id="se-height-slider" class="se-slider" min="50" max="300" step="1" value="100">
+          <div class="se-slider-ticks">
+            <span>50</span><span>133</span><span>217</span><span>300</span>
+          </div>
+        </div>
+        <div class="se-size-chips" id="se-presets"></div>
+        <p class="se-subnote">For scale: a house door is about 200&nbsp;cm tall and 76&nbsp;cm wide.</p>
+        <p class="se-subnote">Finished size, after the fold. Minimum 50&nbsp;×&nbsp;50&nbsp;cm. One side up to 300&nbsp;cm, the other up to <span id="se-short-max">132</span>&nbsp;cm, either way round.</p>
+        <div class="se-limit" id="se-limit" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>03</b> Finishing</label>
+        <div class="se-fcards" id="se-finishings"></div>
+        <p class="se-note"><b>Mind the fold.</b> Every edge folds back <span id="se-fold-cm">2.5</span>&nbsp;cm and the eyelets sit in it. Keep words and logos inside the dashed line. Background colour can run right to the edge.</p>
+        <p class="se-subnote" id="se-eyelet-note" hidden></p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>04</b> Quantity</label>
+        <div class="se-qty-row">
+          <button type="button" class="se-qty-btn" data-step="-1">−</button>
+          <input type="number" id="se-qty" value="1" min="1" step="1">
+          <button type="button" class="se-qty-btn" data-step="1">+</button>
+        </div>
+        <div class="se-tiers" id="se-tiers"></div>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>05</b> Fitting</label>
+        <div class="se-fcards" id="se-fitting"></div>
+        <div class="se-fitpc" id="se-fitpc-wrap" hidden>
+          <label class="se-lab" for="se-fitpc">Postcode for the fitting</label>
+          <input type="text" class="ved-field se-postcode" id="se-fitpc" maxlength="10" placeholder="HA4 8NQ" autocomplete="postal-code">
+          <p class="se-subnote">We price fitting after your order. Nothing extra to pay now.</p>
+        </div>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label" for="se-notes"><b>06</b> Notes for us</label>
+        <textarea id="se-notes" class="se-notes" rows="3" maxlength="600" placeholder="Where will it hang? A colour to match, a deadline…"></textarea>
+      </div>
+
+      <p class="se-post" id="se-post"></p>
+      <div class="ve-paybar">
+      <div class="se-summary">
+        <div class="se-summary-row">
+          <span>Price each</span><span class="val" id="se-unit-price">£0.00</span>
+        </div>
+        <div class="se-summary-row is-total">
+          <span id="se-total-lab">Total</span><span class="val" id="se-total">£0.00</span>
+        </div>
+      </div>
+      <button type="button" class="se-cart" id="se-cart" disabled>
+        <span>Add to cart</span>
+      </button>
+      </div>
+
+      <div class="se-flash" id="se-flash" role="status"></div>
+
+      <div class="se-disclaimer">Preview is to scale and indicative: print colours and eyelet spacing may vary slightly.</div>
+    </aside>
+  </div>
+  </div>
+</div>
+
+<script type="module">
+(function() {
+  'use strict';
+
+  const CONFIG = {{ CONFIG_JSON }};
+  const $ = (s, r) => (r || document).querySelector(s);
+  /* the fold is material outside the finished size, so it comes off what the roll allows */
+  CONFIG.maxShortCm = Math.min(CONFIG.maxShortCm, CONFIG.rollCm - 2 * CONFIG.foldCm);
+
+  // ---------- DOM ----------
+  const canvas    = $('#se-canvas');
+  const ctx       = canvas.getContext('2d');
+  const fileInput = $('#se-file');
+  const ovStart   = $('#se-overlay-start');
+  const ovWork    = $('#se-overlay-work');
+  const workLabel = $('#se-work-label');
+  const workSub   = $('#se-work-sub');
+  const workBar   = $('#se-work-bar');
+  const fileName  = $('#se-filename');
+  const widthInput   = $('#se-width-input');
+  const widthSlider  = $('#se-width-slider');
+  const heightInput  = $('#se-height-input');
+  const heightSlider = $('#se-height-slider');
+  const qInput    = $('#se-qty');
+  const presetWrap= $('#se-presets');
+  const limitNote = $('#se-limit');
+  const finWrap   = $('#se-finishings');
+  const fitWrap   = $('#se-fitting');
+  const fitPcWrap = $('#se-fitpc-wrap');
+  const fitPc     = $('#se-fitpc');
+  const notesIn   = $('#se-notes');
+  const wordsIn   = $('#se-words');
+  const picNote   = $('#se-pic-note');
+  const tierWrap  = $('#se-tiers');
+  const unitOut   = $('#se-unit-price');
+  const totOut    = $('#se-total');
+  const cartBtn   = $('#se-cart');
+  const flash     = $('#se-flash');
+
+  // ---------- State ----------
+  const state = {
+    image:    null,                                  // optional mockup preview
+    imageName: null,
+    qty: 1,
+    widthM:  CONFIG.defaultWidthCm / 100,            // metres internally, cm in the UI
+    heightM: CONFIG.defaultHeightCm / 100,
+    finishingKey: 'eyelets',                         // most banners are hung, so eyelets are the default
+    fittingKey:   CONFIG.fitting[0].key,             // supply only default
+    fill: false,                                     // a picture of another shape: shown whole, or filling the banner
+    bg: 'White', ink: 'Navy', edge: ''               // edge = the picture's own background colour, when it has one all round
+  };
+  /* printed colours for words, and for the space round a picture */
+  const COLOURS = { White: '#FFFFFF', Black: '#111111', Navy: '#16233D', Blue: '#2563EB', Red: '#D62828', Orange: '#F77F00', Yellow: '#FFD400', Green: '#1E7A3C' };
+  const MATCHED = 'Matched to your picture', hexOf = n => n === MATCHED ? state.edge || '#FFFFFF' : COLOURS[n];
+  /* the next banner (or a Back press) starts from the last size, finishing and quantity */
+  const KEEP = ['widthM', 'heightM', 'finishingKey', 'qty'], MORE = ['fittingKey', 'fill', 'bg', 'ink', 'edge'], last = VEFiles.start('banner');
+  KEEP.concat(MORE).forEach(k => { if (last[k] != null) state[k] = last[k]; });
+  qInput.value = state.qty;
+  wordsIn.value = last.words || ''; notesIn.value = last.notes || ''; fitPc.value = last.postcode || '';
+  const save = () => VEFiles.keep('banner', Object.fromEntries(KEEP.concat(MORE).map(k => [k, state[k]])));
+  const typed = () => wordsIn.value.split('\n').map(t => t.trim()).filter(Boolean);
+
+  const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const showFlash = (msg, kind) => {
+    VEFiles.tell(flash, msg);
+    flash.className = 'se-flash is-' + (kind || 'error');
+    clearTimeout(showFlash.t);
+    if (kind === 'success') showFlash.t = setTimeout(() => { flash.className = 'se-flash'; }, 8000);
+    else VEFiles.until(() => { flash.className = 'se-flash'; });
+  };
+  const showWork = (label, sub, pct) => {
+    ovStart.classList.add('is-hidden');
+    ovWork.classList.remove('is-hidden');
+    workLabel.textContent = label;
+    workSub.textContent = sub || '';
+    workBar.style.width = (pct != null ? Math.max(0, Math.min(100, pct)) : 0) + '%';
+  };
+  const hideWork = () => { ovWork.classList.add('is-hidden'); paintNotes(); };
+
+  // ---------- Build UI bits ----------
+  // Preset chips for common W×H combinations
+  // Every preset sits inside the size rule (one side <= 132, other <= 300)
+  const sizePresets = [
+    { w: 100, h: 50  },
+    { w: 200, h: 100 },
+    { w: 300, h: 100 },
+    { w: 250, h: 125 },
+    { w: 300, h: 132 },
+    { w: 85,  h: 200 },
+    { w: 240, h: 75, name: 'pitchside', label: 'Pitchside' },
+    { w: 300, h: 75, name: 'pitchside-long', label: 'Pitchside long' }
+  ];
+  sizePresets.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-preset' + (p.label ? ' is-named' : '');
+    b.dataset.w = p.w;
+    b.dataset.h = p.h;
+    b.innerHTML = '<span>' + p.w + ' × ' + p.h + ' cm</span>' + (p.label ? '<small>' + p.label + '</small>' : '');
+    if (p.name) b.dataset.name = p.name;
+    presetWrap.appendChild(b);
+  });
+
+  CONFIG.finishings.forEach((f) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-fcard' + (f.key === state.finishingKey ? ' is-active' : '');
+    b.dataset.key = f.key;
+    b.innerHTML =
+      '<span class="head">' + f.head + '</span>' +
+      '<span class="sub">' + f.sub + '</span>' +
+      '<span class="pct"></span>';
+    finWrap.appendChild(b);
+  });
+
+  CONFIG.fitting.forEach((ft) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-fcard' + (ft.key === state.fittingKey ? ' is-active' : '');
+    b.dataset.key = ft.key;
+    b.innerHTML =
+      '<span class="head">' + ft.head + '</span>' +
+      '<span class="sub">' + ft.sub + '</span>';
+    fitWrap.appendChild(b);
+  });
+  fitPcWrap.hidden = state.fittingKey !== 'quote';
+  $('#se-short-max').textContent = CONFIG.maxShortCm;
+  $('#se-fold-cm').textContent = CONFIG.foldCm;
+
+  CONFIG.tiers.forEach((t, i) => {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'se-tier';
+    row.dataset.idx = i;
+    tierWrap.appendChild(row);
+  });
+  /* a quantity row sets that quantity */
+  tierWrap.addEventListener('click', (e) => {
+    const r = e.target.closest('.se-tier'); if (!r) return;
+    qInput.value = CONFIG.tiers[r.dataset.idx].min;
+    qInput.dispatchEvent(new Event('input'));
+  });
+
+  // ---------- Eyelets ----------
+  /* Eyelets follow the size: one in each corner, then each edge is split into
+     equal gaps no wider than 50 cm, so a 300 cm edge gets 7 and an 85 cm edge
+     gets 3. They punch through the middle of the fold. Returns the count per
+     edge and the real gap, for the preview, the summary line and the order. */
+  function eyeletPlan() {
+    const wCm = Math.round(state.widthM * 100), hCm = Math.round(state.heightM * 100), INSET = CONFIG.foldCm / 2, MAX_GAP = 50;
+    const edge = (cm) => { const run = cm - INSET * 2, gaps = Math.max(1, Math.ceil(run / MAX_GAP)); return { gaps, gapCm: run / gaps }; };
+    const top = edge(wCm), side = edge(hCm);
+    return { top, side, total: 2 * (top.gaps + 1) + 2 * (side.gaps - 1), insetCm: INSET };
+  }
+  function eyeletSummary() {
+    const p = eyeletPlan();
+    return p.total + ' eyelets · ' + (p.top.gaps + 1) + ' along the top and bottom, ' + (p.side.gaps + 1) + ' down each side · about ' +
+      Math.round(p.top.gapCm) + ' cm apart across, ' + Math.round(p.side.gapCm) + ' cm apart down';
+  }
+
+  // ---------- Pricing ----------
+  function tierFor(qty) {
+    let chosen = CONFIG.tiers[0], idx = 0;
+    for (let i = 0; i < CONFIG.tiers.length; i++) {
+      if (qty >= CONFIG.tiers[i].min) { chosen = CONFIG.tiers[i]; idx = i; }
+    }
+    return { tier: chosen, idx };
+  }
+  /* one banner: the area, plus the fold, which is priced by the metre of edge */
+  function baseUnit() {
+    const areaM2  = state.widthM * state.heightM;
+    const edgeM   = 2 * (state.widthM + state.heightM);
+    const finMult = CONFIG.finishingMultiplier[state.finishingKey] || 1;
+    return (areaM2 * CONFIG.pricePerM2 + edgeM * CONFIG.foldPerM) * finMult;
+  }
+  /* set-up rides on the first piece, so a small banner still pays for itself and every
+     extra one adds to the total */
+  function setUp() { return Math.max(0, CONFIG.minPricePerBanner - baseUnit()); }
+  /* Bracket (marginal) pricing. Each tier multiplier applies ONLY to the units that
+     fall inside that band, like tax bands. Previously the band rate was applied
+     retroactively to EVERY unit, so crossing a threshold made the whole order
+     cheaper -- 9 units cost more than 10, 99 cost more than 100. Marginal banding
+     means every extra unit adds a positive amount, so the total can never fall as
+     quantity rises. */
+  function rawTotal(qty) {
+    const base = baseUnit();
+    const T = CONFIG.tiers;
+    let total = 0;
+    for (let i = 0; i < T.length && qty >= T[i].min; i++) {
+      const bandEnd = (i + 1 < T.length) ? T[i + 1].min - 1 : Infinity;
+      const units   = Math.min(qty, bandEnd) - T[i].min + 1;
+      total += units * base * T[i].mult;
+    }
+    return total + setUp();
+  }
+  /* { qty, each, total, variant }: one cart line of qty x the price each, null variant = quote */
+  function quote() { return VEPiece.quote(rawTotal, state.qty); }
+  function refreshPricing() {
+    save();
+    const q = quote();
+    unitOut.textContent = fmt(q.each);
+    totOut.textContent  = fmt(q.total);
+    finWrap.querySelectorAll('.se-fcard').forEach(b => { b.querySelector('.pct').textContent = VEFiles.extra(state, 'finishingKey', b.dataset.key, () => quote().total); });
+    unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
+    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
+    document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
+    const eyeNote = document.getElementById('se-eyelet-note');
+    if (eyeNote) { eyeNote.hidden = state.finishingKey !== 'eyelets'; if (!eyeNote.hidden) eyeNote.textContent = eyeletSummary() + '.'; }
+    const { idx } = tierFor(state.qty);
+    tierWrap.querySelectorAll('.se-tier').forEach(el => {
+      const i = Number(el.dataset.idx), n = CONFIG.tiers[i].min, p = VEPiece.quote(rawTotal, n);
+      el.classList.toggle('is-active', i === idx);
+      el.innerHTML = p.variant ? '<b>' + n + ' for ' + fmt(p.total) + '</b>' + (n > 1 ? '<span>' + fmt(p.each) + ' each</span>' : '') : '<b>' + n + '</b><span>by quote</span>';
+    });
+  }
+
+  // ---------- Image loading helpers ----------
+  function readAsDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = () => rej(new Error('File read failed'));
+      r.readAsDataURL(file);
+    });
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => res(img);
+      img.onerror = () => rej(new Error('Image decode failed'));
+      img.src = src;
+    });
+  }
+  // Returns true if the image has any meaningfully transparent pixels.
+  // SVGs, PNGs/WebPs with alpha → true. JPGs and opaque PNGs → false.
+  function hasTransparency(img) {
+    const W = 200;
+    const aspect = img.height / img.width;
+    const H = Math.max(1, Math.round(W * aspect));
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0, W, H);
+    const data = cx.getImageData(0, 0, W, H).data;
+    let transparent = 0;
+    const step = 4 * 4;
+    for (let i = 3; i < data.length; i += step) {
+      if (data[i] < 240) { transparent++; if (transparent > 30) return true; }
+    }
+    return false;
+  }
+  // Crop a transparent image to the bounding box of its visible pixels.
+  // Returns { canvas, w, h } or null if image has no visible pixels.
+  function cropToAlphaBBox(img) {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth || img.width;
+    c.height = img.naturalHeight || img.height;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0);
+    const data = cx.getImageData(0, 0, c.width, c.height).data;
+    let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+    for (let y = 0; y < c.height; y++) {
+      for (let x = 0; x < c.width; x++) {
+        if (data[(y * c.width + x) * 4 + 3] > 20) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) return null;
+    const pad = Math.max(4, Math.round(Math.max(maxX - minX, maxY - minY) * 0.02));
+    const x = Math.max(0, minX - pad);
+    const y = Math.max(0, minY - pad);
+    const w = Math.min(c.width  - x, maxX - minX + 1 + pad * 2);
+    const h = Math.min(c.height - y, maxY - minY + 1 + pad * 2);
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    out.getContext('2d').drawImage(c, -x, -y);
+    return { canvas: out, w, h };
+  }
+
+  // ---------- Silhouette helpers (die-cut rendering) ----------
+  function buildSilhouette(srcImg, drawW, drawH, dilatePx, color) {
+    const margin = Math.ceil(dilatePx) + 4;
+    const W = Math.ceil(drawW) + margin * 2;
+    const H = Math.ceil(drawH) + margin * 2;
+
+    // 1) tinted silhouette of source at target size
+    const sil = document.createElement('canvas');
+    sil.width = W; sil.height = H;
+    const sx = sil.getContext('2d');
+    sx.drawImage(srcImg, margin, margin, drawW, drawH);
+    sx.globalCompositeOperation = 'source-in';
+    sx.fillStyle = color;
+    sx.fillRect(0, 0, W, H);
+
+    if (dilatePx <= 0.5) return { canvas: sil, margin };
+
+    // 2) dilate by drawing the silhouette around a ring of offsets
+    const out = document.createElement('canvas');
+    out.width = W; out.height = H;
+    const ox = out.getContext('2d');
+    const steps = Math.max(24, Math.ceil(dilatePx * 3));
+    for (let i = 0; i < steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      ox.drawImage(sil, Math.cos(a) * dilatePx, Math.sin(a) * dilatePx);
+    }
+    // fill any pinholes by also stamping at center
+    ox.drawImage(sil, 0, 0);
+    // recolor uniformly (in case alpha stacking made it look uneven)
+    ox.globalCompositeOperation = 'source-in';
+    ox.fillStyle = color;
+    ox.fillRect(0, 0, W, H);
+
+    return { canvas: out, margin };
+  }
+
+  // Rounded-rectangle "cut shape" for opaque images (JPGs, images without alpha).
+  // Returns the same { canvas, margin } shape as buildSilhouette so the rest of
+  // the render pipeline (drop shadow, finish overlay mask, inner sheen) is identical.
+  function buildRectShape(drawW, drawH, dilatePx, color, radiusPx) {
+    const margin = Math.ceil(dilatePx) + 4;
+    const W = Math.ceil(drawW) + margin * 2;
+    const H = Math.ceil(drawH) + margin * 2;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const cx = c.getContext('2d');
+    const x = margin - dilatePx, y = margin - dilatePx;
+    const w = drawW + dilatePx * 2, h = drawH + dilatePx * 2;
+    const r = Math.max(0, Math.min(w / 2, h / 2, radiusPx + dilatePx));
+    cx.beginPath();
+    cx.moveTo(x + r, y);
+    cx.lineTo(x + w - r, y);
+    cx.quadraticCurveTo(x + w, y, x + w, y + r);
+    cx.lineTo(x + w, y + h - r);
+    cx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    cx.lineTo(x + r, y + h);
+    cx.quadraticCurveTo(x, y + h, x, y + h - r);
+    cx.lineTo(x, y + r);
+    cx.quadraticCurveTo(x, y, x + r, y);
+    cx.closePath();
+    cx.fillStyle = color;
+    cx.fill();
+    return { canvas: c, margin };
+  }
+
+  // alpha bounds of an image (in image-pixel coords)
+  function alphaBounds(img) {
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0);
+    const data = cx.getImageData(0, 0, img.width, img.height).data;
+    let minX = img.width, minY = img.height, maxX = 0, maxY = 0;
+    let found = false;
+    for (let y = 0; y < img.height; y++) {
+      for (let x = 0; x < img.width; x++) {
+        if (data[(y * img.width + x) * 4 + 3] > 16) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          found = true;
+        }
+      }
+    }
+    if (!found) return { x: 0, y: 0, w: img.width, h: img.height };
+    return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+  }
+
+  // ---------- Canvas: dimension callout ----------
+  function dimLine(c, x1, y1, x2, y2, label) {
+    const u = canvas.width / (canvas.clientWidth || canvas.width);   /* canvas dots per screen dot, so labels read the same on a phone */
+    c.save();
+    c.strokeStyle = '#FFFFFF';
+    c.fillStyle = '#FFFFFF';
+    c.lineWidth = Math.max(1.2, 0.8 * u);
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+
+    const isH = y1 === y2, k = 4 * u;
+    c.beginPath();
+    if (isH) { c.moveTo(x1, y1 - k); c.lineTo(x1, y1 + k); c.moveTo(x2, y2 - k); c.lineTo(x2, y2 + k); }
+    else { c.moveTo(x1 - k, y1); c.lineTo(x1 + k, y1); c.moveTo(x2 - k, y2); c.lineTo(x2 + k, y2); }
+    c.stroke();
+
+    c.font = '700 ' + Math.round(16 * u) + 'px "Barlow Condensed", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+    const tw = c.measureText(label).width + 12 * u, th = 22 * u;
+    c.fillStyle = '#16233D'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
+    c.fillStyle = '#E8F338'; c.fillText(label, cx, cy + 1);
+    c.restore();
+  }
+
+  // ---------- What is on the banner ----------
+  /* words set to fill the banner: the first line is the big one, the others sit under it at up to half its size.
+     The first line goes over more lines when that makes it clearly bigger, but never breaks inside a phone number
+     or straight after "&" or "and" */
+  function setWords(list, x, y, w, h, first, rest) {
+    const font = (big, px) => (big ? 'italic 900 ' : '700 ') + px + 'px "Barlow Condensed", sans-serif', CAP = 0.72, GAP = 0.34;
+    const wide = (t, big) => { ctx.font = font(big, 100); return w * 100 / (ctx.measureText(t).width || 1); };
+    const tail = r => { ctx.font = font(r.big, 100); return r.s * Math.max(0, ctx.measureText(r.t).actualBoundingBoxDescent) / 100; };   /* how far g, p and y hang below the line */
+    const set = heads => {
+      const top = Math.min(...heads.map(t => wide(t, true))), small = list.slice(1).map(t => Math.min(wide(t), top / 2)), low = Math.min(...small);
+      const same = small.length > 2 && low > Math.max(...small) * 0.6;   /* three lines or more, such as opening times, share one size */
+      const row = heads.map(t => ({ t, big: true, s: top })).concat(small.map((s, i) => ({ t: list[i + 1], big: false, s: same ? low : s })));
+      row.forEach((r, i) => { const p = row[i - 1]; r.step = r.s * CAP + (p ? Math.max(r.s * (r.big ? 0.2 : GAP), tail(p) + r.s * 0.1) : 0); });
+      const tall = row.reduce((a, r) => a + r.step, 0), hang = tail(row[row.length - 1]), k = Math.min(1, h / (tall + hang));
+      row.forEach(r => { r.s *= k; r.step *= k; });
+      return { row, tall: tall * k, hang: hang * k, size: top * Math.min(1, h / tall), n: heads.length };
+    };
+    const bits = list[0].replace(/(\d)\s+(?=\d)/g, '$1\u00a0').replace(/(^|\s)(&|\+|and|of|the|to|for)\s+/gi, '$1$2\u00a0').split(/[ \t]+/), len = t => 1 / wide(t, true);
+    let best = null, most = Infinity;
+    do {   /* narrower and narrower lines, until the widest is one word */
+      const heads = [];
+      bits.forEach(b => { const l = heads.length - 1; if (l >= 0 && len(heads[l] + ' ' + b) < most) heads[l] += ' ' + b; else heads.push(b); });
+      const now = set(heads);
+      if (!best || now.size > best.size * (now.n === best.n ? 1 : now.tall < h * 0.7 ? 1.1 : 1.25)) best = now;   /* a tall banner has the room */
+      most = Math.max(...heads.map(len));
+    } while (!bits.some(b => len(b) >= most));
+    let at = y + Math.min((h - best.tall) / 2, h - best.tall - best.hang);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    best.row.forEach(r => {
+      at += r.step;
+      ctx.font = font(r.big, r.s); ctx.fillStyle = r.big ? first : rest;
+      ctx.fillText(r.t, x + w / 2, at);
+    });
+  }
+  /* a picture of nearly the banner's own shape is a finished design: it runs to the edges. Anything else is shown whole, or fills it */
+  const shapeOf = () => (state.image.width / state.image.height) / (state.widthM / state.heightM);
+  const sameShape = () => Math.abs(shapeOf() - 1) < 0.03;
+  const spaceRound = () => !!state.image && !sameShape() && !state.fill;
+  const dotsPerInch = () => 2.54 / Math[spaceRound() ? 'min' : 'max'](state.widthM * 100 / state.image.width, state.heightM * 100 / state.image.height);
+  /* the banner size that fits the picture exactly, near the width they have now; null when our sizes can't match it */
+  function sizeForPicture() {
+    const r = state.image.width / state.image.height, lo = CONFIG.minCm, short = CONFIG.maxShortCm, long = CONFIG.maxLongCm;
+    let w = state.widthM * 100, h = w / r;
+    const by = k => { w *= k; h *= k; };
+    if (Math.min(w, h) < lo) by(lo / Math.min(w, h));
+    if (Math.min(w, h) > short) by(short / Math.min(w, h));
+    if (Math.max(w, h) > long) by(long / Math.max(w, h));
+    return Math.min(w, h) < lo - 0.5 ? null : [Math.round(w), Math.round(h)];
+  }
+  /* a see-through logo that is mostly white can't be seen on white, so it starts on navy */
+  function pale(img) {
+    const c = document.createElement('canvas'), n = 64, x = c.getContext('2d'); let all = 0, white = 0;
+    c.width = c.height = n; x.drawImage(img, 0, 0, n, n);
+    const d = x.getImageData(0, 0, n, n).data;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 100) { all++; if (Math.min(d[i], d[i + 1], d[i + 2]) > 214) white++; }
+    return white > all * 0.6;
+  }
+  /* the picture's background colour when its whole edge is one colour, so the space round it can match */
+  function edgeColour(img) {
+    const c = document.createElement('canvas'), n = 48, x = c.getContext('2d');
+    c.width = c.height = n; x.drawImage(img, 0, 0, n, n);
+    const d = x.getImageData(0, 0, n, n).data, px = [];
+    for (let i = 0; i < n; i++) [[i, 0], [i, n - 1], [0, i], [n - 1, i]].forEach(p => { const j = (p[1] * n + p[0]) * 4; px.push([d[j], d[j + 1], d[j + 2], d[j + 3]]); });
+    if (px.some(p => p[3] < 250)) return '';
+    const mid = [0, 1, 2].map(k => Math.round(px.reduce((a, p) => a + p[k], 0) / px.length));
+    return px.some(p => Math.hypot(p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]) > 36) ? '' : '#' + mid.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  /* an SVG has no size of its own in some browsers, so it is drawn once, large enough for the preview */
+  function drawnBig(img) {
+    const nw = img.naturalWidth || 1000, nh = img.naturalHeight || 1000, k = 2000 / Math.max(nw, nh), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(nw * k)); c.height = Math.max(1, Math.round(nh * k));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+  const light = hex => { const v = [1, 3, 5].map(i => { const c = parseInt(hex.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const apart = (a, b) => { const x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  /* the notes, colours and example tag that go with what is on the banner now */
+  function paintNotes() {
+    const text = typed(), written = !state.file && text.length > 0, say = [], swapTo = (k, t) => ' <button type="button" class="se-swap" data-do="' + k + '">' + t + '</button>';
+    ovStart.classList.toggle('is-hidden', !!state.file || written);
+    if (state.image && !sameShape() && state.solid) {
+      const s = shapeOf(), cut = Math.round((1 - Math.min(s, 1 / s)) * 100), size = sizeForPicture();
+      say.push('<b>Check this:</b> ' + (state.fill ? 'your picture fills the banner. ' + cut + '% is trimmed off, half from ' + (s > 1 ? 'each side.' : 'the top and half from the bottom.') + swapTo('whole', 'Show all of it')
+        : 'your picture is a different shape from this banner, so there is plain space round it.' + swapTo('fill', 'Fill the banner')));
+      if (size) say.push(swapTo('size', 'Make the banner ' + size[0] + ' × ' + size[1] + ' cm'));
+    }
+    if (state.image && state.pale && state.bg === 'Navy') say.push('Your logo is mostly white, so we put it on navy. Pick another banner colour below if you like.');
+    if (state.image && !state.vector && dotsPerInch() < 36) say.push((say.length ? '<br>' : '') + '<b>Check this:</b> your picture is a bit small for this size, so it will look soft up close. Pick a smaller size, or upload a bigger picture.');
+    picNote.innerHTML = say.join(' &nbsp; '); picNote.hidden = !say.length;
+    $('#se-bg').hidden = !(written || spaceRound()); $('#se-ink').hidden = !written;
+    ['bg', 'ink'].forEach(k => {
+      const box = $('#se-' + k), names = Object.keys(COLOURS);
+      if (k === 'bg' && state.image && state.edge) names.unshift(MATCHED);
+      if (names.indexOf(state[k]) < 0) state[k] = 'White';
+      box.querySelector('i').textContent = state[k];
+      box.querySelector('.se-colour-grid').innerHTML = names.map(n => '<button type="button" class="se-swatch-btn' + (n === state[k] ? ' is-active' : '') + (light(hexOf(n)) > 0.6 ? ' is-light' : '') + '" data-name="' + n + '" style="background:' + hexOf(n) + '" title="' + n + '" aria-label="' + n + '" aria-pressed="' + (n === state[k]) + '"></button>').join('');
+    });
+    $('#se-ink-note').hidden = !written || apart(hexOf(state.bg), hexOf(state.ink)) >= 1.8;
+    save();
+  }
+  ['bg', 'ink'].forEach(k => $('#se-' + k).addEventListener('click', (e) => {
+    const b = e.target.closest('.se-swatch-btn'); if (!b) return;
+    const other = k === 'bg' ? 'ink' : 'bg';
+    state[k] = b.dataset.name;
+    if (state.bg === state.ink) state[other] = light(hexOf(state[k])) > 0.4 ? 'Navy' : 'White';   /* never the same colour twice */
+    draw();
+    $('#se-' + k + ' .is-active').focus({ preventScroll: true });
+  }));
+  picNote.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-swap'); if (!b) return;
+    if (b.dataset.do === 'size') { const s = sizeForPicture(); applySize(s[0], s[1]); refreshPricing(); }
+    else state.fill = b.dataset.do === 'fill';
+    draw();
+  });
+  wordsIn.addEventListener('input', () => draw());
+
+  // ---------- Main draw ----------
+  function draw(forCart) {   /* forCart: the picture kept with the order, which never shows our example */
+    paintNotes();
+    const W = canvas.width, H = canvas.height, text = typed(), empty = !state.file && !text.length;
+    ctx.clearRect(0, 0, W, H);
+
+    // Reserve canvas margin for dimension labels
+    const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
+    const padL = 16 * u, padT = 26 * u;
+    const availW = W - padL - 58 * u;
+    const availH = H - padT - 42 * u;
+
+    // Banner display rectangle from physical aspect (widthM × heightM)
+    const ar = state.widthM / state.heightM;
+    let bw, bh;
+    if (ar >= 1) {
+      bw = availW;
+      bh = bw / ar;
+      if (bh > availH) { bh = availH; bw = bh * ar; }
+    } else {
+      bh = availH;
+      bw = bh * ar;
+      if (bw > availW) { bw = availW; bh = bw / ar; }
+    }
+    const bx = padL + (availW - bw) / 2;
+    const by = padT + (availH - bh) / 2;
+
+    // Drop shadow
+    ctx.save();
+    ctx.shadowColor = 'rgba(11,19,34,0.6)';
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 14;
+    // Banner face
+    ctx.fillStyle = empty && !forCart ? '#2563EB' : (state.file ? spaceRound() : !empty) ? hexOf(state.bg) : '#FFFFFF';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.restore();
+
+    /* The fold: drawn at scale, but never so thin it can't be seen. Artwork stays inside it. */
+    const foldPx = Math.max(CONFIG.foldCm * bw / (state.widthM * 100), 14);
+
+    // Optional artwork mockup overlay
+    const inX = bx + foldPx * 2.4, inY = by + foldPx * 2, inW = bw - foldPx * 4.8, inH = bh - foldPx * 4;   /* inside the fold, with a little air */
+    ctx.save();
+    ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+    if (state.image) {
+      const img = state.image, whole = spaceRound() && !state.edge;   /* a logo stays inside the fold; a picture with its own background runs to the edge */
+      const fit = whole ? Math.min(inW / img.width, inH / img.height) : Math[spaceRound() ? 'min' : 'max'](bw / img.width, bh / img.height);
+      ctx.drawImage(img, bx + (bw - img.width * fit) / 2, by + (bh - img.height * fit) / 2, img.width * fit, img.height * fit);
+    } else if (state.file) setWords(['FILE ADDED', state.imageName], inX, inY + inH * 0.2, inW, inH * 0.6, '#16233D', '#16233D');
+    else if (!empty) setWords(text, inX, inY, inW, inH, hexOf(state.ink), hexOf(state.ink));
+    else if (forCart) setWords(['ARTWORK TO FOLLOW'], inX, inY + inH * 0.3, inW, inH * 0.4, '#16233D', '#16233D');
+    else setWords(['KERVO', 'OPENING SATURDAY'], inX, inY, inW, inH, '#FFFFFF', '#E8F338');
+    ctx.restore();
+
+    // Fold band + fold line
+    ctx.save();
+    ctx.fillStyle = 'rgba(22,35,61,0.10)';
+    ctx.fillRect(bx, by, bw, foldPx);
+    ctx.fillRect(bx, by + bh - foldPx, bw, foldPx);
+    ctx.fillRect(bx, by + foldPx, foldPx, bh - foldPx * 2);
+    ctx.fillRect(bx + bw - foldPx, by + foldPx, foldPx, bh - foldPx * 2);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.strokeRect(bx + foldPx, by + foldPx, bw - foldPx * 2, bh - foldPx * 2);
+    ctx.strokeStyle = '#16233D';
+    ctx.setLineDash([10, 7]);
+    ctx.strokeRect(bx + foldPx, by + foldPx, bw - foldPx * 2, bh - foldPx * 2);
+    ctx.restore();
+
+    // Finishing indicators
+    ctx.save();
+    if (state.finishingKey === 'eyelets') {
+      // Eyelets placed from the real size (see eyeletPlan): corners + equal gaps <= 50 cm
+      const plan = eyeletPlan();
+      const inset = foldPx / 2;   // middle of the fold, as drawn
+      const ex0 = bx + inset, ex1 = bx + bw - inset, ey0 = by + inset, ey1 = by + bh - inset;
+      const drawEye = (x, y) => {
+        ctx.fillStyle = '#8A6A2D'; ctx.strokeStyle = '#5A4520'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(x, y, Math.max(5, 2 * u), 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#16233D';
+        ctx.beginPath(); ctx.arc(x, y, Math.max(2.6, u), 0, 2 * Math.PI); ctx.fill();
+      };
+      for (let i = 0; i <= plan.top.gaps; i++) { const x = ex0 + (ex1 - ex0) * i / plan.top.gaps; drawEye(x, ey0); drawEye(x, ey1); }
+      for (let i = 1; i < plan.side.gaps; i++) { const y = ey0 + (ey1 - ey0) * i / plan.side.gaps; drawEye(ex0, y); drawEye(ex1, y); }
+    }
+    ctx.restore();
+
+    // Border outline
+    ctx.save();
+    ctx.strokeStyle = 'rgba(22,35,61,0.35)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+    ctx.restore();
+
+    // Dimensions (in whole centimetres)
+    const wLabel = Math.round(state.widthM * 100) + ' cm';
+    const hLabel = Math.round(state.heightM * 100) + ' cm';
+    dimLine(ctx, bx + 4, by + bh + 24 * u, bx + bw - 4, by + bh + 24 * u, wLabel);
+    dimLine(ctx, bx + bw + 28 * u, by + 4, bx + bw + 28 * u, by + bh - 4, hLabel);
+
+    // Top-right badge: finishing
+    ctx.save();
+    const fin = CONFIG.finishings.find(f => f.key === state.finishingKey);
+    const badge = fin ? fin.head : '';
+    ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif';
+    const mm = ctx.measureText(badge);
+    const tbx = Math.max(7 * u, bx + bw - mm.width - 7 * u);
+    const tby = Math.max(4, by - 26 * u);
+    ctx.fillStyle = '#E8F338';
+    ctx.fillRect(tbx - 7 * u, tby, mm.width + 14 * u, 21 * u);
+    ctx.fillStyle = '#16233D';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badge, tbx, tby + 11 * u);
+    ctx.restore();
+  }
+
+  // ---------- File handling (optional mockup) ----------
+  function named(tag, name) { fileName.className = 'se-filename'; fileName.textContent = name; fileName.insertAdjacentHTML('afterbegin', '<span class="tag">' + tag + '</span>'); }
+  async function processFile(file, was) {   /* was = the banner it was sold on, when it comes back from the cart */
+    if (!file) return;
+    const still = state.file ? ' We still have ' + state.imageName + '.' : '';
+    if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(file.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(file.type) || !file.size) {
+      showFlash('Not added: ' + (file.size ? 'we can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'that file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showFlash('Not added: that file is over 20 MB. Save a smaller copy and upload that.' + still, 'error');
+      return;
+    }
+    state.file = file;
+    state.imageName = file.name;
+    try {
+      state.edge = ''; if (!was) state.fill = false;
+      showWork('Reading your file', file.name, 30);
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (isPdf) {
+        state.image = null;
+        named('PDF, no preview', file.name);
+      } else {
+        const dataUrl = await readAsDataURL(file);
+        const img = await loadImage(dataUrl);
+        state.vector = /svg/.test(file.type) || /\.svg$/i.test(file.name);
+        state.image = state.vector ? drawnBig(img) : img;
+        state.solid = !hasTransparency(state.image);
+        state.pale = !state.solid && pale(state.image);
+        if (!state.solid && !sameShape()) state.image = VEFiles.snug(state.image, .06);   /* a see-through design of the banner's own shape keeps its space */
+        state.edge = state.solid ? edgeColour(state.image) : '';
+        state.bg = was ? was.bg : state.edge ? MATCHED : state.pale ? 'Navy' : 'White';
+        named('Added', file.name);
+      }
+      hideWork();
+      refreshPricing();
+      draw();
+    } catch (e) {
+      console.error(e);
+      /* no preview for this one, but the file itself still goes with the order */
+      state.image = null;
+      named('No preview', file.name);
+      showFlash('File added: we can’t show it here, but it comes to us with your order.', 'success');
+      hideWork();
+      refreshPricing();
+      draw();
+    }
+  }
+
+  fileInput.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) processFile(f);
+  });
+
+  // ---------- Size (cm in the UI, metres in state) ----------
+  /* Production rule: each side 50-300 cm AND at least one side <= 132 cm
+     (the print width). Either side may be the long one. A size outside the
+     rule is never accepted: it is pulled back and the customer is told why,
+     with a link to a quote for anything bigger. */
+  const quoteLink = '<a href="' + CONFIG.quoteUrl + '">Get a free mockup and price</a>';
+  let limitShownAt = 0;
+  function showLimit(kind) {
+    const S = CONFIG.maxShortCm, L = CONFIG.maxLongCm;
+    const msg = {
+      small:  'the smallest banner is ' + CONFIG.minCm + ' cm a side. Sizes are in centimetres: for 3 metres, type 300.',
+      long:   L + ' cm is the longest banner you can order online. Need it longer? ' + quoteLink + ' and we’ll quote it.',
+      shortH: 'one side has to be ' + S + ' cm or less, the widest we print, so the height is now ' + S + ' cm. Need both sides bigger? ' + quoteLink + '.',
+      shortW: 'one side has to be ' + S + ' cm or less, the widest we print, so the width is now ' + S + ' cm. Need both sides bigger? ' + quoteLink + '.'
+    }[kind];
+    limitNote.innerHTML = '<b>Check this:</b> ' + msg;
+    limitNote.hidden = false;
+    limitShownAt = Date.now();
+  }
+  function clearLimit() {
+    /* keep the notice readable while a slider is still being dragged */
+    if (Date.now() - limitShownAt > 2500) limitNote.hidden = true;
+  }
+  function applySize(wCm, hCm, opts) {
+    opts = opts || {};
+    const min = CONFIG.minCm, long = CONFIG.maxLongCm, short = CONFIG.maxShortCm;
+    let w = Math.round(wCm != null ? wCm : state.widthM  * 100);
+    let h = Math.round(hCm != null ? hCm : state.heightM * 100);
+    let hit = '';
+    if (w > long || h > long) hit = 'long';
+    w = Math.max(min, Math.min(long, w));
+    h = Math.max(min, Math.min(long, h));
+    if (w > short && h > short) {
+      /* the shorter side gives way: 200 x 135 becomes 200 x 132, not 132 x 135. A square keeps the side being edited */
+      const editingH = opts.from === 'hInput' || opts.from === 'hSlider', tall = h > w || (h === w && editingH);
+      if (tall) w = short; else h = short;
+      if (!hit) hit = tall ? 'shortW' : 'shortH';
+    }
+    state.widthM  = w / 100;
+    state.heightM = h / 100;
+    /* the field being typed in is only rewritten when it had to be changed */
+    if (opts.from !== 'wInput' || Number(widthInput.value)  !== w) widthInput.value  = w;
+    if (opts.from !== 'hInput' || Number(heightInput.value) !== h) heightInput.value = h;
+    widthSlider.value  = w;
+    heightSlider.value = h;
+    widthSlider.style.setProperty('--filled',  ((w - min) / (long - min)) * 100 + '%');
+    heightSlider.style.setProperty('--filled', ((h - min) / (long - min)) * 100 + '%');
+    if (hit) showLimit(hit); else clearLimit();
+    syncPresets();
+  }
+  function syncPresets() {
+    const w = Math.round(state.widthM * 100), h = Math.round(state.heightM * 100);
+    presetWrap.querySelectorAll('.se-preset').forEach(b => {
+      b.classList.toggle('is-active', Number(b.dataset.w) === w && Number(b.dataset.h) === h);
+    });
+  }
+  /* While typing, a value below the minimum is left alone ("2" on the way to
+     "250"); it is only enforced when the field is left. Too-big is stopped at once. */
+  function bindSizeInput(el, isWidth) {
+    const from = isWidth ? 'wInput' : 'hInput';
+    const push = (v) => {
+      if (isWidth) applySize(v, null, { from }); else applySize(null, v, { from });
+      refreshPricing(); draw();
+    };
+    el.addEventListener('input', () => {
+      const v = parseFloat(el.value);
+      if (isNaN(v) || v < CONFIG.minCm) return;
+      push(v);
+    });
+    el.addEventListener('change', () => {
+      let v = parseFloat(el.value);
+      if (isNaN(v)) v = isWidth ? CONFIG.defaultWidthCm : CONFIG.defaultHeightCm;
+      el.value = '';            // force applySize to rewrite the field
+      push(v);
+      if (v < CONFIG.minCm) showLimit('small');
+    });
+  }
+  bindSizeInput(widthInput, true);
+  bindSizeInput(heightInput, false);
+  widthSlider.addEventListener('input', () => {
+    applySize(Number(widthSlider.value), null, { from: 'wSlider' });
+    refreshPricing(); draw();
+  });
+  heightSlider.addEventListener('input', () => {
+    applySize(null, Number(heightSlider.value), { from: 'hSlider' });
+    refreshPricing(); draw();
+  });
+  presetWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    applySize(Number(b.dataset.w), Number(b.dataset.h));
+    refreshPricing(); draw();
+  });
+  /* ?preset=pitchside opens on a named size (pitch-side sponsor boards are linked this way); run after the whole script has set up */
+  const startPreset = new URLSearchParams(location.search).get('preset');
+  if (startPreset) setTimeout(() => { const b = presetWrap.querySelector('.se-preset[data-name="' + startPreset.replace(/[^a-z-]/g, '') + '"]'); if (b) b.click(); }, 0);
+
+  // ---------- Finishing / Fitting ----------
+  function bindCardSelect(wrap, setter) {
+    wrap.addEventListener('click', (e) => {
+      const b = e.target.closest('.se-fcard'); if (!b) return;
+      wrap.querySelectorAll('.se-fcard').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      setter(b.dataset.key);
+      refreshPricing(); draw();
+    });
+  }
+  bindCardSelect(finWrap,  k => state.finishingKey = k);
+  bindCardSelect(fitWrap,  k => { state.fittingKey = k; fitPcWrap.hidden = k !== 'quote'; });
+
+  // ---------- Quantity ----------
+  function clampInt(el, min, max, fallback) {
+    let v = parseInt(el.value, 10);
+    if (isNaN(v)) v = fallback;
+    v = Math.max(min, Math.min(max, v));
+    el.value = v;
+    return v;
+  }
+  /* typing: an empty box is on its way to a number, so it is left alone and only tidied on leaving it */
+  qInput.addEventListener('input', () => {
+    const v = parseInt(qInput.value, 10);
+    if (v >= 1) { state.qty = Math.min(v, 9999); refreshPricing(); }
+  });
+  qInput.addEventListener('change', () => { state.qty = clampInt(qInput, 1, 9999, state.qty); refreshPricing(); });
+  document.querySelectorAll('.se-qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const step = parseInt(btn.dataset.step, 10);
+      qInput.value = Math.max(1, (parseInt(qInput.value, 10) || 1) + step);
+      qInput.dispatchEvent(new Event('input'));
+    });
+  });
+
+  // ---------- Cart ----------
+  cartBtn.addEventListener('click', async () => {
+    /* Last line of defence: never let an out-of-rule size reach the cart,
+       whatever happened to the inputs (devtools, autofill, a stale field). */
+    applySize(Math.round(state.widthM * 100), Math.round(state.heightM * 100));
+    const wCm = Math.round(state.widthM * 100), hCm = Math.round(state.heightM * 100);
+    if (Math.min(wCm, hCm) > CONFIG.maxShortCm || Math.max(wCm, hCm) > CONFIG.maxLongCm ||
+        Math.min(wCm, hCm) < CONFIG.minCm) {
+      showFlash('Fix this first: that size can’t be ordered online. Pick a smaller one, or ask us for a quote.', 'error');
+      return;
+    }
+    const wantsFitting = state.fittingKey === 'quote', postcode = fitPc.value.trim();
+    if (wantsFitting && !postcode) {
+      showFlash('Still to do: add the postcode for the fitting quote.', 'error');
+      fitPc.focus();
+      return;
+    }
+    const q = quote();
+    const notes = notesIn.value.trim(), text = typed();
+    /* an empty banner is asked about once; a second tap sends it, artwork to follow */
+    if (!state.file && !text.length && !notes && !state.askedEmpty) {
+      state.askedEmpty = true;
+      wordsIn.scrollIntoView({ block: 'center' });
+      wordsIn.focus({ preventScroll: true });
+      showFlash('Still to do: type your words in step 1, or upload artwork. Emailing it later? Tap ' + cartBtn.firstElementChild.textContent + ' again.', 'error');
+      return;
+    }
+    const fin = CONFIG.finishings.find(f => f.key === state.finishingKey);
+    const props = {
+      'Product': 'Banner',
+      'Width (cm)':       wCm,
+      'Height (cm)':      hCm,
+      'Area (m²)':        (state.widthM * state.heightM).toFixed(2),
+      'Finishing':       fin ? fin.cartName : state.finishingKey,
+      'Fold':            CONFIG.foldCm + ' cm on every edge, on top of the finished size',
+      'Eyelets':         state.finishingKey === 'eyelets' ? eyeletSummary() : 'None',
+      'Quantity (units)': q.qty,
+      'Price each':       CONFIG.currency + q.each.toFixed(2),
+      'Price':            CONFIG.currency + q.total.toFixed(2),
+      'Artwork filename': state.imageName || (text.length ? '' : 'TO FOLLOW BY EMAIL'),
+      'Picture':          !state.image || !state.solid || sameShape() ? '' : state.fill ? 'Fills the banner, the edges are trimmed' : 'Shown whole, plain space round it',
+      'Words on the banner': text.join(' / '),
+      'Banner colour':   spaceRound() || (!state.file && text.length) ? state.bg + (state.bg === MATCHED ? ', ' + state.edge : '') : '',
+      'Letter colour':   !state.file && text.length ? state.ink : '',
+      'Font':            !state.file && text.length ? 'Barlow Condensed Black Italic' + (text.length > 1 ? ', smaller lines Bold' : '') : '',
+      'Fitting':          wantsFitting ? 'Quote requested, ' + postcode : '',
+      'Notes':            notes,
+      '_preview_at':      new Date().toISOString()
+    };
+    const files = state.file ? [{ label: 'Artwork', file: state.file, name: state.imageName }] : [];
+    if (!q.variant) {
+      showFlash('That one needs pricing by hand. We’re taking you to the quote form with your file.', 'success');
+      VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom banner'].concat(VEFiles.lines(props)), files: files });
+      return;
+    }
+    cartBtn.classList.add('is-busy');
+    cartBtn.disabled = true;
+    props._design = VEFiles.hold('banner', Object.assign(Object.fromEntries(KEEP.concat(MORE).map(k => [k, state[k]])), { words: wordsIn.value, notes, postcode }), state.file, () => { draw(true); const p = VEPics.shrink(canvas, canvas.width, canvas.height); draw(); return p; });
+
+    try {
+      draw(true); const shot = VEFiles.shot(canvas); draw();
+      const body = VEFiles.form(q.variant, props, files.concat(shot));
+      body.set('quantity', q.qty);   // VEFiles.form writes 1: this line is qty x the price each
+      const r = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: body
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.description || 'Cart error');
+      }
+      VEFiles.added({ what: q.qty + (q.qty === 1 ? ' banner, ' : ' banners, ') + wCm + ' × ' + hCm + ' cm, ' + fmt(q.total), more: 'Add another banner', again: nextDesign });
+    } catch (e) {
+      showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
+    }
+    cartBtn.classList.remove('is-busy');
+    cartBtn.disabled = false;
+  });
+  /* another banner: same size, finishing and quantity, new artwork and words */
+  function nextDesign() {
+    state.file = state.image = state.imageName = null;
+    state.askedEmpty = state.fill = false;
+    fileInput.value = notesIn.value = wordsIn.value = '';
+    fileName.className = 'se-filename is-empty';
+    fileName.textContent = 'Size, finishing and quantity kept. Add the next design.';
+    draw();
+    $('.se-upload-btn').scrollIntoView({ block: 'center' });
+  }
+
+  // ---------- Init ----------
+  applySize(state.widthM * 100, state.heightM * 100);
+  cartBtn.disabled = false;  // Banner orders allowed without artwork upload
+  refreshPricing();
+  draw();
+  if (document.fonts && document.fonts.load) Promise.all(['italic 900 40px "Barlow Condensed"', '700 40px "Barlow Condensed"'].map(f => document.fonts.load(f))).then(() => draw(), () => {});
+  /* after Back the browser still holds the file: put it back on the page */
+  window.addEventListener('pageshow', () => { if (!state.file && fileInput.files[0]) processFile(fileInput.files[0]); });
+  VEFiles.reopen(f => { if (!state.file) processFile(f, last); });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => draw(), 120);
+  });
+})();
+</script>
+
+{%- comment -%} Server-rendered copy, FAQ and schema for search engines {%- endcomment -%}
+{%- assign key = 'banner' -%}{%- include 've-seo-block' -%}
