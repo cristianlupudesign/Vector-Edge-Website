@@ -191,7 +191,8 @@ p, li, dd { text-wrap: pretty; }
 /* The order proof page: the proof app's two buttons in the shop's own style. Only how they look: when they show is up to the app */
 :where(#pf_action_buttons_row) { display: flex; flex-wrap: wrap; }
 #pf_action_buttons_row { margin-left: 0; padding-left: 0; }
-#pf_content_div .btn {
+#pf_content_div .btn,
+.blocker > .jmodal .btn {
   margin: 0 1.2rem 1.2rem 0;
   min-height: 4.8rem;
   padding: .8rem 2.6rem;
@@ -205,10 +206,14 @@ p, li, dd { text-wrap: pretty; }
   cursor: pointer;
 }
 #pf_content_div .btn span { font: inherit; color: inherit; }
-#pf_content_div .pf-button-reject { border-color: currentColor; background: transparent; color: rgb(var(--color-secondary-button-text)); }
-/* its message box opens over the page: it kept a white ground but took the page's white words, so nobody could read it */
+.blocker > .jmodal .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+#pf_content_div .pf-cards { padding: 0; }
+#pf_content_div .pf-button-reject,
+.blocker > .jmodal .pf-btn-modal-cancel { border-color: currentColor; background: transparent; color: rgb(var(--color-secondary-button-text)); }
+/* its message boxes and its white cards kept a white ground but took the page's white words, so nobody could read them */
 .blocker { background-color: rgb(11 19 34 / .8); }
-.blocker > .modal {
+.blocker > .jmodal,
+#pf_content_div :is(.pf-card-item, .pf-tabs) {
   --color-foreground: 22, 35, 61;
   --color-background: 245, 247, 250;
   --color-button: 37, 99, 235;
@@ -217,10 +222,32 @@ p, li, dd { text-wrap: pretty; }
   border-radius: 0;
   background: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
-  box-shadow: 0 1.2rem 4rem rgb(11 19 34 / .5);
 }
-.blocker > .modal :is(h1, h2, h3, h4, p, label) { color: inherit; }
-.blocker > .modal :is(h1, h2, h3) { font-size: 2.4rem; line-height: 1.2; }
+.blocker > .jmodal {
+  padding: 2.8rem 2.4rem;
+  box-shadow: 0 1.2rem 4rem rgb(11 19 34 / .5);
+  font: 400 1.65rem/1.5 var(--font-body-family);
+  text-align: left;
+}
+.blocker > .jmodal :is(h1, h2, h3, p, label, a:not(.btn)),
+#pf_content_div :is(.pf-card-item, .pf-tabs) :is(h1, h2, h3, h4, p, label, .pf-card-title, .pf-card-text) { color: inherit; }
+.blocker > .jmodal :is(h1, h2, h3) { margin: 0 0 1.2rem; padding: 0; font: italic 900 2.4rem/1.2 var(--font-heading-family); text-align: left; }
+.blocker > .jmodal p { margin: 0 0 1.6rem; }
+.blocker > .jmodal > :last-child { margin-bottom: 0; }
+.blocker > .jmodal .btn { margin-bottom: 0; }
+.blocker > .jmodal .btn ~ .btn { margin: 1.2rem 0 0; }
+.blocker > .jmodal textarea,
+#pf_content_div textarea {
+  width: 100%;
+  min-height: 10rem;
+  margin: 0 0 1.6rem;
+  padding: 1.2rem;
+  border: 1px solid rgb(22 35 61 / .55);
+  border-radius: 0;
+  background: #fff;
+  color: rgb(22 35 61);
+  font: 400 1.6rem/1.5 var(--font-body-family);
+}
 
 /* Links: underline offset on hover, utilitarian */
 a:hover {
@@ -605,7 +632,8 @@ a:hover {
 .ve-pagecopy [style^="color:#e3fc02" i] { color: var(--ve-yellow) !important; }
 .ve-pagecopy [style*="color:#ccc" i],
 .ve-pagecopy [style*="color:#bbb" i] { color: rgba(245, 247, 250, .85) !important; }
-.ve-pagecopy a[style*="display:inline-block"][style*="background"] { border-radius: var(--ve-radius-pill); }
+.ve-pagecopy a[style*="display:inline-block"][style*="background"] { border-radius: var(--ve-radius-pill); text-transform: none !important; white-space: nowrap; }
+.ve-pagecopy div[style*="background:#E8F338" i] { clip-path: var(--ve-cut-shape); }
 .ve-pagecopy [style*="background:#E8F338" i] :is(h2, h3) { color: inherit; }   /* a heading in a yellow box: dark, like the text beside it */
 .rte [style*="background:#E8F338" i] :is(h2, h3), .rte [style*="background:#e3fc02" i] :is(h2, h3) { color: var(--ve-ink); }
 .ve-pagecopy a[style*="display:block"] { transition: border-color 150ms ease; }
