@@ -48,8 +48,8 @@
   var pale = function (f) { return !!f && f.flat > .6 && f.tone > 190; };
   var logoAt = function (f, x, y, w, h, tile) {
     if (!f) return '';
-    var p = tile ? Math.min(w, h) * .08 : 0, r = { x: x + p, y: y + p, w: w - p * 2, h: h - p * 2 };
-    return (tile ? '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + Math.min(w, h) * .07 + '" fill="' + WHITE + '"/>' : '') +
+    var p = tile ? Math.min(w, h) * .08 : 0, a = f.w && f.h && tile ? f.w / f.h : (w - p * 2) / (h - p * 2), lh = Math.min(h - p * 2, (w - p * 2) / a), r = { x: x + (w - lh * a) / 2, y: y + (h - lh) / 2, w: lh * a, h: lh };   /* the tile has the same room all round the logo */
+    return (tile ? '<rect x="' + (r.x - p) + '" y="' + (r.y - p) + '" width="' + (r.w + p * 2) + '" height="' + (r.h + p * 2) + '" rx="' + Math.min(w, h) * .07 + '" fill="' + WHITE + '"/>' : '') +
       (f.url ? D.image(f, r).replace('slice', 'meet') : '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="#8A94A3" stroke-width="2" stroke-dasharray="8 6"/>' + D.text(x + w / 2, y + h / 2 + 8, 'LOGO', Math.min(w / 3, h / 2.5, 60), '#6B7480', 'Barlow'));
   };
   /* the logo beside the words, or above them when it is wide or the sign is upright: draws it and gives back the room that is left */
@@ -59,10 +59,43 @@
     if (up) return { svg: logoAt(f, x + (w - lw) / 2, y, lw, lh, tile), x: x, y: y + lh + gap, w: w, h: h - lh - gap };
     return { svg: logoAt(f, x, y + (h - lh) / 2, lw, lh, tile), x: x + lw + gap, y: y, w: w - lw - gap, h: h };
   }
+  /* the letters of each look: the name, what they do, the phone number, the website */
+  var SIGNFONT = { White: ['Barlow', 'Barlow', 'Archivo Black', 'Barlow'], 'Full colour': ['Oswald', 'Oswald', 'Oswald', 'Oswald'], 'Two colours': ['Archivo Black', 'Barlow', 'Archivo Black', 'Barlow'] };
+  /* "Barlow Condensed Bold (name, website), Archivo Black (phone)": F as above, there = which of them are printed */
+  var fontsOf = function (F, there) {
+    var say = ['name', 'what they do', 'phone', 'website'];
+    return F.filter(function (n, i) { return F.indexOf(n) === i; }).map(function (n) {
+      var f = VED.FONTS[n], on = say.filter(function (t, i) { return F[i] === n && there[i]; });
+      return on.length ? f.css.split(',')[0].replace(/"/g, '') + ({ 500: ' Medium', 600: ' SemiBold', 700: ' Bold' }[f.w] || '') + ' (' + on.join(', ') + ')' : '';
+    }).filter(Boolean).join(', ');
+  };
+  /* The file we print from (VED.printJpg, products 16): the drawing of the preview read shape by shape and painted at true size.
+     drawn = its SVG, u = its units to a cm, f = the logo */
+  function printOf(drawn, u, f, w, h, dpi, name) {
+    var g = document.createElement('div'), need = {}, all, font = function (n, px) { return n.getAttribute('font-weight') + ' ' + px + 'px ' + n.getAttribute('font-family'); };
+    g.innerHTML = '<svg>' + drawn + '</svg>'; all = [].slice.call(g.firstChild.childNodes);
+    all.forEach(function (n) { if (n.nodeName === 'text') need[font(n, 40)] = (need[font(n, 40)] || '') + n.textContent; });
+    return VED.printJpg(need, function (c, k) {
+      k /= u;
+      all.forEach(function (n) {
+        var a = function (t) { return +n.getAttribute(t) || 0; }, is = n.nodeName, x = a('x'), y = a('y'), W = a('width'), H = a('height'), r = a('rx'), p, z, iw, ih;
+        if (is === 'text') { c.font = font(n, a('font-size') * k); c.textAlign = { start: 'left', middle: 'center', end: 'right' }[n.getAttribute('text-anchor')]; c.fillStyle = n.getAttribute('fill'); return c.fillText(n.textContent, x * k, y * k); }
+        if (is === 'image') { iw = f.img.naturalWidth || f.w; ih = f.img.naturalHeight || f.h; z = Math.min(W / iw, H / ih) * k; return c.drawImage(f.img, (x + W / 2) * k - iw * z / 2, (y + H / 2) * k - ih * z / 2, iw * z, ih * z); }
+        p = is === 'path' ? new Path2D(n.getAttribute('d')) : new Path2D();
+        if (is === 'circle') p.arc(a('cx'), a('cy'), a('r'), 0, 7);
+        if (is === 'rect' && !r) p.rect(x, y, W, H);
+        if (is === 'rect' && r) { p.moveTo(x + r, y); p.arcTo(x + W, y, x + W, y + H, r); p.arcTo(x + W, y + H, x, y + H, r); p.arcTo(x, y + H, x, y, r); p.arcTo(x, y, x + W, y, r); p.closePath(); }
+        c.save(); c.scale(k, k);
+        if (n.getAttribute('fill') !== 'none') { c.fillStyle = n.getAttribute('fill'); c.fill(p); }
+        if (n.getAttribute('stroke')) { c.strokeStyle = n.getAttribute('stroke'); c.lineWidth = a('stroke-width'); c.stroke(p); }
+        c.restore();
+      });
+    }, w, h, dpi, name + '-plus-3mm-all-round.jpg').then(function (file) { return [{ label: 'Print file', file: file }]; });
+  }
   /* s: name, line, phone, web, inlogo (the logo has the name in it), look, main, acc. w x h in units. A long, low sign has its two halves side by side */
   function face(s, api, w, h) {
     var main = api.colour(s.main, 'print').hex, acc = api.colour(s.acc, 'print').hex, f = api.file('logo'), long = w / h > 2.3, few = w / h < 1.15 ? 3 : 2, m = Math.min(w, h) * .08, tile = !pale(f), o, y, b;
-    var F = { White: ['Barlow', 'Barlow', 'Archivo Black', 'Barlow'], 'Full colour': ['Oswald', 'Oswald', 'Oswald', 'Oswald'], 'Two colours': ['Archivo Black', 'Barlow', 'Archivo Black', 'Barlow'] }[s.look];
+    var F = SIGNFONT[s.look];
     var foot = s.phone || s.web, two = s.phone && s.web, rect = function (x, y, a, c, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + a + '" height="' + c + '" fill="' + fill + '"/>'; };
     /* the name and what they do (or the logo in place of the name) / the phone number and website, in the colours given */
     var top = function (x, y, a, c, c1, c2, tile) {
@@ -204,8 +237,13 @@
     },
     meta: function (s) { return (pair(s) ? s.qty > 1 ? s.qty + ' pairs' : 'A pair' : s.qty > 1 ? s.qty + ' signs' : 'One sign') + ' · ' + s.sz_w + ' × ' + s.sz_h + ' cm · rounded corners'; },
     props: function (s, api) {
-      var w = said(s), t = typed(s), n = this.qty(s);
-      return { 'Signs to make': n + (pair(s) ? ' (' + (s.qty > 1 ? s.qty + ' pairs' : '1 pair') + ', left and right the same)' : ''), 'Size of each': s.sz_w + ' x ' + s.sz_h + ' cm', Corners: 'Rounded', Design: s.what, 'Business name': t ? w.name + (w.inlogo && api.file('logo') ? ' (in the logo, not printed again)' : '') : '', 'What they do': t ? w.line : '', Phone: t ? w.phone : '', Website: t ? w.web : '', Look: t ? s.look : '', 'Main colour': t ? api.colour(s.main, 'print').name : '', 'Second colour': t ? api.colour(s.acc, 'print').name : '', Made: 'Printed, laminated, on 0.85 mm magnetic sheet' };
+      var w = said(s), t = typed(s), n = this.qty(s), f = api.file('logo');
+      return { 'Signs to make': n + (pair(s) ? ' (' + (s.qty > 1 ? s.qty + ' pairs' : '1 pair') + ', left and right the same)' : ''), 'Size of each': s.sz_w + ' x ' + s.sz_h + ' cm', Corners: 'Rounded', Design: s.what, 'Business name': t ? w.name + (w.inlogo && api.file('logo') ? ' (in the logo, not printed again)' : '') : '', 'What they do': t ? w.line : '', Phone: t ? w.phone : '', Website: t ? w.web : '', Look: t ? s.look : '', Font: t ? fontsOf(SIGNFONT[s.look], [!(w.inlogo && f), w.line, w.phone, w.web]) : '', 'Main colour': t ? api.colour(s.main, 'print').name : '', 'Second colour': t ? api.colour(s.acc, 'print').name : '', Made: 'Printed, laminated, on 0.85 mm magnetic sheet', 'Print size (mm)': t && !(f && !f.img) ? VED.printSize(this.dims(s)) : '' };
+    },
+    /* our own layout at true size, one file for a pair: 200 dots to the inch, fewer on a big sign or a phone can't hold it. Not with a PDF logo: we can't draw that in */
+    printFiles: function (s, api) {
+      var f = api.file('logo'), w = s.sz_w, h = s.sz_h; if (!typed(s) || (f && !f.img)) return [];
+      return printOf(face(said(s), api, w * 10, h * 10), 10, f, w, h, Math.min(200, Math.sqrt(16e6 / ((w + .6) * (h + .6))) * 2.54), 'magnetic-sign-' + w + 'x' + h + 'cm');
     },
     face: face,
     photoLabel: 'On a door', flatLabel: 'Flat, with sizes',
@@ -294,7 +332,7 @@
       { t: 'size', id: 'lg', label: 'Logo size', pairMax: VED.LIMITS.cut, pairVerb: 'cut', ratio: function (s, api) { var f = api.file('logo'); return f && f.w && f.h ? f.w / f.h : 0; }, when: logoMode, fields: [{ k: 'w', l: 'Width', v: 40, min: 5, max: LONGEST }, { k: 'h', l: 'Height', v: 30, min: 5, max: LONGEST }], help: 'Up to ' + VED.LIMITS.cut + ' cm on its shorter side. Change one and the other follows your logo’s proportions.' }
     ].concat(
       cutLine(1, ['Line 1: your name', 'Line 1: the boat’s name'], ['Kervo Plumbing', 'Kervo'], 15), cutLine(2, ['Line 2: phone number', 'Line 2: home port'], ['07123 456 789', 'Ruislip'], 10), cutLine(3, ['Line 3: website', 'Line 3'], ['www.kervo.co.uk', 'www.kervo.co.uk'], 8), [
-        { t: 'font', id: 'font', label: 'Font', v: 'Barlow' },
+        { t: 'font', id: 'font', label: 'Font', v: 'Barlow', help: 'Wide letters use more vinyl, so they cost more.' },
         { t: 'chips', id: 'film', label: 'Vinyl', v: PLAIN, opts: [PLAIN, SHINE], help: function (s) { return s.film === SHINE ? 'It shines back in headlights. For upright panels, not a bonnet or roof.' + (s.ink === 'Red' && !onWall(s) ? ' Red may not reflect to the front, so never put it on the front.' : '') : 'Gloss, one colour. Reflective is for the sides: it shines back in headlights, and comes in white, yellow, orange, red, green and blue.'; } },
         { t: 'colour', id: 'ink', label: 'Vinyl colour', v: 'Traffic Blue', only: function (s) { return s.film === SHINE ? SHINES : null; } },
         { t: 'cards', id: 'sets', label: 'How many sets', v: BOTH, when: function (s) { return !onWall(s); }, opts: function (s) { return [[ONE, 'One set'], [BOTH, 'Two sets, the same'], [ALL, plainBack(Object.assign({}, s, { sets: ALL })) ? 'Three sets, the back one in ordinary vinyl' : 'Three sets, the same']]; } },
@@ -364,6 +402,7 @@
   var TRADE = 'Trade', FOOD = 'Takeaway', SALON = 'Salon', BLUSH = '#F6D9D2';
   /* what each look opens with: its two colours and the line of the example */
   var KINDS = { Trade: { main: 'Traffic Blue', acc: 'Safety Yellow', line: 'Plumbing & Heating' }, Takeaway: { main: 'Signal Red', acc: 'Safety Yellow', line: 'Burgers & Shakes' }, Salon: { main: 'Navy', acc: BLUSH, line: 'Hair & Beauty' } };
+  var MAGFONT = { Trade: ['Barlow', 'Barlow', 'Archivo Black'], Takeaway: ['Anton', 'Barlow', 'Archivo Black'], Salon: ['Playfair', 'Montserrat', 'Montserrat'] };   /* the name, the line, the phone number */
   var onMag = function (s) { return said(s, { name: EG.name, line: KINDS[s.look].line, phone: EG.phone }); };
   /* rows of words between two heights of a circle d across, each as wide as the circle is there (r = how much of it may be used). Rows as in block() */
   function inRound(rows, d, y0, y1, air, r) {
@@ -383,10 +422,10 @@
     });
     return o;
   }
-  /* the logo needs a white tile on a dark colour, unless it was made for one */
-  var bare = function (s, api) { var f = api.file('logo'), light = D.lum(api.colour(s.acc, 'print').hex) > 150; return s.look === TRADE || (s.look === SALON && light !== pale(f)) || (s.look === FOOD && pale(f)); };
+  /* the logo needs a white tile on a dark colour, unless it was made for one. One saved on white gets it on every colour */
+  var bare = function (s, api) { var f = api.file('logo'), light = D.lum(api.colour(s.acc, 'print').hex) > 150; return s.look === TRADE || (s.look === SALON && light !== pale(f) && !VED.onWhite(f)) || (s.look === FOOD && pale(f)); };
   function magnet(s, api, w, h) {
-    var main = api.colour(s.main, 'print').hex, acc = api.colour(s.acc, 'print').hex, f = api.file('logo'), round = s.shape === ROUND, m = h * .09, fine = s.look === SALON, side = fine ? h * .17 : m * 1.2, tile = !bare(s, api), o, y, i, n;
+    var main = api.colour(s.main, 'print').hex, acc = api.colour(s.acc, 'print').hex, f = api.file('logo'), round = s.shape === ROUND, m = h * .09, fine = s.look === SALON, side = fine ? h * .17 : m * 1.2, tile = !bare(s, api), F = MAGFONT[s.look], o, y, i, n;
     var rect = function (x, y, a, c, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + a + '" height="' + c + '" fill="' + fill + '"/>'; };
     /* the logo and the words between two heights. A logo with the name in it takes the place of the name */
     var fill = function (rows, y0, y1, air) {
@@ -407,16 +446,16 @@
     if (s.look === FOOD) {   /* an awning over the name */
       n = 9; y = h * (round ? .17 : .16); o = rect(0, 0, w, h, main);
       for (i = 0; i < n; i++) o += '<path d="M' + (i * w / n).toFixed(1) + ' 0H' + ((i + 1) * w / n).toFixed(1) + 'V' + y + 'a' + w / n / 2 + ' ' + w / n / 2 + ' 0 0 1 -' + w / n + ' 0Z" fill="' + (i % 2 ? WHITE : acc) + '"/>';
-      return o + fill([[s.name, 'Anton', .5, on(main), 2], [s.line, 'Barlow', .19, on(main), 2], [s.phone, 'Archivo Black', f ? .36 : .25, showOn(acc, main), 1]], y + w / n / 2 + h * .05, h * (round ? .88 : .91), .1);
+      return o + fill([[s.name, F[0], .5, on(main), 2], [s.line, F[1], .19, on(main), 2], [s.phone, F[2], f ? .36 : .25, showOn(acc, main), 1]], y + w / n / 2 + h * .05, h * (round ? .88 : .91), .1);
     }
     if (fine) {   /* a fine double frame */
       o = rect(0, 0, w, h, acc); n = showOn(main, acc);
       [[.045, .011], [.068, .005]].forEach(function (r) { var d = h * r[0]; o += (round ? '<circle cx="' + w / 2 + '" cy="' + h / 2 + '" r="' + (h / 2 - d) + '"' : '<rect x="' + d + '" y="' + d + '" width="' + (w - d * 2) + '" height="' + (h - d * 2) + '" rx="' + Math.max(8, 50 - d) + '"') + ' fill="none" stroke="' + n + '" stroke-width="' + h * r[1] + '"/>'; });
-      return o + fill([[s.name, 'Playfair', .5, n, 2], [s.line, 'Montserrat', .16, n, 2], [s.phone, 'Montserrat', f ? .3 : .2, n, 1]], h * .17, h * .83, .13);
+      return o + fill([[s.name, F[0], .5, n, 2], [s.line, F[1], .16, n, 2], [s.phone, F[2], f ? .3 : .2, n, 1]], h * .17, h * .83, .13);
     }
     y = s.phone ? h * (round ? .655 : .69) : h * .86; o = rect(0, 0, w, h, WHITE) + rect(0, y - h * .035, w, h, acc) + rect(0, y, w, h, main);   /* white, the number on a bar */
-    return o + fill([[s.name, 'Barlow', .7, showOn(main, WHITE), 2], [s.line, 'Barlow', .24, '#343A42', 2]], round ? h * .14 : m, y - h * .035 - m * .75, .1) +
-      (s.phone ? round ? inRound([[s.phone, 'Archivo Black', 1, on(main), 1]], w, y + h * .04, h * .87, 0) : block([[s.phone, 'Archivo Black', 1, on(main), 1]], m * 1.2, y + (h - y) * .2, w - m * 2.4, (h - y) * .58) : '');
+    return o + fill([[s.name, F[0], .7, showOn(main, WHITE), 2], [s.line, F[1], .24, '#343A42', 2]], round ? h * .14 : m, y - h * .035 - m * .75, .1) +
+      (s.phone ? round ? inRound([[s.phone, F[2], 1, on(main), 1]], w, y + h * .04, h * .87, 0) : block([[s.phone, F[2], 1, on(main), 1]], m * 1.2, y + (h - y) * .2, w - m * 2.4, (h - y) * .58) : '');
   }
   /* one magnet, k px to a cm, its top left corner at x, y */
   function oneMag(s, api, x, y, k, id) {
@@ -441,9 +480,9 @@
     steps: [
       { t: 'chips', id: 'what', ask: 'What goes on it', label: 'Design', v: WORDS, opts: [WORDS, OWN], help: 'Same price. My words: type them and pick a look. My own artwork: upload a finished design.' },
       { t: 'picker', id: 'look', label: 'Look', v: TRADE, opts: MAGLOOKS, when: typed },
-      { t: 'text', id: 'name', label: 'Business name', v: '', demo: EG.name, ph: 'KERVO', max: 40, req: true, reqName: 'your business name', when: typed },
-      { t: 'text', id: 'line', label: 'One line', opt: true, v: '', ph: 'Plumbing & Heating', max: 40, when: typed, help: 'What you do, your website or an offer.' },
-      { t: 'text', id: 'phone', label: 'Phone number', opt: true, v: '', ph: '07123 456 789', max: 24, when: typed },
+      { t: 'text', id: 'name', label: 'Business name', v: '', demo: EG.name, ph: 'KERVO', max: 60, req: true, reqName: 'your business name', when: typed },
+      { t: 'text', id: 'line', label: 'One line', opt: true, v: '', ph: 'Plumbing & Heating', max: 60, when: typed, help: 'What you do, your website or an offer.' },
+      { t: 'text', id: 'phone', label: 'Phone number', opt: true, v: '', ph: '07123 456 789', max: 32, when: typed },
       { t: 'upload', id: 'logo', label: 'Logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 400, when: typed },
       { t: 'chips', id: 'nm', label: 'Your name next to the logo', v: 'Show both', opts: ['Show both', INLOGO], when: function (s, api) { return typed(s) && !!api.file('logo'); } },
       { t: 'colour', id: 'main', label: 'Main colour', palette: 'print', v: KINDS.Trade.main, custom: true, when: typed },
@@ -470,8 +509,13 @@
     },
     meta: function (s) { return s.qty + ' magnets · ' + (s.shape === ROUND ? '8 cm round' : s.shape + ' · rounded corners'); },
     props: function (s, api) {
-      var w = onMag(s), t = typed(s), c = function (k) { return t ? api.colour(s[k], 'print').name : ''; };
-      return { 'Size of each': s.shape === ROUND ? 'Round, 8 cm across' : s.shape.replace('×', 'x') + ', corners rounded 5 mm', Design: s.what, Look: t ? s.look : '', 'Business name': t ? w.name + (w.inlogo && api.file('logo') ? ' (in the logo, not printed again)' : '') : '', 'One line': t ? w.line : '', Phone: t ? w.phone : '', 'Main colour': c('main'), 'Second colour': c('acc'), Made: 'Printed on magnetic sheet, cut to shape, all the same' };
+      var w = onMag(s), t = typed(s), c = function (k) { return t ? api.colour(s[k], 'print').name : ''; }, f = api.file('logo');
+      return { 'Size of each': s.shape === ROUND ? 'Round, 8 cm across' : s.shape.replace('×', 'x') + ', corners rounded 5 mm', Design: s.what, Look: t ? s.look : '', 'Business name': t ? w.name + (w.inlogo && api.file('logo') ? ' (in the logo, not printed again)' : '') : '', 'One line': t ? w.line : '', Phone: t ? w.phone : '', Font: t ? fontsOf(MAGFONT[s.look], [!(w.inlogo && f), w.line, w.phone]) : '', 'Main colour': c('main'), 'Second colour': c('acc'), Made: 'Printed on magnetic sheet, cut to shape, all the same', 'Print size (mm)': t && !(f && !f.img) ? VED.printSize(MAGS[s.shape], s.shape === ROUND && '8 cm round') : '' };
+    },
+    /* our own layout at true size, 600 dots to the inch: the smallest words are about 2 mm. The round one is a square of colour, to be cut round */
+    printFiles: function (s, api) {
+      var f = api.file('logo'), z = MAGS[s.shape]; if (!typed(s) || (f && !f.img)) return [];
+      return printOf(magnet(onMag(s), api, z[0] * 100, z[1] * 100), 100, f, z[0], z[1], 600, 'fridge-magnet-' + (s.shape === ROUND ? '8cm-round' : z.join('x') + 'cm'));
     },
     oneMag: oneMag,
     photoLabel: 'On a fridge', flatLabel: 'Flat, with sizes',
@@ -490,4 +534,5 @@
         D.known(8, r.x - 24, r.y + r.h, r.k, ['coin']) + D.dimH(r.x, r.x + r.w, r.y + r.h + 20, z[0] + ' CM') + D.dimV(r.x + r.w + 18, r.y, r.y + r.h, z[1] + ' CM') + D.note(s.qty + ' OF THESE', 384);
     }
   });
+  ['magnetic-signs', 'vehicle-lettering', 'fridge-magnets'].forEach(VED.filled);
 })(window.VED);

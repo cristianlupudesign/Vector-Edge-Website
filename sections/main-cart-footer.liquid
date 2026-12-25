@@ -1,0 +1,336 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="gradient color-{{ section.settings.color_scheme }}{% if cart == empty %} is-empty{% endif %}"
+  id="main-cart-footer"
+  data-id="{{ section.id }}"
+>
+  <div class="page-width">
+    <div class="cart__footer isolate section-{{ section.id }}-padding">
+      {%- if settings.show_cart_note -%}
+        <details class="ve-cart-note"{% if cart.note != blank %} open{% endif %}>
+          <summary>{{ 'sections.cart.ve_note_open' | t }}</summary>
+          <cart-note>
+            <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
+            <textarea class="text-area field__input" name="note" form="cart" id="Cart-note" rows="3">{{ cart.note }}</textarea>
+          </cart-note>
+        </details>
+      {%- endif -%}
+
+      <div class="cart__blocks">
+        {% for block in section.blocks %}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'subtotal' -%}
+              <div class="js-contents" {{ block.shopify_attributes }}>
+                <div>
+                  {%- if cart.cart_level_discount_applications.size > 0 -%}
+                    <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                      {%- for discount in cart.cart_level_discount_applications -%}
+                        <li class="discounts__discount discounts__discount--position">
+                          {{- 'icon-discount.svg' | inline_asset_content -}}
+                          {{ discount.title | escape }}
+                          (-{{ discount.total_allocated_amount | money }})
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+
+                {%- comment -%}
+                  What the customer really pays, before Check out. The two amounts are this section's settings: keep them the
+                  same as Settings > Shipping and delivery in Shopify, and as POST and POST_FREE in ve-designer-core.js.
+                {%- endcomment -%}
+                {%- liquid
+                  assign ve_post = section.settings.post_pence | default: 599
+                  assign ve_free_from = section.settings.post_free_from | default: 50 | times: 100
+                  assign ve_left = ve_free_from | minus: cart.total_price
+                  if ve_left <= 0
+                    assign ve_post = 0
+                  endif
+                -%}
+                {%- if cart.requires_shipping -%}
+                  <div class="ve-sum">
+                    <p>{{ 'sections.cart.ve_items' | t }}</p>
+                    <p>{{ cart.total_price | money }}</p>
+                  </div>
+                  <div class="ve-sum">
+                    <p>{{ 'sections.cart.ve_delivery' | t }}</p>
+                    <p>{% if ve_post == 0 %}{{ 'sections.cart.ve_free' | t }}{% else %}{{ ve_post | money }}{% endif %}</p>
+                  </div>
+                  <div class="ve-sum ve-sum--total">
+                    <h2 class="totals__total">{{ 'sections.cart.ve_total' | t }}</h2>
+                    <p class="totals__total-value">{{ cart.total_price | plus: ve_post | money }}</p>
+                  </div>
+                  {%- if ve_post > 0 -%}
+                    {%- assign ve_left = ve_left | money -%}
+                    <p class="ve-sum-note">{{ 'sections.cart.ve_spend_more' | t: amount: ve_left }}</p>
+                  {%- endif -%}
+                {%- else -%}
+                  <div class="totals">
+                    <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+                    <p class="totals__total-value">{{ cart.total_price | money }}</p>
+                  </div>
+                {%- endif -%}
+
+                <small class="tax-note caption-large rte">
+                  {%- if cart.duties_included and cart.taxes_included -%}
+                    {%- if shop.shipping_policy.body == blank -%}
+                      {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
+                    {%- else -%}
+                      {{
+                        'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
+                        | t: link: shop.shipping_policy.url
+                      }}
+                    {%- endif -%}
+                  {%- elsif cart.duties_included == false and cart.taxes_included -%}
+                    {%- if shop.shipping_policy.body == blank -%}
+                      {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
+                    {%- else -%}
+                      {{
+                        'sections.cart.taxes_included_shipping_at_checkout_with_policy_html'
+                        | t: link: shop.shipping_policy.url
+                      }}
+                    {%- endif -%}
+                  {%- elsif cart.duties_included and cart.taxes_included == false -%}
+                    {%- if shop.shipping_policy.body == blank -%}
+                      {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+                    {%- else -%}
+                      {{
+                        'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
+                        | t: link: shop.shipping_policy.url
+                      }}
+                    {%- endif -%}
+                  {%- elsif cart.duties_included == false and cart.taxes_included == false -%}
+                    {%- if shop.shipping_policy.body == blank -%}
+                      {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+                    {%- else -%}
+                      {{
+                        'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
+                        | t: link: shop.shipping_policy.url
+                      }}
+                    {%- endif -%}
+                  {%- endif -%}
+                </small>
+                {%- unless cart.requires_shipping -%}{%- assign ve_post = 0 -%}{%- endunless -%}
+                <p class="ve-paynow" aria-hidden="true">{{ 'sections.cart.ve_total' | t }}<b>{{ cart.total_price | plus: ve_post | money }}</b></p>
+              </div>
+            {%- else -%}
+              <div class="cart__ctas" {{ block.shopify_attributes }}>
+                <button
+                  type="submit"
+                  id="checkout"
+                  class="cart__checkout-button button"
+                  name="checkout"
+                  {% if cart == empty %}
+                    disabled
+                  {% endif %}
+                  form="cart"
+                >
+                  {{ 'sections.cart.checkout' | t }}
+                </button>
+              </div>
+
+              {%- if additional_checkout_buttons -%}
+                <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
+                  {{ content_for_additional_checkout_buttons }}
+                </div>
+              {%- endif -%}
+
+              {%- liquid
+                assign ve_phone = section.settings.help_phone | default: '07348 580 359'
+                assign ve_tel = ve_phone | remove: ' '
+              -%}
+              {%- comment -%}
+                What a careful person still wants to know before they pay. Only answers the shop gives elsewhere, and only the ones
+                this cart needs: a proof is promised for a line with their own file on it, a kit from the shop or a fitting, and for
+                clothing, van kits and social tags, whose pages promise one. ve_ours: files our designers add to an order themselves,
+                for the workshop. They are not the customer's, so they promise nothing.
+              {%- endcomment -%}
+              {%- liquid
+                assign ve_ours = '|Print file|Print file, one set|Print file, without the numbers|Cut file|Arch drawing|Design picture|'
+                assign ve_proof = false
+                assign ve_fitted = false
+                assign ve_posted = false
+                for item in cart.items
+                  if item.properties['Fitting'] contains 'Fitted by us'
+                    assign ve_fitted = true
+                    assign ve_proof = true
+                  else
+                    assign ve_posted = true
+                    if item.properties['_design'] == blank and item.properties['_pic'] == blank
+                      assign ve_proof = true
+                    elsif item.properties['Garment'] != blank or item.product.handle == 'custom-van-design' or item.properties['_editor'] == 'van' or item.properties['_editor'] contains 'social-tag'
+                      assign ve_proof = true
+                    endif
+                    for property in item.properties
+                      assign ve_row = '|' | append: property.first | append: '|'
+                      if property.last contains '/uploads/'
+                        unless ve_ours contains ve_row or property.first contains ' (file)'
+                          assign ve_proof = true
+                        endunless
+                      endif
+                    endfor
+                  endif
+                endfor
+              -%}
+              <div class="ve-pay" role="group" aria-label="{{ 'sections.footer.payment' | t }}"></div>
+              <div class="ve-next">
+                {%- if ve_proof -%}
+                  <h3>{{ 'sections.cart.ve_q_proof' | t }}</h3>
+                  <p>{{ 'sections.cart.ve_a_proof' | t }}</p>
+                {%- endif -%}
+                {%- if ve_fitted -%}
+                  <h3>{{ 'sections.cart.ve_q_fit' | t }}</h3>
+                  <p>{{ 'sections.cart.ve_a_fit' | t }}</p>
+                {%- endif -%}
+                {%- if ve_posted -%}
+                  <h3>{{ 'sections.cart.ve_arrive' | t }}</h3>
+                  <p>
+                    {{ 'sections.cart.ve_a_arrive' | t }}
+                    {% if ve_proof %}{{ 'sections.cart.ve_a_arrive_proof' | t }}{% endif %}
+                    <span class="ve-away">{{ 'sections.cart.ve_away' | t }}</span>
+                    <a href="{{ section.settings.arrive_link | default: '/pages/shipping-delivery' }}">{{ 'sections.cart.ve_arrive_more' | t }}</a>
+                  </p>
+                {%- endif -%}
+                <h3>{{ 'sections.cart.ve_wrong' | t }}</h3>
+                <p>
+                  {{ 'sections.cart.ve_a_wrong' | t }}
+                  <a href="{{ section.settings.wrong_link | default: '/pages/returns-refunds' }}">{{ 'sections.cart.ve_wrong_more' | t }}</a>
+                </p>
+              </div>
+              <script>
+                /* how they can pay: the same cards the foot of the page shows, next to the button */
+                document.addEventListener('DOMContentLoaded', function () {
+                  var cards = document.querySelector('.footer .list-payment'), here = document.querySelector('.ve-pay');
+                  if (cards && here) here.appendChild(cards.cloneNode(true));
+                });
+              </script>
+              <div class="ve-cart-help">
+                {%- assign ve_wa = ve_tel | remove_first: '0' -%}
+                <p>{{ 'sections.cart.ve_help_html' | t: phone: ve_phone, tel: ve_tel, wa: ve_wa }}</p>
+                <p>
+                  <button type="button" onclick="document.querySelectorAll('main details').forEach(function (d) { var t = d.querySelector('textarea'); d.open = !t || !!t.value.trim(); }); print();">
+                    {{- 'sections.cart.ve_print' | t -}}
+                  </button>
+                </p>
+              </div>
+              {%- assign ve_today = 'now' | date: '%-d %B %Y' %}
+              <p class="ve-paper">{{ 'sections.cart.ve_paper' | t: shop: shop.name, site: shop.domain, phone: ve_phone, date: ve_today }}</p>
+          {%- endcase -%}
+        {% endfor %}
+
+        <div id="cart-errors"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart-footer.name",
+  "class": "cart__footer-wrapper",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "UK delivery",
+      "info": "Shown under the items so nobody is surprised at checkout. Keep both the same as Settings > Shipping and delivery."
+    },
+    {
+      "type": "number",
+      "id": "post_pence",
+      "label": "Delivery price in pence (599 is £5.99)",
+      "default": 599
+    },
+    {
+      "type": "number",
+      "id": "post_free_from",
+      "label": "Free from, in pounds",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Help, under the Check out button"
+    },
+    {
+      "type": "text",
+      "id": "help_phone",
+      "label": "Phone and WhatsApp number",
+      "default": "07348 580 359"
+    },
+    {
+      "type": "url",
+      "id": "arrive_link",
+      "label": "When will it arrive? (empty: delivery page)"
+    },
+    {
+      "type": "url",
+      "id": "wrong_link",
+      "label": "What if something is wrong? (empty: returns page)"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subtotal",
+      "name": "t:sections.main-cart-footer.blocks.subtotal.name",
+      "limit": 1
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.main-cart-footer.blocks.buttons.name",
+      "limit": 1
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

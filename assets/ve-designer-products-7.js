@@ -141,7 +141,7 @@
     meta: function (s, api) { var n = this.bands(s).length; return n + ' band' + (n === 1 ? '' : 's') + ' · ' + this.len(s) + ' cm long · ' + s.bd_h + ' mm · ' + (frosted(s) ? 'frosted' : api.colour(s.col).name); },
     props: function (s, api) {
       var c = api.colour(s.col);
-      return { Pattern: s.pat, Text: isText(s) ? s.text : '', Font: isText(s) ? s.font : '', Fitted: isText(s) || isLogo(s) ? s.glass : '', 'Glass (W x H mm)': s.gl_w * 10 + ' x ' + s.gl_h * 10, 'Glass above floor (mm)': s.gl_f * 10, 'Band size (mm)': this.len(s) * 10 + ' x ' + s.bd_h,
+      return { Pattern: s.pat, Text: isText(s) ? s.text : '', Font: isText(s) ? s.font : '', Fitted: isText(s) || isLogo(s) ? VED.fitted(s.glass) : '', 'Glass (W x H mm)': s.gl_w * 10 + ' x ' + s.gl_h * 10, 'Glass above floor (mm)': s.gl_f * 10, 'Band size (mm)': this.len(s) * 10 + ' x ' + s.bd_h,
         'Bands from floor (mm)': this.bands(s).map(function (b) { return Math.round(b[0] * 10) + '-' + Math.round(b[1] * 10); }).join(', '), Film: frosted(s) ? 'Frosted etch film' : c.name + ' ' + c.code };
     },
     /* the pattern for one band, drawn in px into a len x h strip at x, y */

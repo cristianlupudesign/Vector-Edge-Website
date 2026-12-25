@@ -177,10 +177,10 @@
         "tintable": false,
         "back": { "url": null, "urlByCode": null, "drop": ["M317 152","x=\"420\"","M425 223","x=\"419\"","fill=\"none\" stroke=\"rgba(10,15,31,0.45)\""], "add": "<path fill='__FILL__' d='M313 148 C 348 190 392 214 425 220 C 458 214 502 190 537 148 C 480 176 370 176 313 148 Z'/><path fill='none' stroke='rgba(10,15,31,0.45)' stroke-width='3' d='M315 150 C 370 176 480 176 535 150'/>" },
         "zones": {
-          "left_chest":   { "x": 0.27,  "y": 0.30,  "w": 0.145, "h": 0.105 },
-          "right_chest":  { "x": 0.585, "y": 0.30,  "w": 0.145, "h": 0.105 },
-          "centre_back":  { "x": 0.27,  "y": 0.29,  "w": 0.46,  "h": 0.245 },
-          "upper_back":   { "x": 0.28,  "y": 0.235, "w": 0.44,  "h": 0.05 },
+          "left_chest":   { "x": 0.384, "y": 0.30,  "w": 0.103, "h": 0.105 },
+          "right_chest":  { "x": 0.513, "y": 0.30,  "w": 0.103, "h": 0.105 },
+          "centre_back":  { "x": 0.384, "y": 0.295, "w": 0.232, "h": 0.232 },
+          "upper_back":   { "x": 0.384, "y": 0.235, "w": 0.232, "h": 0.05 },
           "name_front":   { "x": 0.384, "y": 0.30,  "w": 0.103, "h": 0.105 },
           "name_back":    { "x": 0.384, "y": 0.235, "w": 0.232, "h": 0.05 }
         }
@@ -203,10 +203,10 @@
         "tintable": false,
         "back": { "url": null, "urlByCode": null, "drop": ["M275 480","M470 472","x=\"419\"","M425 210","x=\"418\""], "add": "" },
         "zones": {
-          "left_chest":   { "x": 0.30,  "y": 0.35, "w": 0.13,  "h": 0.09 },
-          "right_chest":  { "x": 0.57,  "y": 0.35, "w": 0.13,  "h": 0.09 },
-          "centre_back":  { "x": 0.31,  "y": 0.34, "w": 0.38,  "h": 0.19 },
-          "upper_back":   { "x": 0.30,  "y": 0.27, "w": 0.40,  "h": 0.055 },
+          "left_chest":   { "x": 0.414, "y": 0.35, "w": 0.073, "h": 0.09 },
+          "right_chest":  { "x": 0.513, "y": 0.35, "w": 0.073, "h": 0.09 },
+          "centre_back":  { "x": 0.414, "y": 0.34, "w": 0.172, "h": 0.19 },
+          "upper_back":   { "x": 0.414, "y": 0.27, "w": 0.172, "h": 0.055 },
           "left_sleeve":  { "x": 0.115, "y": 0.39, "w": 0.095, "h": 0.09 },
           "right_sleeve": { "x": 0.79,  "y": 0.39, "w": 0.095, "h": 0.09 },
           "name_front":   { "x": 0.414, "y": 0.35, "w": 0.073, "h": 0.09 },
@@ -227,13 +227,13 @@
     }
   ],
   "placements": [
-    { "key": "left_chest", "view": "front",  "head": "LEFT CHEST",  "sub": "Up to 10 × 8 cm", "price": 4.00 },
-    { "key": "right_chest", "view": "front", "head": "RIGHT CHEST", "sub": "Up to 10 × 8 cm", "price": 4.00 },
+    { "key": "left_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "LEFT CHEST",  "sub": "Up to 10 × 8 cm", "price": 4.00 },
+    { "key": "right_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "RIGHT CHEST", "sub": "Up to 10 × 8 cm", "price": 4.00 },
     { "key": "large_front", "view": "front", "head": "LARGE FRONT", "sub": "Up to 28 × 28 cm, 28 × 22 on a hoodie. Takes the place of a chest logo", "price": 9.00 },
-    { "key": "centre_back", "view": "back", "head": "CENTRE BACK", "sub": "Up to 28 × 28 cm", "price": 9.00 },
+    { "key": "centre_back", "view": "back", "hivis": "Up to 24 × 24 cm, between the reflective strips", "head": "CENTRE BACK", "sub": "Up to 28 × 28 cm", "price": 9.00 },
     { "key": "left_sleeve", "view": "both", "head": "LEFT SLEEVE", "sub": "Up to 8 × 6 cm", "price": 3.50 },
     { "key": "right_sleeve", "view": "both","head": "RIGHT SLEEVE", "sub": "Up to 8 × 6 cm", "price": 3.50 },
-    { "key": "upper_back", "view": "back",  "head": "UPPER BACK",  "sub": "Across the shoulders, up to 28 × 8 cm", "price": 6.00 }
+    { "key": "upper_back", "view": "back", "hivis": "Between the reflective strips, up to 24 × 8 cm", "head": "UPPER BACK",  "sub": "Across the shoulders, up to 28 × 8 cm", "price": 6.00 }
   ],
   "sizes": [
     { "key": "XS",  "label": "XS",  "extra": 0.00 },
@@ -1076,8 +1076,9 @@
     const zones = activeGarment().mockup.zones;   // a vest has no sleeve zones
     /* so a sleeve print can't be bought for one */
     placementWrap.querySelectorAll('.se-fcard').forEach(b => {
-      const ok = !!zones[b.dataset.key];
+      const ok = !!zones[b.dataset.key], p = CONFIG.placements.find(x => x.key === b.dataset.key);
       b.hidden = !ok;
+      b.querySelector('.sub').textContent = zones.name_back && p.hivis || p.sub;   /* name_back: hi-vis, where we print between the reflective strips, never on them */
     });
     state.placements = placesOn(activeGarment());
     placementWrap.querySelectorAll('.se-fcard').forEach(b => { const on = state.placements.has(b.dataset.key); b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
@@ -1519,10 +1520,10 @@
         c.stroke();
       }
 
-      zones.left_chest   = { x: x + w * 0.16, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
-      zones.right_chest  = { x: x + w * 0.70, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
-      zones.centre_back  = { x: x + w * 0.18, y: y + h * 0.30, w: w * 0.64, h: h * 0.20 };
-      zones.upper_back   = { x: x + w * 0.16, y: y + h * 0.24, w: w * 0.68, h: h * 0.08 };
+      zones.left_chest   = { x: x + w * 0.36, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
+      zones.right_chest  = { x: x + w * 0.51, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
+      zones.centre_back  = { x: x + w * 0.36, y: y + h * 0.33, w: w * 0.28, h: h * 0.20 };
+      zones.upper_back   = { x: x + w * 0.36, y: y + h * 0.24, w: w * 0.28, h: h * 0.08 };
       // No sleeves
       zones.left_sleeve  = null;
       zones.right_sleeve = null;
@@ -1922,6 +1923,7 @@
       'Garment':            g.head + ' (' + g.sub + ')',
       'Garment colour':     state.colourName + ' [' + state.colourCode + ']',
       'Logo placements':    placementList.map(p => p.head + (p.key === 'large_front' ? ' (up to ' + (g.key === 'hoodie' ? '28 x 22' : '28 x 28') + ' cm)' : '')).join(', '),
+      'Reflective strips':  g.mockup.zones.name_back ? 'Kept clear. Chest between the strip and the zip, back up to 24 cm wide between the strips' : '',
       'Number of zones':    placementList.length,
       'Size breakdown':     sizeBreakdown,
       'Total units':        q.qty,

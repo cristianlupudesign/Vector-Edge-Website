@@ -12,6 +12,8 @@
   var prem = function (c) { return c.premium ? 1.5 : 1; };
   var tails = function (t) { return /[gjpqy,;]/.test(t || ''); };
   VED.steps = { GLASS: GLASS, SPELL: SPELL, ARTOK: ARTOK };
+  /* the order's line about it. Everything we draw is the right way round, so what goes inside has to be turned over before it is cut */
+  VED.fitted = function (side) { return side === GLASS.v ? side : side + '. MIRRORED: the drawing is the right way round, mirror it before cutting'; };
 
   /* ---------- Lettering shared by window lettering and frosted decals ----------
      Up to 3 lines of text, or 2 lines and a logo. Each line has its own height and is cut as its
@@ -34,14 +36,53 @@
   };
   var archOf = function (s, h) { return arch(s.l1, s.font, h || s.ln1_h, ARCS.indexOf(s.arc)); };
   var archMax = function (s) { var A = archOf(s, 1); return Math.max(2, Math.floor(CUT / Math.min(A.W, A.H))); };
+  /* each letter and the angle it stands at */
+  var archSet = function (A, font) {
+    var run = function (t) { return D.measure(t, font, 100); }, all = run(A.t), r = A.R / A.h * D.cap(font) * 100, L = [], done = '';
+    Array.from(A.t).forEach(function (c) { done += c; if (c !== ' ') L.push([c, (run(done) - run(c) / 2 - all / 2) / r]); });
+    return L;
+  };
   /* drawn at k units a cm, its middle at x and its top at y */
   var archSvg = function (A, font, fill, x, y, k) {
-    var px = A.h * k / D.cap(font), run = function (t) { return D.measure(t, font, 100) * px / 100; }, all = run(A.t), cy = y + (A.R + A.h + A.u) * k, o = '', done = '';
-    Array.from(A.t).forEach(function (c) {
-      done += c; if (c === ' ') return;
-      o += D.text(x, cy - A.R * k, c, px, fill, font, 'middle', 'transform="rotate(' + ((run(done) - run(c) / 2 - all / 2) / (A.R * k) * 180 / Math.PI).toFixed(3) + ' ' + x + ' ' + cy + ')"');
+    var px = A.h * k / D.cap(font), cy = y + (A.R + A.h + A.u) * k;
+    return archSet(A, font).map(function (l) { return D.text(x, cy - A.R * k, l[0], px, fill, font, 'middle', 'transform="rotate(' + (l[1] * 180 / Math.PI).toFixed(3) + ' ' + x + ' ' + cy + ')"'); }).join('');
+  };
+  /* The same letters as outlines, in mm, so the cutting program needs no font. They are drawn big on a canvas, in tiles a phone can hold, and
+     their edge is followed to a fraction of a dot, about 0.05 mm. Letters that touch come out joined. Gives the path, or '' when the canvas
+     can't be trusted (some browsers scramble it), and then the words stay text. */
+  var EDGES = ['', 'BL', 'RB', 'RL', 'TR', 'TRBL', 'TB', 'TL', 'LT', 'BT', 'LTRB', 'RT', 'LR', 'BR', 'LB'];   /* from and to, by which of the four dots are ink */
+  var archPath = function (A, font) {
+    var f = VED.FONTS[font], e = A.h * 5, W = A.W * 10 + 2 * e, H = A.H * 10 + 2 * e, k = Math.min(20, 90 / A.h, Math.sqrt(12e6 / W / H)), w = Math.ceil(W * k), h = Math.ceil(H * k), B = 1024;
+    var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), G = new Uint8Array(w * h), L = archSet(A, font), next = new Map(), lo = 1e9, hi = -1e9, o = '', tx, ty, i, j, n, p, d, q;
+    c.width = c.height = B; x.font = f.w + ' ' + A.h * 10 * k / D.cap(font) + 'px ' + f.css; x.textAlign = 'center'; x.letterSpacing = '.01px';   /* a hair of spacing: joined-up fonts keep the letter shapes the page shows */
+    for (ty = 0; ty < h; ty += B) for (tx = 0; tx < w; tx += B) {
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, B, B);
+      L.forEach(function (l) { x.setTransform(1, 0, 0, 1, (e + A.W * 5) * k - tx, (e + (A.R + A.h + A.u) * 10) * k - ty); x.rotate(l[1]); x.fillText(l[0], 0, -A.R * 10 * k); });
+      for (d = x.getImageData(0, 0, B, B).data, j = Math.min(B, h - ty); j--;) for (i = Math.min(B, w - tx); i--;) G[(ty + j) * w + tx + i] = d[(j * B + i) * 4 + 3];
+    }
+    for (i = 0; i < w; i++) if (G[i] || G[(h - 1) * w + i]) return '';
+    for (j = 0; j < h; j++) if (G[j * w] || G[j * w + w - 1]) return '';
+    for (j = 0; j < h - 1; j++) for (i = 0, n = j * w; i < w - 1; i++, n++) {
+      p = EDGES[(G[n] > 127 ? 8 : 0) + (G[n + 1] > 127 ? 4 : 0) + (G[n + w + 1] > 127 ? 2 : 0) + (G[n + w] > 127 ? 1 : 0)]; if (!p) continue;
+      q = { T: 2 * n, R: 2 * n + 3, B: 2 * (n + w), L: 2 * n + 1 }; next.set(q[p[0]], q[p[1]]); if (p[2]) next.set(q[p[2]], q[p[3]]);
+    }
+    next.forEach(function (to, from) {
+      var P = [], q = from, a, s, t;
+      do { a = q >> 1; s = q & 1 ? w : 1; t = (127.5 - G[a]) / (G[a + s] - G[a]); P.push([(a % w + (s === 1 ? t : 0) + .5) / k - e, (Math.floor(a / w) + (s === 1 ? 0 : t) + .5) / k - e]); a = next.get(q); next.delete(q); q = a; } while (q !== from && q !== undefined);
+      P = thin(P, Math.max(.02, .15 / k)); if (P.length < 3) return;
+      o += 'M' + P.map(function (v) { lo = Math.min(lo, v[0]); hi = Math.max(hi, v[0]); return v[0].toFixed(2) + ' ' + v[1].toFixed(2); }).join('L') + 'Z';
     });
-    return o;
+    return hi - lo > A.W * 5 ? o : '';
+  };
+  /* a closed line with only the points it needs to stay within `off` of where it was */
+  var thin = function (P, off) {
+    var n = P.length, on = {}, S = [[0, n]], a, i, far = function (a, b) {
+      var A = P[a], x = P[b % n][0] - A[0], y = P[b % n][1] - A[1], l = x * x + y * y, best = off * off, at = 0, i, u, v, t;
+      for (i = a + 1; i < b; i++) { u = P[i][0] - A[0]; v = P[i][1] - A[1]; t = l ? Math.max(0, Math.min(1, (u * x + v * y) / l)) : 0; u -= t * x; v -= t * y; t = u * u + v * v; if (t > best) { best = t; at = i; } }
+      return at;
+    };
+    while (S.length) { a = S.pop(); on[a[0]] = 1; i = far(a[0], a[1]); if (i) S.push([a[0], i], [i, a[1]]); }
+    return P.filter(function (p, i) { return on[i]; });
   };
   /* A list of services: up to MOST short lines in one height, under each other or run together with dots. The same price for its size as a line. */
   var LISTS = ['No list', 'Under each other', 'In rows, with dots'], MOST = 8, DOT = ' • ';
@@ -391,16 +432,26 @@
       if (long) out.push({ id: 'svc', near: true, level: 'error', msg: 'Keep each line of the list to 40 letters. This one has ' + long.length + ': “' + D.esc(long.slice(0, 40)) + '…”' });
       return out;
     },
-    /* an arched name brings its own drawing at full size: the letters as text on their places on the curve, for the cutting program */
+    /* an arched name brings its own drawing at full size, for the cutting program: the letters as outlines on their places on the curve, from the
+       top left corner of the page, and under them, on a layer of its own, what to know before cutting. No outlines? Then the letters are text */
     printFiles: function (s, api) {
-      var A = this.zone(s, api).A, f = VED.FONTS[s.font], w, h; if (!A) return [];
+      var A = this.zone(s, api).A, f = VED.FONTS[s.font], inside = s.glass !== GLASS.v, w, h; if (!A) return [];
       w = Math.round(A.W * 10); h = Math.round(A.H * 10);
-      return [{ label: 'Arch drawing', file: new File(['<svg xmlns="http://www.w3.org/2000/svg" width="' + w + 'mm" height="' + h + 'mm" viewBox="0 0 ' + w + ' ' + h + '"><title>' + D.esc(A.t + ' · ' + f.css.split(',')[0].replace(/"/g, '') + ' ' + f.w + ' · capitals ' + A.h * 10 + ' mm · radius ' + Math.round(A.R * 10) + ' mm') + '</title>' + archSvg(A, s.font, '#000000', A.W * 5, 0, 10) + '</svg>'], 'arch-' + w + 'x' + h + 'mm.svg', { type: 'image/svg+xml' }) }];
+      var name = f.css.split(',')[0].replace(/"/g, ''), layer = function (id, of, html) { return '<g id="' + id + '" inkscape:groupmode="layer" inkscape:label="' + id + '"' + of + '>' + html + '</g>'; };
+      var drawing = function (path) {
+        var px = Math.max(4, Math.min(12, w / 40)), N = ['Note, not for cutting', inside ? 'MIRROR THIS BEFORE CUTTING' : 'DO NOT MIRROR THIS', inside ? 'It goes inside the glass and reads from outside.' : 'It goes on the outside of the glass.', 'Here it is the right way round, as people read it.',
+          'True size: ' + w + ' x ' + h + ' mm', 'Font: ' + name + ({ 500: ' Medium', 600: ' SemiBold', 700: ' Bold' }[f.w] || ''), path ? 'The letters are outlines, so you don’t need the font.' : 'Install this font before you open the drawing.'];
+        var W = Math.max(w, Math.ceil(px * 28)), H = Math.ceil(h + px * (N.length * 1.4 + 2));
+        return [{ label: 'Arch drawing', file: new File(['<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="' + W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + ' ' + H + '"><title>' + D.esc(A.t + ' · ' + name + ' ' + f.w + ' · capitals ' + A.h * 10 + ' mm · radius ' + Math.round(A.R * 10) + ' mm') + '</title>' +
+          layer('Cut', '', path ? '<path d="' + path + '" fill="#000000" fill-rule="evenodd"/>' : archSvg(A, s.font, '#000000', A.W * 5, 0, 10)) +
+          layer('Note', ' font-family="Arial, Helvetica, sans-serif" font-size="' + px + '" fill="#D6006C"', N.map(function (t, i) { return '<text x="0" y="' + (h + px * (i * 1.4 + 2.4)).toFixed(1) + '">' + D.esc(t) + '</text>'; }).join('')) + '</svg>'], 'arch-' + w + 'x' + h + 'mm' + (inside ? '-mirror' : '') + '.svg', { type: 'image/svg+xml' }) }];
+      };
+      return Promise.race([document.fonts.load(f.w + ' 100px ' + f.css, A.t), new Promise(function (ok) { setTimeout(ok, 4000, []); })]).then(function (got) { return drawing(got.length ? archPath(A, s.font) : ''); }).catch(function () { return drawing(''); });
     },
     meta: function (s, api) { return stackMeta(this.zone(s, api)) + ' · ' + s.col; },
     props: function (s, api) {
       var c = api.colour(s.col), o = stackProps(s, this.zone(s, api));
-      o.Finish = 'Gloss'; o.Colour = c.name + ' ' + c.code; o.Fitted = s.glass;
+      o.Finish = 'Gloss'; o.Colour = c.name + ' ' + c.code; o.Fitted = VED.fitted(s.glass);
       return o;
     },
     draw: function (s, api) {
@@ -507,7 +558,7 @@
     props: function (s, api) {
       var c = api.colour(s.col), r = this.real(s), o = { 'Business name': adds(s, LOGO_ON) ? '' : s.name, Hours: this.rows(s).map(function (r) { return r[0] + ': ' + r[1]; }).join(' | '), 'Extra line': s.extra };
       added(s).forEach(function (l) { o[l.k] = l.t; });
-      Object.assign(o, { Layout: s.lay, Font: s.font, Colour: c.name + ' ' + c.code, 'Width (mm)': s.sz_w * 10, Fitted: s.glass });
+      Object.assign(o, { Layout: s.lay, Font: s.font, Colour: c.name + ' ' + c.code, 'Width (mm)': s.sz_w * 10, Fitted: VED.fitted(s.glass) });
       if (r.more) o['Overall size (mm)'] = s.sz_w * 10 + ' x ' + r.h * 10;
       if (r.low) o['Letter height (mm)'] = 'Hours ' + Math.round(r.cap * 10) + r.lines.map(function (l) { return ', ' + l[0] + ' ' + Math.round(l[1] * 10); }).join('');
       if (r.logo) o['Logo size (mm)'] = Math.round(r.logo[0] * 10) + ' x ' + Math.round(r.logo[1] * 10) + ', on top, background left out';
@@ -548,7 +599,7 @@
     unit: function (s, api) { return Math.max(14, stackArea(this.zone(s, api), .028, .028)); },
     check: function (s, api) { return stackCheck(this.zone(s, api)); },
     meta: function (s, api) { return stackMeta(this.zone(s, api)); },
-    props: function (s, api) { var o = stackProps(s, this.zone(s, api)); o.Film = 'Etched-glass film'; o.Fitted = s.glass; return o; },
+    props: function (s, api) { var o = stackProps(s, this.zone(s, api)); o.Film = 'Etched-glass film'; o.Fitted = VED.fitted(s.glass); return o; },
     /* Drawn over a lit room: the decal is the room blurred and whitened, which is what etch film does. */
     draw: function (s, api) {
       var z = this.zone(s, api), a = stackArt(z, s.font, '#fff', [430, 262, 286, 166], frostLogo(api.file('logo')), 94);
@@ -602,25 +653,28 @@
     steps: [
       { t: 'picker', id: 'pat', label: 'Pattern', v: 'Stripe fade', opts: Object.keys(PAT).concat(CUSTOM).map(function (k) { return [k, '', '', '', patThumb(k)]; }) },
       { t: 'area', id: 'cdesc', label: 'Describe your pattern', v: '', ph: 'Stripes that get closer together towards the top, a row of leaves, your logo repeated…', req: true, reqName: 'a description of your pattern', when: isCustom, help: 'We draw it up to run the full width of your glass and send you a proof. If it costs more than the price here, we’ll tell you before we cut.' },
-      { t: 'size', id: 'sz', label: 'Film size', pairMax: CUT, fields: [{ k: 'w', l: 'Width', v: 90, min: 10, max: 300 }, { k: 'h', l: 'Height', v: 50, min: 10, max: 300 }], help: 'Measure the clear glass, edge to edge: we trim 2 mm all round. One side up to 58 cm, the other up to 300 cm, so a tall pane beside a door is fine too. Smooth glass only, or the smooth side of patterned glass.' },
+      { t: 'size', id: 'sz', label: 'Glass size', pairMax: CUT, fields: [{ k: 'w', l: 'Width', v: 90, min: 10, max: 300, step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 50, min: 10, max: 300, step: .1, slide: 1 }], help: 'Measure the clear glass, edge to edge, to the nearest mm: 57.4 cm is fine. We cut the film 2 mm smaller all round, so it sits inside the edges. One side up to 58 cm, the other up to 300 cm, so a tall pane beside a door is fine too. Smooth glass only, or the smooth side of patterned glass.' },
       { t: 'chips', id: 'run', label: 'Which way the lines run', v: 'Across', opts: ['Across', 'Up and down'], when: function (s) { return isTall(s) && !!PAT[s.pat]; } },
-      { t: 'text', id: 'band', label: 'Cut-out wording', opt: true, v: '', max: 30, ph: 'Meeting Room 2', help: 'Cut out of the film so the wording shows as clear glass.' },
+      { t: 'text', id: 'band', label: 'Cut-out wording', opt: true, v: '', max: 30, ph: 'Meeting Room 2', help: function (s) { return 'Cut out of the film so the wording shows as clear glass.' + (String(s.band).trim() ? ' The letters come out about ' + cmOf(VED.products['frosted-graphics'].wordCap(s)) + ' tall.' : ''); } },
       { t: 'font', id: 'font', label: 'Font', v: 'Montserrat', when: function (s) { return !!s.band; } },
       { t: 'chips', id: 'pos', label: 'Wording position', v: 'Middle', opts: ['Top', 'Middle', 'Bottom'], when: function (s) { return !!s.band; } },
       Object.assign({}, GLASS, { when: function (s) { return !!s.band; }, help: 'Outside is the side people read it from. Inside: we cut it mirrored, so it still reads the right way from outside.' }),
       { t: 'qty', v: 1 },
-      { t: 'confirm', id: 'ok', text: 'I’ve measured the glass and checked the pattern. The film is made to this size.' }
+      { t: 'confirm', id: 'ok', text: 'I’ve measured the glass and checked the pattern. The film is cut 2 mm smaller than the glass all round.' }
     ],
     /* plain 30, patterned or custom 38 per m2. PRICE IS A FIRST PASS: a custom pattern is confirmed before cutting */
     unit: function (s) { return Math.max(18, s.sz_w * s.sz_h / 10000 * (s.pat === 'Plain' && !s.band ? 30 : 38)); },
-    check: function (s, api) { return isCustom(s) ? [{ level: 'info', msg: 'Your pattern goes to the workshop with the order and we confirm it before cutting. Would rather have a price first? ' + api.quoteLink('Ask us for a quote') + '.' }] : []; },
+    check: function (s, api) { return (isCustom(s) ? [{ level: 'info', msg: 'Your pattern goes to the workshop with the order and we confirm it before cutting. Would rather have a price first? ' + api.quoteLink('Ask us for a quote') + '.' }] : []).concat(String(s.band).trim() && this.wordCap(s) < .8 ? { id: 'band', near: true, level: 'warn', msg: 'Your wording comes out about ' + cmOf(this.wordCap(s)) + ' tall, too small to read or cut cleanly. Use fewer words.' } : []); },
     meta: function (s) { return s.sz_w + ' × ' + s.sz_h + ' cm · ' + s.pat; },
-    props: function (s) { return { 'Film size (mm)': s.sz_w * 10 + ' x ' + s.sz_h * 10, Pattern: s.pat, 'Lines run': isTall(s) && PAT[s.pat] ? s.run.toLowerCase() : '', 'Pattern description': isCustom(s) ? s.cdesc : '', 'Cut-out wording': s.band, Font: s.band ? s.font : '', Position: s.band ? s.pos : '', Fitted: s.band ? s.glass : '' }; },
+    /* the cut-out wording at its largest: a sixth of the height, never wider than 80% of the glass. The font size, in the units of box r */
+    wording: function (s, r) { return Math.min(r.h * .16, r.w * .8 / D.measure(s.band, s.font, 100) * 100); },
+    wordCap: function (s) { return this.wording(s, { w: s.sz_w, h: s.sz_h }) * D.cap(s.font); },   /* its capitals, in cm */
+    props: function (s) { var w = Math.round(s.sz_w * 10), h = Math.round(s.sz_h * 10); return { 'Glass size (mm)': w + ' x ' + h + ', film cut 2 mm smaller all round (' + (w - 4) + ' x ' + (h - 4) + ')', Pattern: s.pat, 'Lines run': isTall(s) && PAT[s.pat] ? s.run.toLowerCase() : '', 'Pattern description': isCustom(s) ? s.cdesc : '', 'Cut-out wording': s.band, Font: s.band ? s.font : '', 'Wording letter height (mm)': s.band ? Math.round(this.wordCap(s) * 10) : '', Position: s.band ? s.pos : '', Fitted: s.band ? VED.fitted(s.glass) : '' }; },
     /* The pane sits between two frames over a lit room: film = blurred + whitened, cut lines and wording = clear glass. */
     draw: function (s) {
       var r = isTall(s) ? D.box(s.sz_w, s.sz_h, 470, 300, 292, 180) : D.box(s.sz_w, s.sz_h, 470, 250, 292, 170), wall = '#16233D', edge = '#0A121D', right = r.x + r.w, bot = isCustom(s) ? 'CUSTOM PATTERN · WE DRAW IT UP AND SEND A PROOF' : 'SHOWN ON GLASS WITH A LIT ROOM BEHIND';
       var mask = '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff"/><g color="#000">' + patOn(s, r) + '</g>', slim = r.w < 40 ? 0 : 4;
-      if (s.band) { var by = r.y + r.h * { Top: .2, Middle: .5, Bottom: .8 }[s.pos], px = Math.min(r.h * .16, D.fit(s.band, s.font, r.w * .8, 60)); mask += '<rect x="' + r.x + '" y="' + (by - px) + '" width="' + r.w + '" height="' + px * 2 + '" fill="#fff"/>' + D.text(r.x + r.w / 2, by + px * .36, s.band, px, '#000', s.font); }
+      if (s.band) { var by = r.y + r.h * { Top: .2, Middle: .5, Bottom: .8 }[s.pos], px = this.wording(s, r); mask += '<rect x="' + r.x + '" y="' + (by - px) + '" width="' + r.w + '" height="' + px * 2 + '" fill="#fff"/>' + D.text(r.x + r.w / 2, by + px * .36, s.band, px, '#000', s.font); }
       return D.frost(mask, false) +
         '<rect width="' + (r.x - 8) + '" height="400" fill="' + wall + '"/><rect x="' + (right + 8) + '" width="' + (600 - right - 8) + '" height="400" fill="' + wall + '"/><rect x="' + (r.x - 8) + '" width="8" height="400" fill="' + edge + '"/><rect x="' + right + '" width="8" height="400" fill="' + edge + '"/>' +
         D.plate(r.x + r.w / 2 - 46, r.y + r.h + 10, 92, 30) + D.dimH(r.x + slim, right - slim, r.y + r.h + 20, s.sz_w + ' CM') + D.plate(right + 12, r.y - 6, 38, r.h + 12) + D.dimV(right + 18, r.y, r.y + r.h, s.sz_h + ' CM') +
@@ -637,7 +691,7 @@
   var OUTSIDE = 'Outside the glass', CLING = 'Inside, cling film', DOUBLE = 'Double sided poster';
   var PFIT = {};
   PFIT[OUTSIDE] = [38, 'White vinyl. Sticks to the outside face.', 'STUCK OUTSIDE · READS FROM OUTSIDE'];
-  PFIT[CLING] = [45, 'Clings to the glass without glue. Peels off clean and goes back up. Best for offers that change.', 'CLINGS INSIDE · PRINTED MIRRORED · READS FROM OUTSIDE'];
+  PFIT[CLING] = [45, 'Clings to the glass without glue, so none stays behind. Comes off and goes back up. Best for offers that change.', 'CLINGS INSIDE · PRINTED MIRRORED · READS FROM OUTSIDE'];
   PFIT[DOUBLE] = [72, 'Printed on both faces with a solid layer between, so nothing shows through. Reads from the street and from inside.', 'IN THE WINDOW · READS FROM BOTH SIDES'];
   /* For a snap frame or an A-board of their own: printed on the material of our banners, trimmed to size with no hem, so there is no glue on it.
      The frame lies about 1 cm over the print all round; words we set ourselves stay SAFE cm in. To stop selling it, take its PFIT line out */
@@ -670,7 +724,7 @@
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', pages: 'poster', when: function (s) { return !typed(s); }, help: 'A picture or a PDF. Upload it the right way round: if it goes inside the glass, we do the mirroring. We email you a proof before we print.' },
       { t: 'chips', id: 'fmt', label: 'Size', v: 'A2', opts: ['A4', 'A3', 'A2', 'A1', 'A0', 'Custom'], off: function (o, s) { return o === 'Custom' && isFrame(s) ? 'posters for a frame come in A sizes' : ''; }, help: function (s) { return s.fmt === 'Custom' ? '' : s.fmt + ' is ' + ASIZE[s.fmt].join(' × ') + ' cm.' + (isFrame(s) ? ' Is your frame another size? Get a free mockup and price' : ''); } },
       { t: 'chips', id: 'ori', label: 'Orientation', v: 'Portrait', opts: ['Portrait', 'Landscape'], when: function (s) { return s.fmt !== 'Custom'; } },
-      { t: 'size', id: 'sz', label: 'Custom size', pairMax: PRINT, fields: [{ k: 'w', l: 'Width', v: 100, min: 10, max: 300 }, { k: 'h', l: 'Height', v: 70, min: 10, max: 300 }], when: function (s) { return s.fmt === 'Custom'; }, help: 'One side up to 132 cm — that’s our print width — the other up to 300 cm.' },
+      { t: 'size', id: 'sz', label: 'Custom size', pairMax: PRINT, fields: [{ k: 'w', l: 'Width', v: 100, min: 10, max: 300, step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 70, min: 10, max: 300, step: .1, slide: 1 }], when: function (s) { return s.fmt === 'Custom'; }, help: 'One side up to 132 cm — that’s our print width — the other up to 300 cm.' },
       { t: 'cards', id: 'fit', label: 'Where it goes', v: CLING, opts: Object.keys(PFIT).map(function (k) { return [k, PFIT[k][1]]; }), help: function (s) { return isFrame(s) ? 'We print the poster, the frame is yours. Measure the poster it takes: we trim to exactly that A size. Most frames cover about 1 cm all round, so ' + (typed(s) ? 'we keep your words 2 cm in from the edge.' : 'keep words and faces 2 cm in from the edge.') : ''; } },
       { t: 'chips', id: 'sides', label: 'Other side', v: 'Same artwork', opts: ['Same artwork', 'Different artwork'], when: function (s) { return isDouble(s) && !typed(s); } },
       { t: 'upload', id: 'artb', label: 'Side B artwork', req: true, reqName: 'the side B artwork', cap: 'Upload side B', prop: 'Side B artwork', when: isTwo },
@@ -701,8 +755,8 @@
       return out;
     },
     meta: function (s) { var d = this.dims(s); return d[0] + ' × ' + d[1] + ' cm · ' + (isFrame(s) ? 'for a frame or A-board' : s.fit.toLowerCase()) + (this.lamOn(s) ? ' · laminated' : ''); },
-    props: function (s, api) { var d = this.dims(s); return Object.assign(typed(s) ? VED.wordProps(s, api, posterArt(s, api)) : {}, { Size: s.fmt, 'Size (mm)': Math.round(d[0] * 10) + ' x ' + Math.round(d[1] * 10), 'Where it goes': s.fit, Material: isFrame(s) ? 'Banner material, trimmed to size, no hem, no eyelets' : '', Print: s.fit === OUTSIDE ? 'Right-reading on white' : isFrame(s) ? 'One side, right-reading' : isDouble(s) ? 'Both faces, ' + (typed(s) ? 'the same' : s.sides.toLowerCase()) : 'MIRRORED (reverse print), white behind', Laminate: this.lamOn(s) ? 'Gloss' : 'None' }); },
-    printFiles: function (s, api) { return typed(s) ? VED.wordsFile(posterArt(s, api), 'poster') : []; },
+    props: function (s, api) { var d = this.dims(s); return Object.assign(typed(s) ? VED.wordProps(s, api, posterArt(s, api)) : {}, { Size: s.fmt, 'Size (mm)': Math.round(d[0] * 10) + ' x ' + Math.round(d[1] * 10), 'Where it goes': s.fit, Material: isFrame(s) ? 'Banner material, trimmed to size, no hem, no eyelets' : '', Print: s.fit === OUTSIDE ? 'Right-reading on white' : isFrame(s) ? 'One side, right-reading' : isDouble(s) ? 'Both faces, ' + (typed(s) ? 'the same' : s.sides.toLowerCase()) : 'MIRRORED (reverse print), white behind. The ' + (typed(s) ? 'print file' : 'artwork') + ' is the right way round: mirror it', Laminate: this.lamOn(s) ? 'Gloss' : 'None' }); },
+    printFiles: function (s, api) { return typed(s) ? VED.wordsFile(posterArt(s, api), s.fit === CLING ? 'poster-mirror' : 'poster') : []; },
     draw: function (s, api) {
       var d = this.dims(s), W = typed(s) && posterArt(s, api), dbl = isDouble(s), r = D.box(d[0], d[1], dbl ? 230 : 400, 250, dbl ? 160 : 292, 176), o = D.frame(false);
       /* a pane of glass, the poster on it, seen from the street */
@@ -733,7 +787,7 @@
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', help: 'Bold shapes and big type work best — half the surface is holes, so fine detail is lost. We email a proof.' },
       { t: 'chips', id: 'use', label: 'What it’s going on', v: 'Shop or office window', opts: ['Shop or office window', 'Vehicle rear window'] },
       { t: 'text', id: 'veh', label: 'Vehicle make, model and year', v: '', max: 50, ph: 'Ford Transit Custom 2022', when: function (s) { return s.use === 'Vehicle rear window'; }, help: 'So we can check your sizes against that window before we print.' },
-      { t: 'size', id: 'sz', label: 'Glass size', fields: [{ k: 'w', l: 'Width', v: 120, min: 20, max: 128, why: 'the widest we make this film (the print adds 2 cm each side, 132 cm in all)' }, { k: 'h', l: 'Height', v: 60, min: 20, max: 300 }], help: 'Measure the visible glass. Width up to 128 cm in a single piece. We add 2 cm all round to trim on the glass.' },
+      { t: 'size', id: 'sz', label: 'Glass size', fields: [{ k: 'w', l: 'Width', v: 120, min: 20, max: 128, why: 'the widest we make this film (the print adds 2 cm each side, 132 cm in all)', step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 60, min: 20, max: 300, step: .1, slide: 1 }], help: 'Measure the visible glass. Width up to 128 cm in a single piece. We add 2 cm all round to trim on the glass.' },
       { t: 'chips', id: 'lam', label: 'Clear laminate', v: 'Yes', opts: ['Yes', 'No'], when: lamFits, help: 'Stops rain and dirt filling the holes, so you can still see out in the wet. Strongly advised on vehicles. We can laminate up to 73 cm on the shorter side.' },
       { t: 'qty', v: 1 }, ARTOK
     ],
@@ -748,7 +802,7 @@
       return out;
     },
     meta: function (s) { return s.sz_w + ' × ' + s.sz_h + ' cm · ' + s.use.toLowerCase() + (lamOn(s) ? ' · laminated' : ''); },
-    props: function (s) { return { 'Going on': s.use, Vehicle: s.use === 'Vehicle rear window' ? s.veh : '', 'Glass size (mm)': s.sz_w * 10 + ' x ' + s.sz_h * 10, 'Print size (mm)': (s.sz_w + 4) * 10 + ' x ' + (s.sz_h + 4) * 10, 'Clear laminate': lamOn(s) ? 'Yes' : lamFits(s) ? 'No' : 'No, over 73.66 cm', Fit: 'Outside of the glass' }; },
+    props: function (s) { return { 'Going on': s.use, Vehicle: s.use === 'Vehicle rear window' ? s.veh : '', 'Glass size (mm)': Math.round(s.sz_w * 10) + ' x ' + Math.round(s.sz_h * 10), 'Print size (mm)': Math.round(s.sz_w * 10 + 40) + ' x ' + Math.round(s.sz_h * 10 + 40), 'Clear laminate': lamOn(s) ? 'Yes' : lamFits(s) ? 'No' : 'No, over 73.66 cm', Fit: 'Outside of the glass' }; },
     /* the whole print as the street sees it, or half and half with the view out */
     photoLabel: 'From outside', flatLabel: 'Half outside, half inside',
     photo: function (s, api) { return '<svg viewBox="0 0 600 400" role="img" aria-label="One-way vision from outside">' + this.draw(s, api, true) + '</svg>'; },

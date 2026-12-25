@@ -47,18 +47,28 @@
     });
   }
 
-  /* The file we print from: w x h cm at dpi dots to the inch. It is made in the customer's browser when they add the design. The dpi
-     goes in the file's own header, so it opens at true size. The header holds whole numbers only, so the dpi is one: 103.7 would open
+  /* The file we print from: w x h cm at dpi dots to the inch, and 3 mm more all round, so a cut a hair off still has colour under it.
+     draw(x, k) paints the design on x, k px to the cm; need = the words of each font in it, to load first. The magnets use it too.
+     It is made in the customer's browser when they add the design. The dpi goes in the file's own header, so it opens at true size. The header holds whole numbers only, so the dpi is one: 103.7 would open
      4 mm short on a 120 cm board. A phone that can't hold a picture this big makes a coarser one, and then the
      file's name says how coarse. */
-  function jpg(L, w, h, dpi, name) {
-    var need = {}; L.forEach(function (p) { if (p.t === 'words') need[p.n] = (need[p.n] || '') + p.s; });
-    var ready = Object.keys(need).map(function (n) { var f = VED.FONTS[n]; return document.fonts.load(f.w + ' 40px ' + f.css, need[n]).catch(function () {}); });
+  VED.printJpg = function (need, draw, w, h, dpi, name) {
+    var ready = Object.keys(need).map(function (f) { return document.fonts.load(f, need[f]).catch(function () {}); });
     var make = function (d) {
       d = Math.floor(d);
       return new Promise(function (done) {
-        var c = document.createElement('canvas'), x; c.width = Math.round(w / 2.54 * d); c.height = Math.round(h / 2.54 * d);
-        x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.fillStyle = WHITE; x.fillRect(0, 0, c.width, c.height); paint(x, L, c.width / w);
+        var W = Math.round(w / 2.54 * d), H = Math.round(h / 2.54 * d), e = Math.round(.3 / 2.54 * d), k = W / w, end = Math.min(H, Math.floor(h * k + .001)), c, x;   /* end: a last row of dots that is only half covered is filled up */
+        var sheet = function (a, b) { var q = document.createElement('canvas'), z; q.width = a; q.height = b; z = q.getContext('2d'); z.imageSmoothingQuality = 'high'; z.fillStyle = WHITE; z.fillRect(0, 0, a, b); return z; };
+        /* only the row or the column of dots that starts at l, t */
+        var rim = function (a, b, l, t) { var z = sheet(a, b); z.translate(-l, -t); draw(z, k); return z.canvas; };
+        x = sheet(W + 2 * e, H + 2 * e); c = x.canvas;
+        x.save(); x.beginPath(); x.rect(e, e, W, H); x.clip(); x.translate(e, e); draw(x, k); x.restore();
+        /* the 3 mm are the outermost dots of each side drawn outwards, so nothing in the design moves or changes size */
+        x.imageSmoothingEnabled = false;
+        x.drawImage(rim(1, H, 0, 0), 0, e, e, H); x.drawImage(rim(1, H, W - 1, 0), e + W, e, e, H);
+        [[rim(W, 1, 0, 0), 0, e], [rim(W, 1, 0, end - 1), e + end, H - end + e]].forEach(function (r) {
+          x.drawImage(r[0], e, r[1], W, r[2]); x.drawImage(r[0], 0, 0, 1, 1, 0, r[1], e, r[2]); x.drawImage(r[0], W - 1, 0, 1, 1, e + W, r[1], e, r[2]);
+        });
         c.toBlob(function (b) { c.width = c.height = 0; done(b); }, 'image/jpeg', .95);   /* emptied at once: phones are slow to give the memory back */
       }).then(function (b) { return b || d < 60 ? { b: b, d: d } : make(d * .7); });
     };
@@ -73,6 +83,12 @@
         r.onerror = function () { done(null); }; r.readAsArrayBuffer(o.b);
       });
     });
+  };
+  /* its size as the order says it, d in cm */
+  VED.printSize = function (d, say) { return d.map(function (v) { return Math.round(v * 10) + 6; }).join(' x ') + ', which is ' + (say || d.join(' x ') + ' cm') + ' + 3 mm all round'; };
+  function jpg(L, w, h, dpi, name) {
+    var need = {}; L.forEach(function (p) { if (p.t !== 'words') return; var f = VED.FONTS[p.n], t = f.w + ' 40px ' + f.css; need[t] = (need[t] || '') + p.s; });
+    return VED.printJpg(need, function (x, k) { paint(x, L, k); }, w, h, dpi, name + '-plus-3mm-all-round.jpg');
   }
 
   /* ---------- setting words ---------- */
@@ -144,11 +160,9 @@
   /* what a logo needs behind it to be seen there: '' = nothing. A see-through logo close to the colour of the board gets a white or a
      dark card; a picture on white gets a little more white round it */
   function card(f, under) {
-    var c, x;
     if (!f || !f.url) return '';
     if (f.tone != null) return Math.abs(f.tone - D.lum(under)) > 90 ? '' : f.tone > 140 ? DARK : WHITE;
-    if (f.rim == null) { f.rim = 255; if (f.img) try { c = document.createElement('canvas'); c.width = c.height = 16; x = c.getContext('2d'); x.drawImage(f.img, 0, 0, 16, 16); x = x.getImageData(0, 0, 1, 1).data; f.rim = Math.min(x[0], x[1], x[2]); } catch (e) {} }
-    return f.rim > 235 && under !== WHITE ? WHITE : '';
+    return under !== WHITE && VED.onWhite(f) ? WHITE : '';
   }
   /* the logo, the name and the trade line in a space on the colour under: the logo above the words or beside them, whichever leaves both the biggest */
   function firm(T, x, y, w, h, under, c1, c2, side) {
@@ -283,10 +297,10 @@
       { t: 'chips', id: 'big', label: 'Big word', v: BIG[0], opts: BIG, when: function (s) { return s.look === AGENT; } },
       { t: 'text', id: 'bigw', label: 'Your big word', req: true, reqName: 'your big word', v: '', max: 18, ph: 'NEW HOMES', demo: 'NEW HOMES', when: function (s) { return s.look === AGENT && s.big === BIG[5]; } }
     ].concat(
-      ask('name', 40, { label: 'Name', ask: 'Your name or your firm', req: true, reqName: 'your name or your firm', v: '' }, function (L) { return LOOK[L].name; }),
-      ask('line', 48, { label: 'What you do', opt: true, v: '' }, function (L) { return LOOK[L].line; }),
+      ask('name', 60, { label: 'Name', ask: 'Your name or your firm', req: true, reqName: 'your name or your firm', v: '' }, function (L) { return LOOK[L].name; }),
+      ask('line', 70, { label: 'What you do', opt: true, v: '' }, function (L) { return LOOK[L].line; }),
       ask('phone', 20, { label: 'Phone number', opt: true, v: '' }, function () { return PHONE; }),
-      ask('web', 44, { label: 'Website', opt: true, v: '' }, function () { return WEB; }), [
+      ask('web', 60, { label: 'Website', opt: true, v: '' }, function () { return WEB; }), [
       { t: 'upload', id: 'logo', label: 'Logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 400, when: ready, help: 'Goes on beside your name. A trade scheme’s badge only if you are a member.' },
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', pages: 'board', when: function (s) { return !ready(s); }, help: 'A picture or a PDF, set to the size you pick below. We email a proof.' },
       Object.assign({ id: 'col', label: 'Main colour', v: LOOK[L6[0]].a }, MAIN),
@@ -326,9 +340,10 @@
     },
     meta: function (s) { var d = this.dims(s); return d[0] + ' × ' + d[1] + ' cm · ' + s.mat + ' · 4 holes'; },
     props: function (s, api) {
-      var d = this.dims(s), t = ready(s), c = function (k) { return api.colour(s[k], 'print').name; }, q = edge(d);
-      return { Look: s.look, 'Big word': t && s.look === AGENT ? bigWord(s) : '', Name: t ? tidy(s.name) : '', 'What they do': t ? tidy(s.line) : '', Phone: t ? tidy(s.phone) : '', Website: t ? short(s.web) : '', Colours: t ? 'main ' + c('col') + ', second ' + c('acc') : '',
-        'Size (cm)': d[0] + ' wide x ' + d[1] + ' high', Board: s.mat === CORREX ? 'Correx (fluted plastic), square corners' : 'Aluminium composite 3 mm, square corners', Holes: '4, one in each corner, ' + (s.mat === CORREX ? '6 mm for cable ties' : '5 mm for screws') + ', ' + q + ' cm in from both edges' };
+      var d = this.dims(s), t = ready(s), c = function (k) { return api.colour(s[k], 'print').name; }, q = edge(d), f = api.file('logo');
+      /* what it is made of first: the basket shows only the first lines and the ones to check */
+      return { Material: s.mat === CORREX ? 'Correx board (fluted plastic)' : 'Aluminium board, 3 mm composite', 'Size (cm)': d[0] + ' wide x ' + d[1] + ' high', Look: s.look, 'Big word': t && s.look === AGENT ? bigWord(s) : '', Name: t ? tidy(s.name) : '', 'What they do': t ? tidy(s.line) : '', Phone: t ? tidy(s.phone) : '', Website: t ? short(s.web) : '', Colours: t ? 'main ' + c('col') + ', second ' + c('acc') : '',
+        Holes: '4, one in each corner, ' + (s.mat === CORREX ? '6 mm for cable ties' : '5 mm for screws') + ', ' + q + ' cm in from both edges of the board', Corners: 'Square', 'Print size (mm)': t && !(f && !f.img) ? VED.printSize(d) : '' };
     },
     /* the board itself: words or artwork, then the holes. fix = how it hangs in the fence picture */
     board: function (s, api, r, fix) {
@@ -355,7 +370,7 @@
     /* the words at true size, ready to print: 150 dots to the inch, fewer on a big board. Not with a PDF logo: we can't draw that in */
     printFiles: function (s, api) {
       var d = this.dims(s), f = api.file('logo'); if (!ready(s) || (f && !f.img)) return [];
-      return jpg(face(s, api, d[0], d[1]), d[0], d[1], Math.min(150, Math.sqrt(16e6 / (d[0] * d[1])) * 2.54), 'site-board-' + d[0] + 'x' + d[1] + 'cm.jpg').then(function (file) { return [{ label: 'Print file', file: file }]; });
+      return jpg(face(s, api, d[0], d[1]), d[0], d[1], Math.min(150, Math.sqrt(16e6 / (d[0] * d[1])) * 2.54), 'site-board-' + d[0] + 'x' + d[1] + 'cm').then(function (file) { return [{ label: 'Print file', file: file }]; });
     }
   });
 
@@ -537,9 +552,9 @@
       { t: 'picker', id: 'look', label: 'Look', ask: 'Pick a look', v: looks[0], help: 'Change it any time: your words stay.', opts: function () {
         return looks.map(function (L) { return [L, '', '', '', once('mini' + L + document.fonts.status, function () { var T = { look: L, a: VED.colour(STYLE[L].a, PAL).hex, b: VED.colour(STYLE[L].b, PAL).hex, head: 'KERVO' }, p = paper(T, 24, 14.4, 4.4, 0); return svg(p.L.concat(crown(T, p).L, listed(rowsOf('Cuts\nDry cut: £18\nBeard trim: £12'), p.body, T, 1.5).L), 2, 1, 4); })]; });
       } },
-      { t: 'text', id: 'head', label: 'Heading', ask: 'The heading', req: true, reqName: 'your heading', v: '', max: 24, ph: MENU.head, demo: MENU.head + EG },
+      { t: 'text', id: 'head', label: 'Heading', ask: 'The heading', req: true, reqName: 'your heading', v: '', max: 40, ph: MENU.head, demo: MENU.head + EG },
       { t: 'area', id: 'rows', label: 'Rows', ask: 'Your rows and prices', req: true, reqName: 'your rows and prices', v: '', ph: MENU.rows, demo: MENU.rows + EG, help: 'One to a line, like Dry cut: £18. A line with no price is a heading.' }
-    ].concat(twin({ t: 'text', id: 'foot', label: 'Bottom line', ask: 'A line at the bottom', opt: true, v: '', max: 32 }, MENU.foot, function (s, api) { return !tidy(s.head) && !tidy(s.rows) && !tidy(s.foot) && !api.file('logo'); }), [
+    ].concat(twin({ t: 'text', id: 'foot', label: 'Bottom line', ask: 'A line at the bottom', opt: true, v: '', max: 44 }, MENU.foot, function (s, api) { return !tidy(s.head) && !tidy(s.rows) && !tidy(s.foot) && !api.file('logo'); }), [
       { t: 'upload', id: 'logo', label: 'Logo', opt: true, cap: 'Upload logo', prop: 'Logo', accept: PICS, types: PICTYPES, help: 'Goes beside or above the heading.' },
       { t: 'colour', id: 'col', label: 'Main colour', v: STYLE[looks[0]].a, palette: PAL, custom: true },
       { t: 'colour', id: 'acc', label: 'Second colour', v: STYLE[looks[0]].b, palette: PAL, custom: true },
@@ -548,7 +563,7 @@
         [INSIDE, 'Cling film, no glue. Reads from the street', '', '', '<rect x="4" y="1" width="92" height="57" fill="#40536A"/><rect x="31" y="6" width="36" height="46" fill="#F6F1E4"/><path d="M31 6h36v9H31z" fill="#142E5C"/><path d="M36 22h16M36 28h13M36 34h17M36 40h12M36 46h15M57 22h5M57 28h5M57 34h5M57 40h5M57 46h5" stroke="#111418" stroke-width="2"/><path d="M4 50L46 1h20L16 58H4zM62 58L96 18v18L78 58z" fill="#fff" opacity=".28"/><path d="M5.5 2.5h89v54h-89z" fill="none" stroke="#1B222B" stroke-width="3"/>'],
         [OUTSIDE, 'White vinyl with a clear layer over the print', '', '', '<rect x="4" y="1" width="92" height="57" fill="#40536A"/><path d="M4 50L46 1h20L16 58H4zM62 58L96 18v18L78 58z" fill="#fff" opacity=".2"/><path d="M5.5 2.5h89v54h-89z" fill="none" stroke="#1B222B" stroke-width="3"/><rect x="33" y="8" width="36" height="46" fill="#0A121D" opacity=".35"/><rect x="31" y="6" width="36" height="46" fill="#F6F1E4"/><path d="M31 6h36v9H31z" fill="#142E5C"/><path d="M36 22h16M36 28h13M36 34h17M36 40h12M36 46h15M57 22h5M57 28h5M57 34h5M57 40h5M57 46h5" stroke="#111418" stroke-width="2"/><path d="M12 10l-3 7M22 24l-3 7M84 12l-3 7M90 30l-3 7M14 36l-3 7M80 44l-3 7" stroke="#CFE4F5" stroke-width="1.8"/>']
       ] },
-      { t: 'cards', id: 'size', label: 'Size', v: 'A3', opts: Object.keys(SHEET).map(function (k) { return [k, SHEET[k][0] + ' × ' + SHEET[k][1] + ' cm, up to ' + SHEET[k][2] + ' rows']; }) },
+      { t: 'cards', id: 'size', label: 'Size', v: 'A3', opts: Object.keys(SHEET).map(function (k) { return [k, SHEET[k][0] + ' × ' + SHEET[k][1] + ' cm, up to ' + SHEET[k][2] + ' rows']; }), help: 'The price includes setting out your rows.' },
       { t: 'chips', id: 'way', label: 'Which way round', v: 'Tall', opts: ['Tall', 'Wide'] },
       { t: 'chips', id: 'holes', label: 'Holes for screws', v: noHoles, opts: HOLES, when: function (s) { return s.made === ONWALL; }, help: 'Drilled 5 mm, no extra cost. Screws are not included.' },
       { t: 'qty', v: 1, presets: [1, 2, 5, 10] },
@@ -589,9 +604,9 @@
     },
     meta: function (s) { var d = this.dims(s); return d[0] + ' × ' + d[1] + ' cm · ' + { 'Board': '3 mm aluminium board', 'On the window, inside': 'cling, inside the glass', 'On the window, outside': 'vinyl, outside the glass' }[s.made]; },
     props: function (s, api) {
-      var d = this.dims(s), b = s.made === ONWALL, c = function (k) { return api.colour(s[k], PAL).name; };
-      return { 'Made as': b ? 'Board: aluminium composite 3 mm, matt laminate, square corners' : s.made, Size: s.size + (s.way === 'Wide' ? ' wide' : ' tall'), 'Size (cm)': d[0] + ' wide x ' + d[1] + ' high', Holes: !b ? '' : s.holes === noHoles ? 'None' : s.holes + ', 5 mm, ' + edge(d) + ' cm in from both edges',
-        Print: b ? '' : s.made === INSIDE ? 'MIRRORED (reverse print), white behind. The print file is the right way round: mirror it' : 'Right way round on white', Laminate: b ? '' : s.made === INSIDE ? 'None' : 'Gloss',
+      var d = this.dims(s), b = s.made === ONWALL, c = function (k) { return api.colour(s[k], PAL).name; }, f = api.file('logo');
+      return { Material: b ? 'Aluminium board, 3 mm composite' : s.made === INSIDE ? 'Window film for inside the glass (cling film, no glue)' : 'Window film for outside the glass (white vinyl)', Size: s.size + (s.way === 'Wide' ? ' wide' : ' tall'), 'Size (cm)': d[0] + ' wide x ' + d[1] + ' high', Holes: !b ? '' : s.holes === noHoles ? 'None' : s.holes + ', 5 mm, ' + edge(d) + ' cm in from both edges of the board',
+        Print: b ? '' : s.made === INSIDE ? 'MIRRORED (reverse print), white behind. The print file is the right way round: mirror it' : 'Right way round on white', Laminate: b ? 'Matt' : s.made === INSIDE ? 'None' : 'Gloss', Corners: b ? 'Square' : '', 'Print size (mm)': f && !f.img ? '' : VED.printSize(d),
         Look: s.look, Colours: 'main ' + c('col') + ', second ' + c('acc'), Heading: tidy(s.head), Rows: rowsOf(s.rows).map(function (r) { return r.p ? r.s + ' ' + r.p : '[' + r.s + ']'; }).join(' | '), 'Bottom line': tidy(s.foot) };
     },
     eg: function (s) { return s.rows === MENU.rows + EG || s.head === MENU.head + EG; },
@@ -607,7 +622,7 @@
     },
     printFiles: function (s, api) {
       var d = this.dims(s), f = api.file('logo'); if (f && !f.img) return [];
-      return document.fonts.ready.then(function () { return jpg(priceList(s, api).L, d[0], d[1], SHEET[s.size][4], 'price-list-' + s.size + '-' + (s.way === 'Wide' ? 'wide' : 'tall') + '.jpg'); }).then(function (file) { return [{ label: 'Print file', file: file }]; });
+      return document.fonts.ready.then(function () { return jpg(priceList(s, api).L, d[0], d[1], SHEET[s.size][4], 'price-list-' + s.size + '-' + (s.way === 'Wide' ? 'wide' : 'tall') + '-' + d.join('x') + 'cm'); }).then(function (file) { return [{ label: 'Print file', file: file }]; });
     }
   });
 
@@ -778,8 +793,8 @@
         return looks.map(function (L) { return [L, '', '', '', once(['car', L, s.kind, document.fonts.status].join(), function () { return svg(showBoard({ look: L, a: VED.colour(TWO(L)[0], PAL).hex, b: VED.colour(TWO(L)[1], PAL).hex, kind: s.kind, name: 'KERVO', year: KIND[s.kind].year, facts: factsOf('Year: ' + KIND[s.kind].year + '\nMiles: 61,400\nPaint: 2019') }, 24, 14.4).L, 2, 1, 4); })]; });
       } }
     ].concat(
-      kinds('name', { t: 'text', label: 'Name', ask: 'Its name, or make and model', req: true, reqName: 'its name', v: '', max: 26 }),
-      [].concat.apply([], KINDS.map(function (K) { return twin({ t: 'text', id: 'year', label: 'Year', opt: true, v: '', max: 10 }, KIND[K].year, blank, function (s) { return s.kind === K; }); })), [
+      kinds('name', { t: 'text', label: 'Name', ask: 'Its name, or make and model', req: true, reqName: 'its name', v: '', max: 40 }),
+      [].concat.apply([], KINDS.map(function (K) { return twin({ t: 'text', id: 'year', label: 'Year', opt: true, v: '', max: 16 }, KIND[K].year, blank, function (s) { return s.kind === K; }); })), [
       { t: 'upload', id: 'photo', label: 'Photo', ask: 'Your photo', req: true, reqName: 'your photo', cap: 'Upload photo', prop: 'Photo', accept: '.jpg,.jpeg,.jfif,.png,.webp', types: 'JPG · PNG · max 20 MB', help: 'Side on or three quarters, with nothing in front of it, works best.' },
       { t: 'chips', id: 'ori', label: '', v: '', opts: [], when: function () { return false; } },   /* never shown: the engine puts its "Which part to keep" after it */
       /* takes that question's place while it isn't there. The page is redrawn place by place: without this, a photo that arrives while they
@@ -787,9 +802,9 @@
       { t: 'info', id: 'space', html: '', when: function (s, api) { return !VED.products['show-boards'].steps.filter(function (k) { return k.id === 'keep'; })[0].when(s, api); } }
       ], kinds('facts', { t: 'area', label: 'Facts', ask: 'The facts', req: true, reqName: 'the facts', v: '', help: 'One to a line, like Engine: 1,998 cc.' }),
       twin({ t: 'area', id: 'story', label: 'Story', ask: 'Its story', opt: true, v: '', help: 'A few lines, under the photo.' }, TALE, blank),
-      twin({ t: 'text', id: 'owner', label: 'Owner', ask: 'Whose is it?', opt: true, v: '', max: 32 }, OWNER, blank),
+      twin({ t: 'text', id: 'owner', label: 'Owner', ask: 'Whose is it?', opt: true, v: '', max: 40 }, OWNER, blank),
       twin({ t: 'text', id: 'link', label: 'Link', ask: 'A link for a QR code', opt: true, v: '', max: 200, help: 'Your build thread, Instagram or YouTube. It goes on as a code people scan with their phone.' }, LINK, blank), [
-      { t: 'text', id: 'scan', label: 'Words by the code', v: SCAN, max: 24, ph: SCAN, when: function (s) { return !!link(s.link); } },
+      { t: 'text', id: 'scan', label: 'Words by the code', v: SCAN, max: 32, ph: SCAN, when: function (s) { return !!link(s.link); } },
       { t: 'colour', id: 'col', label: 'Main colour', v: TWO(looks[0])[0], palette: PAL, custom: true },
       { t: 'colour', id: 'acc', label: 'Second colour', v: TWO(looks[0])[1], palette: PAL, custom: true },
       { t: 'cards', id: 'size', label: 'Size', v: 'A3', opts: [['A4', '29.7 × 21 cm, for a bike or a table'], ['A3', '42 × 29.7 cm, for the windscreen or an easel'], ['A2', '59.4 × 42 cm, to stand in front of it']] },
@@ -826,7 +841,7 @@
     meta: function (s) { var d = lying(s); return d[0] + ' × ' + d[1] + ' cm · 3 mm aluminium board · matt'; },
     props: function (s, api) {
       var d = lying(s), t = told(s, api), c = function (k) { return api.colour(s[k], PAL).name; };
-      return { 'Made as': 'Board: aluminium composite 3 mm, printed on the face, matt laminate, rounded corners', Size: s.size + ' wide', 'Size (cm)': d[0] + ' wide x ' + d[1] + ' high', Holes: s.holes === twoHoles ? 'Two at the top, 5 mm, ' + edge(d) + ' cm in from both edges' : 'None', Look: s.look, Colours: 'main ' + c('col') + ', second ' + c('acc'),
+      return { Material: 'Aluminium board, 3 mm composite, printed on the face', Size: s.size + ' wide', 'Size (cm)': d[0] + ' wide x ' + d[1] + ' high', Holes: s.holes === twoHoles ? 'Two at the top, 5 mm, ' + edge(d) + ' cm in from both edges of the board' : 'None', Laminate: 'Matt', Corners: 'Rounded', 'Print size (mm)': VED.printSize(d), Look: s.look, Colours: 'main ' + c('col') + ', second ' + c('acc'),
         'What it is': s.kind, Name: t.name, Year: t.year, Facts: factsOf(s.facts).map(function (r) { return r.p ? r.s + ': ' + r.p : r.s; }).join(' | '), Story: t.story, Owner: t.owner, 'QR code opens': t.q, 'Words by the code': t.q ? t.scan : '' };
     },
     /* shop = 'y' draws the example without the strip across it: only for the picture on the shop's own tile */
@@ -846,7 +861,8 @@
     },
     printFiles: function (s, api) {
       var d = lying(s), f = api.file('photo'); if (!f || !f.img || !factsOf(s.facts).length) return [];
-      return document.fonts.ready.then(function () { return jpg(shown(s, api).L, d[0], d[1], SHEET[s.size][4], 'show-board-' + s.size + '.jpg'); }).then(function (file) { return [{ label: 'Print file', file: file }]; });
+      return document.fonts.ready.then(function () { return jpg(shown(s, api).L, d[0], d[1], SHEET[s.size][4], 'show-board-' + s.size + '-' + d.join('x') + 'cm'); }).then(function (file) { return [{ label: 'Print file', file: file }]; });
     }
   });
+  ['site-boards', 'price-lists', 'show-boards'].forEach(VED.filled);
 })();

@@ -163,8 +163,8 @@
     photoLabel: 'In use',
     steps: [
       { t: 'chips', id: 'head', label: 'Heading', ask: 'What is it for', v: 'Serviced by', opts: ['Serviced by', 'Installed by', 'Tested by', 'Repaired by', OWN], free: true },
-      { t: 'text', id: 'own', label: 'Your own heading', v: '', max: 24, ph: 'Next filter change', demo: 'Next filter change', req: true, reqName: 'the words for the top of the label', when: isOwn },
-      { t: 'text', id: 'name', label: 'Business name', v: '', max: 40, ph: 'KERVO Heating', demo: 'KERVO Heating', req: true, reqName: 'your business name' },
+      { t: 'text', id: 'own', label: 'Your own heading', v: '', max: 32, ph: 'Next filter change', demo: 'Next filter change', req: true, reqName: 'the words for the top of the label', when: isOwn },
+      { t: 'text', id: 'name', label: 'Business name', v: '', max: 60, ph: 'KERVO Heating', demo: 'KERVO Heating', req: true, reqName: 'your business name' },
       { t: 'text', id: 'phone', label: 'Phone number', v: '', max: 22, ph: '07123 456 789', demo: '07123 456 789', req: true, reqName: 'the number customers should call' },
       { t: 'text', id: 'web', label: 'Website or email', opt: true, v: '', max: 45, ph: 'www.kervo.co.uk' },
       { t: 'chips', id: 'lines', label: 'Lines to write on', multi: true, free: true, v: ['Date', 'Next due', 'Engineer'], opts: ['Date', 'Next due', 'Engineer', 'Job no.'], help: 'Tap to add or take off. Write with a permanent marker, and try one first: pens differ.' },
@@ -175,7 +175,7 @@
         });
       } },
       { t: 'colour', id: 'band', label: 'Colour', v: 'Traffic Blue', palette: 'print', custom: true, only: function () { return VED.PALETTES.print.map(function (c) { return c.name; }).filter(function (n) { return n !== 'White'; }); }, help: 'For the strip at the top. The part you write on stays white.' },
-      { t: 'upload', id: 'logo', label: 'Your logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 300, help: 'Your own business labels only: we don’t print trade-scheme logos.' },
+      { t: 'upload', id: 'logo', label: 'Your logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 300, help: 'Your own business label. A scheme’s own labels and stickers (Gas Safe, NICEIC) come from the scheme.' },
       { t: 'chips', id: 'logoas', label: 'Name beside the logo', ask: 'Does your logo already say your name', v: NOLOGO, opts: [NOLOGO, 'Yes, just the logo'], free: true, when: hasLogo },
       { t: 'text', id: 'qr', label: 'QR code', ask: 'QR code to a web page', opt: true, v: '', max: 120, ph: 'www.kervo.co.uk/book', help: function (s) { var u = link(s); return u && isAddress(u) ? 'It opens ' + u + '. Tap “What you get” and scan it with another phone to check.' : 'Type a web address and we add the code, at no extra cost. People scan it to book the next visit.'; } },
       { t: 'chips', id: 'qrsay', label: 'Words under the code', v: 'Scan to book', opts: ['Scan to book', 'Scan for help', 'No words'], free: true, when: function (s) { return !!link(s); } },
@@ -223,15 +223,28 @@
   var unitOf = function (s) { return s.kind === NOUNIT ? '' : s.kind.toUpperCase(); }, uneven = function (s) { return s.step === UNEVEN; };
   /* one on each line is what we ask for. "5, 10, 15" on one line is understood too, and "7,5" is seven and a half */
   var splitUp = function (t) {
-    return String(t || '').split(/[\n;\t]+/).reduce(function (all, l) { return all.concat(/,/.test(l) && !/^\s*\d+,(5|25|75)\s*\D*$/.test(l) ? l.split(/,\s*/) : [l]); }, []).map(function (x) { return x.trim(); }).filter(Boolean);
+    return String(t || '').split(/[\n;\t]+/).reduce(function (all, l) { return all.concat(/,/.test(l) && !/^\s*(\d+\s*[x×*]\s*)?\d+,(5|25|75)\s*(\D*|\D*[x×*]\s*\d+\s*)$/i.test(l) ? l.split(/,\s*/) : [l]); }, []).map(function (x) { return x.trim(); }).filter(Boolean);
+  };
+  /* what stands on each line of their list: { n: number, u: unit, times: how many labels of it, raw: as typed }. "60 x2", "60 ×2" and "2 x 60" are
+     two labels of 60: the weight is the one with a unit or a decimal, or else the bigger one. Not a number, like TOP or BAR: it prints as it is */
+  var WEIGHT = '(\\d{1,4}(?:[.,]\\d{1,2})?)\\s*(kgs?|kilos?|lbs?|pounds?)?', ONE = new RegExp('^' + WEIGHT + '$', 'i'), SOME = new RegExp('^' + WEIGHT + '\\s*[x×*]\\s*' + WEIGHT + '$', 'i');
+  var listOf = function (s) {
+    var unit = function (t) { return t ? (/^k/i.test(t) ? 'KG' : 'LB') : unitOf(s); }, num = function (t) { return String(hundredths(t) / 100); };
+    return splitUp(s.list).map(function (x) {
+      var m = x.match(ONE), k = !m && x.replace(/[()]/g, ' ').trim().match(SOME), last, times;
+      if (m) return { n: num(m[1]), u: unit(m[2]), times: 1, raw: x };
+      if (k) {
+        last = k[2] || /\D/.test(k[1]) ? true : k[4] || /\D/.test(k[3]) ? false : +k[3] <= +k[1];   /* does the count stand last */
+        times = last ? k[3] : k[1];
+        if (/^\d{1,3}$/.test(times) && +times) return { n: num(last ? k[1] : k[3]), u: unit(k[2] || k[4]), times: +times, raw: x };
+      }
+      return { n: x.toUpperCase(), u: '', times: 1, raw: x, word: true };
+    });
   };
   /* what each label of one set says: { n: number, u: unit } */
   var stack = function (s) {
     var u = unitOf(s), a = hundredths(s.first), d = hundredths(s.step === OTHER ? s.stepx : s.step), n = hundredths(s.plates) / 100, out = [], i;
-    if (uneven(s)) return splitUp(s.list).map(function (x) {
-      var m = x.match(/^(\d{1,4}(?:[.,]\d{1,2})?)\s*(kgs?|kilos?|lbs?|pounds?)?$/i);
-      return m ? { n: String(hundredths(m[1]) / 100), u: m[2] ? (/^k/i.test(m[2]) ? 'KG' : 'LB') : u } : { n: x.toUpperCase(), u: '' };
-    });
+    if (uneven(s)) { listOf(s).forEach(function (e) { for (i = 0; i < e.times && out.length < 1500; i++) out.push({ n: e.n, u: e.u }); }); return out; }
     if (isNaN(a)) a = 500; if (!d) d = 500; if (!(n >= 1 && n <= PLATES && n % 1 === 0)) n = 16;   /* a box left empty or half typed: the picture carries on with the usual numbers, the order waits */
     for (i = 0; i < n; i++) out.push({ n: String((a + i * d) / 100), u: u });
     return out;
@@ -268,7 +281,7 @@
       if (i === 2) o += '<g filter="url(#vedws)"><rect x="' + (300 - 2.6 * k) + '" y="' + (y + h / 2 - 2.6 * k) + '" width="' + 9 * k + '" height="' + 5.2 * k + '" fill="#C6CDD6"/><circle cx="' + (300 + 5 * k) + '" cy="' + (y + h / 2) + '" r="' + 9.5 * k + '" fill="url(#vedwk)"/></g>';
     }
     return '<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your labels on the plates of a gym machine"><defs><linearGradient id="vedwp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B2BD"/><stop offset=".12" stop-color="#8B95A2"/><stop offset="1" stop-color="#66707D"/></linearGradient><linearGradient id="vedwr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6C7682"/><stop offset=".4" stop-color="#F4F7FA"/><stop offset="1" stop-color="#5B6470"/></linearGradient><radialGradient id="vedwk" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#F2566C"/><stop offset="1" stop-color="#9C0F26"/></radialGradient><radialGradient id="vedwb" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2C3748"/><stop offset="1" stop-color="#0D121A"/></radialGradient><filter id="vedws" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#05080D" flood-opacity=".6"/></filter></defs>' +
-      '<rect width="600" height="400" fill="url(#vedwb)"/>' + rod(x + w * .1) + rod(x + w * .9) + rod(300) + '<rect x="' + (x - 14) + '" y="' + (y - .8 * k) + '" width="' + (w + 28) + '" height="60" fill="#1C2430"/><path d="M' + (x - 14) + ' ' + y + 'h' + (w + 28) + '" stroke="#4A5666" stroke-width="1.5"/>' + o + D.note('THE LABEL GOES BESIDE THE PIN HOLE, TO SCALE', 386) + '</svg>';
+      '<rect width="600" height="400" fill="url(#vedwb)"/>' + rod(x + w * .1) + rod(x + w * .9) + rod(300) + '<rect x="' + (x - 14) + '" y="' + (y - .8 * k) + '" width="' + (w + 28) + '" height="60" fill="#1C2430"/><path d="M' + (x - 14) + ' ' + y + 'h' + (w + 28) + '" stroke="#4A5666" stroke-width="1.5"/>' + o + D.note(n > full ? 'THE FIRST ' + full + ' OF ' + n + ', BESIDE THE PIN HOLE, TO SCALE' : 'THE LABEL GOES BESIDE THE PIN HOLE, TO SCALE', 386) + '</svg>';
   };
   /* one set on one sheet, 2 mm more colour round each label, with a corner mark where each cut goes */
   var asSheet = function (F, name) {
@@ -296,10 +309,10 @@
       { t: 'chips', id: 'step', label: 'Each plate adds', v: '5', opts: ['2.5', '5', '7', '10', '15', '20', OTHER, UNEVEN], free: true },
       { t: 'text', id: 'stepx', label: 'How much each plate adds', v: '', max: 7, ph: '12.5', demo: '12.5', req: true, reqName: 'how much each plate adds', when: function (s) { return s.step === OTHER; } },
       { t: 'text', id: 'plates', label: 'How many plates', v: '16', max: 2, ph: '16', req: true, reqName: 'how many plates the machine has', when: function (s) { return !uneven(s); }, help: function (s) { return 'Your set: ' + fromTo(stack(s)) + '.'; } },
-      { t: 'area', id: 'list', label: 'Your numbers', v: '', ph: '5\n10\n15\n20\n30\n40', demo: '5\n10\n15\n20\n30\n40', req: true, reqName: 'your numbers, one on each line', when: uneven, help: 'One on each line. Only a few worn out? Type just those.' },
+      { t: 'area', id: 'list', label: 'Your numbers', v: '', ph: '5\n10\n15\n20\n30\n40', demo: '5\n10\n15\n20\n30\n40', req: true, reqName: 'your numbers, one on each line', when: uneven, help: 'One on each line. Two the same? Write 60 x2. Only a few worn out? Type just those.' },
       { t: 'size', id: 'lb', label: 'Label size', unit: 'mm', presets: [[38, 19], [50, 25], [75, 25]], fields: [{ k: 'w', l: 'Width', v: 50, min: 25, max: 150, why: 'the widest we make online' }, { k: 'h', l: 'Height', v: 25, min: 12, max: 60, why: 'the tallest we make online' }], help: 'Measure the flat front of a plate first, beside the pin hole. We don’t cut a hole in the label.' },
       { t: 'colour', id: 'bg', label: 'Label colour', v: 'Black', palette: 'print', help: 'The numbers are white or black, whichever reads best on it.' },
-      { t: 'text', id: 'gym', label: 'Your gym’s name under the number', opt: true, v: '', max: 30, ph: 'KERVO GYM' },
+      { t: 'text', id: 'gym', label: 'Your gym’s name under the number', opt: true, v: '', max: 40, ph: 'KERVO GYM' },
       { t: 'cards', id: 'lam', label: 'Laminate', ask: 'Clear laminate over the print?', v: 'No', opts: [['No', 'For home gyms and light use'], ['Yes', 'A clear film on top, for busy gyms']], help: 'They go on clean, smooth metal: wipe off oil and dust first. Powder-coated? Ask us for one label to try first.' },
       { t: 'chips', id: 'sets', label: 'Machines with these numbers', ask: 'How many machines have these numbers', v: '1', opts: ['1', '2', '3', '4', '5', '6', '8', '10', MORE], help: function (s) { return 'One set of ' + setOf(s) + ' labels for each. Other machines? Use “Add this and do another” below.'; } },
       { t: 'text', id: 'setsx', label: 'How many machines', v: '', max: 3, ph: '12', req: true, reqName: 'how many machines', when: function (s) { return s.sets === MORE; } },
@@ -323,11 +336,14 @@
         if (typed('plates') && !(/^\d+$/.test(typed('plates')) && +typed('plates') >= 1 && +typed('plates') <= PLATES)) out.push(near('plates', 'error', 'Type a whole number from 1 to ' + PLATES + '.'));
         else if (last && +last.n > top) out.push(near('plates', 'warn', 'The last plate says ' + says(last) + '. Check the first number and what each plate adds.'));
       } else if (typed('list')) {
-        var L = R.map(says), twice = L.filter(function (x, i) { return L.indexOf(x) !== i; }), bad = R.filter(function (e) { return says(e).length > 14 || !/^[A-Z0-9 .,\/+-]+$/.test(e.n); });
+        var T = listOf(s), L = T.map(says), twice = L.filter(function (x, i) { return L.indexOf(x) !== i && L.indexOf(x, i + 1) < 0; }), bad = T.filter(function (e) { return says(e).length > 14 || !/^[A-Z0-9 .,\/+-]+$/.test(e.n); });
+        var more = T.filter(function (e) { return e.times > 1; }), odd = T.filter(function (e) { return e.word && bad.indexOf(e) < 0; }).map(function (e) { return e.n; });
         if (!R.length) out.push(near('list', 'error', 'Type at least one number.'));
         if (bad.length) out.push(near('list', 'error', 'We can’t print this as it is: ' + D.esc(bad.slice(0, 3).map(says).join(', ').slice(0, 60)) + '. Use numbers and plain letters, up to 14 on a label.'));
-        if (R.length > 100) out.push(near('list', 'error', 'That’s ' + R.length + ' labels in one set, and it holds up to 100. Several machines alike? List one, then say how many machines below.'));
-        if (twice.length) out.push(near('list', 'warn', D.esc(twice.slice(0, 4).join(', ')) + (twice.length > 1 ? ' are' : ' is') + ' in your list more than once. We print every line. ' + pick('list', L.filter(function (x, i) { return L.indexOf(x) === i; }).join('\n'), 'Take the repeats out')));
+        if (R.length > 100) out.push(near('list', 'error', 'That’s ' + (R.length < 1500 ? R.length : 'over 1,000') + ' labels in one set, and it holds up to 100. Several machines alike? List one, then say how many machines below.'));
+        if (twice.length) out.push(near('list', 'warn', D.esc(twice.slice(0, 4).join(', ')) + (twice.length > 1 ? ' are' : ' is') + ' in your list more than once. We print every line. ' + pick('list', T.filter(function (e, i) { return L.indexOf(L[i]) === i; }).map(function (e) { return e.raw; }).join('\n'), 'Take the repeats out')));
+        if (more.length) out.push(near('list', 'info', 'That makes ' + D.esc(more.slice(0, 4).map(function (e) { return e.times + ' of ' + says(e); }).join(', ')) + (more.length > 4 ? ' and so on' : '') + '. Not what you meant? Give each label a line of its own.'));
+        if (odd.length) out.push(near('list', /\d/.test(odd.join('')) ? 'warn' : 'info', '“' + D.esc(odd.slice(0, 4).join('”, “')) + '”' + (odd.length > 4 ? ' and ' + (odd.length - 4) + ' more' : '') + (odd.length > 1 ? ' aren’t plain numbers, so they print' : ' isn’t a plain number, so it prints') + ' just as typed. For a weight write one number on a line, like 60, or 60 x2 for two the same.'));
       }
       if (gym(s) && F.small < 1.4) out.push(near('gym', 'warn', 'The name comes out only ' + F.small.toFixed(1) + ' mm high on this size. A shorter name or a wider label reads better.'));
       if (s.sets === MORE && typed('setsx') && !(/^\d+$/.test(typed('setsx')) && +typed('setsx') > 0)) out.push(near('setsx', 'error', 'Type a whole number, like 12.'));
@@ -423,7 +439,7 @@
     steps: [
       { t: 'text', id: 'site', label: 'Site or club name', v: '', max: 48, ph: 'KERVO Court', demo: 'KERVO Court', req: true, reqName: 'the name of the site or club' },
       { t: 'chips', id: 'head', label: 'What it says', v: 'Parking permit', opts: ['Parking permit', 'Resident permit', 'Visitor permit', 'Staff permit', 'Member permit', OWN], free: true },
-      { t: 'text', id: 'own', label: 'Your own words', v: '', max: 26, ph: 'Contractor permit', demo: 'Contractor permit', req: true, reqName: 'the words under the name', when: isOwn },
+      { t: 'text', id: 'own', label: 'Your own words', v: '', max: 36, ph: 'Contractor permit', demo: 'Contractor permit', req: true, reqName: 'the words under the name', when: isOwn },
       { t: 'chips', id: 'until', label: 'Valid for', ask: 'How long is it valid', v: AYEAR, opts: [AYEAR, ADATE, NODATE], free: true },
       { t: 'text', id: 'year', label: 'Year', v: '', max: 9, ph: nextYear, demo: nextYear, req: true, reqName: 'the year', when: function (s) { return s.until === AYEAR; } },
       { t: 'text', id: 'date', label: 'End date', v: '', max: 40, ph: '31 December ' + nextYear, demo: '31 December ' + nextYear, req: true, reqName: 'the end date', when: function (s) { return s.until === ADATE; }, help: function (s) { return 'It prints as: ' + (untilWords(s) || 'VALID TO 31 DECEMBER ' + nextYear) + '.'; } },
@@ -477,4 +493,5 @@
       return o;
     }
   });
+  ['service-labels', 'weight-stack-labels', 'parking-permits'].forEach(VED.filled);
 })(window.VED);

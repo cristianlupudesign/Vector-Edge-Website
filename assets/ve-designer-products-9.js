@@ -10,7 +10,7 @@
 (function (VED) {
   'use strict';
   var D = VED.D, SPELL = VED.steps.SPELL, CUT = VED.LIMITS.cut;
-  var F = VED.SET = { PHOTOS: {} };
+  var F = VED.SET = { PHOTOS: {} }, ruler = document.createElement('canvas').getContext('2d');
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var RUN = F.RUN = 'Numbered run', LIST = F.LIST = 'From my list', SAME = F.SAME = 'All the same';
   F.inkOn = function (hex) { return D.lum(hex) > 150 ? '#111418' : '#FFFFFF'; };
@@ -23,8 +23,14 @@
     var cap = D.cap(font), px = h / cap, tw = D.measure(t, font, 100) / 100;
     if (tw * px > w) px = w / tw;
     F.tall = Math.max(F.tall || 0, cap * px);
+    if (F.box) {   /* F.inked is measuring: how far these letters reach, tails and accents too */
+      var f = VED.FONTS[font] || VED.FONTS.Barlow, k = px / 100, base = y + cap * px / 2, m; ruler.font = f.w + ' 100px ' + f.css; ruler.textAlign = { start: 'left', end: 'right' }[anchor] || 'center'; m = ruler.measureText(t);
+      F.box = [Math.min(F.box[0], x - m.actualBoundingBoxLeft * k), Math.min(F.box[1], base - m.actualBoundingBoxAscent * k), Math.max(F.box[2], x + m.actualBoundingBoxRight * k), Math.max(F.box[3], base + m.actualBoundingBoxDescent * k)];
+    }
     return D.text(x, +(y + cap * px / 2).toFixed(2), t, +px.toFixed(3), fill, font, anchor);
   };
+  /* the width and height of all the words in a face, in its own units */
+  F.inked = function (face) { F.box = [1e9, 1e9, -1e9, -1e9]; try { face(); } catch (e) {} var B = F.box; F.box = null; return B[2] > B[0] ? [B[2] - B[0], B[3] - B[1]] : [0, 0]; };
   /* lines of words down the middle of a sticker: [[middle, capital height, words, font, colour], ...] in shares of H.
      A line left blank leaves no hole: the others move to the middle */
   F.rows = function (rows, x, w, y, H, ink) {
@@ -286,7 +292,7 @@
     steps = steps.concat(o.list ? (o.list.steps || F.listSteps(o)) : [], o.mid || []);
     if (Z) {
       if (ZK.length > 1) steps.push({ t: 'chips', id: 'size', label: o.sizeLabel || 'Shape', v: o.size || ZK[0], opts: ZK, when: o.sizeWhen, help: o.sizeHelp });
-      steps.push({ t: 'size', id: 'sz', label: 'Width', unit: W8.cm ? 'cm' : 'mm', when: function (s) { return !zone(s)[2]; }, fields: [{ k: 'w', l: 'Width', v: z0[0] / zu, min: W8.min, max: zmax, step: W8.step || 1 }], help: function (s, api) { return 'Any width from ' + W8.min + ' to ' + zmax(s, api) + ' ' + (W8.cm ? 'cm' : 'mm') + '. The height follows, so the proportions stay the same.'; } });
+      steps.push({ t: 'size', id: 'sz', label: 'Width', unit: W8.cm ? 'cm' : 'mm', when: function (s) { return !zone(s)[2]; }, fields: [{ k: 'w', l: 'Width', v: z0[0] / zu, min: W8.min, max: zmax, step: W8.step || 1 }], help: function (s, api) { var z = o.sayInk && isCut(s) && inked(s, api, list(s, api).slice(0, 1)); return z ? 'Words: about ' + Math.round(z[1] / 10) + ' × ' + Math.round(z[2] / 10) + ' cm. They sit inside the width you set, from ' + W8.min + ' to ' + zmax(s, api) + ' ' + (W8.cm ? 'cm' : 'mm') + '.' : 'Any width from ' + W8.min + ' to ' + zmax(s, api) + ' ' + (W8.cm ? 'cm' : 'mm') + '. The height follows, so the proportions stay the same.'; } });
     }
     if (o.mats) steps.push({ t: 'cards', id: 'mat', label: o.matLabel || 'Material', v: o.mat || Object.keys(o.mats)[0], when: cut ? notCut : null, opts: Object.keys(o.mats).map(function (k) { var m = o.mats[k]; return [k, m[1] || '']; }) });
     (o.colours || []).forEach(function (c) { steps.push({ t: 'colour', id: c[0], label: c[1], v: c[2], palette: c[3] || pal, when: cut ? both(notCut, c[4]) : c[4], eg: c[5] }); });
@@ -298,6 +304,12 @@
     var words = function (n) { return n + ' ' + (n === 1 ? o.word : o.words || o.word + 's'); };
     /* no background: the width and height are an empty frame, so say how tall the biggest letters or numbers in it come out */
     var tall = function (E, s, api) { if (!isCut(s) || o.sizeText) return ''; var e = E[0] || { c: [] }, st = at(s, e), d = dims(st, api); F.tall = 0; o.face(e, st, api, d[0], d[1]); return ', biggest letters or numbers ' + Math.round(F.tall) + ' mm high'; };
+    /* o.sayInk: the size is a space with words in it, and without a background only the words are made. So say how big those are:
+       [narrowest, widest, height] in mm, over the pieces of the list */
+    var inked = function (s, api, E) {
+      var Z = (E.length ? E : [{ c: [] }]).map(function (e) { var st = at(s, e), d = dims(st, api); return F.inked(function () { o.face(e, st, api, d[0], d[1]); }); }), big = function (i) { return Math.max.apply(null, Z.map(function (z) { return z[i]; })); };
+      return [Math.min.apply(null, Z.map(function (z) { return z[0]; })), big(0), big(1)].map(Math.round);
+    };
     var varied = function (E) { return E.some(function (e) { return e.over && ('sz_w' in e.over || 'size' in e.over); }); };
     var lastS = null;
     var base = function (s, api) {
@@ -344,6 +356,7 @@
         if (cut) p.Style = s.style;
         if (ZK.length > 1 && !isCut(s) && !(o.sizeWhen && !o.sizeWhen(s, api))) p.Shape = s.size;
         p.Size = varied(E) ? 'As listed, line by line' : o.sizeText ? o.sizeText(s, api) : Math.round(d[0]) + ' x ' + Math.round(d[1]) + ' mm' + tall(E, s, api);
+        if (o.sayInk && isCut(s) && !varied(E)) { var ink = inked(s, api, E.slice(0, 200)); p.Size += '. Words: about ' + (ink[1] - ink[0] > 2 ? ink[0] + ' to ' : '') + ink[1] + ' x ' + ink[2] + ' mm'; }
         if (isCut(s)) { var cc = api.colour(s.cutcol, 'oracal'); p['Vinyl colour'] = cc.name + (cc.code ? ' ' + cc.code : ''); }
         else {
           if (o.mats) p.Material = s.mat;
@@ -479,7 +492,19 @@
     },
     sizeText: function (s) { return s.h_h * 10 + ' mm digits' + (s.pos.indexOf('Roof') > -1 ? ', roof ' + parseInt(s.rh, 10) * 10 + ' mm' : ''); },
     note: function (s) { return s.pos.length + ' NUMBER' + (s.pos.length === 1 ? '' : 'S') + ' PER VEHICLE'; },
-    props: function (s, api, E) { var n = E.length * s.pos.length; return { Positions: s.pos.join(', ') + (n > 1 ? ' (' + n + ' numbers in all)' : ''), 'Digit height (mm)': s.h_h * 10, 'Roof digit height (mm)': s.pos.indexOf('Roof') > -1 ? parseInt(s.rh, 10) * 10 : '', Font: s.font, 'Extra line': fleetLine(s), Vinyl: !F.isCut(s) ? '' : s.film !== DOORS ? s.film : 'Reflective on the doors, standard vinyl on every other place' }; },
+    /* how tall the letters of the extra line are drawn, in mm */
+    lineCap: function (s, api) { var L = fleetLine(s); return L ? Math.min(s.h_h * 3, this.dims(s, api)[0] * .86 / (D.measure(L, 'Barlow', 100) / 100) * D.cap('Barlow')) : 0; },
+    props: function (s, api, E) {
+      var n = E.length * s.pos.length, self = this, roofed = function (st) { return parseInt(st.rh, 10) / st.h_h; }, sides = function (st) { return st.pos.some(function (p) { return p !== 'Roof'; }); };
+      /* every number the same? Then once. A line of their list can have its own height, font, places or background: then each size and the numbers it is for */
+      var by = function (f) {
+        var K = [], G = {}, A = E.length ? E : [{ c: [] }]; A.forEach(function (e) { var v = f(F.at(s, e)); if (!v) return; if (!G[v]) { G[v] = []; K.push(v); } G[v].push(e.c[0]); });
+        return K.length === 1 && G[K[0]].length === A.length ? K[0] + (A.length > 1 ? ', the same for every number' : '') : K.map(function (v) { return v + ' for ' + G[v].join(', '); }).join('; ');
+      };
+      var panel = function (st, k) { var d = self.dims(st, api); return d.map(function (v) { return Math.round(+(v * k).toFixed(2)); }).join(' x '); }, size = by(function (st) { return !F.isCut(st) && sides(st) ? panel(st, 1) : ''; }), roof = by(function (st) { return !F.isCut(st) && has(st, 'Roof') ? panel(st, roofed(st)) : ''; });
+      return { Positions: s.pos.join(', ') + (n > 1 ? ' (' + n + ' numbers in all)' : ''), 'Digit height (mm)': s.h_h * 10, 'Roof digit height (mm)': s.pos.indexOf('Roof') > -1 ? parseInt(s.rh, 10) * 10 : '', Font: s.font, 'Panel size (mm)': size, 'Roof panel size (mm)': roof, Material: size || roof ? 'Printed vinyl, rounded corners' : '', 'Extra line': fleetLine(s),
+        'Extra line letter height (mm)': by(function (st) { var h = self.lineCap(st, api); return h ? (sides(st) ? Math.round(h) : '') + (has(st, 'Roof') ? (sides(st) ? ', on the roof ' : 'on the roof ') + Math.round(h * roofed(st)) : '') : ''; }), Vinyl: !F.isCut(s) ? '' : s.film !== DOORS ? s.film : 'Reflective on the doors, standard vinyl on every other place' };
+    },
     face: function (e, s, api, W, H) {
       var nh = s.h_h * 10, L = fleetLine(s), ink = F.ink(s, api, 'ink'), cy = L ? H / 2 - nh * .32 : H / 2;
       return T(W / 2, cy, e.c[0] || '101', W * .86, nh, ink, s.font) + (L ? T(W / 2, cy + nh * .5 + nh * .42, L, W * .86, nh * .3, ink, 'Barlow') : '');
@@ -539,7 +564,7 @@
       { t: 'text', id: 'url', label: 'QR link', v: '', max: 200, ph: 'https://brightbuild.co.uk/feedback', rule: 'url', when: driveQR, help: function (s) { return s.nums === NONE && isNotice(s) ? 'Every code opens this link.' : 'Each code adds its own fleet number to the link (…?id=VAN 12), so you know which vehicle it was. With No numbers every code opens the same link.'; } }
     ],
     list: Object.assign({}, FLEET, { modes: [RUN, LIST, NONE], label: 'Fleet numbers', help: function (s) { return isNotice(s) ? 'No numbers: every sticker is the same. With numbers, each vehicle’s own one stands small under the words.' : 'No numbers: every sticker is the same, without the “Quote 101” line.'; } }),
-    sizes: { 'Standard': [300, 150] }, widths: { min: 15, max: 58, cm: true },
+    sizes: { 'Standard': [300, 150] }, widths: { min: 15, max: 58, cm: true }, sayInk: true,
     mats: { 'Outdoor vinyl, laminated': [1, 'Made for outdoors'], 'Magnetic': [1.6, 'Moves between vehicles'] },
     colours: [['bg', 'Background', 'Safety Yellow'], ['ink', 'Text', 'Black']],
     rate: .012, minEach: 3,
@@ -555,7 +580,8 @@
     codes: function (s) { return driveQR(s) ? s.url : ''; },
     props: function (s) {
       var n = isNotice(s), b = n && driveBox(s, 200, 100), R = n && notice(s, b.tw, String(s.small || '').trim() || s.nums !== NONE ? 62 : 78).rows;
-      return { Words: n ? R.join(' ') : '', 'On rows': n && R.length > 1 ? R.join(' / ') : '', 'Small line under it': n ? String(s.small || '').trim() : '', Heading: n ? '' : s.head, Phone: n ? '' : s.phone, Website: n ? '' : s.web, 'QR link': driveQR(s) ? s.url + (s.nums === NONE ? '' : ' (+ ?id=fleet number)') : '' };
+      var thin = n ? (underIt({ c: [s.nums === NONE ? '' : '1'] }, s) ? ['the small line'] : []) : (s.nums === NONE ? [] : ['the Quote line']).concat(String(s.web || '').trim() ? 'the website' : []);
+      return { Words: n ? R.join(' ') : '', 'On rows': n && R.length > 1 ? R.join(' / ') : '', 'Small line under it': n ? String(s.small || '').trim() : '', Heading: n ? '' : s.head, Phone: n ? '' : s.phone, Website: n ? '' : s.web, 'QR link': driveQR(s) ? s.url + (s.nums === NONE ? '' : ' (+ ?id=fleet number)') : '', Font: F.isCut(s) ? BLACK + (thin.length ? ', ' + thin.join(' and ') + ' in Barlow Condensed Bold' : '') : '' };
     },
     face: function (e, s, api, W, H) {
       var ink = F.ink(s, api, 'ink'), b = driveBox(s, W, H), q = b.q, qs = b.qs, qx = b.qx, tw = b.tw, cx = b.cx;

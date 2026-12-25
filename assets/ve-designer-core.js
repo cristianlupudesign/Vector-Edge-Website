@@ -126,9 +126,16 @@
       if (!(k in was) || (mine ? k === '_view' : /^(_view|notes|fitpc)$/.test(k)) || typeof S[k] === 'boolean' || !off(S[k], was[k])) return;
       d[k] = days(S[k]) ? Object.keys(S[k]).reduce(function (o, j) { if (off(S[k][j], was[k][j])) o[j] = S[k][j]; return o; }, {}) : S[k];
     });
-    u = location.origin + '/pages/design-online?p=' + cfg.key + (mine ? '#my=' : '#d=') + btoa(unescape(encodeURIComponent(JSON.stringify(mine && uploads().length ? Object.assign({ _f: 1 }, d) : d)))).replace(/=+$/, '');
-    u = u.replace(/=+$/, '');
-    return !mine && u.length > 400 ? '' : u;
+    var link = function () { return (location.origin + '/pages/design-online?p=' + cfg.key + (mine ? '#my=' : '#d=') + btoa(unescape(encodeURIComponent(JSON.stringify(d))))).replace(/=+$/, ''); }, left = [], long;
+    if (mine && uploads().length) d = Object.assign({ _f: 1 }, d);
+    u = link();
+    /* an order line takes 400 characters. A long list or text stays out of the link then, longest first: the order has it in full */
+    while (!mine && u.length > 400) {
+      long = Object.keys(d).filter(function (k) { return k !== '_l' && String(d[k]).length > 24; }).sort(function (a, b) { return String(d[b]).length - String(d[a]).length; })[0];
+      if (!long) return '';
+      delete d[long]; left.push(long); d._l = left; u = link();
+    }
+    return u;
   }
   function openLink() {
     var m = location.hash.match(/^#(d|my)=([\w+\/=]+)$/), d;
@@ -137,7 +144,7 @@
     S = initState(cfg); S._view = cfg.photoOnly ? '' : 'flat';
     Object.keys(S).forEach(function (k) { if (typeof S[k] !== 'boolean' && typeof d[k] === typeof S[k] && Array.isArray(d[k]) === Array.isArray(S[k])) S[k] = days(S[k]) ? Object.keys(S[k]).reduce(function (o, j) { o[j] = typeof d[k][j] === typeof S[k][j] ? clean(d[k][j]) : S[k][j]; return o; }, {}) : clean(d[k]); });
     known();
-    if (m[1] === 'd') return 'This is the design from an order. The customer’s own files are on the order line.';
+    if (m[1] === 'd') return 'This is the design from an order. The customer’s own files are on the order line.' + (Array.isArray(d._l) ? ' <b>Too long for this link, so not in it: ' + cfg.steps.filter(function (st) { return st.id && d._l.indexOf(st.id) > -1; }).map(function (st) { return esc(st.label || st.id); }).join(', ') + '. Read it on the order.</b>' : '');
     history.replaceState(null, '', location.pathname + location.search);   /* from here on a refresh keeps their changes */
     return 'This is the design you were sent, ready to carry on.' + (d._f ? ' <b>A link can’t carry a file: please add the logo or picture again.</b>' : '');
   }
@@ -260,7 +267,7 @@
       var pre = st.presets ? '<div class="ved-chips">' + st.presets.map(function (p) { var on = p.every(function (v, i) { return S[st.id + '_' + st.fields[i].k] === v; }); return '<button type="button" class="ved-chip" data-preset="' + st.id + '" data-v="' + p.join(',') + '" aria-pressed="' + on + '">' + p.join(' × ') + small(on ? '' : extra(function (s) { p.forEach(function (v, i) { s[st.id + '_' + st.fields[i].k] = v; }); })) + '</button>'; }).join('') + '</div>' : '';
       /* the width (or the only measurement) gets a slider; the box beside it still takes a typed size */
       var slid = st.fields.filter(function (f) { return /wid/i.test(f.l); })[0] || (st.fields.length === 1 ? st.fields[0] : null);
-      var range = !slid || st.slider === false ? '' : '<input type="range" class="ved-range" id="' + ID(st, slid.k) + '-r" data-k="' + st.id + '_' + slid.k + '" data-size="' + st.id + '" min="' + val(slid.min, S) + '" max="' + val(slid.max, S) + '" step="' + (slid.step || 1) + '" value="' + S[st.id + '_' + slid.k] + '" aria-label="' + esc(slid.l) + '">';
+      var range = !slid || st.slider === false ? '' : '<input type="range" class="ved-range" id="' + ID(st, slid.k) + '-r" data-k="' + st.id + '_' + slid.k + '" data-size="' + st.id + '" min="' + val(slid.min, S) + '" max="' + val(slid.max, S) + '" step="' + (slid.slide || slid.step || 1) + '" value="' + S[st.id + '_' + slid.k] + '" aria-label="' + esc(slid.l) + '">';
       return range + '<div class="ved-dims">' + st.fields.map(function (f) { return '<label class="ved-dim"><input type="number" inputmode="decimal" id="' + ID(st, f.k) + '" data-k="' + st.id + '_' + f.k + '" data-size="' + st.id + '" min="' + val(f.min, S) + '" max="' + val(f.max, S) + '" step="' + (f.step || 1) + '" value="' + S[st.id + '_' + f.k] + '"><span>' + (st.unit || 'cm') + ' ' + esc(f.l) + '</span></label>'; }).join('') + '</div>' + pre;
     },
     cards: function (st, picker) {
@@ -527,7 +534,7 @@
   }
   function applySize(st, key, raw) {
     var f = st.fields.filter(function (x) { return st.id + '_' + x.k === key; })[0], step = f.step || 1;
-    var v = Math.round(raw / step) * step, msg = '';
+    var v = +(Math.round(raw / step) * step).toFixed(2), msg = '';
     if (isNaN(v)) v = f.v;
     var max = val(f.max, S), min = val(f.min, S);
     delete want[key];
@@ -816,12 +823,17 @@
     el.innerHTML = '<div class="ved-step"><div class="ved-label"><span>' + esc(fam.ask || 'What do you need') + '</span></div><div class="ved-cards">' + fam.members.map(function (m) { return '<button type="button" class="ved-card" data-fam="' + esc(m[1]) + '" aria-pressed="' + (m[1] === cfg.key) + '"><span class="h">' + esc(m[0]) + '</span>' + (m[2] ? '<span class="s">' + esc(m[2]) + '</span>' : '') + '</button>'; }).join('') + '</div></div>';
   }
   function useMember(k) { cfg = VED.products[k]; S = initState(cfg); recall(S); unstash(S); notes = {}; want = {}; sent = ''; flash = null; within(); familyPick(); renderSteps(); paint(); readCart(); backFiles(); }
+  /* self in VED.OPTIONS: worn, hung up or stuck on by whoever ordered it. Nobody has that fitted, so the page doesn't offer it */
+  function fitline() {
+    var own = root.dataset.fitted || cfg.fitted;
+    return !own && ((VED.OPTIONS || {})[cfg.key] || {}).self ? '' : '<span class="ved-fitted">' + (own ? esc(own) : 'Supplied ready to fit. Want it fitted? ' + quoteLink('Get a free mockup') + ' — West London, we come to you.') + '</span>';
+  }
   function shell() {
     root.innerHTML = '<a class="ved-back" href="' + esc(opts.hub) + '">← All designers</a><div class="ved-shell">' + (root.dataset.head === 'off' ? '' : '<div class="ved-head"><div><span class="ved-eyebrow">' + esc((fam || cfg).eyebrow || 'Design online · Made in Ruislip') + '</span><h1 class="ved-name">' + headline(root.dataset.title || (fam || cfg).name) + '</h1></div><div class="ved-facts">' + esc((fam || cfg).facts) + '</div></div>') +   /* data-head="off": the page renders its own H1 */
       '<div class="ved-grid"><div class="ved-stagecol"><div class="ved-stagewrap"><div class="ved-stage"></div><div class="ved-views" role="group" aria-label="Preview view" hidden></div><div class="ved-stagefoot ved-mono"><span class="ved-meta"></span><span class="ved-foot2">Preview to scale · not a print proof</span></div></div></div>' +
       '<div class="ved-rail"><div class="ved-family"></div><div class="ved-steps"></div><div class="ved-msgs" aria-live="polite"></div><div class="ved-pricebar"><div class="ved-pricerow"><span class="ved-eyebrow">Total</span><span><span class="ved-total">£0</span><div class="ved-unit"></div><div class="ved-post"></div></span></div>' +
       '<button class="ved-btn ved-add" type="button">' + label() + '<span aria-hidden="true">→</span></button><a class="ved-btn is-quote ved-quote" href="' + esc(opts.quote) + '" hidden>' + esc(root.dataset.quoteLabel || 'Get a free mockup and price') + '</a></div>' +
-      '<div class="ved-next"><button class="ved-btn is-quote ved-again" type="button">Add this and do another</button><span class="ved-sub ved-made"></span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span><span class="ved-fitted">' + (root.dataset.fitted || cfg.fitted ? esc(root.dataset.fitted || cfg.fitted) : 'Supplied ready to fit. Want it fitted? ' + quoteLink('Get a free mockup') + ' — West London, we come to you.') + '</span><span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
+      '<div class="ved-next"><button class="ved-btn is-quote ved-again" type="button">Add this and do another</button><span class="ved-sub ved-made"></span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span>' + fitline() + '<span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
   }
   function hub() {
     var groups = {}, html = '<div class="ved-hubhead"><span class="ved-eyebrow">Design online · Made in Ruislip</span><h1>Design it here. <em>We make it.</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery ' + money(POST) + ', free from ' + money(POST_FREE) + '.</p></div>';

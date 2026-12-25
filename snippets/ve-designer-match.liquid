@@ -40,7 +40,9 @@ service label,service stick,serviced by,service due,next due,next service,boiler
 label+qr,qr+asset,qr+tag > id-labels,qr-codes,nfc-tags
 loyalty,stamp card,reward card > qr-codes,nfc-tags
 price list,pricelist,price board,price sign,price+salon,price+barber,tariff,barber,salon,nail bar,hairdress,treatment,menu board,menu sign,menu poster > price-lists,opening-hours,window-lettering
-table+qr,menu,restaurant,cafe,pub > venue-qr,review-plate,qr-codes
+table+qr,menu+qr > venue-qr,review-plate,qr-codes
+menu > price-lists,venue-qr,review-plate
+restaurant,cafe,pub.,pubs. > price-lists,venue-qr,opening-hours
 wifi,wi fi,scan to pay,tap plate,booking page,appointment > review-plate,qr-codes,nfc-tags,price-lists
 loyalty > nfc-tags,qr-codes,venue-qr
 wifi,wi fi > qr-codes,venue-qr
@@ -48,7 +50,7 @@ qr > qr-codes,id-labels,venue-qr
 service+label,service+sticker,serviced by,tested by,installed by,repaired by,next due,service+due,servicing,inspection,boiler,oil change,test label,test sticker,engineer+label > service-labels,id-labels
 weight stack,weight+label,weight+sticker,gym,dumbbell > weight-stack-labels,floor-graphics,canvas
 asset,barcode,bar code,serial,id label,id tag,equipment label,equipment tag,inventory,numbered,sequential > id-labels,qr-codes
-name+number,squad,football,shirt number,kit number,sponsor+shirt,sponsor+kit,club badge,team badge,team kit > kit-numbers,workwear
+name+number,squad,football,shirt number,kit number,sponsor+shirt,sponsor+kit,club badge,team badge,team kit,team+shirt,team+top,team+name > kit-numbers,workwear
 marshal,steward > marshal-vests,workwear
 hi vis,hivis,hiviz,high vis,vest > workwear,marshal-vests
 staff names,name+shirt,name+uniform > workwear,kit-numbers
@@ -79,10 +81,12 @@ house number,door number,building,door sign,name sign,wayfinding,wall sign,lette
 parking,street sign,roadside,road side,driveway,arrow,direction,notice,dibond,foamex,aluminium,warning,caution,beware,smoking,cctv,private > small-signage,building-signs
 two sided,double sided,2 sided > two-sided-stickers,window-posters
 van+stick,van+decal,car+stick,car+decal,vehicle+stick,vehicle+decal,bumper > cut-vinyl,vehicle-lettering,sticker
+classic+car,classic+van,classic+bike,vintage+car,vintage+van,vintage+bike,car meet > show-boards,car-canvas,vehicle-lettering
 window+stick,window+decal > window-posters,two-sided-stickers,window-lettering
 plumb,electrician,builder,roofer,gardener,landscap,cleaner,cleaning,painter,decorator,joiner,carpenter,plasterer,handyman,mechanic,locksmith,valet,dog walk,trade.,trades.,tradesm > van-trades,site-boards,workwear
 van+price,van+cost,van+much,van+quote,vehicle+price > svc-prices,svc-van,van
 luton,box van,trailer > van,svc-van,svc-quote
+car sign > magnetic-signs,vehicle-lettering,svc-van
 van,vehicle,car.,cars.,truck,lorry,transit,sprinter,crafter,caddy,vivaro,trafic,vito,berlingo,fleet,livery,wrap > svc-van,van,vehicle-lettering,magnetic-signs
 signwrit,sign writ > svc-van,svc-shop,svc-office
 window,shop,glass,letter,lettr,leter > window-lettering,window-posters,opening-hours
@@ -94,6 +98,8 @@ decal,cut vinyl,vinyl,vynil,vinal > cut-vinyl,sticker,window-lettering
 sticker,stick,stik,transfer > sticker,sticker-sheets,cut-vinyl
 logo,artwork > sticker,cut-vinyl,workwear
 sponsor > kit-numbers,banner,workwear
+jersey,sport+shirt,sport+kit,rugby,netball,cricket,hockey,basketball,sunday league > kit-numbers,workwear
+shirt > workwear,kit-numbers
 club,event,rally,race > club-stickers,marshal-vests,kit-numbers
 door,gate.,entrance > building-signs,window-lettering,opening-hours
 fitting,fitter,fitted,install > svc-quote,svc-van,svc-shop

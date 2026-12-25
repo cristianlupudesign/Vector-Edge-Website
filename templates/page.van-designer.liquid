@@ -53,13 +53,14 @@
         <div class="v4-step">
           <p class="v4-label"><b>01</b> Your vehicle</p>
           <div class="v4-cards" id="vd2-vehicles"></div>
-          {%- comment -%} Only for a trailer or a box van: the customer types the flat part, the picture is drawn to it {%- endcomment -%}
+          {%- comment -%} Only for a trailer or a box van: the customer types the flat part, the picture is drawn to it. Empty boxes are fine: our example then, and the order says so {%- endcomment -%}
           <div class="vd2-size v4-hide" id="vd2-size">
             <p class="vd2-sizeh">The flat part of one side</p>
             <div class="vd2-sizer">
               <label for="vd2-size-w">Width<span class="b"><input type="text" id="vd2-size-w" inputmode="decimal" maxlength="9" autocomplete="off"><i>cm</i></span></label>
               <label for="vd2-size-h">Height<span class="b"><input type="text" id="vd2-size-h" inputmode="decimal" maxlength="9" autocomplete="off"><i>cm</i></span></label>
             </div>
+            <p class="vd2-eg" id="vd2-size-eg" role="status"></p>
             <p class="v4-note">Measure only the flat, smooth part. Leave out trims, rivets, hinges, windows, vents and the ramp hinge. The other side gets the same.</p>
             <p class="vd2-sizeh">The back</p>
             <div class="vd2-plats" id="vd2-size-backs"></div>
@@ -78,11 +79,11 @@
           <div class="v4-swrow" id="vd2-paint"></div>
           <div class="v4-fields" style="margin-top:14px;">
             <div class="v4-f show"><label for="vd2-make" id="vd2-makel">Make &amp; model</label><input type="text" id="vd2-make" maxlength="100" placeholder="e.g. Ford Transit Custom 2021"></div>
-            <div class="v4-f show"><label for="vd2-reg">…or your registration</label>
+            <div class="v4-f show" id="vd2-regf"><label for="vd2-reg">…or your registration</label>
               <div class="v4-plate"><span class="gb">UK</span><input type="text" id="vd2-reg" maxlength="8" placeholder="AB12 CDE" autocapitalize="characters"></div>
             </div>
           </div>
-          <p class="v4-note">We cut the graphics to fit your exact vehicle.</p>
+          <p class="v4-note" id="vd2-exact">We cut the graphics to fit your exact vehicle.</p>
         </div>
 
         <div class="v4-step">
@@ -128,10 +129,10 @@
             <div class="vd2-el" id="vd2-run-row">
               <label class="vd2-tg"><input type="checkbox" id="vd2-run" aria-labelledby="vd2-run-name"><span></span></label>
               <div class="vd2-eb"><span class="vd2-en" id="vd2-run-name">A number on each van</span>
-                <label for="vd2-run-from">First number</label><input type="text" id="vd2-run-from" inputmode="numeric" maxlength="3" autocomplete="off">
+                <label for="vd2-run-from">First number</label><input type="text" id="vd2-run-from" maxlength="8" autocapitalize="characters" autocomplete="off">
                 <span class="vd2-hint" id="vd2-run-hint"></span></div>
             </div>
-            <label for="vd2-regs">Registrations, one per line, if you like</label>
+            <label for="vd2-regs" id="vd2-regsl">Registrations, one per line, if you like</label>
             <textarea id="vd2-regs" rows="3" maxlength="120" placeholder="AB12 CDE&#10;AB12 CDF&#10;AB12 CDG" autocapitalize="characters" autocomplete="off"></textarea>
             <p class="v4-note" id="vd2-regs-note" role="status"></p>
           </div>

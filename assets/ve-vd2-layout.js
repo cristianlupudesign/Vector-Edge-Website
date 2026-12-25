@@ -28,7 +28,7 @@
     { k: 'badges', n: 'Accreditations', on: false, ph: 'Fully insured, Gas Safe registered, Checkatrade', max: 160, hint: 'Type them, or upload the scheme logos you are entitled to use' },
     { k: 'promo', n: 'Highlight badge', on: false, ph: 'Free quotes', max: 22 },
     { k: 'stripeText', n: 'Text in the stripe', on: false, ph: 'Free quotes · Fully insured · Local & reliable', max: 70 },
-    { k: 'number', n: 'Race / fleet number', on: false, ph: '27', max: 4, hint: 'Big on the race-style designs, a small roundel on the others' }
+    { k: 'number', n: 'Race / fleet number', on: false, ph: '27', max: 8, hint: 'Big on the race-style designs, small on the others' }
   ];
   var PH = {};
   V.ELEMENTS.forEach(function (e) { PH[e.k] = e.ph; });
@@ -381,10 +381,13 @@
     ex.forEach(function (k) {
       var isAcc = acc.indexOf(k) > -1;
       if (k === 'list' || (!isAcc && !on(S, k)) || (k === 'qr' && f.qrPlaced)) return;
-      var r = take(free, function (p) { return extraFit(k, p, mm); }, k);
+      var tag = k === 'number' && V.longNumber(S), r = tag ? null : take(free, function (p) { return extraFit(k, p, mm); }, k);
+      /* a code, or no panel high enough for a roundel: the number on a tag, up to 16 cm high, 6 cm at least */
+      if (!r && k === 'number') { tag = true; r = take(free, function (p) { var h = Math.min(p.h, p.w / V.tagShape(S), 160 / mm); return h * mm >= 60 ? h : -Infinity; }, k); }
       if (!r) { if (!isAcc) dropped.push(k); lost++; return; }
       if (k === 'slashes') { var sl = V.slashesEl(r, C, cap); sl.role = 'slashes'; out.push(sl); }
       else if (isAcc) out.push(V.accentEl(k, r, C, cap, { stars: D.stars }));
+      else if (tag) { var th = Math.min(r.h, 160 / mm); out.push(V.numberEl(S, { x: r.x, y: r.y + (r.h - th) / 2, w: r.w, h: th }, C, F, 'tag')); }
       else if (k === 'number') { var ns = Math.min(r.w, r.h, cap, 300 / mm); out.push(V.numberEl(S, { x: r.x + (r.w - ns) / 2, y: r.y + (r.h - ns) / 2, w: ns, h: ns }, C, F, 'roundel')); }
       else if (k === 'qr') { var s = Math.min(r.w, r.h, cap); out.push(V.qrEl(S, { x: r.x + (r.w - s) / 2, y: r.y + (r.h - s) / 2, w: s, h: s }, D.qrPanel && C[D.qrPanel])); }
       else if (k === 'promo') { var pr = Math.min(r.w, r.h, cap, 450 / mm); out.push(V.promoEl(S, { x: r.x + (r.w - pr) / 2, y: r.y + (r.h - pr) / 2, w: pr, h: pr }, C, F)); }
@@ -518,14 +521,15 @@
      with the biggest lettering is kept. split: two doors, so nothing crosses the middle. */
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   /* the smallest panel a thing still works in: width, height */
-  var LEAST = { mark: [180, 180], number: [210, 210], contact: [300, 80], list: [260, 90], qr: [210, 210], badges: [240, 150], promo: [180, 180], slashes: [220, 170], arrows: [220, 130], pinstripes: [180, 150] };
+  var LEAST = { mark: [180, 180], number: [210, 210], contact: [300, 80], list: [260, 90], qr: [210, 210], badges: [240, 150], tag: [260, 90], promo: [180, 180], slashes: [220, 170], arrows: [220, 130], pinstripes: [180, 150] };
   /* how wide n rows with an icon come out for their height */
   function rowsShape(l, n) { return (Math.max.apply(null, l.map(function (s) { return s.length; })) * .43 + 1.4) / (n * 1.3); }
   /* what needs a panel of its own, with the shape it likes (width / height) */
   function flatSpots(D, S, H, own, cols, split) {
     var l = [], ex = (D.extras || ['qr', 'badges', 'promo']).slice(), acc = V.ACCENTS, items = on(S, 'list') ? V.listItems(S) : [];
     var say = contactKeys(S).map(function (k) { return val(S, k); }).concat(on(S, 'social') ? ['@@@' + val(S, 'social')] : []);
-    function want(k, r, cap) { l.push({ kind: k, r: r, cap: cap }); }
+    var code = V.longNumber(S);   /* a number like KV-1042 goes on a tag */
+    function want(k, r, cap) { var tag = k === 'number' && code && D.number !== 'block'; l.push({ kind: k, r: tag ? V.tagShape(S) : r, cap: cap, least: tag && LEAST.tag }); }
     if (own.mark) want('mark', clamp(V.logoAspect(S), 1, 3));
     if (on(S, 'number') && D.number) want('number', D.number === 'block' ? 2.2 : 1);
     if (own.contact && say.length) want('contact', D.contact === 'inline' && !split ? rowsShape([say.join('      ')], 1) : D.contact === 'big' ? 3.6 : rowsShape(say, say.length), clamp(H * .17, 60, 300));
@@ -556,7 +560,7 @@
       var room = (down ? R.h : R.w) - (l.length - 1) * G, need = l.map(function (s) { return down ? R.w / s.r : R.h * s.r; }), sum = need.reduce(function (a, b) { return a + b; }, 0);
       var k = Math.min(room / sum, down ? 1.25 : 1.15), left = room - sum * k, mid = down || D.align === 'center', gap = G + (mid ? 0 : left / l.length), a = (down ? R.y : R.x) + (mid ? left / 2 : 0), ok = true;
       var p = l.map(function (s, i) {
-        var t = need[i] * k, q = down ? box(R.x, a, R.w, t) : box(a, R.y, t, R.h), m = LEAST[s.kind] || [240, 170];
+        var t = need[i] * k, q = down ? box(R.x, a, R.w, t) : box(a, R.y, t, R.h), m = s.least || LEAST[s.kind] || [240, 170];
         a += t + gap; q.id = q.kind = s.kind; q.cap = s.cap; if (q.w < m[0] || q.h < m[1]) ok = false; return q;
       });
       return ok ? p : null;

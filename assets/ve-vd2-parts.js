@@ -103,11 +103,12 @@
   };
 
   /* ---------- placeholder marks (until a logo is uploaded) ---------- */
+  V.markLetter = function (S) { return up(((S.E.name && S.E.name.v) || 'Y').trim()[0] || 'Y'); };
   V.MARKS = {
     badge: function (ctx, s, C, S) {
       ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(s / 2, s / 2, s * .47, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = ink(C.accent); ctx.font = '800 ' + s * .5 + 'px ' + S.font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(up(((S.E.name && S.E.name.v) || 'Y').trim()[0] || 'Y'), s / 2, s * .53);
+      ctx.fillText(V.markLetter(S), s / 2, s * .53);
     },
     bolt: function (ctx, s, C) { H.boltMark(ctx, s, s, C.accent); },
     lightning: function (ctx, s, C) { ctx.save(); ctx.translate(s * .15, 0); H.lightning(ctx, s * .7, s, C.accent); ctx.restore(); },
@@ -119,6 +120,9 @@
       ctx.lineTo(s * .5, s * .63); ctx.lineTo(s * .31, s * .77); ctx.lineTo(s * .38, s * .55); ctx.lineTo(s * .2, s * .42); ctx.lineTo(s * .42, s * .42); ctx.closePath(); ctx.fill();
     }
   };
+  /* the marks in words: short for the question in step 03, whole for the order (the circle gets its letter there) */
+  [['badge', 'letter', 'in a circle'], ['bolt', 'bolt', 'lightning bolt in a diamond'], ['lightning', 'bolt', 'lightning bolt'], ['drop', 'water drop', 'water drop'], ['shield', 'shield', 'shield with a star']]
+    .forEach(function (m) { V.MARKS[m[0]].say = m.slice(1); });
   /* the customer's logo (keeps its own colours), else the design's placeholder mark */
   V.logoEl = function (S, D, b, align) {
     return el(b.x, b.y, b.w, b.h, function (ctx, W, Hh) {
@@ -272,19 +276,25 @@
     e.role = kind;
     return e;
   };
-  /* race / fleet number: on a roundel, or knocked out of a slanted block */
+  /* race / fleet number: on a roundel, knocked out of a slanted block, or on a tag: a code like KV-1042, or a strip too low for a roundel */
+  function numberOf(S) { return String((S.E.number && S.E.number.v) || '27').slice(0, 8); }
+  V.longNumber = function (S) { return numberOf(S).length > 4; };
+  V.tagShape = function (S) { return Math.max(1.7, numberOf(S).length * .42 + .7); };   /* width / height */
   V.numberEl = function (S, b, C, F, style) {
-    var str = String((S.E.number && S.E.number.v) || '27').slice(0, 4), block = style === 'block';
-    var h = block ? Math.min(b.h, b.w / 2.4) : Math.min(b.w, b.h), w = block ? Math.min(b.w, h * 2.4) : h;
+    var str = numberOf(S), block = style === 'block', tag = !block && (style === 'tag' || V.longNumber(S)), shape = block ? 2.4 : tag ? V.tagShape(S) : 1;
+    var h = Math.min(b.h, b.w / shape), w = Math.min(b.w, h * shape);
     var e = el(b.x + (b.w - w) / 2, b.y + (b.h - h) / 2, w, h, function (ctx, W, Hh) {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       if (block) {
         var sl = Hh * .35; ctx.fillStyle = C.accent; ctx.beginPath(); ctx.moveTo(sl, 0); ctx.lineTo(W, 0); ctx.lineTo(W - sl, Hh); ctx.lineTo(0, Hh); ctx.closePath(); ctx.fill();
         ctx.save(); ctx.translate(0, Hh); ctx.transform(1, 0, -.22, 1, 0, 0); ctx.translate(0, -Hh);
-        ctx.fillStyle = C.graphic2; H.fitFont(ctx, str, F, '800', Hh * .82, W * .72); ctx.fillText(str, W / 2 + Hh * .12, Hh / 2 + Hh * .04); ctx.restore();
+        ctx.fillStyle = C.graphic2; H.fitFont(ctx, str, F, '800', Hh * .82, W * .72);
+        ctx.fillText(str, Math.min(W / 2 + Hh * .12, W - Hh * .42 - ctx.measureText(str).width / 2), Hh / 2 + Hh * .04); ctx.restore();   /* a long one moves left, so its end stays on the block */
         return;
       }
-      ctx.fillStyle = C.graphic2; ctx.beginPath(); ctx.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = C.graphic2;
+      if (tag) { rrPath(ctx, 0, 0, W, Hh, Hh / 2); ctx.fill(); ctx.fillStyle = ink(C.graphic2); var fs = H.fitFont(ctx, str, F, '800', Hh * .68, W - Hh * .7); ctx.fillText(str, W / 2, Hh / 2 + fs * .05); return; }
+      ctx.beginPath(); ctx.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = ink(C.graphic2); H.fitFont(ctx, str, F, '800', W * .56, W * .7); ctx.fillText(str, W / 2, W / 2 + W * .03);
     }, false);
     e.role = 'number';

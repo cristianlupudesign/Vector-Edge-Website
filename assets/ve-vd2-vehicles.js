@@ -204,11 +204,12 @@
   var SLAT = 28;   /* cm between the joints of a roller shutter */
 
   /* sets a trailer or box van to these sizes: its panels, its layout, its price and where everything is in the picture.
-     Sizes from a link or an old visit are put inside the limits first */
+     Sizes from a link or an old visit are put inside the limits first. A size they have not typed is the example of V.SIZED, and the
+     back of the example is never higher than their side */
   V.setSize = function (k, from) {
     var d = V.SIZED[k], z = {}, side = 'side-' + k, rear = 'rear-' + k, veh = V.VD2_VEHICLES.filter(function (v) { return v.k === k; })[0];
     from = from || {};
-    Object.keys(V.SIZES).forEach(function (n) { var l = V.SIZES[n], v = Math.round(from[n]); z[n] = v > 0 ? Math.min(l[2], Math.max(l[0], v)) : d[n]; });
+    Object.keys(V.SIZES).forEach(function (n) { var l = V.SIZES[n], v = Math.round(from[n]); z[n] = v > 0 ? Math.min(l[2], Math.max(l[0], v)) : n === 'bh' ? Math.min(d.bh, z.h) : d[n]; });
     z.back = d.backs.some(function (b) { return b[0] === from.back; }) ? from.back : d.back;
     var none = z.back === 'none', over = ['w', 'h'].concat(none ? [] : ['bw', 'bh']).some(function (n) { return z[n] > V.SIZES[n][1]; });
     veh.price = over ? null : d.price.filter(function (p) { return z.w <= p[0]; })[0][1];

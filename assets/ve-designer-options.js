@@ -6,21 +6,22 @@
    air  = air release vinyl surcharge (.2 = +20%). Not on glass: the
           channels in the glue show through it. PRICE IS A FIRST PASS.
    fit  = offers a fitting quote (no charge at checkout)
+   self = nobody has this one fitted (worn, hung up, stuck on by hand): no "Want it fitted?" under the price
    next = what "Add this and do another" empties (words and files), first one first. A choice or a size
           in the list is only gone back to, not changed. Left out: the uploads the designer asks for
    ============================================================ */
 (function (VED) {
   'use strict';
   VED.OPTIONS = {
-    'magnetic-signs': { next: ['sz'], note: 'Car or van make, the colour of the door, a deadline, a colour to match…' },
+    'magnetic-signs': { self: true, next: ['sz'], note: 'Car or van make, the colour of the door, a deadline, a colour to match…' },
     'vehicle-lettering': { fit: true, next: ['logo', 'l1', 'l2', 'l3'], note: 'Make and model, where on the panel it goes, a deadline, or if you need matt instead of gloss…' },
-    'fridge-magnets': { next: ['line', 'art'], note: 'A deadline, a colour to match…' },
+    'fridge-magnets': { self: true, next: ['line', 'art'], note: 'A deadline, a colour to match…' },
     'site-boards': { note: 'Which board goes to which site, a deadline, a colour to match…' },
     'price-lists': { next: ['rows'], note: 'A date you need it by, a colour to match…' },
-    'show-boards': { next: ['photo', 'name', 'year', 'facts', 'story'], note: 'The date of the show, a colour to match…' },
-    'service-labels': { note: 'What the labels go on, your brand colour, a deadline…' },
-    'weight-stack-labels': { note: 'The make of the machine, a brand colour, a deadline…' },
-    'parking-permits': { next: ['from', 'list'], note: 'Where the permits are for, a brand colour, a deadline…' },
+    'show-boards': { self: true, next: ['photo', 'name', 'year', 'facts', 'story'], note: 'The date of the show, a colour to match…' },
+    'service-labels': { self: true, note: 'What the labels go on, your brand colour, a deadline…' },
+    'weight-stack-labels': { self: true, note: 'The make of the machine, a brand colour, a deadline…' },
+    'parking-permits': { self: true, next: ['from', 'list'], note: 'Where the permits are for, a brand colour, a deadline…' },
     'window-lettering': { fit: true, next: ['logo', 'l1', 'l2', 'l3'], note: 'Glass size, which door or window, a deadline, or if you need a matt finish instead of gloss…' },
     'opening-hours': { fit: true, next: ['hrs'], note: 'Door or window size, bank holiday wording, anything different on certain days…' },
     'frosted-decals': { fit: true, next: ['logo', 'l1', 'l2', 'l3'], note: 'Which pane it goes on, height from the floor, a deadline…' },
@@ -33,33 +34,33 @@
     'acrylic-plaques': { fit: true, next: ['art', 'names', 'namesfile', 'l1', 'l2', 'l3'], note: 'Wall type, fixing height, a colour match…' },
     'wayfinding-signs': { air: .2, fit: true, note: 'How many floors, wall finish, which way the arrows should point…' },
     'flat-door-numbers': { air: .2, fit: true, note: 'Door material and colour, anything already fitted on the door…' },
-    'postbox-labels': { note: 'Postbox make or slot size, the numbering order…' },
+    'postbox-labels': { self: true, note: 'Postbox make or slot size, the numbering order…' },
     'fire-door-tags': { note: 'Door schedule reference, your survey numbering, where the tag sits…' },
     'hot-desk-numbers': { air: .2, note: 'Desk surface, where on the desk it goes…' },
     'door-name-signs': { air: .2, fit: true, note: 'Door material, wording that may change, a deadline…' },
     'seat-numbers': { air: .2, note: 'Seat type and surface, how the rows run…' },
     'warehouse-locations': { note: 'Racking make, beam height, label facing, your numbering rules…' },
     'bay-numbers': { air: .2, note: 'Surface it goes on, the numbering order, indoors or outdoors…' },
-    'glow-markers': { note: 'Where they go, light levels, a safety standard you need to meet…' },
-    'table-qr': { note: 'Link to test, table surface, how you want it to look…' },
-    'fault-qr': { note: 'What people should see when they scan, where the stickers go…' },
-    'two-sided-stickers': { note: 'Which way it reads each side, the window it goes in, a deadline…' },
-    'hard-hat-stickers': { next: ['logo', 'words', 'names'], note: 'Hat make and colour, the rules your site has on hat stickers…' },
-    'id-labels': { next: ['gen', 'gen_p', 'list', 'idfile', 'fcount'], note: 'Your scanner type, the surface, how the labels are used…' },
-    'nfc-tags': { next: ['url'], note: 'The surface it goes on, a deadline, anything we should check about the link…' },
-    'qr-codes': { next: ['url', 'phone', 'ssid', 'wpass', 'vname', 'vtel', 'vmail'], note: 'Link to test, what you want people to do after scanning, where it goes…' },
-    'club-stickers': { air: .2, note: 'Event date, club colours, how you want them numbered…' },
-    'kit-numbers': { note: 'Kit make and fabric, delivery date, how you will send us the kit…' },
-    'marshal-vests': { note: 'Size mix, event date, wording on the back…' },
+    'glow-markers': { self: true, note: 'Where they go, light levels, a safety standard you need to meet…' },
+    'table-qr': { self: true, note: 'Link to test, table surface, how you want it to look…' },
+    'fault-qr': { self: true, note: 'What people should see when they scan, where the stickers go…' },
+    'two-sided-stickers': { self: true, note: 'Which way it reads each side, the window it goes in, a deadline…' },
+    'hard-hat-stickers': { self: true, next: ['logo', 'words', 'names'], note: 'Hat make and colour, the rules your site has on hat stickers…' },
+    'id-labels': { self: true, next: ['gen', 'gen_p', 'list', 'idfile', 'fcount'], note: 'Your scanner type, the surface, how the labels are used…' },
+    'nfc-tags': { self: true, next: ['url'], note: 'The surface it goes on, a deadline, anything we should check about the link…' },
+    'qr-codes': { self: true, next: ['url', 'phone', 'ssid', 'wpass', 'vname', 'vtel', 'vmail'], note: 'Link to test, what you want people to do after scanning, where it goes…' },
+    'club-stickers': { self: true, air: .2, note: 'Event date, club colours, how you want them numbered…' },
+    'kit-numbers': { self: true, note: 'Kit make and fabric, delivery date, how you will send us the kit…' },
+    'marshal-vests': { self: true, note: 'Size mix, event date, wording on the back…' },
     'delivery-box': { air: .2, fit: true, note: 'Courier app rules, how soon you need it, a colour match…' },
     'moped-graphics': { note: 'Colours, wording, what you want on each panel, a deadline…' },
     'driving-school': { fit: true, note: 'Car make and model, instructor name, school colours…' },
     'fleet-numbers': { air: .2, fit: true, note: 'Vehicle types, where the number goes, your fleet rules…' },
-    'drive-stickers': { air: .2, note: 'Where it goes on the vehicle, your reporting line rules…' },
-    'vehicle-check-qr': { note: 'Your check form link, where it goes in the cab, how you number vehicles…' },
-    'cab-height': { air: .2, note: 'Vehicle type, height evidence, where the notice sits in the cab…' },
+    'drive-stickers': { self: true, air: .2, note: 'Where it goes on the vehicle, your reporting line rules…' },
+    'vehicle-check-qr': { self: true, note: 'Your check form link, where it goes in the cab, how you number vehicles…' },
+    'cab-height': { self: true, air: .2, note: 'Vehicle type, height evidence, where the notice sits in the cab…' },
     'chevron-kits': { fit: true, note: 'Any roof or door fittings, the date you need it on the road…' },
-    'canvas': { note: 'A crop you want, a colour to match, the wall it hangs on…' }
+    'canvas': { self: true, note: 'A crop you want, a colour to match, the wall it hangs on…' }
   };
 
   /* Drafts: kept working (open with ?p=key on the All designers page) but off the list.

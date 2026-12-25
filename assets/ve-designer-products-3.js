@@ -53,10 +53,11 @@
   var hatLong = function (s) { var w = function (x) { return D.measure(x, 'Barlow', 100); }; return hatList(s).reduce(function (a, x) { return w(x) > w(a) ? x : a; }, ''); };
   /* the words on their own colour: one line on a band, two on the squarer shapes when there is more than one word */
   var hatRoom = function (s) { return s.shape === 'Circle' ? .74 : .84; };
-  /* mm: how high the letters of the names come out */
-  var hatCap = function (s, api) { var d = hatDims(s, api); return D.fit(hatLong(s), 'Barlow', d[0] * 100 * hatRoom(s), d[1] * 80) * D.cap('Barlow') / 10; };
+  var hatRows = function (s) { var t = String(s.words || '').trim().toUpperCase(), W = t.split(/\s+/), n = Math.ceil(W.length / 2); return s.shape === 'Band' || W.length < 2 ? [t] : [W.slice(0, n).join(' '), W.slice(n).join(' ')]; };
+  /* mm: how high the letters of the names, or of the words, come out */
+  var hatCap = function (s, api) { var d = hatDims(s, api), L = hatNames(s) ? [hatLong(s)] : hatRows(s); return Math.min.apply(null, L.map(function (l) { return D.fit(l, 'Barlow', d[0] * 100 * hatRoom(s), d[1] * 80 / L.length); })) * D.cap('Barlow') / 10; };
   var hatText = function (s, api, cx, cy, w, h, name) {
-    var all = hatNames(s), t = all ? name || hatList(s)[0] || 'NAME' : String(s.words || '').trim().toUpperCase(), W = t.split(/\s+/), n = Math.ceil(W.length / 2), L = all || s.shape === 'Band' || W.length < 2 ? [t] : [W.slice(0, n).join(' '), W.slice(n).join(' ')];
+    var all = hatNames(s), L = all ? [name || hatList(s)[0] || 'NAME'] : hatRows(s);
     var z = Math.min.apply(null, L.map(function (l) { return D.fit(all ? hatLong(s) || l : l, 'Barlow', w * hatRoom(s), h * .8 / L.length); }));
     return L.map(function (l, i) { return D.text(cx, cy + z * .35 + (i - (L.length - 1) / 2) * z * 1.05, l, z, api.colour(s.ink, 'print').hex, 'Barlow'); }).join('');
   };
@@ -87,7 +88,7 @@
   };
   VED.register('hard-hat-stickers', {
     name: 'Hard hat stickers', group: G, anchor: 'print', tiers: 'decal', minTotal: 10,
-    facts: 'Your logo, a role like FIRST AIDER or a name on each, on tough vinyl that follows the curve · cut to a shape or round your logo · from 10 · check your hat maker allows stickers first', tile: 'Your logo, a role or a name on every hard hat',
+    facts: 'Your logo, a role like FIRST AIDER or a name on each, on tough vinyl for the smooth parts of the shell · cut to a shape or round your logo · from 10 · check your hat maker allows stickers first', tile: 'Your logo, a role or a name on every hard hat',
     steps: [
       { t: 'chips', id: 'what', free: true, label: 'What goes on it', v: 'My logo', opts: ['My logo', 'Words only', NAMES], help: 'Words only is for roles, like FIRST AIDER or FIRE MARSHAL. A name on each is for your crew: type or paste the list.' },
       { t: 'upload', id: 'logo', label: 'Your logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', when: function (s) { return !hatWords(s); }, help: 'A picture or a PDF. We print it on white and cut it to the shape below.' },
@@ -125,7 +126,7 @@
     },
     unit: function (s, api) { var d = hatDims(s, api); return Math.max(.8, d[0] * d[1] * .026 * (s.lam === 'Yes' ? HLAM : 1) * (s.shape === 'Die-cut' ? HDIE : 1) * (s.refl === 'Reflective' ? 2 : 1)); },
     meta: function (s, api) { var d = hatDims(s, api); return (hatNames(s) ? hatCount(s) + ' · ' : '') + s.shape + ' · ' + Math.round(d[0] * 10) + ' × ' + Math.round(d[1] * 10) + ' mm · ' + (s.lam === 'Yes' ? 'laminated' : 'not laminated') + ' · ' + s.refl.toLowerCase(); },
-    props: function (s, api) { var d = hatDims(s, api), all = hatNames(s); return { 'How many': all ? hatCount(s) : '', Names: all ? hatList(s).join('\n') : '', 'Letter height': all ? hatCap(s, api).toFixed(1) + ' mm, the same on all of them' : '', Words: hatRole(s) ? String(s.words).trim().toUpperCase() : '', Colours: hatWords(s) ? api.colour(s.ink, 'print').name + ' on ' + api.colour(s.bg, 'print').name : '', Sticker: s.shape, 'Size (mm)': Math.round(d[0] * 10) + ' x ' + Math.round(d[1] * 10), Cut: s.shape === 'Die-cut' ? 'Die-cut to the logo outline' : 'Cut to shape', Lamination: s.lam, Film: s.refl, 'Hat colour (preview only)': s.hat }; },
+    props: function (s, api) { var d = hatDims(s, api), all = hatNames(s), rows = hatRole(s) && String(s.words).trim() ? hatRows(s) : []; return { 'How many': all ? hatCount(s) : '', Names: all ? hatList(s).join('\n') : '', 'Letter height': all ? hatCap(s, api).toFixed(1) + ' mm, the same on all of them' : rows.length ? hatCap(s, api).toFixed(1) + ' mm' + (rows.length > 1 ? ', on two rows: ' + rows.join(' / ') : '') : '', Font: hatWords(s) ? 'Barlow' : '', Words: hatRole(s) ? String(s.words).trim().toUpperCase() : '', Colours: hatWords(s) ? api.colour(s.ink, 'print').name + ' on ' + api.colour(s.bg, 'print').name : '', Sticker: s.shape, 'Size (mm)': Math.round(d[0] * 10) + ' x ' + Math.round(d[1] * 10), Cut: s.shape === 'Die-cut' ? 'Die-cut to the logo outline' : 'Cut to shape', Lamination: s.lam, Film: s.refl, 'Hat colour (preview only)': s.hat }; },
     draw: function (s, api) {
       if (hatNames(s)) return hatSheet(s, api);
       var d = hatDims(s, api), hat = HATS[s.hat], dark = shade(hat, .72), lite = shade(hat, 1.12), o = D.frame(false);
@@ -198,7 +199,8 @@
      nothing can overlap on any size. The code's rectangle includes its quiet zone. The label edge
      may count as quiet zone, but dark modules stay inside the safe margin.
      QR: beside the text; on a label too square for that (under 3:2) it sits above the text.
-     Barcode: in the middle, text above and below. */
+     Barcode: in the middle, text above and below.
+     o.air: a QR code on a white square of its own, and how far in mm the words stay away from it. */
   var labelMargin = function (W, H) { return Math.max(.8, Math.min(W, H) * .06); };
   var stackRows = function (a, names, gap) {
     var wt = function (k) { return k === 'id' && names.length > 1 ? 1.5 : 1; }, tot = names.reduce(function (t, k) { return t + wt(k); }, 0), h = a.h - gap * (names.length - 1), y = a.y, out = {};
@@ -206,18 +208,19 @@
     return out;
   };
   var labelPlan = VED.labelPlan = function (W, H, o) {
-    var m = labelMargin(W, H), names = (o.top ? ['top'] : []).concat(['id'], o.extra ? ['extra'] : []), n = o.mods, P = { W: W, H: H, m: m }, area, c, S, gap = Math.max(.2, (H - 2 * m) * .03);
+    var m = labelMargin(W, H), names = (o.top ? ['top'] : []).concat(['id'], o.extra ? ['extra'] : []), n = o.mods, P = { W: W, H: H, m: m }, area, c, S, air = o.air || 0, gap = Math.max(.2, (H - 2 * m) * .03);
     var fit = function (a, q) { return Math.max(.001, Math.min(a / (n + q), (a - 2 * m) / n)); };   /* module size: quiet zone in a, dark modules inside the margin */
     if (o.kind === 'QR code') {
       if (W >= H * 1.5) {
         c = Math.min(fit(H, 8), W * .6 / (n + 8)); S = (n + 8) * c;
         P.code = { x: Math.max(0, m - 4 * c), y: (H - S) / 2, w: S, h: S, mod: c, quiet: 4 * c };
-        area = { x: P.code.x + S, y: m, w: W - m - P.code.x - S, h: H - 2 * m };
+        area = { x: P.code.x + S + air, y: m, w: W - m - P.code.x - S - air, h: H - 2 * m };
       } else {
         var avail = H - m - (H - 2 * m) * (.24 + .12 * (names.length - 1));
-        c = fit(Math.min(W, avail), 8); S = (n + 8) * c;
+        c = fit(Math.min(W, avail - air), 8); if (c < QR_MIN) c = fit(Math.min(W, avail), 8);   /* the code makes room for the air when it can spare it, else the words do */
+        S = (n + 8) * c;
         P.code = { x: (W - S) / 2, y: Math.max(0, m - 4 * c), w: S, h: S, mod: c, quiet: 4 * c };
-        area = { x: m, y: P.code.y + S, w: W - 2 * m, h: H - m - P.code.y - S };
+        area = { x: m, y: P.code.y + S + air, w: W - 2 * m, h: H - m - P.code.y - S - air };
       }
       P.lines = stackRows(area, names, gap);
     } else if (o.kind === 'Barcode') {
@@ -313,18 +316,22 @@
   };
   var idCount = function (s, api) { var L = idRows(s, api); return L.length || (isFile(s) ? Math.max(0, Math.min(5000, parseInt(s.fcount, 10) || 0)) : 0); };
   var labelUnit = function (e) { return Math.max(.15, e.w * e.h / 100 * .026 * LMAT[e.mat]) * (laminated(e) ? LLAM : 1); };
+  /* no white ink: on silver the code goes straight on the metal, on a colour it gets unprinted white behind it */
+  var onWhite = function (e) { return e.mat !== 'Silver polyester' && VED.colour(e.bg, 'print').hex !== '#FFFFFF'; };
   /* the symbol and the plan for one label */
-  var planFor = function (e) {
-    var data = e.data || e.id, sym = e.code === 'QR code' ? QR.make(data, 'M') : e.code === 'Barcode' ? VED.code128(data) : null;
-    var P = labelPlan(e.w, e.h, { kind: e.code, mods: sym ? (e.code === 'QR code' ? sym.getModuleCount() : sym.mods) : (e.code === 'QR code' ? 25 : 120), top: !!e.word, extra: !!e.extra });
+  var planFor = function (e, fitId) {
+    var data = e.data || e.id, air = e.code === 'QR code' && onWhite(e) ? Math.max(1, Math.min(e.w, e.h) * .04) : 0, sym = e.code === 'QR code' ? QR.make(data, 'M') : e.code === 'Barcode' ? VED.code128(data) : null;
+    var plan = function (a) { return labelPlan(e.w, e.h, { kind: e.code, mods: sym ? (e.code === 'QR code' ? sym.getModuleCount() : sym.mods) : (e.code === 'QR code' ? 25 : 120), top: !!e.word, extra: !!e.extra, air: a }); };
+    var least = function (P) { return Math.min.apply(null, [[fitId || e.id, e.font, P.lines.id], [e.word, 'Barlow', P.lines.top], [e.extra, 'Barlow', P.lines.extra]].map(function (l) { return l[2] ? linePx(l[0], l[1], l[2]) * D.cap(l[1]) : 99; })); };
+    /* 1 mm or more between the white square and the words. On the smallest labels less, if that keeps letters we can read readable */
+    var P = plan(air); if (air && least(P) < CAP_MIN && least(plan(0)) >= CAP_MIN) while (least(P) < CAP_MIN) P = plan(air = air > .1 ? air / 2 : 0);
     P.sym = sym; return P;
   };
   /* one label, drawn in mm from 0, 0. fitId = the longest ID in the run, so every label's text matches. */
   var labelArt = VED.labelArt = function (e, fitId) {
-    var W = e.w, H = e.h, P = planFor(e), L = P.lines, c = P.code, silver = e.mat === 'Silver polyester', bg = silver ? SILVER : VED.colour(e.bg, 'print').hex, ink = VED.colour(e.ink, 'print').hex, ok = '#000000';
+    var W = e.w, H = e.h, P = planFor(e, fitId), L = P.lines, c = P.code, silver = e.mat === 'Silver polyester', bg = silver ? SILVER : VED.colour(e.bg, 'print').hex, ink = VED.colour(e.ink, 'print').hex, ok = '#000000';
     var o = '<rect width="' + W + '" height="' + H + '" rx="' + Math.min(W, H) * .05 + '" fill="' + bg + '"/>';
-    /* no white ink: on silver the code goes straight on the metal, on a colour it gets unprinted white behind it */
-    if (c && !silver && bg !== '#FFFFFF') o += '<rect x="' + c.x + '" y="' + c.y + '" width="' + c.w + '" height="' + c.h + '" fill="#FFFFFF"/>';
+    if (c && onWhite(e)) o += '<rect x="' + c.x + '" y="' + c.y + '" width="' + c.w + '" height="' + c.h + '" fill="#FFFFFF"/>';
     if (c && !P.sym) o += '<rect x="' + (c.x + c.quiet) + '" y="' + (c.y + c.h * .1) + '" width="' + (c.w - c.quiet * 2) + '" height="' + c.h * .8 + '" fill="none" stroke="rgba(14,24,38,.35)" stroke-width="' + Math.min(W, H) * .01 + '" stroke-dasharray="1 1"/>';
     else if (c && e.code === 'QR code') o += QR.path(P.sym, c.x + c.quiet, c.y + c.quiet, c.mod, ok);
     else if (c) o += '<path d="' + P.sym.bars.map(function (b) { return 'M' + (c.x + c.quiet + b[0] * c.mod).toFixed(3) + ' ' + c.y.toFixed(3) + 'h' + (b[1] * c.mod).toFixed(3) + 'v' + c.h.toFixed(3) + 'h' + (-b[1] * c.mod).toFixed(3) + 'z'; }).join('') + '" fill="' + ok + '"/>';
@@ -340,7 +347,7 @@
     var seen = {}, out = [], fitId = longestId(R), said = {};
     R.forEach(function (e) { var k = [e.w, e.h, e.code, !!e.word, !!e.extra, e.font].join('|'), d = (e.data || e.id).length; if (!seen[k] || d > seen[k].d) seen[k] = { e: e, d: d }; });
     Object.keys(seen).slice(0, 12).forEach(function (k) {
-      var e = seen[k].e, P = planFor(e), c = P.code, tag = e.w + ' × ' + e.h + ' mm', cap = linePx(fitId, e.font, P.lines.id) * D.cap(e.font), say = function (key, level, msg) { if (!said[key]) { said[key] = 1; out.push({ level: level, msg: msg }); } };
+      var e = seen[k].e, P = planFor(e, fitId), c = P.code, tag = e.w + ' × ' + e.h + ' mm', cap = linePx(fitId, e.font, P.lines.id) * D.cap(e.font), say = function (key, level, msg) { if (!said[key]) { said[key] = 1; out.push({ level: level, msg: msg }); } };
       if (c && !P.sym && e.code === 'Barcode') say('badbar', 'error', '“' + VED.esc(e.data || e.id) + '” can’t go in a barcode. Use plain letters, numbers and punctuation.');
       if (c && !P.sym && e.code === 'QR code' && QR.ok()) say('badqr', 'error', 'That is too much for one QR code on a label: “' + VED.esc((e.data || e.id).slice(0, 40)) + '…”.');
       if (c && P.sym && e.code === 'QR code' && c.mod < QR_MIN) say('qr' + tag, 'warn', 'At ' + tag + ' each square of the QR code is ' + c.mod.toFixed(2) + ' mm. Phones need ' + QR_MIN + ' mm to read it reliably. Pick a bigger label or shorter IDs.');

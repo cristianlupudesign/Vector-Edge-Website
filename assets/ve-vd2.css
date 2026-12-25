@@ -177,6 +177,14 @@
 .vd2 .vd2-size .vd2-plat { min-height: 44px; padding: 8px 16px; font-size: 14px; }
 .vd2 .vd2-sizel { margin: 0; font: 600 16px/1.4 var(--v4-body); color: #F5F7FA; }
 .vd2 .vd2-sizel.bad { color: #FFB27A; }
+/* not measured yet: the example in grey, and a line that says so */
+.v4d.vd2 .vd2-sizer input::placeholder { color: #8E9BB3; font-weight: 400; opacity: 1; }
+.vd2 .vd2-eg { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #F5F7FA; }
+.vd2 .vd2-eg:empty, .vd2 .vd2-gap:empty { display: none; }
+/* small phones: the two questions about the logo as wide as the card, or their words are cut */
+@media (max-width: 374px) { .vd2 .vd2-el[data-k="logo"] select { width: calc(100% + 54px); margin-left: -54px; } }
+/* a trailer has no registration of its own */
+.v4d.vd2-noreg #vd2-regf, .vd2-tow #vd2-exact, .v4d.vd2-noregs #vd2-regsl, .v4d.vd2.vd2-noregs #vd2-regs { display: none; }
 @media (max-width: 600px) { .vd2.vd2-sized #vd2-tip { display: none; } }   /* the hint would cover the logo */
 /* an odd number of vehicles: the last card takes the whole row */
 #vd2-vehicles .v4-card:last-child:nth-child(odd) { grid-column: 1 / -1; }

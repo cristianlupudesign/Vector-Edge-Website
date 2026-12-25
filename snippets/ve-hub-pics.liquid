@@ -1,0 +1,24 @@
+{%- comment -%}
+  VECTOR EDGE - THE PICTURES ON THE DESIGNERS' PAGE
+  The photos themselves are chosen in ve-photo.liquid; every other tile keeps its ve-hub-*.jpg drawing.
+  drawn = those others. Their full address is printed here, so a picture you replace is new for everybody at once.
+  Usage, in ve-designer.liquid before the core script:
+  {%- if page.handle == 'design-online' -%}{%- render 've-hub-pics' -%}{%- endif -%}
+{%- endcomment -%}
+{%- assign keys = 'id-labels,hard-hat-stickers,sticker,two-sided-stickers,nfc-tags,floor-graphics,window-posters,opening-hours,one-way-vision,cut-vinyl,workwear,small-signage' | split: ',' -%}
+<script>
+  window.VED = window.VED || {};
+  window.VED.PICS = {
+  {%- for k in keys -%}
+    {%- capture pic -%}{%- render 've-photo', key: k, width: 800 -%}{%- endcapture -%}
+    {%- assign pic = pic | strip -%}
+    {%- if pic != blank %}
+    {{ k | json }}: {{ pic | json }},
+    {%- endif -%}
+  {%- endfor %}
+  {%- assign drawn = '4x4,acrylic-plaques,banner,building-signs,cab-height,canvas,car-canvas,club-stickers,delivery-box,drive-stickers,driving-school,fleet-numbers,fridge-magnets,frosted-decals,frosted-graphics,glass-door-bands,glow-markers,kit-numbers,magnetic-signs,marshal-vests,moped-graphics,parking-permits,price-lists,qr-codes,review-plate,service-labels,show-boards,site-boards,social-tag,sticker-sheets,van,van-trades,vehicle-check-qr,vehicle-lettering,venue-qr,weight-stack-labels,window-lettering' | split: ',' -%}
+  {%- for k in drawn %}
+    {{ k | json }}: {{ 've-hub-' | append: k | append: '.jpg' | asset_url | json }},
+  {%- endfor %}
+  };
+</script>

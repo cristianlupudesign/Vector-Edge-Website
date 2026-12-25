@@ -137,6 +137,8 @@
     return o;
   };
   var logoOn = function (fl, x, cx, top, w, lh, ink) { return fl.url ? D.image(fl, { x: x, y: top, w: w, h: lh * .9 }).replace('slice', 'meet') : '<rect x="' + (cx - lh * .45) + '" y="' + top + '" width="' + lh * .9 + '" height="' + lh * .9 + '" rx="6" fill="none" stroke="' + ink + '" stroke-dasharray="5 4" opacity=".6"/>' + D.text(cx, top + lh * .5, 'LOGO', lh * .22, ink, 'Barlow'); };
+  /* "90 x 41 mm": a picture shown whole in w x h cm of plaque */
+  var picMm = function (f, w, h) { var a = f.w / f.h, W = Math.min(w, h * a); return a ? Math.round(W * 10) + ' x ' + Math.round(W / a * 10) + ' mm' : ''; };
   /* the plaques of a set at the places in G, all at one scale. What they share is drawn once and used again: a logo is a big thing to repeat */
   var several = function (s, api, R, G, id, z) {
     var k = G.k, d = pdims(s), m = layout(s, R), ink = api.colour(s.ink, 'print').hex, fl = s.des === 'Logo and text' ? api.file('logo') : null, top = -d[1] * k / 2, off = Math.max(clear(d), 3.4);
@@ -164,12 +166,32 @@
     }
     return o + D.dimH(300 - w / 2, 300 + w / 2, cy + h / 2 + 22, d[0] * 10 + ' MM', L) + D.dimV(Math.min(585, 300 + w / 2 + 18), cy - h / 2, cy + h / 2, d[1] * 10 + ' MM', L);
   };
+  /* ---------- one plaque: its place on the stage, and what is printed on it ----------
+     svg = the logo and the words, or their own design. says = the same in mm, for the order: measured where it is drawn, so they can't differ */
+  var spot = function (s) { var d = pdims(s), k = Math.min(400 / d[0], 240 / d[1]), w = d[0] * k, h = d[1] * k; return { d: d, k: k, w: w, h: h, x: 300 - w / 2, y: 180 - h / 2 }; };
+  var front = function (s, api) {
+    var P = spot(s), k = P.k, w = P.w, h = P.h, x = P.x, y = P.y, pad = Math.min(w, h) * .12, edge = Math.min(w, h) * EDGE, o = '', says = [];
+    /* a stand-off reaches 3 cm in: a line level with one stays between them */
+    var off = Math.max(pad, 3.4 * k), room = function (a, b) { return w - 2 * (a < y + off || b > y + h - off ? off : pad); };
+    if (s.des === 'My own artwork') { var fa = api.file('art'); return { svg: fa && fa.url ? D.image(fa, { x: x + edge, y: y + edge, w: w - edge * 2, h: h - edge * 2 }).replace('slice', 'meet') : D.text(300, y + h / 2 + 6, 'YOUR ARTWORK', Math.min(18, w / 10), 'rgba(14,24,38,.4)', 'Barlow'), says: fa ? picMm(fa, (w - edge * 2) / k, (h - edge * 2) / k) : '' }; }
+    var ink = api.colour(s.ink, 'print').hex, fl = s.des === 'Logo and text' ? api.file('logo') : null, lines = [[s.l1 || ' ', 'main'], [s.l2, 'second'], [s.l3, 'third']].filter(function (l) { return l[0]; }), lh = (fl ? h * .38 : 0), top = y + pad, avail = h - pad * 2 - lh;
+    if (fl) o += logoOn(fl, x + off, 300, top, w - off * 2, lh, ink);
+    var shares = lines.map(function (l, i) { return i ? .55 : 1; }), tot = shares.reduce(function (a, b) { return a + b; }, 0), yy = top + lh;
+    lines.forEach(function (l, i) {
+      var bh = avail * shares[i] / tot, px = Math.min(bh * .62 / D.cap(s.font), room(yy + bh * .19, yy + bh * .81) / Math.max(1, D.measure(l[0], s.font, 1)));
+      o += D.text(300, yy + bh / 2 + D.cap(s.font) * px / 2, l[0], px, ink, s.font); yy += bh;
+      if (l[0].trim()) says.push(l[1] + ' line ' + Math.round(D.cap(s.font) * px / k * 10) + ' mm');
+    });
+    return { svg: o, says: says.join(', ') + (fl && fl.w ? '; logo ' + picMm(fl, (w - off * 2) / k, lh * .9 / k) : '') };
+  };
+  /* on clear acrylic the design is behind it, as the page says */
+  var BEHIND = 'On the back, reads through the front';
   /* what the order says: every plaque with its number, and one line for what they share */
   var setProps = function (s, api) {
-    var d = pdims(s), R = rows(s, api), m = layout(s, R.length ? R : [{ a: ' ', b: '' }]), T = R.map(function (r, i) { return (i + 1) + '. ' + r.a + (r.b ? ' | ' + r.b : ''); }), all = T.join(';\n'), two = R.some(function (r) { return r.b; });
-    var p = { Size: d[0] * 10 + ' x ' + d[1] * 10 + ' mm', Acrylic: s.acr + ' ' + s.th, Design: s.des, Count: R.length + (R.length === 1 ? ' plaque' : ' plaques, one for each line of the list') };
+    var d = pdims(s), R = rows(s, api), m = layout(s, R.length ? R : [{ a: ' ', b: '' }]), T = R.map(function (r, i) { return (i + 1) + '. ' + r.a + (r.b ? ' | ' + r.b : ''); }), all = T.join(';\n'), two = R.some(function (r) { return r.b; }), fl = s.des === 'Logo and text' && api.file('logo');
+    var p = { Size: d[0] * 10 + ' x ' + d[1] * 10 + ' mm', Acrylic: s.acr + ' ' + s.th, Printed: s.acr === 'Clear' ? BEHIND : '', Design: s.des, Count: R.length + (R.length === 1 ? ' plaque' : ' plaques, one for each line of the list') };
     if (all.length > 400) { p.First = T[0]; p.Last = T[T.length - 1]; }
-    p['Full list' + (two ? ', name | line under it' : '')] = all; p['Last line, on all of them'] = String(s.l3 || '').trim(); p.Font = s.font; p['Letter height'] = letters(m) + ', the same on all';
+    p['Full list' + (two ? ', name | line under it' : '')] = all; p['Last line, on all of them'] = String(s.l3 || '').trim(); p.Font = s.font; p['Letter height'] = letters(m) + ', the same on all' + (fl && fl.w ? '; logo ' + picMm(fl, d[0] - Math.max(clear(d), 3.4) * 2, d[1] * .38 * .9) + ' on each' : '');
     p['Text colour'] = api.colour(s.ink, 'print').name; p['Stand-offs'] = nOff(d) + ' x ' + s.off + (R.length > 1 ? ' on each' : '');
     return p;
   };
@@ -220,27 +242,13 @@
     behind: function (s) { return s.des === 'My own artwork' || s.acr === 'Clear' ? '' : PACR[s.acr][0]; },
     unit: function (s) { var d = pdims(s); return P_ONE + P_OFF * nOff(d) + PRATE[s.th] * d[0] * d[1] / 10000 + SEND(Math.max(d[0], d[1])); },
     meta: function (s, api) { var d = pdims(s), n = isSet(s) ? rows(s, api).length : 0; return (n > 1 ? n + ' plaques · ' : '') + d[0] + ' × ' + d[1] + ' cm · ' + s.th + ' ' + s.acr.toLowerCase() + ' acrylic · ' + nOff(d) + ' ' + s.off.toLowerCase() + ' stand-offs' + (n > 1 ? ' on each' : ''); },
-    props: function (s, api) { var d = pdims(s); if (isSet(s)) return setProps(s, api); return { Size: d[0] * 10 + ' x ' + d[1] * 10 + ' mm', Acrylic: s.acr + ' ' + s.th, Design: s.des, Picture: odd(s, api) ? 'Show all of it, ' + s.acr.toLowerCase() + ' acrylic round it' : '', 'Main line': s.des === 'My own artwork' ? '' : s.l1, 'Second line': s.des === 'My own artwork' ? '' : s.l2, 'Third line': s.des === 'My own artwork' ? '' : s.l3, Font: s.des === 'My own artwork' ? '' : s.font, 'Text colour': s.des === 'My own artwork' ? '' : api.colour(s.ink, 'print').name, 'Stand-offs': nOff(d) + ' x ' + s.off }; },
+    props: function (s, api) { var d = pdims(s), says; if (isSet(s)) return setProps(s, api); says = front(s, api).says; return { Size: d[0] * 10 + ' x ' + d[1] * 10 + ' mm', Acrylic: s.acr + ' ' + s.th, Printed: s.acr === 'Clear' ? BEHIND : '', Design: s.des, 'Artwork size': s.des === 'My own artwork' ? says : '', Picture: odd(s, api) ? 'Show all of it, ' + s.acr.toLowerCase() + ' acrylic round it' : '', 'Main line': s.des === 'My own artwork' ? '' : s.l1, 'Second line': s.des === 'My own artwork' ? '' : s.l2, 'Third line': s.des === 'My own artwork' ? '' : s.l3, Letters: s.des === 'My own artwork' ? '' : says, Font: s.des === 'My own artwork' ? '' : s.font, 'Text colour': s.des === 'My own artwork' ? '' : api.colour(s.ink, 'print').name, 'Stand-offs': nOff(d) + ' x ' + s.off }; },
     /* a set: every plaque on one wall, or one at a time */
     photoLabel: 'All of them', flatLabel: 'One at a time',
     photo: function (s, api) { var R = isSet(s) ? rows(s, api) : []; return R.length > 1 ? '<svg viewBox="0 0 600 400" role="img" aria-label="Every plaque of the set">' + together(s, api, R) + '</svg>' : ''; },
     draw: function (s, api) {
       var R = isSet(s) ? rows(s, api) : []; if (isSet(s)) return R.length > 1 && s._view !== 'flat' ? together(s, api, R) : oneOf(s, api, R.length ? R : [{ a: ' ', b: '' }]);
-      var d = pdims(s), k = Math.min(400 / d[0], 240 / d[1]), w = d[0] * k, h = d[1] * k, x = 300 - w / 2, y = 180 - h / 2, wall = WALLS[s.wall] || '#9BA3AD';
-      var o = DEFS + wallBg(s) + under(s, 300, 180, k, 1);
-      var pad = Math.min(w, h) * .12, edge = Math.min(w, h) * EDGE, ink = s.des === 'My own artwork' ? '' : api.colour(s.ink, 'print').hex;
-      /* a stand-off reaches 3 cm in: a line level with one stays between them */
-      var off = Math.max(pad, 3.4 * k), room = function (a, b) { return w - 2 * (a < y + off || b > y + h - off ? off : pad); };
-      if (s.des === 'My own artwork') { var fa = api.file('art'); o += fa && fa.url ? D.image(fa, { x: x + edge, y: y + edge, w: w - edge * 2, h: h - edge * 2 }).replace('slice', 'meet') : D.text(300, y + h / 2 + 6, 'YOUR ARTWORK', Math.min(18, w / 10), 'rgba(14,24,38,.4)', 'Barlow'); }
-      else {
-        var fl = s.des === 'Logo and text' ? api.file('logo') : null, lines = [s.l1 || ' ', s.l2, s.l3].filter(Boolean), lh = (fl ? h * .38 : 0), top = y + pad, avail = h - pad * 2 - lh;
-        if (fl) o += logoOn(fl, x + off, 300, top, w - off * 2, lh, ink);
-        var shares = lines.map(function (l, i) { return i ? .55 : 1; }), tot = shares.reduce(function (a, b) { return a + b; }, 0), yy = top + lh;
-        lines.forEach(function (l, i) {
-          var bh = avail * shares[i] / tot, px = Math.min(bh * .62 / D.cap(s.font), room(yy + bh * .19, yy + bh * .81) / Math.max(1, D.measure(l, s.font, 1)));
-          o += D.text(300, yy + bh / 2 + D.cap(s.font) * px / 2, l, px, ink, s.font); yy += bh;
-        });
-      }
+      var P = spot(s), d = P.d, k = P.k, w = P.w, h = P.h, x = P.x, y = P.y, wall = WALLS[s.wall] || '#9BA3AD', o = DEFS + wallBg(s) + under(s, 300, 180, k, 1) + front(s, api).svg;
       o += over(s, 300, 180, k, 1);
       var L = D.lum(wall) > 140;
       return o + D.known(10, x - 26, y + h, k, ['plug', 'coin'], L) + D.dimH(x, x + w, Math.min(384, y + h + 22), d[0] * 10 + ' MM', L) + D.dimV(Math.min(585, x + w + 18), y, y + h, d[1] * 10 + ' MM', L);

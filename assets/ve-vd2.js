@@ -47,7 +47,7 @@
   canvas.addEventListener('webglcontextrestored', function () { try { R = new V.Renderer(canvas); render(); } catch (e) {} });
 
   /* ---------- the one state ---------- */
-  var st = { veh: 'medium-van', design: V.VD2_DESIGNS[0].k, paint: null, picks: {}, font: '', logoAt: '', reg: '', make: '', size: {}, many: 1, run: false, regs: '', E: {} };
+  var st = { veh: 'medium-van', design: V.VD2_DESIGNS[0].k, paint: null, picks: {}, font: '', logoAt: '', reg: '', make: '', size: {}, many: 1, run: false, regs: '', regOff: null, logoLater: false, E: {} };
   V.ELEMENTS.forEach(function (e) { st.E[e.k] = { on: e.on, v: '' }; });
   st.E.social.p = ['insta', 'fb'];
   var logoImg = null, logoName = '', logoFile = null, logoData = null;
@@ -69,6 +69,11 @@
     }
     return logoTint.c;
   }
+  /* an address has no spaces: they come out, and the line under the box says so (gap). Left as typed: words without a dot or an @, and more
+     than one address (two of them, or words before a www) */
+  var gap = {}, ADDRESS = /^(web|email|qr)$/, MORE = /[a-z,:;&]\s+(www\.|https?:)|\.(uk|com|org|net|ie|eu)[,;]?\s+(?!\s|\/\S)/i;
+  function address(k, v) { v = v.trim(); return ADDRESS.test(k) && /[.@]/.test(v) && !MORE.test(v) ? v.replace(/\s+/g, '') : v; }
+  function gapSaid(k, was) { was = was.trim(); var now = address(k, was), n = was.split(/\s+/).length - 1; return now === was ? '' : 'We took the space' + (n > 1 ? 's' : '') + ' out: ' + now; }
   var again = /[?&]design=/.test(location.search) ? VEFiles.start('van') : {}, begin = null;   /* "Change this design" in the cart */
   try {
     var saved = again.E ? again : JSON.parse(localStorage.getItem(KEY) || 'null'), link = location.hash.match(/^#v=([\w+\/=]+)$/);
@@ -78,7 +83,7 @@
       if (link.start) begin = link; else saved = Object.assign(saved && saved.logo ? { logo: saved.logo } : {}, link);
     }
     if (saved) {
-      ['veh', 'design', 'paint', 'picks', 'font', 'logoAt', 'logoOne', 'reg', 'make', 'fit', 'trade', 'own', 'size', 'many', 'run', 'regs'].forEach(function (k) { if (saved[k] !== undefined) st[k] = saved[k]; });
+      ['veh', 'design', 'paint', 'picks', 'font', 'logoAt', 'logoOne', 'reg', 'make', 'fit', 'trade', 'own', 'size', 'many', 'run', 'regs', 'regOff', 'logoLater'].forEach(function (k) { if (saved[k] !== undefined) st[k] = saved[k]; });
       Object.keys(st.E).forEach(function (k) { if (saved.E && saved.E[k]) Object.assign(st.E[k], saved.E[k]); });
       (saved.badgeLogos || []).forEach(function (b) { var bi = new Image(), o = { name: b.name, data: b.data, img: bi }; bi.onload = function () { badges.push(o); syncBadges(); changed(true); }; bi.src = b.data; });
       if (saved.logo && saved.logo.data) { logoData = saved.logo.data; var im = new Image(); im.onload = function () { setLogo(im); logoName = saved.logo.name; syncLogo(); changed(true); }; im.src = saved.logo.data; }
@@ -98,33 +103,53 @@
     if (!(Array.isArray(st.paint) && /^#[0-9a-f]{6}$/i.test(st.paint[1]))) st.paint = null;
     st.picks = obj(st.picks); Object.keys(st.picks).forEach(function (r) { if (!known(ORACAL, st.picks[r], 0)) delete st.picks[r]; });
     ['reg', 'make', 'regs'].forEach(function (k) { if (typeof st[k] !== 'string') st[k] = ''; });
-    st.many = $('vd2-many') ? Math.max(1, Math.min(6, Math.round(+st.many) || 1)) : 1; st.run = !!st.run;
-    V.ELEMENTS.forEach(function (e) { var x = st.E[e.k]; x.on = !!x.on; x.v = typeof x.v === 'string' ? x.v.slice(0, e.max || 200) : ''; });
+    st.many = $('vd2-many') ? Math.max(1, Math.min(6, Math.round(+st.many) || 1)) : 1; st.run = !!st.run; st.logoLater = !!st.logoLater;
+    var w = st.regOff && obj(st.regOff); st.regOff = w && typeof w.reg === 'string' && typeof w.regs === 'string' ? w : null;
+    V.ELEMENTS.forEach(function (e) { var x = st.E[e.k]; x.on = !!x.on; x.v = typeof x.v === 'string' ? x.v : ''; gap[e.k] = gapSaid(e.k, x.v); x.v = (gap[e.k] ? address(e.k, x.v) : x.v).slice(0, e.max || 200); });
     var p = st.E.social.p; st.E.social.p = Array.isArray(p) ? p.filter(function (k) { return known(V.SOCIALS, k, 0); }) : []; if (!st.E.social.p.length) st.E.social.p = ['insta', 'fb'];
-    var z = obj(st.size); st.size = {}; Object.keys(V.SIZED || {}).forEach(function (k) { var s = V.setSize(k, obj(z[k])); if (z[k]) st.size[k] = s; });
+    var z = obj(st.size); st.size = {}; Object.keys(V.SIZED || {}).forEach(function (k) { var s = ownSize(k, obj(z[k])); if (z[k]) st.size[k] = s; });
+  }
+  /* sets a trailer or box van to their sizes and gives back only those (and the back they chose). What is missing is drawn at our example:
+     the boxes stay empty then, and the order says it is not measured yet */
+  function ownSize(k, o) {
+    var z = V.setSize(k, o), own = {};
+    Object.keys(z).forEach(function (n) { if (n === 'back' ? o.back : Math.round(o[n]) > 0) own[n] = z[n]; });
+    return own;
+  }
+  function measured(n) { return !!(st.size[st.veh] || {})[n]; }
+  /* a trailer has no registration of its own (it carries the car's): what they typed for a van waits until they pick a van again.
+     A trailer that was saved with one keeps it */
+  function setVeh(k) {
+    var off = st.regOff;
+    if (k === 'trailer' && st.veh !== k) { st.regOff = { reg: st.reg, regs: st.regs }; st.reg = st.regs = ''; }
+    if (k !== 'trailer' && off) { st.reg = st.reg || off.reg; st.regs = st.regs || off.regs; st.regOff = null; }
+    st.veh = k;
   }
   /* a trade's starting point (ve-van-trades.js): it sets the van, the design with its colours, what goes on it and the services.
      The rest stays as they had it: name, phone, web, logo, registration, postcode, their van's own colour. Services they typed
      themselves are kept too: "Put my own services back" */
   function startFrom(o) {
     var own = {}, ours = function (v) { return (V.VD2_TRADES || []).some(function (t) { return t.line === v || t.list === v; }); };
-    st.veh = o.veh || st.veh;
+    setVeh(o.veh || st.veh);
     if (o.design) { st.design = o.design; st.picks = Object.assign({}, o.picks); st.font = st.logoAt = ''; st.trade = o.start; }   /* {start, veh} alone (the links to a trailer or a box van) only changes the vehicle */
     Object.keys(o.E || {}).forEach(function (k) {
       var x = st.E[k], n = o.E[k]; if (!x) return;
       if (n.v && x.v && x.v !== n.v && !ours(x.v)) own[k] = x.v;
       st.E[k] = Object.assign({}, x, n, { v: n.v || x.v });
     });
-    if (logoData) st.E.logo.on = true;
+    if (logoData || st.logoLater) st.E.logo.on = true;
     if (Object.keys(own).length) st.own = own;
   }
+  /* what a saved design, the cart and a link remember. A logo that can't come along (too big, or lost from this browser) is then one they
+     still send, never a letter in its place */
+  function memo() { return JSON.parse(JSON.stringify(logoData ? Object.assign({}, st, { logoLater: true }) : st)); }
   function save() {
     try {
-      var o = JSON.parse(JSON.stringify(st));
+      var o = memo();
       if (logoData && logoData.length < 1500000) o.logo = { name: logoName, data: logoData };
       o.badgeLogos = badges.filter(function (b) { return b.data.length < 500000; }).map(function (b) { return { name: b.name, data: b.data }; });
       localStorage.setItem(KEY, JSON.stringify(o));
-      if (again.E) VEFiles.keep('van', st);
+      if (again.E) VEFiles.keep('van', memo());
     } catch (e) {}
   }
   function vehicle() { return V.VD2_VEHICLES.filter(function (v) { return v.k === st.veh; })[0] || V.VD2_VEHICLES[1]; }
@@ -195,7 +220,17 @@
 
   /* what the chosen design has no room for on this vehicle's side (it still goes on the rear doors) */
   var NAMES = { qr: 'the QR code', badges: 'the accreditations', promo: 'the highlight badge', list: 'the services list', number: 'the number', services: 'the tagline' };
+  var noSpot = null;   /* what found no room in the picture: [on the side, on the back (when we draw it)] */
+  /* what they call the back of it */
+  function backSays() { return /van|panel/.test(st.veh) && !vehicle().size ? 'the back doors' : 'the back'; }
+  /* where the numbers are, next to the switch in step 06: never "in the picture" when they are not */
+  function numbersIn() {
+    if (!noSpot) return '';
+    return noSpot[0].indexOf('number') < 0 ? ' The picture shows the first.' : noSpot[1] && noSpot[1].indexOf('number') < 0 ? ' They go on ' + backSays() + ': the picture shows the first there.' :
+      vehicle().size ? ' No room for them at this size.' : ' No room on the side, so they go on ' + backSays() + ': you see them in the proof.';
+  }
   function noteDropped(d, back) {
+    noSpot = [d, back]; syncMany();
     var n = $('vd2-dropped'); if (!n) return;
     if (vehicle().size) {
       var gone = d.filter(function (k) { return !back || back.indexOf(k) > -1; }), names = function (l) { return l.map(function (k) { return NAMES[k]; }).join(' or '); };
@@ -203,8 +238,8 @@
       n.textContent = (gone.length ? 'No room at this size for ' + names(gone) + ', so we leave it off. Want it on? Switch something else off in step 03. ' : '') + (d.length ? 'No room on the side for ' + names(d) + ', so it goes on the back only.' : '');
       n.classList.toggle('v4-hide', !n.textContent); return;
     }
-    var rear = views().some(function (v) { return /^Rear/.test(v.label); });
-    n.textContent = d.length ? 'No room on the side for ' + d.map(function (k) { return NAMES[k]; }).join(' or ') + ', so it goes on the back doors' + (rear ? '' : ' (you see them in the proof)') + '. Want it on the side? Switch something else off in step 03.' : '';
+    var rear = views().some(function (v) { return /^Rear/.test(v.label); }) && !(back && d.some(function (k) { return back.indexOf(k) > -1; }));
+    n.textContent = d.length ? 'No room on the side for ' + d.map(function (k) { return NAMES[k]; }).join(' or ') + ', so it goes on ' + backSays() + (rear ? '' : ' (you see it in the proof)') + '. Want it on the side? Switch something else off in step 03.' : '';
     n.classList.toggle('v4-hide', !d.length);
   }
 
@@ -242,10 +277,11 @@
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'v4-card'; c.setAttribute('data-k', x.k);
     c.innerHTML = '<span class="n">' + x.n + '</span><span class="d">' + x.d + (x.from || x.price ? ' · kit from £' + (x.from || x.price) : ' · free mockup') + '</span>';
-    c.addEventListener('click', function () { st.veh = x.k; viewIdx = 0; syncVehicle(); changed(true); });
+    c.addEventListener('click', function () { setVeh(x.k); $('vd2-reg').value = st.reg; if ($('vd2-regs')) $('vd2-regs').value = st.regs; viewIdx = 0; syncVehicle(); changed(true); });
     vwrap.appendChild(c);
   });
-  /* trailers and box vans: the customer's own sizes. A box is read when they stop typing or leave it. A size that can't be stays in
+  /* trailers and box vans: the customer's own sizes. An empty box shows our example in grey, and nobody has to fill it in. A box is read
+     when they stop typing or leave it. A size that can't be stays in
      its box with a note, the picture keeps the last good one, and buying waits until it is put right */
   var SIZE_OF = { w: 'The side, width', h: 'The side, height', bw: 'The back, width', bh: 'The back, height' }, sizeIn = {}, badSize = {}, sizeWait = null, sizeVeh = '';
   function toCm(s, left, most) {
@@ -257,16 +293,16 @@
   }
   /* the buttons are only made again when they must: a press that also leaves a size box would miss a button that has just been replaced */
   function setSizes(o) {
-    var n = views().length; st.size[st.veh] = V.setSize(st.veh, Object.assign({}, vehicle().size, o));
+    var n = views().length; st.size[st.veh] = ownSize(st.veh, Object.assign({}, st.size[st.veh], o));
     if (views().length !== n) { viewIdx = Math.min(viewIdx, views().length - 1); syncVehicle(); } else syncSize();
     changed(true);
   }
   function takeSize(n, left) {
-    var l = V.SIZES[n], e = sizeIn[n], v = toCm(e.value, left, l[2]), ok = v >= l[0] && v <= l[2], o = {}; clearTimeout(sizeWait);
-    if (!ok && !left) return;
-    if (ok && left) e.value = v;
+    var l = V.SIZES[n], e = sizeIn[n], none = !e.value.trim(), v = toCm(e.value, left, l[2]), ok = none || v >= l[0] && v <= l[2], o = {}; clearTimeout(sizeWait);
+    if ((!ok || none) && !left) return;
+    if (left && !none && ok) e.value = v;
     badSize[n] = ok ? '' : SIZE_OF[n] + ': ' + (v > l[2] ? l[2] + ' cm is the most we can draw. Type ' + l[2] + ' and tell us the real size when you send it.' : v > 0 ? 'from ' + l[0] + ' cm here. Smaller? Send us a photo on WhatsApp, 07348 580 359.' : 'type it in cm, from ' + l[0] + ' to ' + l[1] + '.');
-    o[n] = v; if (ok && vehicle().size[n] !== v) setSizes(o); else syncSize();
+    o[n] = v; if (ok && (none ? measured(n) : !measured(n) || vehicle().size[n] !== v)) setSizes(o); else syncSize();
   }
   ['w', 'h', 'bw', 'bh'].forEach(function (n) {
     var e = sizeIn[n] = $('vd2-size-' + n);
@@ -279,20 +315,36 @@
     var n = vehicle().size && ['w', 'h', 'bw', 'bh'].filter(function (k) { return badSize[k] && !(k.charAt(0) === 'b' && vehicle().size.back === 'none'); })[0]; if (!n) return false;
     msg.textContent = badSize[n]; sizeIn[n].scrollIntoView({ behavior: 'smooth', block: 'center' }); sizeIn[n].focus({ preventScroll: true }); return true;
   }
+  /* two boxes in words, for the workshop: measured, half measured, or the example the picture is drawn at. up: what the price reaches to */
+  function sizeSays(w, h, up) {
+    var z = vehicle().size, a = measured(w), b = measured(h), both = z[w] + ' x ' + z[h] + ' cm';
+    return a && b ? both : (a ? z[w] + ' cm wide, height ' : b ? z[h] + ' cm high, width ' : '') + 'not measured yet (drawn as ' + both + (up && !a ? ', priced for a side up to ' + up + ' cm wide' : '') + ')';
+  }
+  /* the same for the customer, by the boxes. Nothing once both are typed */
+  function sizeEg(w, h) {
+    var z = vehicle().size, a = measured(w), b = measured(h);
+    return a && b ? '' : a ? 'Drawn ' + z[h] + ' cm high, as an example. ' : b ? 'Drawn ' + z[w] + ' cm wide, as an example. ' : 'Drawn at an example size: ' + z[w] + ' × ' + z[h] + ' cm. ';
+  }
+  /* the widest side this price is for */
+  function priceTo() { var v = vehicle(); return v.price ? V.SIZED[v.k].price.filter(function (p) { return v.size.w <= p[0]; })[0][0] : 0; }
   /* what the price is for, in words */
   function sizeFor(v) { return 'both sides' + (v.size.back === 'none' ? '' : v.k === 'box-van' ? ', the back' : ' and the back') + (v.k === 'box-van' ? ' and both cab doors' : ''); }
   function syncSize() {
     var v = vehicle(), z = v.size, d = V.SIZED[v.k], box = $('vd2-size'), row = $('vd2-size-backs'), bad = '';
     if (sizeVeh !== st.veh) { sizeVeh = st.veh; badSize = {}; }   /* another vehicle: its boxes show its own sizes */
-    box.classList.toggle('v4-hide', !z); root.classList.toggle('vd2-sized', !!z); $('vd2-makel').textContent = z ? 'Make & model, if you like' : 'Make & model'; if (!z) return;
-    Object.keys(sizeIn).forEach(function (n) { if (document.activeElement !== sizeIn[n] && !badSize[n]) sizeIn[n].value = z[n]; sizeIn[n].classList.toggle('bad', !!badSize[n]); if (badSize[n] && !(z.back === 'none' && n.charAt(0) === 'b')) bad = badSize[n]; });
+    box.classList.toggle('v4-hide', !z); root.classList.toggle('vd2-sized', !!z); $('vd2-makel').textContent = z ? 'Make & model, if you like' : 'Make & model';
+    $('vd2-make').placeholder = 'e.g. ' + (v.k === 'trailer' ? 'Ifor Williams box trailer' : z ? 'Ford Transit Luton 2021' : 'Ford Transit Custom 2021');
+    var tow = v.k === 'trailer'; root.classList.toggle('vd2-tow', tow); root.classList.toggle('vd2-noreg', tow && !st.reg); root.classList.toggle('vd2-noregs', tow && !st.regs); if (!z) return;
+    Object.keys(sizeIn).forEach(function (n) { if (document.activeElement !== sizeIn[n] && !badSize[n]) sizeIn[n].value = measured(n) ? z[n] : ''; sizeIn[n].placeholder = z[n]; sizeIn[n].classList.toggle('bad', !!badSize[n]); if (badSize[n] && !(z.back === 'none' && n.charAt(0) === 'b')) bad = badSize[n]; });
     if (row.getAttribute('data-k') !== st.veh) {
       row.innerHTML = ''; row.setAttribute('data-k', st.veh);
       d.backs.forEach(function (b) { var c = document.createElement('button'); c.type = 'button'; c.className = 'vd2-plat'; c.textContent = b[1]; c.addEventListener('click', function () { setSizes({ back: b[0] }); }); row.appendChild(c); });
     }
     d.backs.forEach(function (b, i) { var c = row.children[i]; c.classList.toggle('on', b[0] === z.back); c.setAttribute('aria-pressed', b[0] === z.back); });
     $('vd2-size-back').classList.toggle('v4-hide', z.back === 'none');
-    $('vd2-size-bhint').textContent = { panel: '', doors: 'Both doors together. Nothing goes across the gap. ', shutter: 'We cut the letters at each slat. ', none: '' }[z.back] + (z.back === 'none' ? '' : 'Lamps, reflectors and the number plate stay clear.');
+    var eg = sizeEg('w', 'h');
+    $('vd2-size-eg').textContent = eg && eg + 'Type yours if you know it.' + (priceTo() && !measured('w') ? ' This price is for a side up to ' + priceTo() + ' cm wide.' : '');
+    $('vd2-size-bhint').textContent = (z.back === 'none' ? '' : sizeEg('bw', 'bh')) + { panel: '', doors: 'Both doors together. Nothing goes across the gap. ', shutter: 'We cut the letters at each slat. ', none: '' }[z.back] + (z.back === 'none' ? '' : 'Lamps, reflectors and the number plate stay clear.');
     var p = d.price, up = p.filter(function (x) { return z.w <= x[0]; })[0], line = $('vd2-size-line');
     line.textContent = bad || (!v.price ? 'Over ' + V.SIZES.w[1] + ' cm wide or ' + V.SIZES.h[1] + ' cm high we look at a photo first. Get the free mockup: this design and your sizes go with it.' :
       'Kit £' + v.price + ': ' + sizeFor(v) + '.' + (p.length > 1 ? (up === p[0] ? ' Over ' + p[0][0] + ' cm wide: £' + p[1][1] + '.' : ' Up to ' + p[0][0] + ' cm wide: £' + p[0][1] + '.') : ''));
@@ -361,7 +413,8 @@
     buildPaint(); buildSlots();
     var D = design();
     noteRoom(D);
-    $('vd2-logo-at').options[0].textContent = 'As the design has it (' + ({ lockup: 'beside the name', above: 'above the name', mark: 'own spot' })[D.logo || 'lockup'] + ')';
+    $('vd2-logo-at').options[0].textContent = 'As the design has it' + (function (w) { return w ? ' (' + w + ')' : ''; })({ lockup: 'beside the name', above: 'above the name', mark: 'own spot' }[D.logo || 'lockup']);
+    logoNo.options[0].textContent = 'Use the ' + mark().say[0] + ' as in the picture';
   }
 
   /* ---------- 03 elements: the same list for every design ---------- */
@@ -373,7 +426,8 @@
     if (e.k === 'logo') {
       row.innerHTML = tg + '<div class="vd2-eb"><span class="vd2-en">Logo</span>' +
         '<div class="vd2-logo"><label class="vd2-up">Upload logo<input type="file" id="vd2-logo" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"></label>' +
-        '<span class="vd2-ln" id="vd2-logo-name">No logo yet: the design\'s mark shows in its place.</span><button type="button" class="vd2-x v4-hide" id="vd2-logo-clear">Remove</button></div>' +
+        '<span class="vd2-ln" id="vd2-logo-name"></span><button type="button" class="vd2-x v4-hide" id="vd2-logo-clear">Remove</button></div>' +
+        '<select id="vd2-logo-no" aria-label="No logo file yet?"><option value=""></option><option value="later">I\'ll send my logo later</option><option value="none">No logo, leave it out</option></select>' +
         '<p class="vd2-hint v4-hide" id="vd2-logo-note"></p>' +
         '<select id="vd2-logo-one" class="v4-hide" aria-label="Logo colours"><option value="">Logo in its own colours</option><option value="1">Logo in one colour, like the lettering</option></select>' +
         '<select id="vd2-logo-at" aria-label="Logo position">' + LOGO_AT.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>';
@@ -385,16 +439,18 @@
     } else {
       row.innerHTML = tg + '<div class="vd2-eb"><span class="vd2-en">' + e.n + '</span><input type="text" maxlength="' + e.max + '" placeholder="' + esc(e.ph) + '" aria-label="' + esc(e.n) + '">' +
         (e.k === 'badges' ? '<div class="vd2-logo" style="margin-top:8px;"><label class="vd2-up">Upload scheme logos<input type="file" id="vd2-badge-up" multiple accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"></label><span class="vd2-ln" id="vd2-badge-list"></span></div>' : '') +
-        (e.hint ? '<span class="vd2-hint">' + esc(e.hint) + '</span>' : '') + '</div>';
+        (e.hint ? '<span class="vd2-hint">' + esc(e.hint) + '</span>' : '') + (ADDRESS.test(e.k) ? '<span class="vd2-hint vd2-gap" role="status">' + esc(gap[e.k]) + '</span>' : '') + '</div>';
     }
     var cb = row.querySelector('input[type=checkbox]'), inp = row.querySelector('.vd2-eb input[type=text], .vd2-eb textarea');
     cb.checked = st.E[e.k].on;
     row.classList.toggle('off', !cb.checked);
-    cb.addEventListener('change', function () { st.E[e.k].on = st.E[e.k].asked = cb.checked; row.classList.toggle('off', !cb.checked); changed(true); });
+    cb.addEventListener('change', function () { st.E[e.k].on = st.E[e.k].asked = cb.checked; row.classList.toggle('off', !cb.checked); if (e.k === 'logo') syncLogo(); changed(true); });
     if (inp) {
+      var said = row.querySelector('.vd2-gap');
+      if (said) inp.addEventListener('change', function () { var t = gapSaid(e.k, inp.value); inp.value = address(e.k, inp.value); said.textContent = t; });
       inp.value = st.E[e.k].v || '';
       inp.addEventListener('input', function () {
-        st.E[e.k].v = inp.value.trim();
+        st.E[e.k].v = address(e.k, inp.value); if (said) said.textContent = '';
         /* typing into a switched-off line switches it back on */
         if (!st.E[e.k].on && st.E[e.k].v) { st.E[e.k].on = cb.checked = true; row.classList.remove('off'); }
         changed(true);
@@ -435,6 +491,13 @@
   logoAt.addEventListener('change', function () { st.logoAt = logoAt.value; changed(true); });
   var logoOne = $('vd2-logo-one');
   logoOne.addEventListener('change', function () { st.logoOne = logoOne.value; syncLogo(); changed(true); });
+  /* no file: the design's own mark, their logo later, or nothing there. Nothing is the same as the row switched off */
+  var logoNo = $('vd2-logo-no');
+  logoNo.addEventListener('change', function () {
+    var none = logoNo.value === 'none', r = ewrap.querySelector('[data-k="logo"]');
+    st.logoLater = logoNo.value === 'later'; st.E.logo.on = r.querySelector('input[type=checkbox]').checked = !none; r.classList.toggle('off', none); changed(true);
+  });
+  function mark() { return design().mark || V.MARKS.badge; }
   /* how much of the logo is too close to the van's colour to see */
   function logoLost() {
     var c = document.createElement('canvas'), x = c.getContext('2d'), d, i, all = 0, lost = 0, paint = paintNow()[1]; c.width = 48; c.height = 24;
@@ -443,7 +506,8 @@
     return all ? lost / all : 0;
   }
   function syncLogo() {
-    $('vd2-logo-name').textContent = logoImg ? logoName : 'No logo yet: the design\'s mark shows in its place.';
+    $('vd2-logo-name').textContent = logoImg ? logoName : '';
+    logoNo.classList.toggle('v4-hide', !!(logoImg || logoData)); logoNo.options[0].textContent = 'Use the ' + mark().say[0] + ' as in the picture'; logoNo.value = !st.E.logo.on ? 'none' : st.logoLater ? 'later' : '';
     $('vd2-logo-clear').classList.toggle('v4-hide', !logoImg);
     logoOne.classList.toggle('v4-hide', !logoImg); logoOne.value = st.logoOne || '';
     var n = $('vd2-logo-note'), dark = logoImg && !st.logoOne && logoLost() > .12;
@@ -471,7 +535,7 @@
   }
   /* the logo as a file: one restored from an earlier visit only exists as text */
   function logoUp() { return logoFile || (logoData ? new File([dataBlob(logoData)], logoName || 'logo') : null); }
-  $('vd2-logo-clear').addEventListener('click', function () { logoImg = null; logoName = ''; logoFile = null; logoData = null; $('vd2-logo').value = ''; syncLogo(); changed(true); });
+  $('vd2-logo-clear').addEventListener('click', function () { logoImg = null; logoName = ''; logoFile = null; logoData = null; st.logoLater = false; $('vd2-logo').value = ''; syncLogo(); changed(true); });
 
   /* the name box at the top of the page and the one in the list are the same line */
   var first = $('vd2-first'), nameInp = ewrap.querySelector('[data-k="name"] .vd2-eb input[type=text]');
@@ -636,14 +700,16 @@
     var q = deal();
     return q ? pounds(q.total) + ' for ' + st.many + ' kits, posted' + (q.variant ? '' : ' (over £1,000, so we price it)') : '£' + price() + (fitPriced && fitMode === 'fitted' ? ' fitted' : ' for the kit, posted');
   }
-  /* a number on each van: the race / fleet number of step 03 is the first one, the others count up from it (7, 8, 9 or 007, 008, 009) */
-  function counts() { return st.many > 1 && st.run && st.E.number.on && /^\d{1,3}$/.test(st.E.number.v); }
-  function numbers() { var v = st.E.number.v, l = [], s, i; for (i = 0; i < st.many; i++) { s = String(+v + i); while (s.length < v.length) s = '0' + s; l.push(s); } return l; }
+  /* a number on each van: the race / fleet number of step 03 is the first one, the others count up from it (7, 8, 9 or 007, 008, 009 or
+     KV-1042, KV-1043, KV-1044) */
+  function counts() { return st.many > 1 && st.run && st.E.number.on && /\d$/.test(st.E.number.v); }
+  function numbers() { var v = st.E.number.v, n = v.match(/\d+$/)[0], l = [], s, i; for (i = 0; i < st.many; i++) { s = String(+n + i); while (s.length < n.length) s = '0' + s; l.push(v.slice(0, -n.length) + s); } return l; }
   function regs() { return st.regs.toUpperCase().split(/[\n,;]+/).map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean); }
   /* the lines for the workshop: how many, and which kit is whose */
-  function manyLines(p) {
-    var n = st.many, l = counts() ? numbers() : null, r = regs();
+  function manyLines(p, at) {
+    var n = st.many, l = counts() ? numbers() : null, r = regs(), num = st.E.number;
     p['How many'] = n + ' ' + unit(n) + ' the same, a kit for each';
+    if (num.on && num.v) p['Number on each ' + unit(1)] = (l ? l.join(', ') : num.v + ' (the same on each)') + at;
     if (r.length) p['Registrations'] = (l || r).map(function (x, i) { return l ? x + ' = ' + (r[i] || 'to follow') : x; }).join(', ') + (!l && r.length < n ? ' (' + (n - r.length) + ' to follow)' : '');
   }
   function syncMany() {
@@ -658,8 +724,8 @@
     $('vd2-many-more').classList.toggle('v4-hide', n < 2);
     $('vd2-run').checked = go; $('vd2-run-row').classList.toggle('off', !go); $('vd2-run-name').textContent = 'A number on each ' + unit(1);
     if (document.activeElement !== from) from.value = go ? num.v : '1';
-    $('vd2-run-hint').textContent = l ? 'Numbers ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. The picture shows the first.' : go ? '“' + num.v + '” goes on every ' + unit(1) + '. Type a number from 1 to 999 to count up.' : 'Each ' + unit(1) + ' gets the next number.';
-    note.textContent = r.length > n ? 'That is ' + r.length + ' registrations for ' + n + ' ' + unit(n) + '. Take ' + (r.length - n > 1 ? r.length - n : 'one') + ' off, or choose more above.' : 'Check every one: the same model from another year can have a different door. Each kit is packed on its own and marked for its ' + unit(1) + '.';
+    $('vd2-run-hint').textContent = l ? 'Numbers ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' + numbersIn() : go ? '“' + num.v + '” goes on every ' + unit(1) + '. End it with a number and each ' + unit(1) + ' gets the next one.' : 'Each ' + unit(1) + ' gets the next number.';
+    note.textContent = r.length > n ? 'That is ' + r.length + ' registrations for ' + n + ' ' + unit(n) + '. Take ' + (r.length - n > 1 ? r.length - n : 'one') + ' off, or choose more above.' : (st.veh === 'trailer' ? '' : 'Check every one: the same model from another year can have a different door. ') + 'Each kit is packed on its own and marked for its ' + unit(1) + '.';
     note.classList.toggle('bad', r.length > n);
     $('vd2-times').textContent = '× ' + n + (l ? ' · numbers ' + l[0] + ' to ' + l[n - 1] : ''); $('vd2-times').classList.toggle('v4-hide', n < 2); root.classList.toggle('vd2-several', n > 1);
   }
@@ -673,46 +739,53 @@
   var numWas = null;   /* what step 03 had there before, for when they switch it off again */
   $('vd2-run').addEventListener('change', function () {
     var n = st.E.number; st.run = this.checked;
-    if (st.run) { numWas = { on: n.on, v: n.v }; if (!(+n.v > 0 && /^\d{1,3}$/.test(n.v))) n.v = '1'; n.on = n.asked = true; } else { n.on = !!numWas && numWas.on; n.v = numWas ? numWas.v : n.v; }
+    if (st.run) { numWas = { on: n.on, v: n.v }; if (!/\d$/.test(n.v)) n.v = '1'; n.on = n.asked = true; } else { n.on = !!numWas && numWas.on; n.v = numWas ? numWas.v : n.v; }
     syncRows(); changed(true);
   });
   $('vd2-run-from').addEventListener('input', function () {
-    this.value = this.value.replace(/\D/g, ''); if (!+this.value) return;
-    var n = st.E.number; n.v = this.value; n.on = n.asked = st.run = true; syncRows(); changed(true);
+    var n = st.E.number, v = this.value.trim(); if (!v) return;
+    n.v = v; n.on = n.asked = st.run = true; syncRows(); changed(true);
   });
   $('vd2-run-from').addEventListener('blur', function () { setTimeout(syncMany, 0); });
   })();
-  /* on a small trailer: what is switched on but found no room, on the side and on the back */
+  /* what is switched on but found no room: [on the side, on the back (when we draw it)] */
   function noRoom() {
-    var D = design(), S = stateFor(D), v = vehicle(), side = V.composeSide(D, S, V.SIDES[v.side]).dropped, rear = 'rear-' + v.k, sz = V.PANELS[rear];
-    var back = sz ? V.composeEnd(D, S, 'rear', sz[0], sz[1], rear).dropped : side;
-    return side.filter(function (k) { return back.indexOf(k) > -1; });
+    var D = design(), S = stateFor(D), v = vehicle(), rear = 'rear-' + v.side, sz = V.END_PANELS[rear] && V.PANELS[rear];
+    return [V.composeSide(D, S, V.SIDES[v.side]).dropped, sz && V.composeEnd(D, S, 'rear', sz[0], sz[1], rear).dropped];
+  }
+  /* where the number goes: as drawn, or on the back doors when the side has no room for it */
+  function numberAt(no) {
+    var back = no[1] && no[1].indexOf('number') < 0;
+    return no[0].indexOf('number') < 0 ? ', on both sides' + (back ? ' and ' + backSays() : '') : back || !vehicle().size ? ', on ' + backSays() : ', no room at this size';
   }
   function brief() {
-    var D = design(), v = vehicle(), p = {};
+    var D = design(), v = vehicle(), p = {}, no = noRoom(), at = numberAt(no), off = v.size ? no[0].filter(function (k) { return !no[1] || no[1].indexOf(k) > -1; }) : [], guess = v.size && !(measured('w') && measured('h'));
+    function named(l) { return l.map(function (k) { return k === 'number' && st.many > 1 ? 'Number on each ' + unit(1) : V.ELEMENTS.filter(function (e) { return e.k === k; })[0].n; }).join(', '); }
     p['Design'] = D.n; p['Vehicle'] = v.n;
-    if (st.many > 1) manyLines(p);
+    if (st.many > 1) manyLines(p, at);
     if (v.size) {
-      var z = v.size, bs = z.bw + ' x ' + z.bh + ' cm', off = noRoom(), E = shown(), cab = V.ELEMENTS.filter(function (e) { return ['phone', 'web', 'email'].indexOf(e.k) > -1 && E[e.k].on; }).slice(0, 2).map(function (e) { return e.n; }).join(' and ');
-      p['The side'] = 'Flat part ' + z.w + ' x ' + z.h + ' cm, the same on both sides';
-      p['The back'] = { panel: 'One flat panel, ' + bs, doors: 'Two doors, ' + bs + ' together, nothing across the gap', shutter: 'Roller shutter, ' + bs + ', letters cut at each slat', none: 'Nothing on the back' }[z.back];
+      var z = v.size, bs = sizeSays('bw', 'bh'), whole = measured('bw') && measured('bh') ? ' together' : '', E = shown(), cab = V.ELEMENTS.filter(function (e) { return ['phone', 'web', 'email'].indexOf(e.k) > -1 && E[e.k].on; }).slice(0, 2).map(function (e) { return e.n; }).join(' and ');
+      p['The side'] = (guess && !measured('w') && !measured('h') ? '' : 'Flat part ') + sizeSays('w', 'h', priceTo()) + (guess ? '' : ', the same on both sides');
+      p['The back'] = { panel: 'One flat panel, ' + bs, doors: 'Two doors, ' + bs + whole + ', nothing across the gap', shutter: 'Roller shutter, ' + bs + ', letters cut at each slat', none: 'Nothing on the back' }[z.back];
       if (v.k === 'box-van') p['Cab doors'] = cab ? cab + ' on both, 60 x 13 cm' : 'Nothing';
     }
     p['Vehicle colour'] = paintNow()[0];
     p['Make & model'] = st.make; p['Registration'] = p['Registrations'] ? '' : st.reg;
     V.ELEMENTS.forEach(function (e) {
-      if (e.k === 'logo') return;
+      if (e.k === 'logo' || e.k === 'number' && st.many > 1) return;
       var x = st.E[e.k];
       if (x.on && (x.v || e.k !== 'badges' || !badges.length)) p[e.n] = (e.k === 'social' ? '@' + (x.v || '(not filled in)').replace(/^@/, '') + ' on ' + x.p.map(function (k) { return V.SOCIALS.filter(function (s) { return s[0] === k; })[0][1]; }).join(', ') : x.v || '(not filled in)');
     });
     if (st.E.qr.on && !st.E.qr.v) p[V.ELEMENTS.filter(function (e) { return e.k === 'qr'; })[0].n] = 'Opens ' + V.qrLink({ E: st.E });
-    if (st.many > 1 && st.E.number.on && st.E.number.v) p[V.ELEMENTS.filter(function (e) { return e.k === 'number'; })[0].n] = counts() ? numbers().join(', ') + ' (one number on each)' : st.E.number.v + ' (the same on each)';
+    if (st.many < 2 && st.E.number.on && st.E.number.v) p[named(['number'])] += at;
+    if (!v.size) p['On ' + backSays() + ' only'] = named(no[0].filter(function (k) { return k !== 'number'; }));
     if (st.E.badges.on && badges.length) p['Accreditation logos'] = badges.map(function (b) { return b.name; }).join(', ');
     p['Left off'] = V.ELEMENTS.filter(function (e) { return !st.E[e.k].on; }).map(function (e) { return e.n; }).join(', ');
-    if (off && off.length) p['No room at this size, left off'] = off.map(function (k) { return V.ELEMENTS.filter(function (e) { return e.k === k; })[0].n; }).join(', ');
-    p['Logo'] = !st.E.logo.on ? 'No logo' : logoName ? logoName + ' · ' + (LOGO_AT.filter(function (o) { return o[0] === st.logoAt; })[0][1]).toLowerCase() + (logoOff() ? ' · plain background taken off' : '') + (st.logoOne ? ' · in one colour, ' + roleName(D, 'letter') : '') : 'Logo wanted, file to follow';
-    p['Vinyl colours (Oracal 651)'] = D.roles.map(function (r) { return r[1] + ': ' + roleName(D, r[0]); }).join('; ');
-    p['Name size on the side'] = st.E.name.on ? nameSize() : '';
+    p['No room at this size, left off'] = named(off);
+    p['Logo'] = !st.E.logo.on ? (logoName ? 'No logo' : 'none, leave it out') : logoName ? logoName + ' · ' + (LOGO_AT.filter(function (o) { return o[0] === st.logoAt; })[0][1]).toLowerCase() + (logoOff() ? ' · plain background taken off' : '') + (st.logoOne ? ' · in one colour, ' + roleName(D, 'letter') : '') : st.logoLater ? 'customer sends it later' : mark() !== V.MARKS.badge ? 'none sent, ' + mark().say[1] + ' as in the picture' : st.E.name.v ? 'none sent, ' + (/\d/.test(V.markLetter(st)) ? 'number ' : 'letter ') + V.markLetter(st) + ' ' + mark().say[1] + ' as in the picture' : 'none sent';
+    /* Oracal 651 has no fluorescent colours: those are on a line of their own */
+    [['Vinyl colours (Oracal 651)', false], ['Fluorescent vinyl', true]].forEach(function (l) { p[l[0]] = D.roles.filter(function (r) { return /^Fluor/.test(roleName(D, r[0])) === l[1]; }).map(function (r) { return r[1] + ': ' + roleName(D, r[0]); }).join('; '); });
+    p['Name size on the side'] = st.E.name.on ? nameSize() + (guess ? ', at the example size' : '') : '';
     p['Lettering font'] = st.font ? (fsel.options[fsel.selectedIndex] || {}).textContent : 'As designed';
     return p;
   }
@@ -747,7 +820,7 @@
   }
   function dropEmpty(holes) {
     holes.forEach(function (e) { var r = ewrap.querySelector('[data-k="' + e.k + '"]'); st.E[e.k].on = r.querySelector('input[type=checkbox]').checked = false; r.classList.add('off'); });
-    if (holes.length) changed(true);
+    if (holes.length) { syncLogo(); changed(true); }
   }
   /* the customer's own files */
   function uploads() {
@@ -760,6 +833,7 @@
     var btn = this, holes = emptyLines();
     if (st.E.name.on && !st.E.name.v && !logoFile && !logoData) { msg.textContent = 'Type your business name first, so we know what to cut.'; first.scrollIntoView({ behavior: 'smooth', block: 'center' }); first.focus({ preventScroll: true }); return; }
     if (!logoFile && !logoData && !badges.length && !V.ELEMENTS.some(function (e) { return e.k !== 'logo' && st.E[e.k].on && st.E[e.k].v; })) { msg.textContent = 'There is nothing on it yet. Add your phone number or website, or upload your logo.'; return; }
+    if (!logoFile && !logoData && st.E.logo.on && !st.logoLater && !st.E.name.v && mark() === V.MARKS.badge) holes.push({ k: 'logo', n: 'Logo' });   /* no name: the letter in the circle is our example too */
     if (holes.length) {
       var drawn = shown() === st.E || holes.some(function (e) { return e.k !== 'services'; });   /* an empty tagline alone was never in the picture: nothing to check again */
       dropEmpty(holes);
@@ -780,7 +854,7 @@
     if (q) p = Object.assign({ Product: (st.veh === 'trailer' ? 'Trailer' : 'Van') + ' graphics kit' }, p, { 'Unit price': '£' + q.each.toFixed(2), 'Price': '£' + total.toFixed(2), _editor: 'van' });   /* what the cart and the workshop read on a price-each line */
     var up = uploads(), mine = {};
     up.forEach(function (f) { mine[f.label] = f.file; });
-    p._design = VEFiles.hold('van', st, mine, function () { return VEPics.shrink(canvas, canvas.width, canvas.height); });   /* the van in the cart, not a stock picture */
+    p._design = VEFiles.hold('van', memo(), mine, function () { return VEPics.shrink(canvas, canvas.width, canvas.height); });   /* the van in the cart, not a stock picture */
     btn.disabled = true; msg.textContent = VEFiles.swapping() ? 'Saving…' : 'Adding to cart…';
     /* Shopify stores the uploaded files and puts their links on the order line */
     pictures().then(function (pics) {
@@ -813,7 +887,7 @@
     });
   });
   /* a link that opens this design on another phone or computer (all but the logo file, which is too big for a link) */
-  function shareLink() { return location.origin + '/pages/van-designer#v=' + btoa(unescape(encodeURIComponent(JSON.stringify(st)))); }
+  function shareLink() { return location.origin + '/pages/van-designer#v=' + btoa(unescape(encodeURIComponent(JSON.stringify(memo())))); }
   /* phones: the share sheet (WhatsApp, email, photos); everything else: a download */
   function savePicture() {
     var say = (st.veh === 'trailer' ? 'My trailer: ' : 'My van: ') + design().n + (vehicle().price ? ', ' + priceSaid() : '') + '. Open it: ' + shareLink();

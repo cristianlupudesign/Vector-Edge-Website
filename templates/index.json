@@ -673,7 +673,7 @@
           "settings": {
             "title": "Hard hat stickers",
             "price": "10 from £17",
-            "text": "Your logo on every helmet on site. Laminated to curve round the shell.",
+            "text": "Your logo on every helmet on site. Laminated to stand up to site work.",
             "url": "/pages/hard-hat-stickers",
             "link_label": "Design yours",
             "asset": "ve-listing-custom-hard-hat-stickers.png",
@@ -999,7 +999,7 @@
           "settings": {
             "group": "stickers",
             "name": "Hard hat stickers",
-            "detail": "Laminated to curve round the shell",
+            "detail": "Laminated, cut to a shape or to your logo",
             "amount": 17,
             "prefix": "10 from",
             "unit": "plus delivery",
