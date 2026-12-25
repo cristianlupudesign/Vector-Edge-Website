@@ -201,8 +201,8 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
 -%}
 {%- if product.options contains 'Installation' -%}
   <div class="ve-pf__zones">
-    <p><b>Supply Only</b>: posted to you, ready to put on yourself (<a href="/pages/guides" target="_blank">see how</a>). <b>Fitted</b>: we come to you and put it on.</p>
-    <p>Zone 1 is within about 30 minutes of Ruislip, Zone 2 within about an hour, Zone 3 within about 2 hours. Further away? Choose Supply Only, or <a href="/pages/get-a-quote">ask us for a fitting price</a>.</p>
+    <p><b>Supply only</b>: posted to you, ready to put on yourself (<a href="/pages/guides" target="_blank">see how</a>). <b>Fitted</b>: we come to you and put it on.</p>
+    <p>Zone 1 is within about 30 minutes of Ruislip, Zone 2 within about an hour, Zone 3 within about 2 hours. Further away? Choose Supply only, or <a href="/pages/get-a-quote">ask us for a fitting price</a>.</p>
   </div>
 {%- endif -%}
 <div id="ve-personaliser-{{ section.id }}" class="ve-personaliser ve-form" data-kind="{{ kind }}">
@@ -484,7 +484,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     if (pc.zone === 'bad') { say(e, 'Check the postcode: it doesn’t look like a full UK one. Type all of it, for example HA4 8NQ.'); return false; }
     if (pc.zone === 'none') { say(e, 'Check the postcode: we couldn’t find it. Type it again.'); return false; }
     if (pc.zone === 'far') {
-      var p = say(e, 'Too far to fit: ' + pc.show + ' is outside our online fitting prices. Choose Supply Only, or ');
+      var p = say(e, 'Too far to fit: ' + pc.show + ' is outside our online fitting prices. Choose Supply only, or ');
       var a = document.createElement('a'); a.href = '/pages/get-a-quote'; a.textContent = 'ask us for a fitting price'; p.appendChild(a); p.appendChild(document.createTextNode('.'));
       return false;
     }
