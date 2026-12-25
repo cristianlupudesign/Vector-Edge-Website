@@ -13,46 +13,40 @@
 {%- assign quote_url = '/pages/get-a-quote' -%}
 {%- assign page_url = shop.url | append: request.path -%}
 
-<section class="ved-seo" aria-labelledby="ved-seo-h">
+<section class="ve-frame ved-seo color-scheme-1" aria-labelledby="ved-seo-h">
+  <div class="ve-frame__inner">
   <style>
-    .ved-seo { max-width: 1200px; margin: 0 auto; padding: 40px 16px 64px; color: #EAF0FB; font-family: var(--font-body-family, 'Archivo Narrow', system-ui, sans-serif); font-size: 17px; line-height: 1.55; }
-    .ved-seo h2 { font: italic 900 30px/1.05 var(--font-heading-family, 'Barlow Condensed', sans-serif); margin: 0 0 12px; color: #EAF0FB; -webkit-text-fill-color: #EAF0FB; letter-spacing: -.01em; }
-    .ved-seo h2 em { font-style: italic; background: #E8F338; color: #0E1826; -webkit-text-fill-color: #0E1826; padding: 0 .12em; }
-    .ved-seo h3 { font: 700 20px/1.15 var(--font-heading-family, 'Barlow Condensed', sans-serif); margin: 0 0 6px; color: #EAF0FB; -webkit-text-fill-color: #EAF0FB; }
-    .ved-seo p { margin: 0 0 12px; max-width: 64ch; color: rgba(234,240,251,.8); }
-    .ved-seo__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-top: 8px; }
-    .ved-seo ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .ved-seo ul li { position: relative; padding-left: 16px; color: rgba(234,240,251,.8); }
-    .ved-seo ul li::before { content: ""; position: absolute; left: 0; top: .66em; width: 7px; height: 2px; background: #E8F338; }
-    .ved-seo table { border-collapse: collapse; width: 100%; font-size: 15px; }
-    .ved-seo th, .ved-seo td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid rgba(234,240,251,.16); vertical-align: top; }
-    .ved-seo th { font-weight: 600; white-space: nowrap; width: 34%; color: #EAF0FB; }
-    .ved-seo td { color: rgba(234,240,251,.8); }
-    .ved-seo details { border-top: 1px solid rgba(234,240,251,.16); }
-    .ved-seo details:last-of-type { border-bottom: 1px solid rgba(234,240,251,.16); }
-    .ved-seo summary { cursor: pointer; padding: 14px 32px 14px 0; font: 700 18px/1.25 var(--font-heading-family, 'Barlow Condensed', sans-serif); list-style: none; position: relative; color: #EAF0FB; }
-    .ved-seo summary::-webkit-details-marker { display: none; }
-    .ved-seo summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font: 700 22px/1 var(--font-heading-family, 'Barlow Condensed', sans-serif); color: #E8F338; }
-    .ved-seo details[open] summary::after { content: "–"; }
-    .ved-seo details p { padding-bottom: 14px; }
-    .ved-seo__related { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ved-seo__related a { display: inline-block; padding: 8px 14px; border: 1.5px solid rgba(234,240,251,.16); border-radius: 999px; color: #EAF0FB; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .ved-seo__related a:hover { border-color: #EAF0FB; }
-    .ved-seo__cta { margin-top: 36px; padding: 24px; background: #21365C; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-    .ved-seo__cta p { margin: 0; color: #EAF0FB; }
-    .ved-seo__cta a { display: inline-flex; align-items: center; gap: 8px; background: #2563EB; color: #fff; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 999px; }
-    .ved-seo__block { margin-top: 36px; }
-    @media (max-width: 760px) { .ved-seo { padding: 28px 16px 48px; } .ved-seo h2 { font-size: 26px; } }
-  </style>
+    /* on the page's three columns, like every other section */
+    .ved-seo { padding-top: 4rem; padding-bottom: 6.4rem; font-size: 1.7rem; line-height: 1.6; }
+    .ved-seo p { max-width: var(--ve-measure); margin: 0 0 1.2rem; }
+    .ved-seo a:not(.button) { color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
+    .ved-seo h3 { margin: 0 0 1.2rem; font-size: 2.1rem; text-transform: uppercase; }
+    .ved-seo__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3.2rem var(--ve-gap); margin-top: 3.2rem; }
+    .ved-seo ul { margin: 0; padding: 0; list-style: none; }
+    .ved-seo__points li { position: relative; padding: 0 0 .8rem 2.6rem; font-size: 1.65rem; line-height: 1.5; }
+    .ved-seo__points li::before { content: ''; position: absolute; left: 0; top: .4em; width: 1.2rem; height: .7rem; border: solid var(--ve-accent); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+    .ved-seo table { width: 100%; max-width: 80rem; border-collapse: collapse; box-shadow: none; font-size: 1.6rem; }
+    .ved-seo table :is(th, td) { padding: .9rem 0; border: 0; border-bottom: 1px solid var(--ve-line); text-align: left; vertical-align: top; }
+    .ved-seo table th { width: 30%; padding-right: var(--ve-gap); font-weight: 700; }
+    .ved-seo__faq { max-width: 98rem; }
+    .ved-seo__block { margin-top: 4.8rem; }
+    .ved-seo__related { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .ved-seo__related a:not(.button) { display: inline-flex; align-items: center; min-height: 4.4rem; padding: .6rem 1.6rem; border: 1px solid var(--ve-field-line); border-radius: var(--ve-radius-pill); color: inherit; text-decoration: none; font-weight: 600; font-size: 1.5rem; white-space: nowrap; }
+    .ved-seo__related a:hover { border-color: rgb(var(--color-foreground)); }
+    .ved-seo__cta { margin-top: 4.8rem; padding: var(--ve-pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 2.4rem; }
+    .ved-seo__cta p { flex: 1 1 32rem; margin: 0; }
+    .ved-seo__cta .button { margin: 0; }
+    @media (max-width: 749px) { .ved-seo { padding-top: 2.8rem; padding-bottom: 4.8rem; } .ved-seo__grid { grid-template-columns: minmax(0, 1fr); } .ved-seo table th { width: 38%; } .ved-seo__block, .ved-seo__cta { margin-top: 3.6rem; } .ved-seo__cta .button { width: 100%; } }
+</style>
 
-  <h2 id="ved-seo-h">{{ h1 }}</h2>
+  <h2 class="ve-headline" id="ved-seo-h">{{ h1 }}</h2>
   {{ intro }}
 
   <div class="ved-seo__grid">
     {%- if points != blank -%}
     <div>
       <h3>What you get</h3>
-      <ul>{%- assign pts = points | split: '|' -%}{%- for p in pts -%}<li>{{ p | strip }}</li>{%- endfor -%}</ul>
+      <ul class="ved-seo__points">{%- assign pts = points | split: '|' -%}{%- for p in pts -%}<li>{{ p | strip }}</li>{%- endfor -%}</ul>
     </div>
     {%- endif -%}
     {%- if specs != blank -%}
@@ -64,11 +58,11 @@
   </div>
 
   {%- if faqs != blank -%}
-  <div class="ved-seo__block">
-    <h2>Questions worth <em>asking</em></h2>
+  <div class="ved-seo__block ved-seo__faq">
+    <h2 class="ve-headline">Questions worth <em>asking</em></h2>
     {%- assign qa = faqs | split: '|' -%}
     {%- for item in qa -%}{%- assign q = item | split: '::' -%}
-    <details{% if forloop.first %} open{% endif %}><summary>{{ q[0] | strip }}</summary><p>{{ q[1] | strip }}</p></details>
+    <details class="ve-fold"{% if forloop.first %} open{% endif %}><summary>{{ q[0] | strip }}</summary><div class="ve-fold__a"><p>{{ q[1] | strip }}</p></div></details>
     {%- endfor -%}
   </div>
   {%- endif -%}
@@ -85,9 +79,10 @@
   </div>
   {%- endif -%}
 
-  <div class="ved-seo__cta">
+  <div class="ved-seo__cta ve-cut color-scheme-2">
     <p><strong>Bigger, different, or want it fitted?</strong> Send the job over — free mockup and price within 48 hours, and we come to you across West London.</p>
-    <a href="{{ quote_url }}">Get a free mockup and price <span aria-hidden="true">&rarr;</span></a>
+    <a class="button button--primary" href="{{ quote_url }}">Get a free mockup and price</a>
+  </div>
   </div>
 </section>
 
@@ -121,7 +116,7 @@
       "name": {{ product.title | json }},
       "description": {{ product.description | strip_html | strip_newlines | truncate: 300 | json }},
       "brand": { "@type": "Brand", "name": "Vector Edge" },
-      {%- if product.featured_image -%}"image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},{%- endif -%}
+      {%- if product.featured_image -%}{%- capture product_pic -%}{%- render 've-photo-src', image: product.featured_image, width: 1200 -%}{%- endcapture -%}"image": {{ product_pic | strip | prepend: 'https:' | json }},{%- endif -%}
       {%- if pv.sku != blank -%}"sku": {{ pv.sku | json }},{%- endif -%}
       "url": {{ shop.url | append: product.url | json }},
       "offers": {

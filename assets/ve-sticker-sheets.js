@@ -360,7 +360,7 @@
   function sheen(x, X, Y, w, h) {
     var g = x.createLinearGradient(X, Y, X + w, Y + h);
     if (S.lam === 'glossy') { [[0, .12], [.2, .03], [.42, 0], [.47, .12], [.53, .12], [.58, 0], [1, .02]].forEach(function (s) { g.addColorStop(s[0], 'rgba(255,255,255,' + s[1] + ')'); }); x.fillStyle = g; }
-    else x.fillStyle = 'rgba(244,242,238,.16)';
+    else x.fillStyle = 'rgba(245,247,250,.16)';
     x.fillRect(X, Y, w, h);
   }
   /* the stickers of layout l, k px to a cm: film and shadow, print, laminate, blade line. The print multiplies onto the film,
@@ -381,18 +381,18 @@
     l.it.forEach(function (it) { cutLine(it, x, X + it.x * k, Y + it.y * k, k); x.stroke(); });
   }
   function label(x, text, X, Y, u) {
-    x.font = '600 ' + Math.round(14 * u) + 'px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    var w = x.measureText(text).width + 10 * u; x.fillStyle = '#16233D'; x.fillRect(X - w / 2, Y - 9.5 * u, w, 19 * u); x.fillStyle = '#E8F338'; x.fillText(text, X, Y + 1);
+    x.font = '700 ' + Math.round(16 * u) + 'px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    var w = x.measureText(text).width + 12 * u; x.fillStyle = '#16233D'; x.fillRect(X - w / 2, Y - 11 * u, w, 22 * u); x.fillStyle = '#E8F338'; x.fillText(text, X, Y + 1);
   }
   function draw() {
-    var x = ctx, W = stage.width, H = stage.height, u = W / (stage.clientWidth || 700), top = 12 * u, foot = 28 * u, side = 50 * u, k, X, Y, w, h;   /* u = canvas px per screen px, so words read the same on a phone */
+    var x = ctx, W = stage.width, H = stage.height, u = W / (stage.clientWidth || 700), top = 12 * u, foot = 30 * u, side = 66 * u, k, X, Y, w, h;   /* u = canvas px per screen px, so words read the same on a phone */
     x.clearRect(0, 0, W, H); if (!L) return;
     k = Math.min((W - side - 12 * u) / L.W, (H - top - foot) / L.H); w = L.W * k; h = L.H * k; X = 12 * u + (W - side - 12 * u - w) / 2; Y = top + (H - top - foot - h) / 2;
     stage.at = { X: X, Y: Y, k: k };
     paint(x, L, X, Y, k, Math.max(1.6 * u / 1.5, .02 * k));
     x.strokeStyle = '#FFF'; x.lineWidth = Math.max(1.2, .8 * u); x.beginPath();
-    x.moveTo(X, Y + h + 15 * u); x.lineTo(X + w, Y + h + 15 * u); x.moveTo(X + w + 24 * u, Y); x.lineTo(X + w + 24 * u, Y + h); x.stroke();
-    label(x, cm(L.W) + ' CM', X + w / 2, Y + h + 15 * u, u); label(x, cm(L.H) + ' CM', X + w + 24 * u, Y + h / 2, u);
+    x.moveTo(X, Y + h + 17 * u); x.lineTo(X + w, Y + h + 17 * u); x.moveTo(X + w + 34 * u, Y); x.lineTo(X + w + 34 * u, Y + h); x.stroke();
+    label(x, cm(L.W) + ' cm', X + w / 2, Y + h + 17 * u, u); label(x, cm(L.H) + ' cm', X + w + 34 * u, Y + h / 2, u);
   }
   /* one picture by itself, with its blade line, for its tile */
   function tile(c, o) {
@@ -417,7 +417,11 @@
     if (p.words) out.push(say('font'));
     return out;
   }
-  function chip(on, data, text, off, sub) { return '<button type="button" class="se-preset' + (on ? ' is-active' : '') + '" ' + data + (off ? ' aria-disabled="true"' : '') + '><span>' + text + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
+  function chip(on, data, text, off, sub) { return '<button type="button" class="se-preset' + (sub ? ' is-named' : '') + (on ? ' is-active' : '') + '" ' + data + (off ? ' aria-disabled="true"' : '') + '><span>' + text + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
+
+  /* a message starts by saying how urgent it is ("Still to do:"), and those words are bold */
+  function lead(html) { return html.replace(/^[A-Z][a-z ]{4,22}:/, '<b>$&</b>'); }
+  function must(html) { return /^Fix this first:/.test(html); }
 
   /* new content for a box, only when it changed, with the keyboard left where it was */
   function fill(e, html) {
@@ -432,7 +436,7 @@
     if (!S.pics.some(function (q) { return q.id === on; })) on = S.pics.length ? S.pics[0].id : '';
     if (box.dataset.ids !== S.pics.map(function (q) { return q.id; }).join()) {
       box.dataset.ids = S.pics.map(function (q) { return q.id; }).join();
-      box.innerHTML = S.pics.map(function (q, i) { return '<button type="button" class="ss-tile" data-pic="' + q.id + '"><canvas width="144" height="144" aria-hidden="true"></canvas><b>' + (i + 1) + '</b><i aria-hidden="true">!</i></button>'; }).join('');
+      box.innerHTML = S.pics.map(function (q, i) { return '<button type="button" class="ss-tile" data-pic="' + q.id + '"><canvas width="144" height="144" aria-hidden="true"></canvas><b>' + (i + 1) + '</b><i aria-hidden="true">Check</i></button>'; }).join('');
     }
     S.pics.forEach(function (q, i) {
       var b = box.children[i], bad = warn(q).length > 0;
@@ -447,7 +451,7 @@
     if (photo) h += '<p class="se-subnote">' + say('noShape') + '</p>';
     if (photo && o.cut === 'disc' && Math.abs(p.W / p.H - 1) > .03) h += '<p class="se-subnote">' + say('part') + '</p><div class="se-size-chips" role="group" aria-label="Which part stays">' + (p.H > p.W ? ['Top', 'Middle', 'Bottom'] : ['Left', 'Middle', 'Right']).map(function (t, i) { var v = ['start', '', 'end'][i]; return chip((o.part || '') === v, 'data-part="' + v + '"', t); }).join('') + '</div>';
     if (p.off && !p.white) h += '<p class="se-note">' + say(o.keep ? 'bgKept' : 'bgGone') + ' <button type="button" class="se-swap" data-bg="1">' + say(o.keep ? 'bgTake' : 'bgKeep') + '</button></p>';
-    h += warn(o).map(function (t) { return '<p class="se-note ss-warn">' + t + '</p>'; }).join('') + '<p class="ss-do"><button type="button" class="se-swap" data-turn="1">' + say('turn') + '</button><button type="button" class="se-swap" data-drop="1">' + say('remove') + '</button></p>';
+    h += warn(o).map(function (t) { return '<p class="se-note' + (must(t) ? ' ss-warn' : '') + '" data-hard>' + lead(t) + '</p>'; }).join('') + '<p class="ss-do"><button type="button" class="se-swap" data-turn="1">' + say('turn') + '</button><button type="button" class="se-swap" data-drop="1">' + say('remove') + '</button></p>';
     fill(panel, h);
   }
   function showCounts() {
@@ -470,18 +474,18 @@
       });
     }
     h = !mine ? told : (told ? told + ' ' : '') + (!L.n ? say('none') : L.over ? say('over', { over: L.over, n: L.n, sheet: S.sheet }) + (own(.01).over ? '' : ' <button type="button" class="se-swap" data-fit="1">' + say('fitBtn') + '</button>') : say('fits', { n: L.n, sheet: S.sheet }));
-    note.hidden = !h; note.classList.toggle('ss-warn', mine && (!L.n || L.over > 0)); fill(note, h);
+    note.hidden = !h; note.classList.toggle('ss-warn', mine && (!L.n || L.over > 0)); fill(note, lead(h));
   }
   function cards(sel, list, key) { all(sel + ' .se-fcard').forEach(function (b) { b.classList.toggle('is-active', b.dataset.key === S[key]); b.querySelector('.pct').textContent = quote().variant ? VEFiles.extra(S, key, b.dataset.key, function () { return quote().total; }) : ''; }); }
   function showPrice() {
     var q = quote(), ask = !q.variant, u = $('#se-unit-price'), n = L ? L.it.length : 0;
     u.textContent = ask ? '' : money(q.each); u.dataset.n = ask ? 1 : q.qty;
-    $('#se-total').textContent = ask ? say('byQuote') : money(q.total); $('#se-total-lab').textContent = q.qty > 1 ? 'TOTAL FOR ' + q.qty : 'TOTAL';
+    $('#se-total').textContent = ask ? say('byQuote') : money(q.total); $('#se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     $('#se-post').textContent = VEFiles.post(ask ? 0 : q.total);
     if (!busy && !VEFiles.swapping()) btn.firstElementChild.textContent = say(ask ? 'askPrice' : 'cart');
     cards('#ss-sheets', CFG.sheets, 'sheet'); cards('#se-bases', CFG.films, 'film'); cards('#se-laminations', CFG.laminates, 'lam');
     $('#ss-nowhite').hidden = S.film === 'standard';
-    all('#ss-qtys .se-tier').forEach(function (b) { var k = +b.dataset.qty, a = quote(k); b.classList.toggle('is-active', k === S.qty); b.innerHTML = '<span>' + many(k, 'sheet') + '</span><b>' + (a.variant ? (k > 1 ? money(a.each) + ' each · ' : '') + money(a.total) : say('byQuote')) + '</b>'; });
+    all('#ss-qtys .se-tier').forEach(function (b) { var k = +b.dataset.qty, a = quote(k); b.classList.toggle('is-active', k === S.qty); b.innerHTML = a.variant ? '<b>' + k + ' for ' + money(a.total) + '</b>' + (k > 1 ? '<span>' + money(a.each) + ' each</span>' : '') : '<b>' + k + '</b><span>' + say('byQuote').toLowerCase() + '</span>'; });
     $('#ss-cap').innerHTML = !L ? '' : (S.pics.length ? '' : '<b>' + say('example') + '</b> ') + many(n, 'sticker') + (n ? ', ' + span(L) + ' cm' : '') + ', ' + S.sheet + ', ' + find(CFG.films, S.film).name.toLowerCase() + ', ' + find(CFG.laminates, S.lam).name.toLowerCase() + (S.pics.length ? '' : '. ' + say('example2'));
   }
   function plan() {
@@ -500,7 +504,7 @@
   }
   function save() { S.open = on; S.sent = false; VEFiles.keep('sheets', S); }
   function flashUp(text, good) {
-    flash.innerHTML = text; flash.className = 'se-flash is-' + (good ? 'success' : 'error');
+    flash.innerHTML = lead(text); flash.className = 'se-flash is-' + (good ? 'success' : 'error');
     if (!good) VEFiles.until(function () { flash.className = 'se-flash'; });
   }
   function working(title, sub, part) {   /* nothing = done */
@@ -590,7 +594,7 @@
       busy = false; working(); note(lines); told = ''; show(); cupboard();
     });
   }
-  function note(lines) { var e = $('#ss-files'); e.hidden = !lines.length; e.innerHTML = lines.join('<br>'); }
+  function note(lines) { var e = $('#ss-files'); e.hidden = !lines.length; e.innerHTML = lines.map(lead).join('<br>'); }
   /* their pictures stay in this browser, so a refresh or Back brings them back */
   function files() { var m = {}; S.pics.forEach(function (o) { var f = PICS[o.id] && PICS[o.id].copy || FILES[o.id]; if (f) m[o.id] = f; }); return m; }
   function cupboard() { VEPics.hold('!sheets', files()); }
@@ -741,7 +745,7 @@
         props['Cut file'] = 'Not sent, the shop refused it. Cut 2 mm outside each picture in the print file';
         return toCart(made.filter(function (f) { return f.label !== 'Cut file'; }).concat(sent)).catch(function (again) { throw again.refused ? e : again; });
       }).then(function () { S.sent = true; VEFiles.keep('sheets', S); VEFiles.added({ what: many(q.qty, 'sheet') + ', ' + S.sheet + ', ' + many(L.it.length, 'sticker') + (q.qty > 1 ? ' on each' : '') + ', ' + money(q.total), more: say('again'), again: another }); });
-    }).catch(function (e) { flashUp(esc(VEFiles.sorry(e))); }).then(function () { busy = false; working(); btn.disabled = false; btn.classList.remove('is-busy'); showPrice(); });
+    }).catch(function (e) { flashUp('Not in your cart yet: ' + esc(VEFiles.sorry(e))); }).then(function () { busy = false; working(); btn.disabled = false; btn.classList.remove('is-busy'); showPrice(); });
   }
   /* another sheet: the same size, film and laminate, new pictures */
   function another() { S.pics.forEach(function (o) { delete PICS[o.id]; delete FILES[o.id]; }); S.pics = []; docs = []; S.each = 0; on = told = ''; $('#ss-ok').checked = false; $('#se-notes').value = ''; note([]); cupboard(); show(); $('.se-upload-btn').scrollIntoView({ block: 'center' }); }

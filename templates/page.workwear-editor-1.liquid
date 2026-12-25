@@ -59,7 +59,7 @@
   ],
   "garments": [
     {
-      "key": "hoodie",      "head": "HOODIE",      "sub": "Pullover, heavy 280 gsm",
+      "key": "hoodie",      "head": "Hoodie",      "sub": "Pullover, heavy 280 gsm",
       "base": 22.00, "shape": "hoodie",
       "mockup": {
         "url": "{{ 'mockup-hoodie.svg' | asset_url }}",
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "key": "hoodie_zip",  "head": "HOODIE ZIP",  "sub": "Full zip, heavy 280 gsm",
+      "key": "hoodie_zip",  "head": "Hoodie zip",  "sub": "Full zip, heavy 280 gsm",
       "base": 26.00, "shape": "hoodie_zip",
       "mockup": {
         "url": "{{ 'mockup-hoodie-zip.svg' | asset_url }}",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "key": "tshirt",      "head": "T-SHIRT",     "sub": "Short sleeve cotton, 180 gsm",
+      "key": "tshirt",      "head": "T-shirt",     "sub": "Short sleeve cotton, 180 gsm",
       "base": 9.50, "shape": "tshirt",
       "mockup": {
         "url": "{{ 'mockup-tshirt.svg' | asset_url }}",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "key": "polo",        "head": "POLO",        "sub": "Pique cotton, 200 gsm",
+      "key": "polo",        "head": "Polo",        "sub": "Pique cotton, 200 gsm",
       "base": 14.00, "shape": "polo",
       "mockup": {
         "url": "{{ 'mockup-polo.svg' | asset_url }}",
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "key": "hivis_vest",  "head": "HI-VIS VEST", "sub": "Class 2, EN ISO 20471",
+      "key": "hivis_vest",  "head": "Hi-vis vest", "sub": "Class 2, EN ISO 20471",
       "base": 12.00, "shape": "hivis_vest",
       "mockup": {
         "url": null,
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "key": "hivis_jacket", "head": "HI-VIS JACKET", "sub": "Class 3, EN ISO 20471. Lined, waterproof",
+      "key": "hivis_jacket", "head": "Hi-vis jacket", "sub": "Class 3, EN ISO 20471. Lined, waterproof",
       "base": 42.00, "shape": "hivis_jacket",
       "mockup": {
         "url": null,
@@ -222,18 +222,18 @@
   ],
   "decorations": [
     {
-      "key": "print",     "head": "PRINTED",         "sub": "Full colour",
+      "key": "print",     "head": "Printed",         "sub": "Full colour",
       "mult": 1.00, "cartName": "Printed"
     }
   ],
   "placements": [
-    { "key": "left_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "LEFT CHEST",  "sub": "Up to 10 × 8 cm", "price": 4.00 },
-    { "key": "right_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "RIGHT CHEST", "sub": "Up to 10 × 8 cm", "price": 4.00 },
-    { "key": "large_front", "view": "front", "head": "LARGE FRONT", "sub": "Up to 28 × 28 cm, 28 × 22 on a hoodie. Takes the place of a chest logo", "price": 9.00 },
-    { "key": "centre_back", "view": "back", "hivis": "Up to 24 × 24 cm, between the reflective strips", "head": "CENTRE BACK", "sub": "Up to 28 × 28 cm", "price": 9.00 },
-    { "key": "left_sleeve", "view": "both", "head": "LEFT SLEEVE", "sub": "Up to 8 × 6 cm", "price": 3.50 },
-    { "key": "right_sleeve", "view": "both","head": "RIGHT SLEEVE", "sub": "Up to 8 × 6 cm", "price": 3.50 },
-    { "key": "upper_back", "view": "back", "hivis": "Between the reflective strips, up to 24 × 8 cm", "head": "UPPER BACK",  "sub": "Across the shoulders, up to 28 × 8 cm", "price": 6.00 }
+    { "key": "left_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "Left chest",  "sub": "Up to 10 × 8 cm", "price": 4.00 },
+    { "key": "right_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "Right chest", "sub": "Up to 10 × 8 cm", "price": 4.00 },
+    { "key": "large_front", "view": "front", "head": "Large front", "sub": "Up to 28 × 28 cm, 28 × 22 on a hoodie. Takes the place of a chest logo", "price": 9.00 },
+    { "key": "centre_back", "view": "back", "hivis": "Up to 24 × 24 cm, between the reflective strips", "head": "Centre back", "sub": "Up to 28 × 28 cm", "price": 9.00 },
+    { "key": "left_sleeve", "view": "both", "head": "Left sleeve", "sub": "Up to 8 × 6 cm", "price": 3.50 },
+    { "key": "right_sleeve", "view": "both","head": "Right sleeve", "sub": "Up to 8 × 6 cm", "price": 3.50 },
+    { "key": "upper_back", "view": "back", "hivis": "Between the reflective strips, up to 24 × 8 cm", "head": "Upper back",  "sub": "Across the shoulders, up to 28 × 8 cm", "price": 6.00 }
   ],
   "sizes": [
     { "key": "XS",  "label": "XS",  "extra": 0.00 },
@@ -256,329 +256,14 @@
   {%- endfor -%}
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
 {{ 've-editor.css' | asset_url | stylesheet_tag }}
 {%- render 've-editor-brand' -%}
-
-<style>
-
-
-
-
-  /* ====== HERO HEADLINE ====== */
-
-
-
-
-
-
-
-  @media (max-width: 880px) {
-    .se-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ---------- CANVAS ---------- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  /* ---------- CONTROLS ---------- */
-
-
-
-
-
-
-  /* Upload */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Dimension pair (unused blocks kept for safety) */
-
-
-
-
-
-  .se-size-input input::-webkit-outer-spin-button,
-  .se-size-input input::-webkit-inner-spin-button {
-    -webkit-appearance: none; margin: 0;
-  }
-
-
-
-
-
-  /* Colour readout */
-
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Multi-select checkmark (placements) */
-  .se-fcard.is-multi.is-active::before {
-    content: '';
-    position: absolute;
-    top: 8px; left: 10px;
-    width: 15px; height: 15px;
-    background: var(--ve-blue);
-    border-radius: var(--se-r-tile);
-  }
-  .se-fcard.is-multi.is-active::after {
-    content: '✓';
-    position: absolute;
-    top: 7px; left: 13px;
-    font-size: 12px;
-    line-height: 1.3;
-    color: var(--ve-white);
-    font-weight: 900;
-  }
-  .se-fcard.is-multi { padding-top: 32px; }
-  .se-fcard.is-multi.is-active::before { top: 9px; }
-  .se-fcard.is-multi.is-active::after { top: 8px; }
-  .se-fcard.is-multi .pct { top: 10px; }
-
-  /* Size breakdown counters */
-  .se-sizes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
-    gap: 7px;
-    margin-bottom: 10px;
-  }
-  .se-size-cell {
-    display: flex; flex-direction: column;
-    border: 1.5px solid var(--ve-border);
-    border-radius: var(--se-r-panel);
-    background: var(--ve-white);
-    overflow: hidden;
-    transition: border-color 0.15s;
-  }
-  .se-size-cell .lab {
-    font-family: var(--ve-mono);
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    color: var(--ve-fg3);
-    text-align: center;
-    padding: 6px 0 4px;
-    border-bottom: 1px solid var(--ve-border);
-    text-transform: uppercase;
-    transition: background 0.15s, color 0.15s;
-  }
-  .se-size-cell .lab .extra {
-    color: var(--ve-blue);
-    font-weight: 700;
-    margin-left: 4px;
-  }
-  .se-size-cell .counter {
-    display: grid;
-    grid-template-columns: 28px 1fr 28px;
-    align-items: stretch;
-  }
-  .se-size-cell .counter button {
-    border: 0;
-    background: transparent;
-    color: var(--ve-fg2);
-    font-family: var(--ve-display);
-    font-size: 22px;
-    cursor: pointer;
-    transition: background 0.12s, color 0.12s;
-  }
-  .se-size-cell .counter button:hover {
-    background: var(--ve-blue-100);
-    color: var(--ve-blue);
-  }
-  .se-size-cell .counter input {
-    border: 0;
-    background: transparent;
-    text-align: center;
-    font-family: var(--ve-display);
-    font-weight: 700;
-    font-size: 22px;
-    color: var(--ve-fg1);
-    width: 100%;
-    padding: 8px 0;
-    outline: none;
-    -moz-appearance: textfield;
-  }
-  .se-size-cell .counter input::-webkit-outer-spin-button,
-  .se-size-cell .counter input::-webkit-inner-spin-button {
-    -webkit-appearance: none; margin: 0;
-  }
-  .se-size-cell.has-units { border-color: var(--ve-blue); }
-  .se-size-cell.has-units .lab {
-    background: var(--ve-blue);
-    color: var(--ve-white);
-  }
-  .se-size-cell.has-units .lab .extra { color: #16233D; }
-
-  .se-size-total {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 16px;
-    border: 1.5px solid var(--ve-blue);
-    border-radius: var(--se-r-panel);
-    background: var(--ve-blue-100);
-    margin-bottom: 8px;
-  }
-  .se-size-total .lab {
-    font-family: var(--ve-body);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ve-fg2);
-  }
-  .se-size-total .val {
-    font-family: var(--ve-display);
-    font-weight: 900;
-    font-style: italic;
-    font-size: 28px;
-    color: var(--ve-blue);
-    line-height: 1;
-  }
-
-  /* Slider (unused but kept) */
-
-
-
-
-
-
-
-  /* Quick-pick chips */
-
-
-
-
-
-  /* Option cards */
-
-
-  @media (max-width: 1080px) and (min-width: 880px) {
-    .se-fcards { grid-template-columns: 1fr 1fr; }
-    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
-  }
-  @media (max-width: 480px) {
-    .se-fcards { grid-template-columns: 1fr 1fr; }
-    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Quantity (unused but kept) */
-
-
-
-
-  .se-qty-row input::-webkit-outer-spin-button,
-  .se-qty-row input::-webkit-inner-spin-button {
-    -webkit-appearance: none; margin: 0;
-  }
-
-
-
-
-
-  /* Summary + cart — dark ink panel, brand footer pattern */
-
-
-
-
-
-
-
-  .se-cart-wrap {
-    padding: 14px 18px 18px;
-    background: var(--ve-ink);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Body wrapper for the grid */
-
-  /* Front / Back switch, on the stage */
-  .se-views { position: absolute; top: 10px; left: 10px; z-index: 3; display: flex; }
-  .se-view { min-height: 36px; padding: 0 14px; border: 1.5px solid var(--ved-line); background: var(--ved-field); color: var(--ved-text); font: 600 13px/1 var(--ved-body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
-  .se-view + .se-view { border-left: 0; }
-  .se-view.is-active { background: var(--ved-yellow); border-color: var(--ved-yellow); color: #16233D; }
-  @media (max-width: 880px) { .se-view { min-height: 44px; } }
-  /* stacked in the margin beside the garment, so it never sits on a sleeve */
-  @media (max-width: 480px) {
-    .se-views { top: 6px; left: 6px; flex-direction: column; }
-    .se-view { padding: 0 8px; font-size: 12px; }
-    .se-view + .se-view { border-left: 1.5px solid var(--ved-line); border-top: 0; }
-  }
-
-  /* Notes */
-  .se-notes { width: 100%; box-sizing: border-box; min-height: 92px; padding: 10px 12px; resize: vertical; background: var(--ved-field); border: 1.5px solid var(--ved-line); border-radius: 0; color: var(--ved-text); font: 400 16px/1.4 var(--ved-body); }
-  .se-root .se-tip .se-swap { margin-right: 14px; }
-  html .se-root .ve-paybar .se-summary-row:first-child .val.is-one::after { content: none; }
-  .se-notes:focus { border-color: var(--ved-yellow); outline: none; }
-
-  /* A name on each */
-  .se-ask { display: block; margin: 16px 0 7px; color: var(--ved-text); font: 600 14px/1.3 var(--ved-body); }
-  .se-read { max-height: 238px; overflow: auto; margin-top: 10px; }
-  .se-read:empty { display: none; }
-  .se-root .se-preset:disabled, .se-root .se-fcard:disabled, .se-size-cell .counter :disabled { opacity: .5; cursor: not-allowed; }
-
-</style>
 
 <div class="se-root">
   <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
 
   <section class="se-hero">
-    <h1 class="se-headline">Printed <span class="hi">Workwear</span></h1>
+    <h1 class="se-headline">Printed <em>workwear</em></h1>
     <p class="se-sub">Pick a garment, a colour and where the logo sits, then order your sizes. Branded in our West London workshop.</p>
   </section>
 
@@ -588,36 +273,36 @@
     <section class="se-canvas-area">
       <div class="se-canvas-wrap">
         <canvas id="se-canvas" width="1500" height="1000" aria-label="Garment preview"></canvas>
-        <div class="se-views" id="se-views" role="group" aria-label="Garment view">
-          <button type="button" class="se-view is-active" data-view="front">Front</button>
-          <button type="button" class="se-view" data-view="back">Back</button>
-        </div>
         <div class="se-overlay" id="se-overlay-start">
           <span class="big">Loading preview</span>
         </div>
         <div class="se-overlay is-hidden" id="se-overlay-work">
-          <span class="big" id="se-work-label">PROCESSING</span>
-          <span class="small" id="se-work-sub">Loading model · first run only</span>
+          <span class="big" id="se-work-label"></span>
+          <span class="small" id="se-work-sub"></span>
           <div class="se-progress"><div class="se-progress-bar" id="se-work-bar"></div></div>
         </div>
       </div>
+      <div class="ved-views" id="se-views" role="group" aria-label="Side of the garment">
+        <button type="button" class="ved-tab se-view is-active" data-view="front" aria-pressed="true">Front</button>
+        <button type="button" class="ved-tab se-view" data-view="back" aria-pressed="false">Back</button>
+      </div>
       <div class="se-legend">
-        <span class="se-legend-item"><span class="se-swatch is-cut"></span> <span id="se-legend">WHERE YOUR LOGO GOES</span></span>
+        <span class="se-legend-item"><span class="se-swatch is-cut"></span> <span id="se-legend">Where your logo goes</span></span>
       </div>
     </section>
 
     <aside class="se-controls">
       <div class="se-block">
-        <label class="se-label"><b>01</b> / GARMENT</label>
+        <label class="se-label"><b>01</b> Garment</label>
         <div class="se-fcards" id="se-garments"></div>
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>02</b> / GARMENT COLOUR</label>
+        <label class="se-label"><b>02</b> Garment colour</label>
         <div class="se-colour-readout">
           <span class="swatch has-fill" id="se-colour-swatch"></span>
           <div class="info">
-            <span class="name" id="se-colour-name">—</span>
+            <span class="name" id="se-colour-name"></span>
           </div>
         </div>
         <div class="se-colour-grid" id="se-colours"></div>
@@ -628,17 +313,17 @@
       <div id="se-decorations" hidden style="display:none"></div>
 
       <div class="se-block">
-        <label class="se-label"><b>03</b> / LOGO PLACEMENT <span class="se-opt">(pick one or more)</span></label>
+        <label class="se-label"><b>03</b> Logo placement <span class="se-opt">pick one or more</span></label>
         <div class="se-fcards" id="se-placements"></div>
         <p class="se-note se-tip" id="se-place-tip" role="status" hidden></p>
         <p class="se-subnote">Left and right are the wearer’s. The same logo goes on every place you pick, unless you tell us in the notes.</p>
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>04</b> / LOGO <span class="se-opt">(optional)</span></label>
+        <label class="se-label"><b>04</b> Logo <span class="se-opt">optional</span></label>
         <input type="file" id="se-file" class="se-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.ai,.eps">
         <label for="se-file" class="se-upload-btn">
-          <span>UPLOAD LOGO</span>
+          <span>Upload logo</span>
           <span class="hint">SVG · PNG · PDF · JPG</span>
         </label>
         <div class="se-filename is-empty" id="se-filename">No logo selected</div>
@@ -648,17 +333,17 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>05</b> / A NAME ON EACH <span class="se-opt">(optional)</span></label>
+        <label class="se-label"><b>05</b> A name on each <span class="se-opt">optional</span></label>
         <div class="se-fcards" id="se-naming"></div>
         <div id="se-naming-more" hidden>
-          <label class="se-ask" for="se-names">Your list, one garment on each line: name, then size</label>
+          <label class="se-lab" for="se-names">Your list, one garment on each line: name, then size</label>
           <textarea id="se-names" class="se-notes" rows="5" autocomplete="off" spellcheck="false" placeholder="Dan, M&#10;Sam Okafor, L&#10;Lee, 2XL"></textarea>
           <p class="se-note se-tip" id="se-names-tip" role="status" hidden></p>
           <div class="se-size-chips se-read" id="se-names-read"></div>
           <p class="se-subnote">You can paste it from a spreadsheet. More than one for somebody: Dan, M, 3. One without a name: just its size. We print the names exactly as you type them.</p>
-          <span class="se-ask">Where the name goes</span>
+          <span class="se-lab">Where the name goes</span>
           <div class="se-size-chips" id="se-name-at"></div>
-          <span class="se-ask">Colour of the name</span>
+          <span class="se-lab">Colour of the name</span>
           <div class="se-size-chips" id="se-name-ink"></div>
           <p class="se-note se-tip" id="se-name-ink-tip" role="status" hidden></p>
           <p class="se-subnote">Another colour or other letters? Tell us in the notes.</p>
@@ -666,11 +351,11 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>06</b> / SIZE BREAKDOWN</label>
+        <label class="se-label"><b>06</b> Size breakdown</label>
         <div class="se-sizes" id="se-sizes"></div>
         <p class="se-subnote" id="se-sizes-from" hidden>Counted from your list of names. To change a size, change the list.</p>
         <div class="se-size-total">
-          <span class="lab">GARMENTS IN TOTAL</span>
+          <span class="lab">Garments in total</span>
           <span class="val" id="se-size-total">0</span>
         </div>
         <div class="se-tiers" id="se-tiers"></div>
@@ -678,7 +363,7 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label" for="se-notes"><b>07</b> / NOTES FOR US <span class="se-opt">(optional)</span></label>
+        <label class="se-label" for="se-notes"><b>07</b> Notes for us <span class="se-opt">optional</span></label>
         <textarea id="se-notes" class="se-notes" rows="3" maxlength="600" placeholder="A different logo per placement, a colour to match, a deadline…"></textarea>
       </div>
 
@@ -686,16 +371,15 @@
       <div class="ve-paybar">
       <div class="se-summary">
         <div class="se-summary-row">
-          <span id="se-each-lab">PRICE EACH</span><span class="val" id="se-unit-price">£0.00</span>
+          <span id="se-each-lab">Price each</span><span class="val" id="se-unit-price">£0.00</span>
         </div>
         <div class="se-summary-row is-total">
-          <span id="se-total-lab">TOTAL</span><span class="val" id="se-total">£0.00</span>
+          <span id="se-total-lab">Total</span><span class="val" id="se-total">£0.00</span>
         </div>
       </div>
       <div class="se-cart-wrap">
         <button type="button" class="se-cart" id="se-cart">
           <span>Add to cart</span>
-          <span class="arrow">→</span>
         </button>
       </div>
       </div>
@@ -781,7 +465,7 @@
 
   const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const showFlash = (msg, kind) => {
-    flash.textContent = msg;
+    VEFiles.tell(flash, msg);
     flash.className = 'se-flash is-' + (kind || 'error');
     clearTimeout(showFlash.t);
     if (kind === 'success') showFlash.t = setTimeout(() => { flash.className = 'se-flash'; }, 8000);
@@ -939,8 +623,10 @@
   const placeTip = $('#se-place-tip');
   let spotWas = '';   /* where the names were in the last drawing */
   function sayPlace(html, back) {
-    const spot = state.naming ? nameSpot() : '';
-    if (state.naming && spotWas && spot !== spotWas) html = (html ? html + ' ' : '') + (spot ? 'The names go on the ' + NAMES.at[spot].say.toLowerCase() + ' now.' : FULL);
+    const spot = state.naming ? nameSpot() : '', moved = state.naming && spotWas && spot !== spotWas;
+    if (moved && spot) html = html ? html + ' The names go on the ' + NAMES.at[spot].say.toLowerCase() + ' now.' : 'the names go on the ' + NAMES.at[spot].say.toLowerCase() + ' now.';
+    if (html) html = '<b>Check this:</b> ' + html;
+    if (moved && !spot) html = (html ? html + '<br>' : '') + first(FULL);
     placeTip.innerHTML = html ? html + (back ? ' <button type="button" class="se-swap">' + back.say + '</button>' : '') : '';
     placeTip.hidden = !html; placeTip.back = back ? back.to : null;
   }
@@ -956,6 +642,7 @@
   const COLUMN = /^((first|last|full|staff|employee)? ?names?|surnames?|staff|person|people|employees?|((t-?)?shirt |garment )?sizes?|qty|quantity|how many|number|no\.?)$/i;
   let list = [], show = 0, lastList = '';
   const esc = t => t.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  const first = t => esc(t).replace(/^[A-Z][a-z ]{4,22}:/, '<b>$&</b>');   /* the words that say how urgent it is, in bold (VEFiles.tell does the same) */
   /* "large", "X-Large", "XXL" and "(2xl)" are sizes as well */
   const sizeOf = t => {
     const k = t.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^SIZE/, '').replace(/EXTRA/g, 'X').replace('SMALL', 'S').replace(/MEDIUM|MED$/, 'M').replace('LARGE', 'L').replace(/^X{2,}(?=L$)/, x => x.length + 'X');
@@ -991,8 +678,8 @@
       }
       x.name = f.join(' ').replace(/[\s:;,–—-]+$/, '').trim();
       const only = x.name.match(/^([1-9]\d?) ?[x×*]?$/i); if (only && x.size) { x.many = +only[1]; x.name = ''; }   /* 4 M */
-      if (!x.size) x.bad = 'add the size after a comma, from ' + CONFIG.sizes[0].key + ' to ' + CONFIG.sizes[CONFIG.sizes.length - 1].key + '. For example: ' + (first && first.length < 25 ? first : 'Dan') + ', M.';
-      else if (x.name.length > NAMES.most) x.bad = 'that name has ' + x.name.length + ' letters. Up to ' + NAMES.most + ' fit, so shorten it.';
+      if (!x.size) x.bad = 'Add the size after a comma, from ' + CONFIG.sizes[0].key + ' to ' + CONFIG.sizes[CONFIG.sizes.length - 1].key + '. For example: ' + (first && first.length < 25 ? first : 'Dan') + ', M.';
+      else if (x.name.length > NAMES.most) x.bad = 'That name has ' + x.name.length + ' letters. Up to ' + NAMES.most + ' fit, so shorten it.';
       list.push(x);
     });
     state.names = namesIn.value;
@@ -1017,15 +704,15 @@
   const nameFits = k => !state.placements.has(k) && !(k === 'right_chest' && state.placements.has('large_front'));
   const nameSpot = () => [state.nameAt, 'right_chest', 'upper_back'].find(nameFits) || '';
   const nameInk = () => state.nameInk || (light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.23 ? 'black' : 'white');
-  const FULL = 'There’s no room left for a name: your logo is on the front and on the upper back. Take one of them off.';
+  const FULL = 'Fix this first: there’s no room left for a name. Your logo is on the front and on the upper back, so take one of them off.';
   /* what still has to be put right before the names can be ordered */
   function namesWrong() {
     const bad = list.filter(x => x.bad), b = bad[0];
     if (!state.naming) return '';
     if (!nameSpot()) return FULL;
-    if (!list.length) return 'Type the names first, one on each line with the size, like Dan, M. Or choose No names.';
-    if (b) return 'Line ' + b.n + ', “' + (b.raw.length > 40 ? b.raw.slice(0, 38).trim() + '…' : b.raw) + '”: ' + b.bad + (bad.length > 1 ? ' ' + (bad.length - 1) + (bad.length > 2 ? ' more lines need' : ' more line needs') + ' a look too.' : '');
-    return named() ? '' : 'There’s no name in your list yet, only sizes. Put a name in front of a size, like Dan, M. Or choose No names.';
+    if (!list.length) return 'Still to do: type the names, one on each line with the size, like Dan, M. Or choose No names.';
+    if (b) return 'Fix this first: line ' + b.n + ', “' + (b.raw.length > 40 ? b.raw.slice(0, 38).trim() + '…' : b.raw) + '”. ' + b.bad + (bad.length > 1 ? ' ' + (bad.length - 1) + (bad.length > 2 ? ' more lines need' : ' more line needs') + ' a look too.' : '');
+    return named() ? '' : 'Still to do: put a name in front of a size, like Dan, M. Your list has only sizes so far. Or choose No names.';
   }
   const fill = (el, html) => { if (el.dataset.said !== html) { el.dataset.said = html; el.innerHTML = html; } };
   /* the block on the page. Runs with every drawing, so it always goes with the garment on show */
@@ -1035,16 +722,16 @@
     const full = !spot && !on, cards = namingWrap.querySelectorAll('.se-fcard');
     cards.forEach(b => { const a = (b.dataset.key === 'yes') === on; b.classList.toggle('is-active', a); b.setAttribute('aria-pressed', a); });
     cards[1].disabled = full; cards[1].querySelector('.sub').textContent = full ? 'No room left: your logo is on the front and on the upper back' : '£' + NAMES.price + ' a garment, from your list';
-    $('#se-naming-more').hidden = !on; $('#se-legend').textContent = on ? 'WHERE YOUR LOGO AND THE NAME GO' : 'WHERE YOUR LOGO GOES';
+    $('#se-naming-more').hidden = !on; $('#se-legend').textContent = on ? 'Where your logo and the name go' : 'Where your logo goes';
     spotWas = on ? spot : '';
     if (!on) return;
     const again = !namesIn.value.trim() && lastList;
-    fill($('#se-names-tip'), wrong ? esc(wrong) : again ? 'For the same people again? <button type="button" class="se-swap" data-k="again">Use your last list</button>' : ''); $('#se-names-tip').hidden = !wrong && !again;
+    fill($('#se-names-tip'), wrong ? first(wrong) : again ? 'For the same people again? <button type="button" class="se-swap" data-k="again">Use your last list</button>' : ''); $('#se-names-tip').hidden = !wrong && !again;
     fill($('#se-names-read'), list.map((x, i) => { const t = (i + 1) + '. ' + (x.name ? esc(x.name) : 'No name') + ' · ' + x.size + (x.many > 1 ? ' × ' + x.many : ''); return x.bad ? '' : x.name ? pill('show', i, t, i === show) : '<span class="se-preset">' + t + '</span>'; }).join(''));
     fill($('#se-name-at'), Object.keys(NAMES.at).map(k => pill('nameAt', k, NAMES.at[k].say + (nameFits(k) ? ', up to ' + nameWide(k) + ' cm wide' : k === 'right_chest' && state.placements.has('large_front') ? ': the large front print is there' : ': your logo is there'), k === spot, !nameFits(k))).join(''));
     fill($('#se-name-ink'), ['white', 'black'].map(k => pill('nameInk', k, k === 'white' ? 'White' : 'Black', k === ink)).join(''));
     const a = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))), b = light(ink === 'white' ? [255, 255, 255] : [17, 17, 17]), lost = Math.max(a, b) / Math.min(a, b) < 1.8, best = ink === 'white' ? 'black' : 'white';
-    fill($('#se-name-ink-tip'), lost ? (ink === 'white' ? 'White' : 'Black') + ' letters will be hard to read on ' + (ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow') + '. <button type="button" class="se-swap" data-k="nameInk" data-v="' + best + '">Print them in ' + best + '</button>' : ''); $('#se-name-ink-tip').hidden = !lost;
+    fill($('#se-name-ink-tip'), lost ? '<b>Check this:</b> ' + ink + ' letters will be hard to read on ' + (ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow') + '. <button type="button" class="se-swap" data-k="nameInk" data-v="' + best + '">Print them in ' + best + '</button>' : ''); $('#se-name-ink-tip').hidden = !lost;
   }
   /* a name in the picture, to scale: as wide as its place at most, and no higher than high */
   function letters(t, x, y, wide, high) {
@@ -1086,7 +773,7 @@
       const v = b.dataset.view, on = v === state.view;
       const n = CONFIG.placements.filter(p => state.placements.has(p.key) && zones[p.key] && placementShows(p, v)).length;
       const s = state.naming && nameSpot(), all = n + (s && v === (s === 'upper_back' ? 'back' : 'front') ? 1 : 0);
-      b.textContent = v + (all ? ' · ' + all : '');
+      b.textContent = (v === 'back' ? 'Back' : 'Front') + (all ? ', ' + all + (all > 1 ? ' prints' : ' print') : '');
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on);
     });
@@ -1120,7 +807,7 @@
   buildFcards(decWrap,       CONFIG.decorations, state.decorationKey, false);
   buildFcards(placementWrap, CONFIG.placements,  null,                true);
   const namingWrap = $('#se-naming');
-  buildFcards(namingWrap, [{ key: 'no', head: 'NO NAMES', sub: 'The same on every garment' }, { key: 'yes', head: 'A NAME ON EACH', sub: '' }], '', false);
+  buildFcards(namingWrap, [{ key: 'no', head: 'No names', sub: 'The same on every garment' }, { key: 'yes', head: 'A name on each', sub: '' }], '', false);
   namingWrap.addEventListener('click', (e) => {
     const b = e.target.closest('.se-fcard'); if (!b || (b.dataset.key === 'yes') === state.naming) return;
     state.naming = b.dataset.key === 'yes'; sayPlace('');
@@ -1245,7 +932,7 @@
     const was = shown().total, unit = averageUnit(); set();
     const more = shown().total - was, each = averageUnit() - unit; undo();
     if (totalUnits() || Math.abs(each) < .005) return VEFiles.worth(more);
-    return 'Up to ' + fmt(Math.abs(each)) + (each > 0 ? ' more' : ' less') + ' per garment';
+    return 'Up to ' + VEFiles.worth(each) + ' each';
   }
   function refreshPricing() {
     const q = quote(), now = shown();
@@ -1254,10 +941,10 @@
     sizeTotalEl.textContent = qty;
     unitOut.textContent = qty ? fmt(q.each) : 'for one garment';
     unitOut.classList.toggle('is-one', !qty);
-    $('#se-each-lab').textContent = qty ? 'PRICE EACH' : 'PRICE';
+    $('#se-each-lab').textContent = qty ? 'Price each' : 'Price';
     totOut.textContent  = fmt(now.total);
     if (qty) unitOut.dataset.n = qty; else delete unitOut.dataset.n;   /* the bar on a phone reads "10 × £1.66 each" */
-    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'TOTAL FOR ' + q.qty : 'TOTAL';
+    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     const swaps = (g, places) => { const had = state.garmentKey, was = state.placements; return adds(() => { state.garmentKey = g.key; state.placements = places; }, () => { state.garmentKey = had; state.placements = was; }); };
     garmentWrap.querySelectorAll('.se-fcard').forEach(b => { const k = b.dataset.key, had = state.garmentKey; b.querySelector('.pct').textContent = k === had ? '' : swaps(CONFIG.garments.find(g => g.key === k), placesOn(CONFIG.garments.find(g => g.key === k))); });
     placementWrap.querySelectorAll('.se-fcard').forEach(b => {
@@ -1271,7 +958,7 @@
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const i = Number(el.dataset.idx), n = CONFIG.tiers[i].min, p = VEPiece.quote(rawTotal, n);
       el.classList.toggle('is-active', i === idx && qty > 0);
-      el.innerHTML = '<span>' + n + (n > 1 ? ' garments' : ' garment') + '</span><b>' + (p.variant ? (n > 1 ? fmt(p.each) + ' each · ' : '') + fmt(p.total) : 'Ask us') + '</b>';
+      el.innerHTML = p.variant ? '<b>' + n + ' for ' + fmt(p.total) + '</b>' + (n > 1 ? '<span>' + fmt(p.each) + ' each</span>' : '') : '<b>' + n + '</b><span>by quote</span>';
     });
     // Tint size cells with units
     sizesWrap.querySelectorAll('.se-size-cell').forEach(cell => {
@@ -1336,6 +1023,7 @@
       const lost = L.ink.filter(p => { const a = light(p), b = light(g); return Math.max(a, b) / Math.min(a, b) < 1.5; }).length / L.ink.length, best = light(g) > 0.23 ? 'black' : 'white';
       if (lost > 0.12) say.push('Part of your logo is close to ' + (ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow') + ' and will be hard to see.' + (state.logoTint === best ? '' : tap('logoTint', best, 'Print it all in ' + best)));
     }
+    if (say.length) say[0] = '<b>Check this:</b> ' + say[0][0].toLowerCase() + say[0].slice(1);
     const html = say.join('<br>');
     if (tip.dataset.said !== html) { tip.dataset.said = html; tip.innerHTML = html; }
     tip.hidden = !say.length;
@@ -1355,11 +1043,11 @@
     const isBack = view === 'back';
     c.save();
     c.fillStyle = bodyFill;
-    c.strokeStyle = 'rgba(0,0,0,0.4)';
+    c.strokeStyle = 'rgba(22,35,61,0.4)';
     c.lineWidth = 1.5;
 
     const isLight = isLightHex(bodyFill);
-    const shade = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
+    const shade = isLight ? 'rgba(22,35,61,0.06)' : 'rgba(255,255,255,0.05)';
     const zones = {};
 
     // Common reference points
@@ -1407,7 +1095,7 @@
         c.fill();
         // Zip line if hoodie_zip
         if (shape === 'hoodie_zip') {
-          c.strokeStyle = 'rgba(0,0,0,0.4)';
+          c.strokeStyle = 'rgba(22,35,61,0.4)';
           c.lineWidth = 1;
           c.beginPath();
           c.moveTo(cx, y + h * 0.22);
@@ -1415,7 +1103,7 @@
           c.stroke();
         }
         // Drawstrings
-        c.strokeStyle = isLight ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.55)';
+        c.strokeStyle = isLight ? 'rgba(22,35,61,0.35)' : 'rgba(255,255,255,0.55)';
         c.lineWidth = 1.5;
         c.beginPath();
         c.moveTo(x + w * 0.43, y + h * 0.22);
@@ -1464,7 +1152,7 @@
       c.fill(); c.stroke();
       // Polo collar visualised
       if (shape === 'polo' && !isBack) {
-        c.strokeStyle = 'rgba(0,0,0,0.4)';
+        c.strokeStyle = 'rgba(22,35,61,0.4)';
         c.lineWidth = 1.5;
         c.beginPath();
         c.moveTo(x + w * 0.38, y + h * 0.21);
@@ -1512,7 +1200,7 @@
       c.fillRect(x + w * 0.65, y + h * 0.22, w * 0.05, h * 0.30);
       // Zip line down centre
       if (!isBack) {
-        c.strokeStyle = 'rgba(0,0,0,0.5)';
+        c.strokeStyle = 'rgba(22,35,61,0.5)';
         c.lineWidth = 1.5;
         c.beginPath();
         c.moveTo(cx, y + h * 0.24);
@@ -1555,7 +1243,7 @@
       c.fillRect(x + w * 0.02, y + h * 0.55, w * 0.20, h * 0.04);
       c.fillRect(x + w * 0.78, y + h * 0.55, w * 0.20, h * 0.04);
       // Collar
-      c.strokeStyle = 'rgba(0,0,0,0.4)';
+      c.strokeStyle = 'rgba(22,35,61,0.4)';
       c.lineWidth = 1.5;
       c.beginPath();
       c.moveTo(x + w * 0.38, y + h * 0.22);
@@ -1612,7 +1300,7 @@
 
     // Fit a portrait-style box in the canvas
     const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
-    const padT = 24 * u;
+    const padT = 30 * u;
     const availW = W - 16 * u;
     const availH = H - padT - 12 * u;
     const aspect = 0.85;
@@ -1686,10 +1374,10 @@
       } else {
         // Placeholder label inside the zone
         ctx.fillStyle = mark;
-        ctx.font = '600 ' + Math.round(10 * u) + 'px "Barlow Condensed", sans-serif';
+        ctx.font = '700 ' + Math.round(13 * u) + 'px "Archivo Narrow", sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         const label = (CONFIG.placements.find(p => p.key === key) || {}).head || key;
-        const say = [state.file ? 'YOUR LOGO' : label, 'LOGO'].find(w => ctx.measureText(w).width < z.w - 4 * u);   // the box alone when neither fits
+        const say = [state.file ? 'Your logo' : label, 'Logo'].find(w => ctx.measureText(w).width < z.w - 4 * u);   // the box alone when neither fits
         if (say) ctx.fillText(say, z.x + z.w / 2, z.y + z.h / 2);
       }
       ctx.restore();
@@ -1714,8 +1402,8 @@
       ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = '#E8F338'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
       ctx.drawImage(state.image, x + (w - state.image.width * k) / 2, y + (h - state.image.height * k) / 2, state.image.width * k, state.image.height * k);
-      ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#E8F338';
-      if (!nz) ctx.fillText('CLOSE UP', x, y - 5 * u);
+      ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#E8F338';
+      if (!nz) ctx.fillText('Close up', x, y - 7 * u);
       ctx.restore();
     }
     if (nz) {   /* and so is a name, on top of it */
@@ -1724,25 +1412,23 @@
       ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = '#E8F338'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
       letters(sample(), x + w / 2, y + h * 0.52, w * 0.86, h * 0.46);
-      ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#16233D'; ctx.fillRect(x - ctx.lineWidth / 2, y - 17 * u, ctx.measureText('CLOSE UP').width + 8 * u, 16 * u);   /* it may sit on a sleeve */
-      ctx.fillStyle = '#E8F338'; ctx.fillText('CLOSE UP', x + 3 * u, y - 5 * u);
+      ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#16233D'; ctx.fillRect(x - ctx.lineWidth / 2, y - 22 * u, ctx.measureText('Close up').width + 14 * u, 21 * u);   /* it may sit on a sleeve */
+      ctx.fillStyle = '#E8F338'; ctx.fillText('Close up', x + 6 * u, y - 7 * u);
       ctx.restore();
     }
 
-    // Top-right badge — garment · decoration · placement count
+    // What is on show, in the corner: garment, colour, how many logos
     ctx.save();
     const d = activeDecoration();
-    const badge = g.head + ' · ' + state.colourName.toUpperCase() + ' · ' + state.placements.size + ' LOGO' + (state.placements.size === 1 ? '' : 'S') + (state.naming ? ' + NAME' : '');
-    ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif';
+    const badge = g.head + ' · ' + state.colourName + ' · ' + state.placements.size + (state.placements.size === 1 ? ' logo' : ' logos') + (state.naming ? ' + name' : '');
+    ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif';
     const mm = ctx.measureText(badge);
-    const tbx = W - mm.width - 12 * u;   // top right: Front and Back sit top left
-    const tby = 8 * u;
     ctx.fillStyle = '#E8F338';
-    ctx.fillRect(tbx - 4 * u, tby, mm.width + 8 * u, 16 * u);
+    ctx.fillRect(0, 0, mm.width + 20 * u, 24 * u);
     ctx.fillStyle = '#16233D';
     ctx.textBaseline = 'middle';
-    ctx.fillText(badge, tbx, tby + 8.5 * u);
+    ctx.fillText(badge, 10 * u, 12.5 * u);
     ctx.restore();
   }
 
@@ -1751,24 +1437,24 @@
     if (!file) return;
     const still = state.file ? ' We still have ' + state.imageName + '.' : '';
     if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(file.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(file.type) || !file.size) {
-      showFlash((file.size ? 'We can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'That file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
+      showFlash('Not added: ' + (file.size ? 'we can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'that file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
       return;
     }
     if (file.size > 20 * 1024 * 1024) {
-      showFlash('That file is over 20 MB, so it wasn’t added. Save a smaller copy and upload that.' + still, 'error');
+      showFlash('Not added: that file is over 20 MB. Save a smaller copy and upload that.' + still, 'error');
       return;
     }
     state.file = file;
     state.imageName = file.name;
     state.whole = state.cut = state.image = state.logoInk = null; state.boxed = false;
     try {
-      showWork('READING LOGO', file.name, 30);
+      showWork('Reading your logo', file.name, 30);
       const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
       if (isPdf) {
         state.image = null;
         state.imageName = file.name;
         fileName.classList.remove('is-empty');
-        fileName.innerHTML = '<span class="tag">PDF · NO PREVIEW</span>' + file.name;
+        fileName.innerHTML = '<span class="tag">PDF, no preview</span>' + esc(file.name);
       } else {
         const dataUrl = await readAsDataURL(file);
         const img = await loadImage(dataUrl);
@@ -1781,7 +1467,7 @@
         logoUp();
         state.imageName = file.name;
         fileName.classList.remove('is-empty');
-        fileName.innerHTML = '<span class="tag">LOGO</span>' + file.name;
+        fileName.innerHTML = '<span class="tag">Added</span>' + esc(file.name);
       }
       hideWork();
       refreshPricing();
@@ -1791,8 +1477,8 @@
       /* no preview for this one, but the file itself still goes with the order */
       state.image = null;
       fileName.classList.remove('is-empty');
-      fileName.innerHTML = '<span class="tag">NO PREVIEW</span>' + file.name;
-      showFlash('We can’t preview this file, but it will come to us with your order.', 'success');
+      fileName.innerHTML = '<span class="tag">No preview</span>' + esc(file.name);
+      showFlash('File added: we can’t show it here, but it comes to us with your order.', 'success');
       hideWork();
       draw();
     }
@@ -1812,7 +1498,7 @@
     const g = activeGarment(), fits = !!g.mockup.zones.large_front, name = g.key === 'hoodie_zip' ? 'zip hoodie' : g.head.toLowerCase();
     sayPlace('');
     if (parked && fits) { state.placements = parked; parked = false; }
-    else if (large && !fits) { parked = new Set(state.placements); sayPlace('A large front print doesn’t fit on a ' + name + ', so ' + (Array.from(state.placements).some(k => k !== 'large_front' && g.mockup.zones[k]) ? 'we took it off for now.' : 'your logo is on the left chest for now.')); }
+    else if (large && !fits) { parked = new Set(state.placements); sayPlace('a large front print doesn’t fit on a ' + name + ', so ' + (Array.from(state.placements).some(k => k !== 'large_front' && g.mockup.zones[k]) ? 'we took it off for now.' : 'your logo is on the left chest for now.')); }
     rebuildColourGrid();
     syncViews();
     refreshPricing();
@@ -1834,7 +1520,7 @@
     if (state.placements.has(key)) {
       // Don't allow removing the last placement
       if (state.placements.size === 1) {
-        showFlash('At least one placement zone is required.', 'error');
+        showFlash('Not taken off: your logo needs at least one place. Pick another one first.', 'error');
         return;
       }
       state.placements.delete(key);
@@ -1842,7 +1528,7 @@
     } else {
       const was = Array.from(state.placements), off = without(key).filter(k => state.placements.has(k));
       state.placements = picked(key);
-      sayPlace(!off.length ? '' : key === 'large_front' ? 'A large front print takes the place of a chest logo.' : 'A chest logo takes the place of the large front print.', off.length && { say: key === 'large_front' ? 'Back to the ' + off.map(k => headOf(k).toLowerCase()).join(' and ') : 'Back to the large front print', to: was });
+      sayPlace(!off.length ? '' : key === 'large_front' ? 'a large front print takes the place of a chest logo.' : 'a chest logo takes the place of the large front print.', off.length && { say: key === 'large_front' ? 'Back to the ' + off.map(k => headOf(k).toLowerCase()).join(' and ') : 'Back to the large front print', to: was });
       /* turn the garment round to the placement just picked */
       const pl = CONFIG.placements.find(p => p.key === key);
       if (!placementShows(pl, state.view)) state.view = pl.view;
@@ -1902,7 +1588,7 @@
       return;
     }
     if (totalUnits() === 0) {
-      showFlash('Tell us how many of each size first.', 'error');
+      showFlash('Still to do: tell us how many of each size.', 'error');
       sizesWrap.scrollIntoView({ block: 'center' });
       return;
     }
@@ -1939,7 +1625,7 @@
     };
     const files = state.file ? [{ label: 'Logo', file: state.file, name: state.imageName }] : [], long = 'Full list, name | size';
     if (!q.variant) {
-      showFlash('That one needs pricing by hand — taking you to the quote form with your file.', 'success');
+      showFlash('That one needs pricing by hand. We’re taking you to the quote form with your file.', 'success');
       VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom workwear'].concat(VEFiles.lines(props)), files: files });
       return;
     }
@@ -1963,7 +1649,7 @@
       }
       VEFiles.added({ what: q.qty + ' × ' + g.head.toLowerCase() + ', ' + sizeBreakdown + ', ' + fmt(q.total), more: 'Add another garment', again: nextGarment });
     } catch (e) {
-      showFlash(VEFiles.sorry(e), 'error');
+      showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }
     cartBtn.classList.remove('is-busy');
     cartBtn.disabled = false;
@@ -1980,7 +1666,7 @@
   // ---------- Init ----------
   readNames();
   if (state.naming) countNames();
-  try { document.fonts.load('700 40px "Barlow Condensed"').then(draw); } catch (e) {}   /* the letters of the names */
+  try { Promise.all(['700 40px "Barlow Condensed"', '700 14px "Archivo Narrow"'].map(f => document.fonts.load(f))).then(draw); } catch (e) {}   /* the letters of the names, and of the labels */
   syncViews();
   refreshPricing();
   draw();

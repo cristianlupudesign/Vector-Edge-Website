@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -179,7 +188,7 @@
         "hero_eyebrow": "SHOP WINDOW GRAPHICS — RUISLIP & WEST LONDON",
         "hero_h1": "THE WINDOW THAT SELLS.",
         "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Most shopfronts from £180, fitted. No VAT to add.",
-        "hero_cta_label": "GET YOUR FREE WINDOW MOCKUP",
+        "hero_cta_label": "Get your free window mockup",
         "hero_secondary": "or call 07348 580359<br>Not in West London, or fitting it yourself? <a href=\"/pages/design-online#windows\">Design your window online</a> and we post it, UK-wide.",
         "trust_1": "Fitted at your shop",
         "trust_2": "Outdoor-rated vinyl",
@@ -205,12 +214,12 @@
         "faq_h2": "FREQUENTLY ASKED",
         "form_h2": "GET YOUR FREE WINDOW MOCKUP",
         "form_sub": "No cost, no obligation. We'll reply and ask for a photo of your window.",
-        "form_submit_label": "SEND ME MY MOCKUP",
+        "form_submit_label": "Send me my mockup",
         "form_subject": "Shop window — mockup request",
         "form_detail_label": "Shop name & postcode",
         "form_success": "Thanks. Your window mockup request is in. We'll be in touch within 48 hours.",
         "tracking_page": "shop-window-graphics",
-        "hero_image": "shopify://shop_images/ve-tile-shop-real.jpg",
+        "hero_image": "shopify://shop_images/ve-photo-shop-window.jpg",
         "hero_image_caption": "Example design"
       }
     }

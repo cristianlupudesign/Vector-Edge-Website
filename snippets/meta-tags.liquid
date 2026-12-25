@@ -1,0 +1,116 @@
+{%- comment -%}
+  VECTOR EDGE - what a link to the shop looks like in WhatsApp, Facebook,
+  LinkedIn, X and iMessage. Every page has a title, a description and one
+  1200 x 630 picture with a text description:
+    1. a card drawn for the page: assets/ve-og-(name).jpg (designers, main pages, categories)
+    2. a product's own photo, an article's own photo
+    3. anything else: the sharing picture set in the admin, or the home page's card
+  A new card needs its file in assets and its name in og_cards.
+{%- endcomment -%}
+{%- liquid
+  assign og_title = seo_title | default: page_title | default: shop.name | remove: ' | Vector Edge'
+  assign og_url = canonical_url | default: request.origin
+  assign og_type = 'website'
+  assign og_description = seo_desc | default: page_description | default: shop.description | default: shop.name
+  assign og_cards = '4x4,acrylic-plaques,areas,banner,building-signs,cab-height,canvas,car-canvas,cat-fleet-id-compliance,cat-signs-displays,cat-smart-tags,cat-stickers-labels,cat-vehicle-signwriting,cat-window-glass-graphics,cat-workwear,club-stickers,cut-vinyl,delivery-box,design-online,drive-stickers,driving-school,fleet-numbers,floor-graphics,fridge-magnets,frosted-decals,frosted-graphics,glass-door-bands,glow-markers,guides,hard-hat-stickers,home,id-labels,kit-numbers,magnetic-signs,marshal-vests,moped-graphics,nfc-tags,office-glass,one-way-vision,opening-hours,our-work,parking-permits,price-lists,prices,qr-codes,quote,review-plate,service-labels,services,shop,shop-window-graphics,show-boards,site-boards,small-signage,social-tag,sticker,sticker-sheets,two-sided-stickers,van-designer,van-that-sells,van-trades,vehicle-check-qr,vehicle-lettering,venue-qr,weight-stack-labels,window-lettering,window-posters,workwear' | split: ','
+  assign og_card = ''
+  assign og_photo = ''
+  assign og_alt = ''
+
+  case request.page_type
+    when 'index', 'cart', 'password'
+      assign og_card = 'home'
+    when 'page'
+      assign og_card = seo_key | default: page.handle
+      case page.handle
+        when 'get-a-quote', 'quote', 'request-a-quote', 'contact'
+          assign og_card = 'quote'
+        when 'service-areas'
+          assign og_card = 'areas'
+        when 'rigid-sign'
+          assign og_card = 'cat-signs-displays'
+      endcase
+      if page.handle contains 'vehicle-graphics-'
+        assign og_card = 'areas'
+      endif
+    when 'collection'
+      assign og_card = 'cat-' | append: collection.handle
+      if collection.handle == 'all'
+        assign og_card = 'shop'
+      endif
+    when 'list-collections', 'search'
+      assign og_card = 'shop'
+    when 'product'
+      assign og_type = 'product'
+      assign og_photo = product.featured_image
+      assign og_alt = product.featured_image.alt | default: product.title
+      case product.handle
+        when 'custom-sticker'
+          assign og_card = 'sticker'
+        when 'custom-cut-vinyl-decal'
+          assign og_card = 'cut-vinyl'
+        when 'custom-banner-quote'
+          assign og_card = 'banner'
+        when 'custom-rigid-sign-quote'
+          assign og_card = 'cat-signs-displays'
+        when 'custom-workwear-quote'
+          assign og_card = 'workwear'
+        when 'custom-van-design'
+          assign og_card = 'van-designer'
+      endcase
+      if og_card != blank
+        assign og_photo = ''
+      endif
+    when 'article'
+      assign og_type = 'article'
+      assign og_photo = article.image
+      assign og_alt = article.image.alt | default: article.title
+  endcase
+  if request.page_type == 'password'
+    assign og_url = request.origin
+  endif
+
+  assign og_image = ''
+  if og_photo != blank
+    assign og_url_small = og_photo | image_url: width: 100
+    if og_url_small contains '/ve-prod-' and og_photo.width == 1600 and og_photo.height == 1000
+      assign og_image = og_photo | image_url: width: 1200, height: 630, crop: 'region', crop_left: 0, crop_top: 20, crop_width: 1600, crop_height: 840, format: 'jpg'
+    else
+      assign og_image = og_photo | image_url: width: 1200, height: 630, crop: 'center', format: 'jpg'
+    endif
+  elsif og_cards contains og_card
+    assign og_image = 've-og-' | append: og_card | append: '.jpg' | asset_url
+    assign og_alt = 'Vector Edge: ' | append: og_title
+  elsif request.page_type == 'collection' and collection.image != blank
+    assign og_image = collection.image | image_url: width: 1200, height: 630, crop: 'center', format: 'jpg'
+    assign og_alt = collection.image.alt | default: collection.title
+  elsif page_image != blank and request.page_type != 'product' and request.page_type != 'collection'
+    assign og_image = page_image | image_url: width: 1200, height: 630, crop: 'center', format: 'jpg'
+    assign og_alt = page_image.alt | default: og_title
+  else
+    assign og_image = 've-og-home.jpg' | asset_url
+    assign og_alt = 'Vector Edge: van signwriting, shop windows, office glass, signs and stickers'
+  endif
+-%}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:description" content="{{ og_description | strip_html | escape }}">
+<meta property="og:image" content="https:{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ og_alt | strip | escape }}">
+{% if request.page_type == 'product' -%}
+<meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+<meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+{% endif -%}
+{% if settings.social_twitter_link != blank -%}
+<meta name="twitter:site" content="{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}">
+{% endif -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title | escape }}">
+<meta name="twitter:description" content="{{ og_description | strip_html | escape }}">
+<meta name="twitter:image" content="https:{{ og_image }}">
+<meta name="twitter:image:alt" content="{{ og_alt | strip | escape }}">

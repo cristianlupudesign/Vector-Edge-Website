@@ -1,521 +1,439 @@
 /* ============================================================
-   VECTOR EDGE - EDITOR BRAND LAYER (2026-10-30)
-   Every online editor, whichever engine runs it, dressed the way
-   the roll-end stickers are: logo on a white pill, spaced Barlow
-   eyebrow, black italic capitals with ONE yellow highlight, the
-   yellow ticker band, navy ground, yellow pill to pay.
-   Rules: vectoredge-social/docs/brand-rules.md (buttons follow the
-   background, so on navy the paying button is yellow, not blue).
+   VECTOR EDGE: EVERY ONLINE EDITOR, ONE LOOK
+   Written once here, for whichever engine runs the page:
+     .ved          the shared designers        (ve-designer-core.js)
+     .se-root      sticker, cut vinyl, banner, workwear, social tag
+     .ve-rpe-root  review plate
+     .v4d          van and 4x4: they use the .ved classes, their own parts are in ve-4x4.css and ve-vd2.css
+   Loaded last by snippets/ve-editor-brand.liquid. An editor's own stylesheet
+   only holds what nobody else has. To change how a choice, a field, a message
+   or the pay bar looks, change it here and it changes everywhere.
 
-   Loaded last by snippets/ve-editor-brand.liquid, after each
-   editor's own stylesheet. Change the look here, not per editor.
-   Families: .ved (config designers) · .se-root (sticker, cut vinyl,
-   banner, workwear, social tag) · .ve-rpe-root (review plate) ·
-   .v4d (van and 4x4; Speed Army shares it as .v4d--sa, so leave
-   that alone) · #ve-vd (van designer before v2).
-   Sizes are px: the theme sets 1rem = 10px.
+   It follows the design system's "Forms and editors": every control is square
+   with a field line round it, buttons that lead somewhere are the only pills,
+   yellow means "this is chosen" or "this is the price". Under 16px nothing is
+   thinner than 500. A message says how urgent it is in words, not in colour.
+   Colours, fonts, gutter and motion come from ve-brand.css. 1rem = 10px.
    ============================================================ */
-.ved, .se-root, .ve-rpe-root, #ve-vd {
-  --ved-ink: #16233D;
-  --ved-panel: #21365C;
-  --ved-field: #16233D;
-  --ved-stage: #16233D;
-  --ved-text: #F5F7FA;
-  --ved-muted: rgba(245, 247, 250, .72);
-  --ved-line: rgba(245, 247, 250, .18);
-  --ved-yellow: #E8F338;
-  --ved-go: #E8F338;
-  --ved-display: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
-  --ved-body: "Archivo Narrow", "Inter", system-ui, sans-serif;
-  --ved-mono: var(--ved-body);   /* the mono face is not a brand font */
-  --se-mono: var(--ved-body);
-  --ve-mono: var(--ved-body);
+:root {
+  --ve-vh: 1vh;
+  /* the preview gets as much of the page as the screen is tall enough for, between half and 58%; the steps get the rest */
+  --ve-rail: 2.4rem;   /* the steps' own side padding */
+  --ve-cols: minmax(0, clamp(50%, calc((100 * var(--ve-vh) - 36rem) * 1.5), 58%)) minmax(0, 1fr);
 }
+@supports (height: 1svh) { :root { --ve-vh: 1svh; } }
 
-/* ---------- head: logo pill, eyebrow, headline, one line, ticker ---------- */
-.ved-shell { background: none; clip-path: none; }
-.ved .ved-head, .se-root .se-hero, .ve-rpe-root .ve-rpe-hero {
-  display: block; margin: 0; padding: 4px 0 0; background: none; border: 0; clip-path: none;
+/* ---------- frame: the same left edge as the header and every section ---------- */
+:is(.ved, .se-root, .ve-rpe-root) {
+  box-sizing: border-box; width: 100%; min-width: 0;   /* the page's main is a flex column: without a width one long line stretches the editor past the screen */
+  max-width: calc(var(--page-width) + 2 * var(--ve-gutter)); margin: 0 auto; padding: 1.2rem var(--ve-gutter) 6.4rem;
 }
-.ved-head > div:first-child::before, .se-root .se-hero::before, .ve-rpe-root .ve-rpe-hero::before, .ved-hubhead::before, .v4d:not(.v4d--sa) .v4-eyebrow::before {
-  content: ""; display: block; width: 138px; height: 38px; margin: 0 0 12px;
-  background: url("ve-logo-pill.svg") left center / contain no-repeat;
-}
-.ved-eyebrow, .se-root .se-headline::before, .ve-rpe-root .ve-rpe-title::before, .v4d:not(.v4d--sa) .v4-eyebrow {
-  font: 600 15px/1.3 var(--ved-display, "Barlow Condensed", sans-serif); letter-spacing: .14em; text-transform: uppercase; color: #E8F338;
-}
-.se-root .se-headline::before, .ve-rpe-root .ve-rpe-title::before {
-  content: "Design online · Made in Ruislip"; display: block; margin: 0 0 6px; font-style: normal; -webkit-text-fill-color: #E8F338;
-}
-.ved .ved-head .ved-name, .se-root .se-hero .se-headline, .ve-rpe-root .ve-rpe-hero .ve-rpe-title, .ved-hubhead h1, .v4d:not(.v4d--sa) .v4-h1 {
-  margin: 0; font: italic 900 clamp(34px, 4.4vw, 54px)/1 var(--ved-display, "Barlow Condensed", sans-serif); letter-spacing: -.005em; text-transform: uppercase;
-  color: #F5F7FA; -webkit-text-fill-color: #F5F7FA;
-}
-.ved .ved-head .ved-name { margin-top: 6px; }
-.ved .ved-head .ved-name em, .se-root .se-hero .se-headline .hi, .ve-rpe-root .ve-rpe-hero .ve-rpe-title span, .ved-hubhead h1 em, .v4d:not(.v4d--sa) .v4-h1 em {
-  background: #E8F338; color: #16233D; -webkit-text-fill-color: #16233D; padding: 0 .14em; font-style: italic;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
-.ved .ved-facts, .se-root .se-hero .se-sub, .ve-rpe-root .ve-rpe-hero .ve-rpe-subtitle {
-  margin: 10px 0 0; max-width: 68ch; font: 400 17px/1.45 var(--ved-body); color: var(--ved-muted);
-}
-/* the site's ticker band, top-right corner cut like the logo chevron */
-.ved .ved-head::after, .se-root .se-hero::after, .ve-rpe-root .ve-rpe-hero::after, .v4d:not(.v4d--sa) .v4-grid::before {
-  content: "DESIGN › PRINT › CUT › FIT › DESIGN › PRINT › CUT › FIT › DESIGN › PRINT › CUT › FIT › DESIGN › PRINT › CUT › FIT › DESIGN › PRINT › CUT › FIT › DESIGN › PRINT › CUT › FIT › DESIGN › PRINT › CUT › FIT › DESIGN › PRINT › CUT › FIT";
-  display: block; margin: 16px 0 0; padding: 8px 0 7px; overflow: hidden; white-space: nowrap; text-indent: 12px;
-  background: #E8F338; color: #16233D; font: italic 800 15px/1 "Barlow Condensed", sans-serif; letter-spacing: .05em;
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-}
-.v4d:not(.v4d--sa) .v4-grid::before { grid-column: 1 / -1; margin: 0; }
+:is(.ved, .se-root, .ve-rpe-root) { color: rgb(var(--color-foreground)); font: 400 1.7rem/1.5 var(--font-body-family); letter-spacing: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+:is(.ved, .se-root, .ve-rpe-root) [hidden] { display: none !important; }
+:is(.ved, .se-root, .ve-rpe-root) :is(p, span, label) a { color: inherit; text-underline-offset: .3rem; }
+.ved-back { display: inline-flex; align-items: center; min-height: 4.4rem; margin: 0; font-size: 1.5rem; font-weight: 500; color: var(--ve-muted); text-decoration: none; }
+.ved-back:hover { color: rgb(var(--color-foreground)); text-decoration: underline; text-underline-offset: .3rem; }
 
-/* ---------- body: navy ground, raised steps, navy fields ---------- */
-.ved .ved-grid, .se-root .se-grid, .ve-rpe-root .ve-rpe-grid { background: #16233D; }
-.ved .ved-stagecol, .se-root .se-canvas-area, .ve-rpe-root .ve-rpe-preview { border-right: 0; padding: 20px 20px 20px 0; background: transparent; }
-.ved .ved-rail, .se-root .se-controls, .ve-rpe-root .ve-rpe-controls { background: #21365C; }
+/* ---------- head: small line, name with one highlighted word, one sentence ---------- */
+:is(.ved-head, .se-hero, .ve-rpe-hero, .ved-hubhead) { display: block; margin: 0 0 2.4rem; padding: 0; background: none; border: 0; }
+.ved-eyebrow, .se-headline::before, .ve-rpe-title::before { display: block; margin: 0 0 1rem; font: 700 1.3rem/1.4 var(--font-heading-family); letter-spacing: .14em; text-transform: uppercase; color: var(--ve-accent); -webkit-text-fill-color: currentColor; }
+.se-headline::before, .ve-rpe-title::before { content: "Design online · Made in Ruislip"; }
+:is(.ved-name, .se-headline, .ve-rpe-title, .ved-hubhead h1) { margin: 0; font: italic 900 clamp(3rem, 5vw, 5.2rem)/1.04 var(--font-heading-family); letter-spacing: -.01em; text-transform: uppercase; color: rgb(var(--color-foreground)); }
+:is(.ved-facts, .se-sub, .ve-rpe-subtitle) { max-width: var(--ve-measure); margin: 1.2rem 0 0; padding: 0; font: 400 1.7rem/1.55 var(--font-body-family); letter-spacing: 0; color: var(--ve-muted); text-wrap: pretty; }
+/* tall screens only, as before: the shop's logo over the small line, and its yellow band under the sentence.
+   Both are the owner's: ask before taking them out */
+@media (min-width: 700px) and (min-height: 1001px) {
+  :is(.ved-head > div:first-child, .se-hero, .ve-rpe-hero)::before { content: ""; display: block; width: 13.8rem; height: 3.8rem; margin: 0 0 1.2rem; background: url("ve-logo-pill.svg") left center / contain no-repeat; }
+  :is(.ved-head, .se-hero, .ve-rpe-hero)::after {
+    content: "Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit"; content: "Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit › Design › Print › Cut › Fit" / "";
+    display: block; margin: 1.6rem 0 0; padding: .8rem 0 .7rem; overflow: hidden; background: var(--ve-yellow); color: var(--ve-ink); font: 700 1.5rem/1 var(--font-heading-family); letter-spacing: .04em; text-indent: 1.2rem; text-transform: uppercase; white-space: nowrap; clip-path: var(--ve-cut-shape);
+  }
+}
+/* the All designers page has no preview to make room for: the logo shows at any height, as before */
+@media (min-width: 560px) { .ved-hubhead::before { content: ""; display: block; width: 13.8rem; height: 3.8rem; margin: 0 0 1.2rem; background: url("ve-logo-pill.svg") left center / contain no-repeat; } }
+
+/* ---------- the two columns ---------- */
+:is(.ved-grid, .se-grid, .ve-rpe-grid) { background: none; }
+:is(.ved-stagecol, .se-canvas-area, .ve-rpe-preview) { min-width: 0; padding: 0; background: none; border: 0; }
+:is(.ved-rail, .se-controls, .ve-rpe-controls) { min-width: 0; padding: 0; background: var(--ve-navy); border: 0; }
+
+/* ---------- the preview ---------- */
 /* one ground everywhere: the chevron stage. The engine draws the same picture inline (D.ground) */
-.ved .ved-stage, .se-root .se-canvas-wrap, .ve-rpe-root .ve-rpe-svgwrap {
-  border: 0; background: #16233D url("ve-stage-ground.svg") center / cover no-repeat; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+:is(.ved-stage, .se-canvas-wrap, .ve-rpe-svgwrap, .smt-stage) { position: relative; box-sizing: border-box; width: 100%; min-height: 0; margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border: 0; border-radius: 0; background: var(--ve-ink) url("ve-stage-ground.svg") center / cover no-repeat; clip-path: var(--ve-cut-shape); }
+.smt-stage[data-bd="white"] { background: #EAEEF4 url("ve-stage-ground-light.svg") center / cover no-repeat; }
+.smt-stage svg { max-height: 100%; }
+/* which picture you look at: tabs, not buttons */
+.ved-views { display: flex; flex-wrap: wrap; gap: 0 2.4rem; margin: 0; padding: 0; border-bottom: 1px solid var(--ve-line); }
+.ved-tab { min-height: 3.6rem; margin: 0 0 -1px; padding: 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--ve-muted); font: 700 1.5rem/1.2 var(--font-heading-family); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.ved-tab:hover { color: rgb(var(--color-foreground)); }
+.ved-tab[aria-pressed="true"] { color: rgb(var(--color-foreground)); border-bottom-color: var(--ve-accent); background: none; }
+/* the line under it: how big, and how true to life */
+:is(.ved-stagefoot, .se-legend, .ve-rpe-plate-caption, .smt-cap) { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 0; padding: 0; border: 0; background: none; font: 500 1.4rem/1.45 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); }
+:is(.ved-stagefoot, .smt-cap) { justify-content: space-between; }
+:is(.ved-stagefoot, .se-legend, .ve-rpe-plate-caption, .smt-cap) b { font-weight: 700; color: rgb(var(--color-foreground)); }
+
+/* ---------- a step: number and name, then the control, then help ---------- */
+:is(.ved-step, .se-block, .ve-rpe-block) { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; margin: 0; padding: 2rem var(--ve-rail) 2.4rem; border: 0; background: linear-gradient(var(--ve-line) 0 0) 50% 100% / calc(100% - 2 * var(--ve-rail)) 1px no-repeat; }
+:is(.ved-family, .ved-steps) { padding: 0 var(--ve-rail); }
+:is(.ved-family, .ved-steps) > .ved-step { padding-left: 0; padding-right: 0; background-size: 100% 1px; }
+:is(.ved-step, .se-block, .ve-rpe-block) > * { margin: 0; }
+:is(.ved-label, .se-label, .ve-rpe-label) { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; margin: 0; font: 700 1.7rem/1.25 var(--font-heading-family); letter-spacing: .03em; text-transform: uppercase; color: rgb(var(--color-foreground)); }
+:is(.ved-label, .se-label, .ve-rpe-label) b { margin-right: .3rem; font: 700 2.2rem/1 var(--font-heading-family); letter-spacing: 0; color: var(--ve-accent); }
+:is(.se-label, .ve-rpe-label, .v4-label) { justify-content: flex-start; gap: .6rem; }
+:is(.se-label, .ve-rpe-label, .v4-label) b { margin-right: 0; }
+:is(.ved-opt, .se-opt, .ve-rpe-count) { flex: none; margin-left: auto; font: 500 1.4rem/1.3 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); }
+:is(.se-lab, .rp-word) { display: block; margin: 0; font: 700 1.6rem/1.4 var(--font-body-family); letter-spacing: 0; text-transform: none; color: rgb(var(--color-foreground)); }
+:is(.se-lab, .rp-word) :is(span, i) { font-style: normal; font-weight: 500; color: var(--ve-muted); }
+:is(.ved-sub, .se-subnote, .se-note, .smt-help, .ve-rpe-help) { display: block; font: 500 1.5rem/1.5 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); text-wrap: pretty; }
+:is(.ved-sub, .se-subnote, .se-note, .smt-help, .ve-rpe-help) b { font-weight: 700; color: rgb(var(--color-foreground)); }
+
+/* ---------- choices ----------
+   Tiles in equal columns. --c says how many: ve-designer-core.js (the shared designers) and ve-editor-a11y.js (the older editors) measure
+   the names so none is broken over two lines; without --c the browser fits them.
+   A name on its own is a tile, a name with an explanation is a card with the cut corner. */
+:is(.ved-chips, .ved-cards, .ved-tiers, .se-fcards, .se-size-chips, .se-tiers, .rp-chips, .ve-rpe-styles, .smt-mat, .smt-styles, .smt-plats, .smt-ways, .smt-fonts) { display: grid; grid-template-columns: repeat(var(--c, auto-fit), minmax(var(--least, 0), 1fr)); gap: 1rem; margin: 0; padding: 0; }
+:is(.ved-cards, .se-fcards, .smt-mat):not([style*="--c"]) { --least: 15rem; }
+:is(.ved-chips, .se-size-chips, .se-tiers, .rp-chips, .smt-styles, .smt-plats, .smt-ways, .smt-fonts, .ve-rpe-styles):not([style*="--c"]) { --least: 12rem; }
+:is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-plat, .smt-way, .smt-font) {
+  --pt: .8rem; --pb: .8rem; --ps: 1.4rem;   /* inner edges: kept in names because a chosen tile takes its 2px line out of them, so the words never move */
+  position: relative; min-width: 0; margin: 0; padding: var(--pt) var(--ps) var(--pb); border: 1px solid var(--ve-field-line); border-radius: 0; background: var(--ve-fill); color: rgb(var(--color-foreground)); text-align: left; letter-spacing: 0; cursor: pointer;
+  transition: border-color .2s var(--ve-ease), background-color .2s var(--ve-ease);
 }
-.se-root .se-overlay { background: none; }
-/* after Add to cart (ve-order-files.js) */
-.ve-added { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; box-sizing: border-box; width: min(520px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px; background: #F5F7FA; color: #16233D; font: 400 16px/1.4 "Archivo Narrow", sans-serif; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); outline: none; }
+:is(.ved-chip, .se-preset) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+:is(.rp-chip, .smt-plat) { display: flex; gap: .8rem; }
+:is(.ved-chip, .se-preset, .rp-chip, .smt-plat, .smt-font) { align-items: center; min-height: 4.8rem; font: 700 1.6rem/1.25 var(--font-body-family); text-transform: none; }
+:is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-plat, .smt-way, .smt-font):hover { border-color: rgb(var(--color-foreground)); background: var(--ve-fill); }
+/* chosen: a 2px yellow line. A card also gets the rule along its top */
+:is(.ved-chip, .ved-tier)[aria-pressed="true"], :is(.se-preset, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-way, .smt-font).is-active, .smt-plat:is(.is-on, [aria-pressed="true"]) { border: 2px solid var(--ve-accent); padding: calc(var(--pt) - 1px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); background: rgba(var(--color-foreground), .1); }
+:is(.ved-chip, .se-preset) small, :is(.ved-card .x, .se-fcard .pct) { font: 700 1.4rem/1.25 var(--font-body-family); letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--ve-accent); }
+:is(.ved-chip, .se-preset) small { margin-left: .8rem; }
+.ved-chip > i { width: 2.6rem; height: 2.6rem; margin-right: .8rem; border: 1px solid var(--ve-field-line); }
+.ved-chip:has(> i) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.ved-fonts .ved-chip > span { font-size: 1.9rem; font-weight: 400; line-height: 1.2; }
+
+/* a card: name, one line of explanation, what it adds. The cut corner is clipped, so its slanted edge is drawn: --edge, --w */
+:is(.ved-card, .se-fcard) {
+  --edge: var(--ve-field-line); --w: 1px; --pt: 1.4rem; --pb: 1.4rem;
+  display: flex; flex-direction: column; gap: .4rem; clip-path: var(--ve-cut-shape);
+  background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-fill);
+}
+:is(.ved-card, .se-fcard):hover { --edge: rgb(var(--color-foreground)); background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-fill); }
+:is(.ved-card .h, .se-fcard .head) { font: 700 1.9rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-transform: uppercase; color: inherit; }
+:is(.ved-card .s, .se-fcard .sub) { font: 500 1.4rem/1.45 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); text-wrap: pretty; }
+:is(.ved-card .x, .se-fcard .pct) { position: static; margin-top: auto; padding-top: .2rem; font-size: 1.6rem; }
+:is(.se-fcard .pct:empty, .se-fcard .meta) { display: none; }
+.ved-card[aria-pressed="true"], .se-fcard.is-active { --edge: var(--ve-accent); --w: 2px; border: solid var(--ve-accent); border-width: 3px 2px 2px; padding: calc(var(--pt) - 2px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); }
+.ved-card[aria-pressed="true"], .se-fcard.is-active { background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, rgba(var(--color-foreground), .1); }
+:is(.ved-card, .se-fcard):focus-visible { outline-offset: -.6rem; }   /* inside: the cut corner would clip a ring outside */
+/* cards with a small drawing */
+.ved-card > svg { display: block; width: 100%; height: 5.6rem; margin-bottom: .4rem; }
+.ved-picker .ved-card { --pt: 1.2rem; --pb: 1.2rem; }
+.ved-picker .ved-card .h { font-size: 1.6rem; }
+@media (max-width: 359px) { :is(.ved-card .h, .se-fcard .head) { font-size: 1.7rem; letter-spacing: 0; } .ved-picker .ved-card .h { font-size: 1.55rem; } }   /* the smallest phones */
+/* choices with a drawing of what you get: the drawing across the tile, the name under it */
+:is(.ve-rpe-styletile, .smt-tile, .smt-way) { --pt: .8rem; --pb: 1rem; --ps: .8rem; display: flex; flex-direction: column; gap: .8rem; font: 700 1.6rem/1.25 var(--font-body-family); }
+:is(.rp-thumb, .smt-tile svg, .smt-way svg) { display: block; width: 100%; height: auto; }
+.smt-tile svg { background: var(--ve-navy-2); }
+.smt-way svg { height: 2.8rem; }
+.rp-thumb { aspect-ratio: 1; overflow: hidden; background: var(--ve-paper); }
+.rp-thumb svg { display: block; width: 100%; height: 100%; }
+/* more than one may be picked: a tick box in front of the name */
+:is(.se-fcard.is-multi .head, .smt-plat) { display: flex; align-items: center; gap: .9rem; }
+:is(.se-fcard.is-multi .head::before, .smt-box) { content: ""; box-sizing: border-box; flex: none; width: 2.2rem; height: 2.2rem; border: 2px solid var(--ve-field-line); background: var(--ve-fill); }
+:is(.se-fcard.is-multi.is-active .head::before, .smt-plat:is(.is-on, [aria-pressed="true"]) .smt-box) { border-color: var(--ve-accent); background: var(--ve-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E") center / 1.6rem no-repeat; }
+:is(.smt-plat, .rp-chip) svg { flex: none; width: 2rem; height: 2rem; }
+/* can't be had now: the whole tile fades as one, and the reason stands under the question */
+:is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard):is([disabled], [aria-disabled="true"]) { opacity: .45; border-color: var(--ve-line); cursor: not-allowed; }
+
+/* what the usual quantities cost: press one to take it */
+.ved-tiers:empty { display: none; }
+:is(.ved-tier, .se-tier) { --pt: .9rem; --pb: .9rem; font: 500 1.4rem/1.35 var(--font-body-family); }
+:is(.ved-tier b, .se-tier b) { display: block; font: 700 1.6rem/1.3 var(--font-body-family); color: rgb(var(--color-foreground)); }
+:is(.ved-tier, .se-tier) span { color: var(--ve-muted); }
+.se-tier > * { pointer-events: none; }
+div.se-tier { border-color: var(--ve-line); background: none; }   /* workwear: prices to read, the sizes above say how many */
+div.se-tier:not(.is-active):hover { border-color: var(--ve-line); background: none; }
+.ved-tiers > span, .ved-tier.is-tip { grid-column: 1 / -1; }
+.ved-tiers > span { font: 500 1.5rem/1.5 var(--font-body-family); color: var(--ve-muted); }
+.ved-tier.is-tip { border-color: var(--ve-accent); }
+
+/* colours: squares that fill the row; the name and code of the chosen one stand under them */
+:is(.ved-swatches, .se-colour-grid, .ve-rpe-swatches) { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); gap: .8rem; margin: 0; }
+:is(.ved-sw, .se-swatch-btn, .ve-rpe-swatch) { position: relative; width: auto; min-width: 0; height: auto; min-height: 0; aspect-ratio: 1; margin: 0; padding: 0; border: 1px solid var(--ve-field-line); border-radius: 0; box-shadow: none; cursor: pointer; }
+.ve-rpe-swatch { background: linear-gradient(135deg, var(--a) 0 52%, var(--b) 52% 100%); }   /* a pair of colours: a hard line, not a fade */
+.ved-sw[aria-pressed="true"], :is(.se-swatch-btn, .ve-rpe-swatch).is-active { outline: 2px solid var(--ve-accent); outline-offset: 2px; }
+/* where the keyboard is: white, so it is never taken for the chosen one (yellow) */
+:is(.ved-sw, .se-swatch-btn, .ve-rpe-swatch):focus-visible, .ved-sw:focus-within { outline: 3px solid rgb(var(--color-foreground)); outline-offset: 3px; }
+:is(.ved-sw[data-prem], .se-swatch-btn.is-premium)::after { content: ""; position: absolute; right: 0; top: 0; border: 5px solid transparent; border-top-color: var(--ve-yellow); border-right-color: var(--ve-yellow); }   /* a metallic one costs more: the line under the squares says how much */
+.ved-sw-custom { overflow: hidden; background: conic-gradient(#f33, #fd3, #3d5, #3cf, #36f, #c3f, #f33); }
+.ved-sw-custom input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+/* out of the flow: when it went away, everything below jumped up and the press landed beside the button */
+:is(.ved-swatches, .ved-fonts) { position: relative; }
+:is(.ved-swatches, .ved-fonts):has(button:focus-visible)::after { content: "Arrow keys move along, Enter picks"; position: absolute; right: 0; bottom: 100%; padding: 0 0 1.4rem; font: 500 1.4rem/1.4 var(--font-body-family); color: rgb(var(--color-foreground)); pointer-events: none; }
+
+/* a button that reads as a link, inside a sentence */
+.se-swap + .se-swap { margin-left: 1.4rem; }
+:is(.ved-link, .se-swap) { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; letter-spacing: 0; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
+.ved-same { justify-self: start; align-self: flex-start; min-height: 3.2rem; font-size: 1.5rem; }
+.ved-sample { align-self: flex-start; font-size: 1.5rem; font-weight: 700; text-underline-offset: .3rem; }
+
+/* ---------- small pictures on the choices that words alone don't explain ----------
+   Inside or outside the glass, materials, gloss, reflective, acrylic, canvas edges, trim or not: drawn here once for every designer
+   that asks (PICS in ve-designer-core.js). A picture is found by the step (data-set) and the first words of the choice, so if you
+   reword a choice change it here too; a choice with no picture just shows its words. Backgrounds, so screen readers read only the words. */
+.has-pics > .ved-chip { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; --pt: 1.2rem; --pb: 1.2rem; }
+.has-pics > .ved-chip small { margin-left: 0; }
+:is(.has-pics > .ved-chip, .ved-cards > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), :is(#se-bases, #se-laminations) > .se-fcard)::before { display: block; flex: none; align-self: stretch; height: 5.2rem; margin: calc(-1 * var(--pt)) calc(-1 * var(--ps)) .8rem; background-color: var(--ve-navy-2); background-position: center; background-size: auto 100%; background-repeat: no-repeat; }
+:is(.has-pics > .ved-chip[aria-pressed="true"], .ved-cards > .ved-card[aria-pressed="true"], :is(#se-bases, #se-laminations) > .se-fcard.is-active)::before { height: calc(5.2rem - 1px); margin: calc(1px - var(--pt)) calc(1px - var(--ps)) .8rem; }
+.ved-cards > .ved-card[aria-pressed="true"]::before, :is(#se-bases, #se-laminations) > .se-fcard.is-active::before { height: calc(5.2rem - 2px); margin-top: calc(2px - var(--pt)); }   /* less by what the chosen line adds, so the name stays where it is */
+/* one choice under the other (phones): each card becomes a line. Its picture in front, name and explanation beside it, what it adds at the end */
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]), .se-fcards[data-c="1"]) > :is(.ved-card, .se-fcard) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.4rem; min-height: 5.8rem; --pt: 1.2rem; --pb: 1.2rem; }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]), .se-fcards[data-c="1"]) > * > :is(.h, .head) { grid-column: 1; align-self: end; }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]), .se-fcards[data-c="1"]) > * > :is(.s, .sub) { grid-column: 1; align-self: start; margin-top: .3rem; }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]), .se-fcards[data-c="1"]) > * > :is(.x, .pct) { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 0; }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), .ved-picker[style*="--c:1"] > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard) { grid-template-columns: 8.8rem minmax(0, 1fr) auto; }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), .ved-picker[style*="--c:1"] > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard) > :is(.h, .head, .s, .sub) { grid-column: 2; }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), .ved-picker[style*="--c:1"] > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard) > :is(.x, .pct) { grid-column: 3; }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard)::before { grid-column: 1; grid-row: 1 / span 2; height: auto; margin: calc(-1 * var(--pt)) 0 calc(-1 * var(--pb)) calc(-1 * var(--ps)); }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card[aria-pressed="true"], :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard.is-active)::before { height: auto; margin: calc(2px - var(--pt)) 0 calc(1px - var(--pb)) calc(1px - var(--ps)); }
+.ved-picker[style*="--c:1"] > .ved-card > svg { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; }
+@media (max-width: 359px) {   /* the smallest phones: a narrower picture, so the name keeps to one line */
+  :is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), .ved-picker[style*="--c:1"] > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard) { grid-template-columns: 5.2rem minmax(0, 1fr) auto; column-gap: 1rem; }
+}
+.ved [data-set="glass"][data-v^="Outside"]::before, .ved [data-set="fit"][data-v^="Outside"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23D5E1EF' d='M-150 0H50v40h-200z'/%3E%3Cpath fill='%23F6E3B8' d='M50 0h200v40H50z'/%3E%3Cpath fill='%2316233D' d='M10 40V29a8 8 0 0 1 16 0v11zM13.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0zM81 0v7h-3l-4 7h16l-4-7h-3V0z'/%3E%3Cpath d='M25 13H39' stroke='%2316233D' stroke-width='1.7' stroke-dasharray='3 2.5'/%3E%3Cpath d='M50 0v40' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M50 0v40' stroke='%236FA8D3' stroke-width='3'/%3E%3Cpath fill='%232563EB' d='M40 5h7v23h-7z'/%3E%3C/svg%3E"); }
+.ved [data-set="glass"][data-v^="Inside"]::before, .ved [data-set="fit"][data-v^="Inside"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23D5E1EF' d='M-150 0H50v40h-200z'/%3E%3Cpath fill='%23F6E3B8' d='M50 0h200v40H50z'/%3E%3Cpath fill='%2316233D' d='M10 40V29a8 8 0 0 1 16 0v11zM13.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0zM81 0v7h-3l-4 7h16l-4-7h-3V0z'/%3E%3Cpath d='M25 13H46' stroke='%2316233D' stroke-width='1.7' stroke-dasharray='3 2.5'/%3E%3Cpath d='M50 0v40' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M50 0v40' stroke='%236FA8D3' stroke-width='3'/%3E%3Cpath fill='%232563EB' d='M53 5h7v23h-7z'/%3E%3C/svg%3E"); }
+.ved [data-set="fit"][data-v^="Double"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23D5E1EF' d='M-150 0H50v40h-200z'/%3E%3Cpath fill='%23F6E3B8' d='M50 0h200v40H50z'/%3E%3Cpath fill='%2316233D' d='M10 40V29a8 8 0 0 1 16 0v11zM13.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0zM74 40V29a8 8 0 0 1 16 0v11zM77.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0z'/%3E%3Cpath d='M25 13H46M63 13H75' stroke='%2316233D' stroke-width='1.7' stroke-dasharray='3 2.5'/%3E%3Cpath d='M50 0v40' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M50 0v40' stroke='%236FA8D3' stroke-width='3'/%3E%3Cpath fill='%232563EB' d='M53 5h4v23h-4z'/%3E%3Cpath fill='%23F58220' d='M57 5h4v23h-4z'/%3E%3C/svg%3E"); }
+.ved [data-set="fit"][data-v^="In a frame"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%238593A8' d='M58 8l14 29h4L62 6z'/%3E%3Cpath fill='%23F4F6F9' d='M33 2h30v36H33z'/%3E%3Cpath fill='%23A3AFC0' d='M33 38l3-3h24l3 3zM63 2l-3 3v30l3 3z'/%3E%3Cpath fill='%232563EB' d='M36 5h24v30H36z'/%3E%3Cpath d='M41 13h14M41 19h14M43 25h10' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="mat"][data-v*="inyl"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23fff' d='M22 5h56v20L67 35H22z'/%3E%3Cpath fill='%23A9B7CC' d='M78 25L67 35v-7q0-3 3-3z'/%3E%3Cpath d='M29 14h26M29 20h34M29 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="mat"][data-v*="olyester"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Crect x='22' y='5' width='56' height='30' rx='3' fill='%23fff'/%3E%3Cpath d='M29 14h26M29 20h34M29 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="mat"][data-v*="ilver"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3ClinearGradient id='a' x2='1' y2='.4'%3E%3Cstop stop-color='%23F7F9FC'/%3E%3Cstop offset='.35' stop-color='%23A3AFC0'/%3E%3Cstop offset='.6' stop-color='%23EEF2F7'/%3E%3Cstop offset='1' stop-color='%238593A8'/%3E%3C/linearGradient%3E%3Crect x='22' y='5' width='56' height='30' rx='3' fill='url(%23a)'/%3E%3Cpath d='M29 14h26M29 20h34M29 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="mat"][data-v^="Tamper"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23fff' d='M20 5h30l-5 9 7 7-6 14H20zM54 6l8-1 3 8-9 3zM52 20l9-2 2 8-6 2zM54 31l8-1 4 5-14 1zM69 4l9 2-3 8-7-4zM67 18l10-1 3 8-9 1zM70 30l7-2 4 7-9 1z'/%3E%3Cpath d='M26 14h15M26 20h16M26 26h15' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="mat"][data-v^="Magnetic"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath d='M13 11h14a9 9 0 0 1 0 18H13' fill='none' stroke='%23E5484D' stroke-width='8'/%3E%3Cpath d='M9 11h7M9 29h7' stroke='%23fff' stroke-width='8'/%3E%3Crect x='44' y='5' width='42' height='30' rx='3' fill='%23fff'/%3E%3Cpath d='M49 14h26M49 20h34M49 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="mat"][data-v^="Correx"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath d='M-150 7h400M-150 22h400M-150 37h400' stroke='%237F90AD' stroke-width='1.5'/%3E%3Cpath d='M-150 20h400' stroke='%237F90AD' stroke-width='40' stroke-dasharray='1.5 13.5'/%3E%3Cpath fill='%23fff' d='M22 3h56v27H22z'/%3E%3Cpath fill='%238F9DB3' d='M22 30h56v7H22z'/%3E%3Cpath d='M23.5 33.5h54' stroke='%23fff' stroke-width='5' stroke-dasharray='3 1.5'/%3E%3Cpath d='M34 13h32M38 21h24' stroke='%2316233D' stroke-width='3'/%3E%3Cpath d='M15 4l12 4M85 4L73 8M15 29l12-4M85 29l-12-4' stroke='%23E8F338' stroke-width='3'/%3E%3Cpath d='M27 8h.1M73 8h.1M27 25h.1M73 25h.1' stroke='%2316233D' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ved [data-set="mat"][data-v^="Aluminium"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%237C899C' d='M74 4l7 5v27l-7-5z'/%3E%3Cpath fill='%23B9C4D3' d='M20 31h54l7 5H27z'/%3E%3Cpath fill='%2316233D' d='M76 5.5l2 1.5v27l-2-1.5zM22 32.5h54l2 1.5H24z'/%3E%3Cpath fill='%23fff' d='M20 4h54v27H20z'/%3E%3Cpath d='M34 14h26M34 21h26' stroke='%2316233D' stroke-width='3'/%3E%3Cpath d='M25 9h.1M69 9h.1M25 26h.1M69 26h.1' stroke='%237C899C' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ved [data-set="face"][data-v^="Standard"]::before, .ved [data-set="refl"][data-v^="Standard"]::before, .ved [data-set="film"][data-v^="Standard"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%230B1524' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%23FFF3B0' opacity='.2' d='M12 20L64 1v38z'/%3E%3Ccircle cx='11' cy='20' r='6' fill='%23FFF3B0'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%23fff'/%3E%3Crect x='60' y='6' width='28' height='28' rx='2' fill='%235B6780'/%3E%3Cpath d='M66 14h16M66 20h16M66 26h9' stroke='%23333F57' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="face"][data-v^="Reflective"]::before, .ved [data-set="refl"][data-v^="Reflective"]::before, .ved [data-set="film"][data-v^="Reflective"]::before, .se-root #se-bases [data-key="reflective"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%230B1524' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%23FFF3B0' opacity='.45' d='M12 20L64 1v38z'/%3E%3Ccircle cx='11' cy='20' r='6' fill='%23FFF3B0'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%23fff'/%3E%3Cpath d='M56 4l-5-3M92 4l5-3M56 36l-5 3M92 36l5 3M94 20h6' stroke='%23E8F338' stroke-width='2.2'/%3E%3Crect x='60' y='6' width='28' height='28' rx='2' fill='%23fff' stroke='%23E8F338' stroke-width='2'/%3E%3Cpath d='M66 14h16M66 20h16M66 26h9' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
+.ved [data-set="film"][data-v^="Frosted"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23BFD8EA' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%2316233D' d='M36 40v-9a14 14 0 0 1 28 0v9zM43.5 11a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0z'/%3E%3Cpath fill='%23fff' opacity='.84' d='M-150 9h400v19h-400z'/%3E%3C/svg%3E"); }
+.ved [data-set="film"][data-v^="Coloured"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23BFD8EA' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%2316233D' d='M36 40v-9a14 14 0 0 1 28 0v9zM43.5 11a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0z'/%3E%3Cpath fill='%232563EB' d='M-150 9h400v19h-400z'/%3E%3C/svg%3E"); }
+.ved [data-set="lam"][data-v^="No"]::before, .se-root #se-laminations [data-key="none"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E"); }
+.ved [data-set="lam"][data-v="Yes"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M19 2h58v32H19z' fill='%23fff' fill-opacity='.16' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath fill='%23fff' opacity='.6' d='M50 2h9L39 34h-9z'/%3E%3C/svg%3E"); }
+.ved [data-set="lam"][data-v^="Gloss"]::before, .se-root #se-laminations [data-key="glossy"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath fill='%23fff' opacity='.85' d='M44 7h13L41 33H28zM62 7h5L51 33h-5z'/%3E%3C/svg%3E"); }
+.ved [data-set="lam"][data-v^="Matt"]::before, .ved [data-set="mat"][data-v^="Matt"]:not(:only-child)::before, .se-root #se-laminations [data-key="matte"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath fill='%23DCE3EC' opacity='.38' d='M24 7h52v26H24z'/%3E%3C/svg%3E"); }
+.se-root #se-bases [data-key="standard"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Crect x='25' y='3' width='50' height='34' rx='7' fill='%23fff'/%3E%3Cpath fill='%2316233D' d='M50 8.7L53.1 17L61.9 17.3L55 22.8L57.3 31.3L50 26.4L42.7 31.3L45 22.8L38.1 17.3L46.9 17z'/%3E%3C/svg%3E"); }
+.se-root #se-bases [data-key="holographic"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23FF6FC2'/%3E%3Cstop offset='.2' stop-color='%23FFD65C'/%3E%3Cstop offset='.4' stop-color='%236FEDA8'/%3E%3Cstop offset='.6' stop-color='%235FBEFF'/%3E%3Cstop offset='.8' stop-color='%23B184FF'/%3E%3Cstop offset='1' stop-color='%23FF6FC2'/%3E%3C/linearGradient%3E%3Crect x='25' y='3' width='50' height='34' rx='7' fill='url(%23a)'/%3E%3Cpath fill='%23fff' opacity='.5' d='M41 3h8L27 32v-9z'/%3E%3Cpath fill='%2316233D' d='M50 8.7L53.1 17L61.9 17.3L55 22.8L57.3 31.3L50 26.4L42.7 31.3L45 22.8L38.1 17.3L46.9 17z'/%3E%3C/svg%3E"); }
+.se-root #se-bases [data-key="chrome"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3ClinearGradient id='a' x2='.2' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.44' stop-color='%23B9C5D5'/%3E%3Cstop offset='.5' stop-color='%2333415A'/%3E%3Cstop offset='.64' stop-color='%238C9BB1'/%3E%3Cstop offset='1' stop-color='%23F5F8FC'/%3E%3C/linearGradient%3E%3Crect x='25' y='3' width='50' height='34' rx='7' fill='url(%23a)'/%3E%3Cpath fill='%2316233D' d='M50 8.7L53.1 17L61.9 17.3L55 22.8L57.3 31.3L50 26.4L42.7 31.3L45 22.8L38.1 17.3L46.9 17z'/%3E%3C/svg%3E"); }
+.ved [data-set="acr"][data-v="Clear"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23CFE6F5' fill-opacity='.2' stroke='%23fff'/%3E%3Cpath fill='%23fff' opacity='.35' d='M40 4h9L31 36h-9z'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%2316233D' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.ved [data-set="acr"][data-v="Frosted"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23fff' fill-opacity='.78' stroke='%23fff'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%2316233D' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.ved [data-set="acr"][data-v="White"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23fff' stroke='%23fff'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%2316233D' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.ved [data-set="acr"][data-v="Black"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23111418' stroke='%23fff'/%3E%3Cpath fill='%23fff' opacity='.22' d='M40 4h9L31 36h-9z'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%23fff' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.ved [data-set="edge"][data-v="Mirrored"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Ccircle cx='59' cy='16' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%237DB4D8' d='M68 8l16-6v29l-16 6z'/%3E%3Cpath fill='%23155C39' d='M68 24l16-4v11l-16 6z'/%3E%3Ccircle cx='76.5' cy='13' r='4.5' fill='%23E0A000'/%3E%3C/svg%3E"); }
+.ved [data-set="edge"][data-v="Image wrap"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Cpath fill='%23FFC21A' d='M68 9.5a7 7 0 0 0 0 14z'/%3E%3Cpath fill='%237DB4D8' d='M68 8l16-6v29l-16 6z'/%3E%3Cpath fill='%23155C39' d='M68 24q8-8 16-6v13l-16 6z'/%3E%3Cpath fill='%23E0A000' d='M68 9.5q6-2 6 5t-6 9z'/%3E%3C/svg%3E"); }
+.ved [data-set="edge"][data-v="White"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Ccircle cx='59' cy='16' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%23fff' d='M68 8l16-6v29l-16 6z'/%3E%3C/svg%3E"); }
+.ved [data-set="edge"][data-v="Black"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Ccircle cx='59' cy='16' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%23111418' d='M68 8l16-6v29l-16 6z'/%3E%3C/svg%3E"); }
+.ved [data-set="sit"][data-v^="Show"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23fff' d='M33 3h34v34H33z'/%3E%3Cg transform='translate(33 11.5) scale(0.567)'%3E%3Cpath fill='%239FD0F0' d='M0 0h60v30H0z'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%231E7A4C' d='M0 30V20q16-14 30-2 12-8 30 0v12z'/%3E%3C/g%3E%3C/svg%3E"); }
+.ved [data-set="sit"][data-v^="Fill"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cg opacity='.3'%3E%3Cg transform='translate(16 3) scale(1.133)'%3E%3Cpath fill='%239FD0F0' d='M0 0h60v30H0z'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%231E7A4C' d='M0 30V20q16-14 30-2 12-8 30 0v12z'/%3E%3C/g%3E%3C/g%3E%3CclipPath id='a'%3E%3Cpath d='M33 3h34v34H33z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cg transform='translate(16 3) scale(1.133)'%3E%3Cpath fill='%239FD0F0' d='M0 0h60v30H0z'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%231E7A4C' d='M0 30V20q16-14 30-2 12-8 30 0v12z'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M33 3h34v34H33z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"); }
+
+/* ---------- fields ---------- */
+:is(.ved-field, .ved-area, .ved-select, .se-notes, .smt-input, .smt-select, .ve-rpe-input, .ve-rpe-select, .ve-rpe-textarea) {
+  box-sizing: border-box; width: 100%; min-height: 4.8rem; margin: 0; padding: 1rem 1.4rem; border: 1px solid var(--ve-field-line); border-radius: 0; background-color: var(--ve-fill); box-shadow: none;
+  color: rgb(var(--color-foreground)); font: 400 1.6rem/1.5 var(--font-body-family); letter-spacing: 0; text-transform: none;
+}
+:is(.ved-field, .ved-area, .se-notes, .smt-input, .ve-rpe-input, .ve-rpe-textarea)::placeholder { color: var(--ve-muted); opacity: 1; }
+:is(.ved-field, .ved-area, .ved-select, .se-notes, .smt-input, .smt-select, .ve-rpe-input, .ve-rpe-select, .ve-rpe-textarea, .ved-dim, .se-size-input):hover { border-color: rgb(var(--color-foreground)); }
+:is(.ved-field, .ved-area, .ved-select, .se-notes, .smt-input, .smt-select, .ve-rpe-input, .ve-rpe-select, .ve-rpe-textarea):focus-visible, :is(.ved-dim, .se-size-input):focus-within { outline: 2px solid var(--ve-focus); outline-offset: 0; border-color: var(--ve-focus); box-shadow: none; }
+:is(.ved-area, .se-notes, .ve-rpe-textarea) { min-height: 11.2rem; resize: vertical; }
+:is(.ved-select, .smt-select, .ve-rpe-select) {
+  -webkit-appearance: none; appearance: none; padding-right: 4rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 2rem) 52%, calc(100% - 1.4rem) 52%; background-size: 6px 6px; background-repeat: no-repeat;
+}
+:is(.ved-select, .smt-select, .ve-rpe-select) option { color: var(--ve-ink); background: #fff; }
+label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
+
+/* a size: the number big, what it is beside it */
+.ved-dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+:is(.ved-dim, .se-size-input) { display: flex; align-items: center; gap: .8rem; min-width: 0; min-height: 4.8rem; margin: 0; padding: .4rem 1.4rem; border: 1px solid var(--ve-field-line); border-radius: 0; background: var(--ve-fill); cursor: text; }
+:is(.ved-dim, .se-size-input) input { flex: 1 1 5rem; width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: rgb(var(--color-foreground)); font: 700 2.4rem/1.4 var(--font-heading-family); letter-spacing: 0; text-align: left; -webkit-appearance: textfield; -moz-appearance: textfield; appearance: textfield; }
+:is(.ved-dim, .se-size-input, .ved-qty, .se-qty-row, .rp-qty) input::-webkit-outer-spin-button, :is(.ved-dim, .se-size-input, .ved-qty, .se-qty-row, .rp-qty) input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+:is(.ved-dim, .se-size-input) input:focus { outline: none; box-shadow: none; }   /* the ring goes round the whole box, not over its "cm" */
+:is(.ved-dim span, .se-size-input .unit) { flex: none; padding: 0; font: 500 1.5rem/1.3 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); }
+:is(.ved-range, .se-slider, .smt-range, .rp-range) { display: block; width: 100%; height: 3.2rem; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--ve-accent); cursor: pointer; }
+
+/* how many: minus, number, plus, joined */
+:is(.ved-qty, .se-qty-row, .rp-qty) { display: grid; grid-template-columns: 4.8rem 8rem 4.8rem; width: max-content; border: 1px solid var(--ve-field-line); background: var(--ve-fill); }
+:is(.ved-qty, .se-qty-row, .rp-qty) > button { width: auto; min-width: 0; min-height: 4.6rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: rgb(var(--color-foreground)); font: 700 2.4rem/1 var(--font-heading-family); cursor: pointer; }
+:is(.ved-qty, .se-qty-row, .rp-qty) > button:hover { color: var(--ve-accent); }
+:is(.ved-qty, .se-qty-row, .rp-qty) > input { width: 100%; min-width: 0; min-height: 4.6rem; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--ve-line); border-right: 1px solid var(--ve-line); border-radius: 0; background: none; box-shadow: none; color: rgb(var(--color-foreground)); font: 700 2rem/1.2 var(--font-heading-family); text-align: center; -webkit-appearance: textfield; -moz-appearance: textfield; appearance: textfield; }
+
+/* tick boxes: the whole line is the button */
+:is(.ved-check, .smt-same) { display: flex; align-items: flex-start; gap: 1.2rem; margin: 0; font: 500 1.6rem/1.5 var(--font-body-family); color: rgb(var(--color-foreground)); cursor: pointer; }
+:is(.ved-check, .ve-tick, .smt-same) input { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-content: center; width: 2.2rem; height: 2.2rem; margin: .1rem 0 0; border: 2px solid var(--ve-field-line); border-radius: 0; background: var(--ve-fill); cursor: pointer; }
+:is(.ved-check, .ve-tick, .smt-same) input:checked { background: var(--ve-accent); border-color: var(--ve-accent); }
+:is(.ved-check, .ve-tick, .smt-same) input:checked::after { content: ""; width: 10px; height: 6px; border-left: 3px solid var(--ve-on-accent); border-bottom: 3px solid var(--ve-on-accent); transform: translateY(-2px) rotate(-45deg); }
+
+/* artwork */
+:is(.ved-upload, .se-upload-btn, .ve-rpe-uploadbtn) { position: relative; box-sizing: border-box; display: grid; justify-items: start; gap: .4rem; width: 100%; margin: 0; padding: 1.8rem 1.6rem; border: 2px dashed var(--ve-field-line); border-radius: 0; background: var(--ve-fill); color: rgb(var(--color-foreground)); font: 700 1.9rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-align: left; text-transform: uppercase; cursor: pointer; transition: border-color .2s var(--ve-ease); }
+:is(.ved-upload, .se-upload-btn, .ve-rpe-uploadbtn):hover { border-color: var(--ve-accent); background: var(--ve-fill); }
+:is(.ved-upload small, .se-upload-btn .hint, .ve-rpe-uploadbtn .hint) { font: 500 1.4rem/1.45 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); }
+:is(.ved-upload input, .se-file, .ve-rpe-file) { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+:is(.ved-upload:focus-within, :is(.se-file, .ve-rpe-file):focus-visible + label) { outline: 2px solid var(--ve-focus); outline-offset: 3px; }
+:is(.ved-file, .se-filename, .ve-rpe-filename):not(.is-empty) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem 1.2rem; padding: 1rem 1.4rem; border: 1px solid var(--ve-line); background: var(--ve-fill); font: 500 1.5rem/1.4 var(--font-body-family); letter-spacing: 0; text-transform: none; color: rgb(var(--color-foreground)); overflow-wrap: anywhere; }
+:is(.se-filename, .ve-rpe-filename) { font: 500 1.5rem/1.4 var(--font-body-family); color: var(--ve-muted); }
+:is(.se-filename, .ve-rpe-filename) .tag { grid-column: 1 / -1; font-weight: 700; color: var(--ve-accent); }
+:is(.ved-file, .ve-rpe-filename) button { min-height: 2.8rem; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
+
+/* ---------- messages: a word first (ve-designer-core.js, note()), then what to do ----------
+   In the older editors a .se-note is plain help; it is a message when it speaks up by itself (role="status"). */
+:is(.ved-note, .ve-hello, .se-limit, .rp-status, .rp-full, .ve-rpe-gate, .se-note:where([role="status"], [data-hard])) { margin: 0; padding: 1.2rem 1.4rem; border: 1px solid var(--ve-line); background: var(--ve-fill); font: 500 1.5rem/1.5 var(--font-body-family); letter-spacing: 0; color: rgb(var(--color-foreground)); }
+:is(.ved-note, .se-note, .se-limit, .rp-status) :is(a, .se-swap) { font-weight: 700; }
+:is(.rp-status, .rp-full, .ve-rpe-gate):empty, .ve-rpe-gate.ok { display: none; }
+.ved-note.is-warn { border-color: var(--ve-field-line); }
+:is(.ved-note.is-error, .is-bad .rp-status, .ve-rpe-gate.bad, .ve-rpe-filename.is-bad) { padding: 1.1rem 1.3rem; border: 2px solid var(--ve-danger); }
+.ved-note .ved-chip { display: inline-grid; margin: 1rem 1rem 0 0; }
+.ved-say:empty { display: none; }
+.ved-msgs { display: grid; gap: 1rem; }
+.ved-msgs:not(:empty) { padding: 2rem var(--ve-rail); }
+.ved-hello { margin: 2.4rem var(--ve-rail) 0; }
+
+/* over the pay bar: what just went wrong, or that it is in the cart */
+.se-flash { display: none; }
+.se-flash:is(.is-error, .is-success), .ve-added { box-sizing: border-box; position: fixed; left: 50%; bottom: 10.8rem; z-index: 40; width: min(52rem, calc(100% - 2 * var(--ve-gutter))); margin: 0; background: var(--ve-paper); color: var(--ve-ink); font: 500 1.6rem/1.45 var(--font-body-family); transform: translateX(-50%); }
+.se-flash:is(.is-error, .is-success) { display: block; padding: 1.3rem 1.6rem; border: 2px solid #0E7A3D; }
+.se-flash.is-error { border-color: #B42318; }
+.ve-added { bottom: var(--ve-gutter); display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; padding: var(--ve-pad); clip-path: var(--ve-cut-shape); outline: none; }
 .ve-added p { grid-column: 1 / -1; margin: 0; }
-.ve-added b { display: block; font: italic 900 26px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
-.ve-added a, .ve-added button { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 12px; border: 2px solid #16233D; border-radius: 999px; background: none; color: #16233D; font: 700 16px/1.2 "Archivo Narrow", sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
-.ve-added .ve-added-go { background: #16233D; color: #F5F7FA; }
-.se-root .se-height-in { width: 84px; padding: 4px; border: 1.5px solid #E8F338; background: transparent; color: inherit; font: italic 800 22px/1 "Barlow Condensed", sans-serif; text-align: right; }
-.se-root [hidden] { display: none !important; }
-.se-root .se-overlay .small { display: none; }   /* the upload box already lists the file types */
-/* the big words in the stage are the upload button too */
-.se-root label.se-overlay:not(.is-hidden) { pointer-events: auto; cursor: pointer; }
-/* vehicles are shot on white, so they multiply onto the light ground */
-.v4d:not(.v4d--sa) .v4-stage { background: #EAEEF4 url("ve-stage-ground-light.svg") center / cover no-repeat; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
-.v4d:not(.v4d--sa) .v4-stage canvas { mix-blend-mode: multiply; }
+.ve-added p b { display: block; font: 700 2.1rem/1.2 var(--font-heading-family); text-transform: uppercase; }
+.ve-added :is(a, button) { display: flex; align-items: center; justify-content: center; min-height: 4.8rem; padding: 1rem 1.6rem; border: 2px solid var(--ve-ink); border-radius: var(--ve-radius-pill); background: none; color: var(--ve-ink); font: 700 1.6rem/1.2 var(--font-body-family); text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.ve-added .ve-added-go { border-color: var(--ve-blue); background: var(--ve-blue); color: #fff; }
+.ve-added :focus-visible { outline-color: var(--ve-blue); }
 
-/* step labels: Barlow caps with a big yellow number, as on the stickers */
-.ved .ved-label, .se-root .se-label, .ve-rpe-root .ve-rpe-label, .v4d:not(.v4d--sa) .v4-label {
-  align-items: baseline; font: 600 14px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ved-muted, rgba(245, 247, 250, .72));
-}
-.ved .ved-label b, .se-root .se-label b, .ve-rpe-root .ve-rpe-label b, .v4d:not(.v4d--sa) .v4-label b {
-  font: italic 900 22px/1 "Barlow Condensed", sans-serif; letter-spacing: 0; color: #E8F338; margin-right: 4px;
-}
-.ved .ved-label .ved-opt { font: 400 13px/1.2 var(--ved-body); letter-spacing: 0; }
-.ved .ved-card .h, .ved .ved-picker .ved-card .h { font-style: italic; font-weight: 800; }
-.ved .ved-area { font-family: var(--ved-body); font-size: 16px; }
-.ved-stagefoot, .se-root .se-legend, .ve-rpe-root .ve-rpe-plate-caption {
-  font: 600 13px/1.4 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase;
-}
-.ved .ved-stagefoot b { font-weight: 700; }
+/* ---------- pay bar: what it costs, and the one button ---------- */
+:is(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { box-sizing: border-box; position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .2rem 2rem; margin: auto 0 0; padding: 1.2rem var(--ve-rail); border: 0; border-top: 3px solid var(--ve-accent); background: var(--ve-ink); }
+.ved-pricerow { display: block; }
+:is(.ved-total, .se-summary-row.is-total .val, .ve-rpe-price .val, .vd2-price .p) { font: 700 3.4rem/1.05 var(--font-heading-family); letter-spacing: 0; color: var(--ve-accent); -webkit-text-fill-color: currentColor; font-variant-numeric: tabular-nums; }
+:is(.ved-unit, .ved-post, .se-summary-row, .se-summary-row .val, .ve-rpe-price small), .se-summary::after, .ve-rpe-price::after { font: 500 1.4rem/1.35 var(--font-body-family); letter-spacing: 0; text-transform: none; text-align: left; white-space: nowrap; color: var(--ve-muted); }
+/* the older editors: the same three lines from what their scripts write. data-n = how many, data-post = with delivery (ve-order-files.js) */
+:is(.se-summary, .ve-rpe-price) { display: grid; justify-items: start; margin: 0; padding: 0; border: 0; background: none; }
+:is(.se-summary, .ve-rpe-price)[data-post]:not([data-post=""])::after { content: attr(data-post); }
+.se-summary-row { display: block; margin: 0; padding: 0; border: 0; }
+.se-summary-row.is-total { order: -1; }
+.se-summary-row .val[data-n]::before { content: attr(data-n) " \D7  "; }
+.se-summary-row .val[data-n]::after { content: " each"; }
+.se-summary-row:has(.val[data-n="1"]) { display: none; }
+.se-cart-wrap { display: grid; }
+/* "Total" is read out, not shown: the biggest number on the page says it by itself */
+:is(.ved-pricerow .ved-eyebrow, .se-summary-row > :first-child, .ve-rpe-price .lab) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:is(.ved-btn, .se-cart, .ve-rpe-addbtn) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .8rem; width: 100%; min-height: 4.8rem; margin: 0; padding: 1rem 2.4rem; border: 0; border-radius: var(--ve-radius-pill); background: var(--ve-accent); color: var(--ve-on-accent); font: 700 1.6rem/1.2 var(--font-body-family); letter-spacing: 0; text-align: center; text-decoration: none; text-transform: none; white-space: nowrap; cursor: pointer; transition: transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease); }
+:is(.ved-pricebar .ved-btn, .se-cart, .ve-rpe-addbtn) { justify-self: end; max-width: 42rem; }
+:is(.ved-btn, .se-cart, .ve-rpe-addbtn):is(:hover, :focus-visible) { background: var(--ve-accent); transform: translateY(-1px); box-shadow: 0 8px 24px var(--ve-shadow); }
+/* something is still missing: an outline, not a faded button. Pressing it goes to what is missing and says it */
+:is(.ved-btn, .se-cart, .ve-rpe-addbtn):is([aria-disabled="true"], :disabled), .ved-btn:is(.is-quote, .ghost) { background: transparent; color: rgb(var(--color-foreground)); box-shadow: inset 0 0 0 2px var(--ve-field-line); }
+:is(.ved-btn, .se-cart, .ve-rpe-addbtn):is([aria-disabled="true"], :disabled):hover, .ved-btn:is(.is-quote, .ghost):hover { background: transparent; box-shadow: inset 0 0 0 2px rgb(var(--color-foreground)); }
+.ved-btn:disabled { cursor: progress; }
+.ved-pricebar .ved-add[hidden] + .ved-quote { grid-column: 2; }
+.ved-pricebar .ved-pricerow[hidden] ~ .ved-btn { grid-column: 1 / -1; justify-self: stretch; max-width: none; }
+/* under it: one more design with the same settings, and help */
+.ved-next { display: grid; gap: 1.2rem; padding: 2.4rem var(--ve-rail); }
+.ved-next .ved-btn { justify-self: start; width: auto; }
+.se-cart.is-busy > span { display: none; }
+.se-cart.is-busy::before { content: "Adding…"; }
+:is(.se-post, .se-disclaimer) { margin: 0; padding: 1.2rem var(--ve-rail) 0; font: 500 1.5rem/1.5 var(--font-body-family); color: var(--ve-muted); }
+:is(.se-post, .se-disclaimer):last-child { padding-bottom: 2.4rem; }
+.se-ask a { font-weight: 700; white-space: nowrap; }
+:is(.ve-paybar, .ve-rpe-cart) + * { padding-top: 2rem; }
+.ved-fitted { font: 500 1.5rem/1.5 var(--font-body-family); color: var(--ve-muted); }
+.ved-stuck a { font-weight: 700; white-space: nowrap; }
 
-/* ---------- upload: the yellow stamp, and the empty stage asks for it in the highlighter ---------- */
-.ved .ved-upload, .se-root .se-upload-btn, .ve-rpe-root .ve-rpe-uploadbtn {
-  border: 2px dashed #E8F338; background: rgba(232, 243, 56, .08); color: #E8F338; font: italic 800 22px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em;
-}
-.se-root .se-overlay .big {
-  display: inline-block; padding: 3px 14px; background: #E8F338; color: #16233D; font: italic 900 clamp(26px, 4vw, 42px)/1.1 "Barlow Condensed", sans-serif; letter-spacing: 0; text-transform: uppercase;
-}
-.se-root .se-overlay .small { font: 600 13px/1.4 "Barlow Condensed", sans-serif; letter-spacing: .14em; color: var(--ved-muted); }
 
-.ved .ved-msgs:not(:empty) { padding: 0 24px 14px; }
-/* ---------- price bar: yellow rule, yellow total, yellow pill to pay ---------- */
-.ved .ved-pricebar, .se-root .se-summary, .ve-rpe-root .ve-rpe-cart { background: #16233D; border-top: 3px solid #E8F338; }
-.ved-total, .se-root .se-summary-row.is-total .val, .ve-rpe-root .ve-rpe-price, #ve-vd .vd-wrap .vd-price .p { color: #E8F338; -webkit-text-fill-color: #E8F338; }
-.ve-rpe-root .ve-rpe-price small { -webkit-text-fill-color: var(--ved-muted); }
-.ved .ved-btn, .se-root .se-cart, .se-root .se-cart:hover:not(:disabled), .se-root .se-cart:disabled,
-.ve-rpe-root .ve-rpe-addbtn, .ve-rpe-root .ve-rpe-addbtn:hover:not(:disabled), .ve-rpe-root .ve-rpe-addbtn:disabled,
-#ve-vd .vd-wrap .vd-cta, #ve-vd .vd-wrap .vd-cta:hover {
-  background: #E8F338; color: #16233D; font: 700 18px/1.2 var(--ved-body); letter-spacing: .01em;
-}
-.ved .ved-btn.is-quote, #ve-vd .vd-wrap #vd-quote { background: transparent; border: 1.5px solid #F5F7FA; color: #F5F7FA; }
-
-/* ---------- hub ---------- */
-.ved .ved-group { color: #E8F338; }
-.ved .ved-tile { background: #21365C; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
-.ved .ved-tile .h { text-transform: uppercase; }
-
-/* ---------- the rules (docs: "Vector Edge Editor Rules"): one layout for every editor ---------- */
-/* a 1200 px column, stage left 58%, steps right 42% */
-/* html: review plate and social tag carry an inline <style> that loads after this file */
-html .se-root, html .se-root.ve-smt, html .ve-rpe-root { max-width: 1200px; margin-left: auto; margin-right: auto; }
-html .ve-smt .se-body { padding: 0; }
-html .se-root .se-grid, html .ve-smt .se-grid, html .ve-rpe-root .ve-rpe-grid { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); }
-.v4d:not(.v4d--sa) .v4-wrap { max-width: 1200px; }
-.v4d:not(.v4d--sa) .v4-grid, .v4d.vd2:not(.v4d--sa) .v4-grid { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 0; background: #16233D; }
-.v4d:not(.v4d--sa) .v4-side { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 20px 0; }
-.v4d:not(.v4d--sa) .v4-controls { grid-column: 2; grid-row: 2; background: #21365C; padding: 20px 24px; }
-.v4d:not(.v4d--sa) .v4-preview { order: 0; padding: 0; background: none; border: 0; }
-.v4d:not(.v4d--sa) .v4-views { order: 1; margin: 0; }
-.v4d:not(.v4d--sa) .v4-side > :not(.v4-preview):not(.v4-views) { order: 2; }
-.v4d:not(.v4d--sa) .v4-ind { padding: 8px 0 0; font: 600 13px/1.4 "Barlow Condensed", sans-serif; letter-spacing: .1em; }
-
-/* every stage 3:2; the social tag's backdrops are the two grounds and glass */
-.se-root .se-canvas-wrap, html .ve-smt .smt-stage { aspect-ratio: 3 / 2; }
-html .ve-smt .smt-stage { min-height: 0; overflow: hidden; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
-html .ve-smt .smt-stage[data-bd="van"] { background: #16233D url("ve-stage-ground.svg") center / cover no-repeat; }
-html .ve-smt .smt-stage[data-bd="white"] { background: #EAEEF4 url("ve-stage-ground-light.svg") center / cover no-repeat; }
-html .ve-smt .smt-stage svg { max-height: 100%; }
-.ve-smt .se-canvas-area { display: flex; flex-direction: column; }
-.ve-smt .smt-stage { order: 0; }
-html .ve-smt .smt-bd { order: 1; margin: 12px 0 0; }
-html .ve-smt .smt-cap { order: 2; font: 600 13px/1.4 "Barlow Condensed", sans-serif; letter-spacing: .1em; }
-
-/* step labels: 01 / NAME, together on the left; only "optional" or a count on the far right */
-.se-root .se-label, .ve-rpe-root .ve-rpe-label { justify-content: flex-start; gap: .4em; }
-.v4d:not(.v4d--sa) .v4-label b::after { content: " /"; font: 600 14px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .14em; color: var(--v4-muted, rgba(245, 247, 250, .72)); }
-.ve-rpe-root .ve-rpe-count { margin-left: auto; letter-spacing: 0; }
-
-/* size: one big number box and chips; the sliders stay in the page so the code keeps working */
-.se-root .se-slider-wrap, .se-root .se-size-derived { display: none; }
-
-/* cards: a name in italic capitals, one small line, no third line */
-.se-root .se-fcard .meta { display: none; }
-.se-root .se-fcard .head { font: italic 800 20px/1.05 "Barlow Condensed", sans-serif; }
-.ve-rpe-root .ve-rpe-styletile, html .ve-smt .smt-tile span { font: italic 800 15px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; }
-
-/* the pay bar reads the same everywhere: TOTAL left, yellow 44 px price right, one small line, a 52 px pill */
-/* messages sit on the screen, above the price bar, not at the end of the page */
-html .se-root .se-flash:is(.is-error, .is-success) { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 30; box-sizing: border-box; width: min(520px, calc(100% - 24px)); margin: 0; padding: 14px 16px; border: 0; border-left: 5px solid #1B7F4B; background: #F5F7FA; color: #16233D; font: 700 16px/1.4 "Archivo Narrow", sans-serif; }
-html .se-root .se-flash.is-error { border-left-color: #C62828; }
-.ve-paybar { display: flex; flex-direction: column; background: #16233D; border-top: 3px solid #E8F338; padding: 16px 24px 20px; gap: 12px; }
-.ve-paybar .se-summary { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 2px 16px; padding: 0; background: none; border: 0; }
-.se-root .ve-paybar .se-summary-row { display: inline-flex; gap: 6px; padding: 0; border: 0; font: 400 14px/1.3 var(--ved-body); letter-spacing: 0; text-transform: none; color: var(--ved-muted); }
-.se-root .ve-paybar .se-summary-row .val { font: inherit; color: inherit; -webkit-text-fill-color: currentColor; }
-.se-root .ve-paybar .se-summary-row.is-total { order: -1; grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
-.se-root .ve-paybar .se-summary-row.is-total > :first-child, .ve-rpe-root .ve-rpe-price .lab { font: 600 15px/1.3 "Barlow Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #E8F338; }
-.se-root .ve-paybar .se-summary-row.is-total .val, .ve-rpe-root .ve-rpe-price .val, .vd2 .vd2-price .p {
-  font: italic 900 44px/1 "Barlow Condensed", sans-serif; color: #E8F338; -webkit-text-fill-color: #E8F338;
-}
-html .ve-rpe-root .ve-rpe-price { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; font: inherit; letter-spacing: 0; }
-html .ve-rpe-root .ve-rpe-price small { flex: 1 0 100%; margin: 2px 0 0; font: 400 14px/1.3 var(--ved-body); letter-spacing: 0; color: var(--ved-muted); }
-html .ve-rpe-root .ve-rpe-cart { display: flex; flex-direction: column; gap: 12px; padding: 16px 24px 20px; }
-html .ve-rpe-root .ve-rpe-gate { min-height: 0; margin: 0; padding: 12px 24px 16px; color: var(--ved-muted); }
-html .ve-rpe-root .ve-rpe-gate.ok { display: none; }
-html .ve-rpe-root .ve-rpe-gate.bad { margin: 0 24px 16px; padding: 10px 12px; border-left: 3px solid var(--ved-danger, #FF7A6B); background: rgba(255, 122, 107, .12); color: var(--ved-text); }   /* an order that did not go through looks like it does in the other designers */
-.se-root .se-cart, .ve-rpe-root .ve-rpe-addbtn, .v4d:not(.v4d--sa) .v4-cta {
-  width: 100%; min-height: 52px; margin: 0; padding: 12px 24px; border-radius: 999px; display: flex; justify-content: center; align-items: center; gap: .4em; text-transform: none;
-  font: 700 18px/1.2 var(--ved-body, "Archivo Narrow", sans-serif); letter-spacing: .01em;
-}
-.se-root .se-cart .arrow { font: inherit; }
-.se-root .se-cart-wrap { padding: 0; margin: 0; background: none; border: 0; }
-.se-root .se-disclaimer { padding: 12px 24px 18px; font: 400 14px/1.4 var(--ved-body); color: var(--ved-muted); background: none; border: 0; }
-.v4d:not(.v4d--sa) .v4-cta.ghost { background: none; border: 1.5px solid #F5F7FA; color: #F5F7FA; }
+/* ---------- screens ----------
+   1024px and over: name and preview left, steps right from the top, the pay bar at their foot.
+   Under 1024px held sideways, phones included: the same two columns, the pay bar at the foot of the screen.
+   Under 1024px held upright: one column, the preview held at the top while the steps scroll, the same bar.
+   The preview stays in view on all three, so a customer always sees what they just picked.
+   .se-root clips with clip, not hidden: hidden stops the preview sticking. Older Safari keeps hidden. */
+.se-root { overflow: hidden; overflow: clip; }
 @media (min-width: 1024px) {
-  .v4d:not(.v4d--sa) .vd2-buy { background: #16233D; border-top: 3px solid #E8F338; padding: 14px 0 0; display: flex; flex-direction: column; gap: 10px; }
-  .vd2 .vd2-price { display: flex; justify-content: space-between; align-items: baseline; }
+  :is(.ved-shell, .se-root, .ve-rpe-root) { display: grid; grid-template-columns: var(--ve-cols); column-gap: 2rem; }
+  .ved-shell { grid-template-rows: auto minmax(0, 1fr); }
+  :is(.se-root, .ve-rpe-root) { grid-template-rows: auto auto minmax(0, 1fr); }
+  :is(.se-root, .ve-rpe-root) > * { grid-column: 1 / -1; }
+  :is(.ved-grid, .se-body, .se-grid, .ve-rpe-grid) { display: contents; }
+  .ved-head { grid-area: 1 / 1; }
+  .ved-stagecol { grid-area: 2 / 1; }
+  .ved-rail { grid-area: 1 / 2 / span 2; }
+  .ved-stagewrap { position: sticky; top: 1.6rem; }
+  :is(.se-root, .ve-rpe-root) > .ved-back { grid-area: 1 / 1; justify-self: start; }
+  :is(.se-hero, .ve-rpe-hero) { grid-area: 2 / 1; }
+  :is(.se-canvas-area, .ve-rpe-previewcol) { grid-area: 3 / 1; align-self: start; position: sticky; top: 1.6rem; }
+  :is(.se-controls, .ve-rpe-controls) { grid-area: 2 / 2 / span 2; display: flex; flex-direction: column; }
+  html:has(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { scroll-padding-bottom: 11rem; }   /* the bar never covers what the keyboard is on */
 }
-.vd2 .vd2-price .t { font: 600 15px/1.3 "Barlow Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #E8F338; }
-
-/* ---------- screens: three layouts, one place (2026-11-01) ----------
-   1024 px and over: stage left, steps right, pay bar under the steps.
-   Under 1024 px held sideways, phones included: the same two columns, one-row pay bar at the foot of the screen.
-   Under 1024 px held upright, and anything under 700 px: one column, the stage held at the top
-   while the steps scroll (at most 36% of the screen tall, so the steps keep the larger part), the same bar.
-   The stage stays in view on all three, so a customer always sees what they just picked.
-   .se-root clips with clip, not hidden: hidden stops the stage sticking. Older Safari keeps hidden. */
-html .se-root { overflow: hidden; overflow: clip; }
-/* the site's main is a flex column: without a set width the ticker's one long line stretches the editor past the screen */
-html .se-root, html .ve-rpe-root, html .ved { box-sizing: border-box; width: 100%; min-width: 0; }
-.ved .ved-stage { aspect-ratio: 3 / 2; }
-html .ve-rpe-root .ve-rpe-previewcol { position: sticky; top: 16px; align-self: start; }
-html .ve-rpe-root .ve-rpe-preview { position: static; }
-.ved, .se-root, .ve-rpe-root, .v4d:not(.v4d--sa) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html .se-root .se-opt, html .se-root .extra, html .se-root .lab, html .se-root .prem, .v4d:not(.v4d--sa) .v4-card .d { font-size: 12px; }
-html .se-root .se-preset, .v4d:not(.v4d--sa) .v4-vw { font-size: 13px; }
-/* the size box keeps room for three digits; its unit drops under the number when the box is narrow */
-html .ve-smt .smt-font { padding-left: 3px; padding-right: 3px; }
-html .se-root .se-size-input { flex-wrap: wrap; row-gap: 2px; }
-html .se-root .se-size-input input { flex: 1 1 76px; min-width: 76px; }
-html .se-root .se-size-input input:focus { outline: none; box-shadow: none; }   /* the ring goes round the whole box, not over its "cm" */
-html .se-root .se-size-input:focus-within { box-shadow: 0 0 0 1px #E8F338; }
-@media (max-width: 374px) {
-  html .se-root .se-size-input .unit { padding-right: 8px; }
-  html .se-root .se-dim-pair .unit { flex: 1 0 100%; padding: 0 8px 6px 14px; }
+@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
+  /* a big tablet gets the bar at the foot of the screen too, so nobody scrolls to pay */
+  :is(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; column-gap: 1.6rem; padding: 1rem var(--ve-gutter) calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  :is(.ved, .se-root, .ve-rpe-root) { padding-bottom: 9.6rem; }
 }
-
-@media (min-width: 1024px) and (max-height: 820px) {
-  /* short laptop screens: van and 4x4 stage, view chips and pay bar on one screen */
-  .v4d:not(.v4d--sa) .v4-preview { max-width: calc((100vh - 290px) * 1.5); }
-  .v4d:not(.v4d--sa) .vd2-buy { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; }
-  .vd2 .vd2-buy .vd2-price { display: block; }
-  .vd2 .vd2-price .p { font-size: 32px; }
-  .v4d:not(.v4d--sa) .vd2-buy .v4-cta { margin: 0; width: auto; }
-  .vd2 .vd2-buy .v4-msg { grid-column: 1 / -1; margin: 0; min-height: 0; }
+@media (min-width: 700px) and (max-width: 1023px) and (orientation: landscape), (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+  /* small tablets and phones on their side: two columns, the preview stays put */
+  :is(.ved-grid, .se-grid, .ve-rpe-grid) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 1.6rem; }
+  :is(.ved-stagewrap, .se-canvas-area, .ve-rpe-previewcol) { position: sticky; top: 1.2rem; align-self: start; }
 }
-@media (min-width: 1024px) and (max-height: 640px) {
-  .v4d:not(.v4d--sa) .v4-ind { display: none; }
+@media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+  /* phones on their side: equal columns, a slim head, and a slim bar so the preview fits the screen */
+  :is(.ved-grid, .se-grid, .ve-rpe-grid) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  :is(.ved-facts, .se-sub, .ve-rpe-subtitle, .ved-stagefoot, .se-legend, .ve-rpe-plate-caption, .smt-cap) { display: none; }
+  .smt-stage { max-width: calc((100 * var(--ve-vh) - 17rem) * 1.5); }
+  :is(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { padding: .6rem var(--ve-gutter) calc(.6rem + env(safe-area-inset-bottom, 0px)); }
+  :is(.ved-total, .se-summary-row.is-total .val, .ve-rpe-price .val) { font-size: 2.6rem; }
 }
-
-/* A laptop: the steps start beside the name, not under it. Under it, only the first two buttons fitted above the pay bar and
-   the box to type in was out of sight. Taller screens keep the logo and the ticker band across the top. */
-@media (min-width: 1024px) and (max-height: 1000px) {
-  .ved .ved-shell, html .se-root, html .ve-rpe-root { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .ved .ved-shell { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-  html .se-root, html .ve-rpe-root { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
-  .se-root > *, .ve-rpe-root > * { grid-column: 1 / -1; }
-  .ved .ved-grid, html .se-root .se-body, html .se-root .se-grid, html .ve-rpe-root .ve-rpe-grid { display: contents; }
-  .ved .ved-head { grid-area: 1 / 1; padding-right: 20px; }
-  .ved .ved-stagecol { grid-area: 2 / 1; }
-  .ved .ved-rail { grid-area: 1 / 2 / span 2; }
-  .se-root > .ved-back, .ve-rpe-root > .ved-back { grid-area: 1 / 1; justify-self: start; }
-  .se-root > .se-hero, .ve-rpe-root > .ve-rpe-hero { grid-area: 2 / 1; padding-right: 20px; }
-  .se-root .se-canvas-area, .ve-smt .smt-stagecol, .ve-rpe-root .ve-rpe-previewcol { grid-area: 3 / 1; }
-  .se-root .se-controls, .ve-rpe-root .ve-rpe-controls { grid-area: 2 / 2 / span 2; }
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 559px), (max-width: 699px) and (min-height: 501px) {
+  :root { --ve-rail: var(--ve-gutter); }
+  /* upright: one column. The preview is held at the top, the steps run from edge to edge under it with their words on the page's own left edge */
+  :is(.ved-grid, .se-grid, .ve-rpe-grid) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  :is(.ved-stagecol, .se-canvas-area, .ve-rpe-previewcol) { position: sticky; top: 0; z-index: 3; align-self: start; margin: 0 calc(-1 * var(--ve-gutter)); padding: .8rem var(--ve-gutter); background: var(--ve-ink); }
+  :is(.ved-stage, .se-canvas-wrap, .ve-rpe-svgwrap, .smt-stage) { max-width: calc(54 * var(--ve-vh)); margin: 0 auto; }
+  :is(.ved-rail, .se-controls, .ve-rpe-controls) { margin: 0 calc(-1 * var(--ve-gutter)); }
+  :is(.ved-foot2, .se-legend, .ve-rpe-plate-caption, .smt-cap) { display: none; }
+  :is(.ved-head, .se-hero, .ve-rpe-hero) { margin-bottom: 1.6rem; }
+  .ved-stagewrap { gap: .6rem; }
 }
-
+@media (orientation: portrait) and (max-height: 599px), (max-width: 559px) and (max-height: 599px) {
+  /* a short screen, or any phone while its keyboard takes room: the picture stays, smaller; its tabs and size line let go */
+  :is(.ved-stagecol, .ved-stagewrap) { display: contents; }
+  .ved-stage { position: sticky; top: 0; z-index: 3; width: auto; max-width: none; height: calc(30 * var(--ve-vh)); margin: 0 calc(-1 * var(--ve-gutter)); aspect-ratio: auto; clip-path: none; }
+  .ved-stagefoot { margin: .8rem 0 1.2rem; }
+  :is(.se-canvas-wrap, .ve-rpe-svgwrap, .smt-stage) { max-width: calc(44 * var(--ve-vh)); }
+  html:has(.ved-stage, .se-canvas-area, .ve-rpe-previewcol) { scroll-padding: calc(30 * var(--ve-vh) + 2.4rem) 0 9rem; }   /* the box you jump to stops between the picture and the bar */
+}
+@media (max-width: 300px) {
+  /* a page set to 200%: the picture scrolls away, and every button gets the whole width instead of being cut off */
+  :is(.ved-stagecol, .ved-stage, .se-canvas-area, .ve-rpe-previewcol) { position: static; }
+  :is(.ved-pricebar, .ve-paybar, .ve-rpe-cart) > * { grid-column: 1 / -1; }
+  :is(.ved-seo__grid, .se-size-row, .se-dim-pair) { grid-template-columns: minmax(0, 1fr); }
+}
 /* The site's call / WhatsApp bar (ve-mobile-cta) sits at the foot of phones and would cover the pay bar.
    An editor already has one clear next step, as the cart does, so the bar goes. A browser too old for
    :has() keeps it, and the pay bar stands on top of it instead. */
-body:has(.ved, .se-root, .ve-rpe-root, .v4d, .ve-smt) .ve-mcta { display: none; }
-body:has(.ved, .se-root, .ve-rpe-root, .v4d, .ve-smt) { padding-bottom: 0; }
+body:has(.ved, .se-root, .ve-rpe-root) .ve-mcta { display: none; }
+body:has(.ved, .se-root, .ve-rpe-root) { padding-bottom: 0; }
 @supports not selector(:has(a)) {
-  @media (max-width: 749px) {
-    html body .ved .ved-pricebar, html body .ve-paybar, html body .ve-rpe-root .ve-rpe-cart, html body .vd2 .vd2-buy, html body .v4d:not(.v4d--sa):not(.vd2) .v4-side::after { bottom: 5rem; }
-    html body .v4d:not(.v4d--sa) #v4-quote { bottom: calc(5rem + 10px); }
-  }
+  @media (max-width: 749px) { body :is(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { bottom: 5rem; } }
 }
 
-@media (min-width: 1024px) and (pointer: fine), (min-width: 1367px) {
-  /* a computer: the price and the button stay in view at the foot of the steps, so every choice shows what it does to them */
-  .ved .ved-pricebar, html .se-root .ve-paybar, html .ve-rpe-root .ve-rpe-cart { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 20px; padding: 10px 24px 12px; background: #16233D; border-top: 3px solid #E8F338; }
-  .ved .ved-pricerow { display: block; }
-  .se-root .ve-paybar .se-summary { display: flex; flex-direction: column-reverse; }
-  .ved .ved-pricerow .ved-eyebrow, .se-root .ve-paybar .se-savings, .se-root .ve-paybar .se-summary-row.is-total > :first-child, .ve-rpe-root .ve-rpe-price .lab { display: none; }
-  .ved .ved-total, .se-root .ve-paybar .se-summary-row.is-total .val, .ve-rpe-root .ve-rpe-price .val { font-size: 34px; }
-  .ved .ved-pricebar .ved-unit, .ved .ved-pricebar .ved-post { text-align: left; }
-  .ved .ved-pricebar .ved-add[hidden] + .ved-quote { grid-column: 2; }
-  html:has(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { scroll-padding-bottom: 110px; }   /* the bar never covers what the keyboard is on */
-}
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
-  /* one-row pay bar, fixed to the foot of the screen; a big tablet gets it too, so nobody scrolls to pay */
-  .ved .ved-pricebar, .ve-paybar, html .ve-rpe-root .ve-rpe-cart { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #16233D; border-top: 3px solid #E8F338; }
-  .ved .ved-pricerow .ved-eyebrow { display: none; }
-  .ved .ved-pricebar .ved-unit, .ved .ved-pricebar .ved-post { font-size: 13px; line-height: 1.25; text-align: left; white-space: nowrap; color: #EAF0FB; }
-  .ved .ved-next { padding: 16px; background: none; }
-  .ved .ved-pricerow { display: block; }
-  .ved .ved-total { font-size: 32px; line-height: 1; }
-  .ved .ved-pricebar .ved-btn { min-height: 48px; padding: 8px 14px; }
-  .ved .ved-pricebar .ved-add[hidden] + .ved-quote { grid-column: 2; }
-  .ved .ved-msgs:not(:empty) { padding: 0 16px 12px; }
-  .se-root .ve-paybar .se-summary { display: flex; flex-direction: column-reverse; }
-  .se-root .ve-paybar .se-savings, .se-root .ve-paybar .se-summary-row > :first-child, .ve-rpe-root .ve-rpe-price .lab, html .ve-rpe-root .ve-rpe-price small:not(.is-many) { display: none; }
-  .se-root .ve-paybar .se-summary-row.is-total .val, .ve-rpe-root .ve-rpe-price .val, .vd2 .vd2-price .p { font-size: 32px; }
-  .se-root .se-cart, .ve-rpe-root .ve-rpe-addbtn { min-height: 48px; padding: 8px 14px; }
-  /* 4x4: the one button rides at the foot of the screen, on a navy strip */
-  .v4d:not(.v4d--sa) #v4-quote { position: fixed; left: 16px; right: 16px; bottom: 10px; z-index: 20; width: auto; min-height: 48px; }
-  .v4d:not(.v4d--sa):not(.vd2) .v4-side::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 19; height: 68px; background: #16233D; border-top: 3px solid #E8F338; }
-  .v4d:not(.v4d--sa) #v4-save, .v4d:not(.v4d--sa) .v4-side .v4-msg:empty { display: none; }
-  .v4d:not(.v4d--sa) .v4-wrap { padding-bottom: 90px; }
-  .ved { padding-bottom: 96px; }
-  html .se-root, html .ve-rpe-root { padding-bottom: 96px; }
-  html .ve-smt .smt-stage { padding: 14px; }
-  .ved .ved-head, .se-root .se-hero, .ve-rpe-root .ve-rpe-hero { padding: 0; }
-  .ved-head > div:first-child::before, .se-root .se-hero::before, .ve-rpe-root .ve-rpe-hero::before, .ved-hubhead::before, .v4d:not(.v4d--sa) .v4-eyebrow::before { width: 112px; height: 31px; margin-bottom: 8px; }
-  .ved .ved-facts, .se-root .se-hero .se-sub, .ve-rpe-root .ve-rpe-hero .ve-rpe-subtitle { font-size: 15px; }
-  .se-root .se-fcards { grid-template-columns: 1fr 1fr; }
-}
-
-@media (min-width: 700px) and (max-width: 1023px) and (orientation: landscape), (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
-  /* small tablets and phones on their side: two columns, the stage stays put */
-  html .se-root .se-grid, html .ve-smt .se-grid, html .ve-rpe-root .ve-rpe-grid, .ved .ved-grid, .v4d:not(.v4d--sa) .v4-grid, .v4d.vd2:not(.v4d--sa) .v4-grid { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); }
-  .ved .ved-stagecol { position: static; padding: 12px 16px 12px 0; background: none; border: 0; }
-  .ved .ved-stagewrap { position: sticky; top: 12px; }
-  .se-root .se-canvas-area, .ve-rpe-root .ve-rpe-preview { padding: 12px 16px 12px 0; background: none; }
-  .se-root .se-canvas-area { position: sticky; top: 12px; align-self: start; }
-  html .ve-rpe-root .ve-rpe-previewcol, html .ve-smt .smt-stagecol { position: sticky; top: 12px; align-self: start; }
-  .v4d:not(.v4d--sa) .v4-side, .vd2:not(.v4d--sa) .v4-side { grid-column: 1; grid-row: 2; position: sticky; top: 12px; z-index: auto; padding: 12px 16px 12px 0; background: none; align-self: start; }
-  .v4d:not(.v4d--sa) .v4-controls { grid-column: 2; grid-row: 2; padding: 16px; }
-}
-
-@media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
-  /* phones on their side: equal columns, a slim head, and a slim bar so the stage fits the screen */
-  html .se-root .se-grid, html .ve-smt .se-grid, html .ve-rpe-root .ve-rpe-grid, .ved .ved-grid, .v4d:not(.v4d--sa) .v4-grid, .v4d.vd2:not(.v4d--sa) .v4-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .ved .ved-facts, .se-root .se-hero .se-sub, .ve-rpe-root .ve-rpe-hero .ve-rpe-subtitle, .v4d:not(.v4d--sa) .v4-intro,
-  .ved .ved-head::after, .se-root .se-hero::after, .ve-rpe-root .ve-rpe-hero::after, .v4d:not(.v4d--sa) .v4-grid::before,
-  .ved-head > div:first-child::before, .se-root .se-hero::before, .ve-rpe-root .ve-rpe-hero::before, .v4d:not(.v4d--sa) .v4-eyebrow::before,
-  .ved .ved-stagefoot, .se-root .se-legend, .ve-rpe-root .ve-rpe-plate-caption, html .ve-smt .smt-cap, .v4d:not(.v4d--sa) .v4-ind { display: none; }
-  .ved .ved-head .ved-name, .se-root .se-hero .se-headline, .ve-rpe-root .ve-rpe-hero .ve-rpe-title, .v4d:not(.v4d--sa) .v4-h1 { font-size: 28px; }
-  .v4d:not(.v4d--sa) .v4-preview, html .ve-smt .smt-stage { max-width: calc((100vh - 170px) * 1.5); }
-  .v4d.vd2:not(.v4d--sa) .v4-views { max-width: calc((100vh - 170px) * 1.5 - 16px); }
-  .ved .ved-pricebar, .ve-paybar, html .ve-rpe-root .ve-rpe-cart, .vd2 .vd2-buy { padding: 5px 16px calc(5px + env(safe-area-inset-bottom, 0px)); }
-  .ved .ved-total, .se-root .ve-paybar .se-summary-row.is-total .val, .ve-rpe-root .ve-rpe-price .val, .vd2 .vd2-price .p { font-size: 26px; }
-  .ved .ved-pricebar .ved-btn, .se-root .se-cart, .ve-rpe-root .ve-rpe-addbtn, .vd2 .vd2-buy .v4-cta { min-height: 44px; padding: 6px 14px; }
-}
-
-@media (max-width: 1023px) and (orientation: portrait), (max-width: 559px), (max-width: 699px) and (min-height: 501px) {
-  /* upright: one column, the stage held at the top of the screen */
-  html .se-root .se-grid, html .ve-smt .se-grid, html .ve-rpe-root .ve-rpe-grid, .v4d:not(.v4d--sa) .v4-grid, .v4d.vd2:not(.v4d--sa) .v4-grid { grid-template-columns: minmax(0, 1fr); }
-  .ved .ved-stagecol { padding: 8px 0; background: #16233D; }
-  .se-root .se-canvas-area, .ve-rpe-root .ve-rpe-preview { padding: 12px 0; background: #16233D; }
-  .ved .ved-foot2, .se-root .se-legend, .ve-rpe-root .ve-rpe-plate-caption, html .ve-smt .smt-cap { display: none; }
-  .ved .ved-stagefoot { margin-top: -4px; font-size: 15px; line-height: 1.2; letter-spacing: .02em; text-transform: none; }   /* how big it is: the one thing a phone screen can't show */
-  .se-root .se-canvas-area, html .ve-rpe-root .ve-rpe-previewcol, html .ve-smt .smt-stagecol, .vd2:not(.v4d--sa) .v4-side { position: sticky; top: 0; z-index: 3; align-self: start; background: #16233D; }
-  .v4d:not(.v4d--sa) .v4-side { grid-column: 1; grid-row: 2; padding: 12px 0; }
-  .v4d:not(.v4d--sa) .v4-controls { grid-column: 1; grid-row: 3; padding: 16px; }
-  /* the held part is the stage and its view chips; the rest of the 4x4 side column lets go */
-  .ved .ved-stage, .se-root .se-canvas-wrap, .ve-rpe-root .ve-rpe-svgwrap, html .ve-smt .smt-stage, .v4d:not(.v4d--sa) .v4-preview { width: 100%; max-width: 54vh; margin-left: auto; margin-right: auto; }
-}
-@media (orientation: portrait) and (max-height: 700px) {
-  .v4d:not(.v4d--sa) .v4-ind { display: none; }
-}
-@media (max-width: 559px) {
-  /* upright phones: the header above already carries the logo, so the designer starts with its name and its preview */
-  .ved-head > div:first-child::before, .ved .ved-head::after, .ved-hubhead::before { display: none; }
-}
-@media (orientation: portrait) and (max-height: 599px), (max-width: 559px) and (max-height: 599px) {
-  /* a short screen, or any phone while its keyboard takes room: the picture stays, smaller; its buttons and size line let go */
-  .ved .ved-stagecol, .ved .ved-stagewrap { display: contents; }
-  .ved .ved-stage { position: sticky; top: 0; z-index: 3; max-width: none; height: 30vh; aspect-ratio: auto; clip-path: none; }
-  .ved .ved-views { margin: 8px 0 0; }
-  .ved .ved-stagefoot { margin: 8px 0 12px; }
-  .se-root .se-canvas-area, .ve-rpe-root .ve-rpe-preview { padding: 6px 0; }
-  .se-root .se-canvas-wrap, .ve-rpe-root .ve-rpe-svgwrap, html .ve-smt .smt-stage { max-width: 44vh; }
-  html .se-root .se-overlay .se-eg-tag { padding: 4px 8px; font-size: 14px; }
-  .v4d:not(.v4d--sa):not(.vd2) .v4-side { position: static; }
-  .v4d.vd2:not(.v4d--sa) .v4-views { max-width: calc(min(54vh, 100%) - 16px); margin: -52px auto 8px; }   /* the van's Side and Front stay inside its picture */
-  html:has(.ved-stage, .se-canvas-area, .ve-rpe-previewcol, .vd2) { scroll-padding: calc(30vh + 24px) 0 90px; }   /* the box you jump to stops between the picture and the bar */
-}
-@media (max-width: 559px) and (max-height: 479px) {
-  /* the van with the keyboard up: Side and Front beside it, not on it */
-  .v4d.vd2:not(.v4d--sa) .v4-side { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 0 8px; }
-  .v4d.vd2:not(.v4d--sa) .v4-preview { max-width: 62vh; margin: 0; }
-  .v4d.vd2:not(.v4d--sa) .v4-views { flex-direction: column; margin: 0; }
-  .v4d.vd2:not(.v4d--sa) .v4-views > * { flex: none; }
-}
-
-@media (max-width: 300px) {
-  /* a page set to 200%: the picture scrolls away, and every button gets the whole width instead of being cut off */
-  .ved .ved-stage, .se-root .se-canvas-area, html .ve-rpe-root .ve-rpe-previewcol, html .ve-smt .smt-stagecol, .vd2:not(.v4d--sa) .v4-side { position: static; }
-  .ved .ved-pricebar, html .se-root .ve-paybar, html .ve-rpe-root .ve-rpe-cart, html .v4d.vd2:not(.v4d--sa) .vd2-buy { grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; }
-  .ved .ved-pricebar > *, .ve-paybar > *, .ve-rpe-cart > *, .vd2 .vd2-buy .v4-cta:last-of-type { grid-column: 1 / -1; }
-  html .ved-seo__grid, .se-root .se-size-row, .se-root .se-dim-pair, .se-root .se-fcards, html .ve-smt .smt-mat { grid-template-columns: minmax(0, 1fr); }
-  html body .se-root .se-qty-row { grid-template-columns: 48px minmax(0, 1fr) 48px; }
-}
-
-/* ---------- touch screens: 44 px to tap, 16 px to type (iPhones zoom the page on smaller fields) ---------- */
+/* ---------- touch: 44px to tap, 16px to type (iPhones zoom the page on smaller fields) ---------- */
 @media (pointer: coarse) {
-  .ved, .se-root, .ve-rpe-root, .v4d:not(.v4d--sa) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-  .ved input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=color]), .ved select, .ved textarea,
-  html .se-root input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), html .se-root select, html .se-root textarea, html .ve-smt .smt-select, html .ve-smt .smt-input,
-  html .ve-rpe-root input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=color]), html .ve-rpe-root select, html .ve-rpe-root textarea,
-  .v4d:not(.v4d--sa) input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=color]), .v4d:not(.v4d--sa) select, .v4d:not(.v4d--sa) textarea { font-size: 16px; min-height: 44px; }
-  .ved .ved-chip, html .se-root .se-preset, html .ve-smt .smt-plat, html .ve-smt .smt-font, html .ve-smt .smt-hrow .pre, .v4d:not(.v4d--sa) .v4-vw, .vd2 .vd2-plat, .vd2 .vd2-up { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  .ved textarea:not([id$="-notes"]) { min-height: 132px; }   /* a list: five lines in sight, not two */
-  .ved .ved-chip { min-width: 44px; padding-left: 15px; padding-right: 15px; }
-  html .se-root .se-sizes { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
-  html .se-root .se-size-cell .counter { grid-template-columns: 40px 1fr 40px; }
-  html .se-root .se-slider-ticks { font-size: 12px; letter-spacing: .06em; }
-  .ved .ved-sw, .v4d:not(.v4d--sa) .v4-chip { width: 40px; height: 40px; }
-  .ved .ved-swatches, .v4d:not(.v4d--sa) .v4-swrow { gap: 6px; }
-  .ved .ved-check { min-height: 44px; align-items: center; }
-  .ved .ved-check input { width: 24px; height: 24px; margin: 0; }
-  .ved-back, .v4d:not(.v4d--sa) .v4-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 0; }
-  html .ve-rpe-root .ve-rpe-swatch, html .se-root .se-swatch-btn { min-width: 40px; min-height: 40px; }
-  html .se-root .se-colour-grid { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }   /* they touched each other */
-  html body .ve-rpe-root .rp-chip, html body .ve-smt .smt-same { min-height: 44px; }
-  html .se-root .se-qty-row { grid-template-columns: 48px 1fr 48px; }
-  html .se-root .se-qty-row input, html .se-root .se-qty-btn { min-height: 48px; }
-  .vd2 .vd2-tg { position: relative; }
-  .vd2 .vd2-tg::after { content: ""; position: absolute; left: 0; right: 0; top: -9px; bottom: -9px; }
+  :is(.ved, .se-root, .ve-rpe-root) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .ved textarea:not([id$="-notes"]) { min-height: 13.2rem; }   /* a list: five lines in sight, not two */
+  :is(.ved-swatches, .se-colour-grid, .ve-rpe-swatches) { grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); gap: .8rem; }
+  :is(.ved-check, .smt-same) { align-items: center; min-height: 4.4rem; }
+  :is(.ved-check, .smt-same) input { width: 2.4rem; height: 2.4rem; margin: 0; }
+  :is(.ved-tab, .ved-same, .ved-file button, .ve-rpe-filename button) { min-height: 4.4rem; }
+  :is(.ved-range, .se-slider, .smt-range, .rp-range) { height: 4.4rem; }
 }
 @media (hover: none) {
   /* a finger leaves the hover look behind, so keep it for mice */
-  .ved .ved-btn:hover { transform: none; box-shadow: none; }
-  html .se-root .se-swatch-btn:hover { transform: none; box-shadow: none; }
+  :is(.ved-btn, .se-cart, .ve-rpe-addbtn):hover { transform: none; box-shadow: none; }
 }
-
-/* ---------- small pictures on the choices that words alone don't explain (2026-12-24) ----------
-   Inside or outside the glass, materials, gloss, reflective, acrylic, canvas edges, trim or not: drawn here once for every designer
-   that asks. A picture is found by the step (data-set) and the first words of the choice, so if you reword a choice change it here too;
-   a choice with no picture just shows its words. Backgrounds, so screen readers read only the words. */
-@supports selector(:has(a)) {
-  .ved :is(.ved-cards, .ved-chips):has(> :is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child)) { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
-  .ved .ved-chip:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child) { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; padding: 10px 12px; border-radius: 0; text-align: left; font: italic 800 19px/1.05 var(--ved-display); text-transform: uppercase; letter-spacing: .02em; }
-  .ved .ved-chip:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child) small { margin: 0; font-style: normal; text-transform: none; }
-  .ved :is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child)::before, .se-root :is(#se-bases, #se-laminations) .se-fcard::before { display: block; align-self: stretch; height: 40px; margin: -10px -12px 6px; background: #3B5179 center / auto 100% no-repeat; }
-  .se-root :is(#se-bases, #se-laminations) .se-fcard { min-height: 0; padding: 10px 12px; }
-  .se-root #se-laminations { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 480px) { .ved .ved-cards:has(> :is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child):nth-child(4)) { grid-template-columns: 1fr 1fr; } }
-  .ved [data-set="glass"][data-v^="Outside"]::before, .ved [data-set="fit"][data-v^="Outside"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23D5E1EF' d='M-150 0H50v40h-200z'/%3E%3Cpath fill='%23F6E3B8' d='M50 0h200v40H50z'/%3E%3Cpath fill='%2316233D' d='M10 40V29a8 8 0 0 1 16 0v11zM13.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0zM81 0v7h-3l-4 7h16l-4-7h-3V0z'/%3E%3Cpath d='M25 13H39' stroke='%2316233D' stroke-width='1.7' stroke-dasharray='3 2.5'/%3E%3Cpath d='M50 0v40' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M50 0v40' stroke='%236FA8D3' stroke-width='3'/%3E%3Cpath fill='%232563EB' d='M40 5h7v23h-7z'/%3E%3C/svg%3E"); }
-  .ved [data-set="glass"][data-v^="Inside"]::before, .ved [data-set="fit"][data-v^="Inside"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23D5E1EF' d='M-150 0H50v40h-200z'/%3E%3Cpath fill='%23F6E3B8' d='M50 0h200v40H50z'/%3E%3Cpath fill='%2316233D' d='M10 40V29a8 8 0 0 1 16 0v11zM13.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0zM81 0v7h-3l-4 7h16l-4-7h-3V0z'/%3E%3Cpath d='M25 13H46' stroke='%2316233D' stroke-width='1.7' stroke-dasharray='3 2.5'/%3E%3Cpath d='M50 0v40' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M50 0v40' stroke='%236FA8D3' stroke-width='3'/%3E%3Cpath fill='%232563EB' d='M53 5h7v23h-7z'/%3E%3C/svg%3E"); }
-  .ved [data-set="fit"][data-v^="Double"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23D5E1EF' d='M-150 0H50v40h-200z'/%3E%3Cpath fill='%23F6E3B8' d='M50 0h200v40H50z'/%3E%3Cpath fill='%2316233D' d='M10 40V29a8 8 0 0 1 16 0v11zM13.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0zM74 40V29a8 8 0 0 1 16 0v11zM77.5 13a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0z'/%3E%3Cpath d='M25 13H46M63 13H75' stroke='%2316233D' stroke-width='1.7' stroke-dasharray='3 2.5'/%3E%3Cpath d='M50 0v40' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M50 0v40' stroke='%236FA8D3' stroke-width='3'/%3E%3Cpath fill='%232563EB' d='M53 5h4v23h-4z'/%3E%3Cpath fill='%23F58220' d='M57 5h4v23h-4z'/%3E%3C/svg%3E"); }
-  .ved [data-set="fit"][data-v^="In a frame"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%238593A8' d='M58 8l14 29h4L62 6z'/%3E%3Cpath fill='%23F4F6F9' d='M33 2h30v36H33z'/%3E%3Cpath fill='%23A3AFC0' d='M33 38l3-3h24l3 3zM63 2l-3 3v30l3 3z'/%3E%3Cpath fill='%232563EB' d='M36 5h24v30H36z'/%3E%3Cpath d='M41 13h14M41 19h14M43 25h10' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="mat"][data-v*="inyl"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23fff' d='M22 5h56v20L67 35H22z'/%3E%3Cpath fill='%23A9B7CC' d='M78 25L67 35v-7q0-3 3-3z'/%3E%3Cpath d='M29 14h26M29 20h34M29 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="mat"][data-v*="olyester"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Crect x='22' y='5' width='56' height='30' rx='3' fill='%23fff'/%3E%3Cpath d='M29 14h26M29 20h34M29 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="mat"][data-v*="ilver"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3ClinearGradient id='a' x2='1' y2='.4'%3E%3Cstop stop-color='%23F7F9FC'/%3E%3Cstop offset='.35' stop-color='%23A3AFC0'/%3E%3Cstop offset='.6' stop-color='%23EEF2F7'/%3E%3Cstop offset='1' stop-color='%238593A8'/%3E%3C/linearGradient%3E%3Crect x='22' y='5' width='56' height='30' rx='3' fill='url(%23a)'/%3E%3Cpath d='M29 14h26M29 20h34M29 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="mat"][data-v^="Tamper"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23fff' d='M20 5h30l-5 9 7 7-6 14H20zM54 6l8-1 3 8-9 3zM52 20l9-2 2 8-6 2zM54 31l8-1 4 5-14 1zM69 4l9 2-3 8-7-4zM67 18l10-1 3 8-9 1zM70 30l7-2 4 7-9 1z'/%3E%3Cpath d='M26 14h15M26 20h16M26 26h15' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="mat"][data-v^="Magnetic"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath d='M13 11h14a9 9 0 0 1 0 18H13' fill='none' stroke='%23E5484D' stroke-width='8'/%3E%3Cpath d='M9 11h7M9 29h7' stroke='%23fff' stroke-width='8'/%3E%3Crect x='44' y='5' width='42' height='30' rx='3' fill='%23fff'/%3E%3Cpath d='M49 14h26M49 20h34M49 26h20' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="mat"][data-v^="Correx"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath d='M-150 7h400M-150 22h400M-150 37h400' stroke='%237F90AD' stroke-width='1.5'/%3E%3Cpath d='M-150 20h400' stroke='%237F90AD' stroke-width='40' stroke-dasharray='1.5 13.5'/%3E%3Cpath fill='%23fff' d='M22 3h56v27H22z'/%3E%3Cpath fill='%238F9DB3' d='M22 30h56v7H22z'/%3E%3Cpath d='M23.5 33.5h54' stroke='%23fff' stroke-width='5' stroke-dasharray='3 1.5'/%3E%3Cpath d='M34 13h32M38 21h24' stroke='%2316233D' stroke-width='3'/%3E%3Cpath d='M15 4l12 4M85 4L73 8M15 29l12-4M85 29l-12-4' stroke='%23E8F338' stroke-width='3'/%3E%3Cpath d='M27 8h.1M73 8h.1M27 25h.1M73 25h.1' stroke='%2316233D' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
-  .ved [data-set="mat"][data-v^="Aluminium"]:not(:only-child)::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%237C899C' d='M74 4l7 5v27l-7-5z'/%3E%3Cpath fill='%23B9C4D3' d='M20 31h54l7 5H27z'/%3E%3Cpath fill='%2316233D' d='M76 5.5l2 1.5v27l-2-1.5zM22 32.5h54l2 1.5H24z'/%3E%3Cpath fill='%23fff' d='M20 4h54v27H20z'/%3E%3Cpath d='M34 14h26M34 21h26' stroke='%2316233D' stroke-width='3'/%3E%3Cpath d='M25 9h.1M69 9h.1M25 26h.1M69 26h.1' stroke='%237C899C' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
-  .ved [data-set="face"][data-v^="Standard"]::before, .ved [data-set="refl"][data-v^="Standard"]::before, .ved [data-set="film"][data-v^="Standard"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%230B1524' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%23FFF3B0' opacity='.2' d='M12 20L64 1v38z'/%3E%3Ccircle cx='11' cy='20' r='6' fill='%23FFF3B0'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%23fff'/%3E%3Crect x='60' y='6' width='28' height='28' rx='2' fill='%235B6780'/%3E%3Cpath d='M66 14h16M66 20h16M66 26h9' stroke='%23333F57' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="face"][data-v^="Reflective"]::before, .ved [data-set="refl"][data-v^="Reflective"]::before, .ved [data-set="film"][data-v^="Reflective"]::before, .se-root #se-bases [data-key="reflective"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%230B1524' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%23FFF3B0' opacity='.45' d='M12 20L64 1v38z'/%3E%3Ccircle cx='11' cy='20' r='6' fill='%23FFF3B0'/%3E%3Ccircle cx='11' cy='20' r='3' fill='%23fff'/%3E%3Cpath d='M56 4l-5-3M92 4l5-3M56 36l-5 3M92 36l5 3M94 20h6' stroke='%23E8F338' stroke-width='2.2'/%3E%3Crect x='60' y='6' width='28' height='28' rx='2' fill='%23fff' stroke='%23E8F338' stroke-width='2'/%3E%3Cpath d='M66 14h16M66 20h16M66 26h9' stroke='%2316233D' stroke-width='3'/%3E%3C/svg%3E"); }
-  .ved [data-set="film"][data-v^="Frosted"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23BFD8EA' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%2316233D' d='M36 40v-9a14 14 0 0 1 28 0v9zM43.5 11a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0z'/%3E%3Cpath fill='%23fff' opacity='.84' d='M-150 9h400v19h-400z'/%3E%3C/svg%3E"); }
-  .ved [data-set="film"][data-v^="Coloured"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23BFD8EA' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%2316233D' d='M36 40v-9a14 14 0 0 1 28 0v9zM43.5 11a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0z'/%3E%3Cpath fill='%232563EB' d='M-150 9h400v19h-400z'/%3E%3C/svg%3E"); }
-  .ved [data-set="lam"][data-v^="No"]::before, .se-root #se-laminations [data-key="none"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E"); }
-  .ved [data-set="lam"][data-v="Yes"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M19 2h58v32H19z' fill='%23fff' fill-opacity='.16' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath fill='%23fff' opacity='.6' d='M50 2h9L39 34h-9z'/%3E%3C/svg%3E"); }
-  .ved [data-set="lam"][data-v^="Gloss"]::before, .se-root #se-laminations [data-key="glossy"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath fill='%23fff' opacity='.85' d='M44 7h13L41 33H28zM62 7h5L51 33h-5z'/%3E%3C/svg%3E"); }
-  .ved [data-set="lam"][data-v^="Matt"]::before, .ved [data-set="mat"][data-v^="Matt"]:not(:only-child)::before, .se-root #se-laminations [data-key="matte"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%232563EB' d='M24 7h52v26H24z'/%3E%3Cpath d='M32 16h22M32 24h32' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath fill='%23DCE3EC' opacity='.38' d='M24 7h52v26H24z'/%3E%3C/svg%3E"); }
-  .se-root #se-bases [data-key="standard"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Crect x='25' y='3' width='50' height='34' rx='7' fill='%23fff'/%3E%3Cpath fill='%2316233D' d='M50 8.7L53.1 17L61.9 17.3L55 22.8L57.3 31.3L50 26.4L42.7 31.3L45 22.8L38.1 17.3L46.9 17z'/%3E%3C/svg%3E"); }
-  .se-root #se-bases [data-key="holographic"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23FF6FC2'/%3E%3Cstop offset='.2' stop-color='%23FFD65C'/%3E%3Cstop offset='.4' stop-color='%236FEDA8'/%3E%3Cstop offset='.6' stop-color='%235FBEFF'/%3E%3Cstop offset='.8' stop-color='%23B184FF'/%3E%3Cstop offset='1' stop-color='%23FF6FC2'/%3E%3C/linearGradient%3E%3Crect x='25' y='3' width='50' height='34' rx='7' fill='url(%23a)'/%3E%3Cpath fill='%23fff' opacity='.5' d='M41 3h8L27 32v-9z'/%3E%3Cpath fill='%2316233D' d='M50 8.7L53.1 17L61.9 17.3L55 22.8L57.3 31.3L50 26.4L42.7 31.3L45 22.8L38.1 17.3L46.9 17z'/%3E%3C/svg%3E"); }
-  .se-root #se-bases [data-key="chrome"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3ClinearGradient id='a' x2='.2' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.44' stop-color='%23B9C5D5'/%3E%3Cstop offset='.5' stop-color='%2333415A'/%3E%3Cstop offset='.64' stop-color='%238C9BB1'/%3E%3Cstop offset='1' stop-color='%23F5F8FC'/%3E%3C/linearGradient%3E%3Crect x='25' y='3' width='50' height='34' rx='7' fill='url(%23a)'/%3E%3Cpath fill='%2316233D' d='M50 8.7L53.1 17L61.9 17.3L55 22.8L57.3 31.3L50 26.4L42.7 31.3L45 22.8L38.1 17.3L46.9 17z'/%3E%3C/svg%3E"); }
-  .ved [data-set="acr"][data-v="Clear"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23CFE6F5' fill-opacity='.2' stroke='%23fff'/%3E%3Cpath fill='%23fff' opacity='.35' d='M40 4h9L31 36h-9z'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%2316233D' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
-  .ved [data-set="acr"][data-v="Frosted"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23fff' fill-opacity='.78' stroke='%23fff'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%2316233D' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
-  .ved [data-set="acr"][data-v="White"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23fff' stroke='%23fff'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%2316233D' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
-  .ved [data-set="acr"][data-v="Black"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23A65F47' d='M-150 0h400v40h-400z'/%3E%3Cpath d='M-150 10h400M-150 20h400M-150 30h400' stroke='%23E3C2B4'/%3E%3Cpath d='M-138 5h400M-138 25h400M-150 15h400M-150 35h400' stroke='%23E3C2B4' stroke-width='10' stroke-dasharray='1 24'/%3E%3Cpath d='M16 4h68v32H16z' fill='%23111418' stroke='%23fff'/%3E%3Cpath fill='%23fff' opacity='.22' d='M40 4h9L31 36h-9z'/%3E%3Cpath d='M34 16h32M40 24h20' stroke='%23fff' stroke-width='4'/%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%235B6780' stroke-width='6.5'/%3E%3Cpath d='M22 10h.1M78 10h.1M22 30h.1M78 30h.1' stroke='%23EEF2F7' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
-  .ved [data-set="edge"][data-v="Mirrored"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Ccircle cx='59' cy='16' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%237DB4D8' d='M68 8l16-6v29l-16 6z'/%3E%3Cpath fill='%23155C39' d='M68 24l16-4v11l-16 6z'/%3E%3Ccircle cx='76.5' cy='13' r='4.5' fill='%23E0A000'/%3E%3C/svg%3E"); }
-  .ved [data-set="edge"][data-v="Image wrap"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Cpath fill='%23FFC21A' d='M68 9.5a7 7 0 0 0 0 14z'/%3E%3Cpath fill='%237DB4D8' d='M68 8l16-6v29l-16 6z'/%3E%3Cpath fill='%23155C39' d='M68 24q8-8 16-6v13l-16 6z'/%3E%3Cpath fill='%23E0A000' d='M68 9.5q6-2 6 5t-6 9z'/%3E%3C/svg%3E"); }
-  .ved [data-set="edge"][data-v="White"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Ccircle cx='59' cy='16' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%23fff' d='M68 8l16-6v29l-16 6z'/%3E%3C/svg%3E"); }
-  .ved [data-set="edge"][data-v="Black"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23C2CBD8' d='M-150 0h400v40h-400z'/%3E%3Cpath fill='%239FD0F0' d='M16 8h52v29H16z'/%3E%3Cpath fill='%231E7A4C' d='M16 30q12-12 26-2 12-7 26-4v13H16z'/%3E%3Ccircle cx='59' cy='16' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%23111418' d='M68 8l16-6v29l-16 6z'/%3E%3C/svg%3E"); }
-  .ved [data-set="sit"][data-v^="Show"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cpath fill='%23fff' d='M33 3h34v34H33z'/%3E%3Cg transform='translate(33 11.5) scale(0.567)'%3E%3Cpath fill='%239FD0F0' d='M0 0h60v30H0z'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%231E7A4C' d='M0 30V20q16-14 30-2 12-8 30 0v12z'/%3E%3C/g%3E%3C/svg%3E"); }
-  .ved [data-set="sit"][data-v^="Fill"]::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150 0 400 40'%3E%3Cg opacity='.3'%3E%3Cg transform='translate(16 3) scale(1.133)'%3E%3Cpath fill='%239FD0F0' d='M0 0h60v30H0z'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%231E7A4C' d='M0 30V20q16-14 30-2 12-8 30 0v12z'/%3E%3C/g%3E%3C/g%3E%3CclipPath id='a'%3E%3Cpath d='M33 3h34v34H33z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cg transform='translate(16 3) scale(1.133)'%3E%3Cpath fill='%239FD0F0' d='M0 0h60v30H0z'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23FFC21A'/%3E%3Cpath fill='%231E7A4C' d='M0 30V20q16-14 30-2 12-8 30 0v12z'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M33 3h34v34H33z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ved, .se-root, .ve-rpe-root) :is(button, a, label) { transition: none; }
+  :is(.ved-btn, .se-cart, .ve-rpe-addbtn):hover { transform: none; }
 }
-
-/* ---------- the shared option controls (2026-11-01) ---------- */
-.ved .ved-range { display: block; width: 100%; height: 44px; margin: 0 0 8px; padding: 0; background: none; border: 0; accent-color: #E8F338; cursor: pointer; }
-.ved .ved-sample { display: inline-block; margin-top: 8px; color: #E8F338; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
-.ved .ved-family { margin-bottom: 4px; }
-.se-root .se-post, .ve-rpe-root .se-post { margin: 0; padding: 12px 24px; font-size: 14px; line-height: 1.4; color: #EAF0FB; }
-.se-ask a { color: inherit; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1023px), (pointer: coarse) and (max-width: 1366px) {
-  .se-root .se-post, .ve-rpe-root .se-post { padding: 10px 16px; }
-  .se-root .ve-paybar .se-summary-row:first-child { padding: 0; border: 0; min-height: 0; }
-  .se-root .ve-paybar .se-summary-row:first-child .val { font-size: 13px; line-height: 1.25; font-weight: 400; font-style: normal; color: #EAF0FB; }
-  .se-root .ve-paybar .se-summary-row:first-child .val[data-n]::before { content: attr(data-n) " \D7  "; }
-  .se-root .ve-paybar .se-summary-row:first-child:has(.val[data-n="1"]) { display: none; }
-  .se-root .ve-paybar .se-summary-row:first-child .val::after { content: " each"; }
-}
-@media (min-width: 700px) and (max-height: 1000px) {
-  /* a laptop: the same, so the whole picture is on the first screen */
-  .se-root .se-hero::before, .ve-rpe-root .ve-rpe-hero::before, .ved-head > div:first-child::before, .v4d:not(.v4d--sa) .v4-eyebrow::before,
-  .se-root .se-hero::after, .ve-rpe-root .ve-rpe-hero::after, .ved .ved-head::after, .v4d:not(.v4d--sa) .v4-grid::before { display: none; }
-  .se-root .se-hero, .ve-rpe-root .ve-rpe-hero, .ved .ved-head { margin-bottom: 18px; }
-}
-@media (max-width: 699px) {
-  /* a phone: the site header has the logo already, so the design starts higher up the screen */
-  .se-root .se-hero::before, .ve-rpe-root .ve-rpe-hero::before, .ved-head > div:first-child::before, .se-root .se-hero::after, .ve-rpe-root .ve-rpe-hero::after, .ved .ved-head::after { display: none; }
-  .se-root .ved-back, .ve-rpe-root .ved-back { margin-bottom: 2px; }
-  .se-root .se-hero, .ve-rpe-root .ve-rpe-hero, .ved .ved-head { margin-bottom: 14px; }
-  .ve-added { bottom: 0; width: 100%; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
-}
-.se-root .se-tip { margin: 0 0 10px; }
-.se-tier > * { pointer-events: none; }   /* its words are written again when the quantity box is left: a tap has to land on the row itself, or it is lost */
-/* what a choice adds to the order, under its name; quantity rows can be pressed; words inside a note that do something */
-.se-root .se-fcard .pct { position: static; font: 600 14px/1.3 "Archivo Narrow", sans-serif; letter-spacing: 0; }
-.se-root .se-fcard .pct:empty { display: none; }
-.se-root button.se-tier, .ve-rpe-root button.se-tier { width: 100%; min-height: 44px; align-items: center; text-align: left; font-size: 14px; cursor: pointer; }
-.se-root button.se-tier:hover, .ve-rpe-root button.se-tier:hover { border-color: #F5F7FA; }
-/* the pay bar in the same order as the shared designers: the total, the price each, the total with delivery (VEFiles.post fills that in) */
-.se-root .ve-paybar .se-summary[data-post] .se-summary-row.is-total { order: 1; }
-html .ve-rpe-root .ve-rpe-price[data-post] { display: grid; justify-content: start; }
-.se-root .ve-paybar .se-summary[data-post]:not([data-post=""])::before, .ve-rpe-root .ve-rpe-price[data-post]:not([data-post=""])::after { content: attr(data-post); order: -1; font: 400 13px/1.25 var(--ved-body); white-space: nowrap; color: #EAF0FB; -webkit-text-fill-color: currentColor; }
-.ve-rpe-root .ve-rpe-price[data-post]:not([data-post=""])::after { order: 1; }
-.ve-rpe-root .se-tier.is-active { color: #E8F338; background: transparent; }
-.se-root .se-size-chips.se-shape { margin-bottom: 14px; }
-.se-root p a, .ve-rpe-root p a { color: inherit; text-underline-offset: 3px; }
-.se-root .se-swap { padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.se-root .ve-hello, .ve-rpe-root .ve-hello, .vd2 .ve-hello { margin: 0 0 14px; padding: 12px 14px; border-left: 3px solid #E8F338; background: rgba(232, 243, 56, .10); color: #F5F7FA; font: 400 15px/1.45 "Archivo Narrow", sans-serif; }
-.se-root .se-tip[hidden] { display: none; }
-/* the sticker editor opens on an example, not an empty grey box */
-.se-root .se-overlay .se-eg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.se-root .se-overlay .se-eg-tag { position: absolute; left: 0; bottom: 0; padding: 12px 16px; background: #16233D; color: #F5F7FA; font: 600 16px/1.25 "Archivo Narrow", sans-serif; letter-spacing: 0; }
-.se-root .se-overlay .se-eg-tag b { color: #E8F338; }
-.se-root .se-overlay.is-hidden { visibility: hidden; }

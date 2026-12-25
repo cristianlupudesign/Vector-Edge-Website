@@ -1,0 +1,54 @@
+{%- comment -%}
+  The FAQ page. The questions and answers are the ones typed in Shopify (Online Store > Pages > FAQ); this only folds them up, like the ones on
+  the home page, so all of them can be seen at once. A question typed another way than <h3 itemprop="name">..</h3> + <div ..><p>..</p></div> is
+  simply shown open. Under each group stands one next step, and at the end four answers about ordering online, in the words of the delivery and returns pages.
+{%- endcomment -%}
+<style>
+  .ve-fq h2 { margin: 3.6rem 0 .4rem; }
+  .ve-fq .ve-fq__next { display: inline-block; margin-top: 1rem; padding: 1rem 0; font-weight: 700; }
+</style>
+{%- liquid
+  assign parts = content | split: '<h3 itemprop="name">'
+  assign group = parts[0] | split: '<h2>' | last | split: '</h2>' | first
+-%}
+{%- capture online -%}
+  <h2>Ordering online</h2>
+  <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><details class="ve-fold"><summary><h3 itemprop="name">Can I design it and order online?</h3></summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Yes. Type your words or add your file, see it to scale and see the price before you pay. We make it in our Ruislip workshop and post it anywhere in the UK.</p></div></details></div>
+  <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><details class="ve-fold"><summary><h3 itemprop="name">What does delivery cost?</h3></summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">£5.99 to anywhere in the UK, and free when your order comes to £50 or more.</p></div></details></div>
+  <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><details class="ve-fold"><summary><h3 itemprop="name">How long will my order take?</h3></summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Most orders are made in 2–5 working days once you have approved your proof, then sent tracked. <a href="/pages/shipping-delivery">More about delivery</a></p></div></details></div>
+  <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><details class="ve-fold"><summary><h3 itemprop="name">What if something is wrong with it?</h3></summary><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">If it arrives faulty, damaged or not as described, send us photos within 14 days. We repair, replace or refund it at no cost to you. <a href="/pages/returns-refunds">More about returns</a></p></div></details></div>
+  <a class="ve-fq__next" href="/pages/design-online">Pick what you need and design it</a>
+{%- endcapture -%}
+<div class="ve-fq">
+{{ parts[0] }}
+{%- for part in parts offset: 1 -%}
+  {%- liquid
+    assign question = part | split: '</h3>' | first
+    assign rest = part | remove_first: question | remove_first: '</h3>'
+    assign answer = rest | split: '</p></div>' | first | append: '</p></div>'
+    assign after = rest | remove_first: answer
+  -%}
+  {%- capture next -%}
+    {%- if group contains 'ehicle' -%}<a class="ve-fq__next" href="/pages/van-designer">See your name on your van, with a price</a>
+    {%- elsif group contains 'ignage' -%}<a class="ve-fq__next" href="/pages/design-online">Design signs, stickers and workwear online</a>
+    {%- elsif group contains 'quote' -%}<a class="ve-fq__next" href="/pages/get-a-quote">Get a free mockup and a price</a>
+    {%- elsif group contains 'service' -%}<a class="ve-fq__next" href="/pages/our-work">See our work</a>{%- endif -%}
+  {%- endcapture -%}
+  {%- if rest contains '</p></div>' -%}
+    <details class="ve-fold"><summary><h3 itemprop="name">{{ question }}</h3></summary>{{ answer }}</details>
+  {%- else -%}
+    <h3 itemprop="name">{{ question }}</h3>
+    {%- assign after = rest -%}
+  {%- endif -%}
+  {%- if forloop.last -%}
+    {%- assign end = '</div>' | append: next | append: online -%}
+    {{ after | replace_first: '</div>', end }}
+  {%- elsif after contains '<h2>' -%}
+    {%- assign end = next | append: '<h2>' -%}
+    {{ after | replace_first: '<h2>', end }}
+    {%- assign group = after | split: '<h2>' | last | split: '</h2>' | first -%}
+  {%- else -%}
+    {{ after }}
+  {%- endif -%}
+{%- endfor -%}
+</div>

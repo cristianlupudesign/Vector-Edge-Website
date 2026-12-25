@@ -1,0 +1,86 @@
+{%- comment -%} Vector Edge homepage strip: stickers and labels ordered online, posted UK-wide. Each tile links to its designer page. {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-stk { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-stk__head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.6rem var(--ve-gap); margin-bottom:3.2rem; }
+  .ve-stk__copy { max-width:var(--ve-measure); }
+  .ve-stk__all { margin:0; gap:.8rem; }
+  .ve-stk__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ve-gap); }
+  .ve-stk-card__media { aspect-ratio:3/2; overflow:hidden; background:var(--ve-ink); }
+  .ve-stk-card__media img { width:100%; height:100%; object-fit:contain; display:block; }
+  .ve-stk-card__media img.is-photo { object-fit:cover; }
+  .ve-stk-card__top { display:grid; gap:.4rem; margin:0 0 .8rem; }
+  .ve-stk-card__price { font-weight:700; font-size:1.6rem; line-height:1.3; color:var(--ve-accent); }
+  .ve-stk-card__text { flex:1; margin:0 0 1.6rem; }
+  @media (max-width:989px){ .ve-stk__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:749px){
+    .ve-stk-card__title { font-size:1.8rem; }
+    .ve-stk-card__top { flex:1; align-content:start; }
+    .ve-stk-card__text { display:none; }
+  }
+</style>
+<div class="ve-stk color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-stk__inner">
+    <div class="ve-stk__head">
+      <div class="ve-stk__copy">
+        {%- if section.settings.eyebrow != blank -%}<span class="ve-stk__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="ve-stk__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.intro != blank -%}<p class="ve-stk__intro">{{ section.settings.intro }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.all_label != blank -%}<a class="button button--secondary ve-stk__all" href="{{ section.settings.all_url }}">{{ section.settings.all_label }} <span aria-hidden="true">&rarr;</span></a>{%- endif -%}
+    </div>
+    <div class="ve-stk__grid">
+      {%- for block in section.blocks -%}
+        <a class="ve-stk-card" href="{{ block.settings.url }}" {{ block.shopify_attributes }}>
+          <div class="ve-stk-card__media">
+            {%- if block.settings.image != blank -%}
+              {%- comment -%} 3:2, cut above the caption strip the house photos carry {%- endcomment -%}
+              {%- liquid
+                assign im = block.settings.image
+                assign ch = im.height | times: 0.853 | round
+                assign cw = ch | times: 1.5 | round | at_most: im.width
+                assign cl = im.width | minus: cw | divided_by: 2 | floor
+              -%}
+              <img src="{{ im | image_url: width: 800, height: 533, crop: 'region', crop_left: cl, crop_top: 0, crop_width: cw, crop_height: ch }}" alt="{{ im.alt | default: block.settings.title | escape }}" width="800" height="533" loading="lazy">
+            {%- elsif block.settings.asset != blank -%}
+              <img{% if block.settings.asset contains 've-hub-' %} class="is-photo"{% endif %} src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="800" height="533" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="ve-stk-card__body">
+            <div class="ve-stk-card__top">
+              <h3 class="ve-stk-card__title">{{ block.settings.title }}</h3>
+              {%- if block.settings.price != blank -%}<span class="ve-stk-card__price">{{ block.settings.price }}</span>{%- endif -%}
+            </div>
+            {%- if block.settings.text != blank -%}<p class="ve-stk-card__text">{{ block.settings.text }}</p>{%- endif -%}
+            <span class="ve-stk-card__link">{{ block.settings.link_label }}<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.note != blank -%}<p class="ve-stk__note">{{ section.settings.note }}</p>{%- endif -%}
+  </div>
+</div>
+{% schema %}
+{ "name":"VE Sticker shop", "tag":"section", "class":"ve-section ve-section--stickers",
+  "settings":[
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Order online · posted UK-wide"},
+    {"type":"text","id":"title","label":"Title","default":"Stickers and labels, designed online"},
+    {"type":"textarea","id":"intro","label":"Intro","default":"Set it up, see it to scale and see the price before you pay. Made in our Ruislip workshop and posted anywhere in the UK."},
+    {"type":"text","id":"all_label","label":"All designers link label","default":"See all designers"},
+    {"type":"text","id":"all_url","label":"All designers link","default":"/pages/design-online"},
+    {"type":"text","id":"note","label":"Note under the tiles"},
+    {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":100,"step":4,"unit":"px","default":64},
+    {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":100,"step":4,"unit":"px","default":64}
+  ],
+  "blocks":[{"type":"tile","name":"Tile","settings":[
+    {"type":"text","id":"title","label":"Title","default":"Printed stickers"},
+    {"type":"text","id":"price","label":"Price line","default":"From £5"},
+    {"type":"textarea","id":"text","label":"Text"},
+    {"type":"url","id":"url","label":"Link"},
+    {"type":"text","id":"link_label","label":"Link label","default":"Design yours"},
+    {"type":"image_picker","id":"image","label":"Image"},
+    {"type":"text","id":"asset","label":"Theme asset image (used when no image is picked)","info":"File name in the theme's assets, e.g. ve-listing-custom-printed-stickers.png"}
+  ]}],
+  "max_blocks":9,
+  "presets":[{"name":"VE Sticker shop"}] }
+{% endschema %}

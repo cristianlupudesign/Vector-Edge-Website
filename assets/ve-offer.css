@@ -1,0 +1,109 @@
+/* ============================================================
+   OFFER PAGES: vans, shop windows, office glass
+   Used by sections/van-that-sells.liquid and sections/ve-offer-page.liquid.
+   Everything not set here comes from ve-brand.css (frame, headlines, steps,
+   questions, form). Columns: halves and quarters, or thirds, 20px apart.
+   ============================================================ */
+.ve-o { padding-top: 6.4rem; padding-bottom: 6.4rem; }
+.ve-o + .ve-o.is-same { padding-top: 0; }
+.ve-o .ve-headline { margin-bottom: 2.4rem; }
+.ve-o__text { max-width: var(--ve-measure); font-size: 1.8rem; line-height: 1.6; }
+.ve-o__text > * { margin: 0 0 1.4rem; }
+.ve-o__text > :last-child { margin-bottom: 0; }
+
+/* the first screen: words on one half, the photo on the other */
+.ve-o-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ve-gap); align-items: center; }
+.ve-o-hero--solo { grid-template-columns: minmax(0, 86rem); }
+.ve-o-hero__copy { padding-right: 2.4rem; }
+.ve-o-hero h1 { margin: 0 0 1.8rem; font-size: clamp(3.6rem, 5vw, 6.4rem); }
+.ve-o-hero__sub { margin: 0 0 2.4rem; font-size: 1.9rem; line-height: 1.5; }
+.ve-o-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; font-size: 1.6rem; font-weight: 600; line-height: 1.5; }
+.ve-o-hero__cta .button { margin: 0; }
+.ve-o-hero__more { margin: 1.6rem 0 0; font-size: 1.6rem; font-weight: 600; line-height: 1.5; }
+.ve-o-hero a:not(.button) { color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
+.ve-o-hero figure { margin: 0; }
+.ve-o-hero figure img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+.ve-o-hero figure.is-wide img { aspect-ratio: 16/10; }   /* the example photos are wider than the van photos */
+.ve-o-hero figcaption { margin-top: .8rem; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
+.ve-o-ticks { display: flex; flex-wrap: wrap; gap: .8rem 2.4rem; margin: 2.8rem 0 0; padding: 0; list-style: none; }
+.ve-o-ticks li { display: flex; align-items: center; gap: .7rem; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.ve-o-ticks svg { flex: none; width: 1.9rem; height: 1.9rem; color: var(--ve-accent); }
+
+/* what is in it: the list on two columns, the price beside it on the third */
+.ve-o-sheet { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--ve-gap); align-items: start; }
+.ve-o-sheet .ve-title { display: block; font-size: 1.9rem; }
+.ve-o-sheet .ve-text { display: block; margin-top: .3rem; }
+.ve-o-sheet b { flex: none; font: 700 2rem/1.2 var(--font-heading-family); color: var(--ve-accent); white-space: nowrap; }
+.ve-o-sheet s { opacity: .78; }
+.ve-o-stamp { padding: var(--ve-pad); clip-path: var(--ve-cut-shape); }
+.ve-o-stamp__big { font: 700 clamp(2.8rem, 3vw, 4rem)/1.1 var(--font-heading-family); text-transform: uppercase; text-wrap: balance; }
+.ve-o-stamp__small { margin: 1rem 0 0; font-size: 1.6rem; font-weight: 600; line-height: 1.4; }
+
+/* price cards */
+.ve-o-cards { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ve-gap); }
+.ve-o-card { position: relative; display: flex; flex-direction: column; padding: var(--ve-pad); border: 1px solid var(--ve-line); background: var(--ve-fill); }
+.ve-o-card.is-pop { border-color: var(--ve-accent); box-shadow: inset 0 0 0 1px var(--ve-accent); }
+.ve-o-card__badge { position: absolute; top: -1.4rem; left: calc(var(--ve-pad) - 1.2rem); padding: .5rem 1.2rem; border-radius: var(--ve-radius-pill); background: var(--ve-yellow); color: var(--ve-ink); font-size: 1.3rem; font-weight: 700; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
+.ve-o-card__pic { display: block; width: calc(100% + 2 * var(--ve-pad)); max-width: none; height: auto; margin: calc(-1 * var(--ve-pad)) calc(-1 * var(--ve-pad)) 1.8rem; aspect-ratio: 4/3; object-fit: cover; }
+.ve-o-card__pic--wide { aspect-ratio: 2/1; object-position: 50% 0; }   /* the example photos carry a caption strip along the bottom */
+.ve-o-card.is-pop .ve-o-card__pic--wide { object-position: 50% 45%; }
+.ve-o-card .ve-text { flex: 1; margin: .6rem 0 1.4rem; }
+.ve-o-card__price { font: 700 3.8rem/1 var(--font-heading-family); }
+.ve-o-card__note { margin: .8rem 0 0; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
+.ve-o-card__note a { display: inline-block; padding: .8rem 0; color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
+
+/* side by side: names, words, prices and notes each stand on one line across all the cards */
+@media (min-width: 750px) {
+  @supports (grid-template-rows: subgrid) {
+    .ve-o-cards { row-gap: 0; }
+    .ve-o-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
+  }
+}
+
+.ve-o-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ve-gap); margin: 0; padding: 0; list-style: none; }
+.ve-o-steps .ve-step__x { margin-top: 1rem; font-size: 1.6rem; }
+
+.ve-o-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem var(--ve-gap); }
+.ve-o-photos figure { margin: 0; }
+.ve-o-photos__imgs { display: grid; }
+.ve-o-photos__imgs.is-pair { grid-template-columns: 1fr 1fr; gap: .4rem; }
+.ve-o-photos img { display: block; width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.ve-o-photos figcaption { padding-top: 1rem; font-size: 1.5rem; font-weight: 500; line-height: 1.4; }
+.ve-o-photos figcaption b { display: block; font-size: 1.7rem; font-weight: 700; }
+
+.ve-o-narrow { max-width: 98rem; }
+
+/* the form: the promise on the first column, the fields on the other two */
+.ve-o-form { scroll-margin-top: 4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--ve-gap); align-items: start; }
+.ve-o-form__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--ve-gap); }
+.ve-o-form__fields > :is(.is-full, .ve-o-msg) { grid-column: 1 / -1; }
+.ve-o-form__fields .button { justify-self: start; margin: 0; }
+.ve-o-form__foot { margin: 1.6rem 0 0; font-size: 1.6rem; line-height: 1.6; }
+.ve-o-form__foot a { color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
+.ve-o-msg { margin: 0; padding: 1.6rem; border: 2px solid var(--ve-success); background: var(--ve-fill); font-size: 1.7rem; font-weight: 600; line-height: 1.5; }
+.ve-o-msg--bad { border-color: var(--ve-danger); }
+.ve-o-msg ul { margin: .6rem 0 0; padding-left: 2rem; }
+
+@media (max-width: 989px) {
+  .ve-o-cards, .ve-o-steps, .ve-o-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ve-o-sheet, .ve-o-form { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+}
+@media (min-width: 750px) and (max-width: 989px) {
+  .ve-o-card:nth-child(n + 3) { margin-top: 2.8rem; }
+}
+@media (max-width: 749px) {
+  .ve-o { padding-top: 4.8rem; padding-bottom: 4.8rem; }
+  .ve-o-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .ve-o:has(> .ve-o-hero figure) { padding-top: 2rem; }
+  .ve-o-hero__copy { padding-right: 0; }
+  .ve-o-hero figure { order: -1; }   /* on a phone the picture comes first */
+  .ve-o-hero figure img { aspect-ratio: 16/10; }
+  .ve-o-hero__cta .button { width: 100%; }
+  .ve-o-cards, .ve-o-steps, .ve-o-photos, .ve-o-form__fields { grid-template-columns: minmax(0, 1fr); }
+  .ve-o-cards { row-gap: 2rem; }
+  .ve-o-card__badge + .ve-title { margin-top: .8rem; }
+  .ve-o-form__fields .button { width: 100%; }
+  /* a price card with a small picture: the picture stands beside the words */
+  .ve-o-card--side { display: grid; grid-template-columns: minmax(0, 1fr) clamp(9rem, 38%, 13rem); column-gap: 1.6rem; align-content: center; }
+  .ve-o-card--side .ve-o-card__pic { grid-area: 1 / 2 / span 4; align-self: center; width: 100%; margin: 0; }
+}

@@ -90,16 +90,27 @@
       if (T.bg) return '<defs><pattern id="vedg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="' + g + '"/></pattern></defs><rect width="600" height="400" fill="' + T.bg + '"/><rect width="600" height="400" fill="url(#vedg)"/>';
       return D.ground(light);
     },
+    /* an eased fade: the steps between two colours start and end slowly, so no edge shows where it stops */
+    fade: function (a, b, from, to) {
+      var rgb = function (h) { var n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }, A = rgb(a), B = rgb(b), s = '';
+      for (var i = 0; i <= 8; i++) {
+        var e = .5 - .5 * Math.cos(Math.PI * i / 8), c = A.map(function (v, k) { return ('0' + Math.round(v + (B[k] - v) * e).toString(16)).slice(-2); }).join('');
+        s += '<stop offset="' + +(from + (to - from) * i / 8).toFixed(3) + '" stop-color="#' + c + '"/>';
+      }
+      return s;
+    },
+    grounds: [],
     /* The Vector Edge stage: navy gradient, the logo chevron as a texture that clears behind the
        work, yellow in the far corner. Keep in step with ve-stage-ground.svg and -light.svg. */
     ground: function (light) {
+      if (D.grounds[light ? 1 : 0]) return D.grounds[light ? 1 : 0];   /* the same picture for every redraw: made once */
       var id = light ? 'l' : 'd', a = light ? '#FFFFFF' : '#2E4A7A', b = light ? '#EAEEF4' : '#16233D', c = light ? '#CFD9E7' : '#3A5A90', y = light ? '#2563EB' : '#E8F338';
       var ch = '<path d="M-3 17l10 15l44-30M-63 17l10 15l44-30M57 17l10 15l44-30" fill="none" stroke-width="2.4" stroke="';
       var tile = function (n, col) { return '<pattern id="' + n + id + '" width="60" height="44" patternUnits="userSpaceOnUse" patternTransform="translate(0 6)">' + ch + col + '"/></pattern>'; };
-      return '<defs><linearGradient id="vedb' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset=".75" stop-color="' + b + '"/></linearGradient>' +
+      return D.grounds[light ? 1 : 0] = '<defs><linearGradient id="vedb' + id + '" x1="0" y1="0" x2="1" y2="1">' + D.fade(a, b, 0, .9) + '</linearGradient>' +
         tile('vedc', c) + tile('vedk', y) +
-        '<radialGradient id="vedf' + id + '" cx=".46" cy=".46" r=".78"><stop offset=".3" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="vedm' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedf' + id + ')"/></mask>' +
-        '<linearGradient id="vedy' + id + '" x1="1" y1="1" x2=".8" y2=".62"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="vedn' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedy' + id + ')"/></mask></defs>' +
+        '<radialGradient id="vedf' + id + '" cx=".46" cy=".46" r=".78">' + D.fade('#000000', '#ffffff', .24, 1) + '</radialGradient><mask id="vedm' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedf' + id + ')"/></mask>' +
+        '<linearGradient id="vedy' + id + '" x1="1" y1="1" x2=".8" y2=".62">' + D.fade('#ffffff', '#000000', 0, 1) + '</linearGradient><mask id="vedn' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedy' + id + ')"/></mask></defs>' +
         '<rect width="600" height="400" fill="url(#vedb' + id + ')"/><rect width="600" height="400" fill="url(#vedc' + id + ')" mask="url(#vedm' + id + ')"/><rect width="600" height="400" fill="url(#vedk' + id + ')" mask="url(#vedn' + id + ')"/>';
     },
     /* A lit room seen through glass. Frost only reads as frost when there is something

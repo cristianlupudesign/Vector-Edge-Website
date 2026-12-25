@@ -1,0 +1,59 @@
+{%- comment -%}
+  VE designers in a category. Shows the online designers that belong to the category being viewed,
+  above the products. One block per category. A block with no category is used everywhere else,
+  including "All products".
+{%- endcomment -%}
+{%- liquid
+  assign own = false
+  for block in section.blocks
+    if block.settings.collection != blank and block.settings.collection.handle == collection.handle
+      assign pick = block
+      assign own = true
+    elsif block.settings.collection == blank and own == false
+      assign pick = block
+    endif
+  endfor
+-%}
+{%- if pick.settings.keys != blank -%}
+  {{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
+  {%- assign keys = pick.settings.keys | replace: ' ', '' | split: ',' -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px" {{ pick.shopify_attributes }}>
+      <div class="ve-dts__head">
+        <h2 class="ve-headline">{{ pick.settings.title }}</h2>
+        {%- if pick.settings.line != blank -%}<p class="ve-intro">{{ pick.settings.line }}</p>{%- endif -%}
+      </div>
+      <ul class="ve-dts" role="list">
+        {%- for k in keys -%}
+          <li>{%- render 've-designer-tile', key: k -%}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "VE Designers by category",
+  "tag": "section",
+  "class": "section ve-section--designers",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Category", "info": "Leave empty for every category without its own block, and for All products." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Design it online" },
+        { "type": "text", "id": "line", "label": "Line under the title" },
+        { "type": "text", "id": "keys", "label": "Designers, in order", "info": "Names from snippets/ve-designer-tile.liquid with commas between, e.g. id-labels, sticker, cut-vinyl" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [{ "name": "VE Designers by category" }]
+}
+{% endschema %}

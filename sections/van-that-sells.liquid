@@ -1,206 +1,10 @@
 {%- comment -%}
-  Vector Edge — "The Van That Sells" flagship offer page.
-  Self-contained direct-response section: hero, value maths, job-sheet value stack,
-  price bands, guarantee, how-it-works, proof, add-ons, FAQ and a free-mockup contact form.
-  One conversion goal: the free mockup request. UK English throughout.
+  Vector Edge: "The Van That Sells", the offer page for vans.
+  First screen, which one do you need, what one job is worth, what is in the package, prices by size, guarantee,
+  how it works, photos, extras, questions and the mockup form. One goal: the free mockup request.
+  The look comes from assets/ve-offer.css and assets/ve-brand.css. The words are settings.
 {%- endcomment -%}
-
-
-<style>
-  #shopify-section-{{ section.id }} .vts{
-    --ve-charcoal:#16233D;
-    --ve-paper:#FFFFFF; --ve-paper-alt:#F5F7FA; --ve-line:rgba(22,35,61,.18);
-    font-family:var(--font-body-family);
-    color:var(--ve-ink); font-size:1.7rem; line-height:1.5; -webkit-font-smoothing:antialiased;
-  }
-  #shopify-section-{{ section.id }} .vts *{ box-sizing:border-box; }
-  #shopify-section-{{ section.id }} .vts h1,
-  #shopify-section-{{ section.id }} .vts h2,
-  #shopify-section-{{ section.id }} .vts h3,
-  #shopify-section-{{ section.id }} .vts .vts-num{
-    font-family:var(--font-heading-family); font-weight:900; font-style:italic;
-    letter-spacing:-.01em; line-height:1; margin:0; text-transform:uppercase;
-    color:var(--ve-charcoal); -webkit-text-fill-color:var(--ve-charcoal);
-  }
-  #shopify-section-{{ section.id }} .vts-band--dark h1,
-  #shopify-section-{{ section.id }} .vts-band--dark h2,
-  #shopify-section-{{ section.id }} .vts-band--dark h3{ color:#fff; -webkit-text-fill-color:#fff; }
-  #shopify-section-{{ section.id }} .vts p{ margin:0 0 1.2rem; }
-  #shopify-section-{{ section.id }} .vts a{ color:var(--ve-blue); }
-  #shopify-section-{{ section.id }} .vts__wrap{ width:100%; max-width:var(--page-width, 120rem); margin:0 auto; padding:0 2rem; }
-
-  /* Bands */
-  #shopify-section-{{ section.id }} .vts-band{ padding:6.4rem 0; background:var(--ve-paper); }
-  #shopify-section-{{ section.id }} .vts-band--alt{ background:var(--ve-paper-alt); }
-  #shopify-section-{{ section.id }} .vts-band--dark{ background:var(--ve-navy); color:#fff; }
-  #shopify-section-{{ section.id }} .vts-band--dark p:not(.vts-form__ok):not(.vts-form__err){ color:rgba(255,255,255,.86); }
-  #shopify-section-{{ section.id }} .vts-band--dark a{ color:var(--ve-yellow); }
-  #shopify-section-{{ section.id }} .vts-eyebrow{ display:inline-block; font-weight:700; text-transform:uppercase;
-    letter-spacing:.08em; font-size:1.5rem; color:var(--ve-blue); margin:0 0 1.4rem; }
-  #shopify-section-{{ section.id }} .vts-band--dark .vts-eyebrow{ color:var(--ve-yellow); }
-  #shopify-section-{{ section.id }} .vts .vts-h2{ font-size:clamp(3.2rem,5.5vw,5.4rem); margin:0 0 2.4rem; }
-
-  /* Buttons */
-  #shopify-section-{{ section.id }} .vts-btn{ display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
-    font-family:var(--font-body-family); font-weight:700; font-size:1.8rem; line-height:1.2; border-radius:var(--ve-radius-pill);
-    padding:1.35rem 2.6rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .15s ease, filter .15s ease; }
-  #shopify-section-{{ section.id }} .vts-btn--yellow{ background:var(--ve-yellow); color:var(--ve-charcoal); }
-  #shopify-section-{{ section.id }} .vts-btn--yellow:hover{ filter:brightness(1.04); transform:translateY(-2px); }
-  #shopify-section-{{ section.id }} .vts-btn--ghost{ background:transparent; color:var(--ve-charcoal); border-color:var(--ve-charcoal); }
-  #shopify-section-{{ section.id }} .vts-band--dark .vts-btn--ghost{ color:#fff; border-color:rgba(255,255,255,.5); }
-  #shopify-section-{{ section.id }} .vts a.vts-btn{ color:var(--ve-charcoal); }
-  #shopify-section-{{ section.id }} .vts-band--dark a.vts-btn--ghost{ color:#fff; }
-
-  /* Focus states */
-  #shopify-section-{{ section.id }} .vts a:focus-visible,
-  #shopify-section-{{ section.id }} .vts button:focus-visible,
-  #shopify-section-{{ section.id }} .vts summary:focus-visible,
-  #shopify-section-{{ section.id }} .vts input:focus-visible,
-  #shopify-section-{{ section.id }} .vts textarea:focus-visible{
-    outline:3px solid var(--ve-blue); outline-offset:2px; }
-  #shopify-section-{{ section.id }} .vts-band--dark input:focus-visible,
-  #shopify-section-{{ section.id }} .vts-band--dark textarea:focus-visible{ outline-color:var(--ve-yellow); }
-
-  /* Hero */
-  #shopify-section-{{ section.id }} .vts-hero{ padding:5.6rem 0; }
-  #shopify-section-{{ section.id }} .vts-hero__inner{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:4.8rem; align-items:center; }
-  #shopify-section-{{ section.id }} .vts-hero__inner--solo{ grid-template-columns:minmax(0,860px); }
-  #shopify-section-{{ section.id }} .vts-hero__photo{ position:relative; margin:0; }
-  #shopify-section-{{ section.id }} .vts-hero__photo img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; clip-path:polygon(0 0, calc(100% - 4rem) 0, 100% 4rem, 100% 100%, 0 100%); }
-  #shopify-section-{{ section.id }} .vts-hero__photo figcaption{ margin-top:.8rem; font-size:1.5rem; font-weight:600; }
-  #shopify-section-{{ section.id }} .vts .vts-hero h1{ font-size:clamp(5.2rem,7vw,9rem); margin:0 0 1.8rem; }
-  #shopify-section-{{ section.id }} .vts-hero__sub{ font-size:2rem; line-height:1.45; max-width:640px; margin:0 0 2.6rem; }
-  #shopify-section-{{ section.id }} .vts-hero__sub strong{ font-weight:700; }
-  #shopify-section-{{ section.id }} .vts-hero__ctarow{ display:flex; align-items:center; flex-wrap:wrap; gap:1.4rem 2rem; margin-bottom:2.8rem; }
-  #shopify-section-{{ section.id }} .vts-hero__secondary{ font-size:1.6rem; font-weight:600; }
-  #shopify-section-{{ section.id }} .vts-trust{ display:flex; flex-wrap:wrap; gap:1rem 2.4rem; list-style:none; padding:0; margin:0; }
-  #shopify-section-{{ section.id }} .vts-trust li{ display:flex; align-items:center; gap:.7rem; font-weight:600; text-transform:uppercase;
-    letter-spacing:.04em; font-size:1.4rem; }
-  #shopify-section-{{ section.id }} .vts-trust svg{ width:1.9rem; height:1.9rem; flex:none; color:var(--ve-charcoal); }
-
-  /* Maths */
-  #shopify-section-{{ section.id }} .vts-maths__body{ font-size:1.95rem; line-height:1.55; max-width:820px; }
-
-  /* Stack — job sheet */
-  #shopify-section-{{ section.id }} .vts-sheet{ border:2px solid var(--ve-charcoal); background:#fff; }
-  #shopify-section-{{ section.id }} .vts-sheet__row{ display:grid; grid-template-columns:1fr auto; gap:1.2rem 2rem; align-items:baseline;
-    padding:1.8rem 2rem; border-bottom:1px dashed var(--ve-line); }
-  #shopify-section-{{ section.id }} .vts-sheet__title{ display:block; font-size:1.9rem; font-weight:700; line-height:1.2; }
-  #shopify-section-{{ section.id }} .vts-sheet__line{ display:block; font-size:1.55rem; color:rgba(22,35,61,.72); margin-top:.3rem; }
-  #shopify-section-{{ section.id }} .vts-sheet__worth{ font-family:var(--font-heading-family); font-weight:700; font-size:2.4rem; letter-spacing:.02em;
-    color:var(--ve-charcoal); white-space:nowrap; text-align:right; }
-  #shopify-section-{{ section.id }} .vts-sheet__worth--inc{ color:var(--ve-blue); }
-  #shopify-section-{{ section.id }} .vts-sheet__subtotal{ display:flex; justify-content:space-between; align-items:baseline; gap:2rem;
-    padding:1.8rem 2rem; background:var(--ve-paper-alt); font-size:1.7rem; font-weight:600; }
-  #shopify-section-{{ section.id }} .vts-sheet__subtotal s{ text-decoration-thickness:2px; opacity:.75; }
-  #shopify-section-{{ section.id }} .vts-stamp{ margin:0; background:var(--ve-yellow); border:2px solid var(--ve-charcoal); border-top:0;
-    padding:2.4rem 2rem; text-align:center; }
-  #shopify-section-{{ section.id }} .vts-stamp__big{ font-family:var(--font-heading-family); font-weight:700; font-size:clamp(2.8rem,5vw,4.4rem);
-    letter-spacing:.02em; color:var(--ve-charcoal); }
-  #shopify-section-{{ section.id }} .vts-stamp__small{ font-size:1.4rem; font-weight:600; margin:.6rem 0 0; color:var(--ve-charcoal); }
-
-  /* Bands / pricing */
-  #shopify-section-{{ section.id }} .vts-bands{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem; }
-  #shopify-section-{{ section.id }} .vts-price{ display:flex; flex-direction:column; padding:2.6rem 2rem 2.4rem; background:#fff;
-    border:1px solid var(--ve-line); position:relative; }
-  #shopify-section-{{ section.id }} .vts-price--pop{ border:2px solid var(--ve-charcoal); }
-  #shopify-section-{{ section.id }} .vts-price__badge{ position:absolute; top:-1.3rem; left:2rem; background:var(--ve-yellow);
-    color:var(--ve-charcoal); font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:1.2rem; padding:.5rem 1.1rem; }
-  #shopify-section-{{ section.id }} .vts-price__name{ font-family:var(--font-heading-family); font-weight:700; line-height:1.1; font-size:2.6rem; margin:.4rem 0 .8rem; }
-  #shopify-section-{{ section.id }} .vts-price__ex{ font-size:1.45rem; color:rgba(22,35,61,.72); line-height:1.5; min-height:4.4rem; margin-bottom:1.4rem; }
-  #shopify-section-{{ section.id }} .vts-price__fig{ font-family:var(--font-heading-family); font-weight:700; font-size:5rem; line-height:.9; color:var(--ve-charcoal); }
-  #shopify-section-{{ section.id }} .vts-price__note{ font-size:1.35rem; font-weight:600; color:var(--ve-blue); margin-top:.6rem; }
-  #shopify-section-{{ section.id }} #vts-ways{ padding-bottom:0; scroll-margin-top:8rem; }
-  #shopify-section-{{ section.id }} .vts-ways{ grid-template-columns:repeat(3,1fr); }
-  /* the top four fifths: the shop's example photos carry a caption strip along the bottom */
-  #shopify-section-{{ section.id }} .vts-way{ display:block; width:calc(100% + 4rem); max-width:none; height:auto; margin:-2.6rem -2rem 1.6rem; aspect-ratio:2/1; object-fit:cover; object-position:50% 0; }
-  #shopify-section-{{ section.id }} .vts-price--pop .vts-way{ object-position:50% 45%; }
-  #shopify-section-{{ section.id }} .vts-ways .vts-price__name{ text-transform:uppercase; }
-  #shopify-section-{{ section.id }} .vts-ways .vts-price__ex{ flex:1; }
-  #shopify-section-{{ section.id }} .vts-ways .vts-price__fig{ font-size:3.8rem; }
-  #shopify-section-{{ section.id }} .vts-ways a{ display:inline-block; padding:1.2rem 0 .8rem; font-size:1.6rem; }
-  #shopify-section-{{ section.id }} .vts .vts-hero__ways{ margin:-1.2rem 0 2.6rem; }
-  @media (max-width:900px){ #shopify-section-{{ section.id }} .vts-ways{ grid-template-columns:1fr; } #shopify-section-{{ section.id }} .vts-ways .vts-price__ex{ min-height:0; } }
-  #shopify-section-{{ section.id }} .vts .vts-bands__foot{ margin:2.4rem 0 0; font-size:1.5rem; color:rgba(22,35,61,.75); max-width:820px; }
-
-  /* How it works */
-  #shopify-section-{{ section.id }} .vts-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; counter-reset:vts; list-style:none; padding:0; margin:0; }
-  #shopify-section-{{ section.id }} .vts-steps li{ position:relative; padding-top:5.4rem; font-size:1.65rem; line-height:1.5; }
-  #shopify-section-{{ section.id }} .vts-steps li::before{ counter-increment:vts; content:counter(vts,decimal-leading-zero);
-    position:absolute; top:0; left:0; font-family:var(--font-heading-family); font-weight:700; font-size:4.2rem; color:var(--ve-yellow);
-    -webkit-text-stroke:1px var(--ve-charcoal); }
-
-  /* Proof */
-  #shopify-section-{{ section.id }} .vts-proof{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.4rem; }
-  #shopify-section-{{ section.id }} .vts-proof__card{ margin:0; background:#fff; clip-path:polygon(0 0, calc(100% - var(--ve-cut)) 0, 100% var(--ve-cut), 100% 100%, 0 100%); }
-  #shopify-section-{{ section.id }} .vts-proof__imgs{ display:grid; }
-  #shopify-section-{{ section.id }} .vts-proof__imgs--pair{ grid-template-columns:1fr 1fr; }
-  #shopify-section-{{ section.id }} .vts-proof__imgs img{ display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:4/3; }
-  #shopify-section-{{ section.id }} .vts-proof__empty{ aspect-ratio:8/3; display:flex; align-items:center; justify-content:center; text-align:center;
-    padding:2rem; background:var(--ve-paper-alt); color:rgba(22,35,61,.6); font-size:1.5rem; }
-  #shopify-section-{{ section.id }} .vts-proof__cap{ padding:1.6rem 1.8rem; }
-  #shopify-section-{{ section.id }} .vts-proof__result{ display:block; font-weight:700; font-size:1.7rem; }
-  #shopify-section-{{ section.id }} .vts-proof__by{ display:block; font-size:1.45rem; color:rgba(22,35,61,.7); }
-
-  /* Add-ons */
-  #shopify-section-{{ section.id }} .vts-addons{ list-style:none; padding:0; margin:0; max-width:900px; }
-  #shopify-section-{{ section.id }} .vts-addons li{ display:flex; justify-content:space-between; gap:2rem; align-items:baseline;
-    padding:1.6rem 0; border-bottom:1px solid var(--ve-line); font-size:1.75rem; }
-  #shopify-section-{{ section.id }} .vts-addons li span:last-child{ font-weight:700; white-space:nowrap; }
-
-  /* FAQ */
-  #shopify-section-{{ section.id }} .vts-faq{ max-width:900px; }
-  #shopify-section-{{ section.id }} .vts-faq details{ border-bottom:1px solid var(--ve-line); }
-  #shopify-section-{{ section.id }} .vts-faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between;
-    align-items:center; gap:1.5rem; padding:2rem 0; font-family:var(--font-heading-family); font-weight:700; font-size:2.1rem; letter-spacing:.02em; }
-  #shopify-section-{{ section.id }} .vts-faq summary::-webkit-details-marker{ display:none; }
-  #shopify-section-{{ section.id }} .vts-faq__ico{ flex:none; width:2.2rem; height:2.2rem; position:relative; }
-  #shopify-section-{{ section.id }} .vts-faq__ico::before,
-  #shopify-section-{{ section.id }} .vts-faq__ico::after{ content:''; position:absolute; background:var(--ve-charcoal); transition:transform .25s ease; }
-  #shopify-section-{{ section.id }} .vts-faq__ico::before{ top:50%; left:0; width:100%; height:3px; transform:translateY(-50%); }
-  #shopify-section-{{ section.id }} .vts-faq__ico::after{ left:50%; top:0; height:100%; width:3px; transform:translateX(-50%); }
-  #shopify-section-{{ section.id }} .vts-faq details[open] .vts-faq__ico::after{ transform:translateX(-50%) scaleY(0); }
-  #shopify-section-{{ section.id }} .vts-faq__a{ padding:0 0 2rem; font-size:1.6rem; line-height:1.6; color:rgba(22,35,61,.82); max-width:70ch; }
-
-  /* Final CTA + form */
-  #shopify-section-{{ section.id }} .vts-anchor{ display:block; position:relative; top:-14rem; height:0; }
-  #shopify-section-{{ section.id }} .vts-form__grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:3.2rem; align-items:start; }
-  #shopify-section-{{ section.id }} .vts-form__sub{ font-size:1.9rem; max-width:460px; }
-  #shopify-section-{{ section.id }} .vts-field{ margin-bottom:1.4rem; }
-  #shopify-section-{{ section.id }} .vts-field label{ display:block; font-weight:600; font-size:1.45rem; text-transform:uppercase;
-    letter-spacing:.05em; margin-bottom:.5rem; }
-  #shopify-section-{{ section.id }} .vts-field input,
-  #shopify-section-{{ section.id }} .vts-field textarea{ width:100%; padding:1.3rem 1.4rem; font-size:1.7rem; font-family:inherit;
-    background:#fff; color:var(--ve-charcoal); border:1px solid rgba(255,255,255,.3); }
-  #shopify-section-{{ section.id }} .vts-field textarea{ min-height:11rem; resize:vertical; }
-  #shopify-section-{{ section.id }} .vts-form__foot{ margin-top:1.6rem; font-size:1.55rem; }
-  #shopify-section-{{ section.id }} .vts-form__ok{ background:var(--ve-yellow); color:var(--ve-charcoal); padding:2rem; font-weight:700;
-    font-size:1.8rem; margin-bottom:2rem; }
-  #shopify-section-{{ section.id }} .vts-form__err{ background:#fff; color:#b00020; padding:1.4rem 1.8rem; margin-bottom:1.6rem; font-weight:600; }
-  #shopify-section-{{ section.id }} .vts-form button[type=submit]{ width:100%; margin-top:.6rem; }
-
-  @media (max-width:900px){
-    #shopify-section-{{ section.id }} .vts-bands{ grid-template-columns:1fr 1fr; }
-    #shopify-section-{{ section.id }} .vts-steps{ grid-template-columns:1fr 1fr; }
-    #shopify-section-{{ section.id }} .vts-proof{ grid-template-columns:1fr; }
-    #shopify-section-{{ section.id }} .vts-form__grid{ grid-template-columns:1fr; }
-    #shopify-section-{{ section.id }} .vts-hero{ padding:0 0 4.8rem; }
-    #shopify-section-{{ section.id }} .vts-hero:has(.vts-hero__inner--solo){ padding-top:4.8rem; }
-    #shopify-section-{{ section.id }} .vts-hero__inner{ grid-template-columns:minmax(0,1fr); gap:2.4rem; }
-    #shopify-section-{{ section.id }} .vts-hero__photo{ order:-1; margin:0 -2rem; }
-    #shopify-section-{{ section.id }} .vts-hero__photo figcaption{ margin:.6rem 2rem 0; }
-  }
-  @media (max-width:600px){
-    #shopify-section-{{ section.id }} .vts-band:not(.vts-hero){ padding:4.8rem 0; }
-    #shopify-section-{{ section.id }} .vts-bands{ grid-template-columns:1fr; }
-    #shopify-section-{{ section.id }} .vts-steps{ grid-template-columns:1fr; }
-    #shopify-section-{{ section.id }} .vts-hero__ctarow .vts-btn{ flex:1 1 100%; }
-  }
-  @media (prefers-reduced-motion:reduce){
-    #shopify-section-{{ section.id }} .vts *{ transition:none !important; }
-    #shopify-section-{{ section.id }} .vts-btn:hover{ transform:none; }
-  }
-</style>
+{{ 've-offer.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
   assign phone_display = section.settings.phone_display
@@ -210,33 +14,31 @@
 
 <div class="vts">
 
-  {%- comment -%} 1. HERO {%- endcomment -%}
-  <section class="vts-band vts-hero">
-    <div class="vts__wrap vts-hero__inner{% if section.settings.hero_image == blank %} vts-hero__inner--solo{% endif %}">
-      <div class="vts-hero__copy">
-      {%- if section.settings.hero_eyebrow != blank -%}<span class="vts-eyebrow">{{ section.settings.hero_eyebrow }}</span>{%- endif -%}
-      <h1>{{ section.settings.hero_h1 }}</h1>
-      <p class="vts-hero__sub">{{ section.settings.hero_sub }}</p>
-      <div class="vts-hero__ctarow">
-        <a class="vts-btn vts-btn--yellow" href="#{{ form_anchor }}" data-ve-event="hero_cta">{{ section.settings.hero_cta }}</a>
-        {%- if section.settings.hero_secondary != blank -%}<span class="vts-hero__secondary">{{ section.settings.hero_secondary }}</span>{%- endif -%}
-      </div>
-      {%- if section.settings.ways_h2 != blank -%}<p class="vts-hero__secondary vts-hero__ways">Only want lettering? <a href="#vts-ways">{{ section.settings.way1_price | capitalize }} fitted, or design your own {{ section.settings.way2_price }}</a></p>{%- endif -%}
-      {%- if section.settings.trust_1 != blank or section.settings.trust_2 != blank or section.settings.trust_3 != blank -%}
-      <ul class="vts-trust">
-        {%- for t in (1..3) -%}
-          {%- assign key = 'trust_' | append: t -%}
-          {%- assign val = section.settings[key] -%}
-          {%- if val != blank -%}
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5 11-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ val }}</li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
-      {%- endif -%}
+  {%- comment -%} 1. FIRST SCREEN {%- endcomment -%}
+  <section class="ve-frame ve-o color-scheme-3 gradient">
+    <div class="ve-frame__inner ve-o-hero{% if section.settings.hero_image == blank %} ve-o-hero--solo{% endif %}">
+      <div class="ve-o-hero__copy">
+        {%- if section.settings.hero_eyebrow != blank -%}<span class="ve-eyebrow">{{ section.settings.hero_eyebrow }}</span>{%- endif -%}
+        <h1>{{ section.settings.hero_h1 }}</h1>
+        <p class="ve-o-hero__sub">{{ section.settings.hero_sub }}</p>
+        <div class="ve-o-hero__cta">
+          <a class="button button--primary" href="#{{ form_anchor }}" data-ve-event="hero_cta">{{ section.settings.hero_cta }}</a>
+          {%- if section.settings.hero_secondary != blank -%}<span>{{ section.settings.hero_secondary }}</span>{%- endif -%}
+        </div>
+        {%- if section.settings.ways_h2 != blank -%}<p class="ve-o-hero__more">Only want lettering? <a href="#vts-ways">{{ section.settings.way1_price | capitalize }} fitted, or design your own {{ section.settings.way2_price }}</a></p>{%- endif -%}
+        {%- if section.settings.trust_1 != blank or section.settings.trust_2 != blank or section.settings.trust_3 != blank -%}
+        <ul class="ve-o-ticks">
+          {%- for i in (1..3) -%}
+            {%- assign key = 'trust_' | append: i -%}
+            {%- assign val = section.settings[key] -%}
+            {%- if val != blank -%}<li>{% render 've-check' %}<span>{{ val }}</span></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- endif -%}
       </div>
       {%- if section.settings.hero_image != blank -%}
-      <figure class="vts-hero__photo">
-        {{ section.settings.hero_image | image_url: width: 1800 | image_tag: widths: '480, 750, 900, 1200, 1500, 1800', sizes: '(min-width: 1200px) 600px, (min-width: 901px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
+      <figure>
+        {{ section.settings.hero_image | image_url: width: 1800 | image_tag: widths: '480, 750, 900, 1200, 1500, 1800', sizes: '(min-width: 1600px) 790px, (min-width: 750px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
         {%- if section.settings.hero_image_caption != blank -%}<figcaption>{{ section.settings.hero_image_caption }}</figcaption>{%- endif -%}
       </figure>
       {%- endif -%}
@@ -246,96 +48,114 @@
   {%- comment -%} 1b. WHICH ONE: a customer with 150 to 300 pounds lands here first from "I've got a van" {%- endcomment -%}
   {%- if section.settings.ways_h2 != blank -%}
   {%- capture ways_pick -%}Lettering: {{ section.settings.way1_price }} fitted{%- endcapture -%}
-  <section class="vts-band vts-band--alt" id="vts-ways">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.ways_h2 }}</h2>
-      <div class="vts-bands vts-ways">
-        {%- assign way_sizes = '(min-width: 1200px) 380px, (min-width: 901px) 32vw, 100vw' -%}
-        <div class="vts-price">{% if section.settings.way1_image != blank %}{{ section.settings.way1_image | image_url: width: 900 | image_tag: class: 'vts-way', loading: 'lazy', widths: '400, 600, 900', sizes: way_sizes }}{% endif %}<div class="vts-price__name">Lettering</div><div class="vts-price__ex">{{ section.settings.way1_text }}</div><div class="vts-price__fig">{{ section.settings.way1_price }}</div><div class="vts-price__note"><a href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></div></div>
-        <div class="vts-price">{% if section.settings.way2_image != blank %}{{ section.settings.way2_image | image_url: width: 900 | image_tag: class: 'vts-way', loading: 'lazy', widths: '400, 600, 900', sizes: way_sizes }}{% endif %}<div class="vts-price__name">Design your own</div><div class="vts-price__ex">{{ section.settings.way2_text }}</div><div class="vts-price__fig">{{ section.settings.way2_price }}</div><div class="vts-price__note"><a href="/pages/van-designer">See your name on a van</a></div></div>
-        <div class="vts-price vts-price--pop">{% if section.settings.way3_image != blank %}{{ section.settings.way3_image | image_url: width: 900 | image_tag: class: 'vts-way', loading: 'lazy', widths: '400, 600, 900', sizes: way_sizes }}{% endif %}<div class="vts-price__name">The full package</div><div class="vts-price__ex">{{ section.settings.way3_text }}</div><div class="vts-price__fig">{{ section.settings.way3_price }}</div><div class="vts-price__note"><a href="#{{ form_anchor }}">Get a free mockup</a></div></div>
+  {%- assign way_sizes = '(min-width: 1600px) 520px, (min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw' -%}
+  <section class="ve-frame ve-o is-same color-scheme-3 gradient" id="vts-ways">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.ways_h2 }}</h2>
+      <div class="ve-o-cards" style="--cols:3">
+        <div class="ve-o-card">
+          {%- if section.settings.way1_image != blank -%}{{ section.settings.way1_image | image_url: width: 1100 | image_tag: class: 've-o-card__pic ve-o-card__pic--wide', loading: 'lazy', widths: '400, 600, 900, 1100', sizes: way_sizes }}{%- endif -%}
+          <h3 class="ve-title">Lettering</h3>
+          <p class="ve-text">{{ section.settings.way1_text }}</p>
+          <div class="ve-o-card__price">{{ section.settings.way1_price }}</div>
+          <p class="ve-o-card__note"><a href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></p>
+        </div>
+        <div class="ve-o-card">
+          {%- if section.settings.way2_image != blank -%}{{ section.settings.way2_image | image_url: width: 1100 | image_tag: class: 've-o-card__pic ve-o-card__pic--wide', loading: 'lazy', widths: '400, 600, 900, 1100', sizes: way_sizes }}{%- endif -%}
+          <h3 class="ve-title">Design your own</h3>
+          <p class="ve-text">{{ section.settings.way2_text }}</p>
+          <div class="ve-o-card__price">{{ section.settings.way2_price }}</div>
+          <p class="ve-o-card__note"><a href="/pages/van-designer">See your name on a van</a></p>
+        </div>
+        <div class="ve-o-card is-pop">
+          {%- if section.settings.way3_image != blank -%}{{ section.settings.way3_image | image_url: width: 1100 | image_tag: class: 've-o-card__pic ve-o-card__pic--wide', loading: 'lazy', widths: '400, 600, 900, 1100', sizes: way_sizes }}{%- endif -%}
+          <h3 class="ve-title">The full package</h3>
+          <p class="ve-text">{{ section.settings.way3_text }}</p>
+          <div class="ve-o-card__price">{{ section.settings.way3_price }}</div>
+          <p class="ve-o-card__note"><a href="#{{ form_anchor }}">Get a free mockup</a></p>
+        </div>
       </div>
     </div>
   </section>
   {%- endif -%}
 
-  {%- comment -%} 2. THE MATHS {%- endcomment -%}
-  <section class="vts-band vts-band--alt vts-maths">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.maths_h2 }}</h2>
-      <p class="vts-maths__body">{{ section.settings.maths_body }}</p>
+  {%- comment -%} 2. WHAT ONE JOB IS WORTH {%- endcomment -%}
+  <section class="ve-frame ve-o is-same color-scheme-3 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.maths_h2 }}</h2>
+      <p class="ve-o__text">{{ section.settings.maths_body }}</p>
     </div>
   </section>
 
-  {%- comment -%} 3. THE STACK — job sheet {%- endcomment -%}
-  <section class="vts-band vts-stack">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.stack_h2 }}</h2>
-      <div class="vts-sheet">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'stack' -%}
-          <div class="vts-sheet__row" {{ block.shopify_attributes }}>
-            <div>
-              <span class="vts-sheet__title">{{ block.settings.title }}</span>
-              {%- if block.settings.line != blank -%}<span class="vts-sheet__line">{{ block.settings.line }}</span>{%- endif -%}
-            </div>
-            <div class="vts-sheet__worth {% if block.settings.included %}vts-sheet__worth--inc{% endif %}">{{ block.settings.worth }}</div>
-          </div>
-          {%- endif -%}
-        {%- endfor -%}
-        {%- if section.settings.stack_subtotal != blank -%}<div class="vts-sheet__subtotal"><span>{{ section.settings.stack_subtotal_label }}</span><s>{{ section.settings.stack_subtotal }}</s></div>{%- endif -%}
-      </div>
-      <div class="vts-stamp">
-        <div class="vts-stamp__big">{{ section.settings.stack_stamp }}</div>
-        {%- if section.settings.stack_stamp_note != blank -%}<p class="vts-stamp__small">{{ section.settings.stack_stamp_note }}</p>{%- endif -%}
+  {%- comment -%} 3. WHAT IS IN IT {%- endcomment -%}
+  <section class="ve-frame ve-o is-same color-scheme-3 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.stack_h2 }}</h2>
+      <div class="ve-o-sheet">
+        <ul class="ve-rows">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'stack' -%}
+            <li {{ block.shopify_attributes }}>
+              <span><span class="ve-title">{{ block.settings.title }}</span>{% if block.settings.line != blank %}<span class="ve-text">{{ block.settings.line }}</span>{% endif %}</span>
+              <b{% unless block.settings.included %} style="color:inherit"{% endunless %}>{{ block.settings.worth }}</b>
+            </li>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if section.settings.stack_subtotal != blank -%}<li><span>{{ section.settings.stack_subtotal_label }}</span><s>{{ section.settings.stack_subtotal }}</s></li>{%- endif -%}
+        </ul>
+        <div class="ve-o-stamp color-scheme-4">
+          <div class="ve-o-stamp__big">{{ section.settings.stack_stamp }}</div>
+          {%- if section.settings.stack_stamp_note != blank -%}<p class="ve-o-stamp__small">{{ section.settings.stack_stamp_note }}</p>{%- endif -%}
+        </div>
       </div>
     </div>
   </section>
 
-  {%- comment -%} 4. PRICE BANDS {%- endcomment -%}
-  <section class="vts-band vts-band--alt">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.bands_h2 }}</h2>
-      <div class="vts-bands">
+  {%- comment -%} 4. PRICES BY SIZE {%- endcomment -%}
+  <section class="ve-frame ve-o is-same color-scheme-3 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.bands_h2 }}</h2>
+      <div class="ve-o-cards">
         {%- for block in section.blocks -%}
           {%- if block.type == 'band' -%}
-          <div class="vts-price {% if block.settings.badge != blank %}vts-price--pop{% endif %}" {{ block.shopify_attributes }}>
-            {%- if block.settings.badge != blank -%}<span class="vts-price__badge">{{ block.settings.badge }}</span>{%- endif -%}
-            <div class="vts-price__name">{{ block.settings.name }}</div>
-            <div class="vts-price__ex">{{ block.settings.examples }}</div>
-            <div class="vts-price__fig">{{ block.settings.price }}</div>
-            {%- if block.settings.note != blank -%}<div class="vts-price__note">{{ block.settings.note }}</div>{%- endif -%}
+          <div class="ve-o-card{% if block.settings.badge != blank %} is-pop{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.badge != blank -%}<span class="ve-o-card__badge">{{ block.settings.badge }}</span>{%- endif -%}
+            <h3 class="ve-title">{{ block.settings.name }}</h3>
+            <p class="ve-text">{{ block.settings.examples | replace: ' · ', '&nbsp;· ' }}</p>
+            <div class="ve-o-card__price">{{ block.settings.price }}</div>
+            {%- if block.settings.note != blank -%}<p class="ve-o-card__note">{{ block.settings.note }}</p>{%- endif -%}
           </div>
           {%- endif -%}
         {%- endfor -%}
       </div>
-      {%- if section.settings.bands_footnote != blank -%}<p class="vts-bands__foot">{{ section.settings.bands_footnote }}</p>{%- endif -%}
+      {%- if section.settings.bands_footnote != blank -%}<p class="ve-note">{{ section.settings.bands_footnote }}</p>{%- endif -%}
     </div>
   </section>
 
   {%- comment -%} 5. GUARANTEE {%- endcomment -%}
-  <section class="vts-band vts-band--dark">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.guarantee_h2 }}</h2>
-      <p class="vts-maths__body">{{ section.settings.guarantee_body }}</p>
+  <section class="ve-frame ve-o color-scheme-2 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.guarantee_h2 }}</h2>
+      <p class="ve-o__text">{{ section.settings.guarantee_body }}</p>
     </div>
   </section>
 
   {%- comment -%} 6. HOW IT WORKS {%- endcomment -%}
-  <section class="vts-band vts-how">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.how_h2 }}</h2>
-      <ol class="vts-steps">
-        {%- for s in (1..4) -%}
-          {%- assign key = 'step_' | append: s -%}
+  <section class="ve-frame ve-o color-scheme-3 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.how_h2 }}</h2>
+      <ol class="ve-o-steps">
+        {%- assign n = 0 -%}
+        {%- for i in (1..4) -%}
+          {%- assign key = 'step_' | append: i -%}
           {%- assign val = section.settings[key] -%}
-          {%- if val != blank -%}<li>{{ val }}</li>{%- endif -%}
+          {%- if val != blank -%}{%- assign n = n | plus: 1 -%}<li class="ve-step"><div class="ve-step__n" aria-hidden="true">{{ n }}</div><div class="ve-step__x">{{ val }}</div></li>{%- endif -%}
         {%- endfor -%}
       </ol>
     </div>
   </section>
 
-  {%- comment -%} 7. PROOF — one photo or a before/after pair per block. Blocks with no photo and no text print nothing. {%- endcomment -%}
+  {%- comment -%} 7. PHOTOS: one photo or a before and after pair per block. Blocks with no photo and no words print nothing. {%- endcomment -%}
   {%- liquid
     assign proof_count = 0
     for block in section.blocks
@@ -345,12 +165,13 @@
         endif
       endif
     endfor
+    assign proof_sizes = '(min-width: 1600px) 520px, (min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw'
   -%}
   {%- if proof_count > 0 -%}
-  <section class="vts-band vts-band--alt">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.proof_h2 }}</h2>
-      <div class="vts-proof">
+  <section class="ve-frame ve-o is-same color-scheme-3 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.proof_h2 }}</h2>
+      <div class="ve-o-photos">
         {%- for block in section.blocks -%}
           {%- if block.type != 'proof' -%}{%- continue -%}{%- endif -%}
           {%- if block.settings.before == blank and block.settings.after == blank and block.settings.result == blank -%}{%- continue -%}{%- endif -%}
@@ -364,24 +185,22 @@
               assign proof_alt = block.settings.caption
             endif
           -%}
-          <figure class="vts-proof__card" {{ block.shopify_attributes }}>
+          <figure {{ block.shopify_attributes }}>
             {%- if block.settings.before != blank or block.settings.after != blank -%}
-            <div class="vts-proof__imgs{% if pair %} vts-proof__imgs--pair{% endif %}">
+            <div class="ve-o-photos__imgs{% if pair %} is-pair{% endif %}">
               {%- if block.settings.before != blank -%}
                 {%- capture before_alt -%}{{ proof_alt | strip_html }}{% if pair %}, before{% endif %}{%- endcapture -%}
-                {{ block.settings.before | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 550, 750, 1100', sizes: '(min-width: 1200px) 380px, (min-width: 750px) 50vw, 100vw', alt: before_alt }}
+                {{ block.settings.before | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 550, 750, 1100', sizes: proof_sizes, alt: before_alt }}
               {%- endif -%}
               {%- if block.settings.after != blank -%}
                 {%- capture after_alt -%}{{ proof_alt | strip_html }}{% if pair %}, after{% endif %}{%- endcapture -%}
-                {{ block.settings.after | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 550, 750, 1100', sizes: '(min-width: 1200px) 380px, (min-width: 750px) 50vw, 100vw', alt: after_alt }}
+                {{ block.settings.after | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 550, 750, 1100', sizes: proof_sizes, alt: after_alt }}
               {%- endif -%}
             </div>
             {%- endif -%}
             {%- if block.settings.result != blank or block.settings.caption != blank -%}
-            <figcaption class="vts-proof__cap">
-              {%- if block.settings.result != blank -%}<span class="vts-proof__result">{{ block.settings.result }}</span>{%- endif -%}
-              {%- if block.settings.caption != blank -%}<span class="vts-proof__by">{{ block.settings.caption }}</span>{%- endif -%}
-            </figcaption>
+            {%- assign first_mark = block.settings.result | slice: 0 -%}
+            <figcaption>{% if block.settings.result != blank %}<b{% if first_mark == '"' or first_mark == '“' or first_mark == '‘' %} class="ve-quote"{% endif %}>{{ block.settings.result }}</b>{% endif %}{{ block.settings.caption }}</figcaption>
             {%- endif -%}
           </figure>
         {%- endfor -%}
@@ -390,83 +209,72 @@
   </section>
   {%- endif -%}
 
-  {%- comment -%} 8. ADD-ONS {%- endcomment -%}
-  <section class="vts-band vts-addons-band">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.addons_h2 }}</h2>
-      <ul class="vts-addons">
+  {%- comment -%} 8. EXTRAS {%- endcomment -%}
+  <section class="ve-frame ve-o is-same color-scheme-3 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.addons_h2 }}</h2>
+      <ul class="ve-rows ve-o-narrow">
         {%- for block in section.blocks -%}
-          {%- if block.type == 'addon' -%}
-          <li {{ block.shopify_attributes }}><span>{{ block.settings.name }}</span><span>{{ block.settings.price }}</span></li>
-          {%- endif -%}
+          {%- if block.type == 'addon' -%}<li {{ block.shopify_attributes }}><span>{{ block.settings.name }}</span><b>{{ block.settings.price }}</b></li>{%- endif -%}
         {%- endfor -%}
       </ul>
     </div>
   </section>
 
-  {%- comment -%} 9. FAQ {%- endcomment -%}
-  <section class="vts-band vts-band--alt">
-    <div class="vts__wrap">
-      <h2 class="vts-h2">{{ section.settings.faq_h2 }}</h2>
-      <div class="vts-faq">
+  {%- comment -%} 9. QUESTIONS {%- endcomment -%}
+  <section class="ve-frame ve-o is-same color-scheme-3 gradient">
+    <div class="ve-frame__inner">
+      <h2 class="ve-headline">{{ section.settings.faq_h2 }}</h2>
+      <div class="ve-o-narrow">
         {%- for block in section.blocks -%}
-          {%- if block.type == 'faq' -%}
-          <details {{ block.shopify_attributes }}>
-            <summary>{{ block.settings.question }}<span class="vts-faq__ico" aria-hidden="true"></span></summary>
-            <div class="vts-faq__a">{{ block.settings.answer }}</div>
-          </details>
-          {%- endif -%}
+          {%- if block.type == 'faq' -%}<details class="ve-fold" {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div class="ve-fold__a">{{ block.settings.answer }}</div></details>{%- endif -%}
         {%- endfor -%}
       </div>
     </div>
   </section>
 
-  {%- comment -%} 10. FINAL CTA + FORM {%- endcomment -%}
-  <section class="vts-band vts-band--dark" id="{{ form_anchor }}">
-    <span id="vts-form" class="vts-anchor"></span>
-    <div class="vts__wrap">
-      <div class="vts-form__grid">
-        <div>
-          <span class="vts-eyebrow">Free, no obligation</span>
-          <h2 class="vts-h2">{{ section.settings.form_h2 }}</h2>
-          <p class="vts-form__sub">{{ section.settings.form_sub }}</p>
-          <p class="vts-form__foot">{{ section.settings.form_foot }}</p>
-        </div>
-        <div class="vts-form">
-          {%- form 'contact', data-ve-event: 'mockup_submit' -%}
-            {%- if form.posted_successfully? -%}
-              <p class="vts-form__ok" data-posted role="status">{{ section.settings.form_success }}</p>
-            {%- elsif form.errors -%}
-              <div class="vts-form__err" role="alert">{{ form.errors | default_errors }}</div>
-            {%- endif -%}
-            <input type="hidden" name="contact[subject]" value="{{ section.settings.form_subject }}">
-            <div class="vts-field">
-              <label for="vts-name-{{ section.id }}">Name</label>
-              <input type="text" id="vts-name-{{ section.id }}" name="contact[name]" autocomplete="name" required>
-            </div>
-            <div class="vts-field">
-              <label for="vts-mobile-{{ section.id }}">Mobile</label>
-              <input type="tel" id="vts-mobile-{{ section.id }}" name="contact[Mobile]" autocomplete="tel" required>
-            </div>
-            <div class="vts-field">
-              <label for="vts-email-{{ section.id }}">Email</label>
-              <input type="email" id="vts-email-{{ section.id }}" name="contact[email]" autocomplete="email" required>
-            </div>
-            <div class="vts-field">
-              <label for="vts-van-{{ section.id }}">Van make &amp; model</label>
-              <input type="text" id="vts-van-{{ section.id }}" name="contact[Van make &amp; model]">
-            </div>
-            <div class="vts-field">
-              <label for="vts-msg-{{ section.id }}">Anything else?</label>
-              <textarea id="vts-msg-{{ section.id }}" name="contact[body]"></textarea>
-            </div>
-            <button type="submit" class="vts-btn vts-btn--yellow">{{ section.settings.form_button }}</button>
-          {%- endform -%}
-        </div>
+  {%- comment -%} 10. THE FORM {%- endcomment -%}
+  <section class="ve-frame ve-o color-scheme-2 gradient" id="{{ form_anchor }}">
+    <div class="ve-frame__inner ve-o-form" id="vts-form">
+      <div>
+        <span class="ve-eyebrow">Free, no obligation</span>
+        <h2 class="ve-headline">{{ section.settings.form_h2 }}</h2>
+        <p class="ve-o__text">{{ section.settings.form_sub }}</p>
+        <p class="ve-o-form__foot">{{ section.settings.form_foot }}</p>
+      </div>
+      <div class="ve-form">
+        {%- form 'contact', data-ve-event: 'mockup_submit', class: 've-o-form__fields' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="ve-o-msg" data-posted role="status">{{ section.settings.form_success }}</p>
+          {%- elsif form.errors -%}
+            <div class="ve-o-msg ve-o-msg--bad" role="alert"><strong>Not sent yet:</strong> {{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <input type="hidden" name="contact[subject]" value="{{ section.settings.form_subject }}">
+          <div>
+            <label for="vts-name-{{ section.id }}">Name</label>
+            <input type="text" id="vts-name-{{ section.id }}" name="contact[name]" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="vts-mobile-{{ section.id }}">Mobile</label>
+            <input type="tel" id="vts-mobile-{{ section.id }}" name="contact[Mobile]" autocomplete="tel" required>
+          </div>
+          <div>
+            <label for="vts-email-{{ section.id }}">Email</label>
+            <input type="email" id="vts-email-{{ section.id }}" name="contact[email]" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="vts-van-{{ section.id }}">Van make &amp; model</label>
+            <input type="text" id="vts-van-{{ section.id }}" name="contact[Van make &amp; model]">
+          </div>
+          <div class="is-full">
+            <label for="vts-msg-{{ section.id }}">Anything else?</label>
+            <textarea id="vts-msg-{{ section.id }}" name="contact[body]"></textarea>
+          </div>
+          <button type="submit" class="button button--primary">{{ section.settings.form_button }}</button>
+        {%- endform -%}
       </div>
     </div>
   </section>
-
 
 </div>
 
@@ -506,7 +314,7 @@
     { "type": "text", "id": "hero_eyebrow", "label": "Eyebrow", "default": "MOBILE VAN SIGNWRITING — WEST LONDON" },
     { "type": "text", "id": "hero_h1", "label": "H1", "default": "THE VAN THAT SELLS." },
     { "type": "textarea", "id": "hero_sub", "label": "Subheading", "default": "Designed, printed and fitted at your address — with a tracked number so you can see every enquiry it pulls. Most vans £1,295, fitted." },
-    { "type": "text", "id": "hero_cta", "label": "Primary CTA label", "default": "GET YOUR FREE MOCKUP" },
+    { "type": "text", "id": "hero_cta", "label": "Primary CTA label", "default": "Get your free mockup" },
     { "type": "text", "id": "hero_secondary", "label": "Secondary line", "default": "or text VAN to 07348 580 359" },
     { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "We come to you — van never off the road" },
     { "type": "text", "id": "trust_2", "label": "Trust item 2", "default": "Laminated outdoor vinyl" },
@@ -562,7 +370,7 @@
     { "type": "text", "id": "form_h2", "label": "Heading", "default": "GET YOUR FREE MOCKUP" },
     { "type": "textarea", "id": "form_sub", "label": "Subheading", "default": "No cost, no obligation. You see your design and a fixed price before you decide." },
     { "type": "text", "id": "form_subject", "label": "Email subject prefix", "default": "Van That Sells — mockup request" },
-    { "type": "text", "id": "form_button", "label": "Submit button label", "default": "SEND ME MY MOCKUP" },
+    { "type": "text", "id": "form_button", "label": "Submit button label", "default": "Send me my mockup" },
     { "type": "textarea", "id": "form_success", "label": "Success message", "default": "Thanks — your mockup request is in. We'll be back to you within 48 hours with your free design." },
     { "type": "text", "id": "form_foot", "label": "Under-form line", "default": "Prefer to talk? Call or text 07348 580 359 · support@vectoredge.co.uk" },
 
@@ -578,7 +386,7 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Custom design + two revision rounds" },
         { "type": "text", "id": "line", "label": "Line", "default": "Your logo, colours and layout drawn for your exact van." },
         { "type": "text", "id": "worth", "label": "Worth figure", "default": "worth £350" },
-        { "type": "checkbox", "id": "included", "label": "Style as 'included' (blue)", "default": false }
+        { "type": "checkbox", "id": "included", "label": "Style as 'included' (accent colour)", "default": false }
       ]
     },
     {

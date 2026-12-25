@@ -81,25 +81,25 @@
   "bases": [
     {
       "key": "standard",
-      "head": "STANDARD",
+      "head": "Standard",
       "sub":  "White vinyl, for most jobs",
       "cartName": "Standard white vinyl"
     },
     {
       "key": "holographic",
-      "head": "HOLOGRAPHIC",
+      "head": "Holographic",
       "sub":  "Rainbow shine as it catches the light",
       "cartName": "Holographic base"
     },
     {
       "key": "reflective",
-      "head": "REFLECTIVE",
+      "head": "Reflective",
       "sub":  "Shines back in headlights",
       "cartName": "Reflective base"
     },
     {
       "key": "chrome",
-      "head": "CHROME",
+      "head": "Chrome",
       "sub":  "Mirror finish",
       "cartName": "Chrome base"
     }
@@ -107,19 +107,19 @@
   "laminations": [
     {
       "key": "none",
-      "head": "NONE",
+      "head": "None",
       "sub":  "Indoors, dry places",
       "cartName": "None"
     },
     {
       "key": "glossy",
-      "head": "GLOSSY",
+      "head": "Glossy",
       "sub":  "Shiny, for outdoors",
       "cartName": "Gloss laminate"
     },
     {
       "key": "matte",
-      "head": "MATTE",
+      "head": "Matte",
       "sub":  "No glare, for outdoors",
       "cartName": "Matte laminate"
     }
@@ -136,171 +136,14 @@
   {%- endfor -%}
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
 {{ 've-editor.css' | asset_url | stylesheet_tag }}
 {%- render 've-editor-brand' -%}
-
-<style>
-  /* Vector Edge — matches the Van Designer exactly (deep navy #16233D, lime #E8F338, theme fonts) */
-
-
-
-
-  /* ====== HERO HEADLINE ====== */
-
-
-
-
-
-
-  @media (max-width: 880px) {
-    .se-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ---------- CANVAS ---------- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  .se-swatch.is-white { background: #fff; border-color: #fff; }
-
-
-  /* ---------- CONTROLS ---------- */
-
-
-
-
-
-
-  /* Upload */
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Width picker (input + slider + chips) */
-
-
-
-
-  .se-size-input input::-webkit-outer-spin-button,
-  .se-size-input input::-webkit-inner-spin-button {
-    -webkit-appearance: none; margin: 0;
-  }
-
-
-
-
-
-  /* Slider */
-
-
-
-
-
-
-
-  /* Quick-pick chips */
-
-
-
-
-
-  /* Finish cards (3 options) */
-
-
-  @media (max-width: 1080px) and (min-width: 880px) {
-    .se-fcards { grid-template-columns: 1fr 1fr; }
-    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
-  }
-  @media (max-width: 480px) {
-    .se-fcards { grid-template-columns: 1fr 1fr; }
-    .se-fcards-lam { grid-template-columns: 1fr 1fr 1fr; }
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Quantity */
-
-
-
-
-  .se-qty-row input::-webkit-outer-spin-button,
-  .se-qty-row input::-webkit-inner-spin-button {
-    -webkit-appearance: none; margin: 0;
-  }
-
-
-
-
-
-  /* Summary + cart */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  /* Body wrapper for the grid */
-
-  /* size: the slider is back, the height follows the artwork */
-  .se-root .se-slider-wrap { display: block; }
-  .se-root .se-size-derived { display: flex; }
-  /* air release and notes */
-  .se-root .se-chips-tight { margin-bottom: 6px; }
-  .se-root .se-notes { display: block; width: 100%; box-sizing: border-box; min-height: 92px; padding: 10px 12px; resize: vertical; background: var(--ved-field); color: var(--ved-text); border: 1.5px solid var(--ved-line); border-radius: 0; font: 400 16px/1.4 var(--ved-body); }
-  .se-root .se-notes::placeholder { color: var(--ved-muted); }
-  .se-root .se-notes:focus { outline: none; border-color: var(--ved-yellow); }
-</style>
 
 <div class="se-root">
   <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
 
   <section class="se-hero">
-    <h1 class="se-headline">Die-Cut <span class="hi">Stickers</span></h1>
+    <h1 class="se-headline">Die-Cut <em>Stickers</em></h1>
     <p class="se-sub">Upload your artwork, pick a size and finish. Printed on premium vinyl, shipped UK-wide.</p>
   </section>
 
@@ -318,28 +161,26 @@
           {%- else -%}
             <span class="big">Upload artwork</span>
           {%- endif -%}
-          <span class="small">PNG · SVG · JPG · WEBP · MAX 20 MB</span>
-          <span class="small" style="opacity:0.7">CONTOUR CUT · FOLLOWS YOUR ARTWORK</span>
         </label>
         <div class="se-overlay is-hidden" id="se-overlay-work">
-          <span class="big" id="se-work-label">PROCESSING</span>
-          <span class="small" id="se-work-sub">Loading model · first run only</span>
+          <span class="big" id="se-work-label"></span>
+          <span class="small" id="se-work-sub"></span>
           <div class="se-progress"><div class="se-progress-bar" id="se-work-bar"></div></div>
         </div>
       </div>
       <div class="se-legend">
-        <span class="se-legend-item"><span class="se-swatch is-white"></span> WHITE BORDER · 3 MM</span>
-        <span class="se-legend-item"><span class="se-swatch" style="background:#EC008C;border-color:#EC008C"></span> TRIM LINE · WHERE WE CUT</span>
-        <span class="se-legend-item"><span class="se-swatch is-rule"></span> SIZE</span>
+        <span class="se-legend-item"><span class="se-swatch is-white"></span> White border, 3&nbsp;mm</span>
+        <span class="se-legend-item"><span class="se-swatch" style="background:#EC008C;border-color:#EC008C"></span> Trim line, where we cut</span>
+        <span class="se-legend-item"><span class="se-swatch is-rule"></span> Size</span>
       </div>
     </section>
 
     <aside class="se-controls">
       <div class="se-block">
-        <label class="se-label"><b>01</b> / ARTWORK</label>
+        <label class="se-label"><b>01</b> Artwork</label>
         <input type="file" id="se-file" class="se-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.pdf,.ai,.eps">
         <label for="se-file" class="se-upload-btn">
-          <span>UPLOAD ARTWORK</span>
+          <span>Upload artwork</span>
           <span class="hint">PNG · SVG · JPG · WEBP · PDF · AI</span>
         </label>
         <div class="se-filename is-empty" id="se-filename">No file selected</div>
@@ -351,11 +192,11 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>02</b> / SHAPE AND WIDTH</label>
+        <label class="se-label"><b>02</b> Shape and width</label>
         <div class="se-size-chips se-chips-tight se-shape" id="se-shape" role="group" aria-label="Shape">
-          <button type="button" class="se-preset" data-round="">FOLLOWS YOUR LOGO</button>
-          <button type="button" class="se-preset" data-round="" data-corners="1">ROUNDED CORNERS</button>
-          <button type="button" class="se-preset" data-round="1">ROUND</button>
+          <button type="button" class="se-preset" data-round="">Follows your logo</button>
+          <button type="button" class="se-preset" data-round="" data-corners="1">Rounded corners</button>
+          <button type="button" class="se-preset" data-round="1">Round</button>
         </div>
         <div id="se-part" hidden>
           <p class="se-subnote">A circle can’t show all of this photo. Which part should stay?</p>
@@ -364,12 +205,12 @@
         <div class="se-size-row">
           <div class="se-size-input">
             <input type="number" id="se-width-input" min="2.5" max="58" step="0.1" value="7.5" inputmode="decimal" aria-label="Width in centimetres">
-            <span class="unit">CM</span>
+            <span class="unit">cm wide</span>
           </div>
-          <div class="se-size-derived">
-            <span class="lab">HEIGHT</span>
-            <span class="val" id="se-height-out">7.5 CM</span>
-            <input class="se-height-in" id="se-height-in" type="number" min="2.5" step="0.1" inputmode="decimal" aria-label="Height in centimetres" hidden>
+          <div class="se-size-input is-fixed">
+            <span class="val" id="se-height-out">7.5</span>
+            <input id="se-height-in" type="number" min="2.5" step="0.1" inputmode="decimal" aria-label="Height in centimetres" hidden>
+            <span class="unit">cm high</span>
           </div>
         </div>
         <div class="se-slider-wrap">
@@ -385,27 +226,27 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>03</b> / VINYL BASE</label>
+        <label class="se-label"><b>03</b> Vinyl base</label>
         <div class="se-fcards" id="se-bases"></div>
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>04</b> / LAMINATION</label>
+        <label class="se-label"><b>04</b> Lamination</label>
         <div class="se-fcards se-fcards-lam" id="se-laminations"></div>
         <p class="se-subnote">Lamination is a clear film over the print. With it, stickers are waterproof and stand up to sun and scratches outdoors.</p>
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>05</b> / AIR RELEASE VINYL</label>
+        <label class="se-label"><b>05</b> Air release vinyl</label>
         <div class="se-size-chips se-chips-tight" id="se-air">
-          <button type="button" class="se-preset is-active" data-air="No">NO</button>
-          <button type="button" class="se-preset" data-air="Yes">YES <span id="se-air-extra"></span></button>
+          <button type="button" class="se-preset is-active" data-air="No">No</button>
+          <button type="button" class="se-preset" data-air="Yes">Yes <small id="se-air-extra"></small></button>
         </div>
         <p class="se-subnote">Easier to put on yourself, most of all on bigger ones: tiny channels in the glue let trapped air out, so it goes on without bubbles.</p>
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>06</b> / QUANTITY</label>
+        <label class="se-label"><b>06</b> Quantity</label>
         <div class="se-qty-row">
           <button type="button" class="se-qty-btn" data-step="-1">−</button>
           <input type="number" id="se-qty" value="10" min="1" step="1">
@@ -416,7 +257,7 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label" for="se-notes"><b>07</b> / NOTES FOR US</label>
+        <label class="se-label" for="se-notes"><b>07</b> Notes for us</label>
         <textarea class="se-notes" id="se-notes" maxlength="400" placeholder="What is it going on? A helmet, a laptop, a curved panel, a deadline…"></textarea>
       </div>
 
@@ -424,15 +265,14 @@
       <div class="ve-paybar">
       <div class="se-summary">
         <div class="se-summary-row">
-          <span>PRICE EACH</span><span class="val" id="se-unit-price">£0.00</span>
+          <span>Price each</span><span class="val" id="se-unit-price">£0.00</span>
         </div>
         <div class="se-summary-row is-total">
-          <span id="se-total-lab">TOTAL</span><span class="val" id="se-total">£0.00</span>
+          <span id="se-total-lab">Total</span><span class="val" id="se-total">£0.00</span>
         </div>
       </div>
       <button type="button" class="se-cart" id="se-cart">
         <span>Add to cart</span>
-        <span class="arrow">→</span>
       </button>
       </div>
 
@@ -510,7 +350,7 @@
 
   const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const showFlash = (msg, kind) => {
-    flash.textContent = msg;
+    VEFiles.tell(flash, msg);
     flash.className = 'se-flash is-' + (kind || 'error');
     clearTimeout(showFlash.t);
     if (kind === 'success') showFlash.t = setTimeout(() => { flash.className = 'se-flash'; }, 8000);
@@ -534,7 +374,7 @@
     b.type = 'button';
     b.className = 'se-preset';
     b.dataset.size = mm;
-    b.textContent = (mm / 10) + ' CM';
+    b.textContent = (mm / 10) + ' cm';
     presetWrap.appendChild(b);
   });
 
@@ -621,16 +461,16 @@
     unitOut.textContent = fmt(q.each);
     totOut.textContent  = fmt(q.total);
     unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
-    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'TOTAL FOR ' + q.qty : 'TOTAL';
+    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
     baseWrap.querySelectorAll('.se-fcard').forEach(b => { b.querySelector('.pct').textContent = extra('baseKey', b.dataset.key); });
     lamWrap.querySelectorAll('.se-fcard').forEach(b => { b.querySelector('.pct').textContent = extra('lamKey', b.dataset.key); });
-    $('#se-air-extra').textContent = '\u00a0' + extra('air', true);
+    $('#se-air-extra').textContent = extra('air', true);
     const { idx } = tierFor(state.qty);
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const from = CONFIG.tiers[el.dataset.idx].min, at = VEPiece.quote(rawTotal, from);
       el.classList.toggle('is-active', Number(el.dataset.idx) === idx);
-      el.innerHTML = '<span>' + from + (from === 1 ? ' sticker' : ' stickers') + '</span><b>' + (from > 1 ? fmt(at.each) + ' each · ' : '') + fmt(at.total) + '</b>';
+      el.innerHTML = '<b>' + from + ' for ' + fmt(at.total) + '</b>' + (from > 1 ? '<span>' + fmt(at.each) + ' each</span>' : '');
     });
   }
 
@@ -716,7 +556,7 @@
     const tall = art && state.round && state.busy ? art.height / art.width : 1, parts = tall > 1.03 ? ['Top', 'Middle', 'Bottom'] : tall < .97 ? ['Left', 'Middle', 'Right'] : [];
     if (!parts.includes(state.part)) state.part = 'Middle';
     $('#se-part').hidden = !parts.length;
-    $('#se-part div').innerHTML = parts.map(p => '<button type="button" class="se-preset' + (p === state.part ? ' is-active' : '') + '" data-part="' + p + '">' + p.toUpperCase() + '</button>').join('');
+    $('#se-part div').innerHTML = parts.map(p => '<button type="button" class="se-preset' + (p === state.part ? ' is-active' : '') + '" data-part="' + p + '">' + p + '</button>').join('');
     if (!art) { state.aspect = state.round ? 1 : state.fileAspect || 1; return; }
     state.image = state.corners && !state.round ? onCard(art, state.busy || state.keepBg ? '' : '#FFFFFF') : !state.round ? art : state.busy ? onDisc(art) : onDisc(cut ? cut.art : art, state.keepBg ? cut.bg : '#FFFFFF');
     state.dots = state.image.of ? state.image.width / state.image.of * (art === state.whole ? 1 : cut.up) : state.image.width * (cut && state.image !== state.whole ? cut.up : state.busy && state.round ? Math.min(art.width, art.height) / state.image.width : 1);
@@ -726,10 +566,10 @@
     state.blank = white > 0.97;
     const again = t => ' <button type="button" class="se-swap">' + t + '</button>';
     $('#se-bg-note').hidden = !cut && !pale;
-    $('#se-bg-note').innerHTML = (pale ? (state.blank ? 'Your artwork is white and we don’t print white, so it' : 'Most of your artwork is white and we don’t print white, so that part') + ' won’t show. Upload a darker version, or one with its background colour.'
+    $('#se-bg-note').innerHTML = (pale ? (state.blank ? '<b>Fix this first:</b> your artwork is white and we don’t print white, so it' : '<b>Check this:</b> most of your artwork is white and we don’t print white, so that part') + ' won’t show. Upload a darker version, or one with its background colour.'
       : !state.keepBg ? 'We took the plain background away.' : cut.white ? 'The white background stays, so we cut round the whole picture.' : 'Your background colour is printed too.') +
       (!cut ? '' : state.keepBg ? again('Take the background away') : again('Keep the background'));
-    const tag = fileName.querySelector('.tag'); if (tag) tag.textContent = state.busy || state.keepBg ? 'CUT FOLLOWS THE IMAGE EDGE' : 'CONTOUR CUT';
+    const tag = fileName.querySelector('.tag'); if (tag) tag.textContent = state.busy || state.keepBg ? 'Cut follows the image edge' : 'Contour cut';
   }
   /* Thin magenta line on the outer edge of the cut shape: dilate by ~1.5 px,
      knock the shape itself back out, tint what is left. */
@@ -848,10 +688,10 @@
     else { c.moveTo(x1 - k, y1); c.lineTo(x1 + k, y1); c.moveTo(x2 - k, y2); c.lineTo(x2 + k, y2); }
     c.stroke();
 
-    c.font = '600 ' + Math.round(14 * u) + 'px "Barlow Condensed", sans-serif';
+    c.font = '700 ' + Math.round(16 * u) + 'px "Barlow Condensed", sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
-    const tw = c.measureText(label).width + 10 * u, th = 19 * u;
+    const tw = c.measureText(label).width + 12 * u, th = 22 * u;
     c.fillStyle = '#16233D'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
     c.fillStyle = '#E8F338'; c.fillText(label, cx, cy + 1);
     c.restore();
@@ -921,7 +761,7 @@
 
     // Soft drop shadow (from cut silhouette, drawn first)
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowColor = 'rgba(11,19,34,0.45)';
     ctx.shadowBlur = 28;
     ctx.shadowOffsetY = 10;
     ctx.drawImage(cutSil.canvas, imgX - cutSil.margin, imgY - cutSil.margin);
@@ -1042,9 +882,9 @@
     const outerB = imgY + imgH + cutSil.margin - 4;
 
     // Width (below)
-    dimLine(ctx, outerL, outerB + 24 * u, outerR, outerB + 24 * u, toCm(state.width) + ' CM');
+    dimLine(ctx, outerL, outerB + 24 * u, outerR, outerB + 24 * u, toCm(state.width) + ' cm');
     // Height (right)
-    dimLine(ctx, outerR + 28 * u, outerT, outerR + 28 * u, outerB, toCm(state.height) + ' CM');
+    dimLine(ctx, outerR + 28 * u, outerT, outerR + 28 * u, outerB, toCm(state.height) + ' cm');
 
     // Finish badge top-right — base · lamination
     ctx.save();
@@ -1052,15 +892,15 @@
     const lamDef  = CONFIG.laminations.find(l => l.key === state.lamKey);
     const badge = (baseDef ? baseDef.head : '')
                 + (lamDef && lamDef.key !== 'none' ? ' · ' + lamDef.head : '');
-    ctx.font = '600 ' + Math.round(11 * u) + 'px "Barlow Condensed", sans-serif';
+    ctx.font = '700 ' + Math.round(14 * u) + 'px "VE Zero", "Archivo Narrow", sans-serif';
     const mm = ctx.measureText(badge);
-    const bx = Math.max(6 * u, outerR - mm.width - 4 * u);
-    const by = Math.max(4, outerT - 22 * u);
+    const bx = Math.max(7 * u, outerR - mm.width - 7 * u);
+    const by = Math.max(4, outerT - 26 * u);
     ctx.fillStyle = '#E8F338';
-    ctx.fillRect(bx - 4 * u, by, mm.width + 8 * u, 16 * u);
+    ctx.fillRect(bx - 7 * u, by, mm.width + 14 * u, 21 * u);
     ctx.fillStyle = '#16233D';
     ctx.textBaseline = 'middle';
-    ctx.fillText(badge, bx, by + 8.5 * u);
+    ctx.fillText(badge, bx, by + 11 * u);
     ctx.restore();
   }
 
@@ -1075,7 +915,7 @@
   }
   /* no shape in the file: the customer types the height, so the price is never a guess */
   function askHeight(ask) {
-    heightIn.hidden = !ask; heightOut.hidden = ask;
+    heightIn.hidden = !ask; heightOut.hidden = ask; heightIn.parentNode.classList.toggle('is-fixed', !ask);
     if (ask) heightIn.value = toCm(state.height);
   }
   heightIn.addEventListener('change', () => {
@@ -1086,11 +926,11 @@
     if (!file) return;
     const still = state.file ? ' We still have ' + state.imageName + '.' : '';
     if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(file.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(file.type) || !file.size) {
-      showFlash((file.size ? 'We can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'That file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
+      showFlash('Not added: ' + (file.size ? 'we can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'that file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
       return;
     }
     if (file.size > 20 * 1024 * 1024) {
-      showFlash('That file is over 20 MB, so it wasn’t added. Save a smaller copy and upload that.' + still, 'error');
+      showFlash('Not added: that file is over 20 MB. Save a smaller copy and upload that.' + still, 'error');
       return;
     }
     state.file = file;
@@ -1098,7 +938,7 @@
     state.whole = state.cutout = null; state.keepBg = state.busy = state.blank = false;
     shapeNote.hidden = true; $('#se-bg-note').hidden = true; askHeight(false);
     try {
-      showWork('READING IMAGE', file.name, 30);
+      showWork('Reading your picture', file.name, 30);
       const dataUrl = await readAsDataURL(file);
       const origImg = await loadImage(dataUrl);
 
@@ -1137,7 +977,7 @@
       /* no preview for this one, but the file itself still goes with the order */
       state.image = state.whole = state.cutout = null;
       fileName.classList.remove('is-empty');
-      fileName.innerHTML = '<span class="tag">NO PREVIEW</span>' + file.name;
+      fileName.innerHTML = '<span class="tag">No preview</span>' + file.name;
       cartBtn.disabled = false;
       const shape = await pageShape(file);
       state.fileAspect = shape || (was && was.fileAspect) || 1;
@@ -1145,9 +985,9 @@
       applyWidth(state.want, { again: 1 });
       askHeight(!shape && !state.round);
       shapeNote.hidden = false;
-      shapeNote.textContent = shape
-        ? 'We can’t show this file here, but it comes to us with your order. The price covers the whole page of the file, white space included. To pay for the artwork alone, upload it as a PNG.'
-        : 'We can’t show this file or read its shape. Type its height below, next to the width, so the price is right.';
+      VEFiles.tell(shapeNote, shape
+        ? 'Check this: we can’t show this file here, but it comes to us with your order. The price covers the whole page of the file, white space included. To pay for the artwork alone, upload it as a PNG.'
+        : 'Still to do: type the height of your artwork below, next to the width, so the price is right. We can’t show this file or read its shape.');
       hideWork();
       refreshPricing();
       draw();
@@ -1167,7 +1007,7 @@
   $('#se-shape').addEventListener('click', (e) => {
     const b = e.target.closest('.se-preset'); if (!b) return;
     state.round = !!b.dataset.round; state.corners = !!b.dataset.corners;
-    shapeBtns(); shapeUp(); askHeight(!!state.file && !state.image && !state.round && /Type its height/.test(shapeNote.textContent));
+    shapeBtns(); shapeUp(); askHeight(!!state.file && !state.image && !state.round && /type the height/.test(shapeNote.textContent));
     applyWidth(state.want, { again: 1 }); refreshPricing(); draw();
   });
   shapeBtns();
@@ -1213,7 +1053,7 @@
     }
     presetWrap.querySelectorAll('.se-preset').forEach(b => { b.style.display = (Number(b.dataset.size) < lo || Number(b.dataset.size) > hi) ? 'none' : ''; });
     Array.from(ticks.children).forEach((t, i) => { t.textContent = toCm(lo + (hi - lo) * i / 3); });
-    if (heightOut) heightOut.textContent = toCm(h) + ' CM';
+    if (heightOut) heightOut.textContent = toCm(h);
     syncPresets();
     sizeNote(opts.from === 'input' ? 0 : widthMm);
   }
@@ -1222,8 +1062,8 @@
     const n = $('#se-size-note'), soft = state.image && !/\.svg$/i.test(state.imageName || '') && state.dots / (state.width / 10) < 40;
     const moved = asked && Math.abs(asked - state.width) >= 1;
     n.hidden = !soft && !moved;
-    n.textContent = (moved ? (asked < state.width ? 'The smallest' : 'The biggest') + ' we can cut this artwork is ' + toCm(state.width) + ' cm wide. ' : '') +
-      (soft ? 'This picture is too small for ' + toCm(state.width) + ' cm and will print blurry. Upload a bigger one, or an SVG or PDF.' : '');
+    VEFiles.tell(n, 'Check this: ' + (moved ? (asked < state.width ? 'the smallest' : 'the biggest') + ' we can cut this artwork is ' + toCm(state.width) + ' cm wide. ' : '') +
+      (soft ? (moved ? 'This' : 'this') + ' picture is too small for ' + toCm(state.width) + ' cm and will print blurry. Upload a bigger one, or an SVG or PDF.' : ''));
   }
   /* typing: a half-typed number must not jump about, so the box is only tidied on leaving it */
   widthInput.addEventListener('input', () => {
@@ -1292,7 +1132,7 @@
 
   // ---------- Cart ----------
   cartBtn.addEventListener('click', async () => {
-    if (!state.file || state.blank) { showFlash(state.file ? 'Your artwork is white, so these would arrive blank. Upload a darker version, or one with its background colour.' : 'Upload your artwork first.', 'error'); $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
+    if (!state.file || state.blank) { showFlash(state.file ? 'Fix this first: your artwork is white, so these would arrive blank. Upload a darker version, or one with its background colour.' : 'Still to do: upload your artwork.', 'error'); $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
     const q = quote();
     const notes = $('#se-notes').value.trim();
     const baseDef = CONFIG.bases.find(b => b.key === state.baseKey);
@@ -1314,7 +1154,7 @@
     if (notes) props['Notes'] = notes;
     const files = state.file ? [{ label: 'Artwork', file: state.file, name: state.imageName }] : [];
     if (!q.variant) {
-      showFlash('That one needs pricing by hand — taking you to the quote form with your file.', 'success');
+      showFlash('That one needs pricing by hand. We’re taking you to the quote form with your file.', 'success');
       VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom stickers', 'Quantity: ' + q.qty].concat(VEFiles.lines(props)), files: files });
       return;
     }
@@ -1336,7 +1176,7 @@
       }
       VEFiles.added({ what: q.qty + (q.qty > 1 ? ' stickers, ' : ' sticker, ') + toCm(state.width) + ' × ' + toCm(state.height) + ' cm, ' + fmt(q.total), more: 'Add another design', again: nextDesign });
     } catch (e) {
-      showFlash(VEFiles.sorry(e), 'error');
+      showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }
     cartBtn.classList.remove('is-busy');
     cartBtn.disabled = false;

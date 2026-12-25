@@ -1,0 +1,32 @@
+{%- comment -%} Vector Edge - service areas page. Used by sections/main-page.liquid for /pages/service-areas. {%- endcomment -%}
+{%- assign rows = 'ruislip|HA4, HA5, HA6|Free~harrow|HA1, HA2, HA3|Free~uxbridge|UB8, UB9, UB10|Free~hillingdon|UB8, UB10|Free~hayes|UB3, UB4|£25 or less~northolt|UB5|£25 or less~ealing|W5, W7, W13, UB6|£25 or less~wembley|HA0, HA9|£25 or less' | split: '~' -%}
+<style>
+  .ve-sa { padding-top:5.6rem; padding-bottom:6.4rem; }
+  .ve-sa p { max-width:var(--ve-measure); margin:0 0 2.4rem; }
+  .ve-sa__t { width:100%; max-width:98rem; margin:0 0 2.4rem; border-collapse:collapse; box-shadow:none; font-size:1.7rem; }
+  .ve-sa__t th, .ve-sa__t td { padding:1.3rem 2rem 1.3rem 0; border:0; border-bottom:1px solid var(--ve-line); text-align:left; vertical-align:top; }
+  .ve-sa__t th { font-weight:700; }
+  .ve-sa__t thead th { padding-top:0; font-size:1.45rem; letter-spacing:.05em; text-transform:uppercase; }
+  .ve-sa__t :is(th, td):last-child { padding-right:0; text-align:right; white-space:nowrap; }
+  .ve-sa__t a { color:var(--ve-accent); text-underline-offset:.3rem; }
+  .ve-sa__ctas { display:flex; flex-wrap:wrap; gap:1.2rem; }
+  .ve-sa__ctas .button { margin:0; }
+  @media (max-width:749px){ .ve-sa { padding-top:4rem; padding-bottom:4.8rem; } .ve-sa__t { font-size:1.6rem; } .ve-sa__t th, .ve-sa__t td { padding-right:1.2rem; } .ve-sa__ctas .button { flex:1 1 100%; } }
+</style>
+<div class="ve-sa color-scheme-3 gradient"><div class="ve-sa__w">
+  <h1 class="ve-headline--page">Where we fit</h1>
+  <p>We work from Ruislip and come to you, across West London and beyond. Pick your town for prices, or send your postcode with your request.</p>
+  <table class="ve-sa__t">
+    <thead><tr><th scope="col">Town</th><th scope="col">Postcodes</th><th scope="col">Travel</th></tr></thead>
+    <tbody>
+      {%- for r in rows -%}{%- assign c = r | split: '|' -%}
+      <tr><th scope="row"><a href="/pages/vehicle-graphics-{{ c[0] }}">{{ c[0] | capitalize }}</a></th><td class="ve-code">{{ c[1] }}</td><td>{{ c[2] }}</td></tr>
+      {%- endfor -%}
+      <tr><th scope="row">Up to an hour away</th><td>Watford, Slough, Heathrow</td><td>£25 or less</td></tr>
+      <tr><th scope="row">Up to 90 minutes away</th><td>Reading, Luton, Guildford</td><td>£50</td></tr>
+      <tr><th scope="row">Further</th><td>Anywhere else in the UK</td><td>Ask us</td></tr>
+    </tbody>
+  </table>
+  <p>Travel to Rickmansworth (WD3) is free too. Your fixed price always shows any travel charge before you book.</p>
+  <div class="ve-sa__ctas"><a class="button button--primary" href="/pages/get-a-quote">Get a free mockup</a><a class="button button--secondary" href="tel:+447348580359">Call 07348 580 359</a></div>
+</div></div>

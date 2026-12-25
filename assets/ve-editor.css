@@ -1,0 +1,124 @@
+/* ============================================================
+   VECTOR EDGE: THE OLDER EDITORS
+   Stickers, cut vinyl, banners, workwear, social tags, sticker sheets (.se-root) and review plates (.ve-rpe-root).
+   Only the parts the shared designers don't have: the canvas and what lies over it, a height that is
+   worked out, the name of the chosen colour, the sizes of clothing, usernames.
+   How a step, a choice, a field, a message or the pay bar looks is written once for every editor in
+   ve-editor-brand.css (loaded after this file). Tokens (--ve-...) come from ve-brand.css. 1rem = 10px.
+   ============================================================ */
+
+/* ---------- the preview ---------- */
+.se-canvas-area { display: flex; flex-direction: column; gap: 1rem; }
+.se-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+/* over the canvas: an example that is also the upload button, or "reading your picture" */
+.se-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; margin: 0; padding: 1.6rem; text-align: center; }
+label.se-overlay { cursor: pointer; }
+.se-overlay.is-hidden { visibility: hidden; pointer-events: none; }
+.se-overlay .big { padding: .3rem 1.2rem .4rem; background: var(--ve-accent); color: var(--ve-on-accent); font: 700 2.2rem/1.2 var(--font-heading-family); text-transform: uppercase; }
+.se-overlay .small { max-width: 90%; overflow: hidden; font: 500 1.5rem/1.4 var(--font-body-family); text-overflow: ellipsis; white-space: nowrap; }
+#se-overlay-work { background: rgba(var(--color-background), .85); }
+.se-eg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.se-eg-tag { position: absolute; left: 0; bottom: 0; padding: .8rem 1.4rem; background: var(--ve-ink); color: var(--ve-paper); font: 500 1.5rem/1.4 var(--font-body-family); text-align: left; }
+.se-eg-tag b { color: var(--ve-yellow); }
+.se-eg-tag.is-top { top: 0; bottom: auto; }
+.se-progress { width: min(32rem, 60%); height: .6rem; background: var(--ve-line); }
+.se-progress-bar { width: 0; height: 100%; background: var(--ve-accent); transition: width .2s var(--ve-ease); }
+/* a word about the artwork, on the picture itself */
+.se-flag { position: absolute; left: 0; bottom: 0; max-width: 100%; box-sizing: border-box; padding: .7rem 1.4rem; background: var(--ve-yellow); color: var(--ve-ink); font: 700 1.5rem/1.4 var(--font-body-family); }
+.se-flag.is-top { top: 0; bottom: auto; padding-right: 3.2rem; }
+.se-flag a { color: inherit; }
+.se-flag button { min-height: 4.4rem; margin: 0 0 0 .8rem; padding: .4rem 1.6rem; border: 0; border-radius: var(--ve-radius-pill); background: var(--ve-ink); color: var(--ve-paper); font: inherit; white-space: nowrap; cursor: pointer; }
+.se-flag :focus-visible { outline-color: var(--ve-ink); }
+/* what the lines in the preview mean */
+.se-legend-item { display: inline-flex; align-items: center; gap: .8rem; }
+.se-swatch { box-sizing: border-box; flex: none; width: 2.2rem; height: .8rem; border: 1px solid var(--ve-field-line); }
+.se-swatch.is-white { border-color: #fff; background: #fff; }
+.se-swatch.is-rule { height: 2px; border: 0; background: var(--ve-accent); }
+.se-swatch.is-cut { border: 1px dashed var(--ve-accent); }
+
+/* ---------- size: the number they set, and beside it the one that follows from it ---------- */
+:is(.se-size-row, .se-dim-pair) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: center; }
+.se-dim-pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.se-times { font: 700 2.2rem/1 var(--font-heading-family); color: var(--ve-muted); }
+.se-root .se-size-input.is-fixed { border-color: var(--ve-line); background: none; cursor: default; }
+.se-size-input .val { flex: 1 1 5rem; font: 700 2.4rem/1.4 var(--font-heading-family); color: rgb(var(--color-foreground)); }
+.se-slider-wrap { display: grid; }
+.se-slider-ticks { display: flex; justify-content: space-between; font: 500 1.4rem/1.3 var(--font-body-family); color: var(--ve-muted); }
+
+/* a size with a name of its own ("Pitchside"): the name under it */
+.se-root .se-preset.is-named { grid-template-columns: minmax(0, 1fr); align-content: center; }
+.se-root .se-preset.is-named small { margin-left: 0; }
+/* banner: words to print, and their colours */
+.se-root .se-words { min-height: 8rem; font-weight: 700; }
+:is(.se-cols, .se-fitpc) { display: grid; gap: 1rem; }
+/* a postcode is a code: its 0 has a stroke, so nobody reads an O */
+.se-root .se-postcode { font-family: var(--ve-code-family); text-transform: uppercase; }
+.se-postcode::placeholder { text-transform: none; }
+
+/* ---------- the chosen colour ---------- */
+.se-colour-readout { display: flex; align-items: center; gap: 1.4rem; }
+.se-colour-readout .swatch { flex: none; width: 4.8rem; height: 4.8rem; border: 1px solid var(--ve-field-line); background: #fff; }
+.se-colour-readout .info { display: grid; gap: .2rem; min-width: 0; }
+.se-colour-readout .name { font: 700 1.9rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-transform: uppercase; }
+.se-colour-readout .meta { font: 500 1.5rem/1.4 var(--font-body-family); color: var(--ve-muted); }
+
+/* ---------- social tags ---------- */
+/* the tag on the surface it goes on: a dark van, a white van, glass (two soft bands of light on it) */
+.smt-stage { display: flex; align-items: center; justify-content: center; padding: 2.6rem; }
+.smt-stage > svg { display: block; max-width: 100%; filter: drop-shadow(0 2px 3px rgba(11, 19, 34, .4)); }
+.smt-stage[data-bd="glass"] {
+  background:
+    linear-gradient(112deg, transparent 16%, rgba(245, 247, 250, .02) 18.5%, rgba(245, 247, 250, .06) 21.5%, rgba(245, 247, 250, .11) 24.5%, rgba(245, 247, 250, .13) 28%, rgba(245, 247, 250, .11) 31.5%, rgba(245, 247, 250, .06) 34.5%, rgba(245, 247, 250, .02) 37.5%, transparent 40%,
+      rgba(245, 247, 250, .03) 42%, rgba(245, 247, 250, .07) 44%, rgba(245, 247, 250, .03) 46%, transparent 48%),
+    var(--ve-ink) url("ve-stage-ground.svg") center / cover no-repeat;
+}
+.smt-sub { display: grid; gap: 1.2rem; }
+:is(.smt-sub, .se-cols, .se-fitpc) > * { margin: 0; }
+/* one line for each ticked platform: its logo, its name, its own username */
+.smt-names { display: grid; gap: 1rem; }
+.smt-name { display: grid; grid-template-columns: 2.4rem minmax(0, 11rem) minmax(0, 1fr); align-items: center; gap: 1rem; font: 500 1.6rem/1.3 var(--font-body-family); }
+.smt-name.is-all { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+.smt-name > svg { display: block; width: 2.2rem; height: 2.2rem; color: var(--ve-accent); }
+/* the username, with the sign in front of it as a button: @, / or nothing */
+.smt-hrow { display: flex; min-height: 4.8rem; border: 1px solid var(--ve-field-line); background: var(--ve-fill); }
+.smt-hrow:hover { border-color: rgb(var(--color-foreground)); }
+.smt-hrow:focus-within { outline: 2px solid var(--ve-focus); outline-offset: 0; border-color: var(--ve-focus); }
+.smt-hrow .pre { flex: none; min-width: 4.8rem; margin: 0; padding: 0 .8rem; border: 0; border-right: 1px solid var(--ve-line); border-radius: 0; background: var(--ve-fill); color: var(--ve-accent); font: 700 2rem/1 var(--font-heading-family); cursor: pointer; }
+.smt-hrow .pre.is-off { color: var(--ve-muted); font: 500 1.4rem/1 var(--font-body-family); }
+.smt-hrow .pre:focus-visible { outline: 2px solid var(--ve-focus); outline-offset: -4px; }
+.smt-hrow input { flex: 1; width: 100%; min-width: 0; margin: 0; padding: .9rem 1.2rem; border: 0; background: none; box-shadow: none; color: rgb(var(--color-foreground)); font: 400 1.6rem/1.5 var(--font-body-family); }
+.smt-hrow input:focus { outline: none; box-shadow: none; }   /* the ring goes round the whole line */
+.smt-hrow input::placeholder { color: var(--ve-muted); opacity: 1; }
+.smt-hrow input.is-taken::placeholder { color: rgb(var(--color-foreground)); }   /* it takes this name, from the first one typed */
+.smt-name.is-miss .smt-hrow { border: 2px solid var(--ve-danger); }
+@media (max-width: 420px) {
+  .smt-plat { --ps: 1rem; gap: .6rem; font-size: 1.5rem; }   /* so two fit beside each other */
+  .smt-name { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .smt-name.is-all { grid-template-columns: minmax(0, 1fr); }
+  .smt-name:not(.is-all) .nm { display: none; }
+}
+
+/* ---------- workwear: how many of each size ---------- */
+.se-sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.6rem, 1fr)); gap: 1rem; }
+.se-size-cell { min-width: 0; border: 1px solid var(--ve-field-line); background: var(--ve-fill); }
+.se-size-cell.has-units { outline: 2px solid var(--ve-accent); outline-offset: -2px; }
+.se-size-cell .lab { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .8rem 1.2rem .6rem; border-bottom: 1px solid var(--ve-line); font: 700 1.6rem/1.3 var(--font-body-family); }
+.se-size-cell .extra { font-size: 1.4rem; color: var(--ve-accent); }
+.se-size-cell .counter { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) 4.4rem; }
+.se-size-cell .counter > * { min-width: 0; min-height: 4.4rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: rgb(var(--color-foreground)); font: 700 2rem/1 var(--font-heading-family); text-align: center; }
+.se-size-cell .counter button { font-size: 2.4rem; cursor: pointer; }
+.se-size-cell .counter button:hover { color: var(--ve-accent); }
+.se-size-cell .counter input { width: 100%; -webkit-appearance: textfield; -moz-appearance: textfield; appearance: textfield; }
+.se-size-cell .counter input::-webkit-outer-spin-button, .se-size-cell .counter input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.se-size-cell .counter :focus-visible { outline: 2px solid var(--ve-focus); outline-offset: -2px; box-shadow: none; }
+.se-size-cell:has(:disabled) { opacity: .5; }
+.se-size-cell .counter :disabled { cursor: not-allowed; }
+.se-size-total { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; font: 500 1.6rem/1.4 var(--font-body-family); }
+.se-size-total .val { font: 700 2.4rem/1 var(--font-heading-family); }
+/* the names as we read them: a long list scrolls in its own box, downwards only */
+.se-read { max-height: 24rem; overflow: hidden auto; }
+.se-read:empty { display: none; }
+
+@media (pointer: coarse) {
+  .se-size-cell .counter > * { min-height: 4.8rem; }
+}

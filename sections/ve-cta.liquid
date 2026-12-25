@@ -1,0 +1,38 @@
+{%- comment -%} Vector Edge final CTA {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-cta { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-cta__inner { max-width:110rem; text-align:center; }
+  .ve-cta__text { max-width:64rem; margin:0 auto 2.6rem; font-size:1.7rem; line-height:1.5; color:var(--ve-muted); }
+  .ve-cta__btns { display:flex; gap:1.4rem; justify-content:center; flex-wrap:wrap; }
+  .ve-cta__btns .button { margin:0; }
+  @media (max-width:749px){ .ve-cta__btns .button { flex:1 1 100%; } }
+</style>
+<div class="ve-cta color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-cta__inner">
+    <h2 class="ve-cta__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.text != blank -%}<p class="ve-cta__text">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="ve-cta__btns">
+      {%- if section.settings.button_label != blank -%}<a href="{{ section.settings.button_link }}" class="button button--primary">{{ section.settings.button_label }}</a>{%- endif -%}
+      {%- if section.settings.button_label_2 != blank -%}<a href="{{ section.settings.button_link_2 }}" class="button button--secondary">{{ section.settings.button_label_2 }}</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "VE Quote CTA",
+  "tag": "section",
+  "class": "ve-section ve-section--cta",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-4" },
+    { "type":"text","id":"title","label":"Title","default":"Ready to get noticed?" },
+    { "type":"textarea","id":"text","label":"Text","default":"Tell us about your vehicle, shopfront or workwear and we will send you a free mockup and a price within 48 hours." },
+    { "type":"text","id":"button_label","label":"Primary button label","default":"Get a Free Mockup" },
+    { "type":"url","id":"button_link","label":"Primary button link" },
+    { "type":"text","id":"button_label_2","label":"Secondary button label","default":"Browse the Shop" },
+    { "type":"url","id":"button_link_2","label":"Secondary button link" },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":140,"step":4,"unit":"px","default":80 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":140,"step":4,"unit":"px","default":80 }
+  ],
+  "presets": [ { "name":"VE Quote CTA" } ]
+}
+{% endschema %}

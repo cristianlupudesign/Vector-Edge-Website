@@ -110,7 +110,7 @@
       if (mine) mine.file = false;   /* what they picked since wins over the file it was sold with */
       VEPics.held('!' + here).then(function (f) {
         if (f.file && f.file.name === was[0] && f.file.size === was[1]) return take(f.file);
-        var n = document.createElement('p'); n.className = 'se-note'; n.setAttribute('role', 'status'); n.textContent = 'Please add ' + was[0] + ' again: it was lost when the page reloaded.';
+        var n = document.createElement('p'); n.className = 'se-note'; n.setAttribute('role', 'status'); tell(n, 'Still to do: add ' + was[0] + ' again. It was lost when the page reloaded.');
         if (box) box.insertBefore(n, box.firstChild);
       });
     }
@@ -119,7 +119,7 @@
     p.textContent = swap ? 'This is the design from your cart. Change what you need, then save it.' : 'Starting from your last design. Change what’s different and add it.';
     box.insertBefore(p, box.firstChild);
     if (swap && b && b.firstElementChild) b.firstElementChild.textContent = 'Save the change';
-    if (mine.file) VEPics.held(ask.get('design')).then(function (f) { if (Object.keys(f).length) take(f.file || f); else p.insertAdjacentHTML('beforeend', ' <b>Please add your file again.</b>'); });
+    if (mine.file) VEPics.held(ask.get('design')).then(function (f) { if (Object.keys(f).length) take(f.file || f); else p.insertAdjacentHTML('beforeend', ' <b>Still to do:</b> add your file again.'); });
   }
   /* the design is in: on to the cart, once its file is safely kept. A changed design's old line goes first, and Back must not
      save over a line that has gone */
@@ -221,10 +221,17 @@
     x.globalCompositeOperation = 'destination-out'; x.drawImage(c, 3, 3, w - 6, h - 6, 0, 0, ink.width, ink.height); x.globalCompositeOperation = 'source-over';
     return ink;
   }
-  /* why an order didn't go in, in words that help. The shop's own reason is passed on; a lost connection or a broken reply only
+  /* A message starts with how urgent it is, in words: "Still to do:", "Fix this first:", "Check this:", "Not added:". Those are set in bold,
+     as the shared designers do (note() in ve-designer-core.js), so nobody has to know what a red line means */
+  function tell(box, msg) {
+    var m = /^[A-Z][a-z ]{4,22}:/.exec(msg), b;
+    box.textContent = m ? msg.slice(m[0].length) : msg;
+    if (m) { b = document.createElement('b'); b.textContent = m[0]; box.insertBefore(b, box.firstChild); }
+  }
+  /* why an order didn't go in, in words that help. It follows "Not in your cart yet: ". The shop's own reason is passed on; a lost connection or a broken reply only
      has the browser's, like "Failed to fetch" */
   function sorry(e) {
-    return e instanceof TypeError || e instanceof SyntaxError || e.message === 'Cart error' ? 'That didn’t reach your cart. Check your connection, then press the button again. Your design is still here.' : 'That didn’t go in your cart: ' + String(e.message).replace(/\.$/, '') + '. Your design is still here.';
+    return e instanceof TypeError || e instanceof SyntaxError || e.message === 'Cart error' ? 'check your connection, then press the button again. Your design is still here.' : String(e.message).replace(/\.$/, '') + '. Your design is still here.';
   }
   /* a see-through logo saved with empty space round it, without that space, so it fills the place it goes in. air = how much to leave,
      as a share of its longer side */
@@ -299,5 +306,5 @@
     under.insertAdjacentHTML('afterend', '<p class="se-post se-ask">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener">ask on WhatsApp</a>.</p>');
     under.nextElementSibling.lastElementChild.addEventListener('click', function () { this.href = whatsapp([document.querySelector('.se-headline, .ve-rpe-title').textContent.trim() + ', ' + document.querySelector('#se-total, #smt-total, #rp-total').textContent.trim()]); });
   }
-  window.VEFiles = { whatsapp: whatsapp, post: post, until: until, sorry: sorry, form: form, shot: shot, toQuote: toQuote, lines: lines, snug: snug, keep: keep, start: start, hold: hold, reopen: reopen, swapping: function () { return !!swap; }, toCart: toCart, extra: extra, worth: worth, cutout: cutout, insides: insides, added: added };
+  window.VEFiles = { whatsapp: whatsapp, post: post, until: until, sorry: sorry, tell: tell, form: form, shot: shot, toQuote: toQuote, lines: lines, snug: snug, keep: keep, start: start, hold: hold, reopen: reopen, swapping: function () { return !!swap; }, toCart: toCart, extra: extra, worth: worth, cutout: cutout, insides: insides, added: added };
 })();

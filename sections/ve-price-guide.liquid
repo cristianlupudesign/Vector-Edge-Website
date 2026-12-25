@@ -1,0 +1,109 @@
+{%- comment -%}
+  Vector Edge — price guide. One page listing "from" prices for every service and product.
+  Blocks: "group" starts a new table (title, intro, link); each "row" belongs to the group above it.
+  Rows placed before the first group are not shown.
+  Brand fonts and colours come from assets/ve-brand.css.
+{%- endcomment -%}
+
+
+<style>
+  .ve-pg { padding-top:6.4rem; padding-bottom:6.4rem; }
+  .ve-pg__head { max-width:var(--ve-measure); }
+  /* a group: its name on the page's first column, its prices on the other two */
+  .ve-pg__group { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--ve-gap); align-items:start; margin-top:4.8rem; padding-top:2.4rem; border-top:3px solid var(--ve-accent); }
+  .ve-pg__group .ve-headline { margin-bottom:.8rem; }
+  .ve-pg__side p { margin:0 0 1rem; }
+  .ve-pg__side a { display:inline-block; padding:.8rem 0; text-decoration:underline; text-underline-offset:.4rem; }
+  .ve-pg .ve-rows { border-top:0; }
+  .ve-pg .ve-rows > li:first-child { padding-top:.4rem; }
+  .ve-pg__name { display:block; font-size:1.8rem; font-weight:700; }
+  .ve-pg__name a { color:var(--ve-accent); text-underline-offset:.3rem; }
+  .ve-pg__name a::after { content:''; position:absolute; inset:0 -1.2rem; }   /* the whole row is the link */
+  .ve-rows > li:has(.ve-pg__name a) { position:relative; }
+  .ve-rows > li:has(.ve-pg__name a):hover { background:var(--ve-fill); box-shadow:1.2rem 0 0 var(--ve-fill), -1.2rem 0 0 var(--ve-fill); }
+  .ve-pg .ve-rows b { font:700 2.3rem/1.2 var(--font-heading-family); font-variant-numeric:tabular-nums; }
+  .ve-pg__foot { display:grid; justify-items:start; gap:2.4rem; margin-top:3.2rem; }
+  @media (max-width:749px){
+    .ve-pg { padding-top:4.8rem; padding-bottom:4.8rem; }
+    .ve-pg__group { grid-template-columns:minmax(0,1fr); gap:.8rem; margin-top:3.6rem; padding-top:2rem; }
+    .ve-pg .ve-rows b { font-size:2.1rem; }
+  }
+</style>
+
+<div class="ve-frame ve-pg color-scheme-3 gradient">
+  <div class="ve-frame__inner">
+    <div class="ve-pg__head">
+      {%- if section.settings.eyebrow != blank -%}<span class="ve-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h1 class="ve-headline--page">{{ section.settings.title }}</h1>
+      {%- if section.settings.lead != blank -%}<p class="ve-intro">{{ section.settings.lead }}</p>{%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'group' -%}
+        <div class="ve-pg__group" {{ block.shopify_attributes }}>
+          <div class="ve-pg__side">
+            <h2 class="ve-headline">{{ block.settings.title }}</h2>
+            {%- if block.settings.intro != blank -%}<p class="ve-text">{{ block.settings.intro }}</p>{%- endif -%}
+            {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}<a class="ve-link" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>{%- endif -%}
+          </div>
+          <ul class="ve-rows">
+            {%- for row in section.blocks offset: forloop.index -%}
+              {%- if row.type == 'group' -%}{%- break -%}{%- endif -%}
+              <li {{ row.shopify_attributes }}>
+                <span>
+                  <span class="ve-pg__name">{%- if row.settings.url != blank -%}<a href="{{ row.settings.url }}">{{ row.settings.item }}</a>{%- else -%}{{ row.settings.item }}{%- endif -%}</span>
+                  {%- if row.settings.detail != blank -%}<span class="ve-text">{{ row.settings.detail }}</span>{%- endif -%}
+                </span>
+                <b>{{ row.settings.price }}</b>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="ve-pg__foot">
+      {%- if section.settings.footnote != blank -%}<p class="ve-note" style="margin:0">{{ section.settings.footnote }}</p>{%- endif -%}
+      {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}<a class="button button--primary" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Price guide",
+  "tag": "section",
+  "class": "ve-section ve-section--price-guide",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "PRICES · FITTED · NO VAT TO ADD" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "WHAT IT COSTS" },
+    { "type": "textarea", "id": "lead", "label": "Intro" },
+    { "type": "textarea", "id": "footnote", "label": "Footnote" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Get a free mockup" },
+    { "type": "url", "id": "cta_url", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group heading",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Group" },
+        { "type": "textarea", "id": "intro", "label": "Intro" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link_url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Price row",
+      "settings": [
+        { "type": "text", "id": "item", "label": "Item", "default": "Item" },
+        { "type": "text", "id": "detail", "label": "Detail" },
+        { "type": "text", "id": "price", "label": "Price", "default": "£0" },
+        { "type": "url", "id": "url", "label": "Link", "info": "Leave empty for a row that is only a price." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Price guide" } ]
+}
+{% endschema %}

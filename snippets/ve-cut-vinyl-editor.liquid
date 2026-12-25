@@ -1,0 +1,1425 @@
+{%- comment -%}
+============================================================
+  CUT VINYL DECAL EDITOR — CUSTOMER PREVIEW
+  File: templates/page.cut-vinyl-editor.liquid
+============================================================
+
+  SETUP
+  -----
+  1. Upload this file to your theme: templates/page.cut-vinyl-editor.liquid
+  2. Orders bill through ve-piece.js: one cart line, the "price each" variant
+     x the real quantity. The product below only parks files for the quote route.
+  3. Note the product handle and set PRODUCT_HANDLE below.
+  4. Edit prices / colours / tiers in CONFIG_JSON.
+
+  HOW IT WORKS
+  ------------
+  Cut vinyl is a single-colour decal cut by blade from a sheet of coloured
+  vinyl — no ink, no laminate. The customer uploads an SVG or PNG; this
+  editor flattens that artwork into a single-colour silhouette and lets
+  the customer pick the vinyl colour from the Oracal 651 palette.
+
+    • SVG upload  → flattened to a silhouette at 2000 px, so an SVG, a PNG
+                    and a JPG all go through the same steps below.
+    • PNG / JPG   → silhouette from the alpha channel, or from everything
+                    that is not the background on opaque images.
+
+  3 MM MINIMUM LINE
+  -----------------
+  The preview shows every stroke at 3 mm or more at the chosen size: see
+  thickenMask(). Only the preview changes. The uploaded file goes with the
+  order untouched, and Gheorghita fixes it in Illustrator if it needs it.
+
+  PRICES ARE PLACEHOLDERS: pricePerCm2, metallicMultiplier, airMult, minOrder.
+  Cut vinyl must stay at least 25% dearer than the sticker of the same size
+  and quantity (ve-sticker-editor, standard vinyl, dearest laminate).
+
+  Output to production: the chosen Oracal 651 code + the silhouette file
+  (the customer is reminded to send the print-ready artwork by email).
+
+  ARTWORK FILE HANDLING
+  ---------------------
+  Only the filename is sent in cart line item properties. Capture the print-
+  ready file via email after order, or plug in a Cloudinary unsigned preset
+  in the upload handler to attach a URL property automatically.
+{%- endcomment -%}
+
+{%- assign PRODUCT_HANDLE = 'custom-cut-vinyl-decal' -%}
+{%- assign sticker_product = all_products[PRODUCT_HANDLE] -%}
+{%- assign sticker_variant_id = sticker_product.variants.first.id -%}
+
+{%- capture CONFIG_JSON -%}
+{
+  "variantId": {{ sticker_variant_id | default: 0 | json }},
+  "currency": "£",
+  "minMm": 25,
+  "minLongestMm": 40,
+  "maxMm": 580,
+  "maxLongMm": 3000,
+  "bleedMm": 0,
+  "borderMm": 0,
+  "rectCornerMm": 0,
+  "defaultWidthMm": 75,
+  "pricePerCm2": 0.05,
+  "metallicMultiplier": 1.5,
+  "minPricePerSticker": 0.80,
+  "minOrder": 6.5,
+  "airMult": 1.2,
+  "groundLight": "{{ 've-stage-ground-light.svg' | asset_url }}",
+  "tiers": [
+    { "min": 1,   "mult": 1.00, "label": "1–9"     },
+    { "min": 10,  "mult": 0.68, "label": "10–24"   },
+    { "min": 25,  "mult": 0.50, "label": "25–49"   },
+    { "min": 50,  "mult": 0.45, "label": "50–99"   },
+    { "min": 100, "mult": 0.35, "label": "100–249" },
+    { "min": 250, "mult": 0.28, "label": "250–499" },
+    { "min": 500, "mult": 0.23, "label": "500+"    }
+  ],
+  "presets": [40, 75, 100, 150, 200, 300, 400, 580],
+  "defaultColourCode": "070",
+  "oracal651": [
+    { "code": "010", "name": "White",             "hex": "#FFFFFF" },
+    { "code": "020", "name": "Golden Yellow",     "hex": "#F5C501" },
+    { "code": "021", "name": "Yellow",            "hex": "#FFD500" },
+    { "code": "022", "name": "Light Yellow",      "hex": "#F4DA00" },
+    { "code": "023", "name": "Cream",             "hex": "#EEDC91" },
+    { "code": "025", "name": "Brimstone Yellow",  "hex": "#C8A02C" },
+    { "code": "026", "name": "Apricot",           "hex": "#F89E64" },
+    { "code": "028", "name": "Pastel Orange",     "hex": "#F58020" },
+    { "code": "034", "name": "Orange",            "hex": "#F58220" },
+    { "code": "047", "name": "Orange Red",        "hex": "#DC371B" },
+    { "code": "030", "name": "Dark Red",          "hex": "#B71017" },
+    { "code": "031", "name": "Red",               "hex": "#C8102E" },
+    { "code": "032", "name": "Light Red",         "hex": "#E83D2C" },
+    { "code": "085", "name": "Carmine Red",       "hex": "#B11226" },
+    { "code": "086", "name": "Burgundy",          "hex": "#6E1F23" },
+    { "code": "035", "name": "Pastel Pink",       "hex": "#F4B6C2" },
+    { "code": "041", "name": "Pink",              "hex": "#DA0F71" },
+    { "code": "045", "name": "Soft Pink",         "hex": "#F4A1AF" },
+    { "code": "040", "name": "Violet",            "hex": "#6F2C91" },
+    { "code": "042", "name": "Pastel Violet",     "hex": "#B19FC7" },
+    { "code": "043", "name": "Lavender",          "hex": "#B19BC7" },
+    { "code": "049", "name": "King Blue",         "hex": "#142E5C" },
+    { "code": "050", "name": "Dark Blue",         "hex": "#0F2A4E" },
+    { "code": "051", "name": "Gentian Blue",      "hex": "#14366F" },
+    { "code": "052", "name": "Azure Blue",        "hex": "#007FAE" },
+    { "code": "053", "name": "Light Blue",        "hex": "#4DA9DD" },
+    { "code": "054", "name": "Turquoise Blue",    "hex": "#00608F" },
+    { "code": "056", "name": "Ice Blue",          "hex": "#84C0DD" },
+    { "code": "057", "name": "Traffic Blue",      "hex": "#005CB9" },
+    { "code": "065", "name": "Cobalt Blue",       "hex": "#1F4F8B" },
+    { "code": "067", "name": "Sky Blue",          "hex": "#6CACE4" },
+    { "code": "055", "name": "Mint",              "hex": "#00A99D" },
+    { "code": "060", "name": "Dark Green",        "hex": "#006634" },
+    { "code": "061", "name": "Green",             "hex": "#008752" },
+    { "code": "062", "name": "Light Green",       "hex": "#00A14B" },
+    { "code": "063", "name": "Lime-Tree Green",   "hex": "#ABC72A" },
+    { "code": "064", "name": "Yellow Green",      "hex": "#C6CE2C" },
+    { "code": "066", "name": "Turquoise Green",   "hex": "#007368" },
+    { "code": "068", "name": "Mint Green",        "hex": "#71B997" },
+    { "code": "080", "name": "Brown",             "hex": "#5B3F2B" },
+    { "code": "081", "name": "Light Brown",       "hex": "#8E5B2E" },
+    { "code": "082", "name": "Beige",             "hex": "#D6BBA0" },
+    { "code": "083", "name": "Nut Brown",         "hex": "#6D4F35" },
+    { "code": "084", "name": "Chestnut Brown",    "hex": "#5C3818" },
+    { "code": "070", "name": "Black",             "hex": "#000000" },
+    { "code": "073", "name": "Dark Grey",         "hex": "#4A4F54" },
+    { "code": "074", "name": "Middle Grey",       "hex": "#75787B" },
+    { "code": "071", "name": "Grey",              "hex": "#58595B" },
+    { "code": "076", "name": "Telegrey 4",        "hex": "#707173" },
+    { "code": "075", "name": "Telegrey",          "hex": "#989B9D" },
+    { "code": "072", "name": "Light Grey",        "hex": "#A7A8AA" },
+    { "code": "090", "name": "Silver Metallic",   "hex": "#C7C7C7", "premium": true },
+    { "code": "091", "name": "Gold Metallic",     "hex": "#B89D5C", "premium": true },
+    { "code": "092", "name": "Copper Metallic",   "hex": "#A66E2C", "premium": true },
+    { "code": "093", "name": "Silver Grey Met.",  "hex": "#989B9D", "premium": true }
+  ]
+}
+{%- endcapture -%}
+
+<script>
+  /* Orders go on one line priced each (ve-piece.js). This map is only the line
+     VEFiles.toQuote parks the customer's file on when an order goes to a quote. */
+  window.VE_PRICE_VARIANTS = {};
+  {%- for v in sticker_product.variants -%}
+    window.VE_PRICE_VARIANTS[Math.round(parseFloat('{{ v.price | money_without_currency | remove: "," }}'))] = {{ v.id }};
+  {%- endfor -%}
+</script>
+
+{{ 've-editor.css' | asset_url | stylesheet_tag }}
+{%- render 've-editor-brand' -%}
+
+<div class="se-root">
+  <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
+
+  <section class="se-hero">
+    <h1 class="se-headline">Cut Vinyl <em>Decals</em></h1>
+    <p class="se-sub">Your logo cut out of one colour of vinyl, with no background. Upload a picture or a PDF. Posted UK-wide.</p>
+  </section>
+
+  <div class="se-body">
+  <div class="se-grid">
+
+    <section class="se-canvas-area">
+      <div class="se-canvas-wrap">
+        <canvas id="se-canvas" width="1500" height="1000" aria-label="Preview of your decal"></canvas>
+        <label class="se-overlay" for="se-file" id="se-overlay-start">
+          <span class="se-eg-tag"><b>Example.</b> Upload yours to see it here</span>
+        </label>
+        <div class="se-overlay is-hidden" id="se-overlay-work">
+          <span class="big" id="se-work-label"></span>
+          <span class="small" id="se-work-sub"></span>
+          <div class="se-progress"><div class="se-progress-bar" id="se-work-bar"></div></div>
+        </div>
+        <span class="se-flag" id="se-thin-flag" hidden>Thin details thickened to 3&nbsp;mm</span>
+        <span class="se-flag is-top" id="se-rough-flag" hidden>Check this: small picture, so its edges will look rough at this size</span>
+      </div>
+      <div class="se-legend">
+        <span class="se-legend-item"><span class="se-swatch is-rule"></span> Size</span>
+      </div>
+    </section>
+
+    <aside class="se-controls">
+      <div class="se-block">
+        <label class="se-label"><b>01</b> Artwork</label>
+        <input type="file" id="se-file" class="se-file" accept="image/svg+xml,image/png,image/jpeg,image/webp,application/pdf,.pdf,.ai,.eps">
+        <label for="se-file" class="se-upload-btn">
+          <span>Upload artwork</span>
+          <span class="hint">SVG · PNG · JPG · WEBP · PDF · AI</span>
+        </label>
+        <div class="se-filename is-empty" id="se-filename">No file selected</div>
+        <p class="se-note" id="se-shape-note" role="status" hidden></p>
+        <p class="se-note"><b>Cut vinyl is one colour.</b> However many colours your logo has, it is all cut in the one you pick below. A plain background is left out, and words inside a coloured shape are left open. Photos won’t work. Want your logo in full colour? <a href="/pages/sticker-editor">Printed stickers</a>.</p>
+        <p class="se-note"><b>No artwork?</b> <a href="/pages/get-a-quote">Get a free mockup and price</a> and we’ll design it for you. Only want words? <a href="/pages/window-lettering">Type them here</a>.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>02</b> Width</label>
+        <div class="se-size-row">
+          <div class="se-size-input">
+            <input type="number" id="se-width-input" min="2.5" max="58" step="0.1" value="7.5" inputmode="decimal" aria-label="Width in centimetres">
+            <span class="unit">cm wide</span>
+          </div>
+          <div class="se-size-input is-fixed">
+            <span class="val" id="se-height-out">7.5</span>
+            <input id="se-height-in" type="number" min="2.5" step="0.1" inputmode="decimal" aria-label="Height in centimetres" hidden>
+            <span class="unit">cm high</span>
+          </div>
+        </div>
+        <div class="se-slider-wrap">
+          <input type="range" id="se-width-slider" class="se-slider" min="25" max="580" step="1" value="75" aria-label="Width">
+          <div class="se-slider-ticks" id="se-ticks">
+            <span>2.5</span><span>21</span><span>39.5</span><span>58</span>
+          </div>
+        </div>
+        <div class="se-size-chips" id="se-presets"></div>
+        <p class="se-subnote">For scale: a £1 coin is 2.3&nbsp;cm across, a bank card 8.6&nbsp;cm wide and a sheet of A4 21&nbsp;cm wide.</p>
+        <p class="se-subnote">Height follows your artwork. Up to 58&nbsp;cm on the shorter side, the width of our cutter; the longer side can run on. Bigger? <a href="/pages/get-a-quote" id="se-bigger">Get a free mockup and price</a>.</p>
+        <p class="se-subnote">Thin details are thickened to 3&nbsp;mm in the preview, the thinnest we cut. Want small lettering on a small decal? <a href="/pages/sticker-editor">Printed stickers</a> keep it sharp.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>03</b> Colour</label>
+        <div class="se-colour-readout">
+          <span class="swatch" id="se-colour-swatch"></span>
+          <div class="info">
+            <span class="name" id="se-colour-name"></span>
+            <span class="meta">
+              Oracal 651, <b class="ve-code" id="se-colour-code"></b><span id="se-colour-prem" hidden>, metallic</span>
+            </span>
+          </div>
+        </div>
+        <div class="se-colour-grid" id="se-colours"></div>
+        <p class="se-subnote">All Oracal 651 vinyl. Metallic colours have a yellow corner and <span id="se-metal">cost more</span>. Screens show colours a little differently: if the shade has to match something, say so in the notes.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>04</b> Air release vinyl</label>
+        <div class="se-size-chips se-chips-tight" id="se-air">
+          <button type="button" class="se-preset is-active" data-air="No">No</button>
+          <button type="button" class="se-preset" data-air="Yes">Yes <small id="se-air-extra"></small></button>
+        </div>
+        <p class="se-subnote">Easier to put on yourself, most of all on bigger ones: tiny channels in the glue let trapped air out, so it goes on without bubbles. Not for glass.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>05</b> Quantity</label>
+        <div class="se-qty-row">
+          <button type="button" class="se-qty-btn" data-step="-1">−</button>
+          <input type="number" id="se-qty" value="1" min="1" step="1" inputmode="numeric" autocomplete="off" aria-label="Quantity">
+          <button type="button" class="se-qty-btn" data-step="1">+</button>
+        </div>
+        <div class="se-tiers" id="se-tiers"></div>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label"><b>06</b> Fitting</label>
+        <div class="se-size-chips se-chips-tight" id="se-fit">
+          <button type="button" class="se-preset is-active" data-fit="no">Supply only</button>
+          <button type="button" class="se-preset" data-fit="yes">Ask for a fitting quote</button>
+        </div>
+        <input class="ved-field se-postcode" id="se-fit-pc" maxlength="10" placeholder="Postcode for the fitting, e.g. HA4 8NQ" aria-label="Postcode for the fitting quote" hidden>
+        <p class="se-subnote" id="se-fit-note">We post it, ready to fit.</p>
+      </div>
+
+      <div class="se-block">
+        <label class="se-label" for="se-notes"><b>07</b> Notes for us</label>
+        <textarea class="se-notes" id="se-notes" maxlength="400" placeholder="What is it going on? Inside or outside glass, a shade to match, a deadline…"></textarea>
+      </div>
+
+      <p class="se-post" id="se-post"></p>
+      <div class="ve-paybar">
+      <div class="se-summary">
+        <div class="se-summary-row">
+          <span>Price each</span><span class="val" id="se-unit-price">£0.00</span>
+        </div>
+        <div class="se-summary-row is-total">
+          <span id="se-total-lab">Total</span><span class="val" id="se-total">£0.00</span>
+        </div>
+      </div>
+      <button type="button" class="se-cart" id="se-cart">
+        <span>Add to cart</span>
+      </button>
+      </div>
+
+      <div class="se-flash" id="se-flash" role="status"></div>
+
+      <div class="se-disclaimer">Preview is indicative: colours in your file are flattened to your chosen vinyl.</div>
+    </aside>
+  </div>
+  </div>
+</div>
+
+<script type="module">
+(function() {
+  'use strict';
+
+  const CONFIG = {{ CONFIG_JSON }};
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  // ---------- DOM ----------
+  const canvas    = $('#se-canvas');
+  const ctx       = canvas.getContext('2d');
+  const fileInput = $('#se-file');
+  const ovStart   = $('#se-overlay-start');
+  const ovWork    = $('#se-overlay-work');
+  const workLabel = $('#se-work-label');
+  const workSub   = $('#se-work-sub');
+  const workBar   = $('#se-work-bar');
+  const fileName  = $('#se-filename');
+  const shapeNote = $('#se-shape-note');
+  const widthInput  = $('#se-width-input');
+  const widthSlider = $('#se-width-slider');
+  const heightOut   = $('#se-height-out');
+  const heightIn    = $('#se-height-in');
+  const ticks       = $('#se-ticks');
+  const stage       = $('.se-canvas-wrap');
+  const thinFlag    = $('#se-thin-flag');
+  const qInput    = $('#se-qty');
+  const presetWrap= $('#se-presets');
+  const colourGrid    = $('#se-colours');
+  const colourSwatch  = $('#se-colour-swatch');
+  const colourName    = $('#se-colour-name');
+  const colourCodeEl  = $('#se-colour-code');
+  const colourPremEl  = $('#se-colour-prem');
+  const tierWrap  = $('#se-tiers');
+  const unitOut   = $('#se-unit-price');
+  const totOut    = $('#se-total');
+  const cartBtn   = $('#se-cart');
+  const flash     = $('#se-flash');
+
+  // ---------- State ----------
+  const defaultColour =
+    CONFIG.oracal651.find(c => c.code === CONFIG.defaultColourCode) ||
+    CONFIG.oracal651[0];
+
+  const state = {
+    image:    null,        // recoloured canvas/img used by the preview
+    imageName: null,
+    imageSource: null,     // 'svg' or 'raster'
+    rasterMask: null,      // monochrome silhouette canvas (white on transparent)
+    work: null,            // downscaled copy of the mask for the 3 mm check
+    thick: null,           // canvas of the strokes thickened to 3 mm, null when nothing is thin
+    thickAt: 0,            // the width in mm that thick was worked out for
+    hasAlpha: true,        // cut vinyl is always a silhouette
+    aspect: 1,
+    width:  CONFIG.defaultWidthMm,
+    height: CONFIG.defaultWidthMm,
+    qty: 1,
+    colourCode: defaultColour.code,
+    colourHex:  defaultColour.hex,
+    colourName: defaultColour.name,
+    isPremium:  !!defaultColour.premium,
+    lightGround: false,    // dark vinyl sits on the light version of the ground
+    air: false,
+    fit: false
+  };
+  /* the next design (or a Back press) starts from the last size, colour and quantity */
+  const KEEP = ['width', 'colourCode', 'colourHex', 'colourName', 'isPremium', 'air', 'qty'], last = VEFiles.start('cut-vinyl');
+  KEEP.forEach(k => { if (last[k] != null) state[k] = last[k]; });
+  qInput.value = state.qty;
+  if (last.notes) $('#se-notes').value = last.notes;
+  document.querySelectorAll('#se-air .se-preset').forEach(b => b.classList.toggle('is-active', (b.dataset.air === 'Yes') === state.air));
+
+  const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const showFlash = (msg, kind) => {
+    VEFiles.tell(flash, msg);
+    flash.className = 'se-flash is-' + (kind || 'error');
+    clearTimeout(showFlash.t);
+    if (kind === 'success') showFlash.t = setTimeout(() => { flash.className = 'se-flash'; }, 8000);
+    else VEFiles.until(() => { flash.className = 'se-flash'; });
+  };
+  const showWork = (label, sub, pct) => {
+    ovStart.classList.add('is-hidden');
+    ovWork.classList.remove('is-hidden');
+    workLabel.textContent = label;
+    workSub.textContent = sub || '';
+    workBar.style.width = (pct != null ? Math.max(0, Math.min(100, pct)) : 0) + '%';
+  };
+  const hideWork = () => {
+    ovStart.classList.add('is-hidden');
+    ovWork.classList.add('is-hidden');
+  };
+
+  // ---------- Build UI bits ----------
+  CONFIG.presets.forEach(mm => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-preset';
+    b.dataset.size = mm;
+    b.textContent = (mm / 10) + ' cm';
+    presetWrap.appendChild(b);
+  });
+
+  // Light/dark helper — light swatches need an extra ring against the dark UI bg
+  function hexLum(hex) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substr(0,2), 16);
+    const g = parseInt(h.substr(2,2), 16);
+    const b = parseInt(h.substr(4,2), 16);
+    return 0.299*r + 0.587*g + 0.114*b;
+  }
+  function isLightHex(hex) {
+    return hexLum(hex) > 200;
+  }
+  /* The stage stays the brand ground; a dark vinyl that would sink into the navy gets its light version. */
+  function setGround() {
+    state.lightGround = hexLum(state.colourHex) < 110;
+    stage.style.background = state.lightGround ? '#EAEEF4 url("' + CONFIG.groundLight + '") center / cover no-repeat' : '';
+  }
+
+  CONFIG.oracal651.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'se-swatch-btn';
+    if (c.premium)         b.classList.add('is-premium');
+    if (isLightHex(c.hex)) b.classList.add('is-light');
+    if (c.code === state.colourCode) b.classList.add('is-active');
+    b.dataset.code = c.code;
+    b.style.background = c.hex;
+    b.title = c.name + ' · Oracal 651 #' + c.code + (c.premium ? ' (metallic)' : '');
+    b.setAttribute('aria-label', b.title);
+    colourGrid.appendChild(b);
+  });
+
+  CONFIG.tiers.forEach((t, i) => {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'se-tier';
+    row.dataset.idx = i;
+    tierWrap.appendChild(row);
+  });
+  /* a quantity row sets that quantity */
+  tierWrap.addEventListener('click', (e) => {
+    const r = e.target.closest('.se-tier'); if (!r) return;
+    qInput.value = CONFIG.tiers[r.dataset.idx].min;
+    qInput.dispatchEvent(new Event('input'));
+  });
+
+  // ---------- Pricing ----------
+  /* PLACEHOLDER PRICES, first pass: pricePerCm2, minOrder and airMult in CONFIG.
+     minOrder is what one piece costs at least: the set-up rides on the first piece, so
+     every extra piece still adds its own price and 3 can never cost the same as 5. */
+  function tierFor(qty) {
+    let chosen = CONFIG.tiers[0], idx = 0;
+    for (let i = 0; i < CONFIG.tiers.length; i++) {
+      if (qty >= CONFIG.tiers[i].min) { chosen = CONFIG.tiers[i]; idx = i; }
+    }
+    return { tier: chosen, idx };
+  }
+  const airMult = () => state.air ? CONFIG.airMult : 1;
+  function baseUnit() {
+    const areaCm2 = (state.width / 10) * (state.height / 10);
+    const metalMult = state.isPremium ? CONFIG.metallicMultiplier : 1;
+    return Math.max(areaCm2 * CONFIG.pricePerCm2 * metalMult, CONFIG.minPricePerSticker);
+  }
+  /* Bracket (marginal) pricing. Each tier multiplier applies ONLY to the units that
+     fall inside that band, like tax bands. Previously the band rate was applied
+     retroactively to EVERY unit, so crossing a threshold made the whole order
+     cheaper -- 9 units cost more than 10, 99 cost more than 100. Marginal banding
+     means every extra unit adds a positive amount, so the total can never fall as
+     quantity rises. */
+  function rawTotal(qty) {
+    const base = baseUnit();
+    const T = CONFIG.tiers;
+    let total = 0;
+    for (let i = 0; i < T.length && qty >= T[i].min; i++) {
+      const bandEnd = (i + 1 < T.length) ? T[i + 1].min - 1 : Infinity;
+      const units   = Math.min(qty, bandEnd) - T[i].min + 1;
+      total += units * Math.max(base * T[i].mult, CONFIG.minPricePerSticker);
+    }
+    return (total + Math.max(0, CONFIG.minOrder - base)) * airMult();
+  }
+  /* price each to the penny: one cart line, the variant for that price x the real quantity */
+  function quote() {
+    return VEPiece.quote(rawTotal, state.qty);
+  }
+  function refreshPricing() {
+    VEFiles.keep('cut-vinyl', Object.fromEntries(KEEP.map(k => [k, state[k]])));
+    const q = quote(), extra = (k, v) => VEFiles.extra(state, k, v, () => quote().total);
+    unitOut.textContent = fmt(q.each);
+    totOut.textContent  = fmt(q.total);
+    unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
+    document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
+    document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
+    $('#se-air-extra').textContent = extra('air', true);
+    const metal = extra('isPremium', !state.isPremium).slice(1);   /* "£3.20", or "ame price" when the smallest price covers both */
+    $('#se-metal').textContent = /£/.test(metal) ? 'add ' + metal + ' to this order' : 'cost the same at this size';
+    const { idx } = tierFor(state.qty);
+    tierWrap.querySelectorAll('.se-tier').forEach(el => {
+      const from = CONFIG.tiers[el.dataset.idx].min, at = VEPiece.quote(rawTotal, from);
+      el.classList.toggle('is-active', Number(el.dataset.idx) === idx);
+      el.innerHTML = '<b>' + from + ' for ' + fmt(at.total) + '</b>' + (from > 1 ? '<span>' + fmt(at.each) + ' each</span>' : '');
+    });
+  }
+
+  // ---------- Image loading helpers ----------
+  function readAsDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = () => rej(new Error('File read failed'));
+      r.readAsDataURL(file);
+    });
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => res(img);
+      img.onerror = () => rej(new Error('Image decode failed'));
+      img.src = src;
+    });
+  }
+  // Returns true if the image has any meaningfully transparent pixels.
+  // SVGs, PNGs/WebPs with alpha → true. JPGs and opaque PNGs → false.
+  function hasTransparency(img) {
+    const W = 200;
+    const aspect = img.height / img.width;
+    const H = Math.max(1, Math.round(W * aspect));
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0, W, H);
+    const data = cx.getImageData(0, 0, W, H).data;
+    let transparent = 0;
+    const step = 4 * 4;
+    for (let i = 3; i < data.length; i += step) {
+      if (data[i] < 240) { transparent++; if (transparent > 30) return true; }
+    }
+    return false;
+  }
+  // Crop a transparent image to the bounding box of its visible pixels.
+  // Returns { canvas, w, h } or null if image has no visible pixels.
+  function cropToAlphaBBox(img) {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth || img.width;
+    c.height = img.naturalHeight || img.height;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0);
+    const data = cx.getImageData(0, 0, c.width, c.height).data;
+    let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+    for (let y = 0; y < c.height; y++) {
+      for (let x = 0; x < c.width; x++) {
+        if (data[(y * c.width + x) * 4 + 3] > 20) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) return null;
+    const pad = Math.max(4, Math.round(Math.max(maxX - minX, maxY - minY) * 0.02));
+    const x = Math.max(0, minX - pad);
+    const y = Math.max(0, minY - pad);
+    const w = Math.min(c.width  - x, maxX - minX + 1 + pad * 2);
+    const h = Math.min(c.height - y, maxY - minY + 1 + pad * 2);
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    out.getContext('2d').drawImage(c, -x, -y);
+    return { canvas: out, w, h };
+  }
+
+  // ---------- Silhouette helpers (die-cut rendering) ----------
+  function buildSilhouette(srcImg, drawW, drawH, dilatePx, color) {
+    const margin = Math.ceil(dilatePx) + 4;
+    const W = Math.ceil(drawW) + margin * 2;
+    const H = Math.ceil(drawH) + margin * 2;
+
+    // 1) tinted silhouette of source at target size
+    const sil = document.createElement('canvas');
+    sil.width = W; sil.height = H;
+    const sx = sil.getContext('2d');
+    sx.drawImage(srcImg, margin, margin, drawW, drawH);
+    sx.globalCompositeOperation = 'source-in';
+    sx.fillStyle = color;
+    sx.fillRect(0, 0, W, H);
+
+    if (dilatePx <= 0.5) return { canvas: sil, margin };
+
+    // 2) dilate by drawing the silhouette around a ring of offsets
+    const out = document.createElement('canvas');
+    out.width = W; out.height = H;
+    const ox = out.getContext('2d');
+    const steps = Math.max(24, Math.ceil(dilatePx * 3));
+    for (let i = 0; i < steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      ox.drawImage(sil, Math.cos(a) * dilatePx, Math.sin(a) * dilatePx);
+    }
+    // fill any pinholes by also stamping at center
+    ox.drawImage(sil, 0, 0);
+    // recolor uniformly (in case alpha stacking made it look uneven)
+    ox.globalCompositeOperation = 'source-in';
+    ox.fillStyle = color;
+    ox.fillRect(0, 0, W, H);
+
+    return { canvas: out, margin };
+  }
+
+  // Rounded-rectangle "cut shape" for opaque images (JPGs, images without alpha).
+  // Returns the same { canvas, margin } shape as buildSilhouette so the rest of
+  // the render pipeline (drop shadow, finish overlay mask, inner sheen) is identical.
+  function buildRectShape(drawW, drawH, dilatePx, color, radiusPx) {
+    const margin = Math.ceil(dilatePx) + 4;
+    const W = Math.ceil(drawW) + margin * 2;
+    const H = Math.ceil(drawH) + margin * 2;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const cx = c.getContext('2d');
+    const x = margin - dilatePx, y = margin - dilatePx;
+    const w = drawW + dilatePx * 2, h = drawH + dilatePx * 2;
+    const r = Math.max(0, Math.min(w / 2, h / 2, radiusPx + dilatePx));
+    cx.beginPath();
+    cx.moveTo(x + r, y);
+    cx.lineTo(x + w - r, y);
+    cx.quadraticCurveTo(x + w, y, x + w, y + r);
+    cx.lineTo(x + w, y + h - r);
+    cx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    cx.lineTo(x + r, y + h);
+    cx.quadraticCurveTo(x, y + h, x, y + h - r);
+    cx.lineTo(x, y + r);
+    cx.quadraticCurveTo(x, y, x + r, y);
+    cx.closePath();
+    cx.fillStyle = color;
+    cx.fill();
+    return { canvas: c, margin };
+  }
+
+  // alpha bounds of an image (in image-pixel coords)
+  function alphaBounds(img) {
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0);
+    const data = cx.getImageData(0, 0, img.width, img.height).data;
+    let minX = img.width, minY = img.height, maxX = 0, maxY = 0;
+    let found = false;
+    for (let y = 0; y < img.height; y++) {
+      for (let x = 0; x < img.width; x++) {
+        if (data[(y * img.width + x) * 4 + 3] > 16) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          found = true;
+        }
+      }
+    }
+    if (!found) return { x: 0, y: 0, w: img.width, h: img.height };
+    return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+  }
+
+  // ---------- Canvas: dimension callout ----------
+  function dimLine(c, x1, y1, x2, y2, label) {
+    const u = canvas.width / (canvas.clientWidth || canvas.width);   /* canvas dots per screen dot, so labels read the same on a phone */
+    const ink = state.lightGround ? '#16233D' : '#FFFFFF';
+    c.save();
+    c.strokeStyle = ink;
+    c.fillStyle = ink;
+    c.lineWidth = Math.max(1.2, 0.8 * u);
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+
+    const isH = y1 === y2, k = 4 * u;
+    c.beginPath();
+    if (isH) { c.moveTo(x1, y1 - k); c.lineTo(x1, y1 + k); c.moveTo(x2, y2 - k); c.lineTo(x2, y2 + k); }
+    else { c.moveTo(x1 - k, y1); c.lineTo(x1 + k, y1); c.moveTo(x2 - k, y2); c.lineTo(x2 + k, y2); }
+    c.stroke();
+
+    c.font = '700 ' + Math.round(16 * u) + 'px "Barlow Condensed", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+    const tw = c.measureText(label).width + 12 * u, th = 22 * u;
+    c.fillStyle = '#16233D'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
+    c.fillStyle = '#E8F338'; c.fillText(label, cx, cy + 1);
+    c.restore();
+  }
+
+  // ---------- Main draw ----------
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Reserve canvas margin for dimension labels and bleed ring
+    const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
+    const padL = 16 * u, padT = 26 * u;
+    const availW = W - padL - 58 * u;
+    const availH = H - padT - (thinFlag.hidden ? 42 : thinFlag.offsetHeight + 49) * u;   /* room for the note, so it covers nothing */
+
+    if (!state.image) return;   // empty: the ground and the upload prompt
+
+    // The user-chosen W×H mm is the physical sticker size INCLUDING the
+    // white cut border. We map width = mm of the bounding silhouette.
+    // To preview that, we compute display rect from image aspect ratio,
+    // then scale border + bleed to match the chosen mm size.
+    const ar = state.aspect;
+
+    // Fit the (silhouette + border + bleed) bounding box to availW x availH
+    // Approach: draw original image scaled to a tentative size, then dilation
+    // adds to outer bounds. Solve iteratively but simply: scale image so that
+    // image_w + 2*(border+bleed) <= availW and image_h + 2*(border+bleed) <= availH.
+
+    // First decide image draw size using image aspect ratio
+    let imgW, imgH;
+    if (ar >= 1) {
+      imgW = availW;
+      imgH = imgW / ar;
+      if (imgH > availH) { imgH = availH; imgW = imgH * ar; }
+    } else {
+      imgH = availH;
+      imgW = imgH * ar;
+      if (imgW > availW) { imgW = availW; imgH = imgW / ar; }
+    }
+
+    // Translate chosen sticker width (state.width mm) into pixels-per-mm.
+    // We treat the longer side of the displayed image as state.width or state.height
+    // depending on what the user picked. Most straightforward: map the longer side
+    // of the image to the longer side of the chosen physical dimensions.
+    const physLong = Math.max(state.width, state.height);
+    const dispLong = Math.max(imgW, imgH);
+    const mmToPx = dispLong / physLong;
+
+    const borderPx = CONFIG.borderMm * mmToPx;
+    const expand   = borderPx;
+
+    // Shrink image so outer (image + border) fits inside avail*
+    const scale = Math.min(
+      (availW - expand * 2) / imgW,
+      (availH - expand * 2) / imgH,
+      1
+    );
+    if (scale > 0 && scale < 1) { imgW *= scale; imgH *= scale; }
+
+    const imgX = padL + (availW - imgW) / 2;
+    const imgY = padT + (availH - imgH) / 2;
+
+    // Nothing behind the letters: a thin soft shadow so it reads as a separate cut piece
+    ctx.save();
+    ctx.shadowColor = state.lightGround ? 'rgba(22,35,61,0.38)' : 'rgba(11,19,34,0.6)';
+    ctx.shadowBlur = 9;
+    ctx.shadowOffsetY = 3;
+    const clear = Math.max(imgW, imgH) * MARGIN;   // state.image carries the clear space round the art
+    ctx.drawImage(state.image, imgX - clear, imgY - clear, imgW + clear * 2, imgH + clear * 2);
+    ctx.restore();
+
+    // Dimension callouts based on decal bounding box
+    const outerL = imgX + 4;
+    const outerR = imgX + imgW - 4;
+    const outerT = imgY + 4;
+    const outerB = imgY + imgH - 4;
+
+    // Width (below)
+    dimLine(ctx, outerL, outerB + 24 * u, outerR, outerB + 24 * u, toCm(state.width) + ' cm');
+    // Height (right)
+    dimLine(ctx, outerR + 28 * u, outerT, outerR + 28 * u, outerB, toCm(state.height) + ' cm');
+
+    // top right: which colour this is
+    ctx.save();
+    const badge = 'Oracal 651, ' + state.colourCode + ' · ' + state.colourName + (state.isPremium ? ', metallic' : '');
+    ctx.font = '700 ' + Math.round(14 * u) + 'px "VE Zero", "Archivo Narrow", sans-serif';
+    const mm = ctx.measureText(badge);
+    const bx = Math.max(7 * u, outerR - mm.width - 7 * u);
+    const by = Math.max(4, outerT - 26 * u);
+    ctx.fillStyle = '#E8F338';
+    ctx.fillRect(bx - 7 * u, by, mm.width + 14 * u, 21 * u);
+    ctx.fillStyle = '#16233D';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(badge, bx, by + 11 * u);
+    ctx.restore();
+  }
+
+  // ---------- Cut-vinyl image conversion ----------
+  function isSvgFile(file) {
+    return (
+      file.type === 'image/svg+xml' ||
+      /\.svg$/i.test(file.name)
+    );
+  }
+  function readAsText(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = () => rej(new Error('SVG read failed'));
+      r.readAsText(file);
+    });
+  }
+  // Take an SVG markup string, rewrite all fills/strokes to hex, and ensure a
+  // root-level fill so anything inheriting picks it up too.
+  function recolourSvg(svgText, hex) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(svgText, 'image/svg+xml');
+    const root = doc.documentElement;
+    if (root.querySelector('parsererror')) {
+      throw new Error('SVG could not be parsed');
+    }
+    // Root: inherit by default
+    root.setAttribute('fill', hex);
+    // Walk all elements
+    doc.querySelectorAll('*').forEach(el => {
+      // attribute fill
+      const f = el.getAttribute('fill');
+      if (f !== null && f !== 'none') el.setAttribute('fill', hex);
+      // attribute stroke
+      const s = el.getAttribute('stroke');
+      if (s !== null && s !== 'none') el.setAttribute('stroke', hex);
+      // inline style
+      const style = el.getAttribute('style');
+      if (style) {
+        const rewritten = style
+          .replace(/fill\s*:\s*(?!none)[^;]+/gi,   'fill:'   + hex)
+          .replace(/stroke\s*:\s*(?!none)[^;]+/gi, 'stroke:' + hex);
+        el.setAttribute('style', rewritten);
+      }
+    });
+    return new XMLSerializer().serializeToString(doc);
+  }
+  // Render recoloured SVG to an HTMLImageElement (used by the canvas preview)
+  function svgToImage(svgText) {
+    return new Promise((res, rej) => {
+      const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('SVG render failed')); };
+      img.src = url;
+    });
+  }
+  // An SVG is drawn large enough for the preview, then treated like any other file.
+  function flattenSvg(img) {
+    const nw = img.naturalWidth || 1000, nh = img.naturalHeight || 1000, k = 2000 / Math.max(nw, nh);
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(nw * k)); c.height = Math.max(1, Math.round(nh * k));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+  // From a raster image, build a tightly-cropped silhouette MASK (white pixels
+  // where the design is, transparent elsewhere). Then recolour by multiplying.
+  function buildRasterMask(srcImg, real) {   /* real = the same picture in its own colours, for an SVG */
+    // First render at native size
+    const fullW = srcImg.naturalWidth || srcImg.width;
+    const fullH = srcImg.naturalHeight || srcImg.height;
+    const c = document.createElement('canvas');
+    c.width = fullW; c.height = fullH;
+    const cx = c.getContext('2d');
+    cx.drawImage(srcImg, 0, 0);
+    const imgData = cx.getImageData(0, 0, fullW, fullH);
+    const data = imgData.data;
+    // Detect alpha presence
+    let hasAlpha = false;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] < 240) { hasAlpha = true; break; }
+    }
+    // Cut vinyl is ONE colour, so every colour in the artwork becomes design:
+    // a red + yellow + black logo is cut as one solid shape in the chosen vinyl.
+    // With transparency: anything not transparent. Without: anything that is
+    // not the background, where the background is whatever the four corners
+    // agree on. (This used to be "anything dark", which silently dropped the
+    // light colours of a multi-colour logo.)
+    let bgR = 255, bgG = 255, bgB = 255;
+    if (!hasAlpha) {
+      const px = (x, y) => { const i = (y * fullW + x) * 4; return [data[i], data[i+1], data[i+2]]; };
+      const corners = [px(0, 0), px(fullW - 1, 0), px(0, fullH - 1), px(fullW - 1, fullH - 1)];
+      // median per channel, so one corner touching the artwork does not skew it
+      const med = k => corners.map(c => c[k]).sort((a, b) => a - b).slice(1, 3).reduce((a, b) => a + b, 0) / 2;
+      bgR = med(0); bgG = med(1); bgB = med(2);
+    }
+    const BG_TOLERANCE = 48;   // RGB distance; covers JPG noise and soft anti-aliased edges
+    // Build silhouette in-place: white where design is, transparent elsewhere
+    let minX = fullW, minY = fullH, maxX = -1, maxY = -1;
+    for (let y = 0; y < fullH; y++) {
+      for (let x = 0; x < fullW; x++) {
+        const i = (y * fullW + x) * 4;
+        const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+        let on;
+        if (hasAlpha) {
+          on = a > 20;
+        } else {
+          const dr = r - bgR, dg = g - bgG, db = b - bgB;
+          on = Math.sqrt(dr * dr + dg * dg + db * db) > BG_TOLERANCE;
+        }
+        if (on) {
+          data[i] = 255; data[i+1] = 255; data[i+2] = 255; data[i+3] = 255;
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        } else {
+          data[i+3] = 0;
+        }
+      }
+    }
+    cx.putImageData(imgData, 0, 0);
+    if (maxX < 0) {
+      // Empty — no design pixels detected
+      return null;
+    }
+    VEFiles.insides(real || srcImg, c);   /* words and pictures inside a coloured shape stay readable */
+    // Crop to tight bbox + small pad
+    const pad = Math.max(2, Math.round(Math.max(maxX - minX, maxY - minY) * 0.01));
+    const x = Math.max(0, minX - pad);
+    const y = Math.max(0, minY - pad);
+    const w = Math.min(fullW  - x, maxX - minX + 1 + pad * 2);
+    const h = Math.min(fullH - y, maxY - minY + 1 + pad * 2);
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    out.getContext('2d').drawImage(c, -x, -y);
+    return out;
+  }
+  // Fill a white-on-transparent mask with the chosen hex.
+  function colourMask(mask, hex) {
+    const out = document.createElement('canvas');
+    out.width = mask.width; out.height = mask.height;
+    const ctx = out.getContext('2d');
+    ctx.drawImage(mask, 0, 0);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = hex;
+    ctx.fillRect(0, 0, out.width, out.height);
+    return out;
+  }
+  // Refresh state.image to reflect the colour and the 3 mm strokes, without re-reading the file.
+  function repaint() {
+    if (state.rasterMask) state.image = colourMask(composeMask(), state.colourHex);
+  }
+
+  // ---------- 3 mm minimum line ----------
+  /* Vinyl thinner than 3 mm will not weed or stay down, and the customer should see that before
+     ordering. From the silhouette at the chosen size: a morphological opening finds what is thinner
+     than 3 mm, then those parts alone are thickened from their centre line, so a hairline becomes a
+     3 mm line instead of vanishing and everything already thick stays exactly as drawn. */
+  const MIN_LINE_MM = 3;
+  const WORK_LONG = 1200;     // px on the long side of the mask the check runs on
+  const MARGIN = 0.04;        // clear space round the art, as a share of its long side: 1.5 mm on the smallest decal
+  /* Squared distance from every pixel to the nearest "on" pixel, one pass per axis (Felzenszwalb).
+     The cost does not depend on the distance, so 3 mm on a small decal is as quick as on a big one. */
+  function distance2(on, w, h) {
+    const FAR = 1e10, LIM = 1e20, n = Math.max(w, h), d = new Float32Array(w * h);
+    const f = new Float64Array(n), g = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+    const sweep = (len) => {
+      let k = 0; v[0] = 0; z[0] = -LIM; z[1] = LIM;
+      for (let q = 1; q < len; q++) {
+        let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * (q - v[k]));
+        while (s <= z[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * (q - v[k])); }
+        k++; v[k] = q; z[k] = s; z[k + 1] = LIM;
+      }
+      k = 0;
+      for (let q = 0; q < len; q++) { while (z[k + 1] < q) k++; const t = q - v[k]; g[q] = t * t + f[v[k]]; }
+    };
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) f[x] = on[y * w + x] ? 0 : FAR;
+      sweep(w);
+      for (let x = 0; x < w; x++) d[y * w + x] = g[x];
+    }
+    for (let x = 0; x < w; x++) {
+      for (let y = 0; y < h; y++) f[y] = d[y * w + x];
+      sweep(h);
+      for (let y = 0; y < h; y++) d[y * w + x] = g[y];
+    }
+    return d;
+  }
+  /* The check runs on a copy of the mask, done once per file. A low threshold keeps hairlines that
+     downscaling has faded. inner = how deep each pixel sits inside the artwork, which does not change
+     with size, so moving the slider only has to redo the rest. */
+  function buildWorkMask(mask) {
+    const k = WORK_LONG / Math.max(mask.width, mask.height);
+    const artW = Math.max(1, Math.round(mask.width * k)), artH = Math.max(1, Math.round(mask.height * k));
+    const m = Math.round(WORK_LONG * MARGIN), w = artW + m * 2, h = artH + m * 2;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(mask, m, m, artW, artH);
+    const px = x.getImageData(0, 0, w, h).data, on = new Uint8Array(w * h), off = new Uint8Array(w * h);
+    for (let i = 0; i < on.length; i++) { on[i] = px[i * 4 + 3] > 63 ? 1 : 0; off[i] = 1 - on[i]; }
+    return { w, h, artW, on, inner: distance2(off, w, h) };
+  }
+  /* Returns a canvas of the thickened strokes (white on transparent), or null when nothing is thin. */
+  function thickenMask(work, pxPerMm) {
+    const { w, h, on, inner } = work, n = w * h, r = MIN_LINE_MM / 2 * pxPerMm, r2 = r * r;
+    if (r < 1) return null;              // 3 mm is about a pixel of the preview at this size
+    // opening: shrink by 1.5 mm, grow back. What cannot come back is thinner than 3 mm.
+    const core = new Uint8Array(n);
+    for (let i = 0; i < n; i++) core[i] = on[i] && inner[i] >= r2 ? 1 : 0;
+    const near = distance2(core, w, h), reach = (r + 0.5) * (r + 0.5);
+    const thin = new Uint8Array(n);
+    for (let i = 0; i < n; i++) thin[i] = on[i] && near[i] > reach ? 1 : 0;
+    // walk each thin part. The corners and points of thick shapes also fail the opening, so a part
+    // still joined to something thick must be a line: long enough, not just its edge, and not a
+    // short taper down to a point, which the blade cuts fine and a thick nib would only spoil.
+    const seen = new Uint8Array(n), list = new Int32Array(n), seeds = new Uint8Array(n);
+    const dust = Math.max(2, 0.05 * pxPerMm * pxPerMm), minLong = 1.8 * r, longTaper = 6 * r;
+    const onRidge = (i) => {     // the centre line: sits at least as deep as all its neighbours
+      const d = inner[i];
+      return d >= inner[i - 1] && d >= inner[i + 1] && d >= inner[i - w] && d >= inner[i + w] && d >= inner[i - w - 1] && d >= inner[i - w + 1] && d >= inner[i + w - 1] && d >= inner[i + w + 1];
+    };
+    let any = false;
+    for (let s = 0; s < n; s++) {
+      if (!thin[s] || seen[s]) continue;
+      let head = 0, tail = 0, contact = 0, x0 = w, x1 = 0, y0 = h, y1 = 0, ridge = 0, depth = 0, deepest = 0;
+      list[tail++] = s; seen[s] = 1;
+      while (head < tail) {
+        const i = list[head++], x = i % w, y = (i - x) / w;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        if (x > 0 && x < w - 1 && y > 0 && y < h - 1) {
+          if ((on[i - 1] && !thin[i - 1]) || (on[i + 1] && !thin[i + 1]) || (on[i - w] && !thin[i - w]) || (on[i + w] && !thin[i + w])) contact++;
+          if (onRidge(i)) { const d = Math.sqrt(inner[i]); ridge++; depth += d; if (d > deepest) deepest = d; }
+          for (let dy = -w; dy <= w; dy += w) for (let dx = -1; dx <= 1; dx++) {
+            const j = i + dy + dx;
+            if (thin[j] && !seen[j]) { seen[j] = 1; list[tail++] = j; }
+          }
+        }
+      }
+      const longest = Math.sqrt((x1 - x0 + 1) * (x1 - x0 + 1) + (y1 - y0 + 1) * (y1 - y0 + 1));
+      const tapers = ridge && depth / ridge < 0.7 * deepest && longest < longTaper;
+      const isLine = contact ? (tail >= 9 && longest >= minLong && contact / tail < 0.6 && !tapers) : tail >= dust;
+      if (isLine) for (let t = 0; t < tail; t++) {
+        const i = list[t];
+        if (i > w && i < n - w && onRidge(i)) { seeds[i] = 1; any = true; }
+      }
+    }
+    if (!any) return null;
+    const fat = distance2(seeds, w, h), c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d'), id = x.createImageData(w, h), px = id.data;
+    let grew = 0;
+    for (let i = 0; i < n; i++) if (fat[i] <= r2) {
+      if (!on[i]) grew++;
+      px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = px[i * 4 + 3] = 255;
+    }
+    if (!grew) return null;
+    // what the thickening adds, as a share of the artwork or of the gaps in it, whichever is smaller
+    const ink = on.reduce((t, v) => t + v, 0), box = work.artW * (h - w + work.artW);
+    c.grown = grew / Math.max(box / 20, Math.min(ink, box - ink));
+    x.putImageData(id, 0, 0);
+    return c;
+  }
+  /* the silhouette plus the thickened strokes, no bigger than the preview needs */
+  function composeMask() {
+    const m = state.rasterMask, long = Math.max(m.width, m.height), k = Math.min(1, 2000 / long);
+    const w = Math.max(1, Math.round(m.width * k)), h = Math.max(1, Math.round(m.height * k)), pad = Math.round(long * k * MARGIN);
+    const c = document.createElement('canvas');
+    c.width = w + pad * 2; c.height = h + pad * 2;
+    const x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(m, pad, pad, w, h);
+    if (state.thick) x.drawImage(state.thick, 0, 0, c.width, c.height);
+    return c;
+  }
+  let thickTimer;
+  function refreshThickness() {
+    clearTimeout(thickTimer);
+    if (!state.work || state.thickAt === state.width) return;
+    state.thickAt = state.width;
+    state.thick = thickenMask(state.work, state.work.artW / state.width);
+    thinFlag.hidden = !state.thick;
+    thinFlag.innerHTML = tooFine(state.thick) ? 'Fix this first: too fine at this size <button type="button">Find the right size</button>' : 'Thin details thickened to 3&nbsp;mm';
+    repaint();
+  }
+  /* over a fiftieth added, and small letters run together */
+  function tooFine(thick) { return !!thick && thick.grown > 0.02; }
+  /* one tap: the smallest width where they stay apart, or the news that none we cut is big enough */
+  thinFlag.addEventListener('click', (e) => {
+    if (e.target.tagName !== 'BUTTON') return;
+    const at = mm => tooFine(thickenMask(state.work, state.work.artW / mm)), top = widestMm();
+    e.target.textContent = 'Looking…';
+    setTimeout(() => {
+      let lo = state.width, hi = lo;
+      while (hi < top && at(hi)) { lo = hi; hi = Math.min(top, hi * 1.5); }
+      if (hi === top && at(top)) { thinFlag.innerHTML = 'Fix this first: too fine to cut. Try <a href="/pages/sticker-editor">printed stickers</a>'; return; }
+      for (let i = 0; i < 4; i++) { const mid = (lo + hi) / 2; if (at(mid)) lo = mid; else hi = mid; }
+      applyWidth(Math.ceil(hi / 10) * 10); refreshThickness(); refreshPricing(); draw();
+      widthSlider.focus({ preventScroll: true });
+    }, 30);
+  });
+  /* the slider moves faster than this needs to run */
+  function queueThickness() {
+    clearTimeout(thickTimer);
+    thickTimer = setTimeout(() => { refreshThickness(); draw(); }, 140);
+  }
+  function clearArtwork() {
+    clearTimeout(thickTimer);
+    state.image = state.rasterMask = state.work = state.thick = null;
+    state.thickAt = 0;
+    thinFlag.hidden = true;
+  }
+  /* Until they upload something: our example name in the colour they pick. It has no file, so it can't be ordered. */
+  async function example() {
+    try { await Promise.all([document.fonts.load('italic 900 300px "Barlow Condensed"'), document.fonts.load('700 14px "VE Zero"', '0')]); } catch (e) {}
+    if (state.file) return;
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = 1500; c.height = 500;
+    x.font = 'italic 900 400px "Barlow Condensed", sans-serif'; x.fillStyle = '#FFFFFF'; x.fillText('KERVO', 60, 400);
+    state.rasterMask = cropToAlphaBBox(c).canvas;
+    state.aspect = state.rasterMask.width / state.rasterMask.height;
+    applyWidth(state.want, { again: 1 }); repaint(); refreshPricing(); draw();
+  }
+
+  // ---------- File handling ----------
+  /* PDF, AI and EPS can’t be drawn here, but they carry their page size: price that shape, not the last one */
+  async function pageShape(file) {
+    const t = new TextDecoder('latin1').decode(await file.arrayBuffer());
+    const m = /\/MediaBox\s*\[([^\]]+)\]/.exec(t) || /%%BoundingBox:([^\r\n]+)/.exec(t);
+    const b = m ? m[1].trim().split(/\s+/).map(Number) : [];
+    const w = b[2] - b[0], h = b[3] - b[1];
+    return w > 0 && h > 0 ? (/\/Rotate\s+(90|270)\b/.test(t) ? h / w : w / h) : 0;
+  }
+  /* no shape in the file: the customer types the height, so the price is never a guess */
+  function askHeight(ask) {
+    heightIn.hidden = !ask; heightOut.hidden = ask; heightIn.parentNode.classList.toggle('is-fixed', !ask);
+    if (ask) heightIn.value = toCm(state.height);
+  }
+  heightIn.addEventListener('change', () => {
+    const h = parseFloat(heightIn.value) * 10;
+    if (h > 0) { state.aspect = state.fileAspect = state.width / h; applyWidth(state.width); heightIn.value = toCm(state.height); refreshPricing(); }
+  });
+  async function processFile(file, was) {   /* was = the design it was sold with, when it comes back from the cart */
+    if (!file) return;
+    const still = state.file ? ' We still have ' + state.imageName + '.' : '';
+    if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(file.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(file.type) || !file.size) {
+      showFlash('Not added: ' + (file.size ? 'we can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'that file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showFlash('Not added: that file is over 20 MB. Save a smaller copy and upload that.' + still, 'error');
+      return;
+    }
+    state.file = file; state.srcPx = 0;
+    state.imageName = file.name;
+    shapeNote.hidden = true; askHeight(false);
+    try {
+      const svgPath = isSvgFile(file);
+      showWork('Reading your artwork', file.name, 25);
+
+      let mask;
+      if (svgPath) {
+        const text = await readAsText(file);
+        const flat = flattenSvg(await svgToImage(text));
+        mask = buildRasterMask(flat, flattenSvg(await svgToImage(text))) || flat;
+        state.imageSource = 'svg';
+      } else {
+        const dataUrl = await readAsDataURL(file);
+        const origImg = await loadImage(dataUrl);
+        state.srcPx = origImg.naturalWidth;
+        showWork('Finding its outline', file.name, 60);
+        mask = buildRasterMask(origImg);
+        if (!mask) throw new Error('No artwork detected (image appears empty)');
+        state.imageSource = 'raster';
+      }
+      state.rasterMask = mask;
+      state.aspect     = mask.width / mask.height;
+      state.work       = buildWorkMask(mask);
+      state.thick      = null;
+      state.thickAt    = 0;
+      state.imageName  = file.name;
+      state.hasAlpha   = true;     // cut vinyl is always a silhouette
+      /* a photo fills its whole frame, so it comes out as a plain block */
+      const tiny = document.createElement('canvas'), tx = tiny.getContext('2d'); tiny.width = tiny.height = 50; tx.drawImage(mask, 0, 0, 50, 50);
+      if (tx.getImageData(0, 0, 50, 50).data.filter((v, i) => i % 4 === 3 && v > 128).length > 2300) { shapeNote.hidden = false; shapeNote.innerHTML = '<b>Check this:</b> this picture fills its whole frame, like a photo does, so we would cut one solid block, as shown. For a picture in full colour, use <a href="/pages/sticker-editor">Printed stickers</a>.'; }
+
+      // Re-derive H from the new aspect using the width they asked for, then the 3 mm check for that size.
+      applyWidth(state.want, { again: 1 });
+      repaint();
+      refreshThickness();
+
+      fileName.classList.remove('is-empty');
+      const tagLabel = svgPath ? 'Sharp at any size' : 'Cut as one shape';
+      fileName.innerHTML = '<span class="tag">' + tagLabel + '</span>' + file.name;
+      cartBtn.disabled = false;
+      hideWork();
+      refreshPricing();
+      draw();
+    } catch (e) {
+      console.error(e);
+      /* no preview for this one, but the file itself still goes with the order */
+      clearArtwork();
+      fileName.classList.remove('is-empty');
+      fileName.innerHTML = '<span class="tag">No preview</span>' + file.name;
+      cartBtn.disabled = false;
+      const shape = await pageShape(file);
+      state.aspect = state.fileAspect = shape || (was && was.fileAspect) || 1;
+      applyWidth(state.want, { again: 1 });
+      askHeight(!shape);
+      shapeNote.hidden = false;
+      VEFiles.tell(shapeNote, shape
+        ? 'Check this: we can’t show this file here, but it comes to us with your order. The price covers the whole page of the file, white space included. To pay for the artwork alone, upload it as a PNG.'
+        : 'Still to do: type the height of your artwork below, next to the width, so the price is right. We can’t show this file or read its shape.');
+      hideWork();
+      refreshPricing();
+      draw();
+    }
+  }
+
+  fileInput.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) processFile(f);
+  });
+
+  // ---------- Size (width is the controlling dimension) ----------
+  function clampInt(el, min, max, fallback) {
+    let v = parseInt(el.value, 10);
+    if (isNaN(v)) v = fallback;
+    v = Math.max(min, Math.min(max, v));
+    el.value = v;
+    return v;
+  }
+  const toCm = mm => String(Math.round(mm) / 10);
+  /* The cutter takes 58 cm, so the SHORTER side stops there and the longer side runs on along the roll. */
+  function widestMm() {
+    const ar = state.aspect || 1;
+    return Math.floor(ar >= 1 ? Math.min(CONFIG.maxMm * ar, CONFIG.maxLongMm) : Math.min(CONFIG.maxMm, CONFIG.maxLongMm * ar));
+  }
+  function applyWidth(widthMm, opts) {
+    opts = opts || {};
+    const ar = state.aspect || 1;
+    // every side at least minMm, the longest side at least minLongestMm, the blade sets the top
+    const lo = Math.ceil(Math.max(CONFIG.minMm, CONFIG.minMm * ar, CONFIG.minLongestMm * Math.min(ar, 1)));
+    const hi = Math.max(lo, widestMm());
+    if (!opts.again) state.want = widthMm;   /* what they asked for: another file starts from that, not from where the last one had to stop */
+    const w = Math.max(lo, Math.min(hi, Math.round(widthMm)));
+    const h = Math.round(w / ar);
+    state.width  = w;
+    state.height = h;
+    // Reflect into the controls (skip the source field to avoid caret jumping).
+    if (widthInput) { widthInput.min = lo / 10; widthInput.max = hi / 10; }
+    if (widthInput  && opts.from !== 'input')  widthInput.value  = toCm(w);
+    if (widthSlider) {
+      widthSlider.min = lo; widthSlider.max = hi;
+      if (opts.from !== 'slider') widthSlider.value = w;
+      widthSlider.style.setProperty('--filled', (hi > lo ? ((w - lo) / (hi - lo)) * 100 : 100) + '%');
+    }
+    presetWrap.querySelectorAll('.se-preset').forEach(b => { b.style.display = (Number(b.dataset.size) < lo || Number(b.dataset.size) > hi) ? 'none' : ''; });
+    Array.from(ticks.children).forEach((t, i) => { t.textContent = toCm(lo + (hi - lo) * i / 3); });
+    if (heightOut) heightOut.textContent = toCm(h);
+    syncPresets();
+    $('#se-rough-flag').hidden = !(state.work && state.srcPx && state.srcPx / (w / 10) < 15);
+    if (state.work) queueThickness();
+  }
+  /* typing: a half-typed number must not jump about, so the box is only tidied on leaving it */
+  widthInput.addEventListener('input', () => {
+    const v = parseFloat(widthInput.value) * 10;
+    if (isNaN(v)) return;
+    applyWidth(v, { from: 'input' });
+    refreshPricing(); draw();
+  });
+  widthInput.addEventListener('change', () => {
+    if (state.work && parseFloat(widthInput.value) * 10 > widestMm() + 1) showFlash('Check this: the biggest we cut this in one piece is ' + toCm(widestMm()) + ' cm wide (58 cm on the shorter side). Need it bigger? Use the link under the size and we will price it.', 'error');
+    applyWidth((parseFloat(widthInput.value) * 10) || CONFIG.defaultWidthMm);
+    refreshPricing(); draw();
+  });
+  widthSlider.addEventListener('input', () => {
+    applyWidth(Number(widthSlider.value), { from: 'slider' });
+    refreshPricing(); draw();
+  });
+  presetWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    applyWidth(Number(b.dataset.size));
+    refreshPricing(); draw();
+  });
+  function syncPresets() {
+    presetWrap.querySelectorAll('.se-preset').forEach(b => {
+      b.classList.toggle('is-active', Number(b.dataset.size) === state.width);
+    });
+  }
+
+  // ---------- Colour picker ----------
+  function updateColourReadout() {
+    if (colourSwatch) {
+      colourSwatch.style.background = state.colourHex;
+      colourSwatch.classList.toggle('has-fill', true);
+    }
+    if (colourName)   colourName.textContent   = state.colourName;
+    if (colourCodeEl) colourCodeEl.textContent = state.colourCode;
+    if (colourPremEl) {
+      if (state.isPremium) colourPremEl.removeAttribute('hidden');
+      else                 colourPremEl.setAttribute('hidden', '');
+    }
+  }
+  function applyColour(code) {
+    const def = CONFIG.oracal651.find(c => c.code === code);
+    if (!def) return;
+    state.colourCode = def.code;
+    state.colourHex  = def.hex;
+    state.colourName = def.name;
+    state.isPremium  = !!def.premium;
+    // Refresh swatch grid active state
+    colourGrid.querySelectorAll('.se-swatch-btn').forEach(b => {
+      b.classList.toggle('is-active', b.dataset.code === code);
+    });
+    updateColourReadout();
+    setGround();
+    repaint();
+    refreshPricing();
+    draw();
+  }
+  colourGrid.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-swatch-btn'); if (!b) return;
+    applyColour(b.dataset.code);
+  });
+
+  // ---------- Air release ----------
+  $('#se-air').addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    state.air = b.dataset.air === 'Yes';
+    $('#se-air').querySelectorAll('.se-preset').forEach(x => x.classList.toggle('is-active', x === b));
+    refreshPricing();
+  });
+
+  // ---------- Fitting quote: nothing charged, we price it after the order ----------
+  $('#se-fit').addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'); if (!b) return;
+    state.fit = b.dataset.fit === 'yes';
+    $('#se-fit').querySelectorAll('.se-preset').forEach(x => x.classList.toggle('is-active', x === b));
+    $('#se-fit-pc').hidden = !state.fit;
+    $('#se-fit-note').textContent = state.fit ? 'We price fitting after your order. Nothing extra to pay now.' : 'We post it, ready to fit.';
+  });
+
+  // ---------- Quantity ----------
+  /* typing: an empty box is on its way to a number, so it is left alone and only tidied on leaving it */
+  qInput.addEventListener('input', () => {
+    const v = parseInt(qInput.value, 10);
+    if (v >= 1) { state.qty = Math.min(v, 99999); refreshPricing(); }
+  });
+  qInput.addEventListener('change', () => { state.qty = clampInt(qInput, 1, 99999, state.qty); refreshPricing(); });
+  document.querySelectorAll('.se-qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const step = parseInt(btn.dataset.step, 10);
+      qInput.value = Math.max(1, (parseInt(qInput.value, 10) || 1) + step);
+      qInput.dispatchEvent(new Event('input'));
+    });
+  });
+
+  // ---------- Cart ----------
+  cartBtn.addEventListener('click', async () => {
+    if (!state.file) { showFlash('Still to do: upload your artwork.', 'error'); $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
+    const postcode = $('#se-fit-pc').value.trim().toUpperCase();
+    if (state.fit && !postcode) { showFlash('Still to do: add the postcode for the fitting quote.', 'error'); $('#se-fit-pc').focus(); return; }
+    refreshThickness();
+    const q = quote();
+    const notes = $('#se-notes').value.trim();
+    const props = {
+      'Product': 'Cut vinyl decals',
+      'Width (cm)':       toCm(state.width),
+      'Height (cm)':      toCm(state.height),
+      'Vinyl colour':     state.colourName + (state.isPremium ? ' (metallic)' : ''),
+      'Oracal 651 code':  state.colourCode,
+      'Colour hex':       state.colourHex,
+      'Source file type': state.imageSource === 'svg' ? 'SVG (vector)' : 'Raster (PNG/JPG/WebP)',
+      'Unit price':       fmt(q.each),
+      'Price':            fmt(q.total),
+      'Artwork filename': state.imageName || 'untitled',
+      'Cut type':         'Single-colour blade cut',
+      '_preview_at':      new Date().toISOString()
+    };
+    if (state.thick) props['Thin details'] = 'Under 3 mm at this size, thickened in the preview';
+    if (state.air) props['Air release vinyl'] = 'Yes';
+    if (state.fit) props['Fitting'] = 'Quote requested, ' + postcode;
+    if (notes) props['Notes'] = notes;
+    const files = state.file ? [{ label: 'Artwork', file: state.file, name: state.imageName }] : [];
+    if (!q.variant) {
+      showFlash('That one needs pricing by hand. We’re taking you to the quote form with your file.', 'success');
+      VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom cut vinyl decals', 'Quantity: ' + q.qty].concat(VEFiles.lines(props)), files: files });
+      return;
+    }
+    cartBtn.classList.add('is-busy');
+    cartBtn.disabled = true;
+    props._design = VEFiles.hold('cut-vinyl', Object.assign(Object.fromEntries(KEEP.concat('aspect', 'fileAspect', 'fit').map(k => [k, state[k]])), { notes, postcode }), state.file, () => VEPics.shrink(canvas, canvas.width, canvas.height));
+
+    try {
+      const body = VEFiles.form(q.variant, props, files.concat(VEFiles.shot(canvas)));
+      body.set('quantity', q.qty);
+      const r = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: body
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.description || 'Cart error');
+      }
+      VEFiles.added({ what: q.qty + ' × ' + state.colourName + (q.qty > 1 ? ' decals, ' : ' decal, ') + toCm(state.width) + ' × ' + toCm(state.height) + ' cm, ' + fmt(q.total), more: 'Add another design', again: nextDesign });
+    } catch (e) {
+      showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
+    }
+    cartBtn.classList.remove('is-busy');
+    cartBtn.disabled = false;
+  });
+  /* another design: same size, colour and quantity, new artwork */
+  function nextDesign() {
+    clearArtwork();
+    state.file = state.imageName = null;
+    fileInput.value = '';
+    fileName.className = 'se-filename is-empty';
+    fileName.textContent = 'Size, colour and quantity kept. Upload the next design.';
+    ovStart.classList.remove('is-hidden');
+    example();
+    $('.se-upload-btn').scrollIntoView({ block: 'center' });
+  }
+
+  /* bigger than we cut: the artwork goes along to the quote page */
+  $('#se-bigger').addEventListener('click', (e) => {
+    if (!state.file) return;
+    e.preventDefault();
+    VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Cut vinyl, bigger than 58 cm', 'Size wanted: ', 'Vinyl colour: ' + state.colourName, 'Quantity: ' + state.qty], files: [{ label: 'Artwork', file: state.file, name: state.imageName }] });
+  });
+
+  // ---------- Init ----------
+  updateColourReadout();
+  setGround();
+  if (last.aspect) state.aspect = last.aspect;   /* the price is right before their file is back */
+  if (last.fit) { $('#se-fit [data-fit="yes"]').click(); $('#se-fit-pc').value = last.postcode || ''; }
+  applyWidth(state.width);
+  refreshPricing();
+  draw();
+  if (!last.aspect) example();
+  /* after Back the browser still holds the file: put it back on the page */
+  window.addEventListener('pageshow', () => { if (!state.file && fileInput.files[0]) processFile(fileInput.files[0]); });
+  VEFiles.reopen(f => { if (!state.file) processFile(f, last); });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 120);
+  });
+})();
+</script>
+
+{%- comment -%} Server-rendered copy, FAQ and schema for search engines {%- endcomment -%}
+{%- assign key = 'cut-vinyl' -%}{%- include 've-seo-block' -%}

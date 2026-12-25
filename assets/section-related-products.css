@@ -1,0 +1,9 @@
+.related-products {
+  display: block;
+}
+
+.related-products__heading {
+  margin: 0 0 2rem;
+  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  line-height: 1.2;
+}

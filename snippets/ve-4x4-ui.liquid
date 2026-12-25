@@ -1,0 +1,122 @@
+{%- comment -%}
+  Vehicle designer: its steps and its picture (ve-4x4-*.js), for BOTH shops. IDENTICAL copy in speedarmy-shop/snippets/:
+  edit here, copy across.
+  Params:
+    quote_url    where "Request this design" goes
+    quote_label  the words on that button
+    look         'vector-edge': the picture comes first, and the buttons stand in a bar at the foot of the steps, as in
+                 every other Vector Edge designer. Leave it out for Speed Army
+  Styles: ve-4x4.css (.v4d; .v4d--sa for Speed Army). The .ved-... and .se-lab classes are Vector Edge's shared look
+  (ve-editor-brand.css); Speed Army doesn't load it.
+{%- endcomment -%}
+{%- liquid
+  assign ve = false
+  if look == 'vector-edge'
+    assign ve = true
+  endif
+-%}
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Barlow+Condensed:wght@700&family=Bebas+Neue&family=Exo+2:wght@600;800&family=Montserrat:wght@600;800&family=Orbitron:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Righteous&family=Roboto+Slab:wght@700&family=Russo+One&family=Teko:wght@600&display=swap" rel="stylesheet">
+{%- capture ask -%}<button type="button" class="ved-btn v4-cta" id="v4-quote" data-quote="{{ quote_url | default: '/pages/get-a-quote' }}">{{ quote_label | default: 'Request this design — free mockup &amp; price' }}</button>{%- endcapture -%}
+{%- capture save -%}<button type="button" class="ved-btn v4-cta ghost" id="v4-save">Save this picture</button>{%- endcapture -%}
+{%- capture message -%}<div class="v4-msg" id="v4-msg"></div>{%- endcapture -%}
+{%- capture steps -%}
+<div class="ved-rail v4-controls">
+  <div class="ved-step v4-step">
+    <p class="ved-label v4-label"><b>01</b> Your vehicle</p>
+    <div class="ved-cards v4-cards" id="v4-vehicles"></div>
+    {%- if ve %}
+    <p class="se-lab">Vehicle colour <span>· <span id="v4-paint-name"></span></span></p>
+    {%- else %}
+    <label style="margin-top:16px;">Vehicle colour · <span id="v4-paint-name" style="text-transform:none;letter-spacing:0;"></span></label>
+    {%- endif %}
+    <div class="ved-swatches v4-swrow" id="v4-paint"></div>
+  </div>
+  <div class="ved-step v4-step">
+    <p class="ved-label v4-label"><b>02</b> Choose {% if ve %}a{% else %}your{% endif %} design</p>
+    <div class="ved-cards v4-cards v4-designs" id="v4-designs"></div>
+    {%- if ve %}
+    <button type="button" class="ved-btn is-quote v4-all v4-hide" id="v4-all"></button>
+    {%- endif %}
+  </div>
+  <div class="ved-step v4-step">
+    <p class="ved-label v4-label"><b>03</b> Your details</p>
+    <div class="v4-fields">
+      <div class="v4-f" data-f="name"><label class="se-lab" for="v4-name">Business name</label><input type="text" class="ved-field" id="v4-name" maxlength="28" placeholder="e.g. Bright Build"></div>
+      <div class="v4-f" data-f="services"><label class="se-lab" for="v4-services">Services (comma separated)</label><input type="text" class="ved-field" id="v4-services" maxlength="90" placeholder="e.g. Landscaping, Fencing, Driveways"></div>
+      <div class="v4-f" data-f="phone"><label class="se-lab" for="v4-phone">Phone</label><input type="text" class="ved-field" id="v4-phone" maxlength="16" placeholder="07123 456 789"></div>
+      <div class="v4-f" data-f="web"><label class="se-lab" for="v4-web">Website</label><input type="text" class="ved-field" id="v4-web" maxlength="28" placeholder="yoursite.co.uk"></div>
+      <div class="v4-f" data-f="email"><label class="se-lab" for="v4-email">Email</label><input type="text" class="ved-field" id="v4-email" maxlength="34" placeholder="you@yoursite.co.uk"></div>
+      <div class="v4-f" data-f="num"><label class="se-lab" for="v4-num">Race number</label><input type="text" class="ved-field" id="v4-num" maxlength="3" placeholder="24"></div>
+      <div class="v4-f" data-f="insta"><label class="se-lab" for="v4-insta">Instagram</label><input type="text" class="ved-field" id="v4-insta" maxlength="24" placeholder="yourbusiness"></div>
+      <div class="v4-f" data-f="fb"><label class="se-lab" for="v4-fb">Facebook</label><input type="text" class="ved-field" id="v4-fb" maxlength="24" placeholder="yourbusiness"></div>
+      <div class="v4-f" data-f="tiktok"><label class="se-lab" for="v4-tiktok">TikTok</label><input type="text" class="ved-field" id="v4-tiktok" maxlength="24" placeholder="yourbusiness"></div>
+      <div class="v4-f show"><label class="se-lab" for="v4-reg">Registration (shown on the plates)</label>
+        <div class="v4-plate"><span class="gb">UK</span><input type="text" id="v4-reg" maxlength="8" placeholder="AB12 CDE" autocapitalize="characters"></div>
+      </div>
+    </div>
+  </div>
+  <div class="ved-step v4-step">
+    <p class="ved-label v4-label"><b>04</b> Vinyl colours &amp; font</p>
+    <div class="v4-slots" id="v4-slots"></div>
+    {%- if ve %}
+    <p class="ved-sub">Screen colours are a guide.</p>
+    {%- endif %}
+    <label class="se-lab" for="v4-font">Lettering font</label>
+    <select class="ved-select" id="v4-font"></select>
+  </div>
+  <div class="ved-step v4-step">
+    <p class="ved-label v4-label"><b>05</b> Your logo</p>
+    <div class="v4-logo-box">
+      {%- if ve %}
+      <label class="ved-upload"><span>Upload your logo</span><small>PNG, SVG or JPG</small><input type="file" id="v4-logo" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"></label>
+      {%- else %}
+      <input type="file" id="v4-logo" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg">
+      {%- endif %}
+      <p class="ved-sub v4-note" id="v4-logo-name">No logo yet{% if ve %}:{% else %} —{% endif %} the design's own mark shows.</p>
+      <button type="button" id="v4-logo-clear" class="ved-link v4-hide">Remove logo</button>
+    </div>
+  </div>
+  {%- if ve %}
+  <div class="ved-pricebar v4-bar">
+    {{ message }}
+    {{ save }}
+    {{ ask }}
+  </div>
+  {%- endif %}
+</div>
+{%- endcapture -%}
+{%- if ve -%}
+<div class="ved-grid v4-grid" id="v4-root">
+  <div class="ved-stagecol v4-side">
+    <div class="ved-stagewrap">
+      <div class="ved-stage v4-stage"><canvas id="v4-canvas" width="1500" height="1000" aria-label="Preview of your design on the vehicle"></canvas></div>
+      <div class="ved-views v4-views" id="v4-views" role="group" aria-label="Which side you see"></div>
+      <p class="ved-stagefoot ved-foot2">Indicative preview: we design and proof properly before anything is cut</p>
+    </div>
+  </div>
+
+  {{ steps }}
+</div>
+{%- else -%}
+<div class="v4-grid" id="v4-root">
+  {{ steps }}
+
+  <div class="v4-side">
+    <div class="v4-views" id="v4-views"></div>
+    <div class="v4-preview">
+      <div class="v4-stage"><canvas id="v4-canvas" width="1500" height="1000" aria-label="Preview of your design on the vehicle"></canvas></div>
+      <div class="v4-ind">Indicative preview — we design and proof properly before anything is cut</div>
+    </div>
+    {{ ask }}
+    {{ save }}
+    {{ message }}
+  </div>
+</div>
+{%- endif %}
+<script>window.VED4 = window.VED4 || {}; VED4.BASE = {{ 've-4x4-views.js' | asset_url | split: 've-4x4-views.js' | first | json }};</script>
+<script src="{{ 've-4x4-views.js' | asset_url }}"></script>
+<script src="{{ 've-4x4-render.js' | asset_url }}"></script>
+<script src="{{ 've-4x4-designs.js' | asset_url }}"></script>
+<script src="{{ 've-4x4-designs-2.js' | asset_url }}"></script>
+<script src="{{ 've-4x4-sides.js' | asset_url }}"></script>
+<script src="{{ 've-4x4-designer.js' | asset_url }}"></script>

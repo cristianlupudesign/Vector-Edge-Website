@@ -1,0 +1,69 @@
+{%- comment -%} Vector Edge coverage / service area {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-cov { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  /* the panel stands on the third of the page's three columns */
+  .ve-cov__inner { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
+  .ve-cov__title { margin-bottom:1.4rem; }
+  .ve-cov__copy { max-width:var(--ve-measure); margin:0 0 2rem; font-size:1.7rem; line-height:1.6; color:var(--ve-muted); }
+  .ve-cov__points { list-style:none; padding:0; margin:0; }
+  .ve-cov__points li { display:flex; gap:1rem; padding:.8rem 0; font-size:1.6rem; }
+  .ve-cov__points svg { width:1.9rem; height:1.9rem; color:var(--ve-accent); flex:none; margin-top:.2rem; }
+  .ve-cov__panel { padding:var(--ve-pad); border:2px solid var(--ve-yellow); }
+  .ve-cov__panel-lab { font-size:1.3rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ve-yellow); }
+  .ve-cov__panel-title { margin:.4rem 0 1.8rem; font:700 2.6rem/1.2 var(--font-heading-family); text-transform:uppercase; }
+  .ve-cov__codes { display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:1.8rem; }
+  .ve-cov__codes span { border:1px solid var(--ve-field-line); font-size:1.5rem; font-weight:600; padding:.4rem 1.2rem; }
+  .ve-cov__places { font-size:1.5rem; font-weight:500; line-height:1.6; color:var(--ve-muted); }
+  .ve-cov__note { margin-top:1.6rem; padding-top:1.4rem; border-top:1px solid var(--ve-line); font-size:1.5rem; font-weight:500; line-height:1.5; color:var(--ve-muted); }
+  .ve-cov__note strong { color:var(--ve-yellow); }
+  .ve-cov__check { margin:0 0 2.2rem; }
+  .ve-cov__check label { display:block; font-weight:700; font-size:1.6rem; margin-bottom:.8rem; }
+  .ve-cov__check div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; }
+  .ve-cov__check input { min-width:0; height:4.8rem; padding:0 1.4rem; border:0; border-radius:0; background:var(--ve-paper); color:var(--ve-ink); color-scheme:light; font:700 1.9rem var(--ve-code-family); letter-spacing:.03em; text-transform:uppercase; }
+  .ve-cov__check input:focus-visible { outline-offset:0; }
+  .ve-cov__check button { height:4.8rem; padding:0 2.4rem; border:0; border-radius:var(--ve-radius-pill); background:var(--ve-yellow); color:var(--ve-ink); font:700 1.6rem var(--font-body-family); white-space:nowrap; cursor:pointer; }
+  .ve-cov__check p { font-size:1.65rem; line-height:1.45; margin:1.2rem 0 0; }
+  .ve-cov__check p:empty { display:none; }
+  .ve-cov__check p a { color:var(--ve-yellow); font-weight:700; }
+  @media (max-width:989px){ .ve-cov__inner { grid-template-columns:minmax(0,1fr); gap:2.4rem; } }
+</style>
+<div class="ve-cov color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-cov__inner">
+    <div>
+      <span class="ve-cov__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ve-cov__title">{{ section.settings.heading }}</h2>
+      <p class="ve-cov__copy">{{ section.settings.copy }}</p>
+      <ul class="ve-cov__points">{%- assign pts = section.settings.points | newline_to_br | split: '<br />' -%}{%- for p in pts -%}{%- assign pp = p | strip -%}{%- if pp != blank -%}<li>{% render 've-check' %}{{ pp }}</li>{%- endif -%}{%- endfor -%}</ul>
+    </div>
+    <div class="ve-cov__panel color-scheme-2">
+      <div class="ve-cov__panel-lab">{{ section.settings.panel_label }}</div>
+      <div class="ve-cov__panel-title">{{ section.settings.panel_title }}</div>
+      <form class="ve-cov__check" data-ve-postcode data-free="{{ section.settings.postcodes | escape }}" id="postcode-check" action="/pages/get-a-quote">
+        <label for="pc-{{ section.id }}">Check your postcode</label>
+        <div><input id="pc-{{ section.id }}" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="HA4" maxlength="8" required><button type="submit">Check</button></div>
+        <p aria-live="polite" data-pc-out></p>
+      </form>
+      <div class="ve-cov__codes">{%- assign codes = section.settings.postcodes | split: ',' -%}{%- for c in codes -%}<span class="ve-code">{{ c | strip }}</span>{%- endfor -%}</div>
+      <div class="ve-cov__places">{{ section.settings.places }}</div>
+      <div class="ve-cov__note">{{ section.settings.note }}</div>
+    </div>
+  </div>
+</div>
+<script src="{{ 've-postcode.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{ "name":"VE Coverage", "tag":"section", "class":"ve-section ve-section--coverage",
+  "settings":[
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Where we fit"},
+    {"type":"text","id":"heading","label":"Heading","default":"Mobile signwriting across West London"},
+    {"type":"textarea","id":"copy","label":"Copy","default":"Every job is fitted at your yard, depot or driveway — wherever the van lives. No garage drop-offs, no overnight stays. We bring the workshop to you."},
+    {"type":"textarea","id":"points","label":"Points (one per line)","default":"Fitted on your driveway, yard or depot\nNo vehicle downtime — back to work same day\nWeekend and evening slots available\nFleet rolling installs scheduled around your workload"},
+    {"type":"text","id":"panel_label","label":"Panel label","default":"Core postcodes"},
+    {"type":"text","id":"panel_title","label":"Panel title","default":"Free mobile fitting"},
+    {"type":"text","id":"postcodes","label":"Postcodes (comma separated)","default":"HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3"},
+    {"type":"textarea","id":"places","label":"Places","default":"Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip · Hayes · Yeading"},
+    {"type":"richtext","id":"note","label":"Note","default":"<p>Outside these postcodes? We still travel — a small mileage charge may apply. Ask for a mockup and we will confirm.</p>"},
+    {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64},
+    {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64}
+  ], "presets":[{"name":"VE Coverage"}] }
+{% endschema %}

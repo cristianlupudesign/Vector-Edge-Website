@@ -1,0 +1,571 @@
+{%- comment -%}
+  VECTOR EDGE: the "Make it yours" box on product pages.
+
+  HOW TO CHANGE A QUESTION
+  Each line in a list below is one question. The parts are split by |
+    1 name on the order | 2 what the customer reads | 3 type | 4 needed? | 5 example | 6 message if it's empty | 7 help line | 8 most letters
+  type:    text, tel, web, area (big box), or choices split by ;
+  needed?: yes   = must be filled in
+           no    = optional
+           logo  = must be filled in, unless they add a logo or artwork
+           other = only asked when the colour picked above is "Other Colour"
+
+  RULES
+  - form="{{ pf }}" on every field is what puts the answers on the order. Don't remove it.
+  - Keep "Show dynamic checkout buttons" (Buy it now) and quick add OFF. Both skip these checks.
+{%- endcomment -%}
+{%- liquid
+  assign pf = 'product-form-' | append: section.id
+  assign kind = 'other'
+  case product.type
+    when 'Vehicle Signwriting'
+      assign kind = 'kit'
+    when 'Workwear'
+      assign kind = 'workwear'
+    when 'Signs & Displays'
+      assign kind = 'sign'
+    when 'Fleet ID & Compliance'
+      assign kind = 'numbers'
+    when 'Smart Tags'
+      assign kind = 'tag'
+    when 'Stickers & Labels'
+      assign kind = 'sticker'
+    when 'Window & Glass Graphics'
+      assign kind = 'window'
+    when 'Design Services'
+      assign kind = 'design'
+  endcase
+  case product.handle
+    when 'cut-vinyl-contact-number-decals'
+      assign kind = 'contact'
+    when 'website-url-decals'
+      assign kind = 'webdecal'
+    when 'printed-logo-vehicle-decals'
+      assign kind = 'printed'
+    when 'magnetic-vehicle-signs'
+      assign kind = 'magnet'
+    when 'windscreen-banner-kit'
+      assign kind = 'windscreen'
+    when 'customizable-mascot-van-graphics-kit-universal-fit-for-cars-vans'
+      assign kind = 'mascot'
+    when 'chapter-8-rear-chevron-kit'
+      assign kind = 'chevron'
+    when 'schedule-rota-signs'
+      assign kind = 'rota'
+    when 'table-counter-signs'
+      assign kind = 'table'
+    when 'fleet-tags'
+      assign kind = 'fleettag'
+    when 'window-qr-code-decal'
+      assign kind = 'qr'
+    when 'logo-front-print-t-shirt'
+      assign kind = 'fronttee'
+    when 'front-back-print-t-shirt'
+      assign kind = 'frontback'
+  endcase
+  assign vinyl = 'White;Black;Silver or grey;Gold;Red;Blue;Yellow;Green;Another colour (say which below);Not sure, advise me'
+  assign logo_need = 'no'
+  assign logo_msg = 'Add your logo, or paste a link to it.'
+-%}
+{%- capture vehicle_line -%}
+Vehicle|Your vehicle|text|yes|e.g. white Vauxhall Vivaro 2021|Tell us your vehicle, so we cut it to fit. Your reg on its own is fine.|Make, model, year and colour, or just your reg.|100
+{%- endcapture -%}
+{%- capture list -%}
+{%- case kind -%}
+{%- when 'kit', 'mascot' -%}
+Business name|Business name|text|yes|e.g. Bright Build Construction|Add your business name, spelled the way you want it on the vehicle.||80
+Phone number|Phone number|tel|yes|07…|Add the phone number you want on the vehicle.||40
+Website|Website (optional)|web|no|www…|||120
+Service line|What you do (optional)|text|no|e.g. Extensions · Loft conversions · Roofing|||120
+{{ vehicle_line }}
+Vinyl colour|Lettering colour|As in the picture;Match my logo;{{ vinyl }}|yes||Pick a lettering colour. If you can't decide, choose "Not sure, advise me".
+Notes|Anything else we should know? (optional)|area|no|e.g. phone number large on the back doors|||500
+{%- when 'contact' -%}
+Phone number|The number to cut|tel|yes|07…|Add the phone number you want cut.||40
+Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can't decide, choose "Not sure, advise me".
+Apply to|Where will it go?|Both sides;Both sides and the back;The back;One side;Somewhere else (say where below)|yes||Tell us where it's going, so we size it to fit.
+Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we'll size it to your panel.|20
+{{ vehicle_line }}
+Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
+{%- when 'webdecal' -%}
+Website|The web address to cut|web|yes|www…|Add the web address you want cut.||120
+Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can't decide, choose "Not sure, advise me".
+Apply to|Where will it go?|The back;Both sides;Both sides and the back;One side;Somewhere else (say where below)|yes||Tell us where it's going, so we size it to fit.
+Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we'll size it to your panel.|20
+{{ vehicle_line }}
+Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
+{%- when 'printed' -%}
+Going on|What is it going on?|text|yes|e.g. driver's door of a white Ford Transit 2020|Tell us what it's going on, so we size it to fit.|A vehicle, a machine, a toolbox. Say which part.|120
+Width|How wide should it be?|text|yes|e.g. 60 cm|Add a width in cm, or put "advise me".|Not sure? Put "advise me" and we'll show a size on your proof.|40
+Notes|Anything else we should know? (optional)|area|no|e.g. two copies, one for each door|||500
+{%- when 'magnet' -%}
+Business name|Business name|text|logo|e.g. Bright Build Cleaning|Add your business name, or upload your logo.||80
+Phone number|Phone number|tel|logo|07…|Add the phone number for the sign, or upload artwork that has it on.||40
+Website|Website (optional)|web|no|www…|||120
+Service line|What you do (optional)|text|no|e.g. Homes · Offices · End of tenancy|||120
+Colours|Colours (optional)|text|no|e.g. white on dark blue|||80
+Vehicle|Your vehicle (optional)|text|no|e.g. grey Ford Fiesta 2019||Magnets only hold on steel. If a fridge magnet won't stick to your door, these won't either.|100
+Notes|Anything else we should know? (optional)|area|no||||500
+{%- when 'windscreen' -%}
+Wording|What should it say?|text|yes|e.g. Bright Build, or www.brightbuild.co.uk|Add the words for your windscreen, exactly as you want them.||100
+Colours|Colours|text|yes|e.g. white letters, or yellow on black|Tell us the colours, or put "advise me".||80
+{{ vehicle_line }}
+Notes|Anything else we should know? (optional)|area|no||||500
+{%- when 'chevron' -%}
+{{ vehicle_line }}
+Back of vehicle|What is on the back?|Two doors;Tailgate;Roller shutter;Tail lift;Not sure, I'll send a photo|yes||Pick what's on the back, so we cut round it.
+Back size|Size of the back in cm (optional)|text|no|e.g. 156 wide × 186 high|||60
+Notes|Anything else we should know? (optional)|area|no|e.g. logo or number to leave clear, more than one vehicle|||500
+{%- when 'numbers' -%}
+First number|First number|num|run|e.g. 101|Add your first number, or list them below.||8
+Last number|Last number|num|run|e.g. 112|Add your last number. Just one? Use the same number twice.||8
+Number list|Not in a run? List them (optional)|area|no|e.g. 4, 9, 15, 22|||500
+Prefix|Letters in front (optional)|text|no|e.g. VAN|||12
+Colour|Colour|{% if product.handle contains 'reflective' or product.title contains 'Reflective' %}White;Yellow;Orange;Red;Green;Blue;Not sure, advise me{% else %}{{ vinyl }}{% endif %}|yes||Pick a colour. If you can't decide, choose "Not sure, advise me".
+Number height (cm)|Number height in cm (optional)|text|no|e.g. 15||Not sure? Leave it blank and we'll show a size on your proof.|20
+Notes|Anything else we should know? (optional)|area|no|e.g. which vehicles, and where the numbers go|||500
+{%- when 'rota' -%}
+Sign for|What is it for?|Opening hours;Weekly rota;Job schedule;Something else|yes||Pick what the sign is for.
+Wording|What should it say?|area|logo|Days, times, names or column headings, exactly as you want them|Add the wording, or upload a sketch or file.||800
+Layout|Which way up? (optional)|Upright;Sideways|no
+Fixing|How will you fix it up?|Self-adhesive;Pre-drilled holes;Not sure, advise me|yes||Pick how you'll fix it up.
+Colours|Colours (optional)|text|no|e.g. black on white|||80
+{%- when 'table' -%}
+Wording|What should it say?|area|logo|Exactly as you want it to read|Add the wording, or upload your artwork.||800
+Printed on|One side or both?|One side;Both sides|yes||Pick one side or both.
+Layout|Which way up? (optional)|Upright;Sideways|no
+Colours|Colours (optional)|text|no|e.g. black on white|||80
+{%- when 'sign' -%}
+Wording|What should it say?|area|logo|Exactly as you want it to read|Add the wording, or upload your artwork.||800
+Fixing|How will you fix it up?|Self-adhesive;Pre-drilled holes;Free-standing;Not sure, advise me|yes||Pick how you'll fix it up.
+Colours|Colours (optional)|text|no|e.g. black on white|||80
+{%- when 'fleettag' -%}
+First number|First number|text|yes|e.g. 001|Add the number you want to start from.|We number up from here, one per tag.|20
+Destination link|What should each tag open?|text|yes|e.g. www.yoursite.co.uk/van-check|Tell us what should open. One link for every tag is fine, or put "I'll send a list".|One link for every tag, or put "I'll send a list".|250
+Tag type|How will people read it?|QR code (phone camera);NFC (phone tap);Both|yes||Pick QR, NFC or both.
+Fixing|How will you attach it?|Self-adhesive;Keyring|yes||Pick self-adhesive or keyring.
+Business name|Name on the tag (optional)|text|no|e.g. Bright Build|||60
+{%- when 'tag' -%}
+Destination link|Where should it open?|web|yes|e.g. www.yoursite.co.uk or your Google reviews link|Add the link people should land on when they tap.|Works on glass, plastic, wood and card. It can't be read on metal, so on a van stick it to a window.|250
+Label text|Words on the tag (optional)|text|no|e.g. Tap to review us|||60
+{%- when 'qr' -%}
+Destination link|Where should it open?|web|yes|e.g. www.yoursite.co.uk or your Google reviews link|Add the link people should land on when they scan.||250
+Side of glass|Which side of the glass?|Outside;Inside, facing out;Not sure, advise me|yes||Pick which side of the glass it's going on.
+Width|How wide should it be?|text|yes|e.g. 20 cm|Add a width in cm, or put "advise me".||40
+Label text|Words under the code (optional)|text|no|e.g. Scan to book|||60
+Colours|Colours (optional)|text|no|e.g. dark blue on white|||80
+{%- when 'sticker' -%}
+Text|What should it say?|text|logo|e.g. Bright Build 07…|Add the words for your decals, or upload your logo.||120
+Shape|Shape|Cut to the shape of my logo;Circle;Square;Rectangle;Not sure, advise me|yes||Pick a shape. If you can't decide, choose "Not sure, advise me".
+Colours|Colours (optional)|text|no|e.g. white on black|||80
+Notes|Anything else we should know? (optional)|area|no|e.g. a different name on some: 10 Dan, 10 Sam, 5 Lee|||500
+{%- when 'workwear' -%}
+Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you'd like.|We'll check we can get it before we print.|60
+Print text|What should we print?|text|logo|e.g. Bright Build|Add the words to print, or upload your logo.||120
+Print position|Where should it go?|Left chest;Front centre;Back;Front and back|yes||Pick where the print goes.
+Print colour|Print colour (optional)|text|no|e.g. white|||60
+Notes|Anything else we should know? (optional)|area|no||||500
+{%- when 'fronttee' -%}
+Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you'd like.|We'll check we can get it before we print.|60
+Print text|What should we print?|text|logo|e.g. Bright Build|Add the words to print, or upload your logo.||120
+Print position|Where should it go?|Left chest;Front centre|yes||Pick where the print goes.|Want the back printed too? Choose the Front &amp; Back tee instead.
+Print colour|Print colour (optional)|text|no|e.g. white|||60
+Notes|Anything else we should know? (optional)|area|no||||500
+{%- when 'frontback' -%}
+Garment colour|Which colour would you like?|text|other|e.g. navy|Tell us which colour you'd like.|We'll check we can get it before we print.|60
+Print text|What goes on the front?|text|logo|e.g. Bright Build|Add the words for the front, or upload your logo.||120
+Print position|Where on the front?|Left chest;Front centre|yes||Pick where the front print goes.
+Back print|What goes on the back?|text|logo|e.g. Plumbing & Heating 07…|Add the words for the back, or upload artwork that shows it.||160
+Print colour|Print colour (optional)|text|no|e.g. white|||60
+Notes|Anything else we should know? (optional)|area|no||||500
+{%- when 'window' -%}
+Wording|What should it say?|area|logo|Exactly as you want it to read|Add the wording, or upload your artwork.||800
+Finish|Finish|Cut vinyl lettering;Frosted film;Full-colour print;One-way vision;Not sure, advise me|yes||Pick a finish. If you can't decide, choose "Not sure, advise me".
+Approx size|Size of the glass in cm|text|yes|e.g. 100 wide × 50 high|Add the rough size of the glass.||60
+Colour|Colours (optional)|text|no|e.g. white text, blue logo|||80
+{%- when 'design' -%}
+Project brief|Tell us about the project|area|yes|What you need, your business, any ideas|Tell us a little about what you need.||1500
+{%- else -%}
+Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
+{%- endcase -%}
+{%- endcapture -%}
+{%- liquid
+  if kind == 'mascot'
+    assign logo_need = 'yes'
+    assign logo_msg = 'This kit is built round your logo or mascot. Upload it, or paste a link to it.'
+  elsif kind == 'printed'
+    assign logo_need = 'yes'
+    assign logo_msg = 'Upload the logo you want printed, or paste a link to it.'
+  endif
+  assign rows = list | strip | newline_to_br | split: '<br />'
+-%}
+{%- if product.options contains 'Installation' -%}
+  <div class="ve-pf__zones">
+    <p><b>Supply Only</b>: posted to you, ready to put on yourself (<a href="/pages/guides" target="_blank">see how</a>). <b>Fitted</b>: we come to you and put it on.</p>
+    <p>Zone 1 is within about 30 minutes of Ruislip, Zone 2 within about an hour, Zone 3 within about 2 hours. Further away? Choose Supply Only, or <a href="/pages/get-a-quote">ask us for a fitting price</a>.</p>
+  </div>
+{%- endif -%}
+<div id="ve-personaliser-{{ section.id }}" class="ve-personaliser ve-form" data-kind="{{ kind }}">
+  <div class="ve-personaliser__head">
+    <h3 class="ve-title">Make it yours</h3>
+    <p class="ve-personaliser__intro">Tell us what goes on it. We send a digital proof for you to approve before anything is made.</p>
+    {%- if product.type == 'Workwear' -%}
+      <p class="ve-personaliser__intro">The picture is an example. Yours is made in the colour you pick, with your own logo.</p>
+    {%- endif -%}
+    {% render 've-personaliser-live', kind: kind %}
+  </div>
+
+  {%- if product.options contains 'Installation' -%}
+    <div class="ve-pf__row" data-need="fitted" hidden>
+      <label for="ve-pf-pc-{{ section.id }}">Postcode for fitting</label>
+      <p class="ve-pf__hint" id="ve-pf-pc-h-{{ section.id }}" role="status">We check it's in the zone you picked.</p>
+      <input id="ve-pf-pc-{{ section.id }}" type="text" name="properties[Fitting postcode]" form="{{ pf }}" maxlength="10" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. HA4 8NQ" aria-describedby="ve-pf-pc-h-{{ section.id }} ve-pf-pc-e-{{ section.id }}" disabled data-label="Postcode for fitting" data-msg="Add the postcode where the vehicle will be. It sets the fitting price.">
+      <p class="ve-pf__err" id="ve-pf-pc-e-{{ section.id }}" hidden></p>
+    </div>
+  {%- endif -%}
+
+  {%- for row in rows -%}
+    {%- liquid
+      assign f = row | strip | split: '|'
+      assign name = f[0]
+      if name == blank
+        continue
+      endif
+      assign fid = 've-pf-' | append: forloop.index | append: '-' | append: section.id
+      assign need = f[3] | strip
+      assign desc = fid | append: '-e'
+      if f[6] != blank
+        assign desc = fid | append: '-h ' | append: desc
+      endif
+    -%}
+    {%- capture attrs -%}
+      id="{{ fid }}" name="properties[{{ name | escape }}]" form="{{ pf }}" data-label="{{ f[1] | remove: ' (optional)' | escape }}" data-msg="{{ f[5] | escape }}" aria-describedby="{{ desc }}"{% if need != 'no' %} aria-required="true"{% endif %}{% if f[7] != blank %} maxlength="{{ f[7] | strip }}"{% endif %}{% if need == 'other' %} disabled{% endif %}
+    {%- endcapture -%}
+    <div class="ve-pf__row{% if need == 'run' %} ve-pf__half{% endif %}" data-need="{{ need }}"{% if need == 'other' %} hidden{% endif %}>
+      <label for="{{ fid }}">{{ f[1] }}</label>
+      {%- if f[6] != blank %}<p class="ve-pf__hint" id="{{ fid }}-h">{{ f[6] }}</p>{% endif -%}
+      {%- if f[2] contains ';' -%}
+        {%- assign choices = f[2] | split: ';' -%}
+        <select {{ attrs }}><option value="">{% if need == 'no' %}No preference{% else %}Please choose{% endif %}</option>{% for c in choices %}<option>{{ c }}</option>{% endfor %}</select>
+      {%- elsif f[2] == 'area' -%}
+        <textarea {{ attrs }} placeholder="{{ f[4] | escape }}"></textarea>
+      {%- elsif f[2] == 'tel' -%}
+        <input type="tel" autocomplete="tel" enterkeyhint="next" {{ attrs }} placeholder="{{ f[4] | escape }}">
+      {%- elsif f[2] == 'web' -%}
+        <input type="text" inputmode="url" autocapitalize="none" enterkeyhint="next" {{ attrs }} placeholder="{{ f[4] | escape }}">
+      {%- elsif f[2] == 'num' -%}
+        <input type="text" inputmode="numeric" enterkeyhint="next" {{ attrs }} placeholder="{{ f[4] | escape }}">
+      {%- else -%}
+        <input type="text" enterkeyhint="next" {{ attrs }} placeholder="{{ f[4] | escape }}">
+      {%- endif -%}
+      <p class="ve-pf__err" id="{{ fid }}-e" hidden></p>
+    </div>
+  {%- endfor -%}
+  {%- if kind == 'numbers' -%}
+    <p class="ve-pf__ok" data-run role="status" hidden></p>
+  {%- endif -%}
+
+  {%- unless kind == 'numbers' or kind == 'tag' or kind == 'fleettag' or kind == 'chevron' -%}
+    <div class="ve-pf__row ve-pf__file" data-need="{{ logo_need }}" data-logo>
+      <label for="ve-pf-up-{{ section.id }}">{% if kind == 'mascot' %}Your logo or mascot{% elsif kind == 'printed' %}Your logo{% else %}Logo or artwork (optional){% endif %}</label>
+      <p class="ve-pf__hint" id="ve-pf-up-h-{{ section.id }}">PNG, JPG, PDF, AI, EPS or SVG, up to 20 MB. A photo of it is fine.</p>
+      <input id="ve-pf-up-{{ section.id }}" type="file" name="properties[Artwork upload]" form="{{ pf }}" accept=".png,.jpg,.jpeg,.pdf,.ai,.eps,.svg" data-label="Your logo" data-msg="{{ logo_msg | escape }}" aria-describedby="ve-pf-up-h-{{ section.id }} ve-pf-up-e-{{ section.id }}">
+      <p class="ve-pf__err" id="ve-pf-up-e-{{ section.id }}" hidden></p>
+      <label class="ve-pf__sub" for="ve-pf-ln-{{ section.id }}">Or paste a link to it</label>
+      <input id="ve-pf-ln-{{ section.id }}" type="text" inputmode="url" autocapitalize="none" name="properties[Artwork link]" form="{{ pf }}" maxlength="500" placeholder="Dropbox, Google Drive or your website">
+    </div>
+  {%- endunless -%}
+
+  {%- if kind == 'sticker' -%}
+    <p class="ve-pf__hint">One pack is the number you picked above. Leave the quantity below at 1 unless you want more packs.</p>
+  {%- endif -%}
+
+  <div class="ve-pf__later">
+    <label class="ve-check"><input type="checkbox" id="ve-pf-later-{{ section.id }}" name="properties[Details]" value="To follow after ordering" form="{{ pf }}"><span>I'll send my details after I order</span></label>
+    <p class="ve-pf__hint" hidden>That's fine. Reply to your order email, or WhatsApp 07348 580 359. We start once we have them and you've approved your proof.</p>
+  </div>
+  <div class="ve-pf__sum" role="alert" hidden></div>
+</div>
+<style>
+  .ve-personaliser{ margin:0 0 2rem; padding:var(--ve-pad); border:1px solid var(--ve-line); background:var(--ve-fill); }
+  .ve-personaliser [hidden]{ display:none !important; }
+  .ve-personaliser__head{ margin:0 0 1.2rem; }
+  .ve-personaliser__intro{ margin:.6rem 0 0; font-size:1.5rem; font-weight:500; line-height:1.5; color:var(--ve-muted); }
+  .ve-personaliser__live{ display:inline-flex; align-items:center; min-height:4.4rem; font-size:1.5rem; font-weight:700; color:var(--ve-accent); text-underline-offset:.3rem; }
+  .ve-pf__zones{ margin:0 0 2rem; }
+  .ve-pf__zones p{ margin:0 0 .6rem; font-size:1.5rem; font-weight:500; line-height:1.5; color:var(--ve-muted); }
+  .ve-pf__zones a{ color:inherit; text-underline-offset:.3rem; }
+  .ve-pf__zones b{ color:rgb(var(--color-foreground)); }
+  .ve-pf__row{ margin-bottom:2rem; }
+  .ve-pf__half{ display:inline-block; vertical-align:top; width:calc(50% - .6rem); }
+  .ve-pf__half:has(+ .ve-pf__half){ margin-right:1.2rem; }
+  .ve-personaliser label.ve-pf__sub{ margin-top:1.6rem; font-size:1.5rem; font-weight:500; letter-spacing:0; text-transform:none; }
+  .ve-pf__hint{ margin:0 0 .8rem; font-size:1.4rem; font-weight:500; line-height:1.5; color:var(--ve-muted); }
+  .ve-personaliser :is(input,select,textarea){ scroll-margin-top:14rem; }
+  .ve-personaliser textarea{ min-height:9.6rem; }
+  .ve-personaliser [aria-invalid="true"]{ border:2px solid var(--ve-danger); }
+  .ve-pf__err, .ve-pf__ok{ margin:.8rem 0 0; font-size:1.5rem; font-weight:700; line-height:1.4; }
+  .ve-pf__err{ color:var(--ve-danger); }
+  .ve-pf__ok{ color:var(--ve-success); }
+  .ve-pf__err button{ display:block; margin-top:1rem; min-height:4.4rem; padding:.8rem 2rem; font:700 1.5rem/1.2 var(--font-body-family); color:rgb(var(--color-button-text)); background:rgb(var(--color-button)); border:0; border-radius:var(--ve-radius-pill); white-space:nowrap; cursor:pointer; }
+  .ve-pf__err button:focus-visible{ outline:.2rem solid var(--ve-focus); outline-offset:.3rem; }
+  .ve-pf__err a, .ve-pf__sum a{ color:inherit; text-underline-offset:.3rem; }
+  .ve-pf__later{ padding-top:.8rem; border-top:1px solid var(--ve-line); }
+  .ve-pf__later .ve-pf__hint{ margin:0 0 0 3.4rem; }
+  .ve-pf__sum{ margin-top:1.2rem; padding:1.6rem; border:2px solid var(--ve-accent); font-size:1.5rem; font-weight:500; line-height:1.5; }
+  .ve-pf__sum p{ margin:0; font-weight:700; }
+  .ve-pf__sum ul{ margin:.6rem 0; padding-left:2rem; }
+  .ve-pf__sum li{ padding:.4rem 0; }
+</style>
+<script>
+(function () {
+  var SID = '{{ section.id }}', FORM = '{{ pf }}';
+  var box = document.getElementById('ve-personaliser-' + SID);
+  if (!box || box.veReady) return;
+  box.veReady = true;
+  var sec = box.closest('.shopify-section') || document;
+  var FROM = 'properties[';
+  /* fitting zones: the same place and distances as FIT in assets/ve-vd2.js. Change both together. */
+  var FIT = { lat: 51.566309, lng: -0.415905, road: 1.35, max: [11, 28, 72] };
+  var PRICES = {{ product.variants | map: 'price' | json }};
+  var UNIT = {{ product.selected_or_first_available_variant.price | json }};
+  var TITLES = {{ product.variants | map: 'title' | json }};
+  var WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  var pc = { key: '', zone: null }, TIP = 'We check it’s in the zone you picked.';
+
+  function all(q, el) { return Array.prototype.slice.call((el || box).querySelectorAll(q)); }
+  function form() { return document.getElementById(FORM); }
+  function byName(n) { return all('[name]').filter(function (e) { return e.name === FROM + n + ']'; })[0]; }
+  function field(row) { return row.querySelector('input,select,textarea'); }
+  function filled(e) { return !!e && (e.type === 'file' ? e.files.length > 0 : e.value.trim() !== ''); }
+  function hasLogo() { return filled(byName('Artwork upload')) || filled(byName('Artwork link')); }
+  function later() { return box.querySelector('.ve-pf__later input'); }
+  function radios() { return all('variant-selects input[type=radio]', sec); }
+  function picked() { return all('variant-selects input:checked, variant-selects select', sec).map(function (e) { return e.value; }); }
+  function isFitted() { return picked().some(function (v) { return /^fitted/i.test(v); }); }
+  function isOther() { return picked().some(function (v) { return /^other/i.test(v); }); }
+  function gbp(p) { return '£' + (p / 100).toFixed(2).replace(/\.00$/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function qty() { return sec.querySelector('.quantity__input'); }
+  /* on the Add to cart button: the option the form will send x the quantity, so it is always what will be charged */
+  var COST = { {%- for v in product.variants -%}"{{ v.id }}":{{ v.price }}{% unless forloop.last %},{% endunless %}{%- endfor -%} };
+  function price() {
+    var f = form(), b = f && f.querySelector('[type="submit"]'), c = b && COST[f.querySelector('[name="id"]').value], e = b && b.querySelector('.ve-btn-price');
+    if (!c) { if (e) e.textContent = ''; return; }
+    if (!e) { e = document.createElement('span'); e.className = 've-btn-price'; b.appendChild(e); }
+    e.textContent = '\u00a0· ' + gbp(c * Math.max(1, parseInt((qty() || {}).value, 10) || 1));
+  }
+
+  /* on every other option: what it adds or takes off, as the designers show it ("+£75"). Nothing when the price stays the same */
+  function tags() {
+    all('variant-selects', sec).forEach(function (vs) {
+      var sets = all('fieldset', vs), on = sets.map(function (f) { return (f.querySelector('input:checked') || {}).value; }), now = PRICES[TITLES.indexOf(on.join(' / '))];
+      sets.forEach(function (f, i) {
+        all('input', f).forEach(function (r) {
+          var l = r.nextElementSibling, want = on.slice(), d, t, e; if (!l || l.nodeName !== 'LABEL') return;
+          want[i] = r.value; d = PRICES[TITLES.indexOf(want.join(' / '))] - now; t = d ? (d > 0 ? '+' : '−') + gbp(Math.abs(d)) : ''; e = l.querySelector('.ve-opt-price');
+          if (!e && t) { e = document.createElement('span'); e.className = 've-opt-price'; l.appendChild(e); }
+          if (e) { e.textContent = t; e.hidden = !t; }
+        });
+      });
+    });
+  }
+
+  /* the first words say what kind of message it is, so nothing hangs on the colour */
+  function todo(msg) { return 'Still to do: ' + msg.charAt(0).toLowerCase() + msg.slice(1); }
+  function say(e, msg) {
+    var row = e.closest('.ve-pf__row'), p = row && row.querySelector('.ve-pf__err');
+    if (msg) e.setAttribute('aria-invalid', 'true'); else e.removeAttribute('aria-invalid');
+    if (p) { p.textContent = msg || ''; p.hidden = !msg; }
+    return p;
+  }
+
+  /* show the postcode only for a fitted choice, and "which colour" only for Other Colour */
+  function sync() {
+    var on = { fitted: isFitted(), other: isOther() };
+    all('[data-need="fitted"],[data-need="other"]').forEach(function (r) {
+      var show = on[r.getAttribute('data-need')], e = field(r);
+      r.hidden = !show; e.disabled = !show;
+      if (!show) say(e, '');
+    });
+    if (on.fitted && pc.zone !== null) zoneResult();
+  }
+
+  /* "say which below" and "say where below" only work with the note filled in */
+  function owed() { return all('select').map(function (e) { return e.value; }).filter(function (v) { return /below\)$/.test(v); })[0]; }
+  function missing() {
+    var skip = later().checked;
+    return all('.ve-pf__row').filter(function (r) {
+      var need = r.getAttribute('data-need'), e = field(r);
+      if (r.hidden || (need === 'no' && !(/Notes/.test(e.name) && owed()))) return false;
+      if (need === 'fitted') return !filled(e);           /* sets the price, so always asked */
+      if (skip) return false;
+      if (r.hasAttribute('data-logo')) return !hasLogo();
+      if (need === 'logo' && hasLogo()) return false;
+      if (need === 'run' && filled(byName('Number list'))) return false;
+      return !filled(e);
+    }).map(field);
+  }
+
+  function summary(list) {
+    var s = box.querySelector('.ve-pf__sum');
+    s.textContent = ''; s.style.minHeight = '';
+    s.hidden = !list.length;
+    if (!list.length) return;
+    var p = document.createElement('p'), ul = document.createElement('ul');
+    p.textContent = 'Still to do: ' + (WORDS[list.length] || list.length) + (list.length === 1 ? ' thing' : ' things') + ' before we can make this';
+    list.forEach(function (e) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + e.id; a.textContent = e.getAttribute('data-label');
+      a.addEventListener('click', function (ev) { ev.preventDefault(); e.focus(); });
+      li.appendChild(a); ul.appendChild(li);
+    });
+    s.appendChild(p); s.appendChild(ul);
+    var t = document.createElement('span'), onlyPostcode = list.length === 1 && /postcode/i.test(list[0].name);
+    t.textContent = onlyPostcode ? 'We need this one now, because it sets your fitting price.' : later().checked ? '' : 'Not to hand? Tick “I’ll send my details after I order”.';
+    s.appendChild(t);
+  }
+
+  /* after a change, keep the panel the same height: if it shrank, Add to cart would jump from under the customer's finger */
+  function refresh() {
+    var s = box.querySelector('.ve-pf__sum'), h = s.offsetHeight, m = missing();
+    if (s.hidden) return;
+    summary(m);
+    if (!m.length) { s.textContent = 'That’s everything, thanks. You can add it to your cart now.'; s.hidden = false; }
+    s.style.minHeight = h + 'px';
+    all('[aria-invalid]').forEach(function (x) { if (m.indexOf(x) < 0 && !/postcode|last number/i.test(x.name) && (x.type !== 'file' || hasLogo())) say(x, ''); });
+  }
+
+  /* fleet numbers: the run sets the quantity, so 12 vehicles are charged as 12 */
+  function run() {
+    var out = box.querySelector('[data-run]');
+    if (!out) return { n: 0 };
+    var a = byName('First number').value.trim(), b = byName('Last number').value.trim();
+    var extra = byName('Number list').value.split(/[\s,;]+/).filter(Boolean).length, n = extra, bad = '';
+    if (a && b) {
+      if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) bad = 'Check this: use numbers only here. Letters go in “Letters in front”.';
+      else if (+b < +a) bad = 'Check this: the last number is smaller than the first.';
+      else n += +b - +a + 1;
+    }
+    if (n > 500) bad = 'Check this: that comes to ' + n + ' vehicles. Is the last number right?';
+    return { n: bad ? 0 : n, bad: bad, text: (a && b ? a + ' to ' + b : '') + (a && b && extra ? ' and ' + extra + ' more' : '') + (!(a && b) && extra ? 'Your list' : '') };
+  }
+  function runShow(done) {
+    var out = box.querySelector('[data-run]'), r = run(), q = qty();
+    if (!out) return;
+    if (done || !r.bad) say(byName('Last number'), r.bad || '');   /* don't complain while they're still typing */
+    out.hidden = !r.n;
+    if (!r.n) return;
+    if (q && +q.value !== r.n) { q.value = r.n; q.dispatchEvent(new Event('change', { bubbles: true })); }
+    out.textContent = r.text + ' is ' + r.n + (r.n === 1 ? ' vehicle' : ' vehicles') + '. We’ve set the quantity to ' + r.n + ': ' + gbp(UNIT * r.n) + '.';
+  }
+
+  /* fitting postcode */
+  function pcKey() { var e = byName('Fitting postcode'); return e ? e.value.replace(/\s+/g, '').toUpperCase() : ''; }
+  function fittedChoices() { return radios().filter(function (r) { return /^fitted/i.test(r.value); }); }
+  function miles(la, ln) {
+    var t = Math.PI / 180, a = (la - FIT.lat) * t, o = (ln - FIT.lng) * t;
+    var h = Math.pow(Math.sin(a / 2), 2) + Math.cos(FIT.lat * t) * Math.cos(la * t) * Math.pow(Math.sin(o / 2), 2);
+    return 2 * 3958.8 * Math.asin(Math.sqrt(h)) * FIT.road;
+  }
+  function lookup() {
+    var key = pcKey(), full = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(key);
+    pc = { key: key, zone: null };
+    if (!full) { pc.zone = 'bad'; return Promise.resolve(); }
+    return fetch('https://api.postcodes.io/postcodes/' + key).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.status !== 200 || !d.result || d.result.latitude == null) { pc.zone = 'none'; return; }
+      var m = miles(d.result.latitude, d.result.longitude);
+      pc.show = d.result.postcode;
+      pc.zone = m <= FIT.max[0] ? 1 : m <= FIT.max[1] ? 2 : m <= FIT.max[2] ? 3 : 'far';
+    }).catch(function () { pc.zone = 'later'; });       /* lookup is down: don't block the order */
+  }
+  function zoneResult() {
+    var e = byName('Fitting postcode'), tip = e.closest('.ve-pf__row').querySelector('.ve-pf__hint'), c = fittedChoices();
+    tip.textContent = TIP;
+    if (pc.zone === 'bad') { say(e, 'Check the postcode: it doesn’t look like a full UK one. Type all of it, for example HA4 8NQ.'); return false; }
+    if (pc.zone === 'none') { say(e, 'Check the postcode: we couldn’t find it. Type it again.'); return false; }
+    if (pc.zone === 'far') {
+      var p = say(e, 'Too far to fit: ' + pc.show + ' is outside our online fitting prices. Choose Supply Only, or ');
+      var a = document.createElement('a'); a.href = '/pages/get-a-quote'; a.textContent = 'ask us for a fitting price'; p.appendChild(a); p.appendChild(document.createTextNode('.'));
+      return false;
+    }
+    if (pc.zone === 'later') { say(e, ''); tip.textContent = 'We’ll check your zone when your order comes in.'; return true; }
+    var want = c[pc.zone - 1];
+    if (!want || want.checked) { say(e, ''); tip.textContent = pc.show + ' is in Zone ' + pc.zone + ', the one you picked.'; return true; }
+    var err = say(e, 'Check this: ' + pc.show + ' is in Zone ' + pc.zone + '.'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Change to Zone ' + pc.zone + ', ' + gbp(PRICES[radios().indexOf(want)]);
+    b.addEventListener('click', function () { fittedChoices()[pc.zone - 1].click(); });
+    err.appendChild(b);
+    return false;
+  }
+  function checkPostcode() { return lookup().then(zoneResult); }
+
+  box.addEventListener('input', function (ev) {
+    var e = ev.target;
+    if (e.getAttribute('aria-invalid')) say(e, '');
+    if (/First number|Last number|Number list/.test(e.name || '')) runShow(false);
+    if (/postcode/i.test(e.name || '')) { pc.zone = null; e.closest('.ve-pf__row').querySelector('.ve-pf__hint').textContent = TIP; }
+  });
+  sec.addEventListener('change', function (ev) {
+    var e = ev.target;
+    price(); tags();
+    if (e === later()) {
+      e.closest('.ve-pf__later').querySelector('.ve-pf__hint').hidden = !e.checked;
+      if (e.checked) say(byName('Last number') || e, '');
+    }
+    var up = e.type === 'file' && e.files[0], no = !up ? '' : up.size > 20 * 1024 * 1024 ? 'Not added: that file is over 20 MB. Paste a link to it below, or email it to support@vectoredge.co.uk after you order.' : !up.size ? 'Not added: that file is empty. Choose it again, or save a new copy of it first.' : /\.(png|jpe?g|jfif|webp|heic|pdf|ai|eps|svg)$/i.test(up.name) ? '' : 'Not added: we can’t use that kind of file. Choose a PNG, JPG, PDF, AI, EPS or SVG.';
+    if (no) { e.value = ''; say(e, no); } else if (box.contains(e) && filled(e)) say(e, '');
+    if (/First number|Last number|Number list/.test(e.name || '')) runShow(true);
+    if (/postcode/i.test(e.name || '') && filled(e)) { checkPostcode(); return; }
+    if (e.closest && e.closest('variant-selects')) setTimeout(sync, 0);
+    refresh();
+  });
+
+  /* Enter or Go moves to the next box, it never orders */
+  box.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || ev.target.tagName !== 'INPUT' || ev.target.type === 'checkbox' || ev.target.type === 'file') return;
+    ev.preventDefault();
+    var f = all('input,select,textarea').filter(function (e) { return !e.disabled && e.offsetParent; });
+    var n = f[f.indexOf(ev.target) + 1]; if (n) n.focus();
+  });
+
+  /* the check itself: runs before the theme's own add-to-cart */
+  sec.addEventListener('submit', function (ev) {
+    if (ev.target.getAttribute('id') !== FORM) return;
+    function stop() { ev.preventDefault(); ev.stopPropagation(); }
+    var m = missing();
+    m.forEach(function (e) { say(e, todo(e.getAttribute('data-msg') || 'You picked “' + owed() + '”. Tell us here.')); });
+    summary(m);
+    if (m.length) { stop(); m[0].focus(); return; }
+    var r = run(), q = qty();
+    if (r.bad) { stop(); say(byName('Last number'), r.bad); byName('Last number').focus(); return; }
+    if (r.n && q && +q.value !== r.n) {
+      stop();
+      say(byName('Last number'), 'Check this: ' + r.text + ' is ' + r.n + ' vehicles, but the quantity below says ' + q.value + '. Change one so they match.');
+      byName('Last number').focus(); return;
+    }
+    if (isFitted() && byName('Fitting postcode')) {
+      if (pc.key !== pcKey() || pc.zone === null) {
+        stop();
+        checkPostcode().then(function (ok) { if (ok) form().querySelector('[type="submit"]').click(); else byName('Fitting postcode').focus(); });
+        return;
+      }
+      if (!zoneResult()) { stop(); byName('Fitting postcode').focus(); }
+    }
+  }, true);
+
+  /* leave empty answers off the order */
+  sec.addEventListener('formdata', function (ev) {
+    if (ev.target.getAttribute('id') !== FORM) return;
+    var d = ev.formData;
+    Array.from(d.keys()).forEach(function (k) {
+      var v = k.indexOf(FROM) === 0 ? d.get(k) : null;
+      if (v !== null && (typeof v === 'string' ? !v.trim() : !v.name)) d.delete(k);
+    });
+  });
+
+  /* the theme swaps the whole picker for a new one after every choice */
+  var pick = sec.querySelector('variant-selects'); if (pick) { tags(); new MutationObserver(tags).observe(pick.parentNode, { childList: true }); }
+  sync();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', price); else price();
+})();
+</script>

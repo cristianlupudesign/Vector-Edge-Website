@@ -11,29 +11,27 @@
 <style>
   .ve-header-cta {
     display: inline-flex; align-items: center; justify-content: center;
-    margin: 0 1.2rem 0 0; padding: 1.2rem 1.6rem;
+    margin: 0 .6rem 0 0; padding: 1.2rem 1.6rem;
     background: var(--ve-yellow); color: var(--ve-ink); border-radius: var(--ve-radius-pill);
     font-weight: 700; font-size: 1.6rem; line-height: 1;
     text-decoration: none; white-space: nowrap;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease);
   }
-  .ve-header-cta:hover { background: var(--ve-ink); color: var(--ve-yellow); }
-  .ve-header-cta:focus-visible { outline: 3px solid var(--ve-blue); outline-offset: 2px; }
-  .ve-header-cta--drawer { display: flex; margin: 1.6rem 3.2rem 0; padding: 1.6rem; }
+  .ve-header-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--ve-shadow); }
+  .ve-header-cta--drawer { display: flex; margin: 0 0 1.2rem; padding: 1.6rem; }
+  @media (prefers-reduced-motion: reduce) { .ve-header-cta, .ve-header-cta:hover { transform: none; transition: none; } }
   @media screen and (min-width: 990px) {
     .header__inline-menu .header__menu-item { white-space: nowrap; }
     .header__inline-menu .list-menu--inline > li > .header__menu-item { padding-left: 0.6rem; padding-right: 0.6rem; }
     .header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item { padding-left: 0.6rem; padding-right: 1.8rem; }
     .header__inline-menu .list-menu--inline > li > header-menu > details > summary .icon-caret { right: 0.4rem; }
-    .ve-header-cta { margin-right: 0.6rem; }
-    /* a menu with many links stands in three columns, so it fits on a small laptop */
-    .mega-menu__list--condensed { columns: 3; column-gap: 4rem; }
+    /* a menu with many links stands in the page's three columns, so it fits on a small laptop */
+    .mega-menu__list--condensed { columns: 3; column-gap: var(--ve-gap); }
     .mega-menu__list--condensed > li { break-inside: avoid; }
     .mega-menu__list--condensed .mega-menu__link { font-size: 1.6rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
   }
   /* small laptops and tablets on their side: everything a little smaller, so the menu stays on one line */
   @media screen and (min-width: 990px) and (max-width: 1179px) {
-    .header:not(.drawer-menu).page-width { padding-left: 2rem; padding-right: 2rem; }
     .header .header__heading-logo { max-width: 14.5rem; height: auto; }
     .header__inline-menu .header__menu-item { font-size: 1.3rem; }
     .header__inline-menu .list-menu--inline > li > .header__menu-item { padding-left: 0.3rem; padding-right: 0.3rem; }

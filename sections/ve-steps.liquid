@@ -1,0 +1,37 @@
+{%- comment -%} Vector Edge how it works {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-steps { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-steps__title { margin-bottom:3.2rem; }
+  .ve-steps__grid { display:grid; gap:var(--ve-gap); }
+  @media (min-width:750px){ #shopify-section-{{ section.id }} .ve-steps__grid { grid-template-columns:repeat({{ section.blocks.size }},minmax(0,1fr)); } }
+</style>
+<div class="ve-steps color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-steps__inner">
+    <h2 class="ve-steps__title">{{ section.settings.title }}</h2>
+    <div class="ve-steps__grid">
+      {%- for block in section.blocks -%}
+      <div class="ve-step" {{ block.shopify_attributes }}>
+        <div class="ve-step__n">{{ forloop.index }}</div>
+        <div class="ve-step__t">{{ block.settings.title }}</div>
+        <div class="ve-step__x">{{ block.settings.text }}</div>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "VE How it works",
+  "tag": "section",
+  "class": "ve-section ve-section--steps",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
+    { "type":"text","id":"title","label":"Title","default":"How it works" },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64 }
+  ],
+  "blocks": [ { "type":"step","name":"Step","settings":[ {"type":"text","id":"title","label":"Title","default":"Step"}, {"type":"textarea","id":"text","label":"Text"} ] } ],
+  "max_blocks": 4,
+  "presets": [ { "name":"VE How it works", "blocks": [ {"type":"step","settings":{"title":"Get a free mockup & price","text":"Send your vehicle, wording and logo. We reply with a free mockup and a fixed price within 48 hours."}}, {"type":"step","settings":{"title":"We design & proof","text":"We mock up your signage and tweak it until you are 100% happy — before anything is cut."}}, {"type":"step","settings":{"title":"Fitted or shipped","text":"We fit on-site across West London, or ship supply-only anywhere in the UK."}} ] } ]
+}
+{% endschema %}

@@ -95,9 +95,7 @@
       { key: 'id-labels', name: 'ID and asset labels', url: '/pages/id-labels', s: 'Numbered, barcode or QR, from your own list' },
       'window-posters',
       'window-lettering',
-      { key: 'cut-vinyl', name: 'Cut vinyl decals', url: '/pages/cut-vinyl-editor', s: 'Your logo in one vinyl colour, up to 58 cm' },
-      'canvas',
-      'hard-hat-stickers'], 'popular'],
+      { key: 'cut-vinyl', name: 'Cut vinyl decals', url: '/pages/cut-vinyl-editor', s: 'Your logo in one vinyl colour, up to 58 cm' }], 'popular'],
     ['Stickers and labels', [
       { key: 'sticker', name: 'Printed stickers', url: '/pages/sticker-editor', s: 'Full colour, cut round your artwork, up to 58 cm' },
       { key: 'sticker-sheets', name: 'Sticker sheets', url: '/pages/sticker-sheets', q: 'view=sticker-sheets', s: 'Up to 12 of your pictures on a sheet, each cut to shape' },

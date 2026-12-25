@@ -1,0 +1,19 @@
+{%- comment -%} Christmas holiday banner. Hides itself from 4 Jan 2027. Remove this file + its render line in layout/theme.liquid after the break. {%- endcomment -%}
+{%- assign hb_today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+{%- if hb_today < 20270104 -%}
+<style>
+  .hb-bar{background:var(--ve-blue);color:var(--ve-paper);text-align:center;padding:12px var(--ve-gutter);position:relative;z-index:50;
+    border-top:6px solid transparent;border-bottom:6px solid transparent;
+    border-image:repeating-linear-gradient(-45deg,#E8F338 0 12px,#2563EB 12px 24px) 6;}
+  .hb-bar .hb-title{display:block;margin-bottom:2px;font:700 24px/1.15 var(--font-heading-family);text-transform:uppercase;}
+  .hb-bar .hb-text{font-size:18px;line-height:1.45;font-weight:600;}
+  /* the date: a yellow mark that sticks out on both sides of the words */
+  .hb-bar .hb-date{padding:0 .3em;margin:0 -.05em;background:linear-gradient(var(--ve-yellow) 0 0) 0 55% / 100% 88% no-repeat;color:var(--ve-ink);font-weight:700;white-space:nowrap;}
+  @media (max-width:749px){.hb-bar .hb-title{font-size:20px}.hb-bar .hb-text{font-size:16px}}
+</style>
+<div id="holiday-banner" class="hb-bar" role="status">
+  <span class="hb-title">Christmas break</span>
+  <span class="hb-text">You can still order, but all orders placed now will be shipped after <span class="hb-date">3 January 2027</span></span>
+</div>
+<script>if(new Date()>=new Date('2027-01-04T00:00:00')){var hb=document.getElementById('holiday-banner');if(hb)hb.remove();}</script>
+{%- endif -%}

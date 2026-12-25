@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -99,33 +108,33 @@
             "title": "Vans & Vehicles",
             "text": "Lettering from £149, the full van package from £995 fitted. Fleet numbers, chevrons and cab height notices too.",
             "link": "/pages/van-that-sells",
-            "link_label": "See van graphics"
+            "link_label": "See vans"
           }
         },
         "s2": {
           "type": "service",
           "settings": {
-            "image": "shopify://shop_images/ve-tile-shop-real.jpg",
+            "image": "shopify://shop_images/ve-photo-shop-window.jpg",
             "title": "Shop Windows",
             "text": "Window lettering from £180 fitted, opening hours from £75, one-way vision and seasonal displays.",
             "link": "/pages/shop-window-graphics",
-            "link_label": "See shop windows"
+            "link_label": "See windows"
           }
         },
         "s3": {
           "type": "service",
           "settings": {
-            "image": "shopify://shop_images/ve-tile-office-real.jpg",
+            "image": "shopify://shop_images/ve-photo-office-glass.jpg",
             "title": "Office Glass",
             "text": "Safety bands fitted at the Approved Document K heights from £60 a door, branded frost and privacy film.",
             "link": "/pages/office-glass",
-            "link_label": "See office glass"
+            "link_label": "See glass"
           }
         },
         "s4": {
           "type": "service",
           "settings": {
-            "image": "shopify://shop_images/ve-tile-stickers-real.jpg",
+            "image": "shopify://shop_images/ve-photo-stickers.jpg",
             "title": "Stickers & Labels",
             "text": "Design online, see it to scale and see the price before you pay. Decals, labels, QR codes and review plates, posted UK-wide.",
             "link": "/pages/design-online",
@@ -135,7 +144,7 @@
         "s5": {
           "type": "service",
           "settings": {
-            "image": "shopify://shop_images/ve-tile-signs-kervo.jpg",
+            "image": "shopify://shop_images/ve-photo-signs.jpg",
             "title": "Signs",
             "text": "Panel signs from £120, building numbers, acrylic plaques, site boards and wall lettering.",
             "link": "/collections/signs-displays",
@@ -145,11 +154,11 @@
         "s6": {
           "type": "service",
           "settings": {
-            "image": "shopify://shop_images/ve-tile-workwear-kervo.jpg",
+            "image": "shopify://shop_images/ve-photo-workwear.jpg",
             "title": "Workwear",
             "text": "Your logo printed on t-shirts, hoodies and hi-vis, to match the van.",
             "link": "/collections/workwear",
-            "link_label": "See workwear"
+            "link_label": "See clothing"
           }
         }
       },

@@ -42,6 +42,13 @@
 
   var root = $('vd2'), canvas = $('vd2-canvas'), msg = $('vd2-msg'), R;
   try { R = new V.Renderer(canvas); } catch (e) { root.querySelector('.v4-grid').classList.add('v4-hide'); $('vd2-nopic').classList.remove('v4-hide'); return; }   /* no 3D graphics: a way forward instead of an empty designer */
+  /* the price and two buttons stay on one line: small phones get shorter words */
+  var slim = matchMedia('(max-width: 389px)'); if (slim.addEventListener) slim.addEventListener('change', function () { updPrice(); });
+  /* chosen or not, to the eye and to a screen reader */
+  function pick(e, on) { e.classList.toggle('on', on); e.setAttribute('aria-pressed', !!on); }
+  /* messages start with how urgent they are, in words ("Still to do:", "Fix this first:", "Check this:"). VEFiles.tell sets those in bold */
+  function say(t) { VEFiles.tell(msg, t); }
+  function note(e, t) { VEFiles.tell(e, t); e.classList.toggle('v4-hide', !t); }
   /* a phone short of memory can drop the picture: draw it again when it comes back */
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
   canvas.addEventListener('webglcontextrestored', function () { try { R = new V.Renderer(canvas); render(); } catch (e) {} });
@@ -214,7 +221,7 @@
           root.classList.remove('vd2-loading', 'vd2-wait');
           views().forEach(function (o) { viewImages(o); });   /* now the other angles, so their tabs are instant */
         });
-      }).catch(function () { root.classList.remove('vd2-wait'); msg.textContent = 'The preview images did not load — please refresh.'; });
+      }).catch(function () { root.classList.remove('vd2-wait'); say('Not showing: the picture of the van did not load. Refresh the page.'); });
     }, 30);
   }
 
@@ -235,15 +242,14 @@
     if (vehicle().size) {
       var gone = d.filter(function (k) { return !back || back.indexOf(k) > -1; }), names = function (l) { return l.map(function (k) { return NAMES[k]; }).join(' or '); };
       d = d.filter(function (k) { return gone.indexOf(k) < 0; });
-      n.textContent = (gone.length ? 'No room at this size for ' + names(gone) + ', so we leave it off. Want it on? Switch something else off in step 03. ' : '') + (d.length ? 'No room on the side for ' + names(d) + ', so it goes on the back only.' : '');
-      n.classList.toggle('v4-hide', !n.textContent); return;
+      note(n, gone.length ? 'Check this: no room at this size for ' + names(gone) + ', so we leave it off. Want it on? Untick something else in step 03.' + (d.length ? ' No room on the side for ' + names(d) + ', so it goes on the back only.' : '') :
+        d.length ? 'Check this: no room on the side for ' + names(d) + ', so it goes on the back only.' : ''); return;
     }
     var rear = views().some(function (v) { return /^Rear/.test(v.label); }) && !(back && d.some(function (k) { return back.indexOf(k) > -1; }));
-    n.textContent = d.length ? 'No room on the side for ' + d.map(function (k) { return NAMES[k]; }).join(' or ') + ', so it goes on ' + backSays() + (rear ? '' : ' (you see it in the proof)') + '. Want it on the side? Switch something else off in step 03.' : '';
-    n.classList.toggle('v4-hide', !d.length);
+    note(n, d.length ? 'Check this: no room on the side for ' + d.map(function (k) { return NAMES[k]; }).join(' or ') + ', so it goes on ' + backSays() + (rear ? '' : ' (you see it in the proof)') + '. Want it on the side? Untick something else in step 03.' : '');
   }
 
-  /* design thumbnails: every design drawn on THIS vehicle with THIS customer's content */
+  /* design thumbnails: each design in sight drawn on THIS vehicle with THIS customer's content. The ones behind "Show all" wait: 29 at a time made typing slow */
   var thumbR = null, thumbTimer = null, thumbRun = 0;
   function thumbs() {
     clearTimeout(thumbTimer);
@@ -253,16 +259,16 @@
       if (!thumbR) { try { var c = document.createElement('canvas'); c.width = 1500; c.height = 1000; thumbR = new V.Renderer(c); c.addEventListener('webglcontextlost', function () { thumbR = null; }); } catch (e) { return; } }
       viewImages(v).then(function (imgs) {
         var q = v.areas[0].quad, x0 = Math.max(0, q[0] - 40), x1 = Math.min(1500, q[2] + 40), y0 = Math.max(0, q[1] - 90), y1 = Math.min(1000, q[5] + 140);
-        var list = V.VD2_DESIGNS.slice(), i = 0;
+        var list = V.VD2_DESIGNS.filter(function (d) { return !dcard(d.k).hidden; }), i = 0;
         (function next() {
           if (run !== thumbRun || i >= list.length) return;
-          var D = list[i++], S = stateFor(D), card = dwrap.querySelector('[data-k="' + D.k + '"] canvas');
+          var D = list[i++], S = stateFor(D), card = dcard(D.k).querySelector('canvas');
           document.fonts.load('700 40px ' + S.font).then(function () {
             if (run !== thumbRun) return;
             var p = st.paint || VCOLOURS.filter(function (c) { return c[0] === (D.paint || 'White'); })[0];
             if (!thumbR) return thumbs();
             drawOn(thumbR, v, imgs, V.vd2Panels(D, S, veh.side, { scale: .16, sideOnly: true }), rgb(p[1]));
-            if (card) { var g = card.getContext('2d'); g.fillStyle = '#F3F4F6'; g.fillRect(0, 0, card.width, card.height); g.drawImage(thumbR.canvas, x0, y0, x1 - x0, y1 - y0, 0, 0, card.width, card.height); }
+            if (card) { var g = card.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#EAEEF4'; g.fillRect(0, 0, card.width, card.height); g.globalCompositeOperation = 'multiply'; g.drawImage(thumbR.canvas, x0, y0, x1 - x0, y1 - y0, 0, 0, card.width, card.height); card.drawn = true; }
             setTimeout(next, 0);
           });
         })();
@@ -275,15 +281,15 @@
   var vwrap = $('vd2-vehicles'), vtabs = $('vd2-views');
   V.VD2_VEHICLES.forEach(function (x) {
     var c = document.createElement('button');
-    c.type = 'button'; c.className = 'v4-card'; c.setAttribute('data-k', x.k);
-    c.innerHTML = '<span class="n">' + x.n + '</span><span class="d">' + x.d + (x.from || x.price ? ' · kit from £' + (x.from || x.price) : ' · free mockup') + '</span>';
+    c.type = 'button'; c.className = 'v4-card ved-card'; c.setAttribute('data-k', x.k);
+    c.innerHTML = '<span class="h">' + (x.card ? x.card[0] : x.n) + '</span><span class="s">' + (x.card ? x.card[1] : x.d) + '</span><span class="x">' + (x.from || x.price ? 'Kit from £' + (x.from || x.price) : 'Free mockup') + '</span>';
     c.addEventListener('click', function () { setVeh(x.k); $('vd2-reg').value = st.reg; if ($('vd2-regs')) $('vd2-regs').value = st.regs; viewIdx = 0; syncVehicle(); changed(true); });
     vwrap.appendChild(c);
   });
   /* trailers and box vans: the customer's own sizes. An empty box shows our example in grey, and nobody has to fill it in. A box is read
      when they stop typing or leave it. A size that can't be stays in
      its box with a note, the picture keeps the last good one, and buying waits until it is put right */
-  var SIZE_OF = { w: 'The side, width', h: 'The side, height', bw: 'The back, width', bh: 'The back, height' }, sizeIn = {}, badSize = {}, sizeWait = null, sizeVeh = '';
+  var SIZE_OF = { w: 'the width of the side', h: 'the height of the side', bw: 'the width of the back', bh: 'the height of the back' }, sizeIn = {}, badSize = {}, sizeWait = null, sizeVeh = '';
   function toCm(s, left, most) {
     var m = String(s).toLowerCase().replace(/,/g, '.').match(/(\d+(?:\.\d+)?)\s*(mm|cm|m\b|ft|feet|')?(?:\s*(\d+)\s*(?:in|"|''))?/), v = m ? +m[1] : 0;
     if (!m) return 0;
@@ -301,7 +307,7 @@
     var l = V.SIZES[n], e = sizeIn[n], none = !e.value.trim(), v = toCm(e.value, left, l[2]), ok = none || v >= l[0] && v <= l[2], o = {}; clearTimeout(sizeWait);
     if ((!ok || none) && !left) return;
     if (left && !none && ok) e.value = v;
-    badSize[n] = ok ? '' : SIZE_OF[n] + ': ' + (v > l[2] ? l[2] + ' cm is the most we can draw. Type ' + l[2] + ' and tell us the real size when you send it.' : v > 0 ? 'from ' + l[0] + ' cm here. Smaller? Send us a photo on WhatsApp, 07348 580 359.' : 'type it in cm, from ' + l[0] + ' to ' + l[1] + '.');
+    badSize[n] = ok ? '' : 'Fix this first: ' + SIZE_OF[n] + '. ' + (v > l[2] ? l[2] + ' cm is the most we can draw. Type ' + l[2] + ' and tell us the real size when you send it.' : v > 0 ? 'It starts at ' + l[0] + ' cm here. Smaller? Send us a photo on WhatsApp, 07348 580 359.' : 'Type it in cm, from ' + l[0] + ' to ' + l[1] + '.');
     o[n] = v; if (ok && (none ? measured(n) : !measured(n) || vehicle().size[n] !== v)) setSizes(o); else syncSize();
   }
   ['w', 'h', 'bw', 'bh'].forEach(function (n) {
@@ -313,7 +319,7 @@
   /* a size still wrong: say so next to it. True when the order has to wait */
   function sizeWrong() {
     var n = vehicle().size && ['w', 'h', 'bw', 'bh'].filter(function (k) { return badSize[k] && !(k.charAt(0) === 'b' && vehicle().size.back === 'none'); })[0]; if (!n) return false;
-    msg.textContent = badSize[n]; sizeIn[n].scrollIntoView({ behavior: 'smooth', block: 'center' }); sizeIn[n].focus({ preventScroll: true }); return true;
+    say(badSize[n]); sizeIn[n].scrollIntoView({ behavior: 'smooth', block: 'center' }); sizeIn[n].focus({ preventScroll: true }); return true;
   }
   /* two boxes in words, for the workshop: measured, half measured, or the example the picture is drawn at. up: what the price reaches to */
   function sizeSays(w, h, up) {
@@ -335,31 +341,31 @@
     box.classList.toggle('v4-hide', !z); root.classList.toggle('vd2-sized', !!z); $('vd2-makel').textContent = z ? 'Make & model, if you like' : 'Make & model';
     $('vd2-make').placeholder = 'e.g. ' + (v.k === 'trailer' ? 'Ifor Williams box trailer' : z ? 'Ford Transit Luton 2021' : 'Ford Transit Custom 2021');
     var tow = v.k === 'trailer'; root.classList.toggle('vd2-tow', tow); root.classList.toggle('vd2-noreg', tow && !st.reg); root.classList.toggle('vd2-noregs', tow && !st.regs); if (!z) return;
-    Object.keys(sizeIn).forEach(function (n) { if (document.activeElement !== sizeIn[n] && !badSize[n]) sizeIn[n].value = measured(n) ? z[n] : ''; sizeIn[n].placeholder = z[n]; sizeIn[n].classList.toggle('bad', !!badSize[n]); if (badSize[n] && !(z.back === 'none' && n.charAt(0) === 'b')) bad = badSize[n]; });
+    Object.keys(sizeIn).forEach(function (n) { if (document.activeElement !== sizeIn[n] && !badSize[n]) sizeIn[n].value = measured(n) ? z[n] : ''; sizeIn[n].placeholder = z[n]; sizeIn[n].classList.toggle('bad', !!badSize[n]); sizeIn[n].parentNode.classList.toggle('is-bad', !!badSize[n]); sizeIn[n].setAttribute('aria-invalid', !!badSize[n]); if (badSize[n] && !(z.back === 'none' && n.charAt(0) === 'b')) bad = badSize[n]; });
     if (row.getAttribute('data-k') !== st.veh) {
       row.innerHTML = ''; row.setAttribute('data-k', st.veh);
-      d.backs.forEach(function (b) { var c = document.createElement('button'); c.type = 'button'; c.className = 'vd2-plat'; c.textContent = b[1]; c.addEventListener('click', function () { setSizes({ back: b[0] }); }); row.appendChild(c); });
+      d.backs.forEach(function (b) { var c = document.createElement('button'); c.type = 'button'; c.className = 'ved-chip'; c.textContent = b[1]; c.addEventListener('click', function () { setSizes({ back: b[0] }); }); row.appendChild(c); });
     }
-    d.backs.forEach(function (b, i) { var c = row.children[i]; c.classList.toggle('on', b[0] === z.back); c.setAttribute('aria-pressed', b[0] === z.back); });
+    d.backs.forEach(function (b, i) { pick(row.children[i], b[0] === z.back); });
     $('vd2-size-back').classList.toggle('v4-hide', z.back === 'none');
     var eg = sizeEg('w', 'h');
     $('vd2-size-eg').textContent = eg && eg + 'Type yours if you know it.' + (priceTo() && !measured('w') ? ' This price is for a side up to ' + priceTo() + ' cm wide.' : '');
     $('vd2-size-bhint').textContent = (z.back === 'none' ? '' : sizeEg('bw', 'bh')) + { panel: '', doors: 'Both doors together. Nothing goes across the gap. ', shutter: 'We cut the letters at each slat. ', none: '' }[z.back] + (z.back === 'none' ? '' : 'Lamps, reflectors and the number plate stay clear.');
     var p = d.price, up = p.filter(function (x) { return z.w <= x[0]; })[0], line = $('vd2-size-line');
-    line.textContent = bad || (!v.price ? 'Over ' + V.SIZES.w[1] + ' cm wide or ' + V.SIZES.h[1] + ' cm high we look at a photo first. Get the free mockup: this design and your sizes go with it.' :
-      'Kit £' + v.price + ': ' + sizeFor(v) + '.' + (p.length > 1 ? (up === p[0] ? ' Over ' + p[0][0] + ' cm wide: £' + p[1][1] + '.' : ' Up to ' + p[0][0] + ' cm wide: £' + p[0][1] + '.') : ''));
-    line.classList.toggle('bad', !!bad);
+    VEFiles.tell(line, bad || (!v.price ? 'Over ' + V.SIZES.w[1] + ' cm wide or ' + V.SIZES.h[1] + ' cm high we look at a photo first. Get the free mockup: this design and your sizes go with it.' :
+      'Kit £' + v.price + ': ' + sizeFor(v) + '.' + (p.length > 1 ? (up === p[0] ? ' Over ' + p[0][0] + ' cm wide: £' + p[1][1] + '.' : ' Up to ' + p[0][0] + ' cm wide: £' + p[0][1] + '.') : '')));
+    line.className = bad ? 'ved-note is-error bad' : 'vd2-sizel';
   }
   function syncVehicle() {
     syncSize();
-    vwrap.querySelectorAll('.v4-card').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-k') === st.veh); });
+    vwrap.querySelectorAll('.v4-card').forEach(function (c) { pick(c, c.getAttribute('data-k') === st.veh); });
     vtabs.innerHTML = '';
     var list = views();
     vtabs.classList.toggle('v4-hide', list.length < 2);
     list.forEach(function (v, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'v4-vw' + (i === viewIdx ? ' on' : ''); b.textContent = v.label;
-      b.addEventListener('click', function () { viewIdx = i; vtabs.querySelectorAll('.v4-vw').forEach(function (x) { x.classList.toggle('on', x === b); }); render(); });
+      b.type = 'button'; b.className = 'ved-tab v4-vw'; pick(b, i === viewIdx); b.textContent = v.label;
+      b.addEventListener('click', function () { viewIdx = i; vtabs.querySelectorAll('.v4-vw').forEach(function (x) { pick(x, x === b); }); render(); });
       vtabs.appendChild(b);
     });
   }
@@ -367,7 +373,7 @@
     row.innerHTML = '';
     list.forEach(function (c) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'v4-chip' + (isOn(c) ? ' on' : '');
+      b.type = 'button'; b.className = 'ved-sw v4-chip'; pick(b, isOn(c));
       b.style.background = c[1]; b.title = c[0]; b.setAttribute('aria-label', c[0]);
       b.addEventListener('click', function () {
         var host = row.id ? row : $('vd2-slots'), n = row.id ? 0 : Array.prototype.indexOf.call(host.querySelectorAll('.v4-swrow'), row);
@@ -381,8 +387,8 @@
     var row = $('vd2-paint'), cur = paintNow();
     chips(row, VCOLOURS, function (c) { return c[0] === cur[0]; }, function (c) { st.paint = c; buildPaint(); buildSlots(); syncLogo(); changed(true); });
     var cu = document.createElement('label'), inp = document.createElement('input'), custom = !VCOLOURS.some(function (c) { return c[0] === cur[0]; });
-    cu.className = 'v4-chip v4-custom' + (custom ? ' on' : ''); cu.title = 'Any other colour';
-    cu.style.background = custom ? cur[1] : 'conic-gradient(#e33,#ec3,#3c5,#39e,#a3e,#e33)';
+    cu.className = 'ved-sw ved-sw-custom v4-chip v4-custom'; pick(cu, custom); cu.title = 'Any other colour';
+    if (custom) cu.style.background = cur[1];
     inp.type = 'color'; inp.setAttribute('aria-label', 'Any other colour'); inp.value = custom ? cur[1] : '#3366aa';
     inp.addEventListener('input', function () { st.paint = ['Custom ' + inp.value.toUpperCase(), inp.value]; cu.style.background = inp.value; $('vd2-paint-name').textContent = st.paint[0]; changed(false); });
     inp.addEventListener('change', function () { buildPaint(); thumbs(); });
@@ -397,19 +403,31 @@
   /* ---------- 02 design ---------- */
   /* a design named after its code or number, with that line still switched off */
   function noteRoom(D) {
-    var k = D.qrPanel && !st.E.qr.on ? 'QR code' : D.number && !st.E.number.on ? 'race / fleet number' : '', n = $('vd2-room');
-    n.textContent = k ? 'This design is built round your ' + k + '. Switch it on under step 03 to see it.' : ''; n.classList.toggle('v4-hide', !k);
+    var k = D.qrPanel && !st.E.qr.on ? 'QR code' : D.number && !st.E.number.on ? 'race or fleet number' : '';
+    note($('vd2-room'), k ? 'Still to do: this design is built round your ' + k + '. Tick it in step 03 to see it.' : '');
   }
-  var dwrap = $('vd2-designs');
+  var dwrap = $('vd2-designs'), more = $('vd2-all'), FEW = 6, all = false;
+  function dcard(k) { return dwrap.querySelector('[data-k="' + k + '"]'); }
   V.VD2_DESIGNS.forEach(function (d) {
     var c = document.createElement('button');
-    c.type = 'button'; c.className = 'v4-card vd2-dcard'; c.setAttribute('data-k', d.k);
-    c.innerHTML = '<canvas width="260" height="128" aria-hidden="true"></canvas><span class="n">' + d.n + '</span><span class="d">' + d.d + '</span>';
+    c.type = 'button'; c.className = 'v4-card ved-card vd2-dcard'; c.setAttribute('data-k', d.k);
+    c.innerHTML = '<canvas width="260" height="128" aria-hidden="true"></canvas><span class="h">' + d.n + '</span><span class="s">' + d.d + '</span>';
     c.addEventListener('click', function () { st.design = d.k; syncDesign(); changed(false); });
     dwrap.appendChild(c);
   });
+  /* six of them to begin with, the chosen one always among them, and a button for the rest */
+  function few() {
+    var l = [].slice.call(dwrap.children), at = l.indexOf(dcard(st.design)), fresh = false;
+    l.forEach(function (c, i) { c.hidden = !all && i !== at && i >= FEW - (at >= FEW ? 1 : 0); if (!c.hidden && !c.querySelector('canvas').drawn) fresh = true; });
+    more.textContent = 'Show all ' + l.length + ' designs'; more.classList.toggle('v4-hide', all || l.length <= FEW);
+    if (fresh) thumbs();
+  }
+  more.addEventListener('click', function () {
+    var was = [].filter.call(dwrap.children, function (c) { return c.hidden; })[0];
+    all = true; few(); if (was) was.focus({ preventScroll: true });
+  });
   function syncDesign() {
-    dwrap.querySelectorAll('.v4-card').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-k') === st.design); });
+    dwrap.querySelectorAll('.v4-card').forEach(function (c) { pick(c, c.getAttribute('data-k') === st.design); }); few();
     buildPaint(); buildSlots();
     var D = design();
     noteRoom(D);
@@ -422,24 +440,25 @@
   V.ELEMENTS.forEach(function (e) {
     var row = document.createElement('div');
     row.className = 'vd2-el'; row.setAttribute('data-k', e.k);
-    var tg = '<label class="vd2-tg" title="Show on the vehicle"><input type="checkbox" aria-label="Show ' + esc(e.n) + '"><span></span></label>';
+    var tg = '<label class="ved-check vd2-tg"><input type="checkbox"><span>' + e.n + '</span></label>';
     if (e.k === 'logo') {
-      row.innerHTML = tg + '<div class="vd2-eb"><span class="vd2-en">Logo</span>' +
-        '<div class="vd2-logo"><label class="vd2-up">Upload logo<input type="file" id="vd2-logo" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"></label>' +
-        '<span class="vd2-ln" id="vd2-logo-name"></span><button type="button" class="vd2-x v4-hide" id="vd2-logo-clear">Remove</button></div>' +
-        '<select id="vd2-logo-no" aria-label="No logo file yet?"><option value=""></option><option value="later">I\'ll send my logo later</option><option value="none">No logo, leave it out</option></select>' +
-        '<p class="vd2-hint v4-hide" id="vd2-logo-note"></p>' +
-        '<select id="vd2-logo-one" class="v4-hide" aria-label="Logo colours"><option value="">Logo in its own colours</option><option value="1">Logo in one colour, like the lettering</option></select>' +
-        '<select id="vd2-logo-at" aria-label="Logo position">' + LOGO_AT.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>';
+      row.innerHTML = tg + '<div class="vd2-eb">' +
+        '<label class="ved-upload vd2-up"><span>Upload your logo</span><small>PNG, JPG or SVG, up to 20 MB</small><input type="file" id="vd2-logo" accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"></label>' +
+        '<p class="ved-file v4-hide" id="vd2-logo-file"><span id="vd2-logo-name"></span><button type="button" id="vd2-logo-clear">Remove</button></p>' +
+        '<select class="ved-select" id="vd2-logo-no" aria-label="No logo file yet?"><option value=""></option><option value="later">I\'ll send my logo later</option><option value="none">No logo, leave it out</option></select>' +
+        '<p class="ved-sub v4-hide" id="vd2-logo-note" role="status"></p>' +
+        '<select class="ved-select v4-hide" id="vd2-logo-one" aria-label="Logo colours"><option value="">Logo in its own colours</option><option value="1">Logo in one colour, like the lettering</option></select>' +
+        '<select class="ved-select" id="vd2-logo-at" aria-label="Logo position">' + LOGO_AT.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>';
     } else if (e.k === 'social') {
-      row.innerHTML = tg + '<div class="vd2-eb"><span class="vd2-en">' + e.n + '</span><div class="vd2-at"><span>@</span><input type="text" maxlength="' + e.max + '" placeholder="' + esc(e.ph) + '" aria-label="' + esc(e.n) + '"></div>' +
-        '<div class="vd2-plats">' + V.SOCIALS.map(function (s) { return '<button type="button" class="vd2-plat" data-p="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div></div>';
+      row.innerHTML = tg + '<div class="vd2-eb"><div class="vd2-at"><span>@</span><input type="text" class="ved-field" maxlength="' + e.max + '" placeholder="' + esc(e.ph) + '" aria-label="' + esc(e.n) + '"></div>' +
+        '<div class="smt-plats vd2-plats">' + V.SOCIALS.map(function (s) { return '<button type="button" class="smt-plat vd2-plat" data-p="' + s[0] + '"><span class="smt-box"></span><span class="nm">' + s[1] + '</span></button>'; }).join('') + '</div></div>';
     } else if (e.multi) {
-      row.innerHTML = tg + '<div class="vd2-eb"><span class="vd2-en">' + e.n + '</span><textarea rows="3" maxlength="' + e.max + '" placeholder="' + esc(e.ph.replace(/, /g, '\n')) + '" aria-label="' + esc(e.n) + '"></textarea>' + (e.hint ? '<span class="vd2-hint">' + esc(e.hint) + '</span>' : '') + '</div>';
+      row.innerHTML = tg + '<div class="vd2-eb"><textarea class="ved-area" rows="3" maxlength="' + e.max + '" placeholder="' + esc(e.ph.replace(/, /g, '\n')) + '" aria-label="' + esc(e.n) + '"></textarea>' + (e.hint ? '<p class="ved-sub">' + esc(e.hint) + '</p>' : '') + '</div>';
     } else {
-      row.innerHTML = tg + '<div class="vd2-eb"><span class="vd2-en">' + e.n + '</span><input type="text" maxlength="' + e.max + '" placeholder="' + esc(e.ph) + '" aria-label="' + esc(e.n) + '">' +
-        (e.k === 'badges' ? '<div class="vd2-logo" style="margin-top:8px;"><label class="vd2-up">Upload scheme logos<input type="file" id="vd2-badge-up" multiple accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"></label><span class="vd2-ln" id="vd2-badge-list"></span></div>' : '') +
-        (e.hint ? '<span class="vd2-hint">' + esc(e.hint) + '</span>' : '') + (ADDRESS.test(e.k) ? '<span class="vd2-hint vd2-gap" role="status">' + esc(gap[e.k]) + '</span>' : '') + '</div>';
+      row.innerHTML = tg + '<div class="vd2-eb"><input type="text" class="ved-field" maxlength="' + e.max + '" placeholder="' + esc(e.ph) + '" aria-label="' + esc(e.n) + '">' +
+        (e.hint ? '<p class="ved-sub">' + esc(e.hint) + '</p>' : '') +
+        (e.k === 'badges' ? '<label class="ved-upload vd2-up"><span>Upload scheme logos</span><small>Gas Safe, NICEIC, Checkatrade, TrustMark and others: only schemes you belong to</small><input type="file" id="vd2-badge-up" multiple accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"></label><div class="vd2-list" id="vd2-badge-list"></div>' : '') +
+        (ADDRESS.test(e.k) ? '<p class="ved-sub vd2-gap" role="status">' + esc(gap[e.k]) + '</p>' : '') + '</div>';
     }
     var cb = row.querySelector('input[type=checkbox]'), inp = row.querySelector('.vd2-eb input[type=text], .vd2-eb textarea');
     cb.checked = st.E[e.k].on;
@@ -458,11 +477,11 @@
     }
     row.querySelectorAll('.vd2-plat').forEach(function (b) {
       var p = b.getAttribute('data-p');
-      b.classList.toggle('on', st.E.social.p.indexOf(p) > -1);
+      pick(b, st.E.social.p.indexOf(p) > -1);
       b.addEventListener('click', function () {
         var l = st.E.social.p, i = l.indexOf(p);
         if (i > -1) { if (l.length > 1) l.splice(i, 1); } else l.push(p);
-        row.querySelectorAll('.vd2-plat').forEach(function (x) { x.classList.toggle('on', l.indexOf(x.getAttribute('data-p')) > -1); });
+        row.querySelectorAll('.vd2-plat').forEach(function (x) { pick(x, l.indexOf(x.getAttribute('data-p')) > -1); });
         changed(true);
       });
     });
@@ -471,7 +490,7 @@
   /* accreditation logos: up to 4, shown before any typed badges */
   function syncBadges() {
     var l = $('vd2-badge-list'); if (!l) return;
-    l.innerHTML = badges.length ? badges.map(function (b, i) { return esc(b.name) + ' <button type="button" class="vd2-x" data-i="' + i + '">Remove</button>'; }).join(' · ') : 'Gas Safe, NICEIC, Checkatrade, TrustMark…: only schemes you belong to.';
+    l.innerHTML = badges.map(function (b, i) { return '<p class="ved-file"><span>' + esc(b.name) + '</span><button type="button" data-i="' + i + '" aria-label="Remove ' + esc(b.name) + '">Remove</button></p>'; }).join('');
     l.querySelectorAll('[data-i]').forEach(function (b) { b.addEventListener('click', function () { badges.splice(+b.getAttribute('data-i'), 1); syncBadges(); changed(true); }); });
   }
   $('vd2-badge-up').addEventListener('change', function () { takeBadges(Array.prototype.slice.call(this.files || [])); this.value = ''; });
@@ -479,7 +498,7 @@
   /* back = their own files coming back with a design from the cart: one they had switched off stays off */
   function takeBadges(files, back) {
     files.slice(0, 4 - badges.length).forEach(function (f) {
-      if (!/\.(png|svg|jpe?g)$/i.test(f.name) || f.size > 10 * 1024 * 1024) { msg.textContent = 'Scheme logos: PNG, SVG or JPG under 10 MB.'; return; }
+      if (!/\.(png|svg|jpe?g)$/i.test(f.name) || f.size > 10 * 1024 * 1024) { say('Not added: a scheme logo has to be a PNG, SVG or JPG under 10 MB.'); return; }
       var rd = new FileReader();
       rd.onload = function () { var im = new Image(); im.onload = function () { badges.push({ name: f.name, data: rd.result, img: im, file: f }); if (!back) turnOn('badges'); syncBadges(); changed(true); }; im.onerror = cantOpen; im.src = rd.result; };
       rd.readAsDataURL(f);
@@ -508,18 +527,19 @@
   function syncLogo() {
     $('vd2-logo-name').textContent = logoImg ? logoName : '';
     logoNo.classList.toggle('v4-hide', !!(logoImg || logoData)); logoNo.options[0].textContent = 'Use the ' + mark().say[0] + ' as in the picture'; logoNo.value = !st.E.logo.on ? 'none' : st.logoLater ? 'later' : '';
-    $('vd2-logo-clear').classList.toggle('v4-hide', !logoImg);
+    $('vd2-logo-file').classList.toggle('v4-hide', !logoImg);
     logoOne.classList.toggle('v4-hide', !logoImg); logoOne.value = st.logoOne || '';
     var n = $('vd2-logo-note'), dark = logoImg && !st.logoOne && logoLost() > .12;
-    n.textContent = (logoOff() ? 'We took the plain background off, so only the logo goes on the van. ' : '') + (dark ? 'Parts of it are close to the van\u2019s colour and hard to see. Try it in one colour, below.' : '');
-    n.classList.toggle('v4-hide', !n.textContent);
+    var off = logoOff() ? 'We took the plain background off, so only the logo goes on the van.' : '';
+    note(n, dark ? 'Check this: parts of your logo are close to the van\u2019s colour and hard to see. Try it in one colour, below.' + (off && ' ' + off) : off);
+    n.className = (dark ? 'ved-note is-warn' : 'ved-sub') + (n.textContent ? '' : ' v4-hide');
   }
   $('vd2-logo').addEventListener('change', function () { takeLogo(this.files && this.files[0]); });
-  function cantOpen() { msg.textContent = 'We could not open that picture. Try another file, or send it to us on WhatsApp.'; }
+  function cantOpen() { say('Not added: we could not open that picture. Try another file, or send it to us on WhatsApp.'); }
   function takeLogo(f, back) {
     if (!f) return;
-    if (!/\.(png|svg|jpe?g|jfif|webp)$/i.test(f.name)) { msg.textContent = 'That kind of file can’t show on the van. Upload your logo as a PNG, JPG or SVG, or send it to us on WhatsApp.'; return; }
-    if (f.size > 20 * 1024 * 1024) { msg.textContent = 'That file is over 20 MB: send it to us after ordering instead.'; return; }
+    if (!/\.(png|svg|jpe?g|jfif|webp)$/i.test(f.name)) { say('Not added: that kind of file can’t show on the van. Upload your logo as a PNG, JPG or SVG, or send it to us on WhatsApp.'); return; }
+    if (f.size > 20 * 1024 * 1024) { say('Not added: that file is over 20 MB. Send it to us after ordering instead.'); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var im = new Image();
@@ -560,7 +580,8 @@
   $('vd2-topen').addEventListener('click', function () { foldTrades(!tbox.classList.contains('open')); });
   /* the tiles fold up under the thumb: bring the line that is left out from behind the picture (phone) or the menu */
   function tradeSeen() {
-    var b = tbox.getBoundingClientRect(), s = root.querySelector('.v4-side').getBoundingClientRect(), low = s.left < b.right && s.right > b.left ? s.bottom + 8 : 110;
+    var b = tbox.getBoundingClientRect(), s = root.querySelector('.v4-side').getBoundingClientRect(); if (!s.width) s = canvas.parentNode.getBoundingClientRect();   /* on a short screen only the picture itself is held */
+    var low = s.left < b.right && s.right > b.left ? s.bottom + 8 : 110;
     if (b.top < low) window.scrollBy(0, b.top - low);
     $('vd2-topen').focus({ preventScroll: true });
   }
@@ -579,7 +600,7 @@
     tbox.classList.toggle('v4-hide', !(V.VD2_TRADES || []).length);
     $('vd2-tname').textContent = t && !open ? 'Your trade: ' + t.n : 'Start from your trade';
     $('vd2-tgo').textContent = open ? 'Close' : t ? 'Change' : 'Show';
-    tbox.querySelectorAll('.vd2-tile').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === st.trade); });
+    tbox.querySelectorAll('.vd2-tile').forEach(function (b) { pick(b, b.getAttribute('data-k') === st.trade); });
     $('vd2-tmine').classList.toggle('v4-hide', open || !t || !st.own);
     if (open || !t) { $('vd2-tline').textContent = open ? 'It puts a design and a list of services on the van. Change anything after.' : ''; return; }
     V.ELEMENTS.forEach(function (e) {
@@ -604,12 +625,12 @@
     D.roles.forEach(function (r) {
       var cur = roleName(D, r[0]), d = document.createElement('div');
       d.className = 'v4-slot';
-      d.innerHTML = '<div class="sl-head"><span class="sl-cur" style="background:' + hexOf(cur) + '"></span><span class="sl-name">' + r[1] + ' · ' + cur + '</span></div>';
-      var row = document.createElement('div'); row.className = 'v4-swrow';
+      d.innerHTML = '<p class="se-lab sl-name">' + r[1] + ' <span>· ' + cur + '</span></p>';
+      var row = document.createElement('div'); row.className = 'ved-swatches v4-swrow';
       chips(row, ORACAL, function (c) { return c[0] === cur; }, function (c) { st.picks[r[0]] = c[0]; buildSlots(); syncLogo(); changed(true); });
       d.appendChild(row); box.appendChild(d);
       var on = weak(D, r[0]);
-      if (on) { var w = document.createElement('p'); w.className = 'vd2-weak'; w.setAttribute('role', 'status'); w.textContent = cur + ' is too close to the colour of ' + on + ', so it will be hard to read. Pick a lighter or darker one.'; d.appendChild(w); }
+      if (on) { var w = document.createElement('p'); w.className = 'ved-note is-warn'; w.setAttribute('role', 'status'); VEFiles.tell(w, 'Check this: ' + cur + ' is too close to the colour of ' + on + ', so it will be hard to read. Pick a lighter or darker one.'); d.appendChild(w); }
     });
     $('vd2-reset').classList.toggle('v4-hide', !Object.keys(st.picks).length);
   }
@@ -630,15 +651,15 @@
     if (fitMode === 'fitted' && fitPriced) setFit('ok', '<strong>' + esc(fitPostcode) + '</strong>: ' + fitDrive + (n > 1 ? '. We price fitting ' + n + ' ' + unit(n) + ' as one job.' : '. Graphics £' + v.price + ' + fitting £' + fitCharge + ' = <strong>£' + price() + ' fitted</strong>. You approve the proof first, then we agree a day.'));
     /* the yellow button follows what they chose: nothing yet or no price -> ask us; a choice with a price -> buy */
     var buy = can && !hand && picked && (fitMode === 'supply' || fitPriced);
-    $('vd2-add').textContent = VEFiles.swapping() ? 'Save the change' : fitMode === 'fitted' ? 'Buy it fitted' : q ? 'Buy ' + n + ' kits' : 'Buy the kit';
-    $('vd2-quote').textContent = !can ? 'Get a free mockup →' : hand ? (fitMode === 'fitted' ? 'Ask us for a price →' : 'Get a fleet price →') : buy ? 'Ask us first' : wait && fitFar ? 'Ask us for a price →' : 'Get a fitted price →';
+    $('vd2-add').textContent = VEFiles.swapping() ? (slim.matches ? 'Save change' : 'Save the change') : fitMode === 'fitted' ? 'Buy it fitted' : q ? 'Buy ' + n + ' kits' : 'Buy the kit';
+    $('vd2-quote').textContent = !can ? 'Get a free mockup' : hand ? (fitMode === 'fitted' ? 'Ask us for a price' : 'Get a fleet price') : buy ? 'Ask us first' : wait && fitFar ? 'Ask us for a price' : slim.matches ? 'Fitted price' : 'Get a fitted price';
     $('vd2-add').classList.toggle('ghost', !buy); $('vd2-quote').classList.toggle('ghost', buy);
     $('vd2-pp').textContent = !can ? 'Free mockup' : hand ? (fitMode === 'fitted' ? 'Ask us' : 'Fleet price') : wait && fitFar ? 'Ask us' : '£' + ((q ? q.total : price()) + (wait ? FIT.bands[0].price : 0));
     $('vd2-pt').textContent = !can ? 'Quoted for your vehicle' : hand ? n + ' ' + unit(n) + (fitMode === 'fitted' ? ', fitted' : ' the same') : q ? n + ' kits, posted' : fitMode === 'fitted' ? (wait && !fitFar ? 'Fitted, from' : 'Fitted') : 'Kit, posted';
     tradeLine(); syncMany();
   }
   var fitRes = $('vd2-fitresult');
-  function setFit(cls, html) { fitRes.className = 'vd2-fitresult' + (cls ? ' ' + cls : ''); fitRes.innerHTML = html; }
+  function setFit(cls, html) { fitRes.className = 'vd2-fitresult ' + (cls ? cls + ' ved-note' + ({ err: ' is-error', warn: ' is-warn' }[cls] || '') : 'ved-sub'); fitRes.innerHTML = html; }
   function miles(aLat, aLng, bLat, bLng) {
     var tr = Math.PI / 180, dLat = (bLat - aLat) * tr, dLng = (bLng - aLng) * tr;
     var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(aLat * tr) * Math.cos(bLat * tr) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
@@ -649,7 +670,7 @@
   root.querySelectorAll('.vd2-fitopt').forEach(function (b) {
     b.addEventListener('click', function () {
       fitMode = b.getAttribute('data-fit'); picked = true; keepFit();
-      root.querySelectorAll('.vd2-fitopt').forEach(function (x) { x.classList.toggle('on', x === b); });
+      root.querySelectorAll('.vd2-fitopt').forEach(function (x) { pick(x, x === b); });
       $('vd2-fitpc').classList.toggle('v4-hide', fitMode === 'supply');
       updPrice();
     });
@@ -664,20 +685,20 @@
     var raw = ($('vd2-postcode').value || '').replace(/\s+/g, '').toUpperCase();
     var full = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(raw), out = /^[A-Z]{1,2}\d[A-Z\d]?$/.test(raw);
     fitFar = false;
-    if (!full && !out) { fitPriced = false; setFit('err', 'That doesn’t look like a UK postcode — try the full postcode, e.g. HA4 8NQ.'); updPrice(); return; }
+    if (!full && !out) { fitPriced = false; setFit('err', '<b>Check the postcode:</b> it doesn’t look like a UK one. Type all of it, for example <span class="ve-code">HA4 8NQ</span>.'); updPrice(); return; }
     setFit('', 'Checking…');
     fetch((full ? 'https://api.postcodes.io/postcodes/' : 'https://api.postcodes.io/outcodes/') + raw).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.status !== 200 || !d.result || d.result.latitude == null) { fitPriced = false; setFit('err', 'We couldn’t find that postcode — check it and try again.'); updPrice(); return; }
+      if (d.status !== 200 || !d.result || d.result.latitude == null) { fitPriced = false; setFit('err', '<b>Check the postcode:</b> we couldn’t find it. Type it again.'); updPrice(); return; }
       fitPostcode = d.result.postcode || d.result.outcode + ' area';
       var mi = miles(FIT.lat, FIT.lng, d.result.latitude, d.result.longitude) * FIT.roadFactor, m = mins(mi), idx = mi <= FIT.r1 ? 0 : mi <= FIT.r2 ? 1 : mi <= FIT.r3 ? 2 : 3;
-      if (idx === 3) { fitPriced = false; fitFar = true; setFit('warn', '<strong>' + esc(fitPostcode) + '</strong> is further than we normally travel to fit. Choose <strong>I fit it myself</strong>, or press the button below and we will tell you what we can do.'); updPrice(); return; }
+      if (idx === 3) { fitPriced = false; fitFar = true; setFit('warn', '<b>Too far to fit:</b> ' + esc(fitPostcode) + ' is further than we normally travel. Choose <strong>I fit it myself</strong>, or press the button below and we will tell you what we can do.'); updPrice(); return; }
       var b = FIT.bands[idx]; fitBand = b.name; fitCharge = b.price; fitPriced = true; fitDrive = drive(m); keepFit();
       updPrice();
-    }).catch(function () { fitPriced = false; setFit('err', 'Postcode lookup is unavailable right now — message us your postcode and we’ll confirm.'); updPrice(); });
+    }).catch(function () { fitPriced = false; setFit('err', '<b>Not checked:</b> the postcode search is not answering. Message us your postcode and we’ll confirm the price.'); updPrice(); });
   }
   $('vd2-pccheck').addEventListener('click', checkPostcode);
   $('vd2-postcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkPostcode(); } });
-  $('vd2-postcode').addEventListener('input', function () { this.value = this.value.toUpperCase(); if (fitPriced || fitFar) { fitPriced = fitFar = false; setFit('', 'Press Check for an updated fitting price.'); updPrice(); } });
+  $('vd2-postcode').addEventListener('input', function () { this.value = this.value.toUpperCase(); if (fitPriced || fitFar) { fitPriced = fitFar = false; setFit('', '<b>Still to do:</b> press Check for the new fitting price.'); updPrice(); } });
 
   /* the logo restored from a previous visit only exists as a data URL */
   function dataBlob(d) {
@@ -716,7 +737,7 @@
     if (!$('vd2-many')) return;   /* the step can be taken out of the page */
     var n = st.many, q = deal(), b = vehicle().price, num = st.E.number, go = st.run && num.on && !!num.v, l = counts() ? numbers() : null, r = regs(), from = $('vd2-run-from'), note = $('vd2-regs-note');
     $('vd2-many-q').textContent = 'How many ' + unit(2) + ' like this?';
-    $('vd2-many').querySelectorAll('button').forEach(function (x, i) { x.classList.toggle('on', i + 1 === n); x.setAttribute('aria-pressed', i + 1 === n); });
+    $('vd2-many').querySelectorAll('button').forEach(function (x, i) { pick(x, i + 1 === n); });
     $('vd2-many-line').textContent = n < 2 ? 'Three or more the same, posted: 10% off each.' : !b ? 'We price the ' + n + ' together, with your free mockup.' :
       fitMode === 'fitted' ? 'Fitting ' + n + ' ' + unit(n) + ' is one job, so we price it by hand: press Ask us for a price.' + (q && q.variant ? ' Or take the kits by post: ' + pounds(q.total) + ' for ' + n + '.' : '') :
       !q || !q.variant ? n + ' kits at £' + (q ? q.each : b) + ' come to ' + pounds(q ? q.total : b * n) + '. Over £1,000 we price it with you: press Get a fleet price.' :
@@ -725,13 +746,13 @@
     $('vd2-run').checked = go; $('vd2-run-row').classList.toggle('off', !go); $('vd2-run-name').textContent = 'A number on each ' + unit(1);
     if (document.activeElement !== from) from.value = go ? num.v : '1';
     $('vd2-run-hint').textContent = l ? 'Numbers ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' + numbersIn() : go ? '“' + num.v + '” goes on every ' + unit(1) + '. End it with a number and each ' + unit(1) + ' gets the next one.' : 'Each ' + unit(1) + ' gets the next number.';
-    note.textContent = r.length > n ? 'That is ' + r.length + ' registrations for ' + n + ' ' + unit(n) + '. Take ' + (r.length - n > 1 ? r.length - n : 'one') + ' off, or choose more above.' : (st.veh === 'trailer' ? '' : 'Check every one: the same model from another year can have a different door. ') + 'Each kit is packed on its own and marked for its ' + unit(1) + '.';
-    note.classList.toggle('bad', r.length > n);
+    VEFiles.tell(note, r.length > n ? 'Fix this first: that is ' + r.length + ' registrations for ' + n + ' ' + unit(n) + '. Take ' + (r.length - n > 1 ? r.length - n : 'one') + ' off, or choose more above.' : (st.veh === 'trailer' ? '' : 'Check every one: the same model from another year can have a different door. ') + 'Each kit is packed on its own and marked for its ' + unit(1) + '.');
+    note.className = r.length > n ? 'ved-note is-error bad' : 'ved-sub';
     $('vd2-times').textContent = '× ' + n + (l ? ' · numbers ' + l[0] + ' to ' + l[n - 1] : ''); $('vd2-times').classList.toggle('v4-hide', n < 2); root.classList.toggle('vd2-several', n > 1);
   }
   if ($('vd2-many')) (function () {
   [1, 2, 3, 4, 5, 6].forEach(function (n) {
-    var c = document.createElement('button'); c.type = 'button'; c.className = 'vd2-plat'; c.textContent = n;
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'ved-chip'; c.textContent = n;
     c.addEventListener('click', function () { st.many = n; changed(false); }); $('vd2-many').appendChild(c);
   });
   $('vd2-regs').value = st.regs;
@@ -831,23 +852,23 @@
   }
   $('vd2-add').addEventListener('click', function () {
     var btn = this, holes = emptyLines();
-    if (st.E.name.on && !st.E.name.v && !logoFile && !logoData) { msg.textContent = 'Type your business name first, so we know what to cut.'; first.scrollIntoView({ behavior: 'smooth', block: 'center' }); first.focus({ preventScroll: true }); return; }
-    if (!logoFile && !logoData && !badges.length && !V.ELEMENTS.some(function (e) { return e.k !== 'logo' && st.E[e.k].on && st.E[e.k].v; })) { msg.textContent = 'There is nothing on it yet. Add your phone number or website, or upload your logo.'; return; }
+    if (st.E.name.on && !st.E.name.v && !logoFile && !logoData) { say('Still to do: type your business name, so we know what to cut.'); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); first.focus({ preventScroll: true }); return; }
+    if (!logoFile && !logoData && !badges.length && !V.ELEMENTS.some(function (e) { return e.k !== 'logo' && st.E[e.k].on && st.E[e.k].v; })) { say('Still to do: there is nothing on it yet. Add your phone number or website, or upload your logo.'); return; }
     if (!logoFile && !logoData && st.E.logo.on && !st.logoLater && !st.E.name.v && mark() === V.MARKS.badge) holes.push({ k: 'logo', n: 'Logo' });   /* no name: the letter in the circle is our example too */
     if (holes.length) {
       var drawn = shown() === st.E || holes.some(function (e) { return e.k !== 'services'; });   /* an empty tagline alone was never in the picture: nothing to check again */
       dropEmpty(holes);
     }
     if (drawn) {
-      msg.textContent = 'We left off what you had not filled in: ' + holes.map(function (e) { return e.k === 'qr' ? 'QR code' : e.n.toLowerCase(); }).join(', ') + '. Check the picture, then press again.';
+      say('Check this: we left off what you had not filled in (' + holes.map(function (e) { return e.k === 'qr' ? 'QR code' : e.n.toLowerCase(); }).join(', ') + '). Look at the picture, then press again.');
       return;
     }
     if (sizeWrong()) return;
-    if (st.many > 1 && regs().length > st.many) { msg.textContent = $('vd2-regs-note').textContent; $('vd2-regs').focus({ preventScroll: true }); $('vd2-regs').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    if (!st.make && !st.reg && !vehicle().size && !(st.many > 1 && regs().length)) { msg.textContent = 'Add your make & model — or just your registration — so we cut it to fit.'; $('vd2-make').focus(); $('vd2-make').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    if (fitMode === 'fitted' && !fitPriced) { msg.textContent = 'Enter your postcode and press Check to price fitting — or choose I fit it myself.'; $('vd2-postcode').focus(); return; }
+    if (st.many > 1 && regs().length > st.many) { say($('vd2-regs-note').textContent); $('vd2-regs').focus({ preventScroll: true }); $('vd2-regs').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (!st.make && !st.reg && !vehicle().size && !(st.many > 1 && regs().length)) { say('Still to do: add your make and model, or just your registration, so we cut it to fit.'); $('vd2-make').focus(); $('vd2-make').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (fitMode === 'fitted' && !fitPriced) { say('Still to do: type your postcode and press Check for the fitted price, or choose I fit it myself.'); $('vd2-postcode').focus(); return; }
     var q = deal(), total = q ? q.total : price(), id = byHand() ? null : q ? q.variant : (CFG.variants || {})[total];
-    if (!id) { msg.textContent = 'That combination isn’t available to buy online yet — send us a quick quote and we’ll sort it.'; return; }
+    if (!id) { say('Not on sale online yet: send us this design and we’ll price it.'); return; }
     /* first on the list, so the cart shows it without "See all the details": a visit or a parcel */
     var p = Object.assign({ Fitting: fitMode === 'fitted' ? 'Fitted by us at ' + fitPostcode + ' (' + fitBand + ', +£' + fitCharge + ')' : 'Kit posted to you, you fit it' }, brief());
     p['Designer price'] = '£' + total;
@@ -855,15 +876,15 @@
     var up = uploads(), mine = {};
     up.forEach(function (f) { mine[f.label] = f.file; });
     p._design = VEFiles.hold('van', memo(), mine, function () { return VEPics.shrink(canvas, canvas.width, canvas.height); });   /* the van in the cart, not a stock picture */
-    btn.disabled = true; msg.textContent = VEFiles.swapping() ? 'Saving…' : 'Adding to cart…';
+    btn.disabled = true; say(VEFiles.swapping() ? 'Saving…' : 'Adding to cart…');
     /* Shopify stores the uploaded files and puts their links on the order line */
     pictures().then(function (pics) {
       return fetch('/cart/add.js', { method: 'POST', body: VEFiles.form(id, p, up.concat(pics), q ? q.qty : 1), headers: { Accept: 'application/json' } });
     }).then(function (r) {
-      if (!r.ok) throw new Error();
-      msg.textContent = 'Done. Taking you to the cart…';
+      if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.description || 'Cart error'); });
+      say('Done. Taking you to the cart…');
       return VEFiles.toCart();
-    }).catch(function () { btn.disabled = false; msg.textContent = 'Something went wrong — try again or request a free mockup.'; });
+    }).catch(function (e) { btn.disabled = false; say('Not in your cart yet: ' + VEFiles.sorry(e)); });
   });
   $('vd2-quote').addEventListener('click', function (e) {
     e.preventDefault();
@@ -871,12 +892,12 @@
     if (vehicle().price && !asked && !fitPriced && !(byHand() && fitMode !== 'fitted') && !(picked && fitMode === 'supply') && !$('vd2-postcode').value.trim()) {
       asked = true; root.querySelector('.vd2-fitopt[data-fit="fitted"]').click();
       $('vd2-postcode').scrollIntoView({ block: 'center' }); $('vd2-postcode').focus({ preventScroll: true });
-      msg.textContent = st.many > 1 ? 'Type your postcode, so we can price fitting ' + st.many + ' ' + unit(2) + '. Then press again to send us the design.' : 'Type your postcode and press Check: the fitted price shows here. Or press again to send us the design.'; return;
+      say(st.many > 1 ? 'Still to do: type your postcode, so we can price fitting ' + st.many + ' ' + unit(2) + '. Then press again to send us the design.' : 'Still to do: type your postcode and press Check, and the fitted price shows here. Or press again to send us the design.'); return;
     }
     if (sizeWrong()) return;
     if (st.E.name.v || logoImg) dropEmpty(emptyLines());
     var up = uploads(), vars = CFG.variants || {};
-    msg.textContent = 'Saving your design…';
+    say('Saving your design…');
     var pc = fitPostcode || $('vd2-postcode').value.trim().toUpperCase();
     var url = this.getAttribute('href'), p = brief(), pic = canvas.toDataURL('image/jpeg', .7);
     p.Fitting = byHand() && !picked ? 'Please price it posted and fitted' + (pc ? ' at ' + pc : '') : fitMode === 'fitted' || !picked ? 'Please price it fitted' + (pc ? ' at ' + pc : '') : 'I will fit it myself';
@@ -896,7 +917,6 @@
     if (file && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'My van design', text: say }).catch(function () {}); return; }
     var a = document.createElement('a'); a.download = name; a.href = data; a.click();
   }
-  $('vd2-save').addEventListener('click', savePicture);
   $('vd2-share').addEventListener('click', savePicture);
   /* an old message goes as soon as something changes */
   root.addEventListener('input', function () { msg.textContent = ''; }, true);

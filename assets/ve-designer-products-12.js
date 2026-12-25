@@ -445,11 +445,11 @@
     tile: 'Door numbers, room signs, floor signs, seat and racking labels',
     members: [
       ['Door numbers', 'flat-door-numbers', 'Homes and flats, on a plate or cut vinyl'],
-      ['Rooms, lockers, units and parking bays', 'bay-numbers', 'Walls, doors, sheds, gates and bays'],
+      ['Rooms, units and bays', 'bay-numbers', 'Doors, lockers, sheds, gates and parking bays'],
       ['Postboxes', 'postbox-labels', 'Number and name labels'],
       ['Hot desks', 'hot-desk-numbers', 'Desk numbers with a check-in QR code'],
       ['Seats and rows', 'seat-numbers', 'Halls, theatres and stands'],
-      ['Office and classroom doors', 'door-name-signs', 'Room, name and role'],
+      ['Office doors', 'door-name-signs', 'Room, name and role, classrooms too'],
       ['Floors and flats', 'wayfinding-signs', 'Floor numbers and left or right flat signs'],
       ['Fire doors', 'fire-door-tags', 'Numbered tags with an inspection QR code'],
       ['Warehouse racking', 'warehouse-locations', 'Aisle, bay and level labels']

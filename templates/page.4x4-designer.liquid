@@ -1,0 +1,30 @@
+{%- comment -%}
+  VECTOR EDGE — Vehicle Designer (4x4 + vans), 2026-10-01/02
+  Vehicles: Land Rover Defender (his mockup PSDs Adobe Stock 4290121xx, four camera views) and
+  small / medium / large van (his side-view PSDs 426556226, 427511376, 427084105) as alternate
+  shapes. 23 layouts: six from the van designer (ve-4x4-designs.js) plus 17 from his premade
+  folder and customer-job styles (ve-4x4-designs-2.js). Rendered live with WebGL from the PSDs'
+  own smart-object warps (assets/ve-4x4-*.js; source + rebuild: tests/defender-src/).
+  Controls: snippets/ve-4x4-ui.liquid (shared with Speed Army). No cart yet: "Request this
+  design" goes to the quote page with the brief copied.
+{%- endcomment -%}
+{{ 've-4x4.css' | asset_url | stylesheet_tag }}
+{%- render 've-editor-brand' -%}
+<div class="v4d">
+  <div class="ved" id="v4" data-brand="vector-edge" data-file-variant="{{ all_products['custom-van-design'].variants.first.id }}">
+    <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
+    <div class="ved-shell">
+      <div class="ved-head">
+        <div>
+          <span class="ved-eyebrow">Design online · Made in Ruislip</span>
+          <h1 class="ved-name">4x4 <em>graphics</em></h1>
+        </div>
+        <p class="ved-facts">Pick your vehicle and a layout, add your details and colours, then see it from every side.</p>
+      </div>
+      {%- render 've-4x4-ui', quote_url: '/pages/get-a-quote', quote_label: 'Get a free mockup', look: 'vector-edge' -%}
+    </div>
+  </div>
+</div>
+
+{%- comment -%} Server-rendered copy, FAQ and schema for search engines {%- endcomment -%}
+{%- assign key = '4x4' -%}{%- include 've-seo-block' -%}

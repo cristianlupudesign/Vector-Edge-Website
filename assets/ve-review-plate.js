@@ -115,19 +115,19 @@
     raw = (raw || '').trim();
     var out = { ok: false, url: '', msg: '', note: '', platform: null };
     if (!raw) return out;
-    if (/\s/.test(raw)) { out.msg = 'A link can’t have spaces in it. Paste it again from your browser.'; return out; }
+    if (/\s/.test(raw)) { out.msg = 'Fix this first: a link can’t have spaces in it. Paste it again from your browser.'; return out; }
     /* a Google Place ID on its own */
     if (reviews() && /^ChI[0-9A-Za-z_\-]{20,}$/.test(raw)) { raw = 'https://search.google.com/local/writereview?placeid=' + raw; out.platform = 'google'; }
-    if (/^http:\/\//i.test(raw)) { out.msg = 'That starts http://. Use the https:// version: phones warn people off the other one.'; return out; }
-    if (/^[a-z][a-z0-9+.\-]*:(?!\d)/i.test(raw) && !/^https:\/\//i.test(raw)) { out.msg = 'That isn’t a web link. It should start https://'; return out; }
+    if (/^http:\/\//i.test(raw)) { out.msg = 'Fix this first: that starts http://. Use the https:// version, because phones warn people off the other one.'; return out; }
+    if (/^[a-z][a-z0-9+.\-]*:(?!\d)/i.test(raw) && !/^https:\/\//i.test(raw)) { out.msg = 'Fix this first: that isn’t a web link. It should start https://'; return out; }
     if (!/^https:\/\//i.test(raw)) raw = 'https://' + raw.replace(/^\/+/, '');
     var u;
-    try { u = new URL(raw); } catch (e) { out.msg = 'That doesn’t look like a web link yet.'; return out; }
-    if (u.protocol !== 'https:' || u.username || u.password || !/^([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(u.hostname)) { out.msg = 'That doesn’t look like a web link yet. It should look like ' + (opens().ph || plat().ph); return out; }
-    if (u.href.length > 600) { out.msg = 'That link is too long for a QR code. Try ' + (reviews() ? 'the short link from your review page.' : 'a shorter one.'); return out; }
+    try { u = new URL(raw); } catch (e) { out.msg = 'Still to do: finish the link. That isn’t a whole web address yet.'; return out; }
+    if (u.protocol !== 'https:' || u.username || u.password || !/^([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(u.hostname)) { out.msg = 'Still to do: finish the link. It should look like ' + (opens().ph || plat().ph); return out; }
+    if (u.href.length > 600) { out.msg = 'Fix this first: that link is too long for a QR code. Try ' + (reviews() ? 'the short link from your review page.' : 'a shorter one.'); return out; }
     if (!reviews()) {
       var at = u.hostname.replace(/^(www|m)\./, ''), big = SOCIAL[at] || SITES[at];
-      if (big && u.pathname.length < 2 && !u.search && !u.hash) { out.msg = 'That’s the ' + big + ' home page. We need the link to your own page.'; return out; }
+      if (big && u.pathname.length < 2 && !u.search && !u.hash) { out.msg = 'Fix this first: that’s the ' + big + ' home page. We need the link to your own page.'; return out; }
       out.ok = true; out.url = u.href;
       return out;
     }
@@ -135,7 +135,7 @@
       var p = PLATFORMS[i];
       if (p.hosts && p.hosts.test(u.hostname)) {
         out.platform = p.key;
-        if ((u.pathname === '/' || !u.pathname) && !u.search) { out.msg = 'That’s the ' + p.name + ' home page. We need the link to your own page.'; return out; }
+        if ((u.pathname === '/' || !u.pathname) && !u.search) { out.msg = 'Fix this first: that’s the ' + p.name + ' home page. We need the link to your own page.'; return out; }
       }
     }
     var cur = plat(out.platform);
@@ -143,7 +143,7 @@
       var pid = u.searchParams.get('placeid');
       if (pid) { u = new URL('https://search.google.com/local/writereview?placeid=' + encodeURIComponent(pid)); }
       else if (/(^|\.)g\.page$/i.test(u.hostname) && /^\/r\//.test(u.pathname) && !/\/review\/?$/i.test(u.pathname)) { u = new URL('https://' + u.hostname + u.pathname.replace(/\/$/, '') + '/review'); }
-      else if (/^\/(search|url)\b/i.test(u.pathname)) { out.msg = 'That’s a Google search page, not your review link. On your Google Business Profile, tap “Ask for reviews” and copy that link.'; return out; }
+      else if (/^\/(search|url)\b/i.test(u.pathname)) { out.msg = 'Fix this first: that’s a Google search page, not your review link. On your Google Business Profile, tap “Ask for reviews” and copy that link.'; return out; }
       else if (/(^|\.)(goo\.gl|share\.google)$|^maps\./i.test(u.hostname) || /^\/maps/i.test(u.pathname)) out.note = 'That’s a Maps link: it opens your listing. We’ll swap it for the direct review link on your proof.';
     }
     if (!out.platform && state.platform !== 'other') out.note = 'That isn’t a ' + plat().name + ' address. We’ll check it before we print. If it isn’t for reviews, choose what it opens above.';
@@ -158,10 +158,10 @@
   function checkWifi() {
     var n = state.ssid.trim(), typed = state.wpass.trim(), w = plainSigns(typed), open = state.sec === 'open', odd = /[^\x20-\x7e]/.exec(w), out = { ok: false, url: '', msg: '', note: '', platform: null };
     if (!n && !w) return out;
-    if (!n) { out.msg = 'Add the name of the network, as your phone shows it.'; return out; }
-    if (utf8(n).length > 32) { out.msg = 'That name is too long: a Wi-Fi name has 32 letters at most, and an accent or a symbol counts for more than one.'; return out; }
-    if (!open && !w) { out.msg = 'Now add the password.'; return out; }
-    if (!open && w.length < 8) { out.msg = 'A Wi-Fi password has at least 8 letters or numbers. That’s ' + w.length + '.'; return out; }
+    if (!n) { out.msg = 'Still to do: add the name of the network, as your phone shows it.'; return out; }
+    if (utf8(n).length > 32) { out.msg = 'Fix this first: that name is too long. A Wi-Fi name has 32 letters at most, and an accent or a symbol counts for more than one.'; return out; }
+    if (!open && !w) { out.msg = 'Still to do: add the password.'; return out; }
+    if (!open && w.length < 8) { out.msg = 'Still to do: type the whole password. It has at least 8 letters or numbers, and that’s ' + w.length + '.'; return out; }
     if (!open && odd) out.note = 'There’s a “' + (/[\ud800-\udfff]/.test(odd[0]) ? 'picture' : odd[0]) + '” in the password. Most routers only take plain letters, numbers and signs, so check it.';
     else if (/[‘’“”]/.test(n)) out.note = 'Check the “' + /[‘’“”]/.exec(n)[0] + '” in the name: phones often type a curly one by themselves.';
     else if (!open && w !== typed) out.note = 'Your phone typed a curly sign in the password, so we used the plain one.';
@@ -186,9 +186,8 @@
     field.classList.toggle('is-bad', !L.ok && (forced || !empty));
     if (L.ok && wifi()) box.innerHTML = '<b>Your QR code is live.</b> Point your phone’s camera at the preview and join the network before you order: one wrong letter means a new plate.' + esc(L.note && ' ' + L.note) + esc(denseNote());
     else if (L.ok) box.innerHTML = '<b>Looks good.</b> Your QR code is live: point your phone at the preview, or <a href="' + esc(L.url) + '" target="_blank" rel="noopener noreferrer">open the link</a>.' + (reviews() ? '' : ' The code is printed, so a new link means a new plate.') + (L.note ? ' ' + esc(L.note) : '') + esc(denseNote());
-    else if (L.msg) box.textContent = L.msg;
-    else box.textContent = !forced ? '' : wifi() ? 'The plate is made from your Wi-Fi’s name and password: add them here first.' : (reviews() ? 'Your review link' : 'The link') + ' is the whole point of the plate: paste it here first.';
-    $('rp-step1').textContent = L.ok ? '✓' : 'required';
+    else VEFiles.tell(box, L.msg || (!forced ? '' : wifi() ? 'Still to do: add your Wi-Fi’s name and password here. The plate is made from them.' : 'Still to do: paste ' + (reviews() ? 'your review link' : 'the link') + ' here. It’s what the plate opens.'));
+    $('rp-step1').textContent = L.ok ? 'done' : 'required';
     $('rp-step1').classList.toggle('is-done', L.ok);
     var name = '';
     try { name = !L.ok ? '' : wifi() ? state.ssid.trim() : new URL(L.url).hostname.replace(/^www\./, ''); } catch (e) {}
@@ -228,18 +227,18 @@
     PRICE.tiers.forEach(function (t, i) {
       var at = VEPiece.quote(raw, t[0]), next = PRICE.tiers[i + 1];
       rows[i].classList.toggle('is-active', q.qty >= t[0] && (!next || q.qty < next[0]));
-      rows[i].innerHTML = '<span>' + t[0] + (t[0] > 1 ? ' plates' : ' plate') + '</span><b>' + (at.variant === null ? 'Ask us' : (t[0] > 1 ? money(at.each) + ' each · ' : '') + money(at.total)) + '</b>';
+      rows[i].innerHTML = at.variant === null ? '<b>' + t[0] + '</b><span>by quote</span>' : '<b>' + t[0] + ' for ' + money(at.total) + '</b>' + (t[0] > 1 ? '<span>' + money(at.each) + ' each</span>' : '');
     });
-    $('rp-caption').textContent = size + ', next to a phone · 3 mm acrylic · NFC chip and QR code · print sealed behind the face';
+    $('rp-caption').textContent = size + ', next to a phone. 3 mm acrylic with an NFC chip and a QR code, the print sealed behind the face.';
     $('ve-rpe-add').firstElementChild.textContent = q.variant === null ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the change' : 'Add to cart';
     showGate();
   }
   function showGate(wrong) {
     var g = $('ve-rpe-gate'), ok = state.link.ok;
-    if (wrong) { g.className = 've-rpe-gate bad'; g.textContent = wrong; return; }
+    if (wrong) { g.className = 've-rpe-gate bad'; VEFiles.tell(g, wrong); return; }
     g.className = 've-rpe-gate' + (ok && reviews() ? ' ok' : '');   /* ok = nothing to say */
-    g.textContent = reviews() ? ok ? '' : 'Add your review link in step 1 to continue.'
-      : ok ? 'Scan the preview with a phone before you order: ' + (wifi() ? 'does it join your Wi-Fi?' : 'does it open the right page?') : 'Add your ' + (wifi() ? 'Wi-Fi name and password' : 'link') + ' in step 1 to continue.';
+    VEFiles.tell(g, !ok ? 'Still to do: add your ' + (wifi() ? 'Wi-Fi name and password' : reviews() ? 'review link' : 'link') + ' in step 1.'
+      : reviews() ? '' : 'Before you order: scan the preview with a phone. Does it ' + (wifi() ? 'join your Wi-Fi?' : 'open the right page?'));
   }
 
   /* ---------- drawing ---------- */
@@ -280,7 +279,7 @@
     for (i = 0; i < looks.length; i++) looks[i].textContent = VERP.label(VERP.DESIGNS[i].key, !reviews());
     if (reviews() !== lead) {   /* "Review plates" is no title for a Wi-Fi plate */
       lead = reviews(); top = top || [$('rp-title').innerHTML, $('rp-lead').innerHTML];
-      $('rp-title').innerHTML = lead ? top[0] : 'Tap <span>Plates</span>';
+      $('rp-title').innerHTML = lead ? top[0] : 'Tap <em>plates</em>';
       $('rp-lead').innerHTML = lead ? top[1] : 'One plate that opens what you choose: your menu, booking page, payment page, Instagram or Wi-Fi. Pick a look and your colours, and the code in the picture is the real one.';
     }
     $('rp-linkword').textContent = o.ask; $('ve-rpe-review').setAttribute('aria-label', o.ask);
@@ -327,8 +326,8 @@
   /* capitals under 1.4 mm are hard to read on a plate: said where the size is picked */
   function tiny() {
     var tall = Math.min.apply(null, ($('ve-rpe-svg').innerHTML.match(/font-size="[\d.]+/g) || []).map(function (t) { return t.slice(11) * 0.7 * state.cm / 48; }));
-    var say = tall < 1.4 ? 'Your smallest letters come out ' + tall.toFixed(1) + ' mm tall on this size. Fewer words or a bigger plate makes them bigger.' : '';
-    if ($('rp-tiny').textContent !== say) $('rp-tiny').textContent = say;
+    var say = tall < 1.4 ? 'Check this: your smallest letters come out ' + tall.toFixed(1) + ' mm tall on this size. Fewer words or a bigger plate makes them bigger.' : '';
+    if ($('rp-tiny').textContent !== say) VEFiles.tell($('rp-tiny'), say);
   }
   function setSize(cm) {
     state.cm = Math.min(MAX_CM, Math.max(MIN_CM, Math.round(cm) || 12));
@@ -391,25 +390,25 @@
     return art;
   }
   function takeFile(f) {
-    var fn = $('ve-rpe-filename'), wrong = function (say) { clearLogo(); fn.className = 've-rpe-filename is-bad'; fn.textContent = say; };
+    var fn = $('ve-rpe-filename'), wrong = function (say) { clearLogo(); fn.className = 've-rpe-filename is-bad'; VEFiles.tell(fn, 'Not added: ' + say); };
     if (!f) { clearLogo(); return; }
-    if (f.size > MAX_FILE) { wrong('That file is over 20 MB. Try a smaller one.'); return; }
+    if (f.size > MAX_FILE) { wrong('that file is over 20 MB. Save a smaller copy and upload that.'); return; }
     var pdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf', named = function (more) {
       state.file = f;
       fn.className = 've-rpe-filename';
-      fn.innerHTML = '<span class="tag">LOGO</span>' + esc(f.name) + '<button type="button" id="ve-rpe-clearlogo">remove</button>' + (more || '');
+      fn.innerHTML = '<span class="tag">Logo added</span>' + esc(f.name) + '<button type="button" id="ve-rpe-clearlogo">Remove</button>' + (more || '');
       $('ve-rpe-clearlogo').addEventListener('click', clearLogo);
       draw();
     };
-    if (pdf) { clearLogo(); named('<br>A PDF can’t show here, but it comes with your order and we’ll put it on the plate.'); return; }
+    if (pdf) { clearLogo(); named('<small>A PDF can’t show here, but it comes with your order and we’ll put it on the plate.</small>'); return; }
     var im = new Image(), url = URL.createObjectURL(f);
     im.onload = function () {
       var art = null;
       try { art = readLogo(im, /svg/i.test(f.type) || /\.svg$/i.test(f.name)); } catch (e) {}
       URL.revokeObjectURL(url);
-      if (art) named(); else wrong('That picture looks empty. Try another file.');
+      if (art) named(); else wrong('that picture looks empty. Try another file.');
     };
-    im.onerror = function () { URL.revokeObjectURL(url); wrong('We can’t open that file as a picture. Use a PNG, JPG, SVG or PDF.'); };
+    im.onerror = function () { URL.revokeObjectURL(url); wrong('we can’t open that file as a picture. Use a PNG, JPG, SVG or PDF.'); };
     im.src = url;
   }
   function onFile(e) { takeFile(e.target.files && e.target.files[0]); }
@@ -479,7 +478,7 @@
       .then(function () {
         VEFiles.added({ what: q.qty + ' ' + F.Product.toLowerCase() + (q.qty > 1 ? 's, ' : ', ') + F.Size + ', ' + F.Price, more: 'Add another plate', again: function () { $('rp-linkblock').scrollIntoView({ block: 'center' }); } });
       })
-      .catch(function (e) { showGate(VEFiles.sorry(e)); $('ve-rpe-gate').scrollIntoView({ block: 'center' }); VEFiles.until(function () { showGate(); }); })
+      .catch(function (e) { showGate('Not in your cart yet: ' + VEFiles.sorry(e)); $('ve-rpe-gate').scrollIntoView({ block: 'center' }); VEFiles.until(function () { showGate(); }); })
       .then(function () { b.classList.remove('is-busy'); b.disabled = false; });
   }
   function onSubmit(e) {
@@ -502,9 +501,9 @@
   function full() {
     [].forEach.call($('ve-rpe-form').querySelectorAll('[maxlength]'), function (el) {
       var at = el.closest('.rp-field') || el, p = at.nextElementSibling;
-      if (!p || !p.classList.contains('rp-full')) { p = document.createElement('p'); p.className = 've-rpe-help rp-full'; p.setAttribute('role', 'status'); at.parentNode.insertBefore(p, at.nextSibling); }
-      var say = at.hidden || el.value.length < el.maxLength ? '' : 'We stopped at ' + el.maxLength + (/[a-z]{3}/i.test(el.value) ? ' letters' : ' characters') + ', the most this box takes. Check that nothing is missing.';
-      if (p.textContent !== say) p.textContent = say;
+      if (!p || !p.classList.contains('rp-full')) { p = document.createElement('p'); p.className = 'rp-full'; p.setAttribute('role', 'status'); at.parentNode.insertBefore(p, at.nextSibling); }
+      var say = at.hidden || el.value.length < el.maxLength ? '' : 'Check this: we stopped at ' + el.maxLength + (/[a-z]{3}/i.test(el.value) ? ' letters' : ' characters') + ', the most this box takes. Is anything missing?';
+      if (p.textContent !== say) VEFiles.tell(p, say);
     });
   }
 

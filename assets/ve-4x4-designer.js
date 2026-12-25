@@ -36,7 +36,13 @@
 
   var root = $('v4'), canvas = $('v4-canvas'), msg = $('v4-msg');
   var R;
-  try { R = new V.Renderer(canvas); } catch (e) { msg.textContent = 'Your browser cannot show the 3D preview (WebGL is off).'; return; }
+  /* Speed Army keeps its own cards and colour heads; Vector Edge has the ones of its other designers (snippets/ve-4x4-ui.liquid, look) */
+  var sa = !!root.closest('.v4d--sa');
+  /* messages start with how urgent they are, in words. VEFiles.tell (Vector Edge) sets those in bold */
+  function tell(t) { if (window.VEFiles && VEFiles.tell) VEFiles.tell(msg, t); else msg.textContent = t; }
+  /* chosen or not, to the eye and to a screen reader */
+  function pick(e, on) { e.classList.toggle('on', on); e.setAttribute('aria-pressed', !!on); }
+  try { R = new V.Renderer(canvas); } catch (e) { tell('Not showing: this browser can’t draw the 3D picture. Open the page on another phone or computer, or ask us for a free mockup.'); return; }
   var sel = V.DESIGNS[0], viewIdx = 0, paint = VCOLOURS[0], paintPicked = false, fontValue = '', logoImg = null, logoName = '', logoFile = null;
   var picks = {};            /* design key -> [oracal name per colour slot] */
   var imgCache = {};
@@ -71,7 +77,7 @@
           R.draw(v, imgs, V.buildPanels(sel, S, veh.k), rgb(paint[1]));
           root.classList.remove('v4-loading');
         });
-      }).catch(function () { msg.textContent = 'The preview images did not load — please refresh.'; });
+      }).catch(function () { tell('Not showing: the picture did not load. Refresh the page.'); });
     }, 30);
   }
 
@@ -83,10 +89,10 @@
     vtabs.classList.toggle('v4-hide', list.length < 2);
     list.forEach(function (v, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'v4-vw' + (i === viewIdx ? ' on' : ''); b.textContent = v.label;
+      b.type = 'button'; b.className = 'ved-tab v4-vw'; pick(b, i === viewIdx); b.textContent = v.label;
       b.addEventListener('click', function () {
         viewIdx = i;
-        vtabs.querySelectorAll('.v4-vw').forEach(function (x) { x.classList.toggle('on', x === b); });
+        vtabs.querySelectorAll('.v4-vw').forEach(function (x) { pick(x, x === b); });
         render();
         /* fetch the next view in the background so tabbing feels instant */
         if (list[i + 1]) viewImages(list[i + 1]);
@@ -95,72 +101,87 @@
     });
   }
 
+  /* a choice with a name and a line about it */
+  function card(x, go) {
+    var c = document.createElement(sa ? 'div' : 'button');
+    if (!sa) c.type = 'button';
+    c.className = 'ved-card v4-card'; c.setAttribute('data-k', x.k);
+    c.innerHTML = '<span class="n h">' + x.n + '</span><span class="d s">' + x.d + '</span>';
+    c.addEventListener('click', go);
+    return c;
+  }
+
   /* ---------- vehicles ---------- */
   var vwrap = $('v4-vehicles');
   function selectVehicle(k) {
     veh = V.VEHICLES.filter(function (x) { return x.k === k; })[0] || V.VEHICLES[0];
     viewIdx = 0;
-    vwrap.querySelectorAll('.v4-card').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-k') === veh.k); });
+    vwrap.querySelectorAll('.v4-card').forEach(function (c) { pick(c, c.getAttribute('data-k') === veh.k); });
     buildTabs();
     render();
   }
-  V.VEHICLES.forEach(function (x) {
-    var c = document.createElement('div');
-    c.className = 'v4-card'; c.setAttribute('data-k', x.k);
-    c.innerHTML = '<span class="n">' + x.n + '</span><span class="d">' + x.d + '</span>';
-    c.addEventListener('click', function () { selectVehicle(x.k); });
-    vwrap.appendChild(c);
-  });
+  V.VEHICLES.forEach(function (x) { vwrap.appendChild(card(x, function () { selectVehicle(x.k); })); });
 
   /* ---------- designs ---------- */
-  var dwrap = $('v4-designs');
+  var dwrap = $('v4-designs'), more = $('v4-all'), FEW = 6, all = false;
+  /* where there is a "Show all" button: six of them to begin with, the chosen one always among them */
+  function few() {
+    if (!more) return;
+    var l = [].slice.call(dwrap.children), at = V.DESIGNS.indexOf(sel);
+    l.forEach(function (c, i) { c.hidden = !all && i !== at && i >= FEW - (at >= FEW ? 1 : 0); });
+    more.textContent = 'Show all ' + l.length + ' designs'; more.classList.toggle('v4-hide', all || l.length <= FEW);
+  }
+  if (more) more.addEventListener('click', function () {
+    var was = [].filter.call(dwrap.children, function (c) { return c.hidden; })[0];
+    all = true; few(); if (was) was.focus({ preventScroll: true });
+  });
   function selectDesign(d) {
     sel = d;
     /* each layout shows on its own vehicle colour until the customer picks one */
     if (!paintPicked) { paint = VCOLOURS.filter(function (c) { return c[0] === (d.paint || 'White'); })[0] || VCOLOURS[0]; buildPaint(); }
-    dwrap.querySelectorAll('.v4-card').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-k') === d.k); });
+    dwrap.querySelectorAll('.v4-card').forEach(function (c) { pick(c, c.getAttribute('data-k') === d.k); }); few();
     root.querySelectorAll('.v4-f[data-f]').forEach(function (el) { el.classList.toggle('show', d.f.indexOf(el.getAttribute('data-f')) > -1); });
     buildSlots();
     render();
   }
-  V.DESIGNS.forEach(function (d) {
-    var c = document.createElement('div');
-    c.className = 'v4-card'; c.setAttribute('data-k', d.k);
-    c.innerHTML = '<span class="n">' + d.n + '</span><span class="d">' + d.d + '</span>';
-    c.addEventListener('click', function () { selectDesign(d); });
-    dwrap.appendChild(c);
-  });
+  V.DESIGNS.forEach(function (d) { dwrap.appendChild(card(d, function () { selectDesign(d); })); });
 
   /* ---------- colours ---------- */
   function chips(row, list, isOn, onPick) {
+    /* the row is drawn anew after each choice: whoever uses the keyboard stays where they were */
+    var was = row.contains(document.activeElement) ? [].indexOf.call(row.children, document.activeElement) : -1;
     row.innerHTML = '';
     list.forEach(function (c) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'v4-chip' + (isOn(c) ? ' on' : '');
+      b.type = 'button'; b.className = 'ved-sw v4-chip'; pick(b, isOn(c));
       b.style.background = c[1]; b.title = c[0]; b.setAttribute('aria-label', c[0]);
       b.addEventListener('click', function () { onPick(c); });
       row.appendChild(b);
     });
+    if (was > -1 && row.children[was]) row.children[was].focus({ preventScroll: true });
   }
   function buildSlots() {
     var box = $('v4-slots'), cur = picks[sel.k] = picks[sel.k] || sel.cols.map(function (c) { return c[1]; });
+    var at = [].indexOf.call(box.children, document.activeElement && document.activeElement.closest('.v4-slot')), sw = at < 0 ? -1 : [].indexOf.call(document.activeElement.parentNode.children, document.activeElement);
     box.innerHTML = '';
     sel.cols.forEach(function (slot, i) {
       var d = document.createElement('div'); d.className = 'v4-slot';
-      d.innerHTML = '<div class="sl-head"><span class="sl-cur" style="background:' + hexOf(cur[i]) + '"></span><span class="sl-name">' + slot[0] + ' · ' + cur[i] + '</span></div>';
-      var row = document.createElement('div'); row.className = 'v4-swrow';
+      d.innerHTML = sa ? '<div class="sl-head"><span class="sl-cur" style="background:' + hexOf(cur[i]) + '"></span><span class="sl-name">' + slot[0] + ' · ' + cur[i] + '</span></div>' :
+        '<p class="se-lab sl-name">' + slot[0] + ' <span>· ' + cur[i] + '</span></p>';
+      var row = document.createElement('div'); row.className = 'ved-swatches v4-swrow';
       chips(row, ORACAL, function (c) { return c[0] === cur[i]; }, function (c) { cur[i] = c[0]; buildSlots(); render(); });
       d.appendChild(row); box.appendChild(d);
     });
+    if (sw > -1 && box.children[at]) box.children[at].querySelector('.v4-swrow').children[sw].focus({ preventScroll: true });
   }
   function buildPaint() {
     var row = $('v4-paint');
     chips(row, VCOLOURS, function (c) { return c === paint; }, function (c) { paint = c; paintPicked = true; buildPaint(); render(); });
     /* any other colour: the browser's own colour picker */
     var cu = document.createElement('label'), inp = document.createElement('input'), custom = VCOLOURS.indexOf(paint) < 0;
-    cu.className = 'v4-chip v4-custom' + (custom ? ' on' : ''); cu.title = 'Any other colour';
-    cu.style.background = custom ? paint[1] : 'conic-gradient(#e33,#ec3,#3c5,#39e,#a3e,#e33)';
-    inp.type = 'color'; inp.value = custom ? paint[1] : '#3366aa';
+    cu.className = 'ved-sw ved-sw-custom v4-chip v4-custom'; pick(cu, custom); cu.title = 'Any other colour';
+    if (custom || sa) cu.style.background = custom ? paint[1] : 'conic-gradient(#e33,#ec3,#3c5,#39e,#a3e,#e33)';
+    inp.type = 'color'; inp.setAttribute('aria-label', 'Any other colour'); inp.value = custom ? paint[1] : '#3366aa';
     inp.addEventListener('input', function () { paint = ['Custom ' + inp.value.toUpperCase(), inp.value]; paintPicked = true; cu.style.background = inp.value; $('v4-paint-name').textContent = paint[0]; render(); });
     inp.addEventListener('change', function () { buildPaint(); });
     cu.appendChild(inp); row.appendChild(cu);
@@ -174,10 +195,11 @@
   fsel.addEventListener('change', function () { fontValue = fsel.value; render(); });
   FIELDS.forEach(function (f) { var e = $('v4-' + f); if (e) e.addEventListener('input', render); });
   $('v4-reg').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+  var NO_LOGO = $('v4-logo-name').textContent;   /* the page's own words for "no logo yet" */
   $('v4-logo').addEventListener('change', function () {
     var f = this.files && this.files[0];
     if (!f) return;
-    if (!/\.(png|svg|jpe?g)$/i.test(f.name)) { msg.textContent = 'PNG, SVG or JPG please.'; return; }
+    if (!/\.(png|svg|jpe?g)$/i.test(f.name)) { tell('Not added: your logo has to be a PNG, SVG or JPG.'); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var im = new Image();
@@ -188,7 +210,7 @@
   });
   $('v4-logo-clear').addEventListener('click', function () {
     logoImg = null; logoName = ''; logoFile = null; $('v4-logo').value = '';
-    $('v4-logo-name').textContent = 'No logo yet — the design\'s own mark shows.';
+    $('v4-logo-name').textContent = NO_LOGO;
     this.classList.add('v4-hide'); render();
   });
 

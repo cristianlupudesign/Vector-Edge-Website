@@ -48,21 +48,21 @@
 >
   <div class="page-width">
     <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+      <h1 class="ve-headline ve-headline--page">{{ 'sections.cart.title' | t }}</h1>
       <a href="{{ ve_more_link }}" class="underlined-link">
         {{- 'sections.cart.ve_design_more' | t -}}
       </a>
     </div>
 
     <div class="cart__warnings">
-      <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
+      <h1 class="cart__empty-text ve-headline ve-headline--page">{{ 'sections.cart.empty' | t }}</h1>
       <a href="{{ ve_more_link }}" class="button">
         {{ 'sections.cart.ve_empty_button' | t }}
       </a>
       <p><a href="{{ routes.all_products_collection_url }}" class="underlined-link">{{ 'sections.cart.ve_empty_all' | t }}</a></p>
 
       {%- if shop.customer_accounts_enabled and customer == null -%}
-        <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>
+        <h2 class="cart__login-title ve-title">{{ 'sections.cart.login.title' | t }}</h2>
         <p class="cart__login-paragraph">
           {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
         </p>
@@ -79,20 +79,20 @@
               </caption>
               <thead>
                 <tr>
-                  <th class="caption-with-letter-spacing" colspan="2" scope="col">
+                  <th colspan="2" scope="col">
                     {{ 'sections.cart.headings.product' | t }}
                   </th>
-                  <th class="medium-hide large-up-hide right caption-with-letter-spacing" colspan="1" scope="col">
+                  <th class="medium-hide large-up-hide right" colspan="1" scope="col">
                     {{ 'sections.cart.headings.total' | t }}
                   </th>
                   <th
-                    class="cart-items__heading--wide cart-items__heading--quantity small-hide caption-with-letter-spacing"
+                    class="cart-items__heading--wide cart-items__heading--quantity small-hide"
                     colspan="1"
                     scope="col"
                   >
                     {{ 'sections.cart.headings.quantity' | t }}
                   </th>
-                  <th class="small-hide right caption-with-letter-spacing" colspan="1" scope="col">
+                  <th class="small-hide right" colspan="1" scope="col">
                     {{ 'sections.cart.headings.total' | t }}
                   </th>
                 </tr>
@@ -155,16 +155,17 @@
                           >
                         </div>
                       {% elsif item.image %}
+                        {%- capture house -%}{%- render 've-photo-src', image: item.image, ask: true -%}{%- endcapture -%}
                         {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
                         <a href="{{ ve_open }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
                         <div class="cart-item__image-container gradient {% if item.parent_relationship.parent == null %}global-media-settings{% endif %}">
                           <img
-                            src="{{ item.image | image_url: width: 300 }}"
+                            src="{% render 've-photo-src', image: item.image, width: 300 %}"
                             class="cart-item__image {% if item.parent_relationship.parent != null %}global-media-settings{% endif %}"
                             alt="{{ item.image.alt | escape }}"
                             loading="lazy"
                             width="150"
-                            height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                            height="{% if house != blank %}83{% else %}{{ 150 | divided_by: item.image.aspect_ratio | ceil }}{% endif %}"
                           >
                         </div>
                       {% endif %}
@@ -176,7 +177,7 @@
                       {%- endif -%}
 
                       <div class="cart-item__title">
-                        <a href="{{ ve_open }}" class="cart-item__name h4 break">{{ ve_name | escape }}</a>
+                        <a href="{{ ve_open }}" class="cart-item__name break">{{ ve_name | escape }}</a>
                         {%- assign cart_disclosure_modal_id = 'CartDisclosureModal-cart-' | append: item.key | replace: ':', '-' -%}
                         {%- render 'cart-disclosure-indicator',
                           product: item.product,
@@ -298,7 +299,7 @@
                         {%- for discount in item.line_level_discount_allocations -%}
                           <li class="discounts__discount">
                             {{- 'icon-discount.svg' | inline_asset_content -}}
-                            {{ discount.discount_application.title | escape }}
+                            {% if discount.discount_application.type == 'discount_code' %}<span class="ve-code">{{ discount.discount_application.title | escape }}</span>{% else %}{{ discount.discount_application.title | escape }}{% endif %}
                           </li>
                         {%- endfor -%}
                       </ul>

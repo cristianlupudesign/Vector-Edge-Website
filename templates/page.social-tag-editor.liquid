@@ -1,0 +1,1369 @@
+{%- comment -%}
+============================================================
+  SOCIAL MEDIA TAG — ONLINE DESIGNER
+  File: templates/page.social-tag-editor.liquid
+  Page handle: social-media-tag        Editor version: v3
+
+  Inline template, same pattern as page.cut-vinyl-editor.liquid and
+  page.review-plate-editor.liquid. No layout override, so the theme
+  header and footer render normally. All CSS is scoped under .ve-smt;
+  the shared editor chrome comes from assets/ve-editor.css, which is
+  the code of record — do NOT redeclare its tokens or components here
+  or the editors drift apart again.
+
+  v3: the customer picks Single colour or Multicolour. Behind that,
+  single colour = cut vinyl and multicolour = printed, and only the
+  order says so. Every ticked platform has its own username; platforms
+  sharing a name share a line, so one name is still one clean line.
+  Printed tags sit on the white base layer of the die-cut stickers:
+  3 mm of white past the artwork, the magenta line is the blade.
+  The artwork is generated as SVG at the real millimetre size, and that
+  same SVG is what we cut or print.
+
+  PRICING: price per piece through VEPiece, see ve-piece.js. One cart
+  line = the "price each" variant x the real quantity.
+============================================================
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Anton&family=Montserrat:wght@600;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+{{ 've-editor.css' | asset_url | stylesheet_tag }}
+{%- render 've-editor-brand' -%}
+
+<div class="se-root ve-smt" id="ve-smt">
+  <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
+  <div class="se-hero">
+    <h1 class="se-headline">Social media <em>tags</em></h1>
+    <p class="se-sub">Tick your platforms, add a username for each and pick a style. Single colour or multicolour, made to your size.</p>
+  </div>
+
+  <div class="se-body">
+    <div class="se-grid">
+
+      <!-- ============ PREVIEW ============ -->
+      <div class="se-canvas-area">
+        <div class="smt-stage" id="smt-stage" data-bd="van"></div>
+        <div class="smt-cap">
+          <span>Size <b id="smt-cap-size"></b></span>
+          <span>Icons <b id="smt-cap-rows"></b></span>
+          <span id="smt-cap-mat"></span>
+        </div>
+      </div>
+
+      <!-- ============ CONTROLS ============ -->
+      <div class="se-controls">
+
+        <div class="se-block">
+          <span class="se-label"><b>01</b> Single colour or multicolour</span>
+          <div class="smt-mat" id="smt-mat">
+            <button type="button" class="se-fcard is-active" data-mat="cut">
+              <span class="head">Single colour</span>
+              <span class="sub">Nothing behind it</span><span class="pct"></span>
+            </button>
+            <button type="button" class="se-fcard" data-mat="print">
+              <span class="head">Multicolour</span>
+              <span class="sub">With a white edge all round</span><span class="pct"></span>
+            </button>
+          </div>
+          <div class="se-note" id="smt-matnote"></div>
+
+          <div class="smt-sub" id="smt-cutcolour">
+            <div class="se-colour-readout">
+              <span class="swatch" id="smt-swatch"></span>
+              <span class="info">
+                <span class="name" id="smt-cname">White</span>
+                <span class="meta">Oracal 651, <b class="ve-code" id="smt-ccode"></b><span id="smt-cprem"></span></span>
+              </span>
+            </div>
+            <div class="se-colour-grid" id="smt-colours"></div>
+            <p class="smt-help" id="smt-metal"></p>
+            <p class="se-note" data-hard role="status" hidden></p>
+          </div>
+          <div class="smt-sub" id="smt-printcolour" style="display:none">
+            <div class="smt-ways" id="smt-ways"></div>
+            <p class="smt-help">A colour to match? Tell us in the notes and we’ll match it on your proof.</p>
+          </div>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>02</b> Platforms and usernames <span class="se-opt" id="smt-platcount">0 selected</span></span>
+          <div class="smt-plats" id="smt-plats"></div>
+          <label class="smt-same" id="smt-samebox"><input type="checkbox" id="smt-same"> <span>Same username for all of them</span></label>
+          <div class="smt-names" id="smt-names"></div>
+          <p class="smt-help">Same name everywhere? Fill in one and leave the rest. A different username gets its own line, and each extra line adds to the price. Tap the <b>@</b> to swap it for <b>/</b> or nothing.</p>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>03</b> Style</span>
+          <div class="smt-styles" id="smt-styles"></div>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>04</b> Lead word <span class="se-opt">optional</span></span>
+          <select class="smt-select" id="smt-headsel">
+            <option value="">None</option>
+            <option value="FOLLOW US">FOLLOW US</option>
+            <option value="FOLLOW">FOLLOW</option>
+            <option value="FIND US">FIND US</option>
+            <option value="__custom__">Custom…</option>
+          </select>
+          <div id="smt-headcustom-wrap" style="display:none">
+            <input class="smt-input" id="smt-headcustom" maxlength="14" placeholder="LEAD" aria-label="Your own lead word">
+          </div>
+          <p class="smt-help">Sits in front of the icons, or on a line of its own when you have several usernames.</p>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>05</b> Typeface</span>
+          <div class="smt-fonts" id="smt-fonts"></div>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>06</b> Where it’s going</span>
+          <div class="se-size-chips" id="smt-bd">
+            <button type="button" class="se-preset is-active" data-bd="van">Dark van or car</button>
+            <button type="button" class="se-preset" data-bd="white">White van or wall</button>
+            <button type="button" class="se-preset" data-bd="glass">Glass</button>
+          </div>
+          <div class="se-size-chips" id="smt-glass" hidden>
+            <button type="button" class="se-preset is-active" data-in="0">Outside the glass</button>
+            <button type="button" class="se-preset" data-in="1">Inside, reads from outside</button>
+          </div>
+          <p class="se-note" data-hard role="status" hidden></p>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>07</b> Size <span class="se-opt">width across the tag</span></span>
+          <div class="se-size-row">
+            <div class="se-size-input">
+              <input type="number" id="smt-w" min="6" max="90" step="1" value="30" aria-label="Width in centimetres">
+              <span class="unit">cm wide</span>
+            </div>
+            <div class="se-size-input is-fixed">
+              <span class="val" id="smt-h"></span>
+              <span class="unit">cm high</span>
+            </div>
+          </div>
+          <div class="se-slider-wrap">
+            <input type="range" class="smt-range" id="smt-wslider" min="6" max="90" step="1" value="30" aria-label="Width">
+          </div>
+          <div class="se-size-chips" id="smt-presets"></div>
+          <p class="se-note" id="smt-sizemsg" role="status" hidden></p>
+          <p class="smt-help">Height follows the style and the number of usernames. Pieces are measured to the outside edge.</p>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>08</b> Air release vinyl</span>
+          <div class="smt-mat smt-air" id="smt-air">
+            <button type="button" class="se-fcard is-active" data-air="0">
+              <span class="head">Standard</span>
+              <span class="sub">Our usual vinyl</span><span class="pct"></span>
+            </button>
+            <button type="button" class="se-fcard" data-air="1">
+              <span class="head">Air release</span>
+              <span class="sub">Bubbles press out as you fit it</span><span class="pct"></span>
+            </button>
+          </div>
+          <p class="smt-help" id="smt-airnote">Easier to fit yourself, especially on larger tags.</p>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>09</b> Fitting</span>
+          <div class="smt-mat" id="smt-fit">
+            <button type="button" class="se-fcard is-active" data-fit="0">
+              <span class="head">Supply only</span>
+              <span class="sub">We post it, ready to fit</span>
+            </button>
+            <button type="button" class="se-fcard" data-fit="1">
+              <span class="head">Fitting quote</span>
+              <span class="sub">Nothing extra to pay now</span>
+            </button>
+          </div>
+          <div class="se-fitpc" id="smt-fitwrap" style="display:none">
+            <label class="se-lab" for="smt-postcode">Postcode for the fitting</label>
+            <input class="smt-input se-postcode" id="smt-postcode" maxlength="10" placeholder="HA4 8NQ" autocomplete="postal-code">
+            <p class="smt-help">We price fitting after your order. Nothing extra to pay now.</p>
+          </div>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>10</b> Quantity</span>
+          <div class="se-qty-row">
+            <button type="button" class="se-qty-btn" data-step="-1" aria-label="One fewer">&minus;</button>
+            <input type="number" id="smt-qty" min="1" max="2000" step="1" value="1" aria-label="Quantity">
+            <button type="button" class="se-qty-btn" data-step="1" aria-label="One more">+</button>
+          </div>
+          <div class="se-tiers" id="smt-tiers"></div>
+        </div>
+
+        <div class="se-block">
+          <span class="se-label"><b>11</b> Notes <span class="se-opt">optional</span></span>
+          <textarea class="se-notes" id="smt-notes" rows="3" maxlength="400"
+            placeholder="Where it goes on the van or window, a colour to match, a deadline…"></textarea>
+        </div>
+
+        <p class="se-post" id="se-post"></p>
+        <div class="ve-paybar">
+        <div class="se-summary">
+          <div class="se-summary-row"><span>Each</span><span class="val" id="smt-unit">£0.00</span></div>
+          <div class="se-summary-row is-total"><span id="se-total-lab">Total</span><span class="val" id="smt-total">£0.00</span></div>
+        </div>
+
+        <button type="button" class="se-cart" id="smt-cart">
+          <span id="smt-cartlabel">Add to cart</span>
+        </button>
+        </div>
+
+        <div class="se-flash" id="smt-flash" role="status"></div>
+
+        <div class="se-disclaimer"><b>Free digital proof</b> before anything is made.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================================
+     SOCIAL MEDIA TAG DESIGNER
+     Everything inside is in millimetres, the customer sees centimetres.
+     Pricing: raw(q) is the order total for q pieces, VEPiece turns it into a
+     price each, and the cart line is that variant x the real quantity.
+     ========================================================================= */
+
+  var CONFIG = {
+    currency: '£',
+    minMm: 60,
+    maxMm: 900,
+    defaultMm: 300,
+    cutSideMm: 580,                 /* the cutter's limit on one side. The other side may be longer */
+    baseMm: 3,                      /* white base past the artwork, same as the die-cut stickers */
+    presets: [100, 150, 200, 300, 450, 600],
+    /* PRICES ARE A FIRST PASS. Printed is the base rate: per cm2 of the tag, laminate included.
+       Single colour is cut vinyl: the printed total x singleColour. Never under 1.25, cut is always dearer. */
+    print: { rate: 0.026, laminate: 1.30, minEach: 0.25 },
+    setup: 5,                       /* one piece costs at least this: set-up rides on the first piece */
+    singleColour: 1.30,
+    metallic: 1.50,
+    air: 1.20,
+    tiers: [
+      { min: 1,   mult: 1.00 },
+      { min: 10,  mult: 0.68 },
+      { min: 25,  mult: 0.50 },
+      { min: 50,  mult: 0.45 },
+      { min: 100, mult: 0.35 },
+      { min: 250, mult: 0.28 },
+      { min: 500, mult: 0.23 }
+    ]
+  };
+
+  var ORACAL = [
+    { code:'010', name:'White',            hex:'#FFFFFF' },
+    { code:'070', name:'Black',            hex:'#000000' },
+    { code:'021', name:'Yellow',           hex:'#FFD500' },
+    { code:'020', name:'Golden Yellow',    hex:'#F5C501' },
+    { code:'034', name:'Orange',           hex:'#F58220' },
+    { code:'047', name:'Orange Red',       hex:'#DC371B' },
+    { code:'031', name:'Red',              hex:'#C8102E' },
+    { code:'030', name:'Dark Red',         hex:'#B71017' },
+    { code:'041', name:'Pink',             hex:'#DA0F71' },
+    { code:'045', name:'Soft Pink',        hex:'#F4A1AF' },
+    { code:'040', name:'Violet',           hex:'#6F2C91' },
+    { code:'049', name:'King Blue',        hex:'#142E5C' },
+    { code:'050', name:'Dark Blue',        hex:'#0F2A4E' },
+    { code:'057', name:'Traffic Blue',     hex:'#005CB9' },
+    { code:'052', name:'Azure Blue',       hex:'#007FAE' },
+    { code:'053', name:'Light Blue',       hex:'#4DA9DD' },
+    { code:'067', name:'Sky Blue',         hex:'#6CACE4' },
+    { code:'055', name:'Mint',             hex:'#00A99D' },
+    { code:'060', name:'Dark Green',       hex:'#006634' },
+    { code:'061', name:'Green',            hex:'#008752' },
+    { code:'062', name:'Light Green',      hex:'#00A14B' },
+    { code:'063', name:'Lime-Tree Green',  hex:'#ABC72A' },
+    { code:'080', name:'Brown',            hex:'#5B3F2B' },
+    { code:'082', name:'Beige',            hex:'#D6BBA0' },
+    { code:'073', name:'Dark Grey',        hex:'#4A4F54' },
+    { code:'071', name:'Grey',             hex:'#58595B' },
+    { code:'075', name:'Telegrey',         hex:'#989B9D' },
+    { code:'072', name:'Light Grey',       hex:'#A7A8AA' },
+    { code:'090', name:'Silver Metallic',  hex:'#C7C7C7', premium:true },
+    { code:'091', name:'Gold Metallic',    hex:'#B89D5C', premium:true },
+    { code:'092', name:'Copper Metallic',  hex:'#A66E2C', premium:true },
+    { code:'093', name:'Silver Grey Met.', hex:'#989B9D', premium:true }
+  ];
+
+  /* ---------------------------------------------------------------------
+     PLATFORM MARKS
+     Simplified geometric marks drawn on a 0–100 box, single compound path
+     with fill-rule evenodd so every one of them is a valid single-colour
+     cut shape (counters knock out, nothing floats).
+     --------------------------------------------------------------------- */
+  var PLATFORMS = [
+    { key:'instagram', name:'Instagram', pre:'@', ph:'yourhandle',
+      d:'M28 6h44a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22H28A22 22 0 0 1 6 72V28A22 22 0 0 1 28 6Zm0 12a10 10 0 0 0-10 10v44a10 10 0 0 0 10 10h44a10 10 0 0 0 10-10V28a10 10 0 0 0-10-10H28Zm22 12a20 20 0 1 1 0 40 20 20 0 0 1 0-40Zm0 12a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm25-15a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z' },
+    { key:'facebook', name:'Facebook', pre:'/', ph:'yourpage',
+      d:'M28 6h44a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22H28A22 22 0 0 1 6 72V28A22 22 0 0 1 28 6Zm27 88V60h11l2-13H55v-8a6 6 0 0 1 6-6h8V20H58a17 17 0 0 0-17 17v10H30v13h11v34h14Z' },
+    { key:'tiktok', name:'TikTok', pre:'@', ph:'yourhandle',
+      d:'M60 6h14a27 27 0 0 0 23 23v14a41 41 0 0 1-23-7v29a30 30 0 1 1-30-30c2 0 4 0 6 1v15a15 15 0 1 0 10 14V6Z' },
+    { key:'whatsapp', name:'WhatsApp', pre:'', ph:'07000 000 000',
+      d:'M50 6a44 44 0 0 0-37 68L7 94l21-6a44 44 0 1 0 22-82Zm0 12a32 32 0 1 1-17 59l-2-1-10 3 3-10-1-2A32 32 0 0 1 50 18Zm-14 15c-1 0-3 0-4 2-2 2-5 5-5 12s5 14 6 15 10 16 24 22c12 5 14 4 17 4 3-1 8-4 9-7 1-3 1-6 1-7l-3-2-9-4c-1-1-2-1-3 1l-4 5c-1 1-2 1-3 0-2 0-7-2-12-7-5-4-8-9-9-11 0-1 0-2 1-3l2-3 2-3v-3l-4-9c-1-2-2-2-3-2h-3Z' },
+    { key:'youtube', name:'YouTube', pre:'@', ph:'yourchannel',
+      d:'M94 32a15 15 0 0 0-11-11c-9-2-33-2-33-2s-24 0-33 2A15 15 0 0 0 6 32a157 157 0 0 0 0 36 15 15 0 0 0 11 11c9 2 33 2 33 2s24 0 33-2a15 15 0 0 0 11-11 157 157 0 0 0 0-36ZM42 64V36l25 14-25 14Z' },
+    { key:'x', name:'X (Twitter)', pre:'@', ph:'yourhandle',
+      d:'M74 6h17L61 41l35 53H68L47 62 22 94H5l33-39L4 6h29l19 29L74 6Z' },
+    { key:'linkedin', name:'LinkedIn', pre:'/', ph:'yourcompany',
+      d:'M14 6h72a8 8 0 0 1 8 8v72a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8Zm14 34H18v40h10V40Zm-5-18a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm59 58V57c0-11-6-17-15-17-6 0-10 3-12 6v-6H45v40h11V59c0-5 2-8 7-8s7 3 7 8v21h11Z' },
+    { key:'snapchat', name:'Snapchat', pre:'@', ph:'yourhandle',
+      d:'M50 6c14 0 24 10 24 24 0 5-1 9-1 12 1 1 3 2 5 2 3 0 6-2 8-2 2 0 4 1 4 3s-3 4-7 6c-4 2-6 3-6 5 0 3 8 12 16 14 2 1 3 2 3 3 0 3-7 5-13 6-1 2-1 5-3 6-2 1-5 0-9 0-5 0-9 5-15 5s-10-5-15-5c-4 0-7 1-9 0-2-1-2-4-3-6-6-1-13-3-13-6 0-1 1-2 3-3 8-2 16-11 16-14 0-2-2-3-6-5-4-2-7-4-7-6s2-3 4-3c2 0 5 2 8 2 2 0 4-1 5-2 0-3-1-7-1-12C26 16 36 6 50 6Z' },
+    { key:'pinterest', name:'Pinterest', pre:'@', ph:'yourhandle',
+      d:'M50 6a44 44 0 1 1 0 88 44 44 0 0 1 0-88Zm-9 20v54h12V62h7a18 18 0 0 0 0-36H41Zm12 11h6a7 7 0 0 1 0 14h-6V37Z' },
+    { key:'threads', name:'Threads', pre:'@', ph:'yourhandle',
+      d:'M50 6a44 44 0 1 0 22 82l-5-9a34 34 0 1 1 17-29v5c0 5-2 8-6 8s-6-3-6-8V32H62v4a15 15 0 0 0-12-6 20 20 0 1 0 0 40 17 17 0 0 0 13-6 14 14 0 0 0 12 6c10 0 16-7 16-19v-5A44 44 0 0 0 50 6Zm0 34a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z' },
+    { key:'google', name:'Google reviews', pre:'', ph:'Leave us a review',
+      d:'M50 6a44 44 0 1 1 0 88 44 44 0 0 1 0-88Zm0 15L42 39l-20 2 15 14-4 20 17-10 17 10-4-20 15-14-20-2-8-18Z' },
+    { key:'trustpilot', name:'Trustpilot', pre:'', ph:'Your Business Ltd',
+      d:'M50 4 63 35l33 3-25 22 8 33-29-18-29 18 8-33L4 38l33-3L50 4Z' },
+    { key:'checkatrade', name:'Checkatrade', pre:'', ph:'Your Business Ltd',
+      d:'M14 8h72a8 8 0 0 1 8 8v68a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Zm62 23-10-9-24 28-12-12-9 10 21 21 34-38Z' }
+  ];
+
+  /* each platform's own colour, for the "Logo colours" set */
+  var BRAND = { instagram:'#E1306C', facebook:'#1877F2', tiktok:'#101820', whatsapp:'#25D366', youtube:'#FF0000', x:'#101820',
+    linkedin:'#0A66C2', snapchat:'#E5C400', pinterest:'#E60023', threads:'#101820', google:'#4285F4', trustpilot:'#00B67A', checkatrade:'#0058A3' };
+
+  /* The Multicolour sets. bg null = no panel, the artwork sits straight on the white base.
+     There is no white ink: white here is the vinyl showing through. */
+  var WAYS = [
+    { key:'logos', name:'Logo colours',    bg:null,      icon:'brand',   text:'#16233D' },
+    { key:'navy',  name:'Navy and yellow', bg:'#16233D', icon:'#E8F338', text:'#FFFFFF' },
+    { key:'dark',  name:'Logos on black',  bg:'#101820', icon:'brand',   text:'#FFFFFF' },
+    { key:'mono',  name:'White and navy',  bg:'#FFFFFF', icon:'#16233D', text:'#16233D' },
+    { key:'yellow',name:'Yellow and navy', bg:'#E8F338', icon:'#16233D', text:'#16233D' },
+    { key:'red',   name:'Red and white',   bg:'#C8102E', icon:'#FFFFFF', text:'#FFFFFF' },
+    { key:'blue',  name:'Blue and white',  bg:'#005CB9', icon:'#FFFFFF', text:'#FFFFFF' },
+    { key:'green', name:'Green and white', bg:'#006634', icon:'#FFFFFF', text:'#FFFFFF' }
+  ];
+
+  var FONTS = [
+    { key:'barlow',  label:'Condensed', css:"'Barlow Condensed','Arial Narrow',sans-serif", w:'700', f:0.40 },
+    { key:'anton',   label:'Heavy',     css:"'Anton','Arial Black',sans-serif",             w:'400', f:0.44 },
+    { key:'oswald',  label:'Signwrite', css:"'Oswald','Arial Narrow',sans-serif",           w:'600', f:0.44 },
+    { key:'archivo', label:'Narrow',    css:"'Archivo Narrow',Arial,sans-serif",            w:'700', f:0.46 },
+    { key:'mont',    label:'Modern',    css:"'Montserrat',Arial,sans-serif",                w:'800', f:0.58 },
+    { key:'poppins', label:'Round',     css:"'Poppins',Arial,sans-serif",                   w:'700', f:0.56 }
+  ];
+
+  var STYLES = [
+    { key:'inline',  label:'Inline'  },
+    { key:'bar',     label:'Bar'     },
+    { key:'block',   label:'Block'   },
+    { key:'stacked', label:'Stacked' },
+    { key:'pill',    label:'Pill'    },
+    { key:'divider', label:'Divider' },
+    { key:'rule',    label:'Ruled'   },
+    { key:'corner',  label:'Corner'  },
+    { key:'big',     label:'Big'     },
+    { key:'bracket', label:'Bracket' }
+  ];
+
+  var state = {
+    material: 'cut',                /* cut = Single colour, print = Multicolour. Only the order says cut or printed */
+    style: 'inline',
+    font: 'barlow',
+    headline: '',
+    platforms: ['instagram', 'facebook', 'tiktok'],
+    names: {},                      /* platform key -> its own username */
+    pres: {},                       /* platform key -> @, / or nothing */
+    same: false,                    /* "Same username for all of them" */
+    allName: '',
+    allPre: '@',
+    colourCode: '010',
+    way: 'logos',
+    surface: 'van',
+    inside: false,                  /* on glass: stuck inside, so it is cut mirrored */
+    width: CONFIG.defaultMm,
+    air: false,
+    fit: false,
+    postcode: '',
+    qty: 1,
+    notes: ''
+  };
+  PLATFORMS.forEach(function (p) { state.names[p.key] = ''; state.pres[p.key] = p.pre === '' ? '' : '@'; });
+  function keep() { VEFiles.keep('social-tag', state); }
+
+  /* ---------------- helpers ---------------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function fmt(n) { return CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function plat(k) { for (var i = 0; i < PLATFORMS.length; i++) if (PLATFORMS[i].key === k) return PLATFORMS[i]; return null; }
+  function font() { for (var i = 0; i < FONTS.length; i++) if (FONTS[i].key === state.font) return FONTS[i]; return FONTS[0]; }
+  function oracal(code) { for (var i = 0; i < ORACAL.length; i++) if (ORACAL[i].code === code) return ORACAL[i]; return ORACAL[1]; }
+
+  function lum(hex) {
+    hex = (hex || '#000000').replace('#', '');
+    if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    function f(x) { x = parseInt(x, 16) / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }
+    return 0.2126*f(hex.substr(0,2)) + 0.7152*f(hex.substr(2,2)) + 0.0722*f(hex.substr(4,2));
+  }
+  function contrast(a, b) { var x = lum(a), y = lum(b), hi = Math.max(x,y), lo = Math.min(x,y); return (hi + 0.05) / (lo + 0.05); }
+
+  function way() { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].key === state.way) return WAYS[i]; return WAYS[0]; }
+
+  /* the first username typed, which the empty boxes take over */
+  function firstName() {
+    for (var i = 0; i < PLATFORMS.length; i++) {
+      var p = PLATFORMS[i], n = (state.names[p.key] || '').trim();
+      if (p.pre !== '' && n && state.platforms.indexOf(p.key) >= 0) return { name: n, pre: state.pres[p.key] };
+    }
+    return null;
+  }
+  /* what goes on the tag for a platform, with its prefix; '' if nothing yet */
+  function handleOf(k) {
+    var n = ((state.same ? state.allName : state.names[k]) || '').trim(), first;
+    if (n) return (state.same ? state.allPre : state.pres[k]) + n;
+    first = !state.same && plat(k).pre !== '' && firstName();
+    return first ? first.pre + first.name : '';
+  }
+  /* what the preview shows: the username, or a stand-in until it is typed */
+  function shownOf(k) {
+    var pre = state.same ? state.allPre : state.pres[k];
+    return handleOf(k) || (pre === '' && !state.same ? plat(k).ph : pre + 'yourbusiness');
+  }
+  /* the ticked platforms, always in the fixed platform order */
+  function rows() {
+    var out = [];
+    for (var i = 0; i < PLATFORMS.length; i++) {
+      if (state.platforms.indexOf(PLATFORMS[i].key) >= 0) out.push({ p: PLATFORMS[i], text: shownOf(PLATFORMS[i].key) });
+    }
+    return out;
+  }
+  /* one line per username: platforms sharing a name share a line, so one name is one clean line */
+  function groups() {
+    var R = rows(), G = [], at = {};
+    for (var i = 0; i < R.length; i++) {
+      if (at[R[i].text] === undefined) { at[R[i].text] = G.length; G.push({ text: R[i].text, items: [] }); }
+      G[at[R[i].text]].items.push(R[i]);
+    }
+    return G;
+  }
+
+  /* ---------------- SVG primitives (all coordinates are millimetres) ------ */
+
+  /* While BASE is set the renderers draw the white base layer instead of the artwork: every shape
+     goes white and spreads by BASE mm, which is the sticker editor's dilated silhouette done in
+     vector. BASE_FILL is white for the base and magenta for the blade line drawn just behind it. */
+  var BASE = 0, BASE_FILL = '#FFFFFF';
+  function spread(scale) {
+    return ' fill="' + BASE_FILL + '" stroke="' + BASE_FILL + '" stroke-width="' + r2(BASE * 2 / (scale || 1)) + '" stroke-linejoin="round" stroke-linecap="round"';
+  }
+
+  /* icon drawn into a size x size box at (x, y) */
+  function icon(p, x, y, size, fill) {
+    var s = size / 100;
+    return '<g transform="translate(' + r2(x) + ' ' + r2(y) + ') scale(' + r4(s) + ')">' +
+      '<path fill-rule="evenodd"' + (BASE ? spread(s) : ' fill="' + fill + '"') + ' d="' + p.d + '"/></g>';
+  }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function r4(n) { return Math.round(n * 10000) / 10000; }
+
+  /* text that never overflows: compresses with textLength once the estimate
+     passes the box, exactly like the review-plate editor's fitText */
+  function txt(str, x, y, o) {
+    o = o || {};
+    var F = font();
+    var size = o.size, anchor = o.anchor || 'start', fill = o.fill,
+        ls = o.ls || 0, maxW = o.maxW;
+    str = String(str == null ? '' : str);
+    if (!str) return '';
+    var tl = (maxW && realW(str, size, ls) > maxW * 1.01) ? ' textLength="' + r2(maxW) + '" lengthAdjust="spacingAndGlyphs"' : '';
+    return '<text x="' + r2(x) + '" y="' + r2(y) + '" text-anchor="' + anchor +
+      '" font-family="' + F.css + '" font-size="' + r2(size) + '" font-weight="' + F.w +
+      '" letter-spacing="' + r2(ls) + '"' + (BASE ? spread() : ' fill="' + fill + '"') + tl + '>' + esc(str) + '</text>';
+  }
+  function textW(str, size) {
+    var F = font();
+    return String(str || '').length * size * F.f;
+  }
+  /* the size and the price go by the average letter (textW). What is drawn goes by the typeface itself: capitals and
+     letters with space between them are wider than average */
+  var pen = document.createElement('canvas').getContext('2d');
+  function realW(str, size, ls) {
+    var F = font();
+    pen.font = F.w + ' 100px ' + F.css;
+    return pen.measureText(str).width * size / 100 + str.length * (ls || 0);
+  }
+
+  /* a filled rectangle. In the base pass an outline style still counts as solid */
+  function solid(x, y, w, h, fill, rx) {
+    return '<rect x="' + r2(x) + '" y="' + r2(y) + '" width="' + r2(w) + '" height="' + r2(h) + '"' + (rx ? ' rx="' + r2(rx) + '"' : '') +
+      (BASE ? spread() : ' fill="' + fill + '"') + '/>';
+  }
+  /* an outline for the styles that have no fill. On cut vinyl never under 3 mm: thinner will not weed */
+  function outline(x, y, w, h, C, sw, rx) {
+    if (BASE) return solid(x, y, w, h, '', rx);
+    return '<rect x="' + r2(x) + '" y="' + r2(y) + '" width="' + r2(w) + '" height="' + r2(h) + '"' + (rx ? ' rx="' + r2(rx) + '"' : '') +
+      ' fill="none" stroke="' + C.line + '" stroke-width="' + r2(sw) + '"/>';
+  }
+  function lineW(W, C) { return C.cut ? Math.max(3, W * 0.007) : W * 0.007; }
+  function iconColour(p, fill) { return fill === 'brand' ? BRAND[p.key] : fill; }
+
+  /* A panel. On cut vinyl a filled panel is impossible in one colour, so it
+     becomes an outline of the same colour — which is exactly how a signwriter
+     would cut it. */
+  function panel(x, y, w, h, C, o) {
+    o = o || {};
+    var cut = o.cutMm || 0;
+    var d;
+    if (cut > 0) {
+      d = 'M' + r2(x) + ' ' + r2(y) + 'H' + r2(x + w - cut) + 'L' + r2(x + w) + ' ' + r2(y + cut) +
+          'V' + r2(y + h) + 'H' + r2(x) + 'Z';
+    } else {
+      d = 'M' + r2(x) + ' ' + r2(y) + 'h' + r2(w) + 'v' + r2(h) + 'h' + r2(-w) + 'Z';
+    }
+    if (BASE) return '<path d="' + d + '"' + spread() + '/>';
+    if (C.flat) {
+      return '<path d="' + d + '" fill="none" stroke="' + C.line + '" stroke-width="' + r2(C.stroke) + '"/>';
+    }
+    return '<path d="' + d + '" fill="' + (o.fill || C.bg) + '"/>';
+  }
+
+  /* Colour set for the current choice.
+     `flat` means "no filled areas are possible" — true for cut vinyl (one colour
+     of film, so a panel has to become an outline) and also for a printed set with
+     no panel of its own, where the artwork sits straight on the white base.
+     Every renderer branches on `flat`, never on the material. */
+  function colours() {
+    if (state.material === 'cut') {
+      var c = oracal(state.colourCode);
+      return { cut: true, flat: true, bg: 'none', icon: c.hex, text: c.hex, line: c.hex, stroke: 0, hex: c.hex };
+    }
+    var w = way();
+    return {
+      cut: false, flat: !w.bg,
+      bg: w.bg || 'none',
+      icon: w.icon, text: w.text, line: w.text, stroke: 0
+    };
+  }
+
+  /* ---------------- layout + renderers ----------------
+     Every style is the SAME lockup: optional lead word, then one line per
+     username, each with the platform icons clustered in front of it. With one
+     username that is the single line these decals always were. Styles differ
+     only in the decoration drawn around that lockup, never in its structure.
+
+     Each renderer returns { h: heightMm, body: svgMarkup } for a given width.
+     Everything is a fraction of the width, so a 60mm toolbox sticker and a
+     900mm rear door are the same design at different scales.
+     ---------------------------------------------------- */
+
+  function headline() { return (state.headline || '').trim(); }
+
+  function iconCluster(R, x, y, ic, step, fill, halo) {
+    var s = '';
+    /* Drawn last-to-first so an overlapping stack tucks each icon BEHIND the one
+       before it. When the icons overlap they need a halo to stay separable — a
+       slightly larger copy of the same silhouette in the background colour,
+       which is the printed equivalent of a knockout. */
+    var g = ic * 0.09;
+    for (var i = R.length - 1; i >= 0; i--) {
+      var ix = x + i * step;
+      if (halo && i > 0 && !BASE) s += icon(R[i].p, ix - g, y - g, ic + g * 2, halo);
+      s += icon(R[i].p, ix, y, ic, iconColour(R[i].p, fill));
+    }
+    return s;
+  }
+
+  /* The shared lockup. Returns the geometry too, so a style can decorate around
+     the parts it cares about. o.left starts it at the left edge, o.gapT sets the
+     gap in mm between the icons and the usernames. */
+  function lineTag(W, C, o) {
+    o = o || {};
+    var G = groups(), n = G.length, i;
+    var ic   = W * (o.ic   == null ? 0.085 : o.ic);
+    var padX = W * (o.padX == null ? 0.040 : o.padX);
+    var padY = W * (o.padY == null ? 0.035 : o.padY);
+    var insetL = W * (o.insetL || 0), insetR = W * (o.insetR || 0);
+
+    var overlap = o.overlap || 0;                       /* 0 = spaced, 0.45 = stacked */
+    var iconGap = ic * (o.iconGap == null ? 0.22 : o.iconGap);
+    var step    = ic * (1 - overlap) + (overlap ? 0 : iconGap);
+    var most = 0, longest = '';
+    for (i = 0; i < n; i++) {
+      most = Math.max(most, G[i].items.length);
+      if (G[i].text.length > longest.length) longest = G[i].text;
+    }
+    var clusterW = most ? (most - 1) * step + ic : 0;
+
+    /* one line: the lead word sits in front of the icons. Several: it gets a line of its own */
+    var lead = o.noLead ? '' : headline(), oneLine = n <= 1;
+    var leadSize = ic * 0.50;
+    var leadPad  = lead ? ic * 0.50 : 0;
+    var leadW    = lead && oneLine ? textW(lead, leadSize) + leadPad : 0;
+    var leadH    = lead && !oneLine ? leadSize * 1.7 : 0;
+
+    var gapT = clusterW ? (o.gapT == null ? ic * 0.45 : o.gapT) : 0;
+    var avail = W - padX * 2 - insetL - insetR;
+
+    /* size the usernames to the room they have, all at one size so the lines match: grow to the
+       style's cap, shrink to a floor, and only then let txt() compress the long ones */
+    var ts = ic * (o.textScale == null ? 1.00 : o.textScale);
+    var room = Math.max(1, avail - leadW - clusterW - gapT);
+    if (longest && textW(longest, ts) > room) {
+      ts = Math.max(ic * 0.45, room / Math.max(1, longest.length * font().f));
+    }
+    var rowH = Math.max(ic, ts * 1.05), rowGap = ic * 0.34;
+    var rowsH = n * rowH + Math.max(0, n - 1) * rowGap;
+    var H = o.h || padY * 2 + leadH + rowsH;
+
+    if (leadW) leadW = realW(lead, leadSize, leadSize * 0.14) + leadPad;
+    var wide = Math.max.apply(null, G.map(function (g) { return realW(g.text, 1); }).concat(0.01));
+    room = Math.max(1, avail - leadW - clusterW - gapT);
+    ts = Math.max(ic * 0.45, Math.min(ic * (o.textScale == null ? 1.00 : o.textScale), room / wide));
+    var tw = longest ? Math.min(wide * ts, room) : 0;
+    if (!longest) gapT = 0;
+
+    var contentW = leadW + clusterW + gapT + tw;
+    var x0 = padX + insetL + (o.left ? 0 : Math.max(0, (avail - contentW) / 2));
+    var top = (H - leadH - rowsH) / 2 + leadH;
+
+    var s = '';
+    if (lead) {
+      s += txt(lead, x0, oneLine ? H / 2 + leadSize * 0.36 : top - leadH + leadSize * 0.9,
+               { size: leadSize, fill: o.leadFill || (C.icon === 'brand' ? C.text : C.icon), ls: leadSize * 0.14 });
+    }
+    var iconsX = x0 + leadW, textX = iconsX + clusterW + gapT;
+    for (i = 0; i < n; i++) {
+      var cy = top + rowH / 2 + i * (rowH + rowGap);
+      var cw = (G[i].items.length - 1) * step + ic;
+      /* the base has to be one piece, so the pieces of a line are bridged */
+      if (BASE) s += solid(iconsX + clusterW - cw, cy - ic * 0.3, cw + gapT + Math.min(realW(G[i].text, ts), room), ic * 0.6, '');
+      s += iconCluster(G[i].items, iconsX + clusterW - cw, cy - ic / 2, ic, step, o.iconFill || C.icon, o.halo);
+      s += txt(G[i].text, textX, cy + ts * 0.36, { size: ts, fill: o.textFill || C.text, maxW: room });
+    }
+    if (BASE && n > 1) {
+      var shortest = Infinity;
+      for (i = 0; i < n; i++) shortest = Math.min(shortest, realW(G[i].text, ts));
+      s += solid(iconsX + clusterW - ic, top + rowH / 2, ic + gapT + Math.min(shortest, room), rowsH - rowH, '');
+    }
+    if (BASE && lead) s += solid(x0, oneLine ? H / 2 - ic * 0.3 : top - leadH + leadSize * 0.4, Math.max(leadW, ic), oneLine ? ic * 0.6 : leadH + rowH / 2, '');
+
+    return {
+      h: H, body: s, ic: ic, ts: ts, cy: top + rowsH / 2, padX: padX, padY: padY, top: top, rowsH: rowsH,
+      x0: x0, iconsX: iconsX, clusterW: clusterW, textX: textX, textW: tw, contentW: contentW, avail: avail
+    };
+  }
+  /* A style with no frame is only as wide as its words, so a short name came out about half as wide as the size on the
+     page. It grows until it is as wide, or as high, as that size allows. The size and the price stay the same. */
+  function filled(W, C, o) {
+    var L = lineTag(W, C, o), g = o.gapT || 0;
+    var k = C.flat ? Math.min((L.avail - g) / Math.max(1, L.contentW - g), (L.h - W * (o.air || 0.016)) / (L.h - L.padY * 2)) : 1;
+    return k > 1.02 ? lineTag(W, C, Object.assign({}, o, { ic: (o.ic || 0.085) * k, h: L.h })) : L;
+  }
+
+  function renderInline(W, C)  { return filled(W, C, {}); }
+
+  function renderBar(W, C) {
+    var L = lineTag(W, C, { padX: 0.05, padY: 0.055 });
+    var CC = Object.assign({}, C, { stroke: lineW(W, C) });
+    return { h: L.h, body: panel(0, 0, W, L.h, CC, { fill: C.bg }) + L.body };
+  }
+
+  /* icons sit in their own block at the head of the lines */
+  function renderBlock(W, C) {
+    var padX = W * 0.045;
+    var ink = C.flat ? C.icon : contrastInk(C.icon === 'brand' ? C.bg : C.icon);
+    var L = filled(W, C, { left: true, noLead: true, air: 0.045, padX: 0.045, padY: 0.05, gapT: padX * 1.6, iconFill: C.flat ? C.icon : (C.icon === 'brand' ? C.icon : ink) });
+    var blockW = L.iconsX + L.clusterW + padX * 0.8;
+    var ground = C.flat ? outline(0, 0, blockW, L.h, C, lineW(W, C)) : solid(0, 0, blockW, L.h, C.icon === 'brand' ? contrastInk(C.bg) : C.icon);
+    return { h: L.h, ts: L.ts, body: ground + L.body };
+  }
+
+  /* The icons tuck into a stack. Overlapping shapes can only be told apart if
+     something separates them, so a real overlap is used only when there is a
+     background to halo against. On cut vinyl every shape is the same one colour
+     of film — overlapped icons would weed as a single fused blob — so there the
+     stack closes up to a tight gap instead. */
+  function renderStacked(W, C) {
+    if (C.flat) return filled(W, C, { ic: 0.095, iconGap: 0.07 });
+    return lineTag(W, C, { ic: 0.095, overlap: 0.34, halo: C.bg });
+  }
+
+  function renderPill(W, C) {
+    var L = lineTag(W, C, { padX: 0.055, padY: 0.055 });
+    var r = Math.min(L.h / 2, W * 0.09);
+    var s = C.flat ? outline(0, 0, W, L.h, C, lineW(W, C), r) : solid(0, 0, W, L.h, C.bg, r);
+    return { h: L.h, body: s + L.body };
+  }
+
+  /* a vertical rule between the icons and the usernames */
+  function renderDivider(W, C) {
+    var L = filled(W, C, { iconGap: 0.28 });
+    var t = C.cut ? Math.max(3, W * 0.004) : W * 0.004;
+    var x = L.iconsX + L.clusterW + (L.ic * 0.45 - t) / 2;
+    var bar = solid(x, L.cy - L.rowsH / 2 - L.ic * 0.1, t, L.rowsH + L.ic * 0.2, C.icon === 'brand' ? C.text : C.icon);
+    return { h: L.h, ts: L.ts, body: L.body + bar };
+  }
+
+  function renderRule(W, C) {
+    var L = lineTag(W, C, { padY: 0.045 });
+    var t = lineW(W, C) * 1.14, clear = W * 0.012;
+    var bar = solid(0, L.h + clear, W, t, C.icon === 'brand' ? C.text : C.icon);
+    if (BASE) bar += solid(W * 0.2, L.h * 0.5, W * 0.6, L.h * 0.5 + clear + t, '');
+    return { h: L.h + clear + t, body: L.body + bar };
+  }
+
+  function renderCorner(W, C) {
+    var L = lineTag(W, C, { padX: 0.05, padY: 0.055, insetR: 0.05 });
+    var CC = Object.assign({}, C, { stroke: lineW(W, C) });
+    return { h: L.h, body: panel(0, 0, W, L.h, CC, { cutMm: Math.min(L.h * 0.42, W * 0.06), fill: C.bg }) + L.body };
+  }
+
+  /* oversized username, small icons leading it */
+  function renderBig(W, C) { return filled(W, C, { ic: 0.062, textScale: 1.9, padY: 0.030 }); }
+
+  /* square brackets top and tailing the lines — a signwriting classic */
+  function renderBracket(W, C) {
+    var L = lineTag(W, C, { padX: 0.075, padY: 0.05 });
+    var t = lineW(W, C) * 1.14, arm = Math.min(L.h * 0.30, W * 0.03), inset = W * 0.012;
+    var ink = C.icon === 'brand' ? C.text : C.icon;
+    function bracket(x, dir) {
+      return '<path d="M' + r2(x + dir * arm) + ' ' + r2(inset) +
+             'H' + r2(x) + 'V' + r2(L.h - inset) + 'H' + r2(x + dir * arm) + '" ' +
+             'fill="none" stroke="' + (BASE ? BASE_FILL : ink) + '" stroke-width="' + r2(BASE ? t + BASE * 2 : t) + '" stroke-linejoin="round"/>';
+    }
+    return { h: L.h, body: bracket(inset, 1) + bracket(W - inset, -1) + (BASE ? solid(inset, L.h * 0.2, W - inset * 2, L.h * 0.6, '') : '') + L.body };
+  }
+
+  function contrastInk(bg) { return lum(bg) > 0.45 ? '#101820' : '#FFFFFF'; }
+
+  var RENDERERS = {
+    inline: renderInline, bar: renderBar, block: renderBlock, stacked: renderStacked,
+    pill: renderPill, divider: renderDivider, rule: renderRule, corner: renderCorner,
+    big: renderBig, bracket: renderBracket
+  };
+
+  /* Styles that draw their own panel (with their own edge treatment). Every other
+     style is laid out on bare ground, so on a printed set with a panel colour it
+     needs a full-bleed ground painted underneath it. */
+  var SELF_PANELLED = { bar: 1, pill: 1, corner: 1 };
+
+  /* Build the tag SVG at the real millimetre size. W is the finished piece: on a printed tag the
+     artwork is W less the base on both sides. o.bare leaves the base off, for the style thumbnails. */
+  function buildTag(W, C, styleKey, o) {
+    o = o || {};
+    var key = styleKey || state.style;
+    var fn = RENDERERS[key] || renderInline;
+    var base = !C.cut && !o.bare ? CONFIG.baseMm : 0;
+    var A = W - base * 2;
+    var out = fn(A, C);
+    var H = Math.max(out.h, A * 0.06);
+    var ground = '';
+    if (!C.cut && !C.flat && !SELF_PANELLED[key]) ground = solid(0, 0, A, H, C.bg);
+    var under = '', hair = W / 450, pad = 0;
+    if (base) {
+      /* same two layers as the sticker editor: white base, and the blade just outside it */
+      var edge = !C.flat && !SELF_PANELLED[key] ? function () { return solid(0, 0, A, H, ''); } : function () { return fn(A, C).body; };
+      BASE = base + hair; BASE_FILL = '#FF00C8'; under += edge();
+      BASE = base; BASE_FILL = '#FFFFFF'; under += edge();
+      BASE = 0;
+      pad = base + hair * 2;
+    }
+    return { w: A + base * 2, h: H + base * 2, svg:
+      '<svg viewBox="' + r2(-pad) + ' ' + r2(-pad) + ' ' + r2(A + pad * 2) + ' ' + r2(H + pad * 2) + '" width="' + r2(A + pad * 2) + '" height="' + r2(H + pad * 2) +
+      '" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">' + under + ground + out.body + '</svg>' };
+  }
+
+  /* ---------------- size limits ---------------- */
+  function tagSize(w) {
+    var t = buildTag(w || state.width, colours());
+    return { w: t.w, h: t.h };
+  }
+  /* the cutter takes 58 cm on one side, the other side may be longer. Everything here goes
+     through it: single colour is cut, multicolour is contour cut around the base */
+  function fits(w) {
+    var s = tagSize(w);
+    return Math.min(s.w, s.h) <= CONFIG.cutSideMm;
+  }
+  function maxWidth() {
+    var w = CONFIG.maxMm;
+    while (w > CONFIG.minMm && !fits(w)) w -= 10;
+    return w;
+  }
+
+  /* ---------------- pricing (bracket / marginal — see header note) --------- */
+  function tierFor(qty) {
+    var chosen = CONFIG.tiers[0], idx = 0;
+    for (var i = 0; i < CONFIG.tiers.length; i++) if (qty >= CONFIG.tiers[i].min) { chosen = CONFIG.tiers[i]; idx = i; }
+    return { tier: chosen, idx: idx };
+  }
+  /* priced on the tag without its white base, so both choices are measured the same way at the
+     same width and single colour stays a fixed multiple of multicolour */
+  function printUnit() {
+    var t = buildTag(state.width, colours(), null, { bare: true });
+    return (t.w / 10) * (t.h / 10) * CONFIG.print.rate * CONFIG.print.laminate;
+  }
+  function rawPrint(qty) {
+    var base = unitNow, T = CONFIG.tiers, total = 0;
+    for (var i = 0; i < T.length && qty >= T[i].min; i++) {
+      var bandEnd = (i + 1 < T.length) ? T[i + 1].min - 1 : Infinity;
+      var units = Math.min(qty, bandEnd) - T[i].min + 1;
+      total += units * Math.max(base * T[i].mult, CONFIG.print.minEach);
+    }
+    return (total + Math.max(0, CONFIG.setup - base)) * (state.air ? CONFIG.air : 1);
+  }
+  /* VEPiece rounds the price each up and walks each quantity above the one below it, so the same
+     multiplier on two raw prices can land under 25% apart. Single colour is therefore built on the
+     multicolour total as it will really be charged. Remembered, as a quote walks every quantity. */
+  var unitNow = 0, printed = { key: '', totals: [] };
+  function printedTotal(q) {
+    var key = unitNow + '|' + state.air;
+    if (printed.key !== key) printed = { key: key, totals: [] };
+    if (printed.totals[q] === undefined) printed.totals[q] = VEPiece.quote(rawPrint, q).total;
+    return printed.totals[q];
+  }
+  function singleFactor() { return CONFIG.singleColour * (oracal(state.colourCode).premium ? CONFIG.metallic : 1); }
+  function rawTotal(q) { return printedTotal(q) * (state.material === 'cut' ? singleFactor() : 1); }
+  function priceNow() { unitNow = printUnit(); return VEPiece.quote(rawTotal, state.qty); }
+
+  /* ---------------- DOM build ---------------- */
+  var stage = $('#smt-stage');
+
+  /* Thumbnails show the STRUCTURE of a style, not its colours — but they do
+     follow whether panels are filled or outlined, because that is the one
+     structural difference between single colour and a printed panel. */
+  function styleThumb(key) {
+    var flat = colours().flat;
+    var C = { cut: false, flat: flat, bg: flat ? 'none' : '#101820',
+              icon: '#E8F338', text: '#F5F7FA', line: '#F5F7FA', stroke: 0 };
+    var saveP = state.platforms, saveS = state.same, saveA = state.allName, saveB = state.allPre, saveHead = state.headline;
+    state.platforms = ['instagram', 'facebook', 'tiktok'];
+    state.same = true; state.allName = 'yourname'; state.allPre = '@';
+    state.headline = headline() ? 'FOLLOW' : '';
+    var t = buildTag(300, C, key, { bare: true });
+    state.platforms = saveP; state.same = saveS; state.allName = saveA; state.allPre = saveB; state.headline = saveHead;
+    var pad = 12;
+    return '<svg viewBox="' + (-pad) + ' ' + (-pad) + ' ' + r2(300 + pad * 2) + ' ' + r2(t.h + pad * 2) +
+      '" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="' + (-pad) + '" y="' + (-pad) + '" width="' + r2(300 + pad * 2) + '" height="' + r2(t.h + pad * 2) + '" fill="none"/>' +
+      t.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>';
+  }
+
+  function buildStyles() {
+    var w = $('#smt-styles'), h = '';
+    for (var i = 0; i < STYLES.length; i++) {
+      h += '<button type="button" class="smt-tile' + (STYLES[i].key === state.style ? ' is-active' : '') +
+           '" data-style="' + STYLES[i].key + '">' + styleThumb(STYLES[i].key) +
+           '<span>' + esc(STYLES[i].label) + '</span></button>';
+    }
+    w.innerHTML = h;
+  }
+
+  function buildPlatforms() {
+    var w = $('#smt-plats'), h = '';
+    for (var i = 0; i < PLATFORMS.length; i++) {
+      var p = PLATFORMS[i];
+      var on = state.platforms.indexOf(p.key) >= 0;
+      h += '<button type="button" class="smt-plat' + (on ? ' is-on' : '') + '" data-toggle="' + p.key + '">' +
+        '<span class="smt-box"></span>' +
+        '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="' + p.d + '"/></svg>' +
+        '<span class="nm">' + esc(p.name) + '</span></button>';
+    }
+    w.innerHTML = h;
+    $('#smt-platcount').textContent = state.platforms.length + ' selected';
+  }
+
+  /* one row per ticked platform; "same for all" folds them into one */
+  function nameRow(cls, key, icons, label, pre, value, ph, taken) {
+    return '<div class="smt-name' + cls + '" data-row="' + key + '">' + icons + '<span class="nm">' + esc(label) + '</span>' +
+      '<div class="smt-hrow"><button type="button" class="pre' + (pre ? '' : ' is-off') + '" data-pre="' + key + '" title="Tap to change">' + (pre || 'none') + '</button>' +
+      '<input type="text" maxlength="200" autocapitalize="none" autocorrect="off" spellcheck="false"' + (taken ? ' class="is-taken"' : '') + ' data-name="' + key + '" value="' + esc(value) + '" placeholder="' + esc(ph) + '" aria-label="' + esc(label) + ' username"></div></div>';
+  }
+  /* a pasted profile link becomes its username, and the @ or / we already draw isn't doubled */
+  function tidyName(v) {
+    var link = /^\s*(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:instagram|facebook|fb|tiktok|youtube|x|twitter|linkedin|snapchat|pinterest|threads)\.[a-z.]+\/(?:company\/|in\/|add\/|c\/)?([^\/?#\s]*)/i.exec(v);
+    return (link ? link[1] : v).replace(/^[\s@\/]+/, '').slice(0, 34);
+  }
+  function buildNames() {
+    var w = $('#smt-names'), h = '', R = rows(), first = firstName();
+    $('#smt-samebox').hidden = R.length < 2 && !state.same;
+    if (state.same) {
+      h = R.length ? nameRow(' is-all', '__all', '', 'All ' + R.length + ' platform' + (R.length === 1 ? '' : 's'), state.allPre, state.allName, 'yourbusiness') : '';
+    } else {
+      for (var i = 0; i < R.length; i++) {
+        var p = R[i].p;
+        h += nameRow('', p.key, '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="' + p.d + '"/></svg>',
+                     p.name, first && p.pre !== '' && !state.names[p.key] ? first.pre : state.pres[p.key], state.names[p.key], p.pre === '' ? p.ph : first ? first.name : 'yourbusiness', first && p.pre !== '');
+      }
+    }
+    w.innerHTML = h;
+  }
+  /* the empty boxes show the name they will take, without touching the box being typed in */
+  function followNames() {
+    var first = firstName();
+    if (!state.same) document.querySelectorAll('#smt-names input').forEach(function (i) {
+      var p = plat(i.dataset.name), b = i.parentNode.querySelector('[data-pre]'), pre;
+      if (p.pre === '') return;
+      i.placeholder = first ? first.name : 'yourbusiness'; i.classList.toggle('is-taken', !!first);
+      pre = first && !state.names[p.key] ? first.pre : state.pres[p.key];
+      b.textContent = pre || 'none'; b.classList.toggle('is-off', !pre);
+    });
+  }
+
+  function buildWays() {
+    var w = $('#smt-ways'), h = '';
+    for (var i = 0; i < WAYS.length; i++) {
+      var c = WAYS[i], bg = c.bg || '#FFFFFF', chips = '';
+      ['instagram', 'facebook', 'tiktok'].forEach(function (k, n) {
+        chips += '<g transform="translate(' + (8 + n * 21) + ' 5) scale(.18)"><path fill-rule="evenodd" fill="' + (c.icon === 'brand' ? BRAND[k] : c.icon) + '" d="' + plat(k).d + '"/></g>';
+      });
+      h += '<button type="button" class="smt-way' + (c.key === state.way ? ' is-active' : '') + '" data-way="' + c.key + '">' +
+        '<svg viewBox="0 0 120 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="28" fill="' + bg + '"/>' + chips +
+        '<rect x="74" y="11" width="38" height="6" fill="' + c.text + '"/></svg>' + esc(c.name) + '</button>';
+    }
+    w.innerHTML = h;
+  }
+
+  function buildColours() {
+    var w = $('#smt-colours'), h = '';
+    for (var i = 0; i < ORACAL.length; i++) {
+      var c = ORACAL[i];
+      var light = lum(c.hex) > 0.62;
+      h += '<button type="button" class="se-swatch-btn' + (light ? ' is-light' : '') + (c.premium ? ' is-premium' : '') +
+        (c.code === state.colourCode ? ' is-active' : '') + '" data-code="' + c.code +
+        '" style="background:' + c.hex + '" title="' + esc(c.name) + (c.premium ? ' (metallic)' : '') + '"></button>';
+    }
+    w.innerHTML = h;
+  }
+
+  function buildFonts() {
+    var w = $('#smt-fonts'), h = '';
+    for (var i = 0; i < FONTS.length; i++) {
+      h += '<button type="button" class="smt-font' + (FONTS[i].key === state.font ? ' is-active' : '') +
+        '" data-font="' + FONTS[i].key + '" style="font-family:' + FONTS[i].css + ';font-weight:' + FONTS[i].w + '">' +
+        esc(FONTS[i].label) + '</button>';
+    }
+    w.innerHTML = h;
+  }
+
+  function buildTiers() {
+    var w = $('#smt-tiers'), h = '';
+    for (var i = 0; i < CONFIG.tiers.length; i++) {
+      h += '<button type="button" class="se-tier" data-q="' + CONFIG.tiers[i].min + '"></button>';
+    }
+    w.innerHTML = h;
+  }
+
+  function buildPresets() {
+    var w = $('#smt-presets'), h = '';
+    for (var i = 0; i < CONFIG.presets.length; i++) {
+      h += '<button type="button" class="se-preset' + (CONFIG.presets[i] === state.width ? ' is-active' : '') +
+        '" data-mm="' + CONFIG.presets[i] + '">' + (CONFIG.presets[i] / 10) + ' cm</button>';
+    }
+    w.innerHTML = h;
+  }
+
+  /* ---------------- draw + refresh ---------------- */
+  function cm(mm) { return String(Math.round(mm) / 10).replace(/\.0$/, ''); }
+  var GROUND = { van: '#16233D', white: '#EAEEF4', glass: '#16233D' };
+
+  function draw() {
+    var C = colours();
+    var t = buildTag(state.width, C);
+    /* fit the tag into the stage: wide tags get full width, tall ones get capped height */
+    var svg = t.svg.replace(/width="[^"]*" height="[^"]*"/,
+      'width="100%" height="100%" style="max-height:100%;width:100%"');
+    stage.innerHTML = svg;
+
+    $('#smt-h').textContent = cm(t.h);
+    $('#smt-cap-size').textContent = cm(t.w) + ' × ' + cm(t.h) + ' cm';
+    $('#smt-cap-rows').textContent = rows().length;
+    $('#smt-cap-mat').textContent = state.material === 'cut'
+      ? 'Single colour · ' + oracal(state.colourCode).name
+      : 'Multicolour · 3 mm white edge';
+
+    /* only single colour sits straight on the surface: the printed tags carry their own white */
+    $('#smt-glass').hidden = !(state.surface === 'glass' && state.material === 'cut');
+    hardToSee(state.material === 'cut' && contrast(GROUND[state.surface], C.hex) < 1.6);
+    refreshSizeNote();
+    refreshPricing();
+  }
+
+  /* said under the colours and under the surfaces, with one tap to see it on the other van */
+  function hardToSee(on) {
+    var c = oracal(state.colourCode), to = lum(c.hex) > 0.4 ? 'van' : 'white', was = document.activeElement && document.activeElement.closest('[data-hard]');
+    var say = '<b>Check this:</b> ' + c.name.toLowerCase() + (state.surface === 'glass' ? ' can be hard to see on glass. White or a light colour reads best.'
+      : ' is hard to see on ' + (to === 'van' ? 'white. <button type="button" class="se-swap" data-bd="van">Show it on a dark van</button>' : 'a dark van. <button type="button" class="se-swap" data-bd="white">Show it on a white van</button>'));
+    document.querySelectorAll('[data-hard]').forEach(function (p) { p.hidden = !on; if (on && p.dataset.said !== say) p.innerHTML = p.dataset.said = say; });
+    if (was && !on) $('#smt-bd .is-active').focus({ preventScroll: true });
+  }
+  function refreshSizeNote() {
+    var m = $('#smt-sizemsg'), max = maxWidth(), msg = '';
+    if (max < CONFIG.maxMm) msg = 'Check this: with this many lines the most we can make in one piece is ' + cm(max) + ' cm wide: one side has to stay under 58 cm.';
+    else if (state.material === 'cut') {
+      var capMm = (RENDERERS[state.style](state.width, colours()).ts || lineTag(state.width, colours(), {}).ts) * 0.7;
+      if (capMm < 10) msg = 'Check this: your letters would be about ' + Math.round(capMm) + ' mm tall. That is fiddly in single colour: go wider, or pick Multicolour.';
+    }
+    if (m.dataset.said !== msg) { m.dataset.said = msg; VEFiles.tell(m, msg); }
+    m.hidden = !msg;
+  }
+  var TRUE = '. Screens show colours a little differently: if the shade has to match something, say so in the notes.';
+  function refreshPricing() {
+    var q = priceNow(), qty = state.qty, extra = function (k, v) { return VEFiles.extra(state, k, v, function () { return priceNow().total; }); };
+    keep();
+    $('#smt-unit').textContent = fmt(q.each);
+    $('#smt-total').textContent = fmt(q.total);
+    $('#smt-unit').dataset.n = q.qty;
+    $('#se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
+    $('#se-post').textContent = VEFiles.post(q.total);
+    $('#smt-cartlabel').textContent = q.variant === null ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the change' : 'Add to cart';
+    document.querySelectorAll('#smt-mat .se-fcard').forEach(function (b) { b.querySelector('.pct').textContent = extra('material', b.dataset.mat); });
+    document.querySelectorAll('#smt-air .se-fcard').forEach(function (b) { b.querySelector('.pct').textContent = b.disabled ? '' : extra('air', b.dataset.air === '1'); });
+    $('#smt-metal').textContent = oracal(state.colourCode).premium ? ('This is a metallic colour. A plain one: ' + extra('colourCode', '010')) + TRUE : 'Metallic colours have a yellow corner: ' + extra('colourCode', METAL) + TRUE;
+    var idx = tierFor(qty).idx;
+    document.querySelectorAll('#smt-tiers .se-tier').forEach(function (el, i) {
+      var n = CONFIG.tiers[i].min, at = VEPiece.quote(rawTotal, n);
+      el.classList.toggle('is-active', i === idx);
+      el.innerHTML = at.variant === null ? '<b>' + n + '</b><span>by quote</span>' : '<b>' + n + ' for ' + fmt(at.total) + '</b>' + (n > 1 ? '<span>' + fmt(at.each) + ' each</span>' : '');
+    });
+  }
+  var METAL = (ORACAL.filter(function (c) { return c.premium; })[0] || {}).code;
+
+  function updateColourReadout() {
+    var c = oracal(state.colourCode);
+    $('#smt-swatch').style.background = c.hex;
+    $('#smt-cname').textContent = c.name;
+    $('#smt-ccode').textContent = c.code;
+    $('#smt-cprem').textContent = c.premium ? ', metallic' : '';
+  }
+
+  function showFlash(msg, kind) {
+    var f = $('#smt-flash');
+    VEFiles.tell(f, msg);
+    f.className = 'se-flash ' + (kind === 'error' ? 'is-error' : 'is-success');
+    clearTimeout(showFlash.t);
+    if (kind === 'error') VEFiles.until(function () { f.className = 'se-flash'; });
+    else showFlash.t = setTimeout(function () { f.className = 'se-flash'; }, 8000);
+  }
+
+  /* ---------------- wiring ---------------- */
+  var MATNOTE = {
+    cut: 'Your usernames and logos in one colour, with nothing behind them. It goes on as one piece on application tape.',
+    print: 'Full colour on white vinyl, laminated, with a 3 mm white edge all round, same as our die-cut stickers. The pink line is where it’s trimmed.'
+  };
+  function pick(wrap, b) { wrap.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-active', x === b); }); }
+
+  function setSurface(s) {
+    state.surface = s;
+    stage.dataset.bd = s;
+    pick($('#smt-bd'), $('#smt-bd [data-bd="' + s + '"]'));
+    /* air release channels show through glass */
+    var glass = s === 'glass', airBtn = $('#smt-air [data-air="1"]');
+    airBtn.disabled = glass;
+    if (glass && state.air) { state.air = false; pick($('#smt-air'), $('#smt-air [data-air="0"]')); }
+    $('#smt-airnote').textContent = glass ? 'Not for glass: the channels in the glue show through it.' : 'Easier to fit yourself, especially on larger tags.';
+    draw();
+  }
+  function setWidth(mm) {
+    var max = maxWidth();
+    mm = Math.min(max, Math.max(CONFIG.minMm, Math.round(mm / 10) * 10 || CONFIG.defaultMm));
+    state.width = mm;
+    $('#smt-w').value = mm / 10;
+    $('#smt-w').max = max / 10;
+    $('#smt-wslider').max = max / 10;
+    $('#smt-wslider').value = mm / 10;
+    document.querySelectorAll('#smt-presets .se-preset').forEach(function (x) {
+      x.classList.toggle('is-active', Number(x.dataset.mm) === mm);
+    });
+    draw();
+  }
+  /* anything that can change the tag's proportions goes back through the size limit */
+  function reflow() { setWidth(state.width); }
+
+  function init() {
+    /* leaving the page and coming back, or "Change this design" in the cart, finds everything as it was */
+    var last = VEFiles.start('social-tag');
+    Object.keys(state).forEach(function (k) { if (last[k] != null) state[k] = k === 'names' || k === 'pres' ? Object.assign(state[k], last[k]) : last[k]; });
+    buildStyles(); buildPlatforms(); buildNames(); buildColours(); buildWays(); buildFonts(); buildTiers(); buildPresets();
+    updateColourReadout();
+    function showMaterial() {
+      pick($('#smt-mat'), $('#smt-mat [data-mat="' + state.material + '"]'));
+      $('#smt-cutcolour').style.display   = state.material === 'cut'   ? '' : 'none';
+      $('#smt-printcolour').style.display = state.material === 'print' ? '' : 'none';
+      $('#smt-matnote').textContent = MATNOTE[state.material];
+    }
+    showMaterial();
+    $('#smt-same').checked = state.same;
+    if (state.headline && !$('#smt-headsel [value="' + CSS.escape(state.headline) + '"]')) { $('#smt-headsel').value = '__custom__'; $('#smt-headcustom').value = state.headline; $('#smt-headcustom-wrap').style.display = 'block'; }
+    else $('#smt-headsel').value = state.headline;
+    pick($('#smt-glass'), $('#smt-glass [data-in="' + (state.inside ? 1 : 0) + '"]'));
+    pick($('#smt-air'), $('#smt-air [data-air="' + (state.air ? 1 : 0) + '"]'));
+    pick($('#smt-fit'), $('#smt-fit [data-fit="' + (state.fit ? 1 : 0) + '"]'));
+    $('#smt-fitwrap').style.display = state.fit ? 'grid' : 'none';
+    $('#smt-postcode').value = state.postcode; $('#smt-qty').value = state.qty; $('#smt-notes').value = state.notes;
+
+    $('#ve-smt').addEventListener('click', function (e) {
+      var b = e.target.closest('#smt-bd .se-preset, [data-hard] [data-bd]'); if (!b) return;
+      setSurface(b.dataset.bd);
+    });
+
+    $('#smt-glass').addEventListener('click', function (e) {
+      var b = e.target.closest('.se-preset'); if (!b) return;
+      state.inside = b.dataset.in === '1'; keep();
+      pick($('#smt-glass'), b);
+    });
+    $('#smt-mat').addEventListener('click', function (e) {
+      var b = e.target.closest('.se-fcard'); if (!b) return;
+      state.material = b.dataset.mat;
+      showMaterial();
+      buildStyles(); reflow();
+    });
+
+    $('#smt-styles').addEventListener('click', function (e) {
+      var b = e.target.closest('.smt-tile'); if (!b) return;
+      state.style = b.dataset.style;
+      document.querySelectorAll('#smt-styles .smt-tile').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      reflow();
+    });
+
+    $('#smt-plats').addEventListener('click', function (e) {
+      var b = e.target.closest('.smt-plat'); if (!b) return;
+      var k = b.dataset.toggle;
+      var i = state.platforms.indexOf(k);
+      if (i >= 0) state.platforms.splice(i, 1); else state.platforms.push(k);
+      if (i < 0 && k === 'google' && !state.names[k]) state.names[k] = plat(k).ph;   /* words that work as they are */
+      buildPlatforms(); buildNames(); reflow();
+    });
+
+    /* the shortcut: tick it and the first username typed goes on every platform. Untick and each
+       row keeps that name, ready to change just the odd one out */
+    $('#smt-same').addEventListener('change', function (e) {
+      state.same = e.target.checked;
+      var R = state.platforms, i;
+      if (state.same) {
+        state.allName = '';
+        for (i = 0; i < PLATFORMS.length; i++) {
+          var k = PLATFORMS[i].key;
+          if (R.indexOf(k) >= 0 && (state.names[k] || '').trim()) { state.allName = state.names[k]; state.allPre = state.pres[k]; break; }
+        }
+      } else {
+        PLATFORMS.forEach(function (p) { if (R.indexOf(p.key) >= 0 && state.allName) { state.names[p.key] = state.allName; state.pres[p.key] = state.allPre; } });
+      }
+      buildNames(); reflow();
+    });
+    $('#smt-names').addEventListener('input', function (e) {
+      var k = e.target.dataset.name; if (!k) return;
+      var v = tidyName(e.target.value);
+      if (v !== e.target.value) e.target.value = v;
+      if (k === '__all') state.allName = v; else state.names[k] = v;
+      var row = e.target.closest('.smt-name');
+      if (row) row.classList.remove('is-miss');
+      followNames(); reflow();
+    });
+    var PREFIXES = ['@', '/', ''];
+    $('#smt-names').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pre]'); if (!b) return;
+      var k = b.dataset.pre, first = k !== '__all' && !state.names[k] && plat(k).pre !== '' && firstName();
+      if (first) { state.names[k] = first.name; state.pres[k] = first.pre; b.parentNode.querySelector('input').value = first.name; }   /* changed on its own, so now it has its own */
+      var cur = k === '__all' ? state.allPre : state.pres[k], next = PREFIXES[(PREFIXES.indexOf(cur) + 1) % PREFIXES.length];
+      if (k === '__all') state.allPre = next; else state.pres[k] = next;
+      b.textContent = next || 'none';
+      b.classList.toggle('is-off', !next);
+      followNames(); reflow();
+    });
+
+    $('#smt-headsel').addEventListener('change', function (e) {
+      if (e.target.value === '__custom__') {
+        $('#smt-headcustom-wrap').style.display = 'block';
+        state.headline = ($('#smt-headcustom').value || '').toUpperCase();
+      } else {
+        $('#smt-headcustom-wrap').style.display = 'none';
+        state.headline = e.target.value;
+      }
+      buildStyles(); reflow();
+    });
+    $('#smt-headcustom').addEventListener('input', function (e) {
+      var up = e.target.value.toUpperCase();
+      if (e.target.value !== up) e.target.value = up;
+      state.headline = up; reflow();
+    });
+
+    $('#smt-fonts').addEventListener('click', function (e) {
+      var b = e.target.closest('.smt-font'); if (!b) return;
+      state.font = b.dataset.font;
+      document.querySelectorAll('#smt-fonts .smt-font').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      buildStyles(); reflow();
+    });
+
+    $('#smt-colours').addEventListener('click', function (e) {
+      var b = e.target.closest('.se-swatch-btn'); if (!b) return;
+      state.colourCode = b.dataset.code;
+      document.querySelectorAll('#smt-colours .se-swatch-btn').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      updateColourReadout(); draw();
+    });
+
+    $('#smt-ways').addEventListener('click', function (e) {
+      var b = e.target.closest('.smt-way'); if (!b) return;
+      state.way = b.dataset.way;
+      pick($('#smt-ways'), b);
+      buildStyles(); reflow();
+    });
+
+    $('#smt-w').addEventListener('change', function (e) { setWidth(parseFloat(e.target.value) * 10); });
+    $('#smt-wslider').addEventListener('input', function (e) { setWidth(parseFloat(e.target.value) * 10); });
+    $('#smt-presets').addEventListener('click', function (e) {
+      var b = e.target.closest('.se-preset'); if (!b) return;
+      setWidth(Number(b.dataset.mm));
+    });
+
+    $('#smt-air').addEventListener('click', function (e) {
+      var b = e.target.closest('.se-fcard'); if (!b || b.disabled) return;
+      state.air = b.dataset.air === '1';
+      pick($('#smt-air'), b);
+      refreshPricing();
+    });
+    $('#smt-fit').addEventListener('click', function (e) {
+      var b = e.target.closest('.se-fcard'); if (!b) return;
+      state.fit = b.dataset.fit === '1'; keep();
+      pick($('#smt-fit'), b);
+      $('#smt-fitwrap').style.display = state.fit ? 'grid' : 'none';
+    });
+    $('#smt-postcode').addEventListener('input', function (e) { state.postcode = e.target.value; keep(); });
+
+    function setQty(q, typing) {
+      if (typing && !(q >= 1)) return;   /* an empty box is on its way to a number */
+      state.qty = Math.min(2000, Math.max(1, q || state.qty));
+      if (!typing) $('#smt-qty').value = state.qty;
+      refreshPricing();
+    }
+    $('#smt-qty').addEventListener('input', function (e) { setQty(parseInt(e.target.value, 10), true); });
+    $('#smt-qty').addEventListener('change', function (e) { setQty(parseInt(e.target.value, 10)); });
+    document.querySelectorAll('.se-qty-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setQty(state.qty + parseInt(b.dataset.step, 10)); });
+    });
+
+    $('#smt-tiers').addEventListener('click', function (e) { var b = e.target.closest('.se-tier'); if (b) setQty(Number(b.dataset.q)); });
+
+    $('#smt-notes').addEventListener('input', function (e) { state.notes = e.target.value; keep(); });
+
+    $('#smt-cart').addEventListener('click', function () { addToCart(); });
+
+    /* the type comes from Google Fonts, so measure again once it has arrived */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { buildStyles(); reflow(); });
+    setWidth(state.width);
+    setSurface(state.surface);
+    VEFiles.reopen(function () {});
+  }
+
+  /* the tag on the surface it goes on, for the line in the cart */
+  function cartPic() {
+    var s = buildTag(state.width, colours()).svg, b = /viewBox="(\S+) (\S+) (\S+) ([^"]+)"/.exec(s);
+    return s.replace(/^<svg[^>]*>/, function (m) { return m + '<rect x="' + b[1] + '" y="' + b[2] + '" width="' + b[3] + '" height="' + b[4] + '" fill="' + GROUND[state.surface] + '"/>'; });
+  }
+  function orderProps(q) {
+    var sz = tagSize(), R = rows(), C = colours();
+    var props = {
+      'Product': 'Social media tag',
+      'Colour choice':    state.material === 'cut' ? 'Single colour' : 'Multicolour',
+      'Made as':          state.material === 'cut' ? 'Cut vinyl' : 'Printed on white vinyl, laminated, 3 mm white base, contour cut',
+      'Style':            (STYLES.filter(function (s) { return s.key === state.style; })[0] || {}).label,
+      'Platforms':        R.map(function (r) { return r.p.name; }).join(' · ')
+    };
+    R.forEach(function (r) { props[r.p.name] = r.text; });
+    props['Lead word'] = headline() || '(none)';
+    var ft = FONTS.filter(function (f) { return f.key === state.font; })[0];   /* our own name for it, and the one a cutting program knows */
+    props['Typeface']  = ft.label + ' (' + ft.css.split(',')[0].replace(/'/g, '') + ({ 600: ' SemiBold', 700: ' Bold', 800: ' ExtraBold' }[ft.w] || '') + ')';
+    if (state.material === 'cut') {
+      var c = oracal(state.colourCode);
+      props['Vinyl colour']    = c.name + (c.premium ? ' (metallic)' : '');
+      props['Oracal 651 code'] = c.code;
+      props['Colour hex']      = c.hex;
+    } else {
+      var w = way();
+      props['Colours'] = w.name + (w.bg ? ' · background ' + w.bg : ' · no panel, on the white base') + (C.icon === 'brand' ? ' · logos in their own colours' : ' · logos ' + w.icon) + ' · text ' + w.text;
+    }
+    props['Goes on']          = ({ van: 'Dark van or car', white: 'White van or wall', glass: 'Glass' })[state.surface];
+    if (state.surface === 'glass') props['Fitted'] = state.material === 'cut' && state.inside ? 'Inside, reads from outside (cut mirrored)' : 'Outside the glass';
+    props['Width (cm)']       = cm(sz.w);
+    props['Height (cm)']      = cm(sz.h);
+    props['Air release vinyl'] = state.air ? 'Yes' : 'No';
+    props['Fitting']          = state.fit ? 'Request a fitting quote' : 'Supply only';
+    if (state.fit) props['Fitting postcode'] = state.postcode.trim().toUpperCase();
+    props['Unit price'] = fmt(q.each);
+    props['Price']      = fmt(q.total);
+    if (state.notes.trim()) props['Notes'] = state.notes.trim();
+    props['_editor']      = 'social-tag v3';
+    props['_designed_at'] = new Date().toISOString();
+    return props;
+  }
+
+  function addToCart() {
+    var R = rows();
+    if (!R.length) { showFlash('Still to do: tick at least one platform.', 'error'); return; }
+    var miss = R.filter(function (r) { return !handleOf(r.p.key); });
+    if (miss.length) {
+      var words = !state.same && miss.every(function (r) { return r.p.pre === ''; });
+      showFlash(words ? 'Still to do: type what goes next to ' + miss.map(function (r) { return r.p.name; }).join(' and ') + (miss.length > 1 ? ', or untick them.' : ', or untick it.') : 'Still to do: add your username.', 'error');
+      miss.forEach(function (r) { var row = $('[data-row="' + (state.same ? '__all' : r.p.key) + '"]'); if (row) row.classList.add('is-miss'); });
+      var first = $('.smt-name.is-miss input');
+      if (first) first.focus();
+      return;
+    }
+    if (state.fit && state.postcode.trim().length < 5) {
+      showFlash('Still to do: add the postcode for your fitting quote.', 'error');
+      $('#smt-postcode').focus();
+      return;
+    }
+    if (!fits(state.width)) { showFlash('Fix this first: that size won’t fit our cutter in one piece. Bring the width down a little.', 'error'); return; }
+
+    var q = priceNow(), props = orderProps(q);
+    if (q.variant === null) {
+      showFlash('That one needs pricing by hand. We’re taking you to the quote form.', 'success');
+      VEFiles.toQuote({ lines: ['Social media tag', 'Quantity: ' + q.qty].concat(VEFiles.lines(props)), files: [] });
+      return;
+    }
+
+    var btn = $('#smt-cart');
+    btn.classList.add('is-busy');
+    btn.disabled = true;
+    props._design = VEFiles.hold('social-tag', state, null, cartPic);
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ id: q.variant, quantity: q.qty, properties: props })
+    }).then(function (r) {
+      if (!r.ok) return r.json().catch(function () { return {}; }).then(function (e) {
+        throw new Error(e.description || 'Cart error');
+      });
+      return r.json();
+    }).then(function () {
+      VEFiles.added({ what: q.qty + (q.qty === 1 ? ' tag, ' : ' tags, ') + props['Width (cm)'] + ' × ' + props['Height (cm)'] + ' cm, ' + props['Price'], more: 'Add another tag', again: function () { $('#smt-names').scrollIntoView({ block: 'center' }); } });
+    }).catch(function (e) {
+      showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
+    }).then(function () {
+      btn.classList.remove('is-busy');
+      btn.disabled = false;
+    });
+  }
+
+  /* exposed for the design contact-sheet and for support debugging a customer's tag */
+  window.__SMT = {
+    buildTag: buildTag, colours: colours, STYLES: STYLES, PLATFORMS: PLATFORMS, WAYS: WAYS,
+    state: state, draw: draw, rows: rows, groups: groups, reflow: reflow, setWidth: setWidth,
+    priceNow: priceNow, rawTotal: rawTotal, tagSize: tagSize, maxWidth: maxWidth, orderProps: orderProps
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+{%- comment -%} Server-rendered copy, FAQ and schema for search engines {%- endcomment -%}
+{%- assign key = 'social-tag' -%}{%- include 've-seo-block' -%}

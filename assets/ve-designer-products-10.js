@@ -295,12 +295,12 @@
       max: 3000, gen: whGen,
       steps: [
         { t: 'chips', id: 'how', label: 'Locations', v: 'Aisles, bays and levels', opts: ['Aisles, bays and levels', LIST] },
-        { t: 'text', id: 'aisles', label: 'Aisles', v: 'A-D', max: 40, rule: 'ranges', when: whOn },
-        { t: 'text', id: 'bays', label: 'Bays', v: '01-12', max: 40, rule: 'ranges', when: whOn },
-        { t: 'text', id: 'levels', label: 'Levels', v: '1-4', max: 40, rule: 'ranges', when: whOn, help: 'Ranges like A-D or 01-12; commas for gaps (A-H, K).' },
+        { t: 'text', id: 'aisles', code: true, label: 'Aisles', v: 'A-D', max: 40, rule: 'ranges', when: whOn },
+        { t: 'text', id: 'bays', code: true, label: 'Bays', v: '01-12', max: 40, rule: 'ranges', when: whOn },
+        { t: 'text', id: 'levels', code: true, label: 'Levels', v: '1-4', max: 40, rule: 'ranges', when: whOn, help: 'Ranges like A-D or 01-12; commas for gaps (A-H, K).' },
         { t: 'chips', id: 'sep', label: 'Between the parts', v: '-', opts: ['-', '.', '/', 'No separator'], when: whOn },
-        { t: 'area', id: 'list', label: 'Your location codes', v: '', ph: 'A-01-1\nA-01-2\nB-14-3', when: function (s) { return s.how === LIST; }, help: 'One code per line, exactly as your stock system has them.' },
-        { t: 'info', html: function (s, api) { var E = whGen(s, api); return E.length ? '<b>' + E.length + ' labels</b>: ' + api.esc(E[0][0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1][0]) : '') + '.' : 'Nothing to make yet.'; } }
+        { t: 'area', id: 'list', code: true, label: 'Your location codes', v: '', ph: 'A-01-1\nA-01-2\nB-14-3', when: function (s) { return s.how === LIST; }, help: 'One code per line, exactly as your stock system has them.' },
+        { t: 'info', html: function (s, api) { var E = whGen(s, api); return E.length ? '<b>' + E.length + ' labels</b>: <span class="ved-code">' + api.esc(E[0][0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1][0]) : '') + '</span>.' : 'Nothing to make yet.'; } }
       ],
       check: function (s, api) {
         if (s.how !== LIST) return [];

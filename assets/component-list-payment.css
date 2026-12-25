@@ -1,0 +1,12 @@
+.list-payment {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -0.5rem;
+  padding: 0;
+}
+
+.list-payment__item {
+  align-items: center;
+  display: flex;
+  padding: 0.5rem;
+}

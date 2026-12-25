@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -175,7 +184,7 @@
         "hero_eyebrow": "SAFETY MARKING AND FROSTING FOR OFFICE GLASS",
         "hero_h1": "MARK THE GLASS. MAKE IT YOUR BRAND.",
         "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school. From £60 a door, fitted. No VAT to add.",
-        "hero_cta_label": "GET YOUR FREE GLASS MOCKUP",
+        "hero_cta_label": "Get your free glass mockup",
         "hero_secondary": "or call 07348 580359",
         "trust_1": "Fitted at the Approved Document K heights",
         "trust_2": "Frosted vinyl cut to your logo",
@@ -201,12 +210,12 @@
         "faq_h2": "FREQUENTLY ASKED",
         "form_h2": "GET YOUR FREE GLASS MOCKUP",
         "form_sub": "No cost, no obligation. Tell us roughly how many doors and screens you have, and we'll reply to arrange photos or a visit.",
-        "form_submit_label": "SEND ME MY MOCKUP",
+        "form_submit_label": "Send me my mockup",
         "form_subject": "Office glass — mockup request",
         "form_detail_label": "Company & postcode",
         "form_success": "Thanks. Your glass mockup request is in. We'll be in touch within 48 hours.",
         "tracking_page": "office-glass",
-        "hero_image": "shopify://shop_images/ve-tile-office-real.jpg",
+        "hero_image": "shopify://shop_images/ve-photo-office-glass.jpg",
         "hero_image_caption": "Example design"
       }
     }

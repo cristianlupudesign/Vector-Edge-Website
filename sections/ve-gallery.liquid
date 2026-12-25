@@ -1,0 +1,87 @@
+{%- comment -%} Vector Edge work gallery {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-g { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-g__grid { display:grid; gap:2.4rem var(--ve-gap); }
+  #shopify-section-{{ section.id }} .ve-g__grid { grid-template-columns:repeat({{ section.settings.columns }},minmax(0,1fr)); }
+  /* the caption goes under the photo, on the photo's own edge, never over the lettering we made */
+  .ve-g__cell { display:flex; flex-direction:column; }
+  .ve-g__cell img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--ve-fill); }
+  .ve-g__cap { display:block; padding:1rem 0 0; font-size:1.5rem; line-height:1.35; font-weight:600; }
+  .ve-g__ph { display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; border:1px solid var(--ve-line); color:var(--ve-muted); font-size:1.5rem; font-weight:600; text-align:center; padding:1rem; }
+  /* the first photo big (two by two, or right across) */
+  @media (min-width:750px){
+    .ve-g--feature .ve-g__cell:first-child { grid-column:span 2; grid-row:span 2; }
+    .ve-g--feature .ve-g__cell:first-child img { flex:1 1 auto; }
+    .ve-g--banner .ve-g__cell:first-child { grid-column:1 / -1; }
+    .ve-g--banner .ve-g__cell:first-child img { aspect-ratio:16/9; }
+  }
+  .ve-g__more { margin:2.4rem 0 0; font-size:1.7rem; }
+  .ve-g__more a { display:inline-block; padding:.8rem 0; color:inherit; font-weight:700; text-underline-offset:4px; }
+  /* a phone shows two across, and one across on the page that is there for the photos */
+  @media (max-width:749px){
+    #shopify-section-{{ section.id }} .ve-g__grid { grid-template-columns:{% if section.settings.title_h1 %}minmax(0,1fr){% else %}repeat(2,minmax(0,1fr)){% endif %}; gap:1.6rem var(--ve-gap); }
+    .ve-g__grid:not(.ve-g--grid) .ve-g__cell:first-child, .ve-g__grid:not(.ve-g--grid) .ve-g__cell:last-child:nth-child(even) { grid-column:1 / -1; }
+  }
+</style>
+<div class="ve-g color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-g__inner">
+    <div class="ve-g__head">
+      <span class="ve-g__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- if section.settings.title_h1 -%}<h1 class="ve-g__title">{{ section.settings.title }}</h1>{%- else -%}<h2 class="ve-g__title">{{ section.settings.title }}</h2>{%- endif -%}
+      {%- if section.settings.intro != blank -%}<p class="ve-g__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    <div class="ve-g__grid ve-g--{{ section.settings.layout | default: 'grid' }}">
+      {%- for block in section.blocks -%}
+      <div class="ve-g__cell" {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}
+          {%- liquid
+            assign g_alt = block.settings.image.alt | default: block.settings.caption | default: 'Vector Edge signwriting'
+            assign g_pos = 'object-position: ' | append: block.settings.image.presentation.focal_point | append: ';'
+            assign g_sizes = '(min-width: 990px) 360px, 50vw'
+            if section.settings.title_h1
+              assign g_sizes = '(min-width: 990px) 540px, (min-width: 750px) 50vw, 100vw'
+            endif
+            if forloop.first and section.settings.layout != blank and section.settings.layout != 'grid'
+              assign g_sizes = '(min-width: 1200px) 1100px, 100vw'
+              if section.settings.layout == 'feature'
+                assign g_sizes = '(min-width: 1200px) 730px, (min-width: 750px) 66vw, 100vw'
+              endif
+            endif
+          -%}
+          {{ block.settings.image | image_url: width: 1800 | image_tag: widths: '300, 450, 600, 800, 1100, 1500, 1800', sizes: g_sizes, loading: 'lazy', alt: g_alt, style: g_pos }}
+          {%- if block.settings.caption != blank -%}<span class="ve-g__cap">{{ block.settings.caption }}</span>{%- endif -%}
+        {%- elsif block.settings.image_url != blank -%}
+          <img src="{{ block.settings.image_url }}" alt="{{ block.settings.caption | default: 'Vector Edge signwriting' | escape }}" loading="lazy" width="1000" height="750">
+          {%- if block.settings.caption != blank -%}<span class="ve-g__cap">{{ block.settings.caption }}</span>{%- endif -%}
+        {%- else -%}
+          <div class="ve-g__ph">Add a job photo</div>
+        {%- endif -%}
+      </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}<p class="ve-g__more"><a href="{{ section.settings.link_url }}">{{ section.settings.link_label }}</a></p>{%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "VE Work gallery",
+  "tag": "section",
+  "class": "ve-section ve-section--gallery",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
+    { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Our work" },
+    { "type":"text","id":"title","label":"Title","default":"Recent jobs" },
+    { "type":"checkbox","id":"title_h1","label":"Main heading of the page (not on the home page)","default":false },
+    { "type":"textarea","id":"intro","label":"Intro","default":"A selection of vehicle and window signwriting fitted across West London." },
+    { "type":"range","id":"columns","label":"Columns","min":2,"max":4,"step":1,"default":3 },
+    { "type":"select","id":"layout","label":"Layout","default":"grid","options":[ {"value":"grid","label":"Even grid"}, {"value":"feature","label":"Large first photo"}, {"value":"banner","label":"First photo right across"} ] },
+    { "type":"text","id":"link_label","label":"Link under the photos (optional)" },
+    { "type":"url","id":"link_url","label":"Where that link goes" },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64 }
+  ],
+  "blocks": [ { "type":"photo","name":"Photo","settings":[ {"type":"image_picker","id":"image","label":"Image"}, {"type":"text","id":"image_url","label":"Image URL (fallback)"}, {"type":"text","id":"caption","label":"Caption"} ] } ],
+  "max_blocks": 12,
+  "presets": [ { "name":"VE Work gallery", "blocks": [ {"type":"photo"},{"type":"photo"},{"type":"photo"},{"type":"photo"},{"type":"photo"},{"type":"photo"} ] } ]
+}
+{% endschema %}

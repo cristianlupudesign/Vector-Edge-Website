@@ -1,0 +1,635 @@
+/* ============================================================
+   VECTOR EDGE: BRAND LAYER (code of record)
+   Loaded after base.css. It follows the "Vector Edge" design system:
+   the same names, sizes and colours. Change the look here, not per section.
+
+   COLOUR   ink #16233D · navy #21365C · navy-2 #2E4A7A · paper #F5F7FA
+            yellow #E8F338 · blue #2563EB. Every shade, line and shadow is
+            ink or paper mixed into the ground, so they all share one hue.
+            WhatsApp green only on WhatsApp buttons. Red and green only on
+            messages, and always with a word.
+   TYPE     Barlow Condensed for what shouts: h1 and h2 900 italic capitals,
+            everything below them 700 upright. Archivo Narrow for reading.
+            Under 16px nothing is thinner than 500. Codes get slashed zeros.
+   FRAME    One left edge on every page: a 20px gutter, then a container as
+            wide as Theme settings > Layout > Page width. Columns keep the
+            same 20px gap in every section, so they line up down the page.
+   FADES    Always eased: linear-gradient(to right, var(--ve-fade)).
+   SHAPE    Square, with one 16px cut in the top-right corner. Buttons,
+            badges and chips are the only pills.
+   MOTION   .2s on --ve-ease: buttons lift 1px, cards 3px. Off for people
+            who ask for less motion.
+   FOCUS    2px ring in the section's action colour, 3px away. Never remove it.
+   ============================================================ */
+
+:root {
+  --font-heading-family: 'Barlow Condensed', 'VE Display Fallback', 'Arial Narrow', sans-serif;
+  --font-heading-style: normal;
+  --font-heading-weight: 700;
+  --font-body-family: 'Archivo Narrow', 'VE Body Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body-style: normal;
+  --font-body-weight: 400;
+  --font-body-weight-bold: 700;
+  --ve-code-family: 'VE Zero', var(--font-body-family);
+
+  --ve-blue: #2563EB;
+  --ve-yellow: #E8F338;
+  --ve-ink: #16233D;
+  --ve-navy: #21365C;
+  --ve-navy-2: #2E4A7A;
+  --ve-paper: #F5F7FA;
+  --ve-whatsapp: #25D366;
+  --ve-whatsapp-ink: #06341E;
+
+  --ve-radius-card: 0;
+  --ve-radius-panel: 0;
+  --ve-radius-input: 0;
+  --ve-radius-pill: 999px;
+  --ve-cut: 16px;
+  --ve-cut-shape: polygon(0 0, calc(100% - var(--ve-cut)) 0, 100% var(--ve-cut), 100% 100%, 0 100%);
+
+  --ve-gutter: 2rem;       /* screen edge to content, on every page and every screen */
+  --ve-gap: 2rem;          /* between columns, in every section */
+  --ve-pad: 2.4rem;        /* card edge to its words */
+  --ve-scrim: rgba(22, 35, 61, .85);   /* the veil behind an open menu or a pop-up */
+  --ve-measure: 76rem;     /* section heads and page text */
+  --ve-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media screen and (max-width: 749px) {
+  :root { --ve-gap: 1.2rem; --ve-pad: 1.6rem; }
+}
+
+/* What changes with the section's colours. The five schemes are set in
+   Theme settings > Colours; these follow them, shadow colour included. */
+body,
+[class*='color-scheme-'] {
+  --ve-accent: rgb(var(--color-button));
+  --ve-on-accent: rgb(var(--color-button-text));
+  --ve-focus: rgb(var(--color-button));
+  --ve-muted: rgba(var(--color-foreground), .78);
+  --ve-line: rgba(var(--color-foreground), .16);
+  --ve-fill: rgba(var(--color-foreground), .04);
+  --ve-field-line: rgba(var(--color-foreground), .55);
+  --ve-shadow: rgba(var(--color-shadow), .5);
+  /* The section's ground fading out, eased at both ends. Use it as linear-gradient(to right, var(--ve-fade)):
+     a plain two-colour fade starts and stops with a visible edge. */
+  --ve-fade: rgba(var(--color-background), 1) 0%, rgba(var(--color-background), 0.987) 8.1%, rgba(var(--color-background), 0.951) 15.5%, rgba(var(--color-background), 0.896) 22.5%, rgba(var(--color-background), 0.825) 29%, rgba(var(--color-background), 0.741) 35.3%, rgba(var(--color-background), 0.648) 41.2%, rgba(var(--color-background), 0.55) 47.1%, rgba(var(--color-background), 0.45) 52.9%, rgba(var(--color-background), 0.352) 58.8%, rgba(var(--color-background), 0.259) 64.7%, rgba(var(--color-background), 0.175) 71%, rgba(var(--color-background), 0.104) 77.5%, rgba(var(--color-background), 0.049) 84.5%, rgba(var(--color-background), 0.013) 91.9%, rgba(var(--color-background), 0) 100%;
+  --ve-danger: #FF8A7A;
+  --ve-success: #5FD68F;
+}
+
+.color-scheme-3,
+.color-scheme-4 {
+  --ve-shadow: rgba(var(--color-shadow), .22);
+  --ve-danger: #B42318;
+  --ve-success: #0E7A3D;
+}
+
+/* Words at full strength; only secondary text is muted */
+body,
+[class*='color-scheme-'] { color: rgb(var(--color-foreground)); }
+
+/* Archivo Narrow is condensed: a touch larger and a hair of tracking,
+   so paragraphs read easily. Headings set their own size. */
+body {
+  font-size: 1.65rem;
+  letter-spacing: 0.01em;
+}
+
+@media screen and (min-width: 750px) {
+  body {
+    font-size: 1.75rem;
+  }
+}
+
+/* Headlines: the wordmark voice, black italic capitals */
+h1, .h0, .h1,
+h2, .h2,
+.banner__heading,
+.title--primary {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1, .h0, .h1, .banner__heading {
+  line-height: 1.02;
+}
+
+/* Everything below them is upright */
+h3, .h3, h4, .h4, h5, .h5, h6 {
+  font-weight: 700;
+  font-style: normal;
+}
+
+p, li, dd { text-wrap: pretty; }
+
+/* The highlighter: an italic phrase in a headline (use italics in the theme
+   editor) gets a yellow block. The words stay on the line; the yellow sticks
+   out on both sides of them, on every line the phrase runs over. */
+:is(h1, h2, h3, .h0, .h1, .h2, .banner__heading, .rich-text__heading, .title, .ve-hi):has(em) { word-spacing: .08em; }
+
+:is(h1, h2, h3, .h0, .h1, .h2, .banner__heading, .rich-text__heading, .title, .ve-hi) em {
+  font-style: inherit;
+  color: var(--ve-ink);
+  -webkit-text-fill-color: var(--ve-ink);
+  padding: 0 .15em 0 .1em;
+  margin: 0 -.15em 0 -.1em;
+  background: linear-gradient(var(--ve-yellow) 0 0) 0 79% / 100% 86% no-repeat;   /* solid: evenly above and below the capitals */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Yellow on yellow would not show: there the italics do the job alone */
+.color-scheme-4 :is(h1, h2, h3, .h0, .h1, .h2, .banner__heading, .rich-text__heading, .title, .ve-hi) em {
+  background: none;
+}
+
+/* Buttons: the words always stay on one line */
+.button,
+.button-label,
+.shopify-challenge__button {
+  font-family: var(--font-body-family);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--ve-shadow);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button:hover { transform: none; transition: none; }
+}
+
+@media screen and (max-width: 359px) {
+  .button { padding-left: 1.6rem; padding-right: 1.6rem; }
+}
+
+/* The order proof page: the proof app's two buttons in the shop's own style. Only how they look: when they show is up to the app */
+:where(#pf_action_buttons_row) { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+#pf_content_div .btn {
+  min-height: 4.8rem;
+  padding: .8rem 2.6rem;
+  border: 2px solid rgb(var(--color-button));
+  border-radius: var(--ve-radius-pill);
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font: 700 1.6rem/1.2 var(--font-body-family);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#pf_content_div .btn span { font: inherit; color: inherit; }
+#pf_content_div .pf-button-reject { border-color: currentColor; background: transparent; color: rgb(var(--color-secondary-button-text)); }
+
+/* Links: underline offset on hover, utilitarian */
+a:hover {
+  text-underline-offset: 3px;
+}
+
+/* Nav: a touch more weight for the trade feel */
+.header__menu-item {
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------
+   Codes: colour numbers, references, postcodes. A slashed zero, so
+   0 is never read as O. Neither brand font has one, so "VE Zero"
+   carries that single letter (assets/ve-zero-*.woff2).
+   ------------------------------------------------------------ */
+@font-face { font-family: 'VE Zero'; src: url('ve-zero-500.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; unicode-range: U+0030; }
+@font-face { font-family: 'VE Zero'; src: url('ve-zero-700.woff2') format('woff2'); font-weight: 600 900; font-style: normal; font-display: swap; unicode-range: U+0030; }
+
+.ve-code, code, kbd, samp {
+  font-family: var(--ve-code-family);
+  font-size: 1em;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ------------------------------------------------------------
+   Quote marks hang outside the text, so the words line up
+   ------------------------------------------------------------ */
+.ve-quote, .rte blockquote { hanging-punctuation: first; }
+@supports not (hanging-punctuation: first) {
+  .ve-quote { text-indent: -.36em; }
+}
+
+/* ------------------------------------------------------------
+   Messages: the word says what it is, the colour only helps
+   ------------------------------------------------------------ */
+.ve-msg { display: flex; gap: .8rem; margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
+.ve-msg--bad { color: var(--ve-danger); }
+.ve-msg--ok { color: var(--ve-success); }
+
+/* Native form controls on dark sections: tell the browser the
+   control is dark so dropdown popups render readable (Windows
+   Chrome otherwise paints light text on a white popup). */
+:is(.color-scheme-1, .color-scheme-2, .color-scheme-5) select,
+:is(.color-scheme-1, .color-scheme-2, .color-scheme-5) input,
+:is(.color-scheme-1, .color-scheme-2, .color-scheme-5) textarea {
+  color-scheme: dark;
+}
+
+:is(.color-scheme-1, .color-scheme-2, .color-scheme-5) select option {
+  background-color: var(--ve-navy);
+  color: var(--ve-paper);
+}
+
+/* ============================================================
+   THE SECTION FRAME
+   One container, one head, one card for every ve- section. If you
+   build a new section, use these names or add yours to the lists.
+   ============================================================ */
+
+:is(.ve-hero, .ve-stk, .ve-g, .ve-est, .ve-steps, .ve-svc, .ve-cov, .ve-faq, .ve-cta, .ve-trust, .ve-st, .ve-rv, .ve-ti, .ve-cat, .ve-q, .ve-c, .ve-vt, .ve-area, .ve-sa, .ve-frame) {
+  padding-left: var(--ve-gutter);
+  padding-right: var(--ve-gutter);
+}
+
+:is(.ve-hero__inner, .ve-stk__inner, .ve-g__inner, .ve-est__inner, .ve-steps__inner, .ve-svc__inner, .ve-cov__inner, .ve-faq__inner, .ve-cta__inner, .ve-trust__grid, .ve-st__inner, .ve-rv__inner, .ve-ti__inner, .ve-cat__inner, .ve-q__inner, .ve-c__inner, .ve-vt__inner, .ve-area__w, .ve-sa__w, .ve-frame__inner) {
+  width: 100%;
+  max-width: var(--page-width, 160rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:is(.ve-svc__head, .ve-g__head, .ve-rv__head, .ve-ti__head, .ve-q__head, .ve-c__head, .ve-faq__head) {
+  max-width: var(--ve-measure);
+  margin-bottom: 3.2rem;
+}
+
+:is(.ve-stk__eyebrow, .ve-g__eyebrow, .ve-svc__eyebrow, .ve-cov__eyebrow, .ve-faq__eyebrow, .ve-rv__eyebrow, .ve-ti__eyebrow, .ve-q__eyebrow, .ve-c__eyebrow, .ve-vt__eyebrow, .ve-eyebrow) {
+  display: block;
+  margin: 0 0 1rem;
+  font: 700 1.3rem/1.4 var(--font-heading-family);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ve-accent);
+}
+
+:is(.ve-stk__title, .ve-g__title, .ve-est__title, .ve-steps__title, .ve-svc__title, .ve-cov__title, .ve-faq__title, .ve-rv__title, .ve-ti__title, .ve-vt__title, .ve-headline) {
+  margin: 0 0 1rem;
+  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+:is(.ve-q__title, .ve-c__title, .ve-cta__title, .ve-headline--page) {
+  margin: 0 0 1.4rem;
+  font-size: clamp(3rem, 5vw, 5.2rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+}
+
+:is(.ve-stk__intro, .ve-g__intro, .ve-est__intro, .ve-svc__intro, .ve-faq__intro, .ve-ti__intro, .ve-q__intro, .ve-c__intro, .ve-intro) {
+  max-width: var(--ve-measure);
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.6;
+  color: var(--ve-muted);
+}
+
+/* Cards: square, one cut corner, a hairline, and a 3px lift */
+:is(.ve-svc-card, .ve-stk-card, .ve-ti__card, .ve-rv__card, .ve-step, .ve-g__cell, .ve-cat__card, .ve-c__map, .ve-cov__panel, .ve-q__aside, .ve-personaliser) {
+  border-radius: var(--ve-radius-card);
+}
+
+:is(.ve-svc-card, .ve-stk-card, .ve-g__cell, .ve-cat__card, .ve-dt) { overflow: hidden; }
+
+/* The cut: feature cards only, not where a badge or an accent border would be clipped */
+:is(.ve-svc-card, .ve-stk-card, .ve-dt, .ve-rv__card, .ve-step, .ve-q__aside, .ve-personaliser, .card--card, .ve-cut) {
+  clip-path: var(--ve-cut-shape);
+}
+
+:is(.ve-svc-card, .ve-stk-card, .ve-dt) {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ve-line);
+  background: var(--ve-fill);
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  transition: border-color .2s var(--ve-ease), transform .2s var(--ve-ease);
+}
+:is(.ve-svc-card, .ve-stk-card, .ve-dt):hover { border-color: var(--ve-accent); transform: translateY(-3px); }
+:is(.ve-svc-card, .ve-stk-card, .ve-dt) img { transition: transform .4s var(--ve-ease); }
+:is(.ve-svc-card, .ve-stk-card, .ve-dt):hover img { transform: scale(1.04); }
+/* a cut card would clip a ring drawn around it, so there the ring sits inside */
+:is(.ve-svc-card, .ve-stk-card, .ve-cat__card, .ve-dt):focus-visible { outline-offset: -5px; }
+
+:is(.ve-svc-card__body, .ve-stk-card__body) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--ve-pad);
+}
+
+:is(.ve-svc-card__title, .ve-stk-card__title, .ve-dt__name, .ve-step__t, .ve-ti__name, .ve-vt-card__title, .ve-title) {
+  margin: 0;
+  font: 700 2.1rem/1.15 var(--font-heading-family);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+:is(.ve-svc-card__text, .ve-stk-card__text, .ve-dt__text, .ve-step__x, .ve-ti__desc, .ve-text) {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ve-muted);
+}
+
+:is(.ve-svc-card__link, .ve-stk-card__link, .ve-dt__go, .ve-link) {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ve-accent);
+}
+.ve-go { white-space: nowrap; }
+@media (max-width: 359px) {
+  :is(.ve-svc-card__link, .ve-stk-card__link, .ve-dt__go, .ve-link) { font-size: 1.35rem; }
+  .ve-go { display: none; }
+}
+
+/* Numbered steps */
+.ve-step { padding: var(--ve-pad); border-top: 3px solid var(--ve-accent); background: var(--ve-fill); }
+.ve-step__n { font: 700 4.4rem/1 var(--font-heading-family); color: var(--ve-accent); }
+.ve-step__t { margin: 1rem 0 .8rem; }
+
+/* Questions that open: <details class="ve-fold"><summary>…</summary><div class="ve-fold__a">…</div></details> */
+.ve-fold { border-bottom: 1px solid var(--ve-line); }
+.ve-fold > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.9rem 0;
+  list-style: none;
+  cursor: pointer;
+  font: 700 1.9rem/1.3 var(--font-heading-family);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.ve-fold > summary::-webkit-details-marker { display: none; }
+.ve-fold > summary > :is(h2, h3) { margin: 0; font: inherit; letter-spacing: inherit; }
+.ve-fold > summary::after {
+  content: '';
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  background: linear-gradient(var(--ve-accent) 0 0) center / 100% 3px no-repeat, linear-gradient(var(--ve-accent) 0 0) center / 3px 100% no-repeat;
+  transition: background-size .25s var(--ve-ease);
+}
+.ve-fold[open] > summary::after { background-size: 100% 3px, 3px 0; }
+.ve-fold > div { max-width: 80ch; padding: 0 0 2rem; font-size: 1.6rem; line-height: 1.6; color: var(--ve-muted); }
+.ve-fold > div > * { margin: 0 0 1rem; }
+.ve-fold > div > :last-child { margin-bottom: 0; }
+.ve-fold > div a:not(.button) { color: rgb(var(--color-foreground)); text-underline-offset: .3rem; }
+@media (prefers-reduced-motion: reduce) { .ve-fold > summary::after { transition: none; } }
+
+/* A plain list of rows: words left, price right */
+.ve-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ve-line); }
+.ve-rows > * { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--ve-line); font-size: 1.7rem; line-height: 1.4; }
+.ve-rows b { flex: none; font-weight: 700; text-align: right; white-space: nowrap; }
+@media (max-width: 374px) { .ve-rows b { flex: 0 1 auto; white-space: normal; } }
+
+/* small print under a section */
+:is(.ve-stk__note, .ve-est__foot, .ve-ti__foot, .ve-note) {
+  max-width: var(--ve-measure);
+  margin: 2.4rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ve-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ve-svc-card, .ve-stk-card, .ve-dt), :is(.ve-svc-card, .ve-stk-card, .ve-dt):hover, :is(.ve-svc-card, .ve-stk-card, .ve-dt) img, :is(.ve-svc-card, .ve-stk-card, .ve-dt):hover img { transform: none; transition: none; }
+}
+
+/* ============================================================
+   FORMS: one label, one field, one hint
+   Put class="ve-form" on the element around the fields.
+   ============================================================ */
+.ve-form label:not(.ve-check),
+.ve-label {
+  display: block;
+  margin: 0 0 .7rem;
+  font: 700 1.45rem/1.3 var(--font-body-family);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.ve-form :is(input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'], [type='color'], [type='file']), select, textarea),
+.ve-field {
+  width: 100%;
+  min-height: 4.8rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--ve-field-line);
+  border-radius: 0;
+  background-color: var(--ve-fill);
+  color: rgb(var(--color-foreground));
+  font: 400 1.6rem/1.5 var(--font-body-family);
+  letter-spacing: 0;
+}
+.ve-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 4rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 2rem) 52%, calc(100% - 1.4rem) 52%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.ve-form textarea { min-height: 13rem; resize: vertical; }
+.ve-form :is(input, select, textarea)::placeholder { color: var(--ve-muted); opacity: 1; }
+.ve-form :is(input:not([type='checkbox'], [type='radio']), select, textarea):hover { border-color: rgb(var(--color-foreground)); }
+.ve-form :is(input:not([type='checkbox'], [type='radio']), select, textarea):focus-visible { outline: .2rem solid var(--ve-focus); outline-offset: 0; box-shadow: none; border-color: var(--ve-focus); }
+
+/* The file picker: a dashed box with a pill button, the same box as the designers' upload */
+.ve-form input[type='file'] {
+  width: 100%;
+  padding: 1.2rem;
+  border: 2px dashed var(--ve-field-line);
+  background: var(--ve-fill);
+  color: var(--ve-muted);
+  font: 500 1.5rem/1.5 var(--font-body-family);
+  cursor: pointer;
+}
+.ve-form input[type='file']:hover { border-color: rgb(var(--color-foreground)); }
+.ve-form input[type='file']:focus-visible { outline: .2rem solid var(--ve-focus); outline-offset: .3rem; }
+.ve-form input[type='file']::file-selector-button {
+  min-height: 4rem;
+  margin-right: 1.2rem;
+  padding: .6rem 1.8rem;
+  border: 1px solid currentColor;
+  border-radius: var(--ve-radius-pill);
+  background: none;
+  color: rgb(var(--color-foreground));
+  font: 700 1.5rem/1.2 var(--font-body-family);
+  cursor: pointer;
+}
+
+/* A tick box and its words: <label class="ve-check"><input type="checkbox"><span>…</span></label> */
+.ve-check { display: flex; align-items: center; gap: 1.2rem; min-height: 4.8rem; font: 500 1.6rem/1.4 var(--font-body-family); cursor: pointer; }
+.ve-check input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  border: 2px solid var(--ve-field-line);
+  background: var(--ve-fill);
+  cursor: pointer;
+}
+.ve-check input[type='checkbox']::before { content: ''; width: 1.2rem; height: 1.2rem; background: var(--ve-on-accent); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); transform: scale(0); }
+.ve-check input[type='checkbox']:checked { border-color: var(--ve-accent); background: var(--ve-accent); }
+.ve-check input[type='checkbox']:checked::before { transform: none; }
+.ve-check input[type='checkbox']:focus-visible { outline: .2rem solid var(--ve-focus); outline-offset: .3rem; }
+@media (forced-colors: active) { .ve-check input[type='checkbox'] { -webkit-appearance: auto; appearance: auto; } }
+
+.ve-hint { margin: .6rem 0 0; font-size: 1.5rem; font-weight: 500; line-height: 1.5; color: var(--ve-muted); }
+
+/* The WhatsApp button: the only green on the page */
+:is(.ve-c__wa, .ve-q__wa, .ve-wa) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  min-height: 4.8rem;
+  padding: 1rem 2.4rem;
+  border-radius: var(--ve-radius-pill);
+  background: var(--ve-whatsapp);
+  color: var(--ve-whatsapp-ink);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease);
+}
+:is(.ve-c__wa, .ve-q__wa, .ve-wa):hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--ve-shadow); }
+:is(.ve-c__wa, .ve-q__wa, .ve-wa) svg { width: 2rem; height: 2rem; flex: none; }
+@media (prefers-reduced-motion: reduce) { :is(.ve-c__wa, .ve-q__wa, .ve-wa), :is(.ve-c__wa, .ve-q__wa, .ve-wa):hover { transform: none; transition: none; } }
+
+/* Chips and badges: pills, like Dawn's sale badges */
+.ve-ti__badge,
+.ve-cov__codes span {
+  border-radius: var(--ve-radius-pill);
+}
+
+/* One-off buttons match the pill buttons everywhere else */
+
+/* ------------------------------------------------------------
+   Long header dropdowns. Design Online carries 24 designers, which
+   as one column runs off the bottom of the screen and cannot scroll.
+   Any dropdown with 10+ items flows into three columns instead.
+   ------------------------------------------------------------ */
+.header__submenu.list-menu--disclosure:has(> li:nth-child(10)) {
+  column-count: 3;
+  column-gap: 0;
+  width: 66rem;
+  max-width: 92vw;
+}
+.header__submenu.list-menu--disclosure:has(> li:nth-child(10)) > li {
+  break-inside: avoid;
+}
+
+/* Long text: small headings stand upright, like the card titles */
+.rte :is(h3, h4, h5, h6) { margin: 2.8rem 0 .6rem; font: 700 2rem/1.25 var(--font-heading-family); letter-spacing: 0; text-transform: uppercase; }
+.rte :is(h3, h4, h5, h6) + :is(p, ul, ol) { margin-top: .6rem; }
+
+/* A box written in admin with centred text starts on the same edge as the rest */
+.ve-pagecopy [style*="text-align:center" i], .ve-pagecopy [style*="text-align: center" i] { text-align: left !important; }
+
+/* ------------------------------------------------------------
+   Page text written in admin carries inline colours from older
+   palettes (charcoal, old lime, dark blue on navy). Map them to
+   the brand so borders and figures are readable on navy.
+   ------------------------------------------------------------ */
+.ve-pagecopy [style*="1px solid #0E1738" i],
+.ve-pagecopy [style*="1px solid #2b2b2e" i],
+.ve-pagecopy [style*="1px solid #3a3a3e" i] { border-color: rgba(245, 247, 250, .28) !important; }
+.ve-pagecopy [style*="2px solid #e3fc02" i] { border-color: var(--ve-yellow) !important; }
+.ve-pagecopy [style*="background:#1f1f21" i],
+.ve-pagecopy [style*="background:#2b2b2e" i],
+.ve-pagecopy [style*="background:#0A0F1F" i] { background: var(--ve-navy) !important; }
+.ve-pagecopy [style*="background:#e3fc02" i] { background: var(--ve-yellow) !important; }
+.ve-pagecopy [style*="color:#1f1f21" i]:not([style*="background:#1f1f21" i]) { color: var(--ve-ink) !important; }
+.ve-pagecopy [style*="color:#1553E6" i],
+.ve-pagecopy [style*=";color:#e3fc02" i],
+.ve-pagecopy [style^="color:#e3fc02" i] { color: var(--ve-yellow) !important; }
+.ve-pagecopy [style*="color:#ccc" i],
+.ve-pagecopy [style*="color:#bbb" i] { color: rgba(245, 247, 250, .85) !important; }
+.ve-pagecopy a[style*="display:inline-block"][style*="background"] { border-radius: var(--ve-radius-pill); }
+.ve-pagecopy [style*="background:#E8F338" i] :is(h2, h3) { color: inherit; }   /* a heading in a yellow box: dark, like the text beside it */
+.rte [style*="background:#E8F338" i] :is(h2, h3), .rte [style*="background:#e3fc02" i] :is(h2, h3) { color: var(--ve-ink); }
+.ve-pagecopy a[style*="display:block"] { transition: border-color 150ms ease; }
+.ve-pagecopy a[style*="display:block"]:hover { border-color: var(--ve-yellow) !important; }
+
+/* ------------------------------------------------------------
+   Product cards: one picture shape, equal heights
+   ------------------------------------------------------------ */
+.product-card-wrapper .card,
+.product-card-wrapper .card__inner { --ratio-percent: 80% !important; }
+.grid__item > product-component,
+.grid__item product-component { display: block; height: 100%; }
+/* the same card as the designers' tiles: hairline, light fill, upright capitals, price in the accent colour */
+.product-card-wrapper .card--card,
+.article-card-wrapper .card--card { border: 1px solid var(--ve-line); background: var(--ve-fill); transition: border-color .2s var(--ve-ease), transform .2s var(--ve-ease); }
+.product-card-wrapper:hover .card--card,
+.article-card-wrapper:hover .card--card { border-color: var(--ve-accent); transform: translateY(-3px); }
+.product-card-wrapper .card__heading,
+.article-card-wrapper .card__heading { font: 700 1.9rem/1.2 var(--font-heading-family); letter-spacing: 0; text-transform: uppercase; }
+.product-card-wrapper .card__heading a { text-decoration: none; }
+.card__information { padding: 1.2rem 1.4rem; }
+@media (prefers-reduced-motion: reduce) { :is(.product-card-wrapper, .article-card-wrapper) .card--card, :is(.product-card-wrapper, .article-card-wrapper):hover .card--card { transform: none; transition: none; } }
+@media screen and (max-width: 749px) {
+  .product-card-wrapper .card__heading { font-size: 1.7rem; }
+  .product-card-wrapper .card__information { padding: .6rem .4rem .8rem; }
+}
+
+/* ------------------------------------------------------------
+   Footer: one link style in every column
+   ------------------------------------------------------------ */
+.footer-block__heading { font-size: 2rem; font-weight: 700; font-style: normal; letter-spacing: 0; line-height: 1.2; }
+.copyright__content { font-size: 1.4rem; font-weight: 500; letter-spacing: 0; }
+.footer-block__details-content .list-menu__item--link,
+.footer-block__details-content.rte a,
+.footer-block__details-content a {
+  font-size: 1.6rem;
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+}
+.footer-block__details-content a:hover { text-decoration: underline; text-underline-offset: .3rem; color: rgb(var(--color-foreground)); }
+.footer-block__details-content.rte { font-size: 1.6rem; line-height: 1.9; }
+.footer-block__details-content > li:not(:last-child) { margin-right: 0; }
+.footer-block__details-content .list-menu__item--link { padding: 0; }
+@media screen and (max-width: 749px) {
+  /* every list of links has the same rows, tall enough for a thumb */
+  .footer-block__details-content > li { margin: 0; }
+  .footer-block__details-content .list-menu__item--link,
+  .footer-block__details-content.rte p:has(> a:first-child + br) { min-height: 0; padding: 0; font-size: 1.6rem; line-height: 4rem; }
+}
+
+@media screen and (min-width: 750px) {
+  .footer-block ul.footer-block__details-content,
+  .footer-block ul.footer-block__details-content .list-menu__item--link { font-size: 1.6rem; padding: 0; line-height: 1.9; }
+}

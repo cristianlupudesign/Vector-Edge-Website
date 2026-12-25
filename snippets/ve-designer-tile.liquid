@@ -371,10 +371,12 @@
       {%- unless svc -%}
         <img class="ve-dt__img" src="{% if photo != blank %}{{ photo }}{% else %}{{ 've-hub-' | append: img | append: '.jpg' | asset_url }}{% endif %}" alt="" width="580" height="435"{% unless eager %} loading="lazy"{% endunless %}>
       {%- endunless -%}
-      <span class="ve-dt__name">{{ t }}</span>
-      {%- if p != blank -%}<span class="ve-dt__price">{{ p }}</span>{%- endif -%}
-      <span class="ve-dt__text">{{ s }}</span>
-      <span class="ve-dt__go" aria-hidden="true">{{ cta }} &rarr;</span>
+      <span class="ve-dt__body">
+        <span class="ve-dt__name">{{ t }}</span>
+        {%- if p != blank %} <span class="ve-dt__price">{{ p }}</span>{%- endif %}
+        <span class="ve-dt__text">{{ s }}</span>
+        <span class="ve-dt__go" aria-hidden="true">{{ cta }}<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span>
+      </span>
     </a>
   {%- endif -%}
 {%- endif -%}

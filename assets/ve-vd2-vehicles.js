@@ -124,7 +124,7 @@
   V.VD2_VEHICLES = [
     { k: 'small-van', side: 'van-s', n: 'Small van', d: 'Caddy, Berlingo, Citan', price: 169, views: ['426556226'] },
     { k: 'medium-van', side: 'van-m', n: 'Medium van', d: 'Transit Custom, Vito', price: 189, views: ['427511376', '427511367'] },
-    { k: 'medium-panel', side: 'van-p', n: 'Medium van without side windows', d: 'Transit Custom, Vito', price: 189, views: ['medium-panel-side', 'medium-panel-front'] },
+    { k: 'medium-panel', side: 'van-p', n: 'Medium van without side windows', card: ['Medium panel van', 'No side windows'], d: 'Transit Custom, Vito', price: 189, views: ['medium-panel-side', 'medium-panel-front'] },
     { k: 'large-van', side: 'van-l', n: 'Large van', d: 'Sprinter, Transit, Ducato', price: 219, views: ['427084105', '427084098'] },
     { k: 'pickup', side: 'pickup', n: 'Pickup', d: 'Ranger, Hilux, L200', price: 189, views: ['pickup'] },
     { k: 'car', side: 'estate', n: 'Car / estate', d: 'Golf, Octavia, Astra', price: 169, views: ['estate'] },

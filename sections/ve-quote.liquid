@@ -1,0 +1,251 @@
+{%- comment -%} Vector Edge — Get a Quote. The "What do you need?" select reveals service-specific follow-up fields so quotes arrive with the details already in. Hidden groups are disabled so they never submit. {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-q { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-q__grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
+  .ve-q__form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem var(--ve-gap); }
+  .ve-q__form [hidden], .ve-q .is-off { display:none !important; }
+  .ve-q__full { grid-column:1 / -1; }
+  .ve-q__form > .button { grid-column:1 / -1; justify-self:start; margin:0; }
+  .ve-q :is(form,input,select,textarea) { scroll-margin:14rem 0 9rem; }
+  .ve-q__prog { margin:0 0 1.6rem; font-size:1.7rem; font-weight:700; }
+  /* what the customer picked on the page before: the yellow sticks out, the words stay on the edge */
+  .ve-q__picked { margin:0; padding:1.2rem 0; background:var(--ve-yellow); box-shadow:1.2rem 0 0 var(--ve-yellow), -1.2rem 0 0 var(--ve-yellow); color:var(--ve-ink); font-size:1.7rem; font-weight:700; }
+  .ve-q__picked button { min-height:4.4rem; padding:0 .8rem; background:none; border:0; color:inherit; font:700 1.5rem var(--font-body-family); text-decoration:underline; text-underline-offset:.3rem; cursor:pointer; --ve-focus:var(--ve-ink); }
+  .ve-q__chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ve-gap); }
+  .ve-q__chips button { min-height:8.4rem; padding:1.4rem 1.6rem; text-align:left; border:1px solid var(--ve-field-line); background:var(--ve-fill); color:rgb(var(--color-foreground)); font:700 1.8rem/1.25 var(--font-body-family); cursor:pointer; }
+  .ve-q__chips button:hover { border-color:var(--ve-accent); }
+  .ve-q__chips button[aria-pressed="true"] { background:var(--ve-accent); border-color:var(--ve-accent); color:var(--ve-on-accent); }
+  /* the extra questions stand on the same two columns as the rest of the form */
+  .ve-q__svc { grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem var(--ve-gap); }
+  .ve-q__svc-title { grid-column:1 / -1; font:700 2rem/1.2 var(--font-heading-family); text-transform:uppercase; }
+  .ve-q__send { display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem 2rem; font-size:1.6rem; }
+  .ve-q__send span { flex:1 1 30rem; }
+  .ve-q__nav { display:flex; gap:2rem; align-items:center; }
+  .ve-q__nav .button { margin:0; min-width:16rem; }
+  .ve-q__back { min-height:4.8rem; padding:0; background:none; border:0; color:rgb(var(--color-foreground)); font:700 1.6rem var(--font-body-family); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  .ve-q__alt { margin:0; font-size:1.6rem; }
+  .ve-q__alt a { color:inherit; font-weight:700; }
+  .ve-q__success { margin:0 0 2rem; padding:1.6rem; border:2px solid var(--ve-success); background:var(--ve-fill); font-size:1.6rem; font-weight:500; line-height:1.5; }
+  .ve-q__success--bad { border-color:var(--ve-danger); }
+  .ve-q__aside { padding:var(--ve-pad); }
+  .ve-q__aside h2 { margin:0 0 1.2rem; font:700 2.1rem/1.2 var(--font-heading-family); letter-spacing:0; }
+  .ve-q__aside .ve-q__wa { margin:.8rem 0 2.8rem; }
+  .ve-q__contact a { display:flex; align-items:center; gap:.9rem; min-height:4.4rem; color:rgb(var(--color-foreground)); font-size:1.7rem; font-weight:700; text-decoration:none; }
+  .ve-q__contact a:hover { text-decoration:underline; text-underline-offset:.3rem; }
+  .ve-q__contact svg { width:2rem; height:2rem; color:var(--ve-accent); flex:none; }
+  .ve-q__zones { width:100%; border-collapse:collapse; font-size:1.55rem; font-weight:500; line-height:1.4; }
+  .ve-q__zones td { padding:.9rem 0; border-bottom:1px solid var(--ve-line); }
+  .ve-q__zones td:first-child { padding-right:1.4rem; }
+  .ve-q__zones td:last-child { text-align:right; font-weight:700; color:var(--ve-accent); white-space:nowrap; }
+  @media (max-width:989px){ .ve-q__grid { grid-template-columns:minmax(0,1fr); gap:3.2rem; } }
+  @media (max-width:749px){
+    .ve-q__form, .ve-q__svc { grid-template-columns:minmax(0,1fr); }
+    .ve-q__chips { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ve-q__chips button { min-height:7.2rem; padding:1.2rem; font-size:1.65rem; }
+    .ve-q__chips .is-long { grid-column:1 / -1; }
+    .ve-q__nav .button { flex:1; }
+  }
+  @media (max-width: 340px) {
+    .ve-q__chips { gap:.8rem; }
+    .ve-q__chips button { padding:1.2rem .9rem; font-size:1.6rem; }
+  }
+</style>
+<div class="ve-q ve-form color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-q__inner">
+    <div class="ve-q__head">
+      <span class="ve-q__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h1 class="ve-q__title">{{ section.settings.title }}</h1>
+      <p class="ve-q__intro">{{ section.settings.intro }}</p>
+    </div>
+    <div class="ve-q__grid">
+      <div>
+        {%- if section.settings.show_form -%}
+        {%- form 'contact', id: 've-quote-form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="ve-q__success" data-posted role="status"><strong>Thanks, your request is in.</strong> Your free mockup and price will be with you within 48 hours. A photo of the van, window or glass helps us get the mockup right first time, so WhatsApp one to {{ section.settings.phone_display }} if you can.</div>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="ve-q__success ve-q__success--bad" data-errors role="alert">Sorry, that did not send. Check your email address is right, then press Send again. Or call {{ section.settings.phone_display }}.</div>
+          {%- endif -%}
+          <p class="ve-q__prog" data-prog tabindex="-1" hidden></p>
+          <div class="ve-q__form">
+            <input type="hidden" name="contact[Price picked]" value="" data-pick-in disabled>
+            <p class="ve-q__picked ve-q__full" data-pick hidden></p>
+            <div class="ve-q__full ve-q__chips" data-step="1" data-chips hidden role="group" aria-label="What is it for?"></div>
+            <div class="ve-q__full" data-step="1" data-select><label for="q-service">What is it for?</label>
+              <select id="q-service" name="contact[Service]" required>
+                <option value="" disabled selected>Choose one</option>
+                <option>Van or vehicle</option><option>Shop window</option><option>Office glass</option><option>Signs</option><option>Stickers &amp; labels</option><option>Workwear</option><option value="Fleet numbers &amp; safety markings">Fleet &amp; safety markings</option><option>QR / NFC tags</option><option>Something else</option>
+              </select>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="Van or vehicle" hidden>
+              <div class="ve-q__svc-title">A few details about the vehicle</div>
+              <div><label for="q-v-make">Make &amp; model</label><input type="text" id="q-v-make" name="contact[Vehicle]" placeholder="e.g. Ford Transit Custom 2022"></div>
+              <div><label for="q-v-colour">Vehicle colour</label><input type="text" id="q-v-colour" name="contact[Vehicle colour]" placeholder="e.g. white"></div>
+              <div><label for="q-v-scope">What do you want on it?</label><select id="q-v-scope" name="contact[Signwriting scope]"><option>Name &amp; phone number</option><option>Name, phone &amp; services</option><option>Logo + full layout</option><option>Not sure — advise me</option></select></div>
+              <div><label for="q-v-state">Vehicle right now</label><select id="q-v-state" name="contact[Vehicle state]"><option>Plain — never signwritten</option><option>Has old signwriting to remove</option><option>Partly done — adding to it</option></select></div>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="Shop window" hidden>
+              <div class="ve-q__svc-title">A few details about the shop</div>
+              <div><label for="q-w-shop">Shop name</label><input type="text" id="q-w-shop" name="contact[Shop name]" placeholder="e.g. The Corner Café"></div>
+              <div><label for="q-w-size">Window size (roughly)</label><input type="text" id="q-w-size" name="contact[Window size]" placeholder="e.g. 3 m wide × 2 m tall"></div>
+              <div class="ve-q__full"><label for="q-w-finish">What do you want?</label><select id="q-w-finish" name="contact[Window job]"><option>Window lettering (name, services, phone)</option><option>Opening hours on the door</option><option>Printed promotion or seasonal display</option><option>One-way vision</option><option>Remove old vinyl</option><option>Not sure — advise me</option></select></div>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="Office glass" hidden>
+              <div class="ve-q__svc-title">A few details about the glass</div>
+              <div><label for="q-o-count">How many glass doors or screens?</label><input type="text" id="q-o-count" name="contact[Glass doors / screens]" placeholder="e.g. 4 doors, 2 screens"></div>
+              <div><label for="q-o-where">Type of building</label><select id="q-o-where" name="contact[Building]"><option>Office</option><option>Clinic or salon</option><option>School or nursery</option><option>Gym or studio</option><option>Shop or showroom</option><option>Other</option></select></div>
+              <div class="ve-q__full"><label for="q-o-need">What do you need?</label><select id="q-o-need" name="contact[Glass job]"><option>Safety bands (Approved Document K heights)</option><option>Branded frost band with our logo</option><option>Privacy frosting for rooms</option><option>Reception logo on glass</option><option>A mix — advise me</option></select></div>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="Workwear" hidden>
+              <div class="ve-q__svc-title">A few details about the workwear</div>
+              <div><label for="q-k-items">What and how many?</label><input type="text" id="q-k-items" name="contact[Garments]" placeholder="e.g. 5 hoodies + 10 tees"></div>
+              <div><label for="q-k-print">Decoration</label><select id="q-k-print" name="contact[Decoration]"><option>Print — front only</option><option>Print — front + back</option><option>Not sure — advise me</option></select></div>
+              <div class="ve-q__full"><label for="q-k-sizes">Sizes</label><select id="q-k-sizes" name="contact[Sizes]"><option>I know the size breakdown</option><option>Not yet — help me sort it</option></select></div>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="Signs" hidden>
+              <div class="ve-q__svc-title">A few details about the sign</div>
+              <div><label for="q-s-type">Sign type</label><select id="q-s-type" name="contact[Sign type]"><option>Shop / business sign</option><option>Building number or name</option><option>A-board / pavement sign</option><option>Site boards</option><option>Wall lettering or logo</option><option>Indoor sign or display</option><option>Something else</option></select></div>
+              <div><label for="q-s-size">Approx size</label><input type="text" id="q-s-size" name="contact[Sign size]" placeholder="e.g. 600 × 400 mm"></div>
+              <div class="ve-q__full"><label for="q-s-out">Indoors or out?</label><select id="q-s-out" name="contact[Sign location]"><option>Outdoor</option><option>Indoor</option><option>Both / mixed</option></select></div>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="Fleet numbers &amp; safety markings" hidden>
+              <div class="ve-q__svc-title">A few details about the fleet</div>
+              <div><label for="q-f-count">How many vehicles?</label><input type="text" id="q-f-count" name="contact[Fleet size]" placeholder="e.g. 6"></div>
+              <div><label for="q-f-need">What do you need?</label><select id="q-f-need" name="contact[Fleet needs]"><option>Fleet numbers</option><option>Chapter 8 chevrons</option><option>Cab height notices</option><option>Full fleet signwriting</option><option>Mix — advise me</option></select></div>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="Stickers &amp; labels" hidden>
+              <div class="ve-q__svc-title">A few details about the stickers</div>
+              <div><label for="q-t-qty">Quantity</label><input type="text" id="q-t-qty" name="contact[Sticker quantity]" placeholder="e.g. 100"></div>
+              <div><label for="q-t-size">Size &amp; shape</label><input type="text" id="q-t-size" name="contact[Sticker size]" placeholder="e.g. 75 mm circle"></div>
+              <div class="ve-q__full"><label for="q-t-use">Where will they live?</label><select id="q-t-use" name="contact[Sticker use]"><option>Outdoors / on tools</option><option>Packaging</option><option>Indoors</option><option>Mixed</option></select></div>
+              <p class="ve-q__full ve-q__alt">Quicker online: <a href="/pages/design-online">design them yourself</a> and see the price before you pay.</p>
+            </div>
+
+            <div class="ve-q__svc" data-step="2" data-svc="QR / NFC tags" hidden>
+              <div class="ve-q__svc-title">A few details about the tags</div>
+              <div><label for="q-q-link">Where should they link?</label><input type="text" id="q-q-link" name="contact[Tag destination]" placeholder="e.g. your Google reviews link"></div>
+              <div><label for="q-q-qty">How many?</label><input type="text" id="q-q-qty" name="contact[Tag quantity]" placeholder="e.g. 10"></div>
+              <div class="ve-q__full"><label for="q-q-form">Format</label><select id="q-q-form" name="contact[Tag format]"><option>Stickers</option><option>Review plates</option><option>Keyrings</option><option>Not sure</option></select></div>
+            </div>
+
+            <div class="ve-q__full" data-step="2"><p class="ve-q__success" id="q-brief" hidden>We have your design: it is in the box below. Add anything else, then press Next.</p><label for="q-body">Anything else we should know?</label><textarea id="q-body" name="contact[body]" placeholder="Wording, colours, deadline, anything unusual…"></textarea></div>
+            <div class="ve-q__full" data-step="2"><label for="q-logo">Logo / artwork link (optional)</label><input type="text" inputmode="url" id="q-logo" name="contact[Artwork link]" placeholder="e.g. yourbusiness.co.uk or a Dropbox link" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+            <div data-step="3"><label for="q-name">Name</label><input type="text" id="q-name" name="contact[name]" autocomplete="name" required></div>
+            <div data-step="3"><label for="q-phone">Mobile</label><input type="tel" id="q-phone" name="contact[phone]" autocomplete="tel"></div>
+            <div data-step="3"><label for="q-email">Email, for your mockup</label><input type="email" id="q-email" name="contact[email]" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Check the ending, for example .co.uk or .com" required></div>
+            <div data-step="3"><label for="q-postcode">Postcode</label><input type="text" id="q-postcode" name="contact[Postcode]" autocomplete="postal-code" placeholder="e.g. HA4"></div>
+            {%- comment -%} Marketing attribution (2026-11-05): which channel brought this enquiry. {%- endcomment -%}
+            <div class="ve-q__full" data-step="3"><label for="q-heard">How did you hear about us? (optional)</label><select id="q-heard" name="contact[Heard about us]"><option value="">Choose one</option><option>Google search</option><option>Google Maps</option><option>Instagram</option><option>Facebook</option><option>Saw one of your vans</option><option>Recommended by someone</option><option>eBay</option><option>ChatGPT or another AI</option><option>Other</option></select></div>
+            <input type="hidden" id="q-came-from" name="contact[Came from]" value="">
+            {%- comment -%} Shopify's contact form cannot carry an attachment, and most people have the
+              logo in their phone rather than as a link — so send them straight to WhatsApp instead. {%- endcomment -%}
+            {%- if section.settings.phone_e164 != blank -%}
+              <div class="ve-q__full ve-q__send" data-step="2">
+                <span>Got your logo or a photo of the van, window or glass on your phone? Send it straight over.</span>
+                <a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ 'Hi Vector Edge, here is my logo and a photo for my free mockup.' | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} Send it on WhatsApp</a>
+              </div>
+            {%- endif -%}
+            <p class="ve-q__success ve-q__full" data-step="3" data-slow role="alert" hidden>This is taking longer than it should. Your answers are safe. Press Send again, call {{ section.settings.phone_display }}, or use the WhatsApp link below.</p>
+            <button type="submit" class="button button--primary" data-step="3">{{ section.settings.button_label }}</button>
+            <div class="ve-q__nav ve-q__full" data-nav hidden><button type="button" class="ve-q__back" data-back>Back</button><button type="button" class="button button--primary" data-next>Next</button></div>
+            <p class="ve-q__full ve-q__alt" data-step="3" data-wa-alt hidden>Rather message? <a href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener" data-wa-send>Send these details on WhatsApp</a></p>
+          </div>
+        {%- endform -%}
+        <script>
+          /* a designer sent the customer here: their design and file links fill the message box (ve-order-files.js) */
+          (function(){
+            var form = document.getElementById('ve-quote-form'), body = document.getElementById('q-body'), brief = '';
+            if (!form || !body) return;
+            try { brief = sessionStorage.getItem('ve-design-brief') || ''; } catch (e) {}
+            if (brief && !body.value) { body.value = brief; body.style.minHeight = '240px'; document.getElementById('q-brief').hidden = false; document.getElementById('q-service').add(new Option('The design I just made', 'Online design', true, true), 1);
+              try {
+                var f = JSON.parse(sessionStorage.getItem('ve-design-brief-fields') || '{}'), pic = sessionStorage.getItem('ve-design-brief-pic'), im;
+                Object.keys(f).forEach(function (id) { var e = document.getElementById(id); if (e && !e.value && f[id]) e.value = f[id]; });
+                if (/^data:image\/(png|jpeg);/.test(pic || '')) { im = new Image(); im.src = pic; im.alt = 'Your design'; im.style.cssText = 'display:block;width:100%;max-width:420px;margin:12px 0 0;background:#9FB0C8'; document.getElementById('q-brief').appendChild(im); }
+              } catch (e) {}
+            }
+          })();
+          (function(){
+            /* records the link's utm tags (or the referring site) in a hidden field, kept for the visit */
+            var out = document.getElementById('q-came-from'); if (!out) return;
+            var p = new URLSearchParams(location.search), bits = [];
+            ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if (p.get(k)) bits.push(k.slice(4) + '=' + p.get(k).slice(0, 60)); });
+            var v = bits.join(' / ');
+            if (!v && document.referrer && document.referrer.indexOf(location.hostname) < 0) { try { v = 'ref=' + new URL(document.referrer).hostname; } catch (e) {} }
+            try { if (v) sessionStorage.setItem('ve-came-from', v); else v = sessionStorage.getItem('ve-came-from') || ''; } catch (e) {}
+            out.value = v || 'direct';
+          })();
+          (function(){
+            var root = document.getElementById('shopify-section-{{ section.id }}');
+            if (!root) return;
+            var sel = root.querySelector('#q-service');
+            var groups = root.querySelectorAll('.ve-q__svc');
+            if (!sel || !groups.length) return;
+            function upd(){
+              groups.forEach(function(g){
+                var tmp = document.createElement('div');
+                tmp.innerHTML = g.getAttribute('data-svc');
+                var on = tmp.textContent === sel.value;
+                g.hidden = !on;
+                g.querySelectorAll('input, select, textarea').forEach(function(el){ el.disabled = !on; });
+              });
+            }
+            sel.addEventListener('change', upd);
+            /* SVCMAP: links can open the form on a service, e.g. /pages/get-a-quote?service=office */
+            try { var SVCMAP = { van: "Van or vehicle", vehicle: "Van or vehicle", shop: "Shop window", window: "Shop window", office: "Office glass", glass: "Office glass", signs: "Signs", stickers: "Stickers & labels", workwear: "Workwear", fleet: "Fleet numbers & safety markings", tags: "QR / NFC tags" }; var want = SVCMAP[(new URLSearchParams(location.search).get("service") || "").toLowerCase()]; if (want) sel.value = want; } catch (e) {}
+            upd();
+          })();
+        </script>
+        <p class="ve-hint" style="margin-top:1.6rem">Got your logo or photos as files? Email them to {{ section.settings.email }} and we&rsquo;ll match them to your request.</p>
+        {%- endif -%}
+      </div>
+      <aside class="ve-q__aside color-scheme-2">
+        <h2>Talk to us</h2>
+        <div class="ve-q__contact">
+          {%- if section.settings.phone_display != blank -%}<a href="tel:{{ section.settings.phone_e164 }}">{% render 've-icon-phone' %}{{ section.settings.phone_display }}</a>{%- endif -%}
+          <a href="mailto:{{ section.settings.email }}">{% render 've-icon-mail' %}{{ section.settings.email }}</a>
+        </div>
+        {%- if section.settings.phone_e164 != blank -%}<a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ section.settings.wa_text | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
+        <h2>We fit at your van, shop or office — travel</h2>
+        <table class="ve-q__zones">
+          <tr><td>HA1 to HA6, UB8 to UB10, WD3</td><td>Free</td></tr>
+          <tr><td>Up to an hour away (Watford, Slough, Heathrow)</td><td>£25 or less</td></tr>
+          <tr><td>Up to 90 minutes away (Reading, Luton, Guildford)</td><td>£50</td></tr>
+          <tr><td>Further afield</td><td>Just ask</td></tr>
+        </table>
+        <p class="ve-hint" style="margin-top:1.4rem">West London based, UK-wide on request. Supply-only items ship nationwide.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+<script src="{{ 've-quote-steps.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "VE Quote form",
+  "tag": "section",
+  "class": "ve-section ve-section--quote",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
+    { "type":"checkbox","id":"show_form","label":"Show form","default":true },
+    { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Free · No obligation" },
+    { "type":"text","id":"title","label":"Title","default":"Get a free mockup & price" },
+    { "type":"textarea","id":"intro","label":"Intro","default":"Tell us what you need and we will send you a free mockup and a fixed price within 48 hours. No call centres — you deal straight with the fitter." },
+    { "type":"text","id":"button_label","label":"Submit label","default":"Send my request" },
+    { "type":"text","id":"phone_display","label":"Phone (display)","info":"Leave blank to hide" },
+    { "type":"text","id":"phone_e164","label":"Phone / WhatsApp number (international, e.g. +447123456789)","info":"Enables call + WhatsApp buttons" },
+    { "type":"text","id":"email","label":"Email","default":"support@vectoredge.co.uk" },
+    { "type":"text","id":"wa_text","label":"WhatsApp prefilled message","default":"Hi Vector Edge, I would like a quote for" },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":80 }
+  ],
+  "presets": [ { "name":"VE Quote form" } ]
+}
+{% endschema %}

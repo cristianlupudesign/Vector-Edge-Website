@@ -1,0 +1,60 @@
+{%- comment -%} Vector Edge contact {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-c { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  /* the words stand on the first of the page's three columns, the map on the other two */
+  .ve-c__grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:var(--ve-gap); align-items:start; }
+  .ve-c__row { display:flex; align-items:center; gap:1rem; min-height:4.8rem; font-size:1.7rem; }
+  .ve-c__row svg { width:2.2rem; height:2.2rem; color:var(--ve-accent); flex:none; }
+  .ve-c__row a { color:rgb(var(--color-foreground)); text-decoration:none; font-weight:700; }
+  .ve-c__row a:hover { text-decoration:underline; text-underline-offset:.3rem; }
+  .ve-c__wa { margin:1rem 0 2rem; }
+  .ve-c__map { display:block; width:100%; aspect-ratio:16/9; border:1px solid var(--ve-line); }
+  .ve-c__areas { margin:1rem 0 0; font-size:1.6rem; line-height:1.6; }
+  @media (max-width:989px){ .ve-c__grid { grid-template-columns:minmax(0,1fr); gap:2.8rem; } .ve-c__map { aspect-ratio:4/3; } }
+</style>
+<div class="ve-c color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-c__inner">
+    <div class="ve-c__head">
+      <span class="ve-c__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h1 class="ve-c__title">{{ section.settings.title }}</h1>
+      <p class="ve-c__intro">{{ section.settings.intro }}</p>
+    </div>
+    <div class="ve-c__grid">
+      <div>
+        {%- if section.settings.phone_display != blank -%}<div class="ve-c__row">{% render 've-icon-phone' %}<a href="tel:{{ section.settings.phone_e164 }}">{{ section.settings.phone_display }}</a></div>{%- endif -%}
+        <div class="ve-c__row">{% render 've-icon-mail' %}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></div>
+        <div class="ve-c__row">{% render 've-icon-pin' %}<span>{{ section.settings.location }}</span></div>
+        {%- if section.settings.instagram != blank -%}<div class="ve-c__row">{% render 've-icon-ig' %}<a href="https://instagram.com/{{ section.settings.instagram | remove: '@' }}" target="_blank" rel="noopener">{{ section.settings.instagram }}</a></div>{%- endif -%}
+        {%- if section.settings.phone_e164 != blank -%}<a class="ve-c__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ 'Hi Vector Edge, I would like a free mockup and price for' | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
+        <p class="ve-c__areas"><strong>Service area:</strong> {{ section.settings.areas }}</p>
+        <p class="ve-c__areas"><strong>Response:</strong> Free mockup and price within 48 hours.</p>
+      </div>
+      <div>
+        <iframe class="ve-c__map" src="{{ section.settings.map_src }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Service area map"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "VE Contact",
+  "tag": "section",
+  "class": "ve-section ve-section--contact",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
+    { "type":"text","id":"eyebrow","label":"Eyebrow","default":"Get in touch" },
+    { "type":"text","id":"title","label":"Title","default":"Contact Vector Edge" },
+    { "type":"textarea","id":"intro","label":"Intro","default":"Mobile vinyl signwriting based in Ruislip, covering West London and the surrounding areas. Call, WhatsApp or email and we will get straight back to you." },
+    { "type":"text","id":"phone_display","label":"Phone (display)" },
+    { "type":"text","id":"phone_e164","label":"Phone / WhatsApp (international e.g. +447…)" },
+    { "type":"text","id":"email","label":"Email","default":"support@vectoredge.co.uk" },
+    { "type":"text","id":"location","label":"Location","default":"Ruislip, West London, HA4" },
+    { "type":"text","id":"instagram","label":"Instagram handle","default":"@vectoredge.co.uk" },
+    { "type":"textarea","id":"areas","label":"Areas","default":"Ruislip, Uxbridge, Hillingdon, Harrow, Ealing, Wembley, Watford, Slough, Heathrow and across West London. UK-wide on request." },
+    { "type":"text","id":"map_src","label":"Map embed URL","default":"https://www.google.com/maps?q=Ruislip,+London&output=embed" },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":80 }
+  ],
+  "presets": [ { "name":"VE Contact" } ]
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+<style>
+  .ve-404 { padding-top:4.8rem; padding-bottom:4.8rem; }
+  .ve-404__code { margin:0 0 .4rem; font-size:2.1rem; font-weight:700; line-height:1.2; color:var(--ve-accent); }
+  .ve-404__search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; max-width:52rem; }
+  .ve-404__links { display:flex; flex-wrap:wrap; gap:.8rem 2.4rem; margin:2rem 0 0; font-weight:500; }
+</style>
+
+{%- comment -%} One left edge for the words, the search box and the designers under them {%- endcomment -%}
+<div class="template-404 page-width ve-404">
+  <p class="ve-404__code ve-code">{{ 'templates.404.subtext' | t }}</p>
+  <h1 class="ve-headline--page">{{ 'templates.404.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="ve-form ve-404__search">
+    <input type="search" name="q" aria-label="Search the shop" placeholder="What are you looking for?">
+    <button type="submit" class="button">Search</button>
+  </form>
+  <p class="ve-404__links"><a href="/pages/get-a-quote" class="link underlined-link">Get a free mockup and price</a><a href="{{ routes.all_products_collection_url }}" class="link underlined-link">All products</a></p>
+</div>
+{{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
+<div class="page-width" style="padding-bottom:6.4rem">
+  <div class="ve-dts__head"><h2 class="ve-headline">Design it online</h2></div>
+  <ul class="ve-dts ve-dts--3" role="list">
+    {%- assign keys = 'id-labels,window-posters,window-lettering,cut-vinyl,canvas,hard-hat-stickers' | split: ',' -%}
+    {%- for k in keys -%}<li>{%- render 've-designer-tile', key: k -%}</li>{%- endfor -%}
+  </ul>
+</div>

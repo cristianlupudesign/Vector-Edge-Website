@@ -1,207 +1,117 @@
 /* ============================================================
-   VAN DESIGNER v2 (page.van-designer.liquid) — on top of ve-4x4.css (.v4d tokens, cards, stage).
-   Element rows with on/off switches, design cards with live thumbnails, fitting and buy box.
-   px sizes: the theme sets html to 10px.
+   VECTOR EDGE: THE VAN DESIGNER (templates/page.van-designer.liquid)
+   Only what is its own: the van picture, pictures on trades and
+   designs, the tick list, sizes of trailers and box vans, the
+   postcode, and a pay bar with two ways on.
+   Steps, choices, fields, messages and buttons look as in every
+   other designer: ve-editor-brand.css (loaded after this file).
+   What it shares with the 4x4 designer: ve-4x4.css.
+   1rem = 10px.
    ============================================================ */
-.vd2 .v4-grid { grid-template-columns: 420px minmax(0, 1fr); }
-.vd2 .v4-card { font: inherit; width: 100%; }
-.vd2 .v4-note a, .vd2 .vd2-fitresult a { color: var(--v4-accent); }
 
-/* designs: live thumbnails of the customer's own content on the chosen vehicle */
-.vd2 .vd2-designs { max-height: 640px; }
-.vd2 .vd2-dcard { padding: 8px 8px 11px; }
-.vd2 .vd2-dcard canvas { display: block; width: 100%; height: auto; aspect-ratio: 260 / 128; background: #F3F4F6; margin-bottom: 8px; }
-
-/* element rows */
-.vd2 .vd2-elements { display: grid; gap: 8px; }
-.vd2 .vd2-el { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; border: 1px solid var(--v4-line); background: var(--v4-field); padding: 10px 12px; transition: opacity .15s; }
-.vd2 .vd2-el.off .vd2-eb { opacity: .45; }
-.vd2 .vd2-en { display: block; font: 600 12px/1.3 var(--v4-body); text-transform: uppercase; letter-spacing: .05em; color: var(--v4-muted); margin: 2px 0 6px; }
-.vd2 .vd2-eb input[type=text], .vd2 .vd2-eb select { padding: 9px 10px; font-size: 15px; }
-.vd2 .vd2-eb select { margin-top: 8px; }
-.vd2 .vd2-eb textarea { width: 100%; resize: vertical; border: 1px solid var(--v4-line); background: var(--v4-field); color: var(--v4-ink); font: 400 15px/1.4 var(--v4-body); padding: 9px 10px; outline: none; }
-.vd2 .vd2-eb textarea:focus { border-color: var(--v4-accent); }
-.vd2 .vd2-hint { display: block; font-size: 12px; color: var(--v4-muted); margin-top: 5px; }
-.vd2 .vd2-dropped { font-size: 13px; color: var(--v4-accent); margin: 8px 2px 0; }
-.vd2 .vd2-tg { position: relative; display: block; width: 44px; height: 26px; margin: 2px 0 0; cursor: pointer; }
-.vd2 .vd2-tg input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.vd2 .vd2-tg span { position: absolute; inset: 0; border-radius: 999px; background: rgba(245, 247, 250, .18); transition: background .15s; pointer-events: none; }
-.vd2 .vd2-tg span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #F5F7FA; transition: transform .15s; }
-.vd2 .vd2-tg input:checked + span { background: var(--v4-accent); }
-.vd2 .vd2-tg input:checked + span::after { transform: translateX(18px); background: var(--v4-on-accent); }
-.vd2 .vd2-tg input:focus-visible + span { outline: 2px solid var(--v4-accent); outline-offset: 2px; }
-.vd2 .vd2-at { display: flex; align-items: stretch; }
-.vd2 .vd2-at span { display: flex; align-items: center; padding: 0 9px; border: 1px solid var(--v4-line); border-right: 0; color: var(--v4-muted); }
-.vd2 .vd2-plats { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-.vd2 .vd2-plat { border: 1px solid var(--v4-line); background: none; color: var(--v4-muted); font: 600 12px var(--v4-body); padding: 6px 10px; border-radius: 999px; cursor: pointer; }
-.vd2 .vd2-plat.on { background: var(--v4-accent); border-color: var(--v4-accent); color: var(--v4-on-accent); }
-.vd2 .vd2-logo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.vd2 .vd2-up { display: inline-block; position: relative; overflow: hidden; margin: 0; background: var(--v4-accent); color: var(--v4-on-accent); font: 700 12px var(--v4-body); text-transform: uppercase; letter-spacing: .05em; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
-.vd2 .vd2-up input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.vd2 .vd2-ln { font-size: 12px; color: var(--v4-muted); overflow-wrap: anywhere; }
-.vd2 .vd2-x, .vd2 .vd2-link { background: none; border: 0; padding: 0; color: var(--v4-accent); font-size: 12px; text-decoration: underline; cursor: pointer; }
-.vd2 .vd2-link { margin: -4px 0 6px; }
-
-/* fitting */
-.vd2 .vd2-fitmode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.vd2 .vd2-fitopt { text-align: left; border: 1px solid var(--v4-line); background: var(--v4-field); color: var(--v4-ink); padding: 11px 12px; cursor: pointer; font: inherit; }
-.vd2 .vd2-fitopt .t { display: block; font: 700 13px var(--v4-display); text-transform: uppercase; }
-.vd2 .vd2-fitopt .s { display: block; font-size: 11px; color: var(--v4-muted); margin-top: 2px; }
-.vd2 .vd2-fitopt.on { border-color: var(--v4-accent); box-shadow: inset 0 0 0 1px var(--v4-accent); }
-.vd2 .vd2-pcrow { display: flex; gap: 8px; }
-.vd2 .vd2-pcrow button { flex: 0 0 auto; background: var(--v4-accent); color: var(--v4-on-accent); border: 0; font: 700 13px var(--v4-body); padding: 0 18px; cursor: pointer; }
-.vd2 .vd2-fitresult { font-size: 13px; color: var(--v4-muted); margin: 8px 0 0; }
-.vd2 .vd2-fitresult.ok { color: #9BE58B; }
-.vd2 .vd2-fitresult.err, .vd2 .vd2-fitresult.warn { color: #FFB27A; }
-
-/* price + buy */
-.vd2 .vd2-buy { margin-top: 12px; }
-.vd2 .vd2-price { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--v4-line); padding-top: 12px; }
-.vd2 .vd2-price .t { font: 700 14px var(--v4-display); text-transform: uppercase; letter-spacing: .05em; color: var(--v4-muted); }
-.vd2 .vd2-price .p { font: italic 900 34px var(--v4-display); color: var(--v4-accent); }
-.vd2 a.v4-cta { text-decoration: none; }
-.vd2-loading .v4-stage::after { opacity: 1; }
+/* ---------- the picture ----------
+   The empty space above the vehicle (and below it, on a computer) is trimmed: every view stays clear of the edge */
+.vd2 .v4-stage { aspect-ratio: 1500 / 915; overflow: hidden; }
+.vd2 #vd2-canvas { object-fit: cover; object-position: bottom; cursor: zoom-in; transition: transform .2s var(--ve-ease); }
+.vd2.vd2-close #vd2-canvas { transform: scale(2.6); cursor: zoom-out; }
+.vd2.vd2-loading .v4-stage::after { opacity: 1; }
+.vd2 .vd2-tip { position: absolute; left: 1rem; top: 1rem; z-index: 3; margin: 0; padding: .5rem 1rem; background: var(--ve-ink); color: var(--ve-paper); font: 500 1.4rem/1.3 var(--font-body-family); pointer-events: none; }
+.vd2.vd2-several #vd2-tip { top: 4.6rem; }
+@media (min-width: 1024px) {
+  .vd2 .v4-stage { aspect-ratio: 1500 / 830; }
+  .vd2 #vd2-canvas { object-position: center; }
+  /* the menu slides back in when you scroll up: the van moves down instead of under it */
+  body:has(.shopify-section-header-sticky:not(.shopify-section-header-hidden)) .vd2 .ved-stagewrap { top: calc(var(--header-height, 8.2rem) + 1.6rem); }
+}
+@media (max-width: 1023px) {
+  .vd2.vd2-several #vd2-tip { display: none; }   /* one label is enough on a small picture */
+  .vd2.vd2-sized .vd2-times { max-width: 11.2rem; }   /* and it stays off a tall body */
+}
+@media (max-width: 600px) { .vd2.vd2-sized #vd2-tip { display: none; } }   /* it would cover the logo */
 /* until the first van is drawn */
 .vd2-wait .v4-stage::after { display: none; }
-.vd2-wait .v4-stage::before { content: 'Getting the van ready…'; position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font-size: 17px; color: #16233D; }
+.vd2-wait .v4-stage::before { content: "Getting the van ready…"; position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font: 500 1.7rem/1.4 var(--font-body-family); color: var(--ve-ink); }
 .vd2-wait .vd2-tip { visibility: hidden; }
-.vd2-wait .v4-views { min-height: 33px; }   /* room for the Side and Front tabs, so the name box doesn't move when they come */
-@media (pointer: coarse) { .vd2-wait .v4-views { min-height: 44px; } }
+.vd2-wait .v4-views { min-height: 3.7rem; }   /* room for the Side and Front tabs, so the steps don't move when they come */
 
-@media (max-width: 1023px) {
-  .vd2 .v4-grid { grid-template-columns: 1fr; }
-  .vd2 .v4-side { position: static; order: -1; }
-  .vd2 .vd2-designs { max-height: none; grid-template-columns: repeat(2, 1fr); }
-  /* price and the add button stay reachable on phones */
-  .vd2 .vd2-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; padding: 10px 16px 12px; background: var(--v4-bg); border-top: 1px solid var(--v4-line); display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; }
-  .vd2 .vd2-buy .vd2-price { border: 0; padding: 0; display: block; }
-  .vd2 .vd2-buy .vd2-price .p { font-size: 26px; display: block; }
-  .vd2 .vd2-buy .v4-cta { margin: 0; padding: 12px 16px; }
-  .vd2 .vd2-buy #vd2-save { display: none; }
-  .vd2 .vd2-buy .v4-msg { grid-column: 1 / -1; margin: 0; min-height: 0; }
-  .vd2 .v4-wrap { padding-bottom: 120px; }
-}
+/* ---------- start: the name, then a trade ---------- */
+.vd2-under { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.6rem; }
+.vd2-topen { width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.vd2-tgo { text-decoration: underline; text-underline-offset: .3rem; }
+.vd2-topen:hover .vd2-tgo { color: rgb(var(--color-foreground)); }
+.vd2 .vd2-trades:not(.open) .vd2-tiles { display: none; }
+.vd2-tiles { display: grid; grid-template-columns: repeat(var(--c, auto-fit), minmax(var(--least, 9.6rem), 1fr)); gap: 1rem; }
+.vd2-tiles[data-c] { --least: 0; }
+.vd2-tile { display: grid; align-content: start; min-width: 0; margin: 0; padding: 0; border: 1px solid var(--ve-field-line); background: var(--ve-fill); color: rgb(var(--color-foreground)); font: 600 1.5rem/1.2 var(--font-body-family); letter-spacing: 0; text-align: center; cursor: pointer; transition: border-color .2s var(--ve-ease); }
+.vd2-tile:hover { border-color: rgb(var(--color-foreground)); }
+.vd2-tile .p { display: block; aspect-ratio: 2; background: #EAEEF4 no-repeat 0 0 / 800% 100%; }
+.vd2-tile .n { display: block; padding: .9rem .3rem; white-space: nowrap; }
+.vd2-tile[aria-pressed="true"] { border-color: var(--ve-accent); box-shadow: inset 0 0 0 1px var(--ve-accent); }
 
-/* start here: the first thing to do is type your own name, right next to the van */
-.vd2 .vd2-start { margin: 0 0 26px; }
-.vd2 .vd2-start label { display: block; margin: 0 0 8px; font: 600 16px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #E8F338; }
-.v4d.vd2:not(.v4d--sa) .vd2-start input { width: 100%; min-height: 52px; padding: 10px 14px; border: 2px solid #E8F338; background: #16233D; color: #F5F7FA; font: 600 18px/1.2 var(--v4-body); }
-.vd2 .vd2-under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; margin: 6px 0 0; font-size: 14px; color: var(--v4-muted); }
-.vd2 .vd2-under .vd2-link { margin: 0; min-height: 44px; font: inherit; color: #E8F338; }
-/* the empty space above the vehicle (and below it, on a computer) is trimmed: every view stays clear of the edge */
-.v4d.vd2 .v4-stage { aspect-ratio: 1500 / 915; }
-.vd2 #vd2-canvas { object-fit: cover; object-position: bottom; }
-@media (min-width: 1024px) { .v4d.vd2 .v4-stage { aspect-ratio: 1500 / 830; } .vd2 #vd2-canvas { object-position: center; } }
-/* tap the picture to look closer */
-.vd2 .v4-stage { overflow: hidden; }
-.vd2 .vd2-tip { position: absolute; left: 8px; top: 8px; z-index: 3; margin: 0; padding: 4px 10px; border-radius: 999px; background: rgba(22, 35, 61, .82); color: #F5F7FA; font: 600 13px/1.3 var(--v4-body); pointer-events: none; }
-@media (min-width: 1024px) { body:has(.shopify-section-header-sticky:not(.shopify-section-header-hidden)) .v4d.vd2 .v4-side { top: 98px; } }   /* the menu slides back in when you scroll up: the van moves down instead of under it */
-.vd2 .vd2-weak { margin: 6px 0 0; font-size: 14px; color: #FFB27A; }
-.vd2 #vd2-logo-note { margin: 8px 0 0; font-size: 14px; color: #F5F7FA; }
-.vd2 #vd2-canvas { cursor: zoom-in; transition: transform .15s; }
-.vd2.vd2-close #vd2-canvas { transform: scale(2.6); cursor: zoom-out; }
-/* one row, always in view: price, buy, ask */
-.v4d.vd2:not(.v4d--sa) .vd2-buy { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 4px 12px; }
-.v4d.vd2:not(.v4d--sa) .vd2-buy:has(#vd2-add:not(.ghost)) { grid-template-columns: auto minmax(0, 1fr) auto; }
-.vd2 .vd2-buy .vd2-price { display: block; border: 0; padding: 0; }
-.vd2 .vd2-buy .vd2-price span { display: block; }
-.v4d.vd2:not(.v4d--sa) .vd2-buy .v4-cta { width: auto; margin: 0; white-space: nowrap; }
-.v4d.vd2:not(.v4d--sa) .vd2-buy #vd2-save { display: none; }
-.vd2 .vd2-buy .v4-msg { grid-column: 1 / -1; margin: 0; min-height: 0; }
-@media (min-width: 1024px) {
-  .v4d.vd2:not(.v4d--sa) .vd2-buy { position: sticky; bottom: 0; z-index: 4; padding: 12px 0; }
-}
-@media (min-width: 1024px) and (max-height: 820px) {
-  .v4d.vd2:not(.v4d--sa) .v4-eyebrow, .v4d.vd2:not(.v4d--sa) .v4-grid::before { display: none; }
-  .vd2 .v4-wrap { padding-top: 0; }
-  .vd2 .v4-back { float: right; }
-  .vd2 .v4-intro { margin: 10px 0 0; }
-}
-@media (max-width: 1023px) {
-  /* the van and the name box fit on the first screen: no second logo, no ticker */
-  .v4d.vd2:not(.v4d--sa) .v4-eyebrow, .v4d.vd2:not(.v4d--sa) .v4-grid::before, .v4d.vd2:not(.v4d--sa) .v4-ind { display: none; }
-  .vd2 .v4-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-top: 0; }
-  .vd2 .v4-back { order: 1; }
-  .vd2 .v4-intro { order: 2; width: 100%; margin: 6px 0; }
-  .vd2 .v4-grid { order: 3; width: 100%; }
-  /* the side / front buttons sit on the foot of the picture, so the held part stays small */
-  .v4d.vd2:not(.v4d--sa) .v4-side { padding: 8px 0; gap: 0; }
-  .v4d.vd2:not(.v4d--sa) .v4-views { position: relative; z-index: 2; margin: -52px 8px 8px; }
-  .v4d.vd2:not(.v4d--sa) .v4-vw:not(.on) { background: #16233D; }
-  .v4d.vd2:not(.v4d--sa) .vd2-buy { gap: 4px 8px; }
-  .v4d.vd2:not(.v4d--sa) .vd2-buy .v4-cta { padding: 10px 14px; font-size: 16px; }
-  .vd2 .vd2-price .t { font-size: 12px; letter-spacing: .08em; }
-  /* the 29 designs: two rows that slide sideways instead of 14 rows down the page */
-  .vd2 .vd2-designs { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 64%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 8px; }
-  .vd2 .vd2-dcard { scroll-snap-align: start; }
-}
-@media (max-width: 374px) { .v4d.vd2:not(.v4d--sa) .vd2-buy .v4-cta { white-space: normal; font-size: 15px; padding: 6px 10px; } }
-
-/* instead of the designer, when the browser can't draw the van */
-.vd2 .vd2-nopic { max-width: 640px; margin: 20px 0 40px; padding: 26px 24px 24px; background: #21365C; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
-.vd2 .vd2-nopic h2 { margin: 0 0 10px; font: italic 900 28px/1 var(--v4-display); color: #E8F338; }
-.vd2 .vd2-nopic p { margin: 0 0 14px; font-size: 17px; line-height: 1.5; color: #F5F7FA; }
-.vd2 .vd2-nopic p:last-child { margin: 14px 0 0; }
-.vd2 .vd2-nopic p a { color: #E8F338; }
-.v4d.vd2:not(.v4d--sa) .vd2-nopic .v4-cta { width: auto; max-width: 340px; margin: 0; }
-
-/* start from your trade: eight small vans, folded to one line once one is picked */
-.vd2 .vd2-trades { margin: -12px 0 26px; }
-.vd2 .vd2-topen { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; text-align: left; font: 600 16px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F5F7FA; }
-.vd2 .vd2-tgo { font: 500 14px/1.2 var(--v4-body); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; color: #E8F338; }
-.vd2 .vd2-tline { margin: 0; font-size: 14px; line-height: 1.45; color: var(--v4-muted); }
-.vd2 .vd2-tline:empty, .vd2 .vd2-trades:not(.open) .vd2-tiles { display: none; }
-.vd2 .vd2-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.vd2 .vd2-tile { display: block; min-width: 0; padding: 0 0 7px; border: 1px solid var(--v4-line); background: var(--v4-field); color: var(--v4-ink); cursor: pointer; text-align: center; font: 600 14px/1.15 var(--v4-body); transition: border-color .15s; }
-.vd2 .vd2-tile:hover { border-color: var(--v4-accent); }
-.vd2 .vd2-tile.on { box-shadow: inset 0 0 0 2px var(--v4-accent); }
-.vd2 .vd2-tile .p { display: block; aspect-ratio: 2; margin-bottom: 7px; background: #F7F7F8 no-repeat 0 0 / 800% 100%; }
-.vd2 .vd2-tile .n { display: flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 4px; }
-.vd2 #vd2-tmine { display: block; min-height: 44px; margin: 0; font: 500 14px/1.2 var(--v4-body); }
-.vd2 #vd2-tmine.v4-hide { display: none; }
-@media (max-width: 374px) { .vd2 .vd2-tiles { gap: 6px; } .vd2 .vd2-tile { font-size: 13px; } }
-
-/* trailers and box vans: the customer types the flat part of the side and of the back */
-.vd2 .vd2-size { margin-top: 14px; padding: 14px 14px 16px; border: 1px solid var(--v4-line); background: var(--v4-field); }
-.vd2 .vd2-size.v4-hide { display: none; }
-.vd2 .vd2-sizeh { margin: 0 0 8px; font: 600 16px/1.2 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #F5F7FA; }
-.vd2 .vd2-sizer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.vd2 .vd2-sizer label { margin: 0; font: 500 14px/1.3 var(--v4-body); letter-spacing: 0; text-transform: none; color: var(--v4-muted); }
-.vd2 .vd2-sizer .b { position: relative; display: block; margin-top: 5px; }
-.v4d.vd2 .vd2-sizer input { width: 100%; min-height: 48px; padding: 8px 40px 8px 12px; font: 600 18px/1.2 var(--v4-body); }
-.v4d.vd2 .vd2-sizer input.bad { border-color: #FFB27A; box-shadow: inset 0 0 0 1px #FFB27A; }
-.vd2 .vd2-sizer i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 500 14px/1 var(--v4-body); color: var(--v4-muted); pointer-events: none; }
-.vd2 .vd2-size .v4-note { margin: 8px 0 16px; font-size: 14px; line-height: 1.45; }
-.vd2 .vd2-size .v4-note:last-child { margin-bottom: 0; }
-.vd2 .vd2-size .vd2-plats { margin: 0 0 12px; }
-.vd2 .vd2-size .vd2-plat { min-height: 44px; padding: 8px 16px; font-size: 14px; }
-.vd2 .vd2-sizel { margin: 0; font: 600 16px/1.4 var(--v4-body); color: #F5F7FA; }
-.vd2 .vd2-sizel.bad { color: #FFB27A; }
-/* not measured yet: the example in grey, and a line that says so */
-.v4d.vd2 .vd2-sizer input::placeholder { color: #8E9BB3; font-weight: 400; opacity: 1; }
-.vd2 .vd2-eg { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #F5F7FA; }
-.vd2 .vd2-eg:empty, .vd2 .vd2-gap:empty { display: none; }
-/* small phones: the two questions about the logo as wide as the card, or their words are cut */
-@media (max-width: 374px) { .vd2 .vd2-el[data-k="logo"] select { width: calc(100% + 54px); margin-left: -54px; } }
+/* ---------- 01 vehicle ---------- */
+.vd2-size, .vd2-more { display: grid; gap: 1.2rem; }
+.vd2-size > *, .vd2-more > *, .vd2-fitpc > * { margin: 0; }
+.vd2-size .ved-dim input::placeholder { color: var(--ve-muted); font-weight: 400; opacity: 1; }   /* not measured yet: the example, and a line that says so */
+.vd2-size .ved-dim.is-bad { padding: .3rem 1.3rem; border: 2px solid var(--ve-danger); }
+.vd2-sizel { font: 700 1.6rem/1.45 var(--font-body-family); }
+.vd2 :is(#vd2-size-eg, #vd2-size-bhint, .vd2-gap):empty { display: none; }
 /* a trailer has no registration of its own */
-.v4d.vd2-noreg #vd2-regf, .vd2-tow #vd2-exact, .v4d.vd2-noregs #vd2-regsl, .v4d.vd2.vd2-noregs #vd2-regs { display: none; }
-@media (max-width: 600px) { .vd2.vd2-sized #vd2-tip { display: none; } }   /* the hint would cover the logo */
-/* an odd number of vehicles: the last card takes the whole row */
-#vd2-vehicles .v4-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.vd2.vd2-noreg #vd2-regf, .vd2.vd2-tow #vd2-exact, .vd2.vd2-noregs :is(#vd2-regsl, #vd2-regs) { display: none; }
+/* an odd number of vehicles, two on a row: the last one takes the whole row */
+#vd2-vehicles[data-c="2"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-/* several vans the same: how many, a number on each, the registrations */
-.vd2 .vd2-many { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 400px; margin: 0 0 10px; }
-.vd2 .vd2-many .vd2-plat { min-height: 44px; padding: 0; font-size: 16px; color: var(--v4-ink); }
-.vd2 .vd2-many .vd2-plat.on { color: var(--v4-on-accent); }
-.vd2 .vd2-size > label { margin: 14px 0 6px; font: 500 14px/1.3 var(--v4-body); letter-spacing: 0; text-transform: none; }
-.vd2 #vd2-run-row { padding: 0; border: 0; background: none; }
-.vd2 #vd2-run-row label:not(.vd2-tg) { margin: 0 0 5px; font: 500 14px/1.3 var(--v4-body); letter-spacing: 0; text-transform: none; }
-.vd2 #vd2-run-row .vd2-tg::after { content: ''; position: absolute; inset: -9px 0; }   /* a thumb's height to press */
-.v4d.vd2 #vd2-run-from { max-width: 110px; min-height: 44px; font-size: 18px; }
-.vd2 #vd2-run-row .vd2-en, .vd2 #vd2-run-row .vd2-hint { font-size: 14px; }
-.v4d.vd2 #vd2-regs { display: block; width: 100%; resize: vertical; border: 1px solid var(--v4-line); background: var(--v4-field); color: var(--v4-ink); font: 500 16px/1.5 var(--v4-body); text-transform: uppercase; padding: 9px 12px; }
-.vd2 #vd2-regs-note.bad { color: #FFB27A; }
-.vd2 .vd2-times.v4-hide { display: none; }
-.vd2.vd2-several #vd2-tip { top: 40px; }
-@media (max-width: 1023px) { .vd2.vd2-several #vd2-tip { display: none; } .vd2.vd2-sized .vd2-times { max-width: 112px; border-radius: 14px; } }   /* one label is enough on a small picture, and it stays off a tall body */
-@media (max-width: 374px) { .vd2.vd2-several .vd2-price .t { letter-spacing: 0; } }
+/* ---------- 02 who fits it ---------- */
+.vd2-fitpc { display: grid; gap: 1rem; }
+.vd2-pcrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; }
+.vd2 .vd2-pcrow .ved-btn { width: auto; }
+/* postcodes, numbers and registrations: a zero with a slash is never read as an O */
+.vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs) { font-family: var(--ve-code-family); text-transform: uppercase; }
+
+/* ---------- 03 what goes on it: a tick, the name, its field under it on the same edge ---------- */
+.vd2-elements { display: grid; }
+.vd2-el { display: grid; gap: 1rem; padding: 1.6rem 0; border-top: 1px solid var(--ve-line); }
+.vd2-el:first-child { padding-top: 0; border-top: 0; }
+.vd2-el:last-child { padding-bottom: 0; }
+.vd2 .vd2-tg { font-weight: 700; }
+.vd2-eb { display: grid; gap: 1rem; min-width: 0; transition: opacity .2s var(--ve-ease); }
+.vd2-eb > * { margin: 0; }
+.vd2-el.off .vd2-eb { opacity: .5; }   /* one fade for the whole line, not one for each thing in it */
+.vd2-at { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.vd2-at > span { display: grid; place-items: center; padding: 0 1.4rem; border: 1px solid var(--ve-field-line); border-right: 0; font: 700 1.6rem/1 var(--font-body-family); color: var(--ve-muted); }
+.vd2-list { display: grid; gap: .8rem; }
+.vd2-list:empty { display: none; }
+.vd2-list > * { margin: 0; }
+.vd2 #vd2-run-from { max-width: 16rem; }
+
+/* ---------- 04 designs: the customer's own words on the van they chose ---------- */
+.vd2-dcard { --pt: .8rem; --pb: 1.1rem; --ps: 1rem; }
+.vd2-dcard canvas { display: block; width: calc(100% + 2 * var(--ps)); max-width: none; height: auto; aspect-ratio: 260 / 128; margin: calc(-1 * var(--pt)) calc(-1 * var(--ps)) .7rem; background: #EAEEF4; }
+.vd2 .vd2-dcard .h { font-size: 1.6rem; }
+.vd2-dcard[aria-pressed="true"] canvas { width: calc(100% + 2 * var(--ps) - 2px); margin: calc(2px - var(--pt)) calc(1px - var(--ps)) .7rem; }
+/* one under the other (very small phones): the picture in front of the name */
+.vd2-designs[data-c="1"] > .vd2-dcard { grid-template-columns: 10.4rem minmax(0, 1fr); }
+.vd2-designs[data-c="1"] > .vd2-dcard canvas { grid-row: 1 / span 2; width: 10.4rem; margin: calc(1px - var(--pt)) 0 calc(1px - var(--pb)) calc(1px - var(--ps)); align-self: center; }
+.vd2-designs[data-c="1"] > .vd2-dcard :is(.h, .s) { grid-column: 2; }
+
+/* ---------- the pay bar: the price, buy it, ask us ---------- */
+.vd2 .vd2-buy { grid-template-columns: minmax(0, 1fr) auto auto; gap: .8rem 1rem; }
+.vd2 .vd2-buy .ved-btn { justify-self: auto; width: auto; max-width: none; padding: 1rem 1.8rem; }
+.vd2-price > span { display: block; white-space: nowrap; }
+.vd2-price .t { font: 500 1.4rem/1.35 var(--font-body-family); color: var(--ve-muted); }
+@media (min-width: 1024px) and (max-width: 1199px) { .vd2 .vd2-buy .ved-btn { padding: 1rem 1.4rem; } }
+@media (max-width: 389px) {   /* small phones: ve-vd2.js also picks shorter words here */
+  .vd2 .vd2-buy { column-gap: .8rem; }
+  .vd2 .vd2-buy .ved-btn { padding: 1rem 1.4rem; }
+  .vd2 .vd2-price .p { font-size: 2.8rem; }
+}
+
+/* ---------- instead of the designer, when the browser can't draw the van ---------- */
+.vd2-nopic { max-width: 64rem; margin: 2.4rem 0 4.8rem; padding: 2.6rem var(--ve-pad); background: var(--ve-navy); clip-path: var(--ve-cut-shape); }
+.vd2-nopic h2 { margin: 0 0 1.2rem; font-size: clamp(2.4rem, 3vw, 3.2rem); }
+.vd2-nopic p { margin: 0 0 1.6rem; }
+.vd2-nopic p:last-child { margin: 1.6rem 0 0; }
+.vd2 .vd2-nopic .ved-btn { width: auto; }
+
+@media (max-width: 749px) { .vd2-tile { font-size: 1.4rem; } .vd2 .vd2-plats { gap: .6rem; } .vd2 .vd2-plat { --ps: .7rem; font-size: 1.5rem; } }
+@media (pointer: coarse) { .vd2-wait .v4-views { min-height: 4.5rem; } .vd2 :is(.vd2-topen, #vd2-share) { min-height: 4.4rem; } .vd2 .vd2-topen { margin: -.8rem 0; } .vd2-under { align-items: center; } }
+@media (prefers-reduced-motion: reduce) { .vd2 #vd2-canvas, .vd2-eb, .vd2-tile { transition: none; } }

@@ -1,0 +1,25 @@
+{%- comment -%} Vector Edge scrolling ticker {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-mq { overflow:hidden; padding:{{ section.settings.pad }}px 0; border-top:1px solid var(--ve-line); border-bottom:1px solid var(--ve-line); }
+  #shopify-section-{{ section.id }} .ve-mq__track { display:flex; width:max-content; animation:ve-mq-{{ section.id }} {{ section.settings.speed }}s linear infinite; }
+  #shopify-section-{{ section.id }} .ve-mq:hover .ve-mq__track { animation-play-state:paused; }
+  #shopify-section-{{ section.id }} .ve-mq__item { display:inline-flex; align-items:center; gap:1.6rem; padding:0 1.6rem; font-family:var(--font-heading-family); text-transform:uppercase; font-size:clamp(1.8rem,2.4vw,2.8rem); letter-spacing:.04em; white-space:nowrap; }
+  #shopify-section-{{ section.id }} .ve-mq__item svg { width:1.6rem; height:1.6rem; color:var(--ve-accent); flex:none; }
+  @keyframes ve-mq-{{ section.id }} { from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ #shopify-section-{{ section.id }} .ve-mq__track{ animation:none; } }
+</style>
+{%- assign items = section.settings.items | split: ',' -%}
+<div class="ve-mq color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-mq__track">
+    {%- for pass in (1..2) -%}{%- for it in items -%}<span class="ve-mq__item">{% render 've-arrow' %}{{ it | strip }}</span>{%- endfor -%}{%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name":"VE Marquee", "tag":"section", "class":"ve-section ve-section--marquee",
+  "settings":[
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-4"},
+    {"type":"text","id":"items","label":"Items (comma separated)","default":"Vehicle Signwriting, Window Graphics, Workwear, Fleet Lettering, Smart Tags, Shopfront Signs, Magnetic Signs, Chapter 8 Chevrons, Mobile Fitting"},
+    {"type":"range","id":"speed","label":"Speed (s)","min":15,"max":80,"step":5,"default":40},
+    {"type":"range","id":"pad","label":"Padding","min":8,"max":40,"step":2,"unit":"px","default":18}
+  ], "presets":[{"name":"VE Marquee"}] }
+{% endschema %}

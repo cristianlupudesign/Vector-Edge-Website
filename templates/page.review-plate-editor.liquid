@@ -17,149 +17,90 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Archivo+Narrow:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 {{ 've-editor.css' | asset_url | stylesheet_tag }}
 {%- render 've-editor-brand' -%}
 
 <style>
-  .ve-rpe-root{
-    font-family:var(--rpe-body);
-    color:var(--rpe-ink);
-    background:var(--rpe-bg);
-    max-width:1280px;
-    margin:24px auto;
-    padding:0 16px 40px;
-    box-sizing:border-box;
-  }
-  .ve-rpe-root *,.ve-rpe-root *::before,.ve-rpe-root *::after{box-sizing:border-box;}
-  .ve-rpe-root [hidden]{display:none !important;}
+/* The scene: the plate and a phone tapping it, both to scale. Only transform and opacity move, so it stays smooth on an old phone.
+   How a step, a choice, a field, a message or the pay bar looks: ve-editor-brand.css. */
+.rp-scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5%; perspective: 1100px; }
+/* --cm is the plate, the phone is 15 cm tall like a real one, and the taller of the two fills the stage */
+.rp-tilt { position: relative; height: calc(84% * var(--cm, 12) / max(var(--cm, 12), 15)); aspect-ratio: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s var(--ve-ease); }
+.rp-float { position: relative; width: 100%; height: 100%; animation: rp-float 6s ease-in-out infinite; }
+.rp-plate { position: relative; width: 100%; height: 100%; border-radius: 7%; overflow: hidden; box-shadow: 0 0 0 2px rgba(245, 247, 250, .4), 0 3px 0 2px rgba(245, 247, 250, .16), 0 22px 44px var(--ve-shadow); }
+.rp-plate svg { display: block; width: 100%; height: 100%; }
+/* light on the acrylic: an eased band that slides over it now and then */
+.rp-sheen { position: absolute; inset: 0; border-radius: 7%; overflow: hidden; pointer-events: none; }
+.rp-sheen::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 44%; background: linear-gradient(90deg, transparent, rgba(245, 247, 250, .02) 12%, rgba(245, 247, 250, .08) 26%, rgba(245, 247, 250, .16) 40%, rgba(245, 247, 250, .2) 50%, rgba(245, 247, 250, .16) 60%, rgba(245, 247, 250, .08) 74%, rgba(245, 247, 250, .02) 88%, transparent); transform: translateX(-160%) rotate(18deg); animation: rp-sheen 8s ease-in-out infinite; }
+.rp-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.rp-burst i { position: absolute; left: -.5em; top: -.6em; font-style: normal; font-size: clamp(14px, 2.4vw, 24px); color: var(--ve-yellow); opacity: 0; animation: rp-burst .95s var(--t) cubic-bezier(.15, .7, .3, 1) both; }
 
-  .ve-rpe-hero{padding:26px 4px 18px;}
-  .ve-rpe-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,0.95fr);gap:0;align-items:start;}
+.rp-phone { --z: calc(21.7 / max(var(--cm, 12), 15)); position: relative; flex: none; height: calc(58% * var(--z)); aspect-ratio: 1 / 2; padding: 2.2% 1.4%; border-radius: 18% / 9%; background: var(--ve-ink); box-shadow: 0 0 0 2px rgba(245, 247, 250, .3), 0 16px 30px var(--ve-shadow); transform: rotate(6deg); animation: rp-tap 7s ease-in-out infinite; }
+.rp-ph-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; width: 100%; height: 100%; padding: 8%; border-radius: 14% / 7%; background: var(--ve-paper); color: var(--ve-ink); text-align: center; overflow: hidden; }
+.rp-ph-stars { font-size: calc(clamp(8px, 1.6vw, 16px) * var(--z)); letter-spacing: .02em; white-space: nowrap; opacity: .28; }
+.rp-ph-stars svg { display: block; width: 2.4em; height: 2.4em; }
+.rp-ph-btn { width: 64%; height: 9%; min-height: 6px; border-radius: 99px; background: var(--ve-ink); opacity: .28; }
+.rp-ph-host { font: 700 calc(clamp(6px, .95vw, 11px) * var(--z))/1.15 var(--font-body-family); overflow-wrap: anywhere; opacity: .7; }
+.rp-phone.is-live :is(.rp-ph-btn, .rp-ph-host, .rp-ph-stars) { opacity: 1; }
+.rp-phone.is-live .rp-ph-stars { animation: rp-screen 7s ease-in-out infinite; }
 
-  /* ---------- the stage: the brand ground, the plate floating on it, a phone tapping it ---------- */
-  .ve-rpe-previewcol{position:sticky;top:18px;align-self:start;}
-  .ve-rpe-svgwrap{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;}
-  .rp-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5%;perspective:1100px;}
-  /* to scale: --cm is the plate, the phone is 15 cm tall like a real one, and the taller of the two fills the stage */
-  .rp-tilt{position:relative;height:calc(84% * var(--cm,12) / max(var(--cm,12),15));aspect-ratio:1/1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;}
-  .rp-float{position:relative;width:100%;height:100%;animation:rp-float 6s ease-in-out infinite;}
-  .ve-rpe-preview .rp-plate{position:relative;width:100%;height:100%;border-radius:7%;overflow:hidden;box-shadow:0 0 0 2px rgba(245,247,250,.4),0 3px 0 2px rgba(245,247,250,.16),0 22px 44px rgba(6,12,24,.55);}
-  .rp-plate svg,.rp-thumb svg{display:block;width:100%;height:100%;}
-  .rp-sheen{position:absolute;inset:0;border-radius:7%;overflow:hidden;pointer-events:none;}
-  .rp-sheen::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:32%;background:rgba(255,255,255,.2);filter:blur(10px);transform:rotate(18deg);animation:rp-sheen 8s ease-in-out infinite;}
-  .rp-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;}
-  .rp-burst i{position:absolute;left:-.5em;top:-.6em;font-style:normal;font-size:clamp(14px,2.4vw,24px);color:#E8F338;opacity:0;animation:rp-burst .95s var(--t) cubic-bezier(.15,.7,.3,1) both;}
+.rp-live .rp-star { transform-box: fill-box; transform-origin: center; animation: rp-twinkle 3.8s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); }
+.rp-live .rp-wave { animation: rp-wave 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .24s); }
+.rp-live .rp-ring { transform-box: fill-box; transform-origin: center; animation: rp-ring 5.4s ease-in-out infinite; animation-delay: calc(var(--i) * .5s); }
+.rp-pop { animation: rp-pop .42s cubic-bezier(.2, 1.5, .4, 1), rp-float 6s .42s ease-in-out infinite; }
+.rp-nudge { animation: rp-nudge .32s ease-in-out 2; }
+@keyframes rp-float { 0%, 100% { transform: translateY(-1.1%); } 50% { transform: translateY(1.1%); } }
+@keyframes rp-pop { 0% { transform: scale(.93); } 100% { transform: scale(1); } }
+@keyframes rp-twinkle { 0%, 62%, 100% { transform: scale(1); } 78% { transform: scale(1.14) rotate(9deg); } }
+@keyframes rp-wave { 0%, 100% { opacity: .4; } 45% { opacity: 1; } }
+@keyframes rp-ring { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes rp-sheen { 0%, 62% { transform: translateX(-160%) rotate(18deg); } 88%, 100% { transform: translateX(300%) rotate(18deg); } }
+@keyframes rp-tap { 0%, 16%, 84%, 100% { transform: rotate(6deg) translateX(0); } 38%, 62% { transform: rotate(-2deg) translateX(-20%); } }
+@keyframes rp-screen { 0%, 34% { opacity: .25; transform: scale(.9); } 44%, 84% { opacity: 1; transform: scale(1); } 100% { opacity: .25; } }
+@keyframes rp-burst { 0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(.4); } 18% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -8)) scale(1); } }
+@keyframes rp-nudge { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .rp-float, .rp-pop, .rp-phone, .rp-sheen::after, .rp-live :is(.rp-star, .rp-wave, .rp-ring), .rp-phone.is-live .rp-ph-stars, .rp-nudge { animation: none !important; }
+  .rp-tilt { transition: none; }
+}
 
-  .rp-phone{--z:calc(21.7 / max(var(--cm,12),15));position:relative;flex:0 0 auto;height:calc(58% * var(--z));aspect-ratio:1/2;padding:2.2% 1.4%;border-radius:18% / 9%;background:#0D1526;box-shadow:0 0 0 2px rgba(245,247,250,.3),0 16px 30px rgba(6,12,24,.5);transform:rotate(6deg);animation:rp-tap 7s ease-in-out infinite;}
-  .rp-ph-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;width:100%;height:100%;padding:8%;border-radius:14% / 7%;background:#F5F7FA;color:#16233D;text-align:center;overflow:hidden;}
-  .rp-ph-stars{font-size:calc(clamp(8px,1.6vw,16px) * var(--z));letter-spacing:.02em;color:#D9A400;white-space:nowrap;opacity:.28;}
-  .rp-ph-stars svg{display:block;width:2.4em;height:2.4em;color:#16233D;}
-  .rp-ph-btn{width:64%;height:9%;min-height:6px;border-radius:99px;background:#16233D;opacity:.28;}
-  .rp-phone.is-live .rp-ph-btn{opacity:1;}
-  .rp-ph-host{font:600 calc(clamp(6px,.95vw,11px) * var(--z))/1.15 "Archivo Narrow",sans-serif;overflow-wrap:anywhere;opacity:.7;}
-  .rp-phone.is-live .rp-ph-stars{opacity:1;animation:rp-screen 7s ease-in-out infinite;}
-  .rp-phone.is-live .rp-ph-host{opacity:1;}
-
-  .rp-live .rp-star{transform-box:fill-box;transform-origin:center;animation:rp-twinkle 3.8s ease-in-out infinite;animation-delay:calc(var(--i)*.16s);}
-  .rp-live .rp-wave{animation:rp-wave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.24s);}
-  .rp-live .rp-ring{transform-box:fill-box;transform-origin:center;animation:rp-ring 5.4s ease-in-out infinite;animation-delay:calc(var(--i)*.5s);}
-  .rp-pop{animation:rp-pop .42s cubic-bezier(.2,1.5,.4,1),rp-float 6s .42s ease-in-out infinite;}
-  @keyframes rp-float{0%,100%{transform:translateY(-1.1%);}50%{transform:translateY(1.1%);}}
-  @keyframes rp-pop{0%{transform:scale(.93);}100%{transform:scale(1);}}
-  @keyframes rp-twinkle{0%,62%,100%{transform:scale(1);}78%{transform:scale(1.14) rotate(9deg);}}
-  @keyframes rp-wave{0%,100%{opacity:.4;}45%{opacity:1;}}
-  @keyframes rp-ring{0%,100%{transform:scale(1);}50%{transform:scale(1.035);}}
-  @keyframes rp-sheen{0%,62%{left:-60%;}88%,100%{left:130%;}}
-  @keyframes rp-tap{0%,16%,84%,100%{transform:rotate(6deg) translateX(0);}38%,62%{transform:rotate(-2deg) translateX(-20%);}}
-  @keyframes rp-screen{0%,34%{opacity:.25;transform:scale(.9);}44%,84%{opacity:1;transform:scale(1);}100%{opacity:.25;}}
-  @keyframes rp-burst{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.4);}18%{opacity:1;}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d)*-8)) scale(1);}}
-  @keyframes rp-nudge{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
-  @media (prefers-reduced-motion:reduce){
-    .rp-float,.rp-pop,.rp-phone,.rp-sheen::after,.rp-live .rp-star,.rp-live .rp-wave,.rp-live .rp-ring,.rp-phone.is-live .rp-ph-stars,.rp-nudge{animation:none !important;}
-    .rp-tilt{transition:none;}
-  }
-
-  /* ---------- the steps ---------- */
-  .ve-rpe-block:last-child{border-bottom:0;}
-  .ve-rpe-count{float:right;letter-spacing:1px;color:var(--rpe-muted);font-weight:400;}
-  .ve-rpe-help{margin:8px 0 0;}
-  .ve-rpe-help a,.rp-status a{color:#E8F338;}
-  .ve-rpe-help b{color:var(--ved-text);font-weight:600;}
-  .ve-rpe-root .rp-full{color:#E8F338;}
-  .rp-full:empty{display:none;}
-  .rp-word{margin:12px 0 5px;font:600 13px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ved-muted);display:flex;justify-content:space-between;}
-  .rp-word:first-child{margin-top:0;}
-  .rp-word span{letter-spacing:0;}
-
-  html .ve-rpe-root .rp-chip{appearance:none;display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border:1.5px solid var(--ved-line);border-radius:999px;background:transparent;color:var(--ved-text);font:600 14px/1.15 "Archivo Narrow",sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s;}
-  html .ve-rpe-root .rp-chip:hover{border-color:#F5F7FA;}
-  html .ve-rpe-root .rp-chip.is-active{background:#E8F338;border-color:#E8F338;color:#16233D;}
-  .rp-chips{display:flex;flex-wrap:wrap;gap:6px;}
-  html .ve-rpe-root .rp-opens .rp-chip{gap:7px;min-height:44px;}
-  .rp-opens svg{flex:none;width:18px;height:18px;}
-  .rp-sec{margin-top:10px;}
-  @media (max-width:749px){ html .ve-rpe-root .rp-chip{min-height:44px;} }
-
-  /* step one is the one that matters: it leads, and it says when it is done */
-  .rp-first{background:rgba(232,243,56,.07);box-shadow:inset 3px 0 0 #E8F338;}
-  .rp-first.rp-nudge{animation:rp-nudge .32s ease-in-out 2;}
-  .rp-field{position:relative;margin-top:10px;}
-  html .ve-rpe-root .rp-field .ve-rpe-input{width:100%;font-size:16px;padding-right:40px;}
-  .rp-tick{position:absolute;right:10px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:#E8F338;color:#16233D;font:700 15px/24px "Archivo Narrow",sans-serif;text-align:center;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s cubic-bezier(.2,1.6,.4,1);}
-  .is-ok .rp-tick{opacity:1;transform:scale(1);}
-  html .ve-rpe-root .is-bad .ve-rpe-input{border-color:#FF8A7A;}
-  .rp-status{margin:8px 0 0;min-height:0;font:400 14px/1.4 var(--ved-body);color:var(--ved-text);}
-  .rp-status:empty{display:none;}
-  .rp-status b{color:#E8F338;font-weight:700;}
-  .is-bad .rp-status{color:#FFB3A7;}
-  #rp-step1{letter-spacing:.04em;text-transform:none;color:#E8F338;font-weight:600;}
-  #rp-step1.is-done{display:inline-block;width:22px;height:22px;border-radius:50%;background:#E8F338;color:#16233D;font-weight:700;line-height:22px;text-align:center;letter-spacing:0;}
-
-  .ve-rpe-styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
-  html .ve-rpe-root .ve-rpe-styletile{display:flex;flex-direction:column;gap:6px;min-width:0;padding:6px 6px 7px;background:transparent;border:1.5px solid var(--ved-line);border-radius:12px;color:var(--ved-text);cursor:pointer;transition:transform .15s,border-color .15s,background .15s;}
-  html .ve-rpe-root .ve-rpe-styletile:hover{transform:translateY(-2px);border-color:#F5F7FA;background:transparent;}
-  html .ve-rpe-root .ve-rpe-styletile.is-active{background:#E8F338;border-color:#E8F338;color:#16233D;}
-  .rp-thumb{display:block;width:100%;aspect-ratio:1/1;border-radius:9%;overflow:hidden;background:#F5F7FA;font-style:normal;text-transform:none;letter-spacing:normal;}
-  .rp-tname{font:italic 800 14px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-align:center;}
-  @media (max-width:520px){ .ve-rpe-styles{grid-template-columns:repeat(3,minmax(0,1fr));} }
-
-  .ve-rpe-swatches{display:flex;flex-wrap:wrap;gap:8px;}
-  html .ve-rpe-root .ve-rpe-swatch{width:40px;height:40px;min-width:40px;padding:0;border:2px solid rgba(245,247,250,.35);border-radius:50%;background:linear-gradient(135deg,var(--a) 0 52%,var(--b) 52% 100%);cursor:pointer;}
-  html .ve-rpe-root .ve-rpe-swatch.is-active{outline:2px solid #E8F338;outline-offset:2px;border-color:transparent;}
-  @media (max-width:749px){ html .ve-rpe-root .ve-rpe-swatch{width:44px;height:44px;} }
-  .rp-colourrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font:400 14px/1.3 var(--ved-body);color:var(--ved-muted);}
-  .rp-colourrow b{color:var(--ved-text);font-weight:600;}
-  .rp-own{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--ved-text);}
-  .rp-own input{width:36px;height:36px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;}
-
-  .ve-rpe-file{position:absolute;width:1px;height:1px;opacity:0;}.ve-rpe-uploadbtn:has(+ .ve-rpe-file:focus-visible){outline:3px solid #E8F338;outline-offset:3px;}
-  .ve-rpe-filename{margin-top:8px;font:400 14px/1.4 var(--ved-body);color:var(--ved-muted);text-transform:none;letter-spacing:0;}
-  .ve-rpe-filename.is-bad{color:#FFB3A7;}
-  .ve-rpe-filename .tag{display:inline-block;background:var(--rpe-yellow);color:var(--se-on-yellow);padding:2px 7px;margin-right:6px;font-size:11px;font-weight:700;letter-spacing:1px;border-radius:var(--se-r-tile);}
-  .ve-rpe-filename button{margin-left:8px;border:0;background:none;color:#E8F338;cursor:pointer;font-size:14px;text-decoration:underline;}
-
-  .rp-sizehead{display:flex;justify-content:space-between;align-items:baseline;font:600 14px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ved-muted);}
-  .rp-sizehead b{font:italic 800 24px/1 "Barlow Condensed",sans-serif;letter-spacing:0;color:#E8F338;text-transform:none;}
-  .rp-range{display:block;width:100%;height:44px;margin:0;padding:0;background:none;border:0;accent-color:#E8F338;cursor:pointer;}
-  .rp-qty{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;margin-top:16px;border:1.5px solid var(--ved-line);border-radius:12px;overflow:hidden;}
-  .rp-qty button{border:0;background:transparent;color:#E8F338;font:700 26px/1 "Archivo Narrow",sans-serif;cursor:pointer;min-height:46px;}
-  html .ve-rpe-root .rp-qty input{width:100%;min-width:0;border:0;border-left:1.5px solid var(--ved-line);border-right:1.5px solid var(--ved-line);border-radius:0;background:transparent;color:var(--ved-text);font:700 18px/1 "Archivo Narrow",sans-serif;text-align:center;padding:0;-moz-appearance:textfield;}
-  .rp-qty input::-webkit-outer-spin-button,.rp-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-
-  .ve-rpe-cart{padding:18px;background:var(--se-panel-2);}
-  .ve-rpe-price{font-family:var(--rpe-display);font-size:30px;color:var(--rpe-charcoal);letter-spacing:1px;}
-  .ve-rpe-price small{font-family:var(--rpe-body);font-size:13px;letter-spacing:1px;color:var(--rpe-muted);display:block;margin-top:-2px;}
-  .ve-rpe-gate{margin-top:10px;font-size:14px;color:#E8F338;min-height:16px;}
-  .ve-rpe-footerstrip a{color:#E8F338;text-decoration:none;}
-  .ve-rpe-footerstrip a:hover{text-decoration:underline;}
+/* the steps: only what no other editor has. Several questions in one step: each stands close to its own answer */
+.ve-rpe-block > .rp-word { display: flex; justify-content: space-between; gap: 1.2rem; }
+.ve-rpe-block > :not(.ve-rpe-label) + .rp-word { margin-top: .8rem; }
+.ve-rpe-block > .rp-word + * { margin-top: -.4rem; }
+#rp-wifi { display: grid; gap: 1rem; }
+#rp-step1.is-done { color: var(--ve-accent); font-weight: 700; }
+/* the link, with a tick inside the box once it works */
+.rp-field { position: relative; }
+.rp-field .ve-rpe-input { padding-right: 4.8rem; }
+.is-bad .rp-field .ve-rpe-input { border-color: var(--ve-danger); }
+.rp-tick { position: absolute; right: 1.3rem; top: 50%; display: grid; place-content: center; width: 2.2rem; height: 2.2rem; margin-top: -1.1rem; background: var(--ve-accent); opacity: 0; transition: opacity .2s var(--ve-ease); pointer-events: none; }
+.rp-tick::after { content: ""; width: 10px; height: 6px; border-left: 3px solid var(--ve-on-accent); border-bottom: 3px solid var(--ve-on-accent); transform: translateY(-2px) rotate(-45deg); }
+.is-ok .rp-tick { opacity: 1; }
+/* eight pairs of colours: one row, or two of four on a small phone. Under them the name, and one of their own */
+.ve-rpe-root .ve-rpe-swatches { grid-template-columns: repeat(8, minmax(0, 4.4rem)); }
+@media (max-width: 380px) { .ve-rpe-root .ve-rpe-swatches { grid-template-columns: repeat(4, minmax(0, 7rem)); } }
+.rp-colourrow { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.4rem; font: 700 1.6rem/1.4 var(--font-body-family); }
+.rp-own { display: inline-flex; align-items: center; gap: 1rem; min-height: 4.8rem; font-weight: 500; cursor: pointer; }
+.rp-own input { box-sizing: border-box; width: 4.8rem; height: 4.8rem; padding: 0; border: 1px solid var(--ve-field-line); border-radius: 0; background: none; cursor: pointer; }
+.rp-own input::-webkit-color-swatch-wrapper { padding: 0; }
+.rp-own input::-webkit-color-swatch { border: 0; border-radius: 0; }
+.rp-own input::-moz-color-swatch { border: 0; border-radius: 0; }
+/* the size: what it is, and how big, over the slider */
+.rp-sizehead { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; font: 700 1.6rem/1.3 var(--font-body-family); }
+.rp-sizehead b { font: 700 2.4rem/1.2 var(--font-heading-family); }
+.ve-rpe-root .ve-rpe-gate { margin: 1.6rem var(--ve-rail) 2rem; }
+.ve-rpe-filename.is-bad { display: block; }
+.ve-rpe-filename small { grid-column: 1 / -1; font-size: 1.4rem; color: var(--ve-muted); }
+.ve-rpe-footerstrip { margin: 2.4rem 0 0; font: 500 1.5rem/1.5 var(--font-body-family); color: var(--ve-muted); }
 </style>
 
 <div class="ve-rpe-root">
   <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
   <div class="ve-rpe-hero">
-    <h1 class="ve-rpe-title" id="rp-title">Review <span>Plates</span></h1>
+    <h1 class="ve-rpe-title" id="rp-title">Review <em>plates</em></h1>
     <p class="ve-rpe-subtitle" id="rp-lead">Happy customers mean well, then forget. Paste your review link, pick a look, and one tap or scan takes them straight there. The same plate can open your menu, booking page, payment page, Instagram or Wi-Fi.</p>
   </div>
 
@@ -185,36 +126,36 @@
             </div>
           </div>
         </div>
-        <div class="ve-rpe-plate-caption" id="rp-caption">12 × 12 cm, next to a phone · 3 mm acrylic · NFC chip and QR code · print sealed behind the face</div>
+        <div class="ve-rpe-plate-caption" id="rp-caption"></div>
       </div>
     </div>
 
     <!-- CONTROLS / CART FORM -->
     <form class="ve-rpe-controls" id="ve-rpe-form" novalidate>
       <!-- 1. WHAT IT OPENS, AND THE LINK -->
-      <div class="ve-rpe-block rp-first" id="rp-linkblock">
-        <span class="ve-rpe-label"><b>01</b> / What should it open? <span class="ve-rpe-count" id="rp-step1">required</span></span>
+      <div class="ve-rpe-block" id="rp-linkblock">
+        <span class="ve-rpe-label"><b>01</b> What should it open? <span class="ve-rpe-count" id="rp-step1">required</span></span>
         <div class="rp-chips rp-opens" id="rp-opens" role="group" aria-label="What should it open?"></div>
         <div class="rp-word" id="rp-linkword">Your review link</div>
         <div class="rp-chips" id="rp-plats"></div>
-        <div id="rp-otherwrap" style="margin-top:10px;" hidden>
+        <div id="rp-otherwrap" hidden>
           <input class="ve-rpe-input" id="rp-othername" maxlength="30" placeholder="Name of the site, e.g. Yell" aria-label="Name of the review site">
         </div>
         <div class="rp-field" id="rp-linkfield">
           <input class="ve-rpe-input" id="ve-rpe-review" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-label="Your review link" aria-describedby="rp-status">
-          <span class="rp-tick" aria-hidden="true">✓</span>
+          <span class="rp-tick" aria-hidden="true"></span>
         </div>
         <div id="rp-wifi" hidden>
           <div class="rp-field">
             <input class="ve-rpe-input" id="rp-ssid" type="text" maxlength="32" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Name of the network" aria-label="Name of the Wi-Fi network" aria-describedby="rp-status">
-            <span class="rp-tick" aria-hidden="true">✓</span>
+            <span class="rp-tick" aria-hidden="true"></span>
           </div>
           <div class="rp-chips rp-sec" id="rp-sec" role="group" aria-label="Does the network have a password?">
             <button type="button" class="rp-chip" data-v="pass">With a password</button><button type="button" class="rp-chip" data-v="open">No password</button>
           </div>
           <div class="rp-field" id="rp-passfield">
             <input class="ve-rpe-input" id="rp-wpass" type="text" maxlength="63" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password" aria-label="Wi-Fi password" aria-describedby="rp-status">
-            <span class="rp-tick" aria-hidden="true">✓</span>
+            <span class="rp-tick" aria-hidden="true"></span>
           </div>
         </div>
         <p class="rp-status" id="rp-status" role="status"></p>
@@ -223,13 +164,13 @@
 
       <!-- 2. DESIGN -->
       <div class="ve-rpe-block">
-        <span class="ve-rpe-label"><b>02</b> / Pick a look</span>
+        <span class="ve-rpe-label"><b>02</b> Pick a look</span>
         <div class="ve-rpe-styles" id="ve-rpe-styles"></div>
       </div>
 
       <!-- 3. COLOURS -->
       <div class="ve-rpe-block">
-        <span class="ve-rpe-label"><b>03</b> / Your colours</span>
+        <span class="ve-rpe-label"><b>03</b> Your colours</span>
         <div class="ve-rpe-swatches" id="ve-rpe-swatches"></div>
         <div class="rp-colourrow">
           <span><b id="rp-colourname">Vector navy</b></span>
@@ -239,37 +180,37 @@
 
       <!-- 4. WORDS -->
       <div class="ve-rpe-block">
-        <span class="ve-rpe-label"><b>04</b> / Your words</span>
-        <div class="rp-word" style="margin-top:0;">Business name <span><span id="ve-rpe-bizc">0</span>/36</span></div>
+        <span class="ve-rpe-label"><b>04</b> Your words</span>
+        <div class="rp-word">Business name <span><span id="ve-rpe-bizc">0</span>/36</span></div>
         <input class="ve-rpe-input" id="ve-rpe-biz" maxlength="36" aria-label="Business name" placeholder="e.g. Ruislip Barbers">
         <div class="rp-word">Main line</div>
         <div class="rp-chips" id="rp-heads"></div>
-        <div id="rp-headcustom" style="margin-top:8px;" hidden>
+        <div id="rp-headcustom" hidden>
           <input class="ve-rpe-input" id="ve-rpe-headcustom" maxlength="40" placeholder="Your own line" aria-label="Your own main line">
         </div>
         <div class="rp-word">Small line <span><span id="ve-rpe-subc">0</span>/60</span></div>
         <input class="ve-rpe-input" id="ve-rpe-sub" maxlength="60" aria-label="Small line">
-        <div class="rp-word">Website <span>optional · <span id="ve-rpe-footc">0</span>/40</span></div>
+        <div class="rp-word">Website, optional <span><span id="ve-rpe-footc">0</span>/40</span></div>
         <input class="ve-rpe-input" id="ve-rpe-foot" maxlength="40" aria-label="Website" placeholder="www.yourshop.co.uk">
       </div>
 
       <!-- 5. LOGO -->
       <div class="ve-rpe-block">
-        <span class="ve-rpe-label"><b>05</b> / Your logo <span class="ve-rpe-count">optional</span></span>
+        <span class="ve-rpe-label"><b>05</b> Your logo <span class="ve-rpe-count">optional</span></span>
+        <input class="ve-rpe-file" id="ve-rpe-file" type="file" accept="image/png,image/jpeg,image/svg+xml,application/pdf">
         <label class="ve-rpe-uploadbtn" for="ve-rpe-file">
           <span>Upload logo</span><span class="hint">PNG · JPG · SVG · PDF</span>
         </label>
-        <input class="ve-rpe-file" id="ve-rpe-file" type="file" accept="image/png,image/jpeg,image/svg+xml,application/pdf">
         <div class="ve-rpe-filename is-empty" id="ve-rpe-filename"></div>
       </div>
 
       <!-- 6. SIZE AND QUANTITY -->
       <div class="ve-rpe-block">
-        <span class="ve-rpe-label"><b>06</b> / Size and quantity</span>
+        <span class="ve-rpe-label"><b>06</b> Size and quantity</span>
         <div class="rp-sizehead"><span>Plate size</span><b id="rp-sizeval">12 × 12 cm</b></div>
         <input type="range" class="rp-range" id="rp-size" min="10" max="30" step="1" value="12" aria-label="Plate size in centimetres">
         <div class="rp-chips" id="rp-sizes"></div>
-        <p class="ve-rpe-help rp-full" id="rp-tiny" role="status"></p>
+        <p class="rp-full" id="rp-tiny" role="status"></p>
         <div class="rp-qty">
           <button type="button" id="rp-minus" aria-label="One fewer">&minus;</button>
           <input type="number" id="rp-qty" min="1" max="500" value="1" aria-label="Quantity">
@@ -281,7 +222,7 @@
 
       <!-- 7. NOTES -->
       <div class="ve-rpe-block">
-        <span class="ve-rpe-label"><b>07</b> / Notes <span class="ve-rpe-count">optional</span></span>
+        <span class="ve-rpe-label"><b>07</b> Notes <span class="ve-rpe-count">optional</span></span>
         <textarea class="ve-rpe-textarea" id="ve-rpe-notes" maxlength="400" aria-label="Notes" placeholder="Where it’s going (counter, table, wall), a colour to match, a deadline…"></textarea>
       </div>
 
@@ -290,14 +231,12 @@
       <div class="ve-rpe-gate" id="ve-rpe-gate"></div>
       <div class="ve-rpe-cart">
         <div class="ve-rpe-price"><span class="lab">Total</span><span class="val" id="rp-total">£24.95</span><small id="rp-small"></small></div>
-        <button type="submit" class="ve-rpe-addbtn" id="ve-rpe-add" disabled><span>Add to cart</span> <span class="arrow">→</span></button>
+        <button type="submit" class="ve-rpe-addbtn" id="ve-rpe-add" disabled><span>Add to cart</span></button>
       </div>
     </form>
   </div>
 
-  <div class="ve-rpe-footerstrip">
-    Printed and dispatched by VectorEdge · Ruislip — <a href="/pages/design-online">See everything you can design online</a>
-  </div>
+  <p class="ve-rpe-footerstrip">Printed and sent out by Vector Edge in Ruislip. <a href="/pages/design-online">See everything you can design online</a></p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>

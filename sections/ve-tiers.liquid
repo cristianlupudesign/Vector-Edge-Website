@@ -1,0 +1,63 @@
+{%- comment -%} Vector Edge pricing tiers {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-ti { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-ti__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--ve-gap); }
+  .ve-ti__card { position:relative; display:flex; flex-direction:column; padding:var(--ve-pad); border:1px solid var(--ve-line); background:var(--ve-fill); }
+  .ve-ti__card--featured { border-color:var(--ve-accent); box-shadow:inset 0 0 0 1px var(--ve-accent); }
+  /* the badge stands out of the card, half above its edge */
+  .ve-ti__badge { position:absolute; top:-1.4rem; left:calc(var(--ve-pad) - 1.2rem); padding:.5rem 1.2rem; background:var(--ve-accent); color:var(--ve-on-accent); font-size:1.3rem; font-weight:700; line-height:1.3; white-space:nowrap; }
+  .ve-ti__num { font:700 1.5rem/1.3 var(--font-heading-family); color:var(--ve-muted); }
+  .ve-ti__name { margin:.4rem 0 1rem; }
+  .ve-ti__price { font:700 3.2rem/1 var(--font-heading-family); color:var(--ve-accent); }
+  .ve-ti__price small { display:block; margin-top:.6rem; font:500 1.4rem/1.4 var(--font-body-family); color:var(--ve-muted); }
+  .ve-ti__desc { margin:1.4rem 0; }
+  .ve-ti__feat { margin:0 0 2rem; padding:0; list-style:none; }
+  .ve-ti__feat li { display:flex; gap:.8rem; padding:.6rem 0; border-bottom:1px solid var(--ve-line); font-size:1.45rem; font-weight:500; line-height:1.4; }
+  .ve-ti__feat svg { flex:none; width:1.5rem; height:1.5rem; margin-top:.25rem; color:var(--ve-accent); }
+  .ve-ti__card .button { width:100%; margin:auto 0 0; }
+  .ve-ti__foot { max-width:var(--ve-measure); margin:2.4rem 0 0; font-size:1.45rem; font-weight:500; color:var(--ve-muted); }
+  @media (max-width:989px){ .ve-ti__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.4rem var(--ve-gap); } }
+  @media (max-width:749px){
+    .ve-ti__grid { grid-template-columns:minmax(0,1fr); }
+    .ve-ti__feat { display:none; }
+    .ve-ti__desc { margin:1rem 0 1.6rem; }
+  }
+</style>
+<div class="ve-ti color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-ti__inner">
+    <div class="ve-ti__head">
+      <span class="ve-ti__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ve-ti__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.intro != blank -%}<p class="ve-ti__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    <div class="ve-ti__grid">
+      {%- for block in section.blocks -%}
+      <div class="ve-ti__card {% if block.settings.featured %}ve-ti__card--featured{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.badge != blank -%}<span class="ve-ti__badge">{{ block.settings.badge }}</span>{%- endif -%}
+        <div class="ve-ti__num">{{ block.settings.number }}</div>
+        <div class="ve-ti__name">{{ block.settings.name }}</div>
+        <div class="ve-ti__price">{{ block.settings.price_from }}<small>{{ block.settings.price_note }}</small></div>
+        <div class="ve-ti__desc">{{ block.settings.description }}</div>
+        <ul class="ve-ti__feat">{%- assign fs = block.settings.features | newline_to_br | split: '<br />' -%}{%- for f in fs -%}{%- assign ff = f | strip -%}{%- if ff != blank -%}<li>{% render 've-check' %}{{ ff }}</li>{%- endif -%}{%- endfor -%}</ul>
+        <a href="{{ block.settings.cta_url | default: '/pages/get-a-quote' }}" class="button button--primary">{{ block.settings.cta_label | default: 'Get a mockup' }}</a>
+      </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.footnote != blank -%}<p class="ve-ti__foot">{{ section.settings.footnote }}</p>{%- endif -%}
+  </div>
+</div>
+{% schema %}
+{ "name":"VE Pricing tiers", "tag":"section", "class":"ve-section ve-section--tiers",
+  "settings":[
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1"},
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Indicative pricing"},
+    {"type":"text","id":"title","label":"Title","default":"Pick your level of signwriting"},
+    {"type":"textarea","id":"intro","label":"Intro","default":"From basic van lettering to full fleet branding. Every job is custom — these are starting points to give you a feel for cost."},
+    {"type":"text","id":"footnote","label":"Footnote","default":"Prices are starting points for mobile-fitted work in West London. Send your van and wording for a free mockup and fixed price within 48 hours."},
+    {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64},
+    {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64}
+  ],
+  "blocks":[{"type":"tier","name":"Tier","settings":[{"type":"text","id":"number","label":"Number","default":"01"},{"type":"text","id":"badge","label":"Badge"},{"type":"text","id":"name","label":"Name","default":"Tier"},{"type":"text","id":"price_from","label":"Price from","default":"£149"},{"type":"text","id":"price_note","label":"Price note","default":"from, fitted"},{"type":"textarea","id":"description","label":"Description"},{"type":"textarea","id":"features","label":"Features (one per line)"},{"type":"text","id":"cta_label","label":"CTA label","default":"Get a mockup"},{"type":"url","id":"cta_url","label":"CTA url"},{"type":"checkbox","id":"featured","label":"Featured","default":false}]}],
+  "max_blocks":4,
+  "presets":[{"name":"VE Pricing tiers","blocks":[{"type":"tier","settings":{"number":"01","name":"Vehicle Lettering","price_from":"£149","description":"Name, phone and one service line. Single-colour cut vinyl, fitted both sides at your yard.","features":"Name & phone number\nOne service line\nSingle-colour cut vinyl\nMobile fitting included"}},{"type":"tier","settings":{"number":"02","name":"Standard Signwriting","price_from":"£249","description":"Name, phone, web & services with a small logo. Two-colour vinyl, sides and rear.","features":"Name, phone, web & services\nLogo or graphic\nTwo-colour vinyl\nSides + rear\nMobile fit"}},{"type":"tier","settings":{"number":"03","badge":"Most popular","name":"Premium Livery","price_from":"£399","description":"Bespoke multi-panel layout with accreditation badges. Full-colour print vinyl.","features":"Designed layout\nGas Safe / NICEIC / FENSA badges\nFull-colour print vinyl\nSides + rear + bonnet\nDigital proof + revisions","featured":true}},{"type":"tier","settings":{"number":"04","name":"Fleet Signwriting","price_from":"POA","price_note":"per-vehicle scales down","description":"Consistent livery across multiple vehicles, fitted on a rolling schedule at your depot.","features":"Master design template\nFleet-wide consistency\nRolling on-site install\nSingle point of contact"}}]}] }
+{% endschema %}

@@ -1,0 +1,116 @@
+{%- comment -%} Vector Edge - price picker. Pick a job, see the published price, carry it into the quote form. Prices live in the blocks: keep them the same as the Prices page. {%- endcomment -%}
+{%- assign groups = 'van|Van or car,shop|Shop window,office|Office glass,signs|Sign or wall,stickers|Stickers and posters' | split: ',' -%}
+{%- capture used -%}{%- for b in section.blocks -%}{{ b.settings.group }},{%- endfor -%}{%- endcapture -%}
+{%- assign first = section.blocks | first -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-est { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-est__intro { margin:0 0 2.8rem; }
+  /* the panel stands on the third of the page's three columns */
+  .ve-est__grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:calc(var(--ve-gap) + 1.2rem); align-items:start; }
+  .ve-est__tabs { display:flex; flex-wrap:wrap; gap:.8rem; margin:0 0 1.6rem; }
+  .ve-est__tab { min-height:4.8rem; padding:.8rem 1.8rem; border:2px solid rgb(var(--color-foreground)); background:transparent; color:rgb(var(--color-foreground)); font:700 1.6rem/1.2 var(--font-body-family); white-space:nowrap; cursor:pointer; border-radius:var(--ve-radius-pill); }
+  .ve-est__tab[aria-pressed="true"] { background:rgb(var(--color-foreground)); color:rgb(var(--color-background)); }
+  .ve-est__set { border:0; padding:0; margin:0; min-width:0; }
+  .ve-est__opt { position:relative; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1.4rem; align-items:center; padding:1.4rem 0; border-bottom:1px solid var(--ve-line); cursor:pointer; }
+  .ve-est__opt[hidden] { display:none; }
+  /* the words stay on the page's edge; the colour behind them sticks out on both sides */
+  .ve-est__opt:hover { background:var(--ve-fill); box-shadow:1.2rem 0 0 var(--ve-fill), -1.2rem 0 0 var(--ve-fill); }
+  .ve-est__opt:has(input:checked) { background:var(--ve-yellow); box-shadow:1.2rem 0 0 var(--ve-yellow), -1.2rem 0 0 var(--ve-yellow); color:var(--ve-ink); }
+  .ve-est__opt:has(input:focus-visible) { outline:2px solid var(--ve-focus); outline-offset:0; }
+  .ve-est__opt input { width:2rem; height:2rem; margin:0; accent-color:var(--ve-ink); }
+  .ve-est__opt input:focus-visible { outline:2px solid var(--ve-focus); outline-offset:3px; }
+  .ve-est__name { display:block; font-weight:700; font-size:1.8rem; line-height:1.25; }
+  .ve-est__detail { display:block; font-size:1.5rem; font-weight:500; line-height:1.4; color:rgba(var(--color-foreground),.82); }
+  .ve-est__opt:has(input:checked) .ve-est__detail { color:inherit; }
+  .ve-est__price { font-family:var(--font-heading-family); font-weight:700; font-size:2.2rem; white-space:nowrap; }
+  .ve-est__panel { position:sticky; top:2rem; padding:var(--ve-pad); clip-path:var(--ve-cut-shape); }
+  .ve-est__for { font-size:1.7rem; font-weight:700; margin:0; }
+  .ve-est__total { font-family:var(--font-heading-family); font-weight:900; font-style:italic; font-size:clamp(5.6rem,7vw,8rem); line-height:1; color:var(--ve-yellow); margin:.6rem 0 .4rem; }
+  .ve-est__total small { font:700 2rem/1 var(--font-body-family); color:var(--ve-paper); vertical-align:middle; }
+  .ve-est__total small:empty { display:none; }
+  .ve-est__unit { font-size:1.6rem; margin:0 0 2rem; min-height:2.2rem; }
+  .ve-est__qty { display:flex; align-items:center; margin:0 0 2rem; font-size:1.6rem; font-weight:700; }
+  .ve-est__qty[hidden] { display:none; }
+  .ve-est__qty button { width:4.8rem; height:4.8rem; border:1px solid var(--ve-field-line); background:transparent; color:inherit; font:700 2.2rem/1 var(--font-heading-family); cursor:pointer; }
+  .ve-est__qty output { width:5.6rem; text-align:center; font:700 2rem/1 var(--font-heading-family); }
+  .ve-est__qty span { flex:1; }
+  .ve-est__extra { display:flex; align-items:center; gap:1rem; min-height:4.8rem; margin:-.8rem 0 1.6rem; font-size:1.6rem; font-weight:700; cursor:pointer; }
+  .ve-est__extra[hidden] { display:none; }
+  .ve-est__extra input { width:2.2rem; height:2.2rem; margin:0; accent-color:var(--ve-yellow); }
+  .ve-est__go { display:flex; align-items:center; justify-content:center; min-height:5.2rem; padding:1rem 2rem; background:var(--ve-yellow); color:var(--ve-ink); font-weight:700; font-size:1.7rem; white-space:nowrap; text-decoration:none; border-radius:var(--ve-radius-pill); transition:transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease); }
+  .ve-est__go:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(11,19,34,.5); }
+  .ve-est__after { font-size:1.5rem; font-weight:500; line-height:1.5; margin:1.6rem 0 0; color:var(--ve-muted); }
+  .ve-est__foot a { color:inherit; }
+  @media (max-width:989px){ .ve-est__grid { grid-template-columns:minmax(0,1fr); gap:2.4rem; } .ve-est__panel { position:static; } }
+  @media (max-width:749px){ .ve-est__tabs { display:grid; grid-template-columns:1fr 1fr; gap:.8rem var(--ve-gap); } .ve-est__tab { padding:.8rem 1rem; } .ve-est__tab:last-child:nth-child(odd) { grid-column:1 / -1; } .ve-est__opt { gap:1.1rem; } .ve-est__price { font-size:2rem; } .ve-est__panel { padding:2rem; } }
+  @media (max-width:359px){ .ve-est__tab { font-size:1.5rem; padding:.8rem .4rem; } .ve-est__go { font-size:1.6rem; padding:1rem; } }
+  @media (prefers-reduced-motion:reduce){ .ve-est__go, .ve-est__go:hover { transform:none; transition:none; } }
+</style>
+<div class="ve-est color-{{ section.settings.color_scheme }} gradient" id="prices" data-ve-est data-quote="{{ section.settings.quote_link }}">
+  <div class="ve-est__inner">
+    <h2 class="ve-est__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.intro != blank -%}<p class="ve-est__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    <div class="ve-est__grid">
+      <div>
+        <div class="ve-est__tabs" role="group" aria-label="What is it for?">
+          {%- for g in groups -%}{%- assign gp = g | split: '|' -%}{%- unless used contains gp[0] -%}{%- continue -%}{%- endunless -%}
+          <button type="button" class="ve-est__tab" data-group="{{ gp[0] }}" aria-pressed="{% if gp[0] == first.settings.group %}true{% else %}false{% endif %}">{{ gp[1] }}</button>
+          {%- endfor -%}
+        </div>
+        <fieldset class="ve-est__set">
+          <legend class="visually-hidden">Choose the job</legend>
+          {%- for block in section.blocks -%}
+          <label class="ve-est__opt" data-group="{{ block.settings.group }}" {% if block.settings.group != first.settings.group %}hidden{% endif %} {{ block.shopify_attributes }}>
+            <input type="radio" name="ve-est-{{ section.id }}" {% if forloop.first %}checked{% endif %} data-name="{{ block.settings.name | escape }}" data-amount="{{ block.settings.amount }}" data-prefix="{{ block.settings.prefix | escape }}" data-unit="{{ block.settings.unit | escape }}" data-qty="{{ block.settings.qty_label | escape }}" data-extra="{{ block.settings.extra_label | escape }}" data-extra-amount="{{ block.settings.extra_amount }}"{% if block.settings.link != blank %} data-link="{{ block.settings.link }}" data-link-label="{{ block.settings.link_label | escape }}" data-after="{{ block.settings.after | escape }}"{% endif %}>
+            <span><span class="ve-est__name">{{ block.settings.name }}</span><span class="ve-est__detail">{{ block.settings.detail }}</span></span>
+            <span class="ve-est__price">{% if block.settings.prefix != blank %}{{ block.settings.prefix }} {% endif %}{{ block.settings.amount | times: 100 | money_without_trailing_zeros }}{{ block.settings.suffix }}</span>
+          </label>
+          {%- endfor -%}
+        </fieldset>
+      </div>
+      <div class="ve-est__panel color-scheme-1">
+        <p class="ve-est__for" data-est-for>{{ first.settings.name }}</p>
+        <p class="ve-est__total"><small data-est-pre>{{ first.settings.prefix }}</small> <span data-est-total>{{ first.settings.amount | times: 100 | money_without_trailing_zeros }}</span></p>
+        <p class="ve-est__unit" data-est-unit>{{ first.settings.unit }}</p>
+        <div class="ve-est__qty" data-est-qty hidden><span data-est-qty-label></span><button type="button" data-step="-1" aria-label="One fewer">&minus;</button><output data-est-n>1</output><button type="button" data-step="1" aria-label="One more">+</button></div>
+        <label class="ve-est__extra" data-est-extra hidden><input type="checkbox"><span></span></label>
+        <a class="ve-est__go" data-est-go href="{{ section.settings.quote_link }}?service={{ first.settings.group }}">{{ section.settings.button_label }}</a>
+        <p class="ve-est__after" data-est-after>{{ section.settings.after }}</p>
+        <p class="visually-hidden" aria-live="polite" data-est-live></p>
+      </div>
+    </div>
+    {%- if section.settings.footnote != blank -%}<div class="ve-est__foot">{{ section.settings.footnote }}</div>{%- endif -%}
+  </div>
+</div>
+<script src="{{ 've-estimator.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{ "name":"VE Price picker", "tag":"section", "class":"ve-section ve-section--estimator",
+  "settings":[
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-3"},
+    {"type":"text","id":"title","label":"Title","default":"See your price now"},
+    {"type":"textarea","id":"intro","label":"Intro"},
+    {"type":"text","id":"quote_link","label":"Quote page path","default":"/pages/get-a-quote"},
+    {"type":"text","id":"button_label","label":"Button label","default":"Get my free mockup"},
+    {"type":"textarea","id":"after","label":"Text under the button"},
+    {"type":"richtext","id":"footnote","label":"Footnote"},
+    {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":72},
+    {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":72}
+  ],
+  "blocks":[{"type":"option","name":"Job","settings":[
+    {"type":"select","id":"group","label":"Group","default":"van","options":[{"value":"van","label":"Van or car"},{"value":"shop","label":"Shop window"},{"value":"office","label":"Office glass"},{"value":"signs","label":"Sign or wall"},{"value":"stickers","label":"Stickers and posters (ordered online)"}]},
+    {"type":"text","id":"name","label":"Name"},
+    {"type":"text","id":"detail","label":"Detail"},
+    {"type":"number","id":"amount","label":"Price in pounds"},
+    {"type":"text","id":"prefix","label":"Before the price","info":"For example: from"},
+    {"type":"text","id":"suffix","label":"After the price in the list","info":"For example: /m²"},
+    {"type":"text","id":"unit","label":"Line under the big price","default":"fitted"},
+    {"type":"text","id":"extra_label","label":"Tick-box extra","info":"For example: High roof (+£150 each)"},
+    {"type":"number","id":"extra_amount","label":"Extra price in pounds, each"},
+    {"type":"text","id":"qty_label","label":"Quantity question","info":"Leave blank for no quantity buttons. For example: How many vans?"},
+    {"type":"url","id":"link","label":"Button goes to","info":"Leave blank to send people to the quote form"},
+    {"type":"text","id":"link_label","label":"Button label","info":"Only used with the link above"},
+    {"type":"text","id":"after","label":"Text under the button","info":"Only used with the link above"}
+  ]}],
+  "presets":[{"name":"VE Price picker"}]
+}
+{% endschema %}

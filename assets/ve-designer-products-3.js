@@ -390,7 +390,7 @@
     steps: [
       { t: 'chips', id: 'src', free: true, label: 'Your IDs', v: 'Generate', opts: ['Generate', 'Paste a list', 'Upload a CSV'], help: 'Make a numbered run here, paste your own list, or upload a CSV exported from your spreadsheet or stock system.' },
       { t: 'gen', id: 'gen', when: isGen },
-      { t: 'area', id: 'list', v: '', ph: 'PLANT-0041\nPLANT-0042\nPLANT-0107', help: 'One ID per line. Letters, numbers, dash, slash, dot. Up to 20 characters each.', when: isPaste },
+      { t: 'area', id: 'list', code: true, v: '', ph: 'PLANT-0041\nPLANT-0042\nPLANT-0107', help: 'One ID per line. Letters, numbers, dash, slash, dot. Up to 20 characters each.', when: isPaste },
       { t: 'upload', id: 'idfile', cap: 'Upload CSV of IDs', prop: 'ID file', accept: '.csv,.txt,.xlsx', types: '.CSV · also .TXT or .XLSX · one label per row', readText: true, when: isFile, sample: function () { return ID_SAMPLE; } },
       { t: 'info', when: isFile, html: function (s, api) { var f = api.file('idfile'); return (f && f.text ? '<b>' + idRows(s, api).length + ' labels read from ' + api.esc(f.name) + '.</b> ' + (readCsv(f).left.length ? '<b>Not used: ' + readCsv(f).left.map(api.esc).join(', ') + '.</b> ' : '') : '') + 'One row per label. Only the ID is needed. Fill in any other column and it replaces the choice below for that label: line above, extra line, code type, code data, text colour, background colour, font, size and material. Leave a cell blank to use the choice below.'; } },
       { t: 'text', id: 'fcount', label: 'How many IDs are in the file', v: '', max: 4, ph: '250', when: function (s, api) { var f = api.file('idfile'); return isFile(s) && f && !f.text; }, help: 'We can’t read an Excel file here, so tell us how many and we check it against the file. For a preview and every column on this page, save it as a CSV.' },
@@ -404,7 +404,7 @@
       { t: 'cards', id: 'lam', label: 'Laminate', ask: 'Clear laminate over the print?', v: 'No', opts: [['No', 'For indoors'], ['Yes', 'For plant, tools and outdoor use']], when: lamAsked },
       { t: 'colour', id: 'ink', label: 'Text colour', v: 'Black', palette: 'print' },
       { t: 'colour', id: 'bg', label: 'Background colour', v: 'White', palette: 'print', when: function (s) { return s.mat !== 'Silver polyester'; }, help: 'A code always sits on white, so it still scans on a coloured label.' },
-      { t: 'info', html: function (s, api) { var R = idRows(s, api), h = isPaste(s) && !tabs(s) && pasted(s, api).head; return '<b>' + idCount(s, api) + ' labels</b>, one per ID.' + (h ? ' Your heading “' + api.esc(h) + '” is left out.' : '') + (R.length > 3 ? '<details class="ved-all"><summary>Read the whole list</summary><p>' + R.map(function (e) { return api.esc(e.id); }).join('<br>') + '</p></details>' : ''); } },
+      { t: 'info', html: function (s, api) { var R = idRows(s, api), h = isPaste(s) && !tabs(s) && pasted(s, api).head; return '<b>' + idCount(s, api) + ' labels</b>, one per ID.' + (h ? ' Your heading “' + api.esc(h) + '” is left out.' : '') + (R.length > 3 ? '<details class="ved-all"><summary>Read the whole list</summary><p class="ved-code">' + R.map(function (e) { return api.esc(e.id); }).join('<br>') + '</p></details>' : ''); } },
       { t: 'confirm', id: 'ok', text: 'I’ve checked the first and last ID in the preview.' }
     ],
     qty: function (s, api) { return idCount(s, api) || 1; },

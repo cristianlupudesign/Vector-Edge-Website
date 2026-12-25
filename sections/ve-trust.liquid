@@ -1,0 +1,35 @@
+{%- comment -%} Vector Edge trust strip {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-trust { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-trust__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ve-gap); }
+  .ve-trust__item { display:flex; align-items:center; gap:1.2rem; }
+  .ve-trust__item svg { flex:none; width:2.4rem; height:2.4rem; color:var(--ve-accent); }
+  .ve-trust__t { font:700 1.6rem/1.2 var(--font-heading-family); text-transform:uppercase; }
+  .ve-trust__s { font-size:1.4rem; font-weight:500; line-height:1.4; color:var(--ve-muted); }
+  @media (min-width:750px){ #shopify-section-{{ section.id }} .ve-trust__grid { grid-template-columns:repeat({{ section.blocks.size }},minmax(0,1fr)); } }
+</style>
+<div class="ve-trust color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-trust__grid">
+    {%- for block in section.blocks -%}
+    <div class="ve-trust__item" {{ block.shopify_attributes }}>
+      {% render 've-check' %}
+      <div><div class="ve-trust__t">{{ block.settings.title }}</div><div class="ve-trust__s">{{ block.settings.subtitle }}</div></div>
+    </div>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "VE Trust strip",
+  "tag": "section",
+  "class": "ve-section ve-section--trust",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-4" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min":0,"max":80,"step":4,"unit":"px","default":28 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min":0,"max":80,"step":4,"unit":"px","default":28 }
+  ],
+  "blocks": [ { "type": "item", "name": "Item", "settings": [ { "type":"text","id":"title","label":"Title","default":"Mockup & price in 48 hrs" }, { "type":"text","id":"subtitle","label":"Subtitle","default":"Fast, no-obligation" } ] } ],
+  "max_blocks": 4,
+  "presets": [ { "name": "VE Trust strip", "blocks": [ {"type":"item","settings":{"title":"Mockup & price in 48 hrs","subtitle":"Fast, no-obligation"}}, {"type":"item","settings":{"title":"Mobile fitting","subtitle":"We come to you"}}, {"type":"item","settings":{"title":"West London based","subtitle":"UK-wide on request"}}, {"type":"item","settings":{"title":"Trade-grade vinyl","subtitle":"Built to last"}} ] } ]
+}
+{% endschema %}

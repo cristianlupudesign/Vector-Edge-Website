@@ -1,0 +1,26 @@
+{%- comment -%} Vector Edge stat band {%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-st { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-st__inner { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.4rem var(--ve-gap); }
+  .ve-st__num { font:700 clamp(3.4rem,5vw,5.6rem)/1 var(--font-heading-family); color:var(--ve-accent); }
+  .ve-st__lab { margin-top:.8rem; font-size:1.5rem; font-weight:500; line-height:1.4; color:var(--ve-muted); }
+  @media (min-width:750px){ #shopify-section-{{ section.id }} .ve-st__inner { grid-template-columns:repeat({{ section.blocks.size }},minmax(0,1fr)); } }
+</style>
+<div class="ve-st color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-st__inner">
+    {%- for block in section.blocks -%}
+    <div class="ve-st__cell" {{ block.shopify_attributes }}><div class="ve-st__num">{{ block.settings.number }}</div><div class="ve-st__lab">{{ block.settings.label }}</div></div>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name":"VE Stats", "tag":"section", "class":"ve-section ve-section--stats",
+  "settings":[
+    {"type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-2"},
+    {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":56},
+    {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":56}
+  ],
+  "blocks":[{"type":"stat","name":"Stat","settings":[{"type":"text","id":"number","label":"Number","default":"48h"},{"type":"text","id":"label","label":"Label","default":"Mockup & price turnaround"}]}],
+  "max_blocks":4,
+  "presets":[{"name":"VE Stats","blocks":[{"type":"stat","settings":{"number":"48h","label":"Free mockup & price"}},{"type":"stat","settings":{"number":"5–7yr","label":"Cast vinyl durability"}},{"type":"stat","settings":{"number":"0","label":"Garage drop-offs — we come to you"}},{"type":"stat","settings":{"number":"West","label":"London base, UK-wide on request"}}]}] }
+{% endschema %}

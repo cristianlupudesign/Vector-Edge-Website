@@ -6,7 +6,8 @@
   social, QR code, accreditations, highlight badge, stripe text. Each
   can be switched on or off; what the customer types or uploads stays when the design or vehicle
   changes (and after a reload, localStorage). Designs only arrange it: ve-vd2-designs.js.
-  Engine: ve-vd2-parts.js (decal pieces) + ve-vd2-layout.js · vehicles: ve-vd2-vehicles.js · page: ve-vd2.js · styles: ve-4x4.css + ve-vd2.css
+  Engine: ve-vd2-parts.js (decal pieces) + ve-vd2-layout.js · vehicles: ve-vd2-vehicles.js · page: ve-vd2.js
+  Styles: steps, choices, fields, messages and the pay bar are the shared designers' (ve-editor-brand.css); ve-4x4.css and ve-vd2.css hold what only a vehicle needs
   Previous version (SVG outline sheets + photo tab): src/vectoredge/backup-2026-10-24/page.van-designer.pre-vd2.liquid
   Cart anchor: product 'custom-van-design', one variant per £ total. The logo file is uploaded
   with the line item (FormData to /cart/add.js puts a link to it on the order).
@@ -23,139 +24,149 @@
 {%- assign vd2_open = 'k.webp,w.webp,paint.png,m0.png' | split: ',' -%}
 {%- for f in vd2_open -%}<link rel="preload" as="image" href="{{ vd2_base }}ve-4x4-427511376-{{ f }}" crossorigin="anonymous">{%- endfor -%}
 
-<div class="v4d vd2 vd2-wait" id="vd2">
-  <div class="v4-wrap">
-    <a class="v4-back" href="/pages/design-online">&larr; All designers</a>
-    <span class="v4-eyebrow">Design online · Made in Ruislip</span>
-    <h1 class="v4-h1">Van <em>Graphics</em></h1>
-    <p class="v4-intro">See your name on your van. We fit it, or post it to you.</p>
-
-    {%- comment -%} Shown instead of the designer when the browser can't draw the van (an old phone, or 3D graphics switched off) {%- endcomment -%}
-    <div class="vd2-nopic v4-hide" id="vd2-nopic">
-      <h2>We'll draw it for you</h2>
-      <p>This browser can't show the van picture. Open this page on another phone or computer, or tell us your name and your van. We'll send you a free mockup and price within 48 hours.</p>
-      <a class="v4-cta" href="/pages/get-a-quote?service=van">Get a free mockup and price &rarr;</a>
-      <p>Rather talk? Call or WhatsApp <a href="tel:+447348580359">07348 580 359</a>.</p>
+<div class="ved v4d vd2 vd2-wait" id="vd2">
+  <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
+  <div class="ved-shell">
+    <div class="ved-head">
+      <div>
+        <span class="ved-eyebrow">Design online · Made in Ruislip</span>
+        <h1 class="ved-name">Van <em>graphics</em></h1>
+      </div>
+      <p class="ved-facts">See your name on your van. We fit it, or post it to you.</p>
     </div>
-    <noscript><style>.v4d .vd2-nopic.v4-hide { display: block !important; } .v4d .v4-grid { display: none; }</style></noscript>
 
-    <div class="v4-grid">
-      <div class="v4-controls">
-        <div class="vd2-start"><label for="vd2-first">Start here: your business name</label><input type="text" id="vd2-first" maxlength="60" placeholder="Type it and see it on the van" autocomplete="organization" enterkeyhint="done">
-          <p class="vd2-under"><span>You see a proof before we cut</span> <button type="button" class="vd2-link" id="vd2-share">Save or send this picture</button></p></div>
-        {%- comment -%} Eight ready starting points (ve-van-trades.js), folded away once one is picked. The same eight are on /pages/van-trades {%- endcomment -%}
-        <div class="vd2-trades open" id="vd2-trades">
-          <button type="button" class="vd2-topen" id="vd2-topen" aria-expanded="true" aria-controls="vd2-tiles"><span id="vd2-tname">Start from your trade</span><span class="vd2-tgo" id="vd2-tgo" aria-hidden="true"></span></button>
-          <p class="vd2-tline" id="vd2-tline">It puts a design and a list of services on the van. Change anything after.</p>
-          <div class="vd2-tiles" id="vd2-tiles"></div>
-          <button type="button" class="vd2-link v4-hide" id="vd2-tmine">Put my own services back</button>
-        </div>
-        <div class="v4-step">
-          <p class="v4-label"><b>01</b> Your vehicle</p>
-          <div class="v4-cards" id="vd2-vehicles"></div>
-          {%- comment -%} Only for a trailer or a box van: the customer types the flat part, the picture is drawn to it. Empty boxes are fine: our example then, and the order says so {%- endcomment -%}
-          <div class="vd2-size v4-hide" id="vd2-size">
-            <p class="vd2-sizeh">The flat part of one side</p>
-            <div class="vd2-sizer">
-              <label for="vd2-size-w">Width<span class="b"><input type="text" id="vd2-size-w" inputmode="decimal" maxlength="9" autocomplete="off"><i>cm</i></span></label>
-              <label for="vd2-size-h">Height<span class="b"><input type="text" id="vd2-size-h" inputmode="decimal" maxlength="9" autocomplete="off"><i>cm</i></span></label>
-            </div>
-            <p class="vd2-eg" id="vd2-size-eg" role="status"></p>
-            <p class="v4-note">Measure only the flat, smooth part. Leave out trims, rivets, hinges, windows, vents and the ramp hinge. The other side gets the same.</p>
-            <p class="vd2-sizeh">The back</p>
-            <div class="vd2-plats" id="vd2-size-backs"></div>
-            <div id="vd2-size-back">
-              <div class="vd2-sizer">
-                <label for="vd2-size-bw">Width<span class="b"><input type="text" id="vd2-size-bw" inputmode="decimal" maxlength="9" autocomplete="off"><i>cm</i></span></label>
-                <label for="vd2-size-bh">Height<span class="b"><input type="text" id="vd2-size-bh" inputmode="decimal" maxlength="9" autocomplete="off"><i>cm</i></span></label>
-              </div>
-            </div>
-            <p class="v4-note" id="vd2-size-bhint"></p>
-            <p class="vd2-sizel" id="vd2-size-line" role="status"></p>
-            <p class="v4-note">Smooth sides only. Ribbed, hammered or peeling? Send us a photo first, on WhatsApp 07348 580 359.</p>
-          </div>
-          <p class="v4-note">Minibus, tipper or HGV? <a href="/pages/get-a-quote">Get a free mockup</a> and we'll draw it on your vehicle.</p>
-          <label style="margin-top:16px;">Vehicle colour · <span id="vd2-paint-name" style="text-transform:none;letter-spacing:0;"></span></label>
-          <div class="v4-swrow" id="vd2-paint"></div>
-          <div class="v4-fields" style="margin-top:14px;">
-            <div class="v4-f show"><label for="vd2-make" id="vd2-makel">Make &amp; model</label><input type="text" id="vd2-make" maxlength="100" placeholder="e.g. Ford Transit Custom 2021"></div>
-            <div class="v4-f show" id="vd2-regf"><label for="vd2-reg">…or your registration</label>
-              <div class="v4-plate"><span class="gb">UK</span><input type="text" id="vd2-reg" maxlength="8" placeholder="AB12 CDE" autocapitalize="characters"></div>
-            </div>
-          </div>
-          <p class="v4-note" id="vd2-exact">We cut the graphics to fit your exact vehicle.</p>
-        </div>
-
-        <div class="v4-step">
-          <p class="v4-label"><b>02</b> Who fits it?</p>
-          <div class="vd2-fitmode">
-            <button type="button" class="vd2-fitopt" data-fit="fitted"><span class="t">We fit it</span><span class="s">We come to you, price by postcode</span></button>
-            <button type="button" class="vd2-fitopt" data-fit="supply"><span class="t">I fit it myself</span><span class="s">Kit posted to you, delivery included</span></button>
-          </div>
-          <p class="vd2-fitresult v4-hide" id="vd2-kitnote">It comes ready to stick on, on a backing sheet with tape over the front. Fit it dry, and not below 10°C. <a href="/pages/guides#cut-vinyl" target="_blank">How to fit it, step by step</a>. Stuck? Send us a photo on WhatsApp, 07348 580 359.</p>
-          <div class="v4-hide" id="vd2-fitpc" style="margin-top:12px;">
-            <label for="vd2-postcode">Your postcode</label>
-            <div class="vd2-pcrow"><input type="text" id="vd2-postcode" autocomplete="postal-code" maxlength="8" placeholder="e.g. HA4 8NQ"><button type="button" id="vd2-pccheck">Check</button></div>
-            <p class="vd2-fitresult" id="vd2-fitresult">We come to you from Ruislip. Type your postcode for the price.</p>
-          </div>
-        </div>
-
-        <div class="v4-step">
-          <p class="v4-label"><b>03</b> Your details</p>
-          <p class="v4-note" style="margin:0 0 12px;">Tick what you want on the vehicle. Untick to take it off: what you typed is kept if you want it back.</p>
-          <div class="vd2-elements" id="vd2-elements"></div>
-        </div>
-
-        <div class="v4-step">
-          <p class="v4-label"><b>04</b> Choose a design</p>
-          <p class="vd2-dropped v4-hide" id="vd2-room" role="status" style="margin:0 0 10px;"></p>
-          <div class="v4-cards v4-designs vd2-designs" id="vd2-designs"></div>
-        </div>
-
-        <div class="v4-step">
-          <p class="v4-label"><b>05</b> Vinyl colours &amp; font</p>
-          <div id="vd2-slots"></div>
-          <button type="button" class="vd2-link v4-hide" id="vd2-reset">Back to this design's own colours</button>
-          <label for="vd2-font" style="margin-top:14px;">Lettering font</label>
-          <select id="vd2-font"></select>
-        </div>
-
-        {%- comment -%} Optional: the same kit for more vans. Numbers and registrations only show from two. The designer works without this step too: delete the block to take it out {%- endcomment -%}
-        <div class="v4-step">
-          <p class="v4-label"><b>06</b> <span id="vd2-many-q">How many vans like this?</span></p>
-          <div class="vd2-plats vd2-many" id="vd2-many" role="group" aria-labelledby="vd2-many-q"></div>
-          <p class="vd2-sizel" id="vd2-many-line" role="status"></p>
-          <div class="vd2-size v4-hide" id="vd2-many-more">
-            <div class="vd2-el" id="vd2-run-row">
-              <label class="vd2-tg"><input type="checkbox" id="vd2-run" aria-labelledby="vd2-run-name"><span></span></label>
-              <div class="vd2-eb"><span class="vd2-en" id="vd2-run-name">A number on each van</span>
-                <label for="vd2-run-from">First number</label><input type="text" id="vd2-run-from" maxlength="8" autocapitalize="characters" autocomplete="off">
-                <span class="vd2-hint" id="vd2-run-hint"></span></div>
-            </div>
-            <label for="vd2-regs" id="vd2-regsl">Registrations, one per line, if you like</label>
-            <textarea id="vd2-regs" rows="3" maxlength="120" placeholder="AB12 CDE&#10;AB12 CDF&#10;AB12 CDG" autocapitalize="characters" autocomplete="off"></textarea>
-            <p class="v4-note" id="vd2-regs-note" role="status"></p>
-          </div>
+    <div class="ved-grid v4-grid">
+      <div class="ved-stagecol v4-side">
+        <div class="ved-stagewrap">
+          <div class="ved-stage v4-stage"><canvas id="vd2-canvas" width="1500" height="1000" aria-label="Preview of your design on the vehicle"></canvas><p class="vd2-tip" id="vd2-tip">Press the van to look closer</p><p class="vd2-tip vd2-times v4-hide" id="vd2-times"></p></div>
+          <div class="ved-views v4-views" id="vd2-views" role="group" aria-label="Which side you see"></div>
+          <p class="ved-stagefoot ved-foot2">Indicative preview: we design and proof properly before anything is cut</p>
+          <p class="ved-note is-warn v4-hide" id="vd2-dropped" role="status"></p>
         </div>
       </div>
 
-      <div class="v4-side">
-        <div class="v4-views" id="vd2-views"></div>
-        <div class="v4-preview">
-          <div class="v4-stage"><canvas id="vd2-canvas" width="1500" height="1000" aria-label="Preview of your design on the vehicle"></canvas><p class="vd2-tip" id="vd2-tip">Press the van to look closer</p><p class="vd2-tip vd2-times v4-hide" id="vd2-times"></p></div>
-          <div class="v4-ind">Indicative preview: we design and proof properly before anything is cut</div>
+      <div class="ved-rail v4-controls">
+        <div class="ved-step vd2-start">
+          <label class="ved-label" for="vd2-first">Start here: your business name</label>
+          <input type="text" class="ved-field" id="vd2-first" maxlength="60" placeholder="Type it and see it on the van" autocomplete="organization" enterkeyhint="done">
+          <p class="ved-sub vd2-under"><span>You see a proof before we cut.</span> <button type="button" class="ved-link" id="vd2-share">Save or send this picture</button></p>
         </div>
-        <p class="vd2-dropped v4-hide" id="vd2-dropped" role="status"></p>
-        <div class="vd2-buy">
-          <div class="vd2-price"><span class="t" id="vd2-pt">Kit, posted</span><span class="p" id="vd2-pp">£189</span></div>
-          <button type="button" class="v4-cta ghost" id="vd2-add">Buy the kit</button>
-          <a class="v4-cta" id="vd2-quote" href="/pages/get-a-quote?service=van">Get a fitted price →</a>
-          <button type="button" class="v4-cta ghost" id="vd2-save">Save this picture</button>
+
+        {%- comment -%} Eight ready starting points (ve-van-trades.js), folded away once one is picked. The same eight are on /pages/van-trades {%- endcomment -%}
+        <div class="ved-step vd2-trades open" id="vd2-trades">
+          <button type="button" class="ved-label vd2-topen" id="vd2-topen" aria-expanded="true" aria-controls="vd2-tiles"><span id="vd2-tname">Start from your trade</span><span class="ved-opt vd2-tgo" id="vd2-tgo" aria-hidden="true"></span></button>
+          <p class="ved-sub" id="vd2-tline">It puts a design and a list of services on the van. Change anything after.</p>
+          <div class="vd2-tiles" id="vd2-tiles"></div>
+          <button type="button" class="ved-link ved-same v4-hide" id="vd2-tmine">Put my own services back</button>
+        </div>
+
+        <div class="ved-step v4-step">
+          <p class="ved-label v4-label"><b>01</b> Your vehicle</p>
+          <div class="ved-cards v4-cards" id="vd2-vehicles"></div>
+          {%- comment -%} Only for a trailer or a box van: the customer types the flat part, the picture is drawn to it. Empty boxes are fine: our example then, and the order says so {%- endcomment -%}
+          <div class="vd2-size v4-hide" id="vd2-size">
+            <p class="se-lab">The flat part of one side</p>
+            <div class="ved-dims">
+              <label class="ved-dim" for="vd2-size-w"><input type="text" id="vd2-size-w" inputmode="decimal" maxlength="9" autocomplete="off" aria-label="Width of the side in cm"><span>cm wide</span></label>
+              <label class="ved-dim" for="vd2-size-h"><input type="text" id="vd2-size-h" inputmode="decimal" maxlength="9" autocomplete="off" aria-label="Height of the side in cm"><span>cm high</span></label>
+            </div>
+            <p class="ved-sub" id="vd2-size-eg" role="status"></p>
+            <p class="ved-sub">Measure only the flat, smooth part. Leave out trims, rivets, hinges, windows, vents and the ramp hinge. The other side gets the same.</p>
+            <p class="se-lab">The back</p>
+            <div class="ved-chips vd2-backs" id="vd2-size-backs" role="group" aria-label="The back"></div>
+            <div id="vd2-size-back">
+              <div class="ved-dims">
+                <label class="ved-dim" for="vd2-size-bw"><input type="text" id="vd2-size-bw" inputmode="decimal" maxlength="9" autocomplete="off" aria-label="Width of the back in cm"><span>cm wide</span></label>
+                <label class="ved-dim" for="vd2-size-bh"><input type="text" id="vd2-size-bh" inputmode="decimal" maxlength="9" autocomplete="off" aria-label="Height of the back in cm"><span>cm high</span></label>
+              </div>
+            </div>
+            <p class="ved-sub" id="vd2-size-bhint"></p>
+            <p class="vd2-sizel" id="vd2-size-line" role="status"></p>
+            <p class="ved-sub">Smooth sides only. Ribbed, hammered or peeling? Send us a photo first, on WhatsApp 07348 580 359.</p>
+          </div>
+          <p class="ved-sub">Minibus, tipper or HGV? <a href="/pages/get-a-quote">Get a free mockup</a> and we'll draw it on your vehicle.</p>
+          <p class="se-lab">Vehicle colour <span>· <span id="vd2-paint-name"></span></span></p>
+          <div class="ved-swatches v4-swrow" id="vd2-paint"></div>
+          <div class="v4-fields">
+            <div class="v4-f show"><label class="se-lab" for="vd2-make" id="vd2-makel">Make &amp; model</label><input type="text" class="ved-field" id="vd2-make" maxlength="100" placeholder="e.g. Ford Transit Custom 2021"></div>
+            <div class="v4-f show" id="vd2-regf"><label class="se-lab" for="vd2-reg">Or your registration</label>
+              <div class="v4-plate"><span class="gb">UK</span><input type="text" id="vd2-reg" maxlength="8" placeholder="AB12 CDE" autocapitalize="characters"></div>
+            </div>
+          </div>
+          <p class="ved-sub" id="vd2-exact">We cut the graphics to fit your exact vehicle.</p>
+        </div>
+
+        <div class="ved-step v4-step">
+          <p class="ved-label v4-label"><b>02</b> Who fits it?</p>
+          <div class="ved-cards vd2-fitmode">
+            <button type="button" class="ved-card vd2-fitopt" data-fit="fitted" aria-pressed="false"><span class="h t">We fit it</span><span class="s">We come to you, price by postcode</span></button>
+            <button type="button" class="ved-card vd2-fitopt" data-fit="supply" aria-pressed="false"><span class="h t">I fit it myself</span><span class="s">Kit posted to you, delivery included</span></button>
+          </div>
+          <p class="ved-sub v4-hide" id="vd2-kitnote">It comes ready to stick on, on a backing sheet with tape over the front. Fit it dry, and not below 10°C. <a href="/pages/guides#cut-vinyl" target="_blank">How to fit it, step by step</a>. Stuck? Send us a photo on WhatsApp, 07348 580 359.</p>
+          <div class="vd2-fitpc v4-hide" id="vd2-fitpc">
+            <label class="se-lab" for="vd2-postcode">Your postcode</label>
+            <div class="vd2-pcrow"><input type="text" class="ved-field" id="vd2-postcode" autocomplete="postal-code" maxlength="8" placeholder="HA4 8NQ"><button type="button" class="ved-btn is-quote" id="vd2-pccheck">Check</button></div>
+            <p class="ved-sub vd2-fitresult" id="vd2-fitresult" role="status">We come to you from Ruislip. Type your postcode for the price.</p>
+          </div>
+        </div>
+
+        <div class="ved-step v4-step">
+          <p class="ved-label v4-label"><b>03</b> Your details</p>
+          <p class="ved-sub">Tick what you want on the vehicle. Untick to take it off: what you typed is kept if you want it back.</p>
+          <div class="vd2-elements" id="vd2-elements"></div>
+        </div>
+
+        <div class="ved-step v4-step">
+          <p class="ved-label v4-label"><b>04</b> Choose a design</p>
+          <p class="ved-note is-warn v4-hide" id="vd2-room" role="status"></p>
+          <div class="ved-cards v4-cards vd2-designs" id="vd2-designs"></div>
+          <button type="button" class="ved-btn is-quote v4-all v4-hide" id="vd2-all"></button>
+        </div>
+
+        <div class="ved-step v4-step">
+          <p class="ved-label v4-label"><b>05</b> Vinyl colours &amp; font</p>
+          <div class="v4-slots" id="vd2-slots"></div>
+          <button type="button" class="ved-link ved-same v4-hide" id="vd2-reset">Back to this design's own colours</button>
+          <p class="ved-sub">Screen colours are a guide.</p>
+          <label class="se-lab" for="vd2-font">Lettering font</label>
+          <select class="ved-select" id="vd2-font"></select>
+        </div>
+
+        {%- comment -%} Optional: the same kit for more vans. Numbers and registrations only show from two. The designer works without this step too: delete the block to take it out {%- endcomment -%}
+        <div class="ved-step v4-step">
+          <p class="ved-label v4-label"><b>06</b> <span id="vd2-many-q">How many vans like this?</span></p>
+          <div class="ved-chips vd2-many" id="vd2-many" style="--c:6" role="group" aria-labelledby="vd2-many-q"></div>
+          <p class="ved-sub" id="vd2-many-line" role="status"></p>
+          <div class="vd2-more v4-hide" id="vd2-many-more">
+            <div class="vd2-el" id="vd2-run-row">
+              <label class="ved-check vd2-tg"><input type="checkbox" id="vd2-run"><span id="vd2-run-name">A number on each van</span></label>
+              <div class="vd2-eb"><label class="ved-sub" for="vd2-run-from">First number</label><input type="text" class="ved-field" id="vd2-run-from" maxlength="8" autocapitalize="characters" autocomplete="off">
+                <p class="ved-sub vd2-hint" id="vd2-run-hint"></p></div>
+            </div>
+            <label class="se-lab" for="vd2-regs" id="vd2-regsl">Registrations, one per line, if you like</label>
+            <textarea class="ved-area" id="vd2-regs" rows="3" maxlength="120" placeholder="AB12 CDE&#10;AB12 CDF&#10;AB12 CDG" autocapitalize="characters" autocomplete="off"></textarea>
+            <p class="ved-sub" id="vd2-regs-note" role="status"></p>
+          </div>
+        </div>
+
+        <div class="ved-pricebar vd2-buy">
           <div class="v4-msg" id="vd2-msg"></div>
+          <div class="vd2-price"><span class="t" id="vd2-pt">Kit, posted</span><span class="p" id="vd2-pp">£189</span></div>
+          <button type="button" class="ved-btn v4-cta ghost" id="vd2-add">Buy the kit</button>
+          <a class="ved-btn v4-cta" id="vd2-quote" href="/pages/get-a-quote?service=van">Get a fitted price</a>
         </div>
       </div>
     </div>
   </div>
+
+  {%- comment -%} Shown instead of the designer when the browser can't draw the van (an old phone, or 3D graphics switched off) {%- endcomment -%}
+  <div class="vd2-nopic v4-hide" id="vd2-nopic">
+    <h2>We'll draw it for you</h2>
+    <p>This browser can't show the van picture. Open this page on another phone or computer, or tell us your name and your van. We'll send you a free mockup and price within 48 hours.</p>
+    <a class="ved-btn v4-cta" href="/pages/get-a-quote?service=van">Get a free mockup and price</a>
+    <p>Rather talk? Call or WhatsApp <a href="tel:+447348580359">07348 580 359</a>.</p>
+  </div>
+  <noscript><style>.v4d .vd2-nopic.v4-hide { display: block !important; } .v4d .v4-grid { display: none; }</style></noscript>
 </div>
 
 <script>

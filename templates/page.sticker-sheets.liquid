@@ -19,13 +19,14 @@
 {%- assign sheets_any = '<b>Any picture works.</b> We find its outline and cut 2&nbsp;mm outside it: the pink line shows where. A photo gets rounded corners.' -%}
 {%- assign sheets_none = '<b>Got a PDF, or only an idea?</b> <a href="/pages/get-a-quote">Get a free mockup and price</a> and we’ll lay the sheet out for you.' -%}
 {%- assign sheets_scale = 'For scale: a £1 coin is 2.3&nbsp;cm across and a bank card 8.6&nbsp;cm wide.' -%}
-{%- assign sheets_white = 'We can’t print white: where your picture is white or clear, the film shows. The sheet above shows you how.' -%}
+{%- assign sheets_white = '<b>Check this:</b> we can’t print white. Where your picture is white or clear, the film shows, as in the preview.' -%}
 {%- assign sheets_laminate = 'Every sheet gets a clear film over the print, so the stickers stand up to rain and scratches. On a bottle or a mug: hand wash only.' -%}
 {%- assign sheets_same = 'All the sheets in one order are the same. Want a different one too? Add this one first, then make the next.' -%}
 {%- assign sheets_sticks = 'They stick to glass, metal and painted surfaces, laptops and phones. Not to silicone cases, fabric, rough walls, wheelie bins or most plastic tool boxes. Words under 2&nbsp;mm tall won’t be readable.' -%}
 {%- assign sheets_posted = 'A5 and A4 sheets are posted flat. A3 goes rolled or in a parcel.' -%}
 {%- assign sheets_tick = 'These are my own pictures, or I have permission to use them. What I see is what gets made.' -%}
-{%- assign sheets_look = 'Rather have us look at it first? Send us this sheet' -%}
+{%- assign sheets_look = 'Rather have us look at it first?' -%}
+{%- assign sheets_look_button = 'Send us this sheet' -%}
 {%- assign sheets_small_print = 'Colours on a screen can look a little different in print.' -%}
 
 {%- capture SHEETS_SETUP -%}
@@ -86,11 +87,11 @@
     "remove": "Remove this picture",
     "left": "Not on the sheet at the moment",
 
-    "blank": "This picture is white and we can’t print white, so it wouldn’t show. Use a darker version, or one with its background colour.",
-    "blankKeep": "Without its background this picture is white, and we can’t print white. Keep the background.",
-    "pale": "Most of this picture is white. We can’t print white, so that part shows the bare film.",
-    "soft": "This picture is small, so it will look soft at {size} cm. Make it smaller, or add a bigger file.",
-    "font": "If the lettering looks wrong or something is missing here, it isn’t inside the file. Save it as a PNG and add that.",
+    "blank": "Fix this first: this picture is white and we can’t print white, so it wouldn’t show. Use a darker version, or one with its background colour.",
+    "blankKeep": "Fix this first: without its background this picture is white, and we can’t print white. Keep the background.",
+    "pale": "Check this: most of this picture is white. We can’t print white, so that part shows the bare film.",
+    "soft": "Check this: this picture is small, so it will look soft at {size} cm. Make it smaller, or add a bigger file.",
+    "font": "Check this: if the lettering looks wrong or something is missing here, it isn’t inside the file. Save it as a PNG and add that.",
 
     "howEach": "How many of each",
     "howOne": "How many on the sheet",
@@ -102,40 +103,40 @@
     "tooSmall": "under 2.5 cm",
     "ownN": "How many",
     "ownSize": "Longest side, cm",
-    "moved": "{was} of each would be under 2.5 cm on {sheet}, so we made it {now}.",
+    "moved": "Check this: {was} of each would be under 2.5 cm on {sheet}, so we made it {now}.",
     "fits": "Everything fits on one {sheet} sheet.",
-    "over": "There is no room for {over} of these {n} on one {sheet} sheet. Make them smaller, take fewer or {bigger}.",
+    "over": "Fix this first: there is no room for {over} of these {n} on one {sheet} sheet. Make them smaller, take fewer or {bigger}.",
     "bigger": "pick a bigger sheet",
     "noBigger": "make a second sheet for some of them",
     "fitBtn": "Make them fit",
-    "least": "The smallest we can cut this one is {size} cm.",
-    "most": "The biggest that fits on {sheet} is {size} cm.",
-    "none": "Nothing on the sheet yet. Give at least one picture a number.",
+    "least": "Check this: the smallest we can cut this one is {size} cm.",
+    "most": "Check this: the biggest that fits on {sheet} is {size} cm.",
+    "none": "Still to do: give at least one picture a number. Nothing is on the sheet yet.",
 
     "cart": "Add to cart",
     "again": "Make another sheet",
     "byQuote": "By quote",
     "askPrice": "Ask us for a price",
 
-    "needPics": "Add your own pictures first. The sheet you see is only an example.",
-    "needTick": "One more thing: tick the box above to say you may use these pictures.",
-    "needFit": "Not everything fits on one {sheet} sheet yet. Make them smaller, take fewer or {bigger}.",
-    "needInk": "Picture {no} is white, so it wouldn’t show. Change it or remove it first.",
-    "thin": "One of your pictures is too long and thin for this sheet. Remove it or {bigger}.",
-    "wait": "One moment, still busy with your last tap.",
+    "needPics": "Still to do: add your own pictures. The sheet you see is only an example.",
+    "needTick": "Still to do: tick the box above to say you may use these pictures.",
+    "needFit": "Fix this first: not everything fits on one {sheet} sheet. Make them smaller, take fewer or {bigger}.",
+    "needInk": "Fix this first: picture {no} is white, so it wouldn’t show. Change it or remove it.",
+    "thin": "Fix this first: one of your pictures is too long and thin for this sheet. Remove it or {bigger}.",
+    "wait": "One moment: we’re still busy with your last tap.",
     "toQuote": "Taking you to the quote form with your sheet.",
 
-    "full": "{name}: left out, because a sheet takes 12 different pictures. Make a second sheet for the rest.",
-    "doc": "{name}: we can’t lay out this kind of file here. Save it as a PNG and add that.",
-    "heic": "{name}: this browser can’t open iPhone photo files. Save it as a JPG and add that.",
-    "kind": "{name}: this isn’t a picture. Add a PNG, JPG or SVG.",
-    "broken": "{name}: this won’t open, so the file may be damaged. Save it again as a PNG or JPG, then add that.",
-    "empty": "{name}: this file is empty. Choose it again, or save a new copy first.",
-    "nothing": "{name}: this is all white or see-through, so there is nothing to print. Add another picture.",
-    "huge": "{name}: this is too big for this page. Save a smaller copy, up to 8000 pixels wide, and add that.",
+    "full": "Not added: {name}. A sheet takes 12 different pictures. Make a second sheet for the rest.",
+    "doc": "Not added: {name}. We can’t lay out this kind of file here. Save it as a PNG and add that.",
+    "heic": "Not added: {name}. This browser can’t open iPhone photo files. Save it as a JPG and add that.",
+    "kind": "Not added: {name}. This isn’t a picture. Add a PNG, JPG or SVG.",
+    "broken": "Not added: {name}. This won’t open, so the file may be damaged. Save it again as a PNG or JPG, then add that.",
+    "empty": "Not added: {name}. This file is empty. Choose it again, or save a new copy first.",
+    "nothing": "Not added: {name}. This is all white or see-through, so there is nothing to print. Add another picture.",
+    "huge": "Not added: {name}. This is too big for this page. Save a smaller copy, up to 8000 pixels wide, and add that.",
     "send": "Or send us the file as it is and we’ll price it",
     "rest": "The others are on your sheet.",
-    "lost": "{name}: lost when the page closed. Please add again."
+    "lost": "Add this again: {name}. It was lost when the page closed."
   }
 }
 {%- endcapture -%}
@@ -161,7 +162,7 @@
   <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
 
   <section class="se-hero">
-    <h1 class="se-headline">{{ sheets_title }} <span class="hi">{{ sheets_title_marked }}</span></h1>
+    <h1 class="se-headline">{{ sheets_title }} <em>{{ sheets_title_marked }}</em></h1>
     <p class="se-sub">{{ sheets_intro }}</p>
   </section>
 
@@ -176,26 +177,26 @@
         </label>
         <div class="se-overlay is-hidden" id="se-overlay-work" role="status">
           <span class="big" id="se-work-label"></span>
-          <span class="ss-work" id="se-work-sub"></span>
+          <span class="small" id="se-work-sub"></span>
           <div class="se-progress"><div class="se-progress-bar" id="se-work-bar"></div></div>
         </div>
       </div>
       <p class="ss-cap" id="ss-cap"></p>
       <div class="se-legend">
-        <span class="se-legend-item"><span class="se-swatch" style="background:#EC008C;border-color:#EC008C"></span> WHERE WE CUT EACH STICKER</span>
-        <span class="se-legend-item"><span class="se-swatch is-rule"></span> SIZE OF THE SHEET</span>
+        <span class="se-legend-item"><span class="se-swatch" style="background:#EC008C;border-color:#EC008C"></span> Where we cut each sticker</span>
+        <span class="se-legend-item"><span class="se-swatch is-rule"></span> Size of the sheet</span>
       </div>
     </section>
 
     <aside class="se-controls">
       <div class="se-block">
-        <label class="se-label" for="ss-file"><b>01</b> / YOUR PICTURES</label>
+        <label class="se-label" for="ss-file"><b>01</b> Your pictures</label>
         <input type="file" id="ss-file" class="se-file" multiple accept="image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg">
         <label for="ss-file" class="se-upload-btn">
           <span id="ss-upload">Add your pictures</span>
           <span class="hint">PNG · JPG · SVG</span>
         </label>
-        <p class="se-note ss-warn" id="ss-files" role="status" hidden></p>
+        <p class="se-note" id="ss-files" role="status" hidden></p>
         <div class="ss-tiles" id="ss-pics" role="group" aria-label="Your pictures" hidden></div>
         <div class="ss-open" id="ss-open" hidden></div>
         <div id="ss-first">
@@ -205,16 +206,16 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>02</b> / SHEET SIZE</label>
-        <div class="se-fcards ss-three" id="ss-sheets">
+        <label class="se-label"><b>02</b> Sheet size</label>
+        <div class="se-fcards" id="ss-sheets" data-least="84">
           <button type="button" class="se-fcard is-active" data-key="A5"><i class="ss-paper" style="--w:15.5px;--h:22px" aria-hidden="true"></i><span class="head">A5</span><span class="sub">14.8 × 21 cm</span><span class="pct"></span></button>
           <button type="button" class="se-fcard" data-key="A4"><i class="ss-paper" style="--w:22px;--h:31px" aria-hidden="true"></i><span class="head">A4</span><span class="sub">21 × 29.7 cm</span><span class="pct"></span></button>
           <button type="button" class="se-fcard" data-key="A3"><i class="ss-paper" style="--w:31px;--h:44px" aria-hidden="true"></i><span class="head">A3</span><span class="sub">29.7 × 42 cm</span><span class="pct"></span></button>
         </div>
       </div>
 
-      <div class="se-block">
-        <label class="se-label"><b>03</b> / <span id="ss-counts-lab">How many of each</span></label>
+      <div class="se-block" role="group" aria-labelledby="ss-counts-lab">
+        <label class="se-label"><b>03</b> <span id="ss-counts-lab">How many of each</span></label>
         <div class="se-size-chips ss-counts" id="ss-counts"></div>
         <div class="ss-own" id="ss-own" hidden></div>
         <p class="se-note" id="ss-fit" role="status" hidden></p>
@@ -222,18 +223,18 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>04</b> / FILM</label>
-        <div class="se-fcards ss-three" id="se-bases">
+        <label class="se-label"><b>04</b> Film</label>
+        <div class="se-fcards" id="se-bases">
           <button type="button" class="se-fcard is-active" data-key="standard"><span class="head">White</span><span class="sub">For most jobs</span><span class="pct"></span></button>
-          <button type="button" class="se-fcard" data-key="holographic"><span class="head">Holo&shy;graphic</span><span class="sub">Rainbow shine</span><span class="pct"></span></button>
+          <button type="button" class="se-fcard" data-key="holographic"><span class="head">Holographic</span><span class="sub">Rainbow shine</span><span class="pct"></span></button>
           <button type="button" class="se-fcard" data-key="chrome"><span class="head">Chrome</span><span class="sub">Mirror finish</span><span class="pct"></span></button>
         </div>
-        <p class="se-note" id="ss-nowhite" hidden>{{ sheets_white }}</p>
+        <p class="se-note" id="ss-nowhite" data-hard hidden>{{ sheets_white }}</p>
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>05</b> / LAMINATE</label>
-        <div class="se-fcards ss-two" id="se-laminations">
+        <label class="se-label"><b>05</b> Laminate</label>
+        <div class="se-fcards" id="se-laminations">
           <button type="button" class="se-fcard is-active" data-key="glossy"><span class="head">Gloss</span><span class="sub">Shiny</span><span class="pct"></span></button>
           <button type="button" class="se-fcard" data-key="matte"><span class="head">Matt</span><span class="sub">No glare</span><span class="pct"></span></button>
         </div>
@@ -241,7 +242,7 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label" for="se-qty"><b>06</b> / HOW MANY SHEETS</label>
+        <label class="se-label" for="se-qty"><b>06</b> How many sheets</label>
         <div class="se-qty-row">
           <button type="button" class="se-qty-btn" data-step="-1" aria-label="One sheet fewer">−</button>
           <input type="number" id="se-qty" value="1" min="1" step="1" inputmode="numeric" autocomplete="off">
@@ -255,31 +256,30 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label" for="se-notes"><b>07</b> / NOTES FOR US</label>
+        <label class="se-label" for="se-notes"><b>07</b> Notes for us</label>
         <textarea class="se-notes" id="se-notes" maxlength="400" placeholder="Where will they go? Anything we should know, a deadline…"></textarea>
         <p class="se-subnote">{{ sheets_sticks }}</p>
         <p class="se-subnote">{{ sheets_posted }}</p>
-        <label class="ss-tick"><input type="checkbox" id="ss-ok" autocomplete="off"> <span>{{ sheets_tick }}</span></label>
+        <label class="ved-check ss-tick"><input type="checkbox" id="ss-ok" autocomplete="off"> <span>{{ sheets_tick }}</span></label>
       </div>
 
       <p class="se-post" id="se-post"></p>
       <div class="ve-paybar">
         <div class="se-summary">
           <div class="se-summary-row">
-            <span>PRICE EACH</span><span class="val" id="se-unit-price"></span>
+            <span>Price each</span><span class="val" id="se-unit-price"></span>
           </div>
           <div class="se-summary-row is-total">
-            <span id="se-total-lab">TOTAL</span><span class="val" id="se-total"></span>
+            <span id="se-total-lab">Total</span><span class="val" id="se-total"></span>
           </div>
         </div>
         <button type="button" class="se-cart" id="se-cart">
           <span>Add to cart</span>
-          <span class="arrow">→</span>
         </button>
       </div>
 
       <div class="se-flash" id="se-flash" role="status"></div>
-      <p class="ss-look"><button type="button" class="se-swap" id="ss-ask">{{ sheets_look }}</button></p>
+      <p class="se-disclaimer">{{ sheets_look }} <button type="button" class="se-swap" id="ss-ask">{{ sheets_look_button }}</button></p>
       <div class="se-disclaimer">{{ sheets_small_print }}</div>
     </aside>
   </div>

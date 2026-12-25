@@ -6,46 +6,41 @@
   Prices here are typed by hand: change them when the prices of the van designer change.
 {%- endcomment -%}
 <style>
-  #shopify-section-{{ section.id }} .ve-vt { padding:{{ section.settings.padding_top }}px 2rem {{ section.settings.padding_bottom }}px; }
-  #shopify-section-{{ section.id }} .ve-vt__inner { width:100%; max-width:calc(var(--page-width, 120rem) - 10rem); margin:0 auto; }
-  #shopify-section-{{ section.id }} .ve-vt__head { max-width:760px; margin-bottom:2.8rem; }
-  #shopify-section-{{ section.id }} .ve-vt__eyebrow { color:rgb(var(--color-button)); text-transform:uppercase; letter-spacing:.14em; font-family:var(--font-heading-family); font-size:1.3rem; }
-  #shopify-section-{{ section.id }} .ve-vt__title { font-size:clamp(3rem,4vw,4.6rem); text-transform:uppercase; margin:.8rem 0 1rem; }
-  #shopify-section-{{ section.id }} .ve-vt__intro { font-size:1.6rem; line-height:1.55; margin:0; color:rgba(var(--color-foreground),.8); }
-  #shopify-section-{{ section.id }} .ve-vt__jump { display:none; }
-  #shopify-section-{{ section.id }} .ve-vt__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2rem; }
-  #shopify-section-{{ section.id }} .ve-vt-card { position:relative; display:flex; flex-direction:column; border:1px solid rgba(var(--color-foreground),.14); background:rgba(var(--color-foreground),.03); transition:border-color .2s; scroll-margin-top:12rem; }
-  #shopify-section-{{ section.id }} .ve-vt-card:hover { border-color:rgb(var(--color-button)); }
-  #shopify-section-{{ section.id }} .ve-vt-card__pic { aspect-ratio:16/9; background:#f7f7f8; }
-  #shopify-section-{{ section.id }} .ve-vt-card__pic img { width:100%; height:100%; object-fit:cover; display:block; }
-  #shopify-section-{{ section.id }} .ve-vt-card__body { padding:1.8rem; display:flex; flex-direction:column; flex:1; }
-  #shopify-section-{{ section.id }} .ve-vt-card__title { font-family:var(--font-heading-family); text-transform:uppercase; font-size:2.1rem; line-height:1.15; margin:0 0 .4rem; }
-  #shopify-section-{{ section.id }} .ve-vt-card__van { margin:0; font-size:1.4rem; line-height:1.4; color:rgba(var(--color-foreground),.75); }
-  #shopify-section-{{ section.id }} .ve-vt-card__price { margin:1rem 0 0; font-size:1.4rem; line-height:1.4; }
-  #shopify-section-{{ section.id }} .ve-vt-card__price b { font-family:var(--font-heading-family); font-size:2.6rem; line-height:1.1; margin-right:.6rem; }
-  #shopify-section-{{ section.id }} .ve-vt-card__in { list-style:none; margin:1rem 0 1.8rem; padding:0; flex:1; font-size:1.4rem; line-height:1.45; color:rgba(var(--color-foreground),.85); }
-  #shopify-section-{{ section.id }} .ve-vt-card__in li { position:relative; padding:.3rem 0 .3rem 2.2rem; }
-  #shopify-section-{{ section.id }} .ve-vt-card__in li::before { content:''; position:absolute; left:.3rem; top:.85rem; width:1.1rem; height:.55rem; border:solid rgb(var(--color-button)); border-width:0 0 2px 2px; transform:rotate(-45deg); }
-  #shopify-section-{{ section.id }} .ve-vt-card__go { display:flex; align-items:center; justify-content:center; min-height:4.6rem; border-radius:999px; padding:.8rem 1.2rem; text-align:center; text-decoration:none; font-weight:700; font-size:1.5rem; line-height:1.2; background:rgb(var(--color-button)); color:rgb(var(--color-button-text)); }
-  #shopify-section-{{ section.id }} .ve-vt-card__go::after { content:''; position:absolute; inset:0; }
-  #shopify-section-{{ section.id }} .ve-vt__note { max-width:80ch; margin:2.4rem 0 0; font-size:1.5rem; line-height:1.6; color:rgba(var(--color-foreground),.85); }
-  #shopify-section-{{ section.id }} .ve-vt__note a { font-weight:700; color:rgb(var(--color-button)); text-underline-offset:.3rem; }
-  #shopify-section-{{ section.id }} .ve-vt__ways { margin-top:5.6rem; }
-  #shopify-section-{{ section.id }} .ve-vt__ways h2 { font-size:clamp(2.6rem,3.4vw,3.8rem); text-transform:uppercase; margin:0 0 2rem; }
-  #shopify-section-{{ section.id }} .ve-vt__two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
-  #shopify-section-{{ section.id }} .ve-vt-way { display:flex; flex-direction:column; align-items:flex-start; padding:2.4rem; border:1px solid rgba(var(--color-foreground),.14); border-top:3px solid rgb(var(--color-button)); }
-  #shopify-section-{{ section.id }} .ve-vt-way h3 { font-size:2.1rem; line-height:1.25; margin:0 0 .9rem; }
-  #shopify-section-{{ section.id }} .ve-vt-way p { flex:1; margin:0 0 1.8rem; font-size:1.5rem; line-height:1.6; color:rgba(var(--color-foreground),.8); }
-  #shopify-section-{{ section.id }} .ve-vt-way a { display:inline-flex; align-items:center; min-height:4.4rem; font-weight:700; font-size:1.5rem; color:rgb(var(--color-button)); text-underline-offset:.4rem; }
-  @media (min-width:1101px){ #shopify-section-{{ section.id }} .ve-vt-card__van{ min-height:2.8em; } }   /* four side by side: the prices stay on one line */
-  @media (max-width:1100px){ #shopify-section-{{ section.id }} .ve-vt__grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  #shopify-section-{{ section.id }} .ve-vt { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-vt__intro { max-width:var(--ve-measure); margin:0; font-size:1.7rem; line-height:1.6; color:var(--ve-muted); }
+  .ve-vt__head { margin-bottom:3.2rem; }
+  .ve-vt__jump { display:none; }
+  .ve-vt__grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--ve-gap); }
+  .ve-vt-card { position:relative; display:flex; flex-direction:column; border:1px solid var(--ve-line); background:var(--ve-fill); transition:border-color .2s var(--ve-ease); scroll-margin-top:12rem; }
+  .ve-vt-card:hover { border-color:var(--ve-accent); }
+  .ve-vt-card__pic { aspect-ratio:16/9; background:var(--ve-paper); }
+  .ve-vt-card__pic img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ve-vt-card__body { padding:var(--ve-pad); display:flex; flex-direction:column; flex:1; }
+  .ve-vt-card__van { margin:.4rem 0 0; font-size:1.5rem; font-weight:500; line-height:1.4; color:var(--ve-muted); }
+  .ve-vt-card__price { margin:1rem 0 0; font-size:1.5rem; font-weight:500; line-height:1.4; }
+  .ve-vt-card__price b { font:700 2.8rem/1.1 var(--font-heading-family); margin-right:.6rem; }
+  .ve-vt-card__in { list-style:none; margin:1rem 0 2rem; padding:0; flex:1; font-size:1.5rem; font-weight:500; line-height:1.45; }
+  .ve-vt-card__in li { position:relative; padding:.3rem 0 .3rem 2.2rem; }
+  .ve-vt-card__in li::before { content:''; position:absolute; left:0; top:.85rem; width:1.1rem; height:.55rem; border:solid var(--ve-accent); border-width:0 0 2px 2px; transform:rotate(-45deg); }
+  .ve-vt-card__go { display:flex; align-items:center; justify-content:center; min-height:4.8rem; border-radius:var(--ve-radius-pill); padding:.8rem 1.2rem; text-decoration:none; white-space:nowrap; font-weight:700; font-size:1.6rem; line-height:1.2; background:var(--ve-accent); color:var(--ve-on-accent); }
+  .ve-vt-card__go::after { content:''; position:absolute; inset:0; }
+  .ve-vt__note { max-width:var(--ve-measure); margin:2.4rem 0 0; font-size:1.6rem; line-height:1.6; }
+  .ve-vt__note a { font-weight:700; color:var(--ve-accent); text-underline-offset:.3rem; }
+  .ve-vt__ways { margin-top:5.6rem; }
+  .ve-vt__ways h2 { margin:0 0 2.4rem; font-size:clamp(2.8rem,4vw,4.4rem); line-height:1.2; }
+  .ve-vt__two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ve-gap); }
+  .ve-vt-way { display:flex; flex-direction:column; align-items:flex-start; padding:var(--ve-pad); border-top:3px solid var(--ve-accent); background:var(--ve-fill); }
+  .ve-vt-way h3 { font-size:2rem; line-height:1.25; margin:0 0 .9rem; }
+  .ve-vt-way p { flex:1; margin:0 0 1.6rem; font-size:1.6rem; line-height:1.6; }
+  .ve-vt-way a { display:inline-flex; align-items:center; min-height:4.8rem; font-weight:700; font-size:1.6rem; color:var(--ve-accent); text-underline-offset:.4rem; }
+  @media (min-width:1101px){ .ve-vt-card__van { min-height:2.8em; } }   /* four side by side: the prices stay on one line */
+  @media (max-width:1100px){ .ve-vt__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:749px){
-    #shopify-section-{{ section.id }} .ve-vt__grid, #shopify-section-{{ section.id }} .ve-vt__two { grid-template-columns:minmax(0,1fr); }
+    .ve-vt__grid, .ve-vt__two { grid-template-columns:minmax(0,1fr); }
     /* one van under the other here: a way to jump to your own trade */
-    #shopify-section-{{ section.id }} .ve-vt__jump { display:flex; flex-wrap:wrap; gap:.8rem; margin:0 0 2.4rem; }
-    #shopify-section-{{ section.id }} .ve-vt__jump a { display:flex; align-items:center; min-height:4.4rem; padding:0 1.4rem; font-size:1.5rem; text-decoration:none; color:rgb(var(--color-foreground)); border:1px solid rgba(var(--color-foreground),.3); border-radius:999px; }
-    #shopify-section-{{ section.id }} .ve-vt__ways { margin-top:4.4rem; }
-    #shopify-section-{{ section.id }} .ve-vt-way { padding:2rem 1.8rem; }
+    .ve-vt__jump { display:flex; flex-wrap:wrap; gap:.8rem; margin:0 0 2.4rem; }
+    .ve-vt__jump a { display:flex; align-items:center; min-height:4.8rem; padding:0 1.6rem; font-size:1.6rem; font-weight:600; white-space:nowrap; text-decoration:none; color:rgb(var(--color-foreground)); border:1px solid var(--ve-field-line); border-radius:var(--ve-radius-pill); }
+    .ve-vt__ways { margin-top:4.4rem; }
   }
 </style>
 <div class="ve-vt color-{{ section.settings.color_scheme }} gradient">
