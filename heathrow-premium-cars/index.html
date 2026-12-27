@@ -14,7 +14,11 @@
 <meta property="og:image" content="https://heathrowpremiumcars.co.uk/img/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Black Mercedes S-Class beside the words Premium PCO cars for private hire drivers">
+<meta property="og:url" content="https://heathrowpremiumcars.co.uk/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heathrowpremiumcars.co.uk/img/preview.jpg">
+<link rel="canonical" href="https://heathrowpremiumcars.co.uk/">
 <link rel="icon" href="img/monogram.png">
 <style>
 @font-face{font-family:Adamina;src:url(fonts/adamina.woff2) format("woff2");font-display:swap}
@@ -33,34 +37,48 @@
   --ink:hsl(38 20% 9%);
   --ink-soft:hsl(38 10% 32%);
   --bronze:hsl(38 72% 27%);
+  --glow:hsl(38 66% 87%);
+  --white:hsl(38 40% 99%);
+  --button:hsl(38 14% 17%);
   --gut:max(20px,5vw);
+  /* Structure from the Vector Edge design system: spacing, pill buttons, square panels, motion */
+  --space-16:16px;--space-20:20px;--space-32:32px;--space-64:64px;--space-80:80px;
+  --radius-button:40px;--tap-min:48px;--container:1600px;
+  --move:.2s cubic-bezier(.2,.7,.2,1);
+  scrollbar-color:var(--line) var(--night);
 }
+::selection{background:var(--gold);color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--night);color:var(--pale);font:17px/1.6 Helvetica,Arial,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:Adamina,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
 h1{font-size:clamp(38px,5.1vw,72px);line-height:1.06}
-h2{font-size:clamp(32px,3.7vw,52px);line-height:1.12}
+h2{font-size:clamp(32px,3.7vw,52px);line-height:1.12;max-width:13em}
 h3{font-size:25px;line-height:1.25}
 p{margin:0}
 ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .light :focus-visible{outline-color:var(--bronze)}
-.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
-.band{padding-block:clamp(72px,9vw,136px)}
+.promo :focus-visible{outline-color:var(--ink);outline-offset:0}
+code{font-variant-numeric:slashed-zero}
+blockquote{margin:0;text-indent:-.45em;hanging-punctuation:first last}
+.wrap{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gut)}
+.band{padding-block:var(--space-80)}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-32) var(--space-20)}
 .light{color-scheme:light;background:var(--paper);color:var(--ink)}
-.lead{font-size:19px;color:var(--soft);max-width:36em}
+.lead{font-size:19px;color:var(--soft);max-width:33em}
 .light .lead{color:var(--ink-soft)}
 .skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:12px 20px;z-index:30}
 .skip:focus{left:8px;top:8px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:3px;font:bold 17px/1 Helvetica,Arial,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;background:var(--gold);color:var(--ink);transition:background-color .2s}
-.btn:hover{background:var(--gold-up)}
-.btn.quiet{background:hsl(38 16% 90%/.13);color:var(--pale)}
-.btn.quiet:hover{background:hsl(38 16% 90%/.22)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:0;border-radius:var(--radius-button);font:bold 17px/1 Helvetica,Arial,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;background:var(--gold);color:var(--ink);transition:transform var(--move)}
+.btn:hover{background:var(--gold-up);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.quiet{background:var(--button);color:var(--pale)}
+.btn.quiet:hover{background:hsl(38 14% 23%)}
 .light .btn{background:var(--ink);color:var(--paper)}
 .light .btn:hover{background:hsl(38 20% 18%)}
 .row{display:flex;gap:12px}
@@ -69,74 +87,80 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .promo{background:var(--gold);color:var(--ink);text-align:center;padding:9px var(--gut);font-size:16px;line-height:1.4}
 .promo a{display:block}
 header{position:sticky;top:0;z-index:20;background:var(--night)}
-header .wrap{display:flex;align-items:center;gap:32px;height:76px}
+header .wrap{display:flex;align-items:center;gap:18px;height:76px}
 .logo{flex:none;margin-right:auto}
 .logo img{width:270px;height:auto}
-nav{display:flex;gap:30px}
-nav a{text-decoration:none;padding:12px 0}
-nav a:hover{color:var(--gold)}
-header .btn{min-height:46px;padding-inline:22px}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;padding:12px 14px;white-space:nowrap;border-radius:var(--radius-button)}
+nav a:hover{background:var(--button)}
+header .btn{min-height:var(--tap-min);padding-inline:22px}
 .menu{display:none}
 
-/* Hero: the car drives out of the dark */
-.hero{position:relative;min-height:min(calc(100svh - 118px),860px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+/* Hero: the car drives out of the dark. Both fades follow a smooth curve, so no edge shows */
+:root{
+  --side:linear-gradient(to right,rgb(0 0 0/0.000) 2.0%,rgb(0 0 0/0.005) 7.2%,rgb(0 0 0/0.035) 12.3%,rgb(0 0 0/0.104) 17.5%,rgb(0 0 0/0.210) 22.7%,rgb(0 0 0/0.347) 27.8%,rgb(0 0 0/0.500) 33.0%,rgb(0 0 0/0.653) 38.2%,rgb(0 0 0/0.790) 43.3%,rgb(0 0 0/0.896) 48.5%,rgb(0 0 0/0.965) 53.7%,rgb(0 0 0/0.995) 58.8%,rgb(0 0 0/1.000) 64.0%);
+  --ends:linear-gradient(to bottom,rgb(0 0 0/0.000) 0.0%,rgb(0 0 0/0.005) 3.3%,rgb(0 0 0/0.035) 6.7%,rgb(0 0 0/0.104) 10.0%,rgb(0 0 0/0.210) 13.3%,rgb(0 0 0/0.347) 16.7%,rgb(0 0 0/0.500) 20.0%,rgb(0 0 0/0.653) 23.3%,rgb(0 0 0/0.790) 26.7%,rgb(0 0 0/0.896) 30.0%,rgb(0 0 0/0.965) 33.3%,rgb(0 0 0/0.995) 36.7%,rgb(0 0 0/1.000) 40.0%,rgb(0 0 0/1.000) 74.0%,rgb(0 0 0/0.995) 76.2%,rgb(0 0 0/0.965) 78.3%,rgb(0 0 0/0.896) 80.5%,rgb(0 0 0/0.790) 82.7%,rgb(0 0 0/0.653) 84.8%,rgb(0 0 0/0.500) 87.0%,rgb(0 0 0/0.347) 89.2%,rgb(0 0 0/0.210) 91.3%,rgb(0 0 0/0.104) 93.5%,rgb(0 0 0/0.035) 95.7%,rgb(0 0 0/0.005) 97.8%,rgb(0 0 0/0.000) 100.0%);
+}
+.hero{position:relative;min-height:calc(100svh - 116px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .hero picture{position:absolute;z-index:-1;right:0;bottom:0;width:min(82vw,1500px)}
 .hero img{width:100%;filter:brightness(.86);
-  -webkit-mask-image:linear-gradient(to right,transparent 4%,rgb(0 0 0/.05) 13%,rgb(0 0 0/.2) 22%,rgb(0 0 0/.48) 32%,rgb(0 0 0/.78) 42%,rgb(0 0 0/.95) 51%,#000 60%),linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 76%,rgb(0 0 0/.62) 87%,rgb(0 0 0/.18) 95%,transparent);
-  mask-image:linear-gradient(to right,transparent 4%,rgb(0 0 0/.05) 13%,rgb(0 0 0/.2) 22%,rgb(0 0 0/.48) 32%,rgb(0 0 0/.78) 42%,rgb(0 0 0/.95) 51%,#000 60%),linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 76%,rgb(0 0 0/.62) 87%,rgb(0 0 0/.18) 95%,transparent);
+  -webkit-mask-image:var(--side),var(--ends);mask-image:var(--side),var(--ends);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 .hero h1{max-width:9.6em}
 .hero .lead{margin:24px 0 36px;max-width:25em;color:var(--pale)}
 .ready{background:var(--panel)}
-.ready .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 36px;padding-block:26px}
+.ready .wrap{align-items:baseline;gap:8px var(--space-20);padding-block:26px}
 .ready p{color:var(--soft)}
-.ready ul{display:flex;flex-wrap:wrap;gap:4px clamp(20px,4vw,60px);font:24px/1.4 Adamina,Georgia,serif}
+.ready ul{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.6vw,44px);font:24px/1.4 Adamina,Georgia,serif}
 
 /* Cars */
-.top{display:grid;gap:20px;margin-bottom:36px}
-.pick{border:0;padding:0;margin:0 0 36px}
+.top{display:grid;gap:16px;margin-bottom:var(--space-32)}
+.pick{border:0;padding:0;margin:0 0 var(--space-32)}
 .pick legend{padding:0;margin-bottom:14px;color:var(--soft)}
 .pick div{display:flex;flex-wrap:wrap;gap:8px}
-.pick button{min-height:46px;padding:0 18px;border:0;border-radius:3px;background:var(--panel);color:var(--pale);font:17px/1 Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.pick button{min-height:var(--tap-min);padding:0 20px;border:0;border-radius:var(--radius-button);background:var(--panel);color:var(--pale);font:17px/1 Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer}
 .pick button:hover{background:hsl(38 14% 16%)}
 .pick [aria-pressed=true],.pick [aria-pressed=true]:hover{background:var(--gold);color:var(--ink);font-weight:bold}
-.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 24px}
+.cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px var(--space-20)}
 .car{display:flex;flex-direction:column}
 .car[hidden]{display:none}
 .car.wide{grid-column:span 2}
-.pic{height:clamp(300px,33vw,460px);overflow:hidden;border-radius:4px;background:var(--panel)}
-.pic img{width:100%;height:100%;object-fit:cover;object-position:50% var(--y,60%);filter:saturate(.7) brightness(.92);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.car:hover .pic img{transform:scale(1.03)}
+.pic,.also{height:clamp(300px,27vw,440px)}
+.pic{overflow:hidden;background:var(--panel)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% var(--y,60%);filter:saturate(.7) brightness(.92);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.car:hover .pic img{transform:scale(1.04)}
 .car h3{margin-top:20px}
+.car h3 span{white-space:nowrap}
 .car p{color:var(--soft);margin-top:6px}
 .car .price{color:var(--pale)}
-.car .ask{align-self:flex-start;margin-top:10px;padding:8px 0;color:var(--gold)}
+.car .ask{align-self:flex-start;margin-top:6px;padding:10px 0;color:var(--gold);white-space:nowrap}
 .car .ask:hover{color:var(--gold-up)}
-.also{margin-top:64px;background:var(--panel);border-radius:4px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.also .btn{flex:none}
-.also p{color:var(--soft);margin-top:6px}
+.also{grid-column:span 2;background:var(--panel);padding:var(--space-32);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.also h3{font-size:32px}
+.also p{color:var(--soft);margin:10px 0 24px;max-width:32em}
 
 /* Rent or buy */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
-.plan{background:#fff;border-radius:4px;padding:clamp(24px,3.2vw,44px);box-shadow:0 24px 60px -36px hsl(38 45% 22%/.5);display:flex;flex-direction:column}
+.plans{margin-top:var(--space-32)}
+.plan{--pad:clamp(28px,3.4vw,52px);background:var(--white);padding:var(--pad);box-shadow:0 24px 60px -36px hsl(38 45% 22%/.5);display:flex;flex-direction:column}
 .plan h3{font-size:34px}
 .plan>p:not(.big){color:var(--ink-soft);margin-top:8px}
-.big{margin:26px 0 22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+/* The highlight sticks out past the text, so the words keep one left edge */
+.big{margin:24px calc(var(--pad)*-.42) 18px;padding:16px calc(var(--pad)*.42) 14px;background:var(--glow);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .big b{font:400 clamp(46px,5vw,68px)/1 Adamina,Georgia,serif}
-.big span{color:var(--ink-soft)}
+.big span{color:var(--ink)}
 .nums div{display:flex;justify-content:space-between;gap:20px;padding:9px 0}
 .nums dt{color:var(--ink-soft)}
 .nums dd{font-weight:bold;text-align:right;font-variant-numeric:tabular-nums}
 .plan h4{font:bold 17px/1.4 Helvetica,Arial,sans-serif;margin:28px 0 10px}
-.ticks li{position:relative;padding:5px 0 5px 32px}
-.ticks li::before{content:"";position:absolute;left:3px;top:.72em;width:15px;height:8px;border:solid var(--bronze);border-width:0 0 2px 2px;transform:rotate(-45deg)}
-.ticks.no li::before{height:0;top:1.08em;width:16px;left:2px;border-width:0 0 2px;border-color:hsl(38 8% 52%);transform:none}
+.ticks li{position:relative;padding:5px 0}
+.ticks li::before{content:"";position:absolute;left:-21px;top:.78em;width:13px;height:7px;border:solid var(--bronze);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.ticks.no li::before{height:0;top:1.08em;width:12px;border-width:0 0 2px;border-color:hsl(38 8% 52%);transform:none}
 .plan .btn{margin-top:auto;align-self:flex-start}
 .plan .gap{height:32px}
 .note{margin-top:28px;color:var(--ink-soft)}
 
 /* Documents */
-.docs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,110px);padding-top:clamp(72px,9vw,136px)}
+.docs{padding-top:var(--space-80)}
 .docs .lead{margin-top:18px}
 .docs li{padding:0 0 28px}
 .docs li:last-child{padding-bottom:0}
@@ -145,13 +169,12 @@ header .btn{min-height:46px;padding-inline:22px}
 /* About */
 .about{position:relative}
 .about img{width:100%;height:clamp(340px,56vw,800px);object-fit:cover;object-position:50% 78%}
-.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,7vw,110px);padding-block:clamp(48px,6vw,88px) clamp(72px,9vw,136px)}
-.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin-top:44px}
+.about .wrap{padding-block:var(--space-64) var(--space-80)}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-32) var(--space-20);margin-top:var(--space-32)}
 .help p{color:var(--soft);margin-top:6px}
 
 /* Enquiry */
 .talk{background:var(--panel)}
-.talk .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,110px)}
 .talk .lead{margin:18px 0 32px}
 .big-tel{display:inline-block;font:clamp(28px,3vw,40px)/1.3 Adamina,Georgia,serif;color:var(--gold);text-decoration:none;white-space:nowrap}
 .big-tel:hover{color:var(--gold-up)}
@@ -160,54 +183,64 @@ header .btn{min-height:46px;padding-inline:22px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}
 .full{grid-column:1/-1}
 label{display:block;margin-bottom:7px}
-input:not([type=checkbox]),select{width:100%;height:54px;padding:0 16px;border:1px solid hsl(38 10% 46%);border-radius:3px;background:var(--night);color:var(--pale);font:17px Helvetica,Arial,sans-serif}
+input:not([type=checkbox]),select{width:100%;height:54px;padding:0 16px;border:1px solid hsl(38 10% 46%);border-radius:0;background:var(--night);color:var(--pale);font:17px Helvetica,Arial,sans-serif}
 .check{display:flex;gap:12px;align-items:flex-start;margin:0;color:var(--soft)}
-.check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
+select{appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.check input{appearance:none;display:grid;place-content:center;width:24px;height:24px;margin:1px 0 0;flex:none;border:1px solid hsl(38 10% 46%);background:var(--night);cursor:pointer}
+.check input:checked{background:var(--gold);border-color:var(--gold)}
+.check input:checked::after{content:"";width:11px;height:6px;border:solid var(--ink);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.err{margin-top:7px;color:var(--gold-up);font-weight:bold}
+.err:empty{display:none}
+[aria-invalid=true]:not([type=checkbox]){border:2px solid var(--gold-up)}
 form .btn{min-height:56px}
 #said{color:var(--soft)}
 #said:empty{display:none}
 
 footer{padding-block:56px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:start}
+footer .wrap{align-items:start}
 footer p{color:var(--soft);font-size:16px;max-width:46em;margin-top:20px}
-footer ul{display:grid;gap:4px}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 28px}
 footer li a{display:inline-block;padding:8px 0}
 
 @media(max-width:1080px){
-  .hero{min-height:min(calc(100svh - 118px),640px)}
-  nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;background:var(--night);padding:8px var(--gut) 28px;box-shadow:0 30px 40px -10px hsl(38 40% 2%/.8)}
-  nav.open{display:flex}
-  nav a{font:28px/1.3 Adamina,Georgia,serif;padding:12px 0}
+  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--night);padding:8px calc(var(--gut) - 14px) 28px;box-shadow:0 30px 40px -10px hsl(38 40% 2%/.8);
+    /* the whole panel fades as one group */
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity var(--move),transform var(--move),visibility .2s}
+  nav.open{opacity:1;visibility:visible;transform:none}
+  nav a{font:28px/1.3 Adamina,Georgia,serif}
   header .wrap{gap:12px}
   .menu{display:inline-flex}
 }
-@media(max-width:900px){
+@media(max-width:990px){
   .cars{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pic{height:clamp(280px,48vw,430px)}
-  .plans,.docs,.about .wrap,.talk .wrap{grid-template-columns:minmax(0,1fr)}
+  .pic{height:clamp(280px,48vw,440px)}
+  .also{height:auto}
 }
-@media(max-width:760px){
-  .hero{display:block;min-height:0;padding-top:44px}
-  .hero picture{position:static;display:block;width:auto;margin-top:-6px}
-  .hero img{width:128%;max-width:none;margin-left:-28%;
-    -webkit-mask-image:linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 80%,rgb(0 0 0/.55) 90%,transparent);
-    mask-image:linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 80%,rgb(0 0 0/.55) 90%,transparent)}
+@media(max-width:900px){
+  .half{grid-template-columns:minmax(0,1fr)}
+  .hero{flex-direction:column;align-items:stretch;padding-top:clamp(40px,7vw,64px)}
+  .hero picture{position:static;width:auto;margin-top:auto}
+  .hero .wrap{margin-bottom:-50px;position:relative}
+  .hero img{width:105%;max-width:none;margin-left:-5%;-webkit-mask-image:var(--ends);mask-image:var(--ends)}
   .hero .lead{margin:18px 0 28px}
-  .also{flex-direction:column;align-items:flex-start;padding:26px 22px}
 }
 @media(max-width:600px){
+  .hero{min-height:calc(100svh - 108px)}
+  .hero img{width:128%;margin-left:-28%}
+  .band{padding-block:var(--space-64)}
   header .wrap{height:68px}
   .logo img{width:76px;height:28px;object-fit:cover;object-position:left}
-  header .btn{padding-inline:16px;font-size:16px}
-  .btn{padding-inline:20px}
+  header .btn{padding-inline:18px;font-size:16px}
+  .btn{padding-inline:22px}
   .cars{grid-template-columns:minmax(0,1fr);gap:44px}
-  .car.wide{grid-column:auto}
+  .car.wide,.also{grid-column:auto}
   .pic{height:92vw}
   .wide .pic{height:62vw}
+  .also{padding:28px 22px}
   .help,form{grid-template-columns:minmax(0,1fr)}
   form .btn{width:100%}
-  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:350px){.btn,header .btn{padding-inline:14px;font-size:16px}.row{gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -234,7 +267,7 @@ footer li a{display:inline-block;padding:8px 0}
 <section class="hero">
   <div class="wrap">
     <h1>Premium PCO cars for private hire drivers</h1>
-    <p class="lead">Find the rental you want for the time you need, from 7 days to 5 years. Rent it, or rent to buy.</p>
+    <p class="lead">Hire today and start earning today. Rent from 7 days to 5 years, or rent to buy.</p>
     <div class="row">
       <a class="btn" href="#cars">See the cars</a>
       <a class="btn quiet" href="https://wa.me/447988852981">WhatsApp us</a>
@@ -244,7 +277,7 @@ footer li a{display:inline-block;padding:8px 0}
 </section>
 
 <section class="ready" aria-label="Platforms">
-  <div class="wrap">
+  <div class="wrap half">
     <p>Our cars are ready for</p>
     <ul><li>Uber</li><li>Wheely</li><li>Blacklane</li><li>Sixt</li><li>Bolt</li></ul>
   </div>
@@ -258,13 +291,6 @@ footer li a{display:inline-block;padding:8px 0}
     </div>
     <fieldset class="pick"><legend>I drive for</legend><div id="pick"></div></fieldset>
     <div class="cars" id="cars-list" aria-live="polite"></div>
-    <div class="also">
-      <div>
-        <h3>Something else in mind?</h3>
-        <p>We also offer the Jet Class MPV with 5 passenger seats, Bentley Bentayga, Maybach, and BMW 5 and 7 Series.</p>
-      </div>
-      <a class="btn quiet" href="#enquire" data-car="Another car">Ask for a car</a>
-    </div>
   </div>
 </section>
 
@@ -275,7 +301,7 @@ footer li a{display:inline-block;padding:8px 0}
       <h2>Rent it, or make it yours</h2>
       <p class="lead">Two simple ways to drive. Prices shown are for the brand new V220d AMG Line Premium, in black with a beige interior.</p>
     </div>
-    <div class="plans">
+    <div class="plans half">
       <article class="plan">
         <h3>Rent only</h3>
         <p>We look after the car. You drive it.</p>
@@ -324,7 +350,7 @@ footer li a{display:inline-block;padding:8px 0}
     </div>
     <p class="note">We can provide any car on a rent to buy basis, subject to status.</p>
 
-    <div class="docs" id="documents">
+    <div class="docs half" id="documents">
       <div>
         <h2>What you need to get started</h2>
         <p class="lead">Please have these ready when you get in touch.</p>
@@ -341,12 +367,12 @@ footer li a{display:inline-block;padding:8px 0}
 
 <section class="about" id="about">
   <img src="img/range-rover-bond-street.webp" width="1900" height="1454" loading="lazy" alt="Black Range Rover Autobiography outside Cartier in London">
-  <div class="wrap">
+  <div class="wrap half">
     <h2>A family business, for drivers who care what they drive</h2>
     <div>
       <p class="lead">We have been providing executive and luxury cars to London private hire drivers for over 5 years. Every car is regularly maintained, and certified to meet the highest standard of fitness.</p>
       <div class="help">
-        <div><h3>24/7 roadside help</h3><p>Our roadside assistance team is always there in an emergency.</p></div>
+        <div><h3>24/7 roadside help</h3><p>Broken down? Call us straight away, day or night, and our roadside team will help.</p></div>
         <div><h3>Out of hours support</h3><p>The team works round the clock if you need any help.</p></div>
         <div><h3>Sat nav and Wi-Fi</h3><p>Fitted to all our rental cars, so you stay connected and on track.</p></div>
         <div><h3>Flexible terms</h3><p>Rent by the day, week or month, with special long-term rates.</p></div>
@@ -356,7 +382,7 @@ footer li a{display:inline-block;padding:8px 0}
 </section>
 
 <section class="talk band" id="enquire">
-  <div class="wrap">
+  <div class="wrap half">
     <div>
       <h2>Tell us what you need</h2>
       <p class="lead">Not sure which car is right? Call or send a WhatsApp and we will help you choose.</p>
@@ -367,13 +393,13 @@ footer li a{display:inline-block;padding:8px 0}
         <div><dt>Opening hours</dt><dd>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 4pm<br>Sunday, closed</dd></div>
       </dl>
     </div>
-    <form id="form">
-      <div class="full"><label for="name">Name</label><input id="name" name="name" autocomplete="name"></div>
-      <div><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" required></div>
-      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div class="full"><label for="car">Which car?</label><select id="car" name="car" required></select></div>
+    <form id="form" novalidate>
+      <div class="full"><label for="name">Name (optional)</label><input id="name" name="name" autocomplete="name"></div>
+      <div><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" required aria-describedby="mobile-err"><p class="err" id="mobile-err"></p></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+      <div class="full"><label for="car">Which car?</label><select id="car" name="car" required aria-describedby="car-err"></select><p class="err" id="car-err"></p></div>
       <div><label for="plan">Rent or buy?</label><select id="plan" name="plan"><option>Not sure yet</option><option>Rent only</option><option>Rent to buy</option></select></div>
-      <div><label for="period">For how long?</label><select id="period" name="period" required><option value="">Choose a period</option><option>7 days</option><option>1 month</option><option>3 months</option><option>6 months</option><option>12 months</option><option>Up to 5 years</option></select></div>
+      <div><label for="period">For how long?</label><select id="period" name="period" required aria-describedby="period-err"><option value="">Choose a period</option><option>7 days</option><option>1 month</option><option>3 months</option><option>6 months</option><option>12 months</option><option>Up to 5 years</option></select><p class="err" id="period-err"></p></div>
       <label class="check full" for="news"><input type="checkbox" id="news" name="news"><span>Send me updates and promotions by email</span></label>
       <div class="full"><button class="btn">Send on WhatsApp</button></div>
       <p class="full" id="said" role="status"></p>
@@ -383,7 +409,7 @@ footer li a{display:inline-block;padding:8px 0}
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap half">
     <div>
       <img src="img/logo.png" width="270" height="34" loading="lazy" alt="Heathrow Premium Cars">
       <p>Heathrow PCO Cars and Heathrow Premium Cars are trading names of Heathrow Premium Cars Ltd, registered with Companies House of England and Wales, number 11973876.</p>
@@ -413,19 +439,26 @@ const cars = [
 $('cars-list').innerHTML = cars.map(c => `
   <article class="car${c.wide ? ' wide' : ''}">
     <div class="pic"><img src="${c.img}" alt="${c.name}, black" loading="lazy" style="--y:${c.y}"></div>
-    <h3>${c.name}</h3>
+    <h3>${c.name.replace('V-Class','<span>V-Class</span>')}</h3>
     <p>${c.text}</p>
     ${c.wide ? '' : `<p>Qualifies for ${c.fits.join(', ')}</p>`}
     ${c.price ? `<p class="price">${c.price}</p>` : ''}
     <a class="ask" href="#enquire" data-car="${c.name}">Ask about this car</a>
-  </article>`).join('');
+  </article>`).join('') + `
+  <div class="also">
+    <h3>Something else in mind?</h3>
+    <p>We also offer the Jet Class MPV with 5 passenger seats, Bentley Bentayga, Maybach, and BMW 5 and 7 Series.</p>
+    <a class="btn quiet" href="#enquire" data-car="Another car">Ask for a car</a>
+  </div>`;
 
 const services = ['All cars','Uber Exec','Uber Lux','Uber XL','Wheely','Wheely VIP','Blacklane','First class'];
 $('pick').innerHTML = services.map((s,i) => `<button type="button" aria-pressed="${!i}">${s}</button>`).join('');
 $('pick').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const o of $('pick').children) o.setAttribute('aria-pressed', o === b);
-  [...$('cars-list').children].forEach((el,i) => el.hidden = b.textContent !== 'All cars' && !cars[i].fits.includes(b.textContent));
+  document.querySelectorAll('.car').forEach((el,i) => el.hidden = b.textContent !== 'All cars' && !cars[i].fits.includes(b.textContent));
+  // Photos and words fade in together, as one group
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $('cars-list').animate([{opacity:0},{opacity:1}], {duration:250, easing:'ease-out'});
 });
 
 $('car').innerHTML = '<option value="">Choose a car</option>' + [...cars.map(c => c.name),'Jet Class MPV','Bentley Bentayga','Maybach','BMW 5 Series','BMW 7 Series','Another car'].map(n => `<option>${n}</option>`).join('');
@@ -442,8 +475,20 @@ $('menu').addEventListener('click', () => menu(!$('nav').classList.contains('ope
 $('nav').addEventListener('click', e => e.target.closest('a') && menu(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { menu(false); $('menu').focus(); } });
 
+// What is missing is said in words, next to the field
+const need = {
+  mobile: 'Add your mobile number so we can call you back.',
+  email: 'Add a full email address, like name@example.com.',
+  car: 'Choose a car, or pick Another car if you are not sure.',
+  period: 'Choose how long you need the car for.',
+};
+const check = id => { const ok = $(id).checkValidity(); $(id + '-err').textContent = ok ? '' : need[id]; $(id).setAttribute('aria-invalid', !ok); return ok; };
+for (const id in need) $(id).addEventListener('input', () => $(id).getAttribute('aria-invalid') === 'true' && check(id));
+
 $('form').addEventListener('submit', e => {
   e.preventDefault();
+  const bad = Object.keys(need).filter(id => !check(id));
+  if (bad.length) { $(bad[0]).focus(); return; }
   const v = id => $(id).value.trim();
   const msg = ['Hello, I would like to ask about a car.', v('name') && 'Name: ' + v('name'), 'Mobile: ' + v('mobile'), 'Email: ' + v('email'), 'Car: ' + v('car'), 'Plan: ' + v('plan'), 'Period: ' + v('period'), $('news').checked && 'Please add me to your email list.'].filter(Boolean).join('\n');
   const url = 'https://wa.me/447988852981?text=' + encodeURIComponent(msg);
