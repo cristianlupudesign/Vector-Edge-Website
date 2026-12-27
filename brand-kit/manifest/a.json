@@ -55,20 +55,6 @@
   "notes": "Page 1 is the quote. Page 2 goes on the back of it: changes, paying, cancelling, travel and what happens if a letter lifts. Page 3 is the invoice. The preview shows [placeholders]. Your own copies, with your name and address, were sent to you in the chat, not put here. Bank details are still to fill in."
  },
  {
-  "src": "06-email-signature.html",
-  "title": "Email signature",
-  "group": "Social & digital",
-  "size": "600×180 px",
-  "outputs": [
-   "email/email-signature.html",
-   "artwork/06-email-signature-preview.png"
-  ],
-  "previews": [
-   "previews/06-email-signature-1.png"
-  ],
-  "notes": "Open email/email-signature.html, replace YOUR NAME, select the signature inside the dashed box, copy and paste into Gmail/Outlook signature settings. Logo loads from the live website."
- },
- {
   "src": "07-id-badge.html",
   "title": "Staff ID / lanyard card",
   "group": "Stationery",
@@ -85,7 +71,7 @@
  {
   "src": "09-brand-guidelines.html",
   "title": "Brand guidelines",
-  "group": "Brand core",
+  "group": "Logos and guidelines",
   "size": "A4 landscape · 297×210 mm + 3 mm bleed · 16 pages",
   "outputs": [
    "print/09-brand-guidelines.pdf"

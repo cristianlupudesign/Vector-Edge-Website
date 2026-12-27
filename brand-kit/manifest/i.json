@@ -2,7 +2,7 @@
  {
   "src": "39a-shipping-label.html",
   "title": "Shipping label",
-  "group": "Packaging & orders",
+  "group": "Packaging and orders",
   "size": "100×150 mm (4×6 in) · colour + black-only",
   "outputs": [
    "print/39a-shipping-label.pdf"
@@ -16,7 +16,7 @@
  {
   "src": "39b-packaging-sticker-sheet.html",
   "title": "Packaging sticker sheet",
-  "group": "Packaging & orders",
+  "group": "Packaging and orders",
   "size": "A4 · page 1 artwork, page 2 cut lines",
   "outputs": [
    "print/39b-packaging-sticker-sheet.pdf"
@@ -30,7 +30,7 @@
  {
   "src": "39c-thank-you-card.html",
   "title": "Thank-you insert card",
-  "group": "Packaging & orders",
+  "group": "Packaging and orders",
   "size": "A6 · 105×148 mm + 3 mm bleed · front and two backs",
   "outputs": [
    "print/39c-thank-you-card.pdf"
@@ -45,7 +45,7 @@
  {
   "src": "39d-bag-topper.html",
   "title": "Sticker pack bag topper",
-  "group": "Packaging & orders",
+  "group": "Packaging and orders",
   "size": "100×120 mm flat, folds to 100×60 mm + 3 mm bleed",
   "outputs": [
    "print/39d-bag-topper.pdf"
@@ -58,7 +58,7 @@
  {
   "src": "39e-packing-slip.html",
   "title": "Packing slip",
-  "group": "Packaging & orders",
+  "group": "Packaging and orders",
   "size": "A4 · no bleed",
   "outputs": [
    "print/39e-packing-slip.pdf"
@@ -71,7 +71,7 @@
  {
   "src": "42a-roll-end-labels.html",
   "title": "Vinyl roll labels",
-  "group": "Workshop & van",
+  "group": "Stickers and labels",
   "size": "A4 · 14 × 70×35 mm · artwork + cut lines",
   "outputs": [
    "print/42a-roll-end-labels.pdf"
@@ -85,7 +85,7 @@
  {
   "src": "42b-storage-labels.html",
   "title": "Storage and shelf labels",
-  "group": "Workshop & van",
+  "group": "Stickers and labels",
   "size": "A4 landscape · 16 × 100×40 mm · 2 sheets + cut lines",
   "outputs": [
    "print/42b-storage-labels.pdf"
@@ -99,7 +99,7 @@
  {
   "src": "42c-van-kit-checklist.html",
   "title": "Van kit checklist",
-  "group": "Workshop & van",
+  "group": "On the job",
   "size": "A5 · 148×210 mm + 3 mm bleed",
   "outputs": [
    "print/42c-van-kit-checklist.pdf"
@@ -112,7 +112,7 @@
  {
   "src": "42d-swatch-card.html",
   "title": "Vinyl colour swatch card",
-  "group": "Workshop & van",
+  "group": "On the job",
   "size": "DL · 210×99 mm + 3 mm bleed · double-sided",
   "outputs": [
    "print/42d-swatch-card.pdf"

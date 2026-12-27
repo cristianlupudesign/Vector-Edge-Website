@@ -2,7 +2,7 @@
  {
   "src": "40-job-paperwork.html",
   "title": "Job paperwork",
-  "group": "Job paperwork",
+  "group": "On the job",
   "size": "A4 · 3 pages · no bleed",
   "outputs": [
    "print/40-job-paperwork.pdf"
@@ -17,7 +17,7 @@
  {
   "src": "41a-windscreen-hang-tag.html",
   "title": "Windscreen hang tag",
-  "group": "On-site notices",
+  "group": "On the job",
   "size": "DL 99×210 mm + 3 mm bleed · 2-sided",
   "outputs": [
    "print/41a-windscreen-hang-tag.pdf"
@@ -31,7 +31,7 @@
  {
   "src": "41b-signwriter-at-work.html",
   "title": "Signwriter at work notice",
-  "group": "On-site notices",
+  "group": "On the job",
   "size": "A4 · 210×297 mm + 3 mm bleed",
   "outputs": [
    "print/41b-signwriter-at-work.pdf"

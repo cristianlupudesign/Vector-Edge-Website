@@ -2,7 +2,7 @@
  {
   "src": "51-ads-social.html",
   "title": "Facebook and Instagram ads",
-  "group": "Ads",
+  "group": "Ads and posts",
   "size": "Feed 1440×1800 · square 1440×1440 · story and reel 1440×2560 px",
   "outputs": [
    "digital/ads/meta/all-services-1x1.jpg",
@@ -71,7 +71,7 @@
  {
   "src": "52-ads-google.html",
   "title": "Google ads: pictures, logos and banners",
-  "group": "Ads",
+  "group": "Ads and posts",
   "size": "Pictures 1200×628, 1200×1200, 960×1200, 900×1600 · logos 1200×1200, 1200×300 · banners in 8 sizes, px",
   "outputs": [
    "digital/ads/google/pictures/office-glass-1200x1200.jpg",

@@ -8,7 +8,7 @@ os.makedirs(OUT+'/img',exist_ok=True)
 items=[]
 for f in sorted(glob.glob(KIT+'/manifest/*.json')):
     items+=json.load(open(f))
-ORDER=['Brand core','To send by email and WhatsApp','Forms to fill in','Ads','Occasions','Stationery','Marketing','Social & digital','Stickers & labels','Reviews','Product instructions','Packaging & orders','Job paperwork','On-site notices','Promotional','Toolbox & kit labels','Workshop & van','Uniforms & workwear','Streetwear range','Vehicles','Signage']
+ORDER=['Logos and guidelines','To send by email and WhatsApp','Ads and posts','Stationery','Leaflets, posters and cards','Stickers and labels','Packaging and orders','On the job','Workwear and streetwear','Van and signs']
 def gkey(g):
     return ORDER.index(g) if g in ORDER else len(ORDER)
 groups={}
@@ -60,33 +60,38 @@ def save_list(it):
 def size(b): return f'{b/1048576:.1f} MB' if b>=1048576 else f'{max(1,round(b/1024))} KB'
 secs=[]; nav=[]; count=0
 for g in sorted(groups,key=gkey):
-    gid=g.lower().replace(' & ','-').replace(' ','-')
+    gid=re.sub(r'[^a-z0-9]+','-',g.lower())
     nav.append(f'<a href="#{gid}">{esc(g)}</a>')
     cards=[]
     for it in groups[g]:
         count+=1
         figs=[f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{s}"{dims(s)} alt="{esc(it["title"])} preview {i+1}" loading="lazy"></figure>' for i,(s,p) in enumerate(pics(it))]
-        imgs=f'<div class="shots n{min(len(figs),4)}">{"".join(figs[:4])}</div>' if figs else ''
-        if len(figs)>4: imgs+=f'<details class="more"><summary>See the other {len(figs)-4}</summary><div class="shots">{"".join(figs[4:])}</div></details>'
+        show=4 if 'class="shot svg' in ''.join(figs) else 2   # two pictures at first, the logo in its four versions
+        imgs=f'<div class="shots n{min(len(figs),show)}">{"".join(figs[:show])}</div>' if figs else ''
+        more=f'<details class="more"><summary>See {len(figs)-show} more picture{"" if len(figs)-show==1 else "s"}</summary><div class="shots">{"".join(figs[show:])}</div></details>' if len(figs)>show else ''
+        notes=f'<details class="notes"><summary>Notes</summary><p>{esc(it["notes"])}</p></details>' if it.get('notes') else ''
         cards.append(f'''<article class="item">
-  <header><h3>{esc(it["title"])}</h3><p class="size">{esc(it.get("size",""))}</p></header>
   {imgs}
-  <p class="notes">{esc(it.get("notes",""))}</p>
+  <h3>{esc(it["title"])}</h3><p class="size">{esc(it.get("size",""))}</p>
   {save_list(it)}
+  {more}
+  {notes}
 </article>''')
-    secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{esc(g)}</span><em>{len(groups[g])}</em></h2><div class="grid">{"".join(cards)}</div></div></section>')
+    secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2>{esc(g)}</h2><div class="grid">{"".join(cards)}</div></div></section>')
 def copy_cards(rows):
-    return '<div class="grid words">'+''.join(f'<article class="item word"><header><h3>{esc(t)}</h3></header><p>{esc(x)}</p><button type="button" class="save copy">Copy</button></article>' for t,x in rows)+'</div>'
-extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{title}</span><em>{len(rows)}</em></h2>{copy_cards(rows)}</div></section>', f'<a href="#{gid}">{title}</a>')
+    return '<div class="grid words">'+''.join(f'<article class="item word"><h3>{esc(t)}</h3><p>{esc(x)}</p><button type="button" class="save copy">Copy</button></article>' for t,x in rows)+'</div>'
+extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wrap"><h2>{title}</h2>{copy_cards(rows)}</div></section>', f'<a href="#{gid}">{title}</a>')
 def put_after(after,part):
     i=next((k for k,s in enumerate(secs) if s.startswith(f'<section id="{after}"')),len(secs)-1); secs.insert(i+1,part[0]); nav.insert(i+1,part[1])
 msgs=KIT+'/digital/messages.json'
-if os.path.exists(msgs): put_after('forms-to-fill-in',extra('messages','Messages to copy',[(m['title'],m['text']) for m in json.load(open(msgs))]))
+if os.path.exists(msgs): put_after('to-send-by-email-and-whatsapp',extra('messages','Messages to copy',[(m['title'],m['text']) for m in json.load(open(msgs))]))
 ads=KIT+'/digital/ads/ad-words.json'
+def short(t,g):   # the subject is already on the fold
+    t=t[len(g)+2:] if t.startswith(g+': ') else t; return t[:1].upper()+t[1:]
 if os.path.exists(ads):
     W=json.load(open(ads)); G=list(dict.fromkeys(w['group'] for w in W))
-    body=''.join(f'<details class="wg"><summary>{esc(g)}</summary>{copy_cards([(w["title"],w["text"]) for w in W if w["group"]==g])}</details>' for g in G)
-    put_after('ads',(f'<section id="ad-words" class="group"><div class="wrap"><h2><span>Words for the ads</span><em>{len(W)}</em></h2><p class="lead">Every Google line fits the length Google allows. Open a subject and copy what you need.</p>{body}</div></section>','<a href="#ad-words">Words for the ads</a>'))
+    body=''.join(f'<details class="wg"><summary>{esc(g)}</summary>{copy_cards([(short(w["title"],g),w["text"]) for w in W if w["group"]==g])}</details>' for g in G)
+    put_after('ads-and-posts',(f'<section id="ad-words" class="group"><div class="wrap"><h2>Words for the ads</h2><p class="lead">Every Google line fits the length Google allows. Open a subject and copy what you need.</p>{body}</div></section>','<a href="#ad-words">Words for the ads</a>'))
 shutil.copy(KIT+'/assets/logo-full-on-dark.svg',OUT+'/img/logo-full-on-dark.svg'); files['img/logo-full-on-dark.svg']=OUT+'/img/logo-full-on-dark.svg'
 tpl=open(os.path.join(os.path.dirname(__file__),'catalogue.tpl.html')).read()
 page=tpl.replace('{{NAV}}',''.join(nav)).replace('{{SECTIONS}}',''.join(secs)).replace('{{COUNT}}',str(count))

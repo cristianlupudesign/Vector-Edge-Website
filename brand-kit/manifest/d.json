@@ -2,7 +2,7 @@
   {
     "src": "44-toolbox-connecx.html",
     "title": "Connecx toolbox stickers",
-    "group": "Toolbox & kit labels",
+    "group": "Stickers and labels",
     "size": "A4 landscape · mockup, artwork, cut lines",
     "outputs": [
       "print/44-toolbox-connecx.pdf"
@@ -17,7 +17,7 @@
   {
     "src": "30-toolbox-sticker-sheet.html",
     "title": "Toolbox sticker sheet",
-    "group": "Toolbox & kit labels",
+    "group": "Stickers and labels",
     "size": "A4 · page 1 artwork, page 2 cut lines",
     "outputs": [
       "print/30-toolbox-sticker-sheet.pdf"
@@ -31,7 +31,7 @@
   {
     "src": "31-bottle-labels.html",
     "title": "Spray bottle labels",
-    "group": "Toolbox & kit labels",
+    "group": "Stickers and labels",
     "size": "70×100 mm + 3 mm bleed · 3 labels",
     "outputs": [
       "print/31-bottle-labels.pdf"
@@ -46,7 +46,7 @@
   {
     "src": "32-propane-label.html",
     "title": "Propane canister label",
-    "group": "Toolbox & kit labels",
+    "group": "Stickers and labels",
     "size": "150×50 mm + 3 mm bleed",
     "outputs": [
       "print/32-propane-label.pdf"

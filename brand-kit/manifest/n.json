@@ -2,7 +2,7 @@
  {
   "src": "33-streetwear-mockups.html",
   "title": "Streetwear range and workshop sheets",
-  "group": "Streetwear range",
+  "group": "Workwear and streetwear",
   "size": "A4 landscape · 20 pages",
   "outputs": [
    "print/33-streetwear-mockups.pdf"
@@ -34,7 +34,7 @@
  {
   "src": "artwork/cut/",
   "title": "Streetwear cut files",
-  "group": "Streetwear range",
+  "group": "Workwear and streetwear",
   "size": "Vector SVG · true size in mm · 29 files",
   "outputs": [
    "artwork/cut/01-cut-weed-apply-blue.svg",
@@ -67,13 +67,15 @@
    "artwork/cut/16-test-cut-oxford.svg",
    "artwork/cut/17-mirror-white.svg"
   ],
-  "previews": [],
+  "previews": [
+   "previews/33-streetwear-mockups-3.png"
+  ],
   "notes": "One file for each film colour of each design, true size, all lettering as outlines and every path closed. They are not mirrored: MIRROR before cutting. None is wider than 480 mm, to fit a 500 mm roll. Films that must line up share the same sheet size and two small crosses, which come off before pressing. Use the film maker’s own time, temperature and pressure and test first, with a nylon film on nylon and a stretch film on rib knit. Made by tools/gen_streetwear.py, which also checks sizes and thin lines."
  },
  {
   "src": "34-streetwear-posts.html",
   "title": "Streetwear pictures for the phone",
-  "group": "Streetwear range",
+  "group": "Workwear and streetwear",
   "size": "1080 × 1350 px · 6 pictures",
   "outputs": [
    "artwork/34-streetwear-posts-range.png",

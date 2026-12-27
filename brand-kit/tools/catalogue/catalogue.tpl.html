@@ -1,22 +1,22 @@
 <title>Vector Edge Brand Kit</title>
-<meta name="claude:search" content="Vector Edge brand kit: a catalogue of every branded design for a mobile signwriting business, with the brand guidelines, colours, fonts and logo pack. Browse stationery, flyers, ads, posts for every occasion, phone cards, fill-in forms, stickers, workwear, van and signage pictures, save each file, and copy ready messages. Blue and yellow page with slanted capital headlines; also called a style guide or design system.">
+<meta name="claude:search" content="Vector Edge brand kit: a catalogue of every branded design for a mobile signwriting business, with the brand guidelines, colours, fonts and logo pack. Browse stationery, flyers, posters, ads, posts for every occasion, phone cards, fill-in forms, stickers, workwear, van and shop signs, save each file, and copy ready messages. Blue and yellow page with slanted capital headlines; also called a style guide or design system.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,900&family=Barlow:wght@400;500;600&display=swap">
 <style>
-  /* Same look as the website and the print files: Oxford masthead with the edge bottom right, paper below, cards with the top right corner cut. */
+  /* Same look as the website and the print files: Oxford masthead with the edge bottom right, paper below. A piece is a picture with its words under it, no box; what is not needed at once is folded. */
   :root {
     --blue: #0057FF; --yellow: #E5E521; --oxford: #00205C;
-    --bg: #F7F7F5; --surface: #FFFFFF; --fg: #00205C; --muted: #45557A; --rule: #D3DAE8; --tray: #E9EDF6; --link: #0057FF;
+    --bg: #F7F7F5; --surface: #FFFFFF; --fg: #00205C; --muted: #45557A; --rule: #D3DAE8; --tray: #E7ECF5; --btn: #D1DBEE; --btn-fg: #00205C; --link: #0057FF; --fold: #0057FF;
     --display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
     --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     --body: 'Barlow', Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    --bg: #00205C; --surface: #0A2F73; --fg: #FFFFFF; --muted: #C9D6EE; --rule: #33508F; --tray: #002C80; --link: #E5E521; color-scheme: dark } }
+    --bg: #00205C; --surface: #0A2F73; --fg: #FFFFFF; --muted: #C9D6EE; --rule: #33508F; --tray: #002C80; --btn: #0040BD; --btn-fg: #FFFFFF; --link: #E5E521; --fold: #FFFFFF; color-scheme: dark } }
   :root[data-theme="dark"] {
-    --bg: #00205C; --surface: #0A2F73; --fg: #FFFFFF; --muted: #C9D6EE; --rule: #33508F; --tray: #002C80; --link: #E5E521; color-scheme: dark }
+    --bg: #00205C; --surface: #0A2F73; --fg: #FFFFFF; --muted: #C9D6EE; --rule: #33508F; --tray: #002C80; --btn: #0040BD; --btn-fg: #FFFFFF; --link: #E5E521; --fold: #FFFFFF; color-scheme: dark }
 
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
@@ -35,10 +35,11 @@
 
   nav.jump { background: var(--oxford); }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--oxford); }
-  nav.jump .wrap { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-block: 12px; }
+  nav.jump .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-block: 4px 22px; }
   nav.jump a { font-family: var(--display); font-size: 19px; letter-spacing: 0.02em; color: #fff; text-decoration: none; white-space: nowrap; }
   nav.jump a:hover, nav.jump a:focus-visible { color: var(--yellow); }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  nav.jump a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  summary:focus-visible, .save:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
   .intro .wrap { padding-block: 36px 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
   .intro h4 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 19px; margin: 0 0 4px; }
@@ -46,51 +47,48 @@
   .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .sw { flex: 1 0 70px; min-width: 0; border: 1px solid var(--rule); font: 600 14px/1.25 var(--cond); padding: 34px 6px 7px; }
 
-  .group .wrap { padding-block: 40px 8px; }
-  .group h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1; font-size: clamp(30px, 4.3vw, 45px);
-              margin: 0 0 20px; }
-  .group h2 em { font-style: normal; font-size: 0.5em; color: var(--blue); }
-  :root[data-theme="dark"] .group h2 em { color: var(--yellow); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .group h2 em { color: var(--yellow); } }
+  .group .wrap { padding-block: 56px 8px; }
+  .group h2 { font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1; font-size: clamp(30px, 4.3vw, 45px); margin: 0 0 24px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 22px; }
-  .item { background: var(--surface); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 21px, 100% 100%, 0 100%); display: flex; flex-direction: column; min-width: 0; }
-  .item header { padding: 16px 18px 10px; }
-  .item h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 23px; line-height: 1.05; margin: 0; }
-  .size { margin: 4px 0 0; font-weight: 500; font-size: 14px; color: var(--muted); }
-  .shots { background: var(--tray); padding: 16px; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; justify-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 44px 28px; }
+  .item { min-width: 0; }
+  .item h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 22px; line-height: 1.08; margin: 0; }
+  .shots + h3 { margin-top: 16px; }
+  .size { margin: 5px 0 0; font-weight: 500; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  /* every tray is the same height, so a row of pieces lines up whatever their shape */
+  .shots { background: var(--tray); height: 280px; padding: 18px; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; justify-items: center; }
+  .item > .shots { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 21px, 100% 100%, 0 100%); }
   .shots.n1 { grid-template-columns: minmax(0, 1fr); }
   .shot { margin: 0; max-width: 100%; }
-  .shot img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; box-shadow: 0 1px 2px rgba(0,16,46,.18), 0 6px 18px rgba(0,16,46,.12); }
-  .shot.svg img { box-shadow: none; padding: 14px; background: #fff; width: 100%; }
+  .shot img { display: block; max-width: 100%; max-height: 244px; width: auto; height: auto; box-shadow: 0 2px 10px rgba(0,16,46,.14); }
+  .shot.svg img { box-shadow: none; padding: 14px; background: #fff; width: 100%; max-height: 115px; }
   .shot.svg.dark img { background: #00205C; }
   .shot.svg.blue img { background: #0057FF; }
-  .notes { margin: 14px 18px 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
-  .item > details { margin: 6px 18px 16px; } .item { padding-bottom: 2px; } .item > details.more { margin: 0; background: var(--tray); padding: 0 16px 14px; } .more .shots { padding: 12px 0 0; }
-  summary { cursor: pointer; font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 17px; color: var(--link); }
-  .files { list-style: none; padding: 0; margin: 6px 18px 16px; display: grid; gap: 8px; }
-  details .files { margin: 10px 0 0; }
+  .more .shots { height: auto; margin-top: 4px; } .more .shot img { max-height: 420px; }
+  summary { cursor: pointer; font: 600 15px/1.4 var(--body); color: var(--fold); padding: 7px 0; }
+  .files { list-style: none; padding: 0; margin: 14px 0 6px; display: grid; gap: 8px; }
+  .files + .more, .size + details { margin-top: 6px; }
   .files li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
   .files span { min-width: 0; overflow-wrap: anywhere; } .files small { color: var(--muted); font-size: 14px; white-space: nowrap; }
-  .save { flex: none; min-width: 84px; min-height: 44px; padding: 4px 16px 0; border: 0; border-radius: 99px; background: #E5E521; color: #00205C; font: 400 18px/1 var(--display); letter-spacing: .02em; cursor: pointer; }
-  .save:hover { background: #F0F05A; } .save:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .save[disabled] { opacity: .6; cursor: default; }
+  .notes summary { color: var(--muted); } .notes p { margin: 2px 0 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .save { flex: none; min-width: 84px; min-height: 44px; padding: 4px 16px 0; border: 0; border-radius: 0; background: var(--btn); color: var(--btn-fg); font: 400 18px/1 var(--display); letter-spacing: .02em; cursor: pointer; }
+  .save:hover { filter: brightness(.95); } .save[disabled] { opacity: .6; cursor: default; }
   .no-save .files .save { display: none; }
-  .lead { max-width: 60ch; margin: -6px 0 14px; } .wg { border-top: 1px solid var(--tray); padding: 14px 0; } .wg .words { margin-top: 14px; }
-  .word p { white-space: pre-line; margin: 0 18px 14px; font-size: 16px; } .word .save { align-self: flex-start; margin: auto 18px 16px; }
-  .words + .words { margin-top: 22px; }
+  .lead { max-width: 60ch; margin: -10px 0 12px; } .wg > summary { font: 700 20px/1.2 var(--cond); text-transform: uppercase; padding: 9px 0; } .wg .words { margin: 14px 0 26px; }
+  .word { display: flex; flex-direction: column; } .word p { white-space: pre-line; margin: 6px 0 14px; font-size: 16px; } .word .save { align-self: flex-start; margin-top: auto; }
 
-  footer .wrap { padding-block: 48px 56px; color: var(--muted); font-size: 14px; }
+  footer .wrap { padding-block: 72px 56px; color: var(--muted); font-size: 14px; }
   footer strong { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 19px; color: var(--fg); display: block; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
   html { scroll-behavior: smooth; scroll-padding-top: 0; }
-  @media (max-width: 700px) { .mast { padding-bottom: 88px; } }
+  @media (max-width: 700px) { .mast { padding-bottom: 88px; } .shots { height: 216px; } .shot img { max-height: 180px; } .shot.svg img { max-height: 84px; padding: 10px; } .grid { gap: 36px 28px; } }
 </style>
 
 <header class="mast">
   <div class="wrap">
     <img class="logo" src="img/logo-full-on-dark.svg" alt="Vector Edge">
     <h1>Brand kit</h1>
-    <p>{{COUNT}} pieces, all built from the same parts as vectoredge.co.uk: for the printer, for email and WhatsApp, and for ads. Press Save on any of them to get the file.</p>
+    <p>{{COUNT}} pieces for the printer, for email and WhatsApp, and for ads, built from the same parts as the website. Press Save to get the file.</p>
     <ul class="facts"><li>07348 580 359</li><li>support@vectoredge.co.uk</li><li>vectoredge.co.uk</li><li>@vectoredge.co.uk</li></ul>
   </div>
 </header>
@@ -106,7 +104,7 @@
       <div class="sw" style="background:#F7F7F5;color:#00205C">Paper<br>#F7F7F5</div>
     </div></div>
   <div><h4>Type</h4><p>Three fonts on everything. Barlow Condensed for headlines, titles and short lines. Bebas Neue for prices, phone numbers, buttons and labels. Barlow for reading text.</p></div>
-  <div><h4>The edge</h4><p>The blue slab with its yellow shard has one place: bottom right, or as the caption on a picture. The same angle takes the top right corner off every card.</p></div>
+  <div><h4>The edge</h4><p>The blue slab with its yellow shard has one place: bottom right, once. The same angle takes the top right corner off a picture.</p></div>
 </div></section>
 
 {{SECTIONS}}

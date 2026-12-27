@@ -18,9 +18,9 @@
   .cutpage .note, .cutpage .ttl { visibility: hidden; }
 
   /* positions inside .art: the cut line is 1.5 mm in from its edge */
-  .art img { position: absolute; left: 7mm; top: 13mm; width: 13mm; }
-  .art .k-h2 { position: absolute; left: 25mm; top: 13.2mm; font-size: 28pt; line-height: 1; white-space: nowrap; }
-  .art .k-txt { position: absolute; left: 25mm; bottom: 6mm; font-size: 8pt; line-height: 1; }
+  .art { display: flex; align-items: center; gap: 5mm; padding-left: 7mm; }
+  .art img { width: 13mm; }
+  .art .k-h2 { font-size: 28pt; line-height: 1; white-space: nowrap; }
   .blank .art { box-shadow: inset 0 0 0 1mm var(--ve-tint); } /* in the bleed only: shows where a white label is, cut away */
   .blank .k-lab { position: absolute; left: 25mm; top: 7mm; }
   .blank .line { position: absolute; left: 25mm; right: 8mm; top: 26mm; border-bottom: .35mm solid var(--ve-field); }
@@ -45,8 +45,8 @@
     2: ['To be fitted', 'Packaging', 'Samples &amp; swatches', 'Cleaning &amp; prep', '', '', '', ''],
   };
   const label = (n) => n
-    ? `<div class="st"><div class="art bg-oxford"><img src="../assets/logo-mark.svg" alt=""><div class="k-h2">${n}</div><div class="k-txt k-soft">Vector Edge workshop</div><div class="k-edge"></div></div></div>`
-    : `<div class="st blank"><div class="art bg-white"><img src="../assets/logo-mark.svg" alt=""><div class="k-lab k-soft">Contents</div><div class="line"></div><div class="k-txt k-soft">Vector Edge workshop</div></div></div>`;
+    ? `<div class="st"><div class="art bg-oxford"><img src="../assets/logo-mark.svg" alt=""><div class="k-h2">${n}</div></div></div>`
+    : `<div class="st blank"><div class="art bg-white"><img src="../assets/logo-mark.svg" alt=""><div class="k-lab k-soft">Contents</div><div class="line"></div></div></div>`;
   const tpl = document.getElementById('sheet');
   document.querySelectorAll('.page').forEach((pg) => {
     pg.appendChild(tpl.content.cloneNode(true));

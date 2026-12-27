@@ -2,7 +2,7 @@
  {
   "src": "43a-seasonal-posters.html",
   "title": "Shop window posters for every occasion",
-  "group": "Occasions",
+  "group": "Leaflets, posters and cards",
   "size": "A3 · 297×420 mm + 3 mm bleed · 15 posters",
   "outputs": [
    "print/43a-seasonal-posters.pdf"
@@ -29,7 +29,7 @@
  {
   "src": "43b-seasonal-social.html",
   "title": "Posts and stories for every occasion",
-  "group": "Occasions",
+  "group": "Ads and posts",
   "size": "Post 1080×1350 · story 1080×1920 px · 15 of each",
   "outputs": [
    "digital/ads/occasions/all-year-post.jpg",
@@ -96,5 +96,28 @@
    "previews/43b-seasonal-social-30.png"
   ],
   "notes": "The same fifteen occasions as the posters. Put the post up two or three weeks before the day, so there is time to make and fit the lettering."
+ },
+ {
+  "src": "18-social-templates.html",
+  "title": "Social media templates",
+  "group": "Ads and posts",
+  "size": "IG post 1080×1080 ×3 · IG story 1080×1920 · FB cover 1640×624 · Avatar 1080×1080",
+  "outputs": [
+   "artwork/18-social-templates-ig-post-offer.png",
+   "artwork/18-social-templates-ig-post-before-after.png",
+   "artwork/18-social-templates-ig-post-quote.png",
+   "artwork/18-social-templates-ig-story.png",
+   "artwork/18-social-templates-fb-cover.png",
+   "artwork/18-social-templates-profile-avatar.png"
+  ],
+  "previews": [
+   "previews/18-social-templates-1.png",
+   "previews/18-social-templates-2.png",
+   "previews/18-social-templates-3.png",
+   "previews/18-social-templates-4.png",
+   "previews/18-social-templates-5.png",
+   "previews/18-social-templates-6.png"
+  ],
+  "notes": "Before/after and quote posts are templates: replace the photo placeholders, [JOB TYPE] · [AREA], and the bracketed quote/customer name in the HTML (or in your editor). Only use real customer quotes with permission. Story: keep the top and bottom 250 px clear; place the link sticker in the dashed box. FB cover keeps key content in the centre for mobile crop. Avatar is built to read inside a circle crop."
  }
 ]

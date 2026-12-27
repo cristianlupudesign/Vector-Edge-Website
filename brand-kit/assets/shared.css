@@ -114,10 +114,14 @@ img.logo, img.mark, img.qr { display: block; }
 /* ==========================================================================
    ONE LOOK (27 Dec 2026). The website's parts, for paper. Use these, don't redraw them.
    Front of anything a customer sees:  .page.bg-oxford  logo top left, .k-h1 with one .hi, picture, .k-foot
-   Sides people read:                  .page.bg-paper   .k-h2, .k-card / .k-row, .k-foot
+   Sides people read:                  .page.bg-paper   .k-h2, .k-step / .k-row, .k-foot
    Forms, letters, workshop sheets:    .page.bg-white   .k-top (logo left, title right), .k-f boxes, .k-edge bottom right
+   Calm (owner's wish, 27 Dec 2026, the same on the website): one loud thing at a time. On a side, yellow is for
+   the marked words in the headline and for the phone strip. Prices, step numbers and small pictures have the
+   words' own colour. Space keeps things apart: no box round a card, a line only between rows of prices or facts.
    Not used any more: large vector-blue grounds, wide-tracked little labels above headings,
-   offset shadows, coloured bars down the left of a box, slabs in random corners.
+   offset shadows, coloured bars down the left of a box, slabs in random corners, boxes round steps,
+   small pictures on dark squares, a blue and yellow label on a picture.
    ========================================================================== */
 :root { --ve-panel: #00338F; --ve-tint: #E7ECF5; --ve-field: #8A97B5; --cut: 4mm; --e: 9mm; }
 
@@ -132,7 +136,7 @@ img.logo, img.mark, img.qr { display: block; }
 .k-price { font-family: var(--ve-display); font-size: 17pt; line-height: 1; white-space: nowrap; color: var(--ve-oxford); }
 .k-price small { font-size: .62em; margin-right: .2em; color: var(--ve-muted); }
 .k-code { font-family: var(--ve-body); font-weight: 600; font-feature-settings: "zero" 1; }
-.bg-oxford .k-price, .bg-panel .k-price { color: var(--ve-yellow); }
+.bg-oxford .k-price, .bg-panel .k-price { color: var(--ve-white); }
 .bg-oxford .k-price small, .bg-panel .k-price small, .bg-oxford .k-soft, .bg-panel .k-soft { color: var(--ve-muted-dark); }
 .k-soft { color: var(--ve-muted); }
 .bg-panel { background: var(--ve-panel); color: var(--ve-white); }
@@ -143,15 +147,17 @@ img.logo, img.mark, img.qr { display: block; }
 .k-cut { clip-path: polygon(0 0, calc(100% - var(--cut) * .7536) 0, 100% var(--cut), 100% 100%, 0 100%); }
 .k-card { clip-path: polygon(0 0, calc(100% - var(--cut) * .7536) 0, 100% var(--cut), 100% 100%, 0 100%); background: var(--ve-tint); padding: 4mm; }
 .bg-oxford .k-card { background: var(--ve-panel); }
-/* step card: a blue line on top, a number, a title, a sentence */
-.k-step { border-top: .7mm solid var(--ve-blue); }
-.k-step .k-no { font-family: var(--ve-display); font-size: 24pt; line-height: 1; color: var(--ve-blue); }
-.bg-oxford .k-step { border-top-color: var(--ve-yellow); }
-.bg-oxford .k-step .k-no { color: var(--ve-yellow); }
+/* one step: a number, a title, a sentence. No box, no line: the space between them does it */
+.k-step .k-no, .k-no { font-family: var(--ve-display); line-height: 1; color: inherit; }
+.k-step .k-no { font-size: 27pt; }
+/* small picture beside a step or a tip: one flat colour, the words' own. No square behind it */
+.k-ic { display: block; flex: none; width: 11mm; height: 11mm; color: inherit; }
+.k-ic svg { display: block; width: 100%; height: 100%; }
 
 /* price or list row */
 .k-row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; padding: 2.2mm 0; border-bottom: .25mm solid var(--ve-rule); }
 .bg-oxford .k-row, .bg-panel .k-row { border-bottom-color: rgba(185,199,228,.35); }
+.k-row:last-child { border-bottom: 0; }   /* a line only between two rows */
 
 /* button: only where the reader can do that thing (web, social) or as the one call to action on paper.
    Straight corners and a solid fill, always (owner's choice, 27 Dec 2026): no pills, no button that is only an outline */
@@ -208,7 +214,6 @@ img.logo, img.mark, img.qr { display: block; }
 .k-tab .k-n { text-align: right; white-space: nowrap; }
 .one-ink .k-tab th { background: var(--ve-oxford); }
 
-/* caption on a picture: the edge with words in it, bottom right (the website's photo caption) */
-.k-cap { position: absolute; right: 0; bottom: 0; isolation: isolate; padding: 3.4mm 9mm 1.6mm 8.5mm; font: 400 10pt/1 var(--ve-display); letter-spacing: .02em; color: #fff; }
-.k-cap::before { content: ""; position: absolute; z-index: -1; inset: 1.8mm 0 0 0; background: var(--ve-blue); clip-path: polygon(4mm 0, 100% 0, 100% 100%, 0 100%); }
-.k-cap::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; width: 56%; height: 1.8mm; background: var(--ve-yellow); clip-path: polygon(1.35mm 0, 100% 0, 100% 100%, 0 100%); }
+/* the label on a picture: a corner of the page's own dark ground, cut at the logo's angle (the website's photo label) */
+.k-cap { position: absolute; right: -.2mm; bottom: -.2mm; padding: 1.9mm 9mm 1.7mm 6.5mm; font: 600 8pt/1.2 var(--ve-body); color: #fff; background: var(--ve-oxford); clip-path: polygon(3.4mm 0, 100% 0, 100% 100%, 0 100%); }
+/* on a screen there is no edge to cut off: put .k-cap { padding-right: 5mm } in the piece */

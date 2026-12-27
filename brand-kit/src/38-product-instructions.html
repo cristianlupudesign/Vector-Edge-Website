@@ -30,10 +30,8 @@
   .steps { list-style: none; }
   .front .steps { top: 68mm; bottom: 14mm; display: flex; flex-direction: column; }
   .front .step { flex: 1; }
-  .step { display: grid; grid-template-columns: 5mm 14mm 1fr; column-gap: 2.5mm; align-items: center; border-top: .25mm solid var(--ve-rule); }
-  .step .no { font: 400 21pt/1 var(--ve-display); color: var(--ve-blue); }
-  .step .ic { width: 14mm; height: 14mm; padding: 2.5mm; background: var(--ve-oxford); color: var(--ve-yellow); }
-  .step .ic svg { width: 9mm; height: 9mm; display: block; }
+  .step { display: grid; grid-template-columns: 5mm 11mm 1fr; column-gap: 4mm; align-items: center; }
+  .step .no { font: 400 21pt/1 var(--ve-display); }
   .step .k-t { font-size: 11pt; margin-bottom: .6mm; }
   .end { bottom: 8.6mm; display: flex; justify-content: space-between; align-items: baseline; }
   .end .k-txt { font-size: 7.5pt; }
@@ -43,15 +41,14 @@
   .back .top .code { color: var(--ve-muted); }
   .back .body { top: 17.5mm; bottom: 37.5mm; display: flex; flex-direction: column; justify-content: space-between; }
   .back .step { padding: 1.7mm 0; }
-  .dd { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; border-top: .25mm solid var(--ve-rule); padding-top: 1.8mm; }
+  .dd { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
   .dd .k-t, .care .k-t { font-size: 10.5pt; margin-bottom: .7mm; }
   .dd ul { list-style: none; }
   .dd li { position: relative; padding-left: 4mm; margin-bottom: .8mm; }
   .dd li::before { position: absolute; left: 0; }
-  .do li::before { content: ""; top: 1mm; width: 2mm; height: 1.1mm; border-left: .5mm solid var(--ve-blue); border-bottom: .5mm solid var(--ve-blue); transform: rotate(-45deg); }
+  .do li::before { content: ""; top: 1mm; width: 2mm; height: 1.1mm; border-left: .5mm solid; border-bottom: .5mm solid; transform: rotate(-45deg); }
   .dont li::before { content: "×"; top: -.25mm; font: 700 10pt/1 var(--ve-body); }
   .back .k-txt { font-size: 7.6pt; line-height: 1.28; }
-  .care { padding: 2mm 3mm; }
   .k-foot { height: 34.5mm; padding-top: 0; padding-bottom: 4.5mm; gap: 4mm; }
   .k-foot .k-say { font-size: 7.6pt; line-height: 1.38; }
   .k-foot .k-phone { font-size: 19pt; }
@@ -198,7 +195,7 @@ const PRODUCTS = [
 ];
 
 /* ---------- Template ---------- */
-const step = (s, n) => `<li class="step"><span class="no">${n}</span><div class="ic">${VE_ICON(s[0])}</div><div><h3 class="k-t">${s[1]}</h3><p class="k-txt">${s[2]}</p></div></li>`;
+const step = (s, n) => `<li class="step"><span class="no">${n}</span><div class="k-ic">${VE_ICON(s[0])}</div><div><h3 class="k-t">${s[1]}</h3><p class="k-txt">${s[2]}</p></div></li>`;
 const list = (a) => `<ul class="k-txt">${a.map((t) => `<li>${t}</li>`).join('')}</ul>`;
 const out = [];
 PRODUCTS.forEach((p) => {
@@ -214,7 +211,7 @@ PRODUCTS.forEach((p) => {
     <div class="m body">
       <ol class="steps">${p.steps.slice(3).map((s, i) => step(s, i + 4)).join('')}</ol>
       <div class="dd"><div class="do"><h3 class="k-t">Do</h3>${list(p.dos)}</div><div class="dont"><h3 class="k-t">Don’t</h3>${list(p.donts)}</div></div>
-      <div class="k-card care"><h3 class="k-t">Care</h3><p class="k-txt">${p.care}</p></div>
+      <div class="care"><h3 class="k-t">Care</h3><p class="k-txt">${p.care}</p></div>
     </div>
     <div class="k-foot">
       <div class="k-say">Questions? Call or WhatsApp<span class="k-phone">07348 580 359</span>support@vectoredge.co.uk<br>vectoredge.co.uk/pages/guides<br>@vectoredge.co.uk</div>

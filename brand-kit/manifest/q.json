@@ -68,7 +68,10 @@
    "digital/send/vector-edge-gift-voucher.pdf",
    "digital/send/vector-edge-referral-card.pdf"
   ],
-  "previews": [],
+  "previews": [
+   "previews/10-flyer-a5-1.png",
+   "previews/13-price-list-a5-1.png"
+  ],
   "notes": "The same pieces as the printed ones, with the printing edge cut off and light enough to attach."
  },
  {
@@ -88,20 +91,40 @@
    "digital/send/how-to-banners-and-canvas.pdf",
    "digital/send/how-to-workwear.pdf"
   ],
-  "previews": [],
+  "previews": [
+   "previews/38-product-instructions-1.png",
+   "previews/38-product-instructions-2.png"
+  ],
   "notes": "Send the one that matches the order."
  },
  {
   "src": "digital",
   "title": "Quote, invoice, job sheets and letter to type in",
-  "group": "Forms to fill in",
+  "group": "To send by email and WhatsApp",
   "size": "PDF · A4",
   "outputs": [
    "digital/fill-in/vector-edge-quote-and-invoice.pdf",
    "digital/fill-in/vector-edge-job-sheets.pdf",
    "digital/fill-in/vector-edge-letter.pdf"
   ],
-  "previews": [],
+  "previews": [
+   "previews/05-quote-invoice-1.png",
+   "previews/40-job-paperwork-1.png"
+  ],
   "notes": "Open one in Adobe Reader or your phone’s PDF app, type in the boxes, save it under a new name and send it. The totals do not add up on their own. Your copies with your name and address were sent to you in the chat."
+ },
+ {
+  "src": "06-email-signature.html",
+  "title": "Email signature",
+  "group": "To send by email and WhatsApp",
+  "size": "600×180 px",
+  "outputs": [
+   "email/email-signature.html",
+   "artwork/06-email-signature-preview.png"
+  ],
+  "previews": [
+   "previews/06-email-signature-1.png"
+  ],
+  "notes": "Open email/email-signature.html, replace YOUR NAME, select the signature inside the dashed box, copy and paste into Gmail/Outlook signature settings. Logo loads from the live website."
  }
 ]
