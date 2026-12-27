@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heathrow Premium Cars | Premium PCO cars to rent or buy</title>
+<meta name="description" content="Executive and luxury PCO cars for London private hire drivers. Rent or rent to buy, from 7 days to 5 years. Ready for Uber, Wheely, Blacklane, Sixt and Bolt.">
+<meta name="theme-color" content="#0f0d0a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Heathrow Premium Cars">
+<meta property="og:title" content="Premium PCO cars for private hire drivers">
+<meta property="og:description" content="Executive and luxury PCO cars to rent or buy, ready for Uber, Wheely, Blacklane, Sixt and Bolt.">
+<meta property="og:image" content="https://heathrowpremiumcars.co.uk/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/monogram.png">
+<style>
+@font-face{font-family:Adamina;src:url(fonts/adamina.woff2) format("woff2");font-display:swap}
+
+/* One hue for every neutral, taken from the gold of the logo */
+:root{
+  color-scheme:dark;
+  --night:hsl(38 20% 5%);
+  --panel:hsl(38 16% 9%);
+  --line:hsl(38 12% 22%);
+  --soft:hsl(38 12% 74%);
+  --pale:hsl(38 24% 95%);
+  --gold:hsl(38 62% 68%);
+  --gold-up:hsl(38 72% 77%);
+  --paper:hsl(38 16% 96%);
+  --ink:hsl(38 20% 9%);
+  --ink-soft:hsl(38 10% 32%);
+  --bronze:hsl(38 72% 27%);
+  --gut:max(20px,5vw);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--pale);font:17px/1.6 Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Adamina,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.1vw,72px);line-height:1.06}
+h2{font-size:clamp(32px,3.7vw,52px);line-height:1.12}
+h3{font-size:25px;line-height:1.25}
+p{margin:0}
+ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:2px}
+.light :focus-visible{outline-color:var(--bronze)}
+.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(72px,9vw,136px)}
+.light{color-scheme:light;background:var(--paper);color:var(--ink)}
+.lead{font-size:19px;color:var(--soft);max-width:36em}
+.light .lead{color:var(--ink-soft)}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:12px 20px;z-index:30}
+.skip:focus{left:8px;top:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:3px;font:bold 17px/1 Helvetica,Arial,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;background:var(--gold);color:var(--ink);transition:background-color .2s}
+.btn:hover{background:var(--gold-up)}
+.btn.quiet{background:hsl(38 16% 90%/.13);color:var(--pale)}
+.btn.quiet:hover{background:hsl(38 16% 90%/.22)}
+.light .btn{background:var(--ink);color:var(--paper)}
+.light .btn:hover{background:hsl(38 20% 18%)}
+.row{display:flex;gap:12px}
+
+/* Header */
+.promo{background:var(--gold);color:var(--ink);text-align:center;padding:9px var(--gut);font-size:16px;line-height:1.4}
+.promo a{display:block}
+header{position:sticky;top:0;z-index:20;background:var(--night)}
+header .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.logo{flex:none;margin-right:auto}
+.logo img{width:270px;height:auto}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;padding:12px 0}
+nav a:hover{color:var(--gold)}
+header .btn{min-height:46px;padding-inline:22px}
+.menu{display:none}
+
+/* Hero: the car drives out of the dark */
+.hero{position:relative;min-height:min(calc(100svh - 118px),860px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero picture{position:absolute;z-index:-1;right:0;bottom:0;width:min(82vw,1500px)}
+.hero img{width:100%;filter:brightness(.86);
+  -webkit-mask-image:linear-gradient(to right,transparent 4%,rgb(0 0 0/.05) 13%,rgb(0 0 0/.2) 22%,rgb(0 0 0/.48) 32%,rgb(0 0 0/.78) 42%,rgb(0 0 0/.95) 51%,#000 60%),linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 76%,rgb(0 0 0/.62) 87%,rgb(0 0 0/.18) 95%,transparent);
+  mask-image:linear-gradient(to right,transparent 4%,rgb(0 0 0/.05) 13%,rgb(0 0 0/.2) 22%,rgb(0 0 0/.48) 32%,rgb(0 0 0/.78) 42%,rgb(0 0 0/.95) 51%,#000 60%),linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 76%,rgb(0 0 0/.62) 87%,rgb(0 0 0/.18) 95%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.hero h1{max-width:9.6em}
+.hero .lead{margin:24px 0 36px;max-width:25em;color:var(--pale)}
+.ready{background:var(--panel)}
+.ready .wrap{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 36px;padding-block:26px}
+.ready p{color:var(--soft)}
+.ready ul{display:flex;flex-wrap:wrap;gap:4px clamp(20px,4vw,60px);font:24px/1.4 Adamina,Georgia,serif}
+
+/* Cars */
+.top{display:grid;gap:20px;margin-bottom:36px}
+.pick{border:0;padding:0;margin:0 0 36px}
+.pick legend{padding:0;margin-bottom:14px;color:var(--soft)}
+.pick div{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:46px;padding:0 18px;border:0;border-radius:3px;background:var(--panel);color:var(--pale);font:17px/1 Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.pick button:hover{background:hsl(38 14% 16%)}
+.pick [aria-pressed=true],.pick [aria-pressed=true]:hover{background:var(--gold);color:var(--ink);font-weight:bold}
+.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 24px}
+.car{display:flex;flex-direction:column}
+.car[hidden]{display:none}
+.car.wide{grid-column:span 2}
+.pic{height:clamp(300px,33vw,460px);overflow:hidden;border-radius:4px;background:var(--panel)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% var(--y,60%);filter:saturate(.7) brightness(.92);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.car:hover .pic img{transform:scale(1.03)}
+.car h3{margin-top:20px}
+.car p{color:var(--soft);margin-top:6px}
+.car .price{color:var(--pale)}
+.car .ask{align-self:flex-start;margin-top:10px;padding:8px 0;color:var(--gold)}
+.car .ask:hover{color:var(--gold-up)}
+.also{margin-top:64px;background:var(--panel);border-radius:4px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.also .btn{flex:none}
+.also p{color:var(--soft);margin-top:6px}
+
+/* Rent or buy */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.plan{background:#fff;border-radius:4px;padding:clamp(24px,3.2vw,44px);box-shadow:0 24px 60px -36px hsl(38 45% 22%/.5);display:flex;flex-direction:column}
+.plan h3{font-size:34px}
+.plan>p:not(.big){color:var(--ink-soft);margin-top:8px}
+.big{margin:26px 0 22px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font:400 clamp(46px,5vw,68px)/1 Adamina,Georgia,serif}
+.big span{color:var(--ink-soft)}
+.nums div{display:flex;justify-content:space-between;gap:20px;padding:9px 0}
+.nums dt{color:var(--ink-soft)}
+.nums dd{font-weight:bold;text-align:right;font-variant-numeric:tabular-nums}
+.plan h4{font:bold 17px/1.4 Helvetica,Arial,sans-serif;margin:28px 0 10px}
+.ticks li{position:relative;padding:5px 0 5px 32px}
+.ticks li::before{content:"";position:absolute;left:3px;top:.72em;width:15px;height:8px;border:solid var(--bronze);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.ticks.no li::before{height:0;top:1.08em;width:16px;left:2px;border-width:0 0 2px;border-color:hsl(38 8% 52%);transform:none}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan .gap{height:32px}
+.note{margin-top:28px;color:var(--ink-soft)}
+
+/* Documents */
+.docs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,110px);padding-top:clamp(72px,9vw,136px)}
+.docs .lead{margin-top:18px}
+.docs li{padding:0 0 28px}
+.docs li:last-child{padding-bottom:0}
+.docs li p{color:var(--ink-soft);margin-top:4px}
+
+/* About */
+.about{position:relative}
+.about img{width:100%;height:clamp(340px,56vw,800px);object-fit:cover;object-position:50% 78%}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,7vw,110px);padding-block:clamp(48px,6vw,88px) clamp(72px,9vw,136px)}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin-top:44px}
+.help p{color:var(--soft);margin-top:6px}
+
+/* Enquiry */
+.talk{background:var(--panel)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,110px)}
+.talk .lead{margin:18px 0 32px}
+.big-tel{display:inline-block;font:clamp(28px,3vw,40px)/1.3 Adamina,Georgia,serif;color:var(--gold);text-decoration:none;white-space:nowrap}
+.big-tel:hover{color:var(--gold-up)}
+.facts{margin-top:32px;display:grid;gap:18px}
+.facts dt{color:var(--soft)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}
+.full{grid-column:1/-1}
+label{display:block;margin-bottom:7px}
+input:not([type=checkbox]),select{width:100%;height:54px;padding:0 16px;border:1px solid hsl(38 10% 46%);border-radius:3px;background:var(--night);color:var(--pale);font:17px Helvetica,Arial,sans-serif}
+.check{display:flex;gap:12px;align-items:flex-start;margin:0;color:var(--soft)}
+.check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
+form .btn{min-height:56px}
+#said{color:var(--soft)}
+#said:empty{display:none}
+
+footer{padding-block:56px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:start}
+footer p{color:var(--soft);font-size:16px;max-width:46em;margin-top:20px}
+footer ul{display:grid;gap:4px}
+footer li a{display:inline-block;padding:8px 0}
+
+@media(max-width:1080px){
+  .hero{min-height:min(calc(100svh - 118px),640px)}
+  nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;background:var(--night);padding:8px var(--gut) 28px;box-shadow:0 30px 40px -10px hsl(38 40% 2%/.8)}
+  nav.open{display:flex}
+  nav a{font:28px/1.3 Adamina,Georgia,serif;padding:12px 0}
+  header .wrap{gap:12px}
+  .menu{display:inline-flex}
+}
+@media(max-width:900px){
+  .cars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pic{height:clamp(280px,48vw,430px)}
+  .plans,.docs,.about .wrap,.talk .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .hero{display:block;min-height:0;padding-top:44px}
+  .hero picture{position:static;display:block;width:auto;margin-top:-6px}
+  .hero img{width:128%;max-width:none;margin-left:-28%;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 80%,rgb(0 0 0/.55) 90%,transparent);
+    mask-image:linear-gradient(to bottom,transparent,rgb(0 0 0/.1) 6%,rgb(0 0 0/.42) 16%,rgb(0 0 0/.8) 27%,#000 38%,#000 80%,rgb(0 0 0/.55) 90%,transparent)}
+  .hero .lead{margin:18px 0 28px}
+  .also{flex-direction:column;align-items:flex-start;padding:26px 22px}
+}
+@media(max-width:600px){
+  header .wrap{height:68px}
+  .logo img{width:76px;height:28px;object-fit:cover;object-position:left}
+  header .btn{padding-inline:16px;font-size:16px}
+  .btn{padding-inline:20px}
+  .cars{grid-template-columns:minmax(0,1fr);gap:44px}
+  .car.wide{grid-column:auto}
+  .pic{height:92vw}
+  .wide .pic{height:62vw}
+  .help,form{grid-template-columns:minmax(0,1fr)}
+  form .btn{width:100%}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#cars">Skip to the cars</a>
+<p class="promo"><a href="#enquire">£500 deposit contribution for new hirers</a></p>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo.png" width="761" height="96" alt="Heathrow Premium Cars, home"></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#cars">Cars</a>
+      <a href="#plans">Rent or buy</a>
+      <a href="#documents">What you need</a>
+      <a href="#about">About us</a>
+      <a href="#enquire">Contact</a>
+    </nav>
+    <a class="btn" href="tel:+447988852981">Call us</a>
+    <button class="btn quiet menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Premium PCO cars for private hire drivers</h1>
+    <p class="lead">Find the rental you want for the time you need, from 7 days to 5 years. Rent it, or rent to buy.</p>
+    <div class="row">
+      <a class="btn" href="#cars">See the cars</a>
+      <a class="btn quiet" href="https://wa.me/447988852981">WhatsApp us</a>
+    </div>
+  </div>
+  <picture><img src="img/hero-s-class.webp" width="1800" height="1210" alt="Black long-wheelbase Mercedes S-Class parked on a London street" fetchpriority="high"></picture>
+</section>
+
+<section class="ready" aria-label="Platforms">
+  <div class="wrap">
+    <p>Our cars are ready for</p>
+    <ul><li>Uber</li><li>Wheely</li><li>Blacklane</li><li>Sixt</li><li>Bolt</li></ul>
+  </div>
+</section>
+
+<section class="band" id="cars">
+  <div class="wrap">
+    <div class="top">
+      <h2>Choose by the work you do</h2>
+      <p class="lead">Pick the service you drive for and see the cars that qualify.</p>
+    </div>
+    <fieldset class="pick"><legend>I drive for</legend><div id="pick"></div></fieldset>
+    <div class="cars" id="cars-list" aria-live="polite"></div>
+    <div class="also">
+      <div>
+        <h3>Something else in mind?</h3>
+        <p>We also offer the Jet Class MPV with 5 passenger seats, Bentley Bentayga, Maybach, and BMW 5 and 7 Series.</p>
+      </div>
+      <a class="btn quiet" href="#enquire" data-car="Another car">Ask for a car</a>
+    </div>
+  </div>
+</section>
+
+<div class="light">
+<section class="band" id="plans">
+  <div class="wrap">
+    <div class="top" style="margin:0">
+      <h2>Rent it, or make it yours</h2>
+      <p class="lead">Two simple ways to drive. Prices shown are for the brand new V220d AMG Line Premium, in black with a beige interior.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Rent only</h3>
+        <p>We look after the car. You drive it.</p>
+        <p class="big"><b>£650</b><span>a week on 12 months</span></p>
+        <dl class="nums">
+          <div><dt>6 months</dt><dd>£700 a week</dd></div>
+          <div><dt>3 months</dt><dd>£850 a week</dd></div>
+          <div><dt>1 month</dt><dd>£900 a week</dd></div>
+          <div><dt>7 days</dt><dd>£175 plus VAT</dd></div>
+        </dl>
+        <h4>Included</h4>
+        <ul class="ticks">
+          <li>Repairs and maintenance, including tyres</li>
+          <li>Road tax and PCO cost</li>
+          <li>Insurance, unless you use your own</li>
+        </ul>
+        <h4>Not included</h4>
+        <ul class="ticks no"><li>Accidental damage or negligent driving</li></ul>
+        <div class="gap"></div>
+        <a class="btn" href="#enquire" data-plan="Rent only">Ask about renting</a>
+      </article>
+      <article class="plan">
+        <h3>Rent to buy</h3>
+        <p>Pay weekly, then own the car at the end.</p>
+        <p class="big"><b>£475</b><span>a week for 5 years</span></p>
+        <dl class="nums">
+          <div><dt>Deposit</dt><dd>£7,500</dd></div>
+          <div><dt>Final payment</dt><dd>£9,999</dd></div>
+        </dl>
+        <h4>To start, you pay</h4>
+        <ul class="ticks">
+          <li>A deposit, from £3,000 depending on the car (non-refundable)</li>
+          <li>Your weekly rent in advance</li>
+          <li>Private hire insurance</li>
+        </ul>
+        <h4>Not included</h4>
+        <ul class="ticks no">
+          <li>Repairs, maintenance and servicing</li>
+          <li>Tyres, brakes, and general wear and tear</li>
+          <li>Road tax and PHV cost</li>
+          <li>Breakdown assistance or a replacement vehicle</li>
+        </ul>
+        <div class="gap"></div>
+        <a class="btn" href="#enquire" data-plan="Rent to buy">Ask about buying</a>
+      </article>
+    </div>
+    <p class="note">We can provide any car on a rent to buy basis, subject to status.</p>
+
+    <div class="docs" id="documents">
+      <div>
+        <h2>What you need to get started</h2>
+        <p class="lead">Please have these ready when you get in touch.</p>
+      </div>
+      <ul>
+        <li><h3>London PCO licence</h3></li>
+        <li><h3>Full UK driving licence</h3><p>With no more than 6 points.</p></li>
+        <li><h3>Two proofs of address</h3><p>One utility bill or council tax bill, and one bank statement from the last 3 months.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="about" id="about">
+  <img src="img/range-rover-bond-street.webp" width="1900" height="1454" loading="lazy" alt="Black Range Rover Autobiography outside Cartier in London">
+  <div class="wrap">
+    <h2>A family business, for drivers who care what they drive</h2>
+    <div>
+      <p class="lead">We have been providing executive and luxury cars to London private hire drivers for over 5 years. Every car is regularly maintained, and certified to meet the highest standard of fitness.</p>
+      <div class="help">
+        <div><h3>24/7 roadside help</h3><p>Our roadside assistance team is always there in an emergency.</p></div>
+        <div><h3>Out of hours support</h3><p>The team works round the clock if you need any help.</p></div>
+        <div><h3>Sat nav and Wi-Fi</h3><p>Fitted to all our rental cars, so you stay connected and on track.</p></div>
+        <div><h3>Flexible terms</h3><p>Rent by the day, week or month, with special long-term rates.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="talk band" id="enquire">
+  <div class="wrap">
+    <div>
+      <h2>Tell us what you need</h2>
+      <p class="lead">Not sure which car is right? Call or send a WhatsApp and we will help you choose.</p>
+      <a class="big-tel" href="tel:+447988852981">+44 7988 852981</a>
+      <dl class="facts">
+        <div><dt>Email</dt><dd><a href="mailto:info@heathrowpremiumcars.co.uk">info@heathrowpremiumcars.co.uk</a></dd></div>
+        <div><dt>Find us</dt><dd>Bath Road, Heathrow, United Kingdom</dd></div>
+        <div><dt>Opening hours</dt><dd>Monday to Friday, 9am to 5pm<br>Saturday, 10am to 4pm<br>Sunday, closed</dd></div>
+      </dl>
+    </div>
+    <form id="form">
+      <div class="full"><label for="name">Name</label><input id="name" name="name" autocomplete="name"></div>
+      <div><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="full"><label for="car">Which car?</label><select id="car" name="car" required></select></div>
+      <div><label for="plan">Rent or buy?</label><select id="plan" name="plan"><option>Not sure yet</option><option>Rent only</option><option>Rent to buy</option></select></div>
+      <div><label for="period">For how long?</label><select id="period" name="period" required><option value="">Choose a period</option><option>7 days</option><option>1 month</option><option>3 months</option><option>6 months</option><option>12 months</option><option>Up to 5 years</option></select></div>
+      <label class="check full" for="news"><input type="checkbox" id="news" name="news"><span>Send me updates and promotions by email</span></label>
+      <div class="full"><button class="btn">Send on WhatsApp</button></div>
+      <p class="full" id="said" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/logo.png" width="270" height="34" loading="lazy" alt="Heathrow Premium Cars">
+      <p>Heathrow PCO Cars and Heathrow Premium Cars are trading names of Heathrow Premium Cars Ltd, registered with Companies House of England and Wales, number 11973876.</p>
+      <p>© <span id="year">2026</span> Heathrow Premium Cars. All rights reserved.</p>
+    </div>
+    <ul>
+      <li><a href="https://wa.me/447988852981">WhatsApp</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61570029033070">Facebook</a></li>
+      <li><a href="https://heathrowpremiumcars.co.uk/privacy-policy">Privacy policy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// Edit the cars here. "fits" decides which filter buttons show each car.
+const cars = [
+  {name:'Mercedes E300e', img:'img/e-class.webp', y:'70%', fits:['Uber Exec','Wheely','Blacklane'], text:'Urban Edition, Premium, Premium Plus or Exclusive Premium'},
+  {name:'Mercedes S580e', img:'img/s-class.webp', y:'66%', fits:['Uber Lux','Wheely VIP','Blacklane'], text:'Premium Plus Executive, long wheelbase', price:'£300 a day to £1,050 a week, depending on contract length'},
+  {name:'Mercedes V-Class and EQV', img:'img/v-class.webp', y:'62%', fits:['Uber XL','Wheely','Blacklane'], text:'Brand new V220d AMG Line Premium', price:'From £650 a week'},
+  {name:'Mercedes EQE', img:'img/eqe.webp', y:'66%', fits:['Uber Exec','Wheely','Blacklane'], text:'EQE 350+, fully electric'},
+  {name:'Range Rover Autobiography', img:'img/range-rover.webp', y:'100%', wide:true, fits:['First class'], text:'For the first class rides of any chauffeur company'},
+];
+
+$('cars-list').innerHTML = cars.map(c => `
+  <article class="car${c.wide ? ' wide' : ''}">
+    <div class="pic"><img src="${c.img}" alt="${c.name}, black" loading="lazy" style="--y:${c.y}"></div>
+    <h3>${c.name}</h3>
+    <p>${c.text}</p>
+    ${c.wide ? '' : `<p>Qualifies for ${c.fits.join(', ')}</p>`}
+    ${c.price ? `<p class="price">${c.price}</p>` : ''}
+    <a class="ask" href="#enquire" data-car="${c.name}">Ask about this car</a>
+  </article>`).join('');
+
+const services = ['All cars','Uber Exec','Uber Lux','Uber XL','Wheely','Wheely VIP','Blacklane','First class'];
+$('pick').innerHTML = services.map((s,i) => `<button type="button" aria-pressed="${!i}">${s}</button>`).join('');
+$('pick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const o of $('pick').children) o.setAttribute('aria-pressed', o === b);
+  [...$('cars-list').children].forEach((el,i) => el.hidden = b.textContent !== 'All cars' && !cars[i].fits.includes(b.textContent));
+});
+
+$('car').innerHTML = '<option value="">Choose a car</option>' + [...cars.map(c => c.name),'Jet Class MPV','Bentley Bentayga','Maybach','BMW 5 Series','BMW 7 Series','Another car'].map(n => `<option>${n}</option>`).join('');
+
+// "Ask about this car" and the plan buttons fill in the form for you
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-car],[data-plan]'); if (!a) return;
+  if (a.dataset.car) $('car').value = a.dataset.car;
+  if (a.dataset.plan) $('plan').value = a.dataset.plan;
+});
+
+const menu = open => { $('nav').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); $('menu').textContent = open ? 'Close' : 'Menu'; };
+$('menu').addEventListener('click', () => menu(!$('nav').classList.contains('open')));
+$('nav').addEventListener('click', e => e.target.closest('a') && menu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('nav').classList.contains('open')) { menu(false); $('menu').focus(); } });
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const msg = ['Hello, I would like to ask about a car.', v('name') && 'Name: ' + v('name'), 'Mobile: ' + v('mobile'), 'Email: ' + v('email'), 'Car: ' + v('car'), 'Plan: ' + v('plan'), 'Period: ' + v('period'), $('news').checked && 'Please add me to your email list.'].filter(Boolean).join('\n');
+  const url = 'https://wa.me/447988852981?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank', 'noopener');
+  $('said').innerHTML = 'Your message is ready in WhatsApp. Press send there to finish. <a>Open WhatsApp again</a>';
+  $('said').querySelector('a').href = url;
+});
+$('year').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
