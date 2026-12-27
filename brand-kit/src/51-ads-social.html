@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Facebook and Instagram ads · Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="1.3333">
+<link rel="stylesheet" href="../assets/shared.css">
+<script src="51-ads-data.js"></script>
+<link rel="stylesheet" href="51-ads.css">
+</head>
+<body>
+  <div class="screen-label">Facebook and Instagram ads · 4:5, 1:1 and 9:16 for each subject · five cards · 1080 wide, saved at 1440</div>
+<script>
+  VE_ADS.forEach((a) => [['v', '4x5'], ['q', '1x1'], ['s', '9x16']].forEach(([c, n], i) =>
+    document.write(`<section class="page ${c} ${a.lay}-l ${a.lay === 'ask' ? 'bg-yellow' : 'bg-oxford'}${a.captop ? ' captop' : ''}" data-name="${a.name}-${n}">${VE_AD(a, i)}</section>`)));
+
+  // five cards to swipe: how it works, what it costs
+  const card = (n, inner) => document.write(`<section class="page q c bg-oxford" data-name="cards-${n}">${VE_AD_PARTS.logo()}<div class="no">${n} of 5</div>${inner}</section>`);
+  const cp = (src, pos, top, h, cap) => `<img class="pic" src="${VE_PIC(src)}" alt="" style="object-position:${pos};top:${top}px;height:${h}px">${cap ? `<div class="pw" style="top:${top}px;height:${h}px"><div class="k-cap">${cap}</div></div>` : ''}`;
+  card(1, `<h1 class="m k-h1" style="top:150px">Lettering on a van:<br><span class="hi">the steps, the price</span></h1>` .replace('style="top:150px"', 'style="top:150px;font-size:96px"') + cp('scene-van', '60% 66%', 378, 702, 'Example design'));
+  card(2, `<h1 class="m k-h1" style="top:150px">First, <span class="hi">send a photo</span></h1><p class="m k-txt" style="top:278px">Side of the van, on WhatsApp: 07348 580 359.</p>` + cp('ad-van-side', '60% 66%', 378, 702));
+  card(3, `<h1 class="m k-h1" style="top:150px">Then you get <span class="hi">a drawing</span></h1><p class="m k-txt" style="top:278px">Free, with the price. Nothing is cut until you say yes.</p>` + cp('scene-van', '60% 66%', 378, 702, 'Example design'));
+  card(4, `<h1 class="m k-h1" style="top:170px">What it <span class="hi">costs, fitted</span></h1><div class="m rows">` + [['Van lettering', 'From', '£149'], ['Full package, small van', '', '£995'], ['Full package, medium van', '', '£1,295'], ['Full package, large van', '', '£1,595']].map(([a, b, c]) => `<div class="k-row"><div class="k-t">${a}</div><div class="k-price">${b ? `<small>${b}</small>` : ''}${c}</div></div>`).join('') + `</div><p class="m k-txt k-soft" style="top:938px;font-size:36px">No VAT to add. No travel charge in HA1 to HA6, UB8 to UB10 and WD3.</p>`);
+  card(5, `<h1 class="m k-h1" style="top:150px">We fit it <span class="hi">where you park</span></h1><p class="m k-txt" style="top:276px">An hour or two for lettering, up to a day for a full package.</p>`.replace('style="top:150px"', 'style="top:150px;font-size:98px"') + cp('scene-doors', '50% 30%', 378, 556, 'Example design') + VE_AD_PARTS.foot('yellow'));
+
+  // story backgrounds: the empty place is for your own photo (put it on top in Instagram). Words stay clear of the app's buttons.
+  const own = (n, cls, h, slots) => document.write(`<section class="page s own ${cls}" data-name="own-photo-${n}-9x16">${VE_AD_PARTS.logo()}<h1 class="m k-h1">${VE_AD_PARTS.H(h)}</h1>${slots}${VE_AD_PARTS.foot('yellow')}</section>`);
+  own('done', 'bg-oxford', 'Fitted <b>today</b>', '<div class="slot"></div>');
+  own('before-after', 'bg-oxford two', 'Before <b>and after</b>', '<div class="slot"></div><div class="slot b2"></div>');
+  own('ask', 'bg-oxford ask', 'What would you put<br><b>on this one?</b>', '<div class="slot"></div>');
+</script>
+</body>
+</html>

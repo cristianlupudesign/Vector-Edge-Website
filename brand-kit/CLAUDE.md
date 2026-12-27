@@ -31,6 +31,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 
 ## Digital versions
 - `src/53-phone-cards.html` (pictures for WhatsApp, email, Instagram), `src/54-email-banners.html`, `src/51-*` and `src/52-*` (ads for Meta and Google), `src/43*` (a set for every occasion).
+- Ads: `node tools/ads.js scenes` (only when the example scenes change), then `node build.js 43 51- 52-`, then `node tools/ads.js private export words`. Edit the ad words in `src/ads/words.js`.
 - `python3 tools/make_digital.py` after a build: trimmed PDFs in `digital/send/`, PDFs to type in in `digital/fill-in/`. `digital/messages.json` holds messages to copy, `digital/ads/ad-words.json` the words for the ads.
 - A new customer piece gets a digital version too (owner's wish, 27 Dec 2026).
 
@@ -43,7 +44,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 ## Stock pictures (Magnific)
 - `assets/stock/` holds the stock files and is git-ignored: the licence allows them in our own finished pieces, not passing the files on. This repo is public. `assets/STOCK.md` lists every file with its link, so it can be downloaded again.
 - Small pictures: `<script src="../assets/stock/icons.js">`, then `VE_ICON('squeegee')`. One set, one flat colour: yellow on Oxford, Oxford on yellow or white. Used in 30, 35, 38, 39b and on the website's fitting guides. Hazard signs on bottles stay the standard ones in `assets/ghs/`.
-- Shop window photo: `VE_SEASON.shopfront(el, { xmas })` in `src/43-seasonal-art.js`, used in 43a, 43b and 46. Always captioned "Example".
+- Shop window photo: `VE_SEASON.shopfront(el, { xmas })` in `src/43-seasonal-art.js`, used in 43a, 43b (occasions in `src/43-occasions.js`) and 46. Always captioned "Example".
 - Without the stock files `build.js` leaves those pieces as they are and says so.
 - Nothing we sell may have a stock picture as its main part.
 

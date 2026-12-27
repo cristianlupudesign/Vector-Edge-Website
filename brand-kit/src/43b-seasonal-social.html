@@ -2,83 +2,64 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Window graphics social · Vector Edge</title>
+<title>Shop window posts and stories · Vector Edge</title>
 <meta name="ve:kind" content="image">
 <meta name="ve:scale" content="1">
 <link rel="stylesheet" href="../assets/shared.css">
 <script src="43-seasonal-art.js"></script>
+<script src="43-occasions.js"></script>
 <style>
-  /* Social images in px: Instagram post 1080 x 1080, story 1080 x 1920. Christmas + all year. Side margin 72 px. */
-  .post { width: 1080px; height: 1080px; }
+  /* Post 1080 x 1350 and story 1080 x 1920 for every occasion. Words in 43-occasions.js. Side margin 72 px. */
+  .post { width: 1080px; height: 1350px; }
   .story { width: 1080px; height: 1920px; }
   .m { position: absolute; left: 72px; right: 72px; }
-  .page > .logo { position: absolute; left: 72px; top: 64px; width: 290px; }
-  .art { position: absolute; left: 0; right: 0; }
-  .k-cap { zoom: 2.6; }
-  .rows .k-row { padding: 20px 0 16px; border-bottom-width: 3px; }
+  .page > .logo { position: absolute; left: 72px; top: 60px; width: 290px; }
+  .art { position: absolute; left: 0; right: 0; height: 616px; }
+  .k-cap { zoom: 2.5; }
+  .rows .k-row { padding: 20px 0 14px; border-bottom-width: 3px; gap: 30px; }
   .rows .k-row:last-child { border-bottom: 0; }
-  .rows .k-t { font-size: 46px; }
-  .rows .k-price { font-size: 78px; }
-  .rows .k-price small { font-size: 36px; }
-  .k-foot { padding: 32px 72px 30px; }
+  .rows .k-t { font-size: 44px; }
+  .rows .k-price { font-size: 84px; }
+  .rows .k-price small { font-size: 38px; }
+  .k-foot { padding: 0 72px; }
+  .k-foot { gap: 24px; }
   .k-foot .k-say { font-size: 34px; line-height: 1.3; }
-  .k-foot .k-phone { font-size: 96px; margin-bottom: 4px; }
+  .k-foot .k-phone { font-size: 98px; margin-bottom: 0; }
 
-  .post h1 { top: 188px; font-size: 118px; }
-  .post .art { top: 422px; height: 462px; }
-  .post .k-foot { height: 196px; padding: 0 72px; }
+  .post h1 { top: 180px; font-size: 116px; }
+  .post .art { top: 416px; }
+  .post .rows { top: 1046px; }
+  .post .k-foot { height: 176px; justify-content: space-between; }
+  .post .k-foot .k-phone { margin-top: 10px; font-size: 96px; }
+  .post .k-foot .k-say { flex: none; }
 
-  /* 250 px clear top and bottom for the app's own buttons: only the web address sits lower */
-  .story > .logo { top: 252px; width: 330px; }
-  .story h1 { top: 394px; font-size: 134px; }
-  .story .art { top: 784px; height: 392px; }
-  .story .rows { top: 1186px; }
-  .story .k-foot { top: 1494px; align-items: flex-start; }
+  /* the app covers about 250 px at the top and bottom of a story: nothing to read there */
+  .story > .logo { top: 262px; width: 330px; }
+  .story h1 { top: 406px; font-size: 132px; }
+  .story .art { top: 676px; }
+  .story .rows { top: 1304px; }
+  .story .k-foot { top: 1520px; align-items: flex-start; justify-content: space-between; padding-top: 40px; }
+  .story .k-foot .k-phone { font-size: 106px; margin-top: 4px; }
+  .story .k-foot .k-say { flex: none; font-size: 36px; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Social · Instagram post 1080 × 1080 and story 1080 × 1920 · Christmas + all year</div>
-
-  <section class="page post bg-oxford" data-name="xmas-ig-post">
-    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1 class="m k-h1">Christmas graphics<br>for your <span class="hi">shop window</span></h1>
-    <div class="art" data-xmas="1"><div class="k-cap">Example design</div></div>
-    <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span>Cut vinyl. Fitted in a morning this December, off in January.</div></div>
-  </section>
-
-  <section class="page story bg-oxford" data-name="xmas-ig-story">
-    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1 class="m k-h1">Christmas<br>graphics for your<br><span class="hi">shop window</span></h1>
-    <div class="art" data-xmas="1"><div class="k-cap">Example design</div></div>
-    <div class="m rows">
-      <div class="k-row"><div class="k-t">Cut vinyl, fitted in a morning this December</div></div>
-      <div class="k-row"><div class="k-t">Removes cleanly in January</div></div>
-      <div class="k-row"><div class="k-t">Designed, cut and fitted in-house</div></div>
-    </div>
-    <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span>Free mockup and price within 48 hours.<br>vectoredge.co.uk</div></div>
-  </section>
-
-  <section class="page post bg-oxford" data-name="evergreen-ig-post">
-    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1 class="m k-h1">Lettering for<br>your <span class="hi">shop window</span></h1>
-    <div class="art"><div class="k-cap">Example shop front</div></div>
-    <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span>Shop windows and office glass. Lettering from £180 fitted.</div></div>
-  </section>
-
-  <section class="page story bg-oxford" data-name="evergreen-ig-story">
-    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1 class="m k-h1">Lettering<br>for your<br><span class="hi">shop window</span></h1>
-    <div class="art"><div class="k-cap">Example shop front</div></div>
-    <div class="m rows">
-      <div class="k-row"><div class="k-t">Window lettering, fitted</div><div class="k-price"><small>From</small>£180</div></div>
-      <div class="k-row"><div class="k-t">Opening hours, logos, frosting, safety bands</div></div>
-      <div class="k-row"><div class="k-t">Shop windows and office glass</div></div>
-    </div>
-    <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span>Free mockup and price within 48 hours.<br>We fit it at your shop.<br>vectoredge.co.uk</div></div>
-  </section>
-
+  <div class="screen-label">Posts 1080 × 1350 and stories 1080 × 1920 · one of each for every occasion</div>
 <script>
-  document.querySelectorAll('.art').forEach((el) => VE_SEASON.shopfront(el, { xmas: !!el.dataset.xmas }));
+  // to use a photo of a window you have done, put <img> into .art instead: 1080 x 616 px
+  const art = (o) => `<div class="art" data-key="${o.key}"><div class="k-cap">Example design</div></div>`;
+  const price = (o) => `<div class="k-row"><div class="k-t">${o.p[0]}</div><div class="k-price"><small>From</small>${o.p[1]}</div></div>`;
+  const head = (o) => `<img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><h1 class="m k-h1">${VE_OCC_H(o.h)}</h1>`;
+  VE_OCCASIONS.forEach((o) => document.write(`
+    <section class="page post bg-oxford" data-name="${o.name}-post">${head(o)}${art(o)}
+      <div class="m rows">${price(o)}</div>
+      <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup in 48 hours<br>vectoredge.co.uk</div></div>
+    </section>
+    <section class="page story bg-oxford" data-name="${o.name}-story">${head(o)}${art(o)}
+      <div class="m rows"><div class="k-row"><div class="k-t">${o.t}</div></div>${price(o)}</div>
+      <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup in 48 hours<br>vectoredge.co.uk</div></div>
+    </section>`));
+  document.querySelectorAll('.art').forEach((el) => VE_SEASON.shopfront(el, { occasion: el.dataset.key }));
 </script>
 </body>
 </html>

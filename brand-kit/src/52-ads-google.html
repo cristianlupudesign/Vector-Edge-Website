@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Google ads · Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="1">
+<link rel="stylesheet" href="../assets/shared.css">
+<script src="51-ads-data.js"></script>
+<style>
+  /* 1. photo-*   pictures without words or logo added, for Performance Max, search images and responsive display
+     2. logo-*    square and wide logo
+     3. banner-*  finished banners for the display network, eight sizes, three subjects. The copies in digital/ads/google are under 150 KB each. */
+  .clean img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lg { display: grid; place-items: center; } .lg img { display: block; }
+  .b h1 { position: absolute; margin: 0; white-space: nowrap; } .b .logo, .b .ph, .b .k-btn, .b p { position: absolute; }
+  .b .ph { object-fit: cover; }
+  .b p { font: 500 16px/1.3 var(--ve-body); }
+
+  .w300h250 .ph, .w336h280 .ph { left: 0; top: 0; width: 100%; height: 47%; }
+  .w300h250 h1 { left: 16px; top: 128px; font-size: 32px; } .w300h250 .k-btn { left: 16px; bottom: 14px; font-size: 18px; } .w300h250 .logo { right: 14px; bottom: 16px; width: 84px; } .w300h250 p, .w336h280 p, .w728h90 p, .w320h50 p, .w320h100 p { display: none; }
+  .w336h280 h1 { left: 18px; top: 145px; font-size: 36px; } .w336h280 .k-btn { left: 18px; bottom: 16px; font-size: 20px; } .w336h280 .logo { right: 16px; bottom: 18px; width: 94px; }
+
+  .w728h90 .ph { left: 0; top: 0; width: 150px; height: 90px; } .w728h90 .logo { left: 168px; top: 25px; width: 92px; } .w728h90 h1 { left: 280px; top: 13px; font-size: 35px; } .w728h90 .k-btn { right: 16px; top: 24px; font-size: 20px; }
+  .w970h250 .ph { right: 0; top: 0; width: 430px; height: 250px; } .w970h250 .logo { left: 36px; top: 26px; width: 128px; } .w970h250 h1 { left: 36px; top: 92px; font-size: 56px; } .w970h250 p { left: 36px; bottom: 16px; font-size: 19px; }
+  .w970h250 h1 { top: 88px; } .w970h250 .k-btn { right: 456px; top: 26px; font-size: 22px; }
+
+  .w300h600 .logo { left: 22px; top: 24px; width: 136px; } .w300h600 h1 { left: 22px; top: 104px; font-size: 46px; } .w300h600 .ph { left: 0; top: 214px; width: 300px; height: 220px; } .w300h600 p { left: 22px; right: 22px; top: 456px; font-size: 18px; } .w300h600 .k-btn { left: 22px; right: 22px; bottom: 24px; font-size: 25px; text-align: center; }
+  .w160h600 .logo { left: 14px; top: 20px; width: 110px; } .w160h600 h1 { left: 14px; top: 88px; font-size: 34px; } .w160h600 .ph { left: 0; top: 246px; width: 160px; height: 190px; } .w160h600 p { left: 14px; right: 12px; top: 452px; font-size: 16px; } .w160h600 .k-btn { left: 12px; right: 12px; bottom: 16px; font-size: 19px; padding: .62em 0 .5em; text-align: center; }
+  .w160h600 .long { display: none; } .b:not(.w160h600) .tall { display: none; }
+
+  .w320h50 .ph { display: none; } .w320h50 .logo { left: 8px; top: 9px; width: 36px; } .w320h50 h1 { left: 54px; top: 6px; font-size: 20px; } .w320h50 .k-btn { right: 8px; top: 10px; font-size: 15px; padding: .55em .9em .42em; }
+  .w320h100 .ph { left: 0; top: 0; width: 116px; height: 100px; } .w320h100 h1 { left: 128px; top: 11px; font-size: 27px; } .w320h100 .k-btn { left: 128px; bottom: 9px; font-size: 15px; padding: .55em 1em .42em; } .w320h100 .logo { right: 10px; bottom: 9px; width: 56px; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Google ads · pictures without words, logos and banners · exact pixel sizes</div>
+<script>
+  const sec = (name, w, h, cls, inner) => document.write(`<section class="page ${cls}" data-name="${name}-${w}x${h}" style="width:${w}px;height:${h}px">${inner}</section>`);
+  // 1. pictures. [name, wide picture, tall picture, where to hold it: 1.91:1, 1:1, 4:5, 9:16]
+  const L = [1200, 628], S = [1200, 1200], P = [960, 1200], T = [900, 1600];
+  [['van', 'scene-van', 'scene-van', ['50% 72%', '68% 50%', '71% 50%', '70% 50%'], [L, S, P, T]],
+    ['van-back', 'scene-doors', 'scene-doors', ['50% 25%'], [L]],
+    ['shop-window', 'scene-shop', 'scene-shop-tall', ['50% 40%', '50% 50%', '50% 50%', '50% 50%'], [L, S, P, T]],
+    ['office-glass', 'scene-office', 'scene-office', ['50% 60%', '50% 50%', '50% 50%', '50% 50%'], [L, S, P, T]],
+    ['wall-sign', 'scene-sign', 'scene-sign-tall', ['50% 50%', '50% 50%', '50% 50%', '50% 50%'], [L, S, P, T]],
+    ['stickers', 'stickers', 'stickers', ['50% 40%', '38% 50%'], [L, S]],
+    ['workwear', 'tees', 'tees', ['50% 30%', '100% 50%'], [L, S]]
+  ].forEach(([n, wide, tall, pos, sizes]) => sizes.forEach(([w, h], i) => sec('photo-' + n, w, h, 'clean', `<img src="${VE_PIC(i === 1 && n === 'wall-sign' ? 'scene-sign-square' : i > 1 || (i === 1 && n === 'shop-window') ? tall : wide)}" alt="" style="object-position:${pos[i]}">`)));
+
+  // 2. logos
+  const mark = (w) => `<img src="../assets/logo-mark.svg" alt="Vector Edge" style="width:${w}px">`;
+  sec('logo-square-dark', 1200, 1200, 'lg bg-oxford', `<img src="../assets/logo-full-on-dark.svg" alt="Vector Edge" style="width:820px">`);
+  sec('logo-square-white', 1200, 1200, 'lg bg-white', `<img src="../assets/logo-full.svg" alt="Vector Edge" style="width:820px">`);
+  sec('logo-wide-dark', 1200, 300, 'lg bg-oxford', `<img src="../assets/logo-full-on-dark.svg" alt="Vector Edge" style="height:210px">`);
+  sec('logo-wide-white', 1200, 300, 'lg bg-white', `<img src="../assets/logo-full.svg" alt="Vector Edge" style="height:210px">`);
+
+  // 3. banners
+  const SETS = [
+    { n: 'general', pic: 'scene-sign', pos: '50% 50%', tpic: 'scene-sign-square', h: ['Lettering for', 'vans and shops'], tall: ['Lettering', 'for vans', 'and shops'], p: 'Signs, stickers and workwear too. Ruislip, West London.' },
+    { n: 'vans', pic: 'scene-van', pos: '70% 70%', h: ['Van lettering', 'from £149'], tall: ['Your name', 'on the van', 'from £149'], p: 'Fitted where you park, in an hour or two.' },
+    { n: 'windows', pic: 'scene-shop', pos: '50% 38%', h: ['Shop windows', 'from £180'], tall: ['Your name', 'on the shop', 'from £180'], p: 'Window lettering, made and fitted in West London.' }
+  ];
+  const hd = (l) => l.map((t, i) => i === l.length - 1 ? `<span class="hi">${t}</span>` : t).join('<br>');
+  SETS.forEach((s) => [[300, 250], [336, 280], [728, 90], [970, 250], [300, 600], [160, 600], [320, 50], [320, 100]].forEach(([w, h]) =>
+    sec('banner-' + s.n, w, h, `b bg-oxford w${w}h${h}`, `<img class="ph" src="${VE_PIC(w === 160 && s.tpic || s.pic)}" alt="" style="object-position:${s.pos}">
+      <img class="logo" src="../assets/logo-${w === 320 && h === 50 ? 'mark' : 'full-on-dark'}.svg" alt="Vector Edge">
+      <h1 class="k-h1"><span class="long">${hd(s.h)}</span><span class="tall">${hd(s.tall)}</span></h1><p>${s.p}</p><span class="k-btn">Free mockup</span>`)));
+</script>
+</body>
+</html>

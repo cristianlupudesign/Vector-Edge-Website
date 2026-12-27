@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Example pictures for the ads · Vector Edge</title>
+<link rel="stylesheet" href="../../assets/shared.css">
+<style>
+  /* Example designs drawn onto stock photos (assets/stock, git-ignored). "node tools/ads.js scenes" saves each one as assets/stock/scene-<name>.jpg.
+     KERVO is the made-up business used for every example. */
+  body { display: block; padding: 0; background: #222; }
+  .scene { position: relative; overflow: hidden; margin-bottom: 20px; }
+  .scene > img, .scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mul { mix-blend-mode: multiply; }
+  text { font-family: 'Barlow'; font-weight: 700; }
+  .h { font-family: 'VE Headline'; font-weight: 400; }
+  .c { font-family: 'Barlow Condensed'; font-weight: 700; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="k" viewBox="0 0 104 100" overflow="visible"><rect width="24" height="100" rx="8" fill="var(--k1,#14233C)"/><polygon points="33,52 70,0 103,0 66,52" fill="#0E9F8D"/><polygon points="47,58 75,58 104,100 74,100" fill="#F4A21F"/></symbol>
+</defs></svg>
+
+<!-- white van, side: 1800 x 1260 units -->
+<div class="scene" data-out="van" style="width:1800px;height:1260px">
+  <img src="../../assets/stock/ad-van-side.jpg" alt="">
+  <svg class="mul" viewBox="0 0 1800 1260" fill="#14233C">
+    <use href="#k" x="850" y="462" width="104" height="100"/>
+    <text x="978" y="562" font-size="140" letter-spacing="-2">KERVO</text>
+    <text x="850" y="632" font-size="51" fill="#0E8576" class="c">Plumbing and heating</text>
+    <text x="848" y="782" font-size="98" class="c">07123 456 789</text>
+    <text x="545" y="800" font-size="33" class="c">www.kervo.co.uk</text>
+  </svg>
+</div>
+
+<!-- white van, back doors: 1400 x 933 units -->
+<div class="scene" data-out="doors" style="width:1400px;height:933px">
+  <img src="../../assets/stock/ad-van-doors.jpg" alt="">
+  <svg class="mul" viewBox="0 0 1400 933" fill="#14233C">
+    <use href="#k" x="205" y="170" width="94" height="90"/>
+    <text x="316" y="258" font-size="116" letter-spacing="-2">KERVO</text>
+    <text x="205" y="330" font-size="47" fill="#0E8576" class="c">Plumbing and heating</text>
+    <text x="205" y="424" font-size="80" class="c">07123 456 789</text>
+    <g font-size="46" class="c"><text class="c" x="760" y="196">Boilers</text><text class="c" x="760" y="262">Bathrooms</text><text class="c" x="760" y="328">Leaks and repairs</text></g>
+    <text x="760" y="416" font-size="50" class="c" fill="#0E8576">www.kervo.co.uk</text>
+    <g fill="#F4A21F"><rect x="728" y="160" width="9" height="180"/></g>
+  </svg>
+</div>
+
+<!-- shop window, wide: 1000 x 563 units; glass x 170 to 830, y 47 to 497 -->
+<div class="scene" data-out="shop" style="width:1950px;height:1098px">
+  <img src="../../assets/stock/ad-shop.jpg" alt="">
+  <svg viewBox="0 0 1000 563" fill="#14233C">
+    <text class="h" x="500" y="205" font-size="134" text-anchor="middle">KERVO</text>
+    <text class="c" x="500" y="252" font-size="37" text-anchor="middle" fill="#0E8576" letter-spacing=".5">BAKERY AND COFFEE</text>
+    <rect x="330" y="277" width="340" height="3"/>
+    <g class="c" font-size="33" text-anchor="middle"><text class="c" x="500" y="324">Open Monday to Saturday, 7 to 4</text><text class="c" x="500" y="370">07123 456 789</text></g>
+      </svg>
+</div>
+<!-- the same shop, tall crops -->
+<div class="scene" data-out="shop-tall" style="width:878px;height:1098px">
+  <img src="../../assets/stock/ad-shop.jpg" alt="" style="width:1950px;left:-536px;inset:0 auto auto -536px;height:1098px;max-width:none">
+  <svg viewBox="275 0 450 563" fill="#14233C">
+    <text class="h" x="500" y="190" font-size="108" text-anchor="middle">KERVO</text>
+    <text class="c" x="500" y="228" font-size="30" text-anchor="middle" fill="#0E8576">BAKERY AND COFFEE</text>
+    <rect x="370" y="248" width="260" height="2.6"/>
+    <g font-size="24" text-anchor="middle"><text class="c" x="500" y="284">Monday to Saturday</text><text class="c" x="500" y="314">7 to 4</text></g>
+    <text class="c" x="500" y="368" font-size="30" text-anchor="middle">07123 456 789</text>
+  </svg>
+</div>
+
+<!-- office glass: 1500 x 818 units -->
+<div class="scene" data-out="office" style="width:1800px;height:982px">
+  <img src="../../assets/stock/ad-office.jpg" alt="">
+  <svg viewBox="0 0 1500 818">
+    <defs>
+      <filter id="fr" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="9" edgeMode="duplicate"/></filter>
+      <clipPath id="gl"><rect x="0" y="396" width="169" height="232"/><rect x="174" y="396" width="132" height="232"/><rect x="323" y="396" width="903" height="232"/><rect x="1243" y="396" width="100" height="232"/><rect x="1347" y="396" width="153" height="232"/></clipPath>
+      <mask id="cut"><rect width="1500" height="818" fill="#fff"/><g fill="#000"><svg x="607" y="484" width="60" height="58" viewBox="0 0 104 100"><rect width="24" height="100" rx="8"/><polygon points="33,52 70,0 103,0 66,52"/><polygon points="47,58 75,58 104,100 74,100"/></svg><text x="678" y="542" font-size="81" letter-spacing="-1">KERVO</text></g>
+        <g fill="#000"><rect y="412" width="1500" height="3"/><rect y="609" width="1500" height="3"/></g></mask>
+      <clipPath id="hd"><rect x="276" y="460" width="22" height="218"/><rect x="1253" y="460" width="19" height="218"/></clipPath>
+    </defs>
+    <g clip-path="url(#gl)"><g mask="url(#cut)"><image href="../../assets/stock/ad-office.jpg" width="1500" height="818" preserveAspectRatio="none" filter="url(#fr)"/><rect y="396" width="1500" height="232" fill="#F1F5F7" opacity=".74"/></g></g>
+    <image href="../../assets/stock/ad-office.jpg" width="1500" height="818" preserveAspectRatio="none" clip-path="url(#hd)"/>
+  </svg>
+</div>
+
+<!-- panel sign on brick, wide: 1500 x 1000 units -->
+<div class="scene" data-out="sign" style="width:1500px;height:1000px">
+  <img src="../../assets/stock/ad-brick.jpg" alt="">
+  <svg viewBox="0 0 1500 1000">
+    <defs><filter id="sh" x="-.1" y="-.1" width="1.3" height="1.3"><feGaussianBlur stdDeviation="9"/></filter></defs>
+    <rect x="243" y="238" width="1030" height="556" fill="#0B0F1C" opacity=".62" filter="url(#sh)"/>
+    <rect x="230" y="222" width="1034" height="560" fill="#C9CED6"/><rect x="230" y="222" width="1030" height="556" fill="#14233C"/>
+    <rect x="230" y="640" width="1030" height="138" fill="#F4A21F"/>
+    <use href="#k" x="315" y="312" width="146" height="140" style="--k1:#fff"/>
+    <text x="492" y="452" font-size="194" fill="#fff" letter-spacing="-3">KERVO</text>
+    <text class="c" x="315" y="562" font-size="82" fill="#fff">Kitchens and bathrooms</text>
+    <text class="c" x="315" y="745" font-size="106" fill="#14233C">07123 456 789</text>
+    <g fill="#E3E7EC" stroke="#6B7484" stroke-width="2"><circle cx="258" cy="250" r="9"/><circle cx="1232" cy="250" r="9"/><circle cx="258" cy="750" r="9"/><circle cx="1232" cy="750" r="9"/></g>
+  </svg>
+</div>
+<!-- the same sign, tall -->
+<div class="scene" data-out="sign-tall" style="width:900px;height:1600px">
+  <img src="../../assets/stock/ad-brick.jpg" alt="" style="inset:0 auto auto -700px;width:2400px;height:1600px;max-width:none">
+  <svg viewBox="0 0 900 1600">
+    <rect x="118" y="374" width="690" height="860" fill="#0B0F1C" opacity=".62" filter="url(#sh)"/>
+    <rect x="105" y="356" width="694" height="864" fill="#C9CED6"/><rect x="105" y="356" width="690" height="860" fill="#14233C"/>
+    <rect x="105" y="1066" width="690" height="150" fill="#F4A21F"/>
+    <use href="#k" x="175" y="446" width="156" height="150" style="--k1:#fff"/>
+    <text x="172" y="760" font-size="184" fill="#fff" letter-spacing="-3">KERVO</text>
+    <text class="c" x="175" y="880" font-size="86" fill="#fff">Kitchens and</text><text class="c" x="175" y="972" font-size="86" fill="#fff">bathrooms</text>
+    <text class="c" x="175" y="1176" font-size="98" fill="#14233C">07123 456 789</text>
+    <g fill="#E3E7EC" stroke="#6B7484" stroke-width="2"><circle cx="135" cy="386" r="10"/><circle cx="765" cy="386" r="10"/><circle cx="135" cy="1186" r="10"/><circle cx="765" cy="1186" r="10"/></g>
+  </svg>
+</div>
+<!-- the tall sign again, with more wall round it, for square pictures -->
+<div class="scene" data-out="sign-square" style="width:1160px;height:1160px">
+  <img src="../../assets/stock/ad-brick.jpg" alt="" style="inset:0 auto auto -300px;width:1740px;height:1160px;max-width:none">
+  <svg viewBox="-130 206 1160 1160">
+    <rect x="118" y="374" width="690" height="860" fill="#0B0F1C" opacity=".62" filter="url(#sh)"/>
+    <rect x="105" y="356" width="694" height="864" fill="#C9CED6"/><rect x="105" y="356" width="690" height="860" fill="#14233C"/>
+    <rect x="105" y="1066" width="690" height="150" fill="#F4A21F"/>
+    <use href="#k" x="175" y="446" width="156" height="150" style="--k1:#fff"/>
+    <text x="172" y="760" font-size="184" fill="#fff" letter-spacing="-3">KERVO</text>
+    <text class="c" x="175" y="880" font-size="86" fill="#fff">Kitchens and</text><text class="c" x="175" y="972" font-size="86" fill="#fff">bathrooms</text>
+    <text class="c" x="175" y="1176" font-size="98" fill="#14233C">07123 456 789</text>
+    <g fill="#E3E7EC" stroke="#6B7484" stroke-width="2"><circle cx="135" cy="386" r="10"/><circle cx="765" cy="386" r="10"/><circle cx="135" cy="1186" r="10"/><circle cx="765" cy="1186" r="10"/></g>
+  </svg>
+</div>
+</body>
+</html>

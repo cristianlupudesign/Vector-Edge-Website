@@ -1,0 +1,93 @@
+/* Layouts for the social ads: 51-ads-social.html and the private ones in src/ads/private.html. */
+/* Drawn 1080 wide, saved 1440 wide: feed 4:5 (1440 x 1800), square 1:1 (1440 x 1440), story and reel 9:16 (1440 x 2560).
+   On 9:16 all words sit between 14% and 65% of the height (y 269 to 1248) and 6% from the sides, clear of the app's own buttons. */
+.page { width: 1080px; }
+.v { height: 1350px; } .q { height: 1080px; } .s { height: 1920px; }
+.m { position: absolute; left: 72px; right: 72px; }
+.page > .logo { position: absolute; left: 72px; top: 50px; width: 250px; }
+.pic { position: absolute; left: 0; width: 100%; object-fit: cover; }
+.k-cap { zoom: 2.3; }
+.k-t { font-size: 46px; }
+.k-foot { gap: 20px; height: 158px; padding: 0 72px; justify-content: space-between; }
+.k-foot .k-phone { font-size: 93px; margin: 10px 0 0; }
+.k-foot .k-say { flex: none; font-size: 32px; line-height: 1.3; }
+
+/* picture first */
+.v.pic-l .pic { top: 160px; height: 640px; } .v.pic-l .pw { top: 160px; height: 640px; }
+.v.pic-l h1 { top: 846px; font-size: 122px; } .v.pic-l .k-t { top: 1100px; }
+.q.pic-l .logo { top: 40px; width: 220px; }
+.q.pic-l .pic, .q.pic-l .pw { top: 136px; height: 470px; }
+.q.pic-l h1 { top: 640px; font-size: 104px; } .q.pic-l .k-t { top: 852px; }
+.q .k-foot { height: 146px; }
+.pw { position: absolute; left: 0; right: 0; }
+
+/* price first */
+.price-l .big { position: absolute; font: 400 100px/.8 var(--ve-display); color: var(--ve-yellow); white-space: nowrap; }
+.price-l .big small { color: var(--ve-muted-dark); font-size: .3em; margin-right: .16em; }
+.v.price-l .big { left: 66px; top: 178px; font-size: 400px; }
+.v.price-l h1 { top: 536px; font-size: 108px; } .v.price-l .k-t { display: none; }
+.v.price-l .pic, .v.price-l .pw { top: 672px; height: 520px; }
+.q.price-l .big { left: 66px; top: 164px; font-size: 246px; }
+.q.price-l .logo { top: 40px; width: 220px; }
+.q.price-l h1 { top: 184px; left: auto; right: 72px; width: 330px; font-size: 84px; } .q.price-l .k-t { display: none; }
+.q.price-l .pic, .q.price-l .pw { top: 414px; height: 520px; }
+
+/* a question, on yellow */
+.ask-l h1 { color: var(--ve-oxford); }
+.band { position: absolute; left: 0; right: 0; top: 0; height: 136px; background: var(--ve-oxford); }
+.v .band { height: 160px; } .s .band { height: 384px; }
+.v.ask-l h1 { top: 196px; font-size: 130px; }
+.v.ask-l .pic, .v.ask-l .pw { top: 586px; height: 606px; }
+.q.ask-l .logo { top: 40px; width: 220px; }
+.q.ask-l h1 { top: 164px; font-size: 100px; }
+.q.ask-l .pic, .q.ask-l .pw { top: 460px; height: 474px; }
+.ask-l .k-foot { background: var(--ve-oxford); }
+.ask-l .k-foot .k-t { font-size: 40px; color: #fff; }
+.ask-l .k-foot .k-price { font-size: 74px; color: var(--ve-yellow); margin-top: 6px; } .ask-l .k-foot .k-price small { color: var(--ve-muted-dark); }
+
+/* six services */
+.grid { position: absolute; left: 72px; right: 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 20px; }
+.grid div { position: relative; }
+.grid img { display: block; width: 100%; object-fit: cover; }
+.grid .k-t { font-size: 34px; margin-top: 16px; } .grid .k-price { font-size: 50px; margin-top: 4px; }
+.grid .k-price small { font-size: 30px; }
+.v.grid-l h1 { top: 172px; font-size: 118px; } .v.grid-l .grid { top: 536px; } .v.grid-l .grid img { height: 172px; }
+.q.grid-l .logo { top: 40px; width: 220px; }
+.q.grid-l h1 { top: 136px; font-size: 88px; } .q.grid-l .grid { top: 398px; gap: 12px 20px; } .q.grid-l .grid img { height: 142px; }
+.q.grid-l .grid .k-t { font-size: 31px; margin-top: 12px; } .q.grid-l .grid .k-price { font-size: 44px; margin-top: 2px; }
+
+/* story and reel: words from 269 to 1248, picture runs on behind the app's buttons */
+.s > .logo { top: 276px; width: 290px; }
+.s h1 { top: 398px; font-size: 128px; }
+.s .k-foot { bottom: auto; top: 800px; height: 156px; }
+.s .k-t { top: 720px; }
+.s .pic, .s .pw { top: 956px; height: 964px; }
+.s .k-cap { bottom: auto; top: 0; padding-top: 2.2mm; } .s .k-cap::before { top: 0; } .s .k-cap::after { display: none; }
+.s.pic-l h1 { font-size: 118px; white-space: nowrap; } .s.pic-l .k-t { top: 672px; }
+.s.price-l .big { left: 66px; top: 410px; font-size: 280px; } .s.price-l h1 { top: 668px; font-size: 108px; } .s.price-l h1 br, .s.price-l .k-t { display: none; }
+.s.ask-l h1 { top: 422px; font-size: 124px; } .s.ask-l .k-foot .k-t { position: static; }
+.s.grid-l h1 { font-size: 104px; top: 382px; }
+.s.grid-l .rows { top: 690px; } .s.grid-l .k-row { padding: 8px 0 2px; border-bottom-width: 2px; } .s.grid-l .k-row:last-child { border: 0; }
+.s.grid-l .k-row .k-t { position: static; font-size: 42px; } .s.grid-l .k-row .k-price { font-size: 58px; } .s.grid-l .k-row .k-price small { font-size: 34px; }
+.s.grid-l .k-foot { top: 1092px; }
+.four { position: absolute; left: 0; right: 0; top: 1248px; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; } .four img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+
+/* the five cards */
+.c h1 { font-size: 112px; }
+.c .no { position: absolute; right: 72px; top: 44px; font: 400 40px/1 var(--ve-display); color: var(--ve-muted-dark); }
+.c > .logo { top: 40px; width: 220px; }
+.c .rows { top: 316px; } .c .k-row { padding: 32px 0 22px; border-bottom-width: 3px; } .c .k-row:last-child { border: 0; }
+.c .k-row .k-price { font-size: 88px; } .c .k-row .k-price small { font-size: 40px; }
+.c .k-txt { font-size: 36px; line-height: 1.35; }
+
+/* caption at the top of the picture, where the bottom right corner is needed */
+.captop .k-cap { bottom: auto; top: 0; padding-top: 2.2mm; } .captop .k-cap::before { top: 0; } .captop .k-cap::after { display: none; }
+
+/* story backgrounds with an empty place for the owner's own photo */
+.own .slot { position: absolute; left: 72px; right: 72px; top: 760px; height: 1000px; background: var(--ve-panel); }
+.own .k-foot { top: 560px; } .own h1 { top: 396px; font-size: 128px; }
+.own.ask h1 { font-size: 112px; } .own.ask .k-foot { top: 660px; } .own.ask .slot { top: 860px; height: 900px; }
+.own.two .slot { height: 490px; } .own.two .b2 { top: 1270px; }
+
+/* six services: the example label sits at the right edge, level with the last headline line */
+.v .exs { top: 380px; height: 110px; } .q .exs { top: 270px; height: 98px; }

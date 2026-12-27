@@ -10,7 +10,17 @@ To get one back: search its number on Magnific, download the SVG, set it to `vie
 |---|---|---|---|
 | `shopfront-day.jpg`, `shopfront-evening.jpg` | Empty storefront window display with blank white background | 435124950 | gomaaabdo173 |
 
-The wall and windows are repeated left and right so it fits wide pieces. The evening one has the display lights off.
+For the ads (51, 52), with example lettering drawn on them by `node tools/ads.js scenes`:
+
+| Used as | Number | By |
+|---|---|---|
+| `ad-van-side` | 427559083 | brunonunesdp |
+| `ad-van-doors` | 21631661 | rawpixel.com |
+| `ad-office` | 426952024 | wahyu_t |
+| `ad-brick` | 991881 | awesomecontent |
+| `ad-hands` (not used yet) | 31639712 | magnific |
+
+The shop front: the wall and windows are repeated left and right so it fits wide pieces. The evening one has the display lights off.
 
 ## Small pictures
 

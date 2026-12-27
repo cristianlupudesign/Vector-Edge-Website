@@ -94,7 +94,7 @@
  {
   "src": "digital",
   "title": "Quote, invoice, job sheets and letter to type in",
-  "group": "Forms to fill in on a phone or computer",
+  "group": "Forms to fill in",
   "size": "PDF · A4",
   "outputs": [
    "digital/fill-in/vector-edge-quote-and-invoice.pdf",

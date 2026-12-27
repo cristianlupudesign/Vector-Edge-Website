@@ -2,66 +2,50 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Window graphics posters · Vector Edge</title>
+<title>Shop window posters · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="303mm 426mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <script src="43-seasonal-art.js"></script>
+<script src="43-occasions.js"></script>
 <style>
-  /* A3 297 x 420 mm trim + 3 mm bleed = 303 x 426 mm. Page 1 Christmas, page 2 all year. Margin 20 mm from the bleed edge. */
+  /* A3 297 x 420 mm trim + 3 mm bleed = 303 x 426 mm. Page 1 is for all year, then one page per occasion (words in 43-occasions.js).
+     No dates on any of them, so they can come out every year. Margin 20 mm from the bleed edge. */
   .page { width: 303mm; height: 426mm; }
   .m { position: absolute; left: 20mm; right: 20mm; }
-  .logo { position: absolute; left: 20mm; top: 21mm; width: 88mm; }
-  .page h1 { top: 62mm; font-size: 95pt; }
-  .art { position: absolute; left: 0; right: 0; top: 160mm; height: 114mm; }
+  .logo { position: absolute; left: 20mm; top: 20mm; width: 84mm; }
+  .page h1 { top: 56mm; font-size: 98pt; }
+  .art { position: absolute; left: 0; right: 0; top: 130mm; height: 173mm; }
   .k-cap { zoom: 1.9; }
-  .rows { top: 279mm; }
-  .rows .k-row { padding: 4mm 0 3.4mm; border-bottom-width: .4mm; }
+  .rows { top: 307mm; }
+  .rows .k-row { padding: 4mm 0 3.2mm; border-bottom-width: .4mm; }
   .rows .k-row:last-child { border-bottom: 0; }
-  .rows .k-t { font-size: 25pt; }
-  .rows .k-price { font-size: 38pt; }
+  .rows .k-t { font-size: 27pt; }
+  .rows .k-price { font-size: 42pt; }
   .k-foot { zoom: 2; --m: 10mm; padding-top: 5mm; padding-bottom: 6.5mm; }
-  .k-foot .k-phone { font-size: 34pt; margin-bottom: 1.5mm; }
+  .k-foot .k-phone { font-size: 37pt; margin-bottom: 1.5mm; }
+  .k-foot .k-say { font-size: 10pt; }
   .k-foot .k-scan { width: 25mm; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Window graphics posters · A3 + 3 mm bleed · Christmas / all year</div>
-
-  <section class="page bg-oxford">
-    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1 class="m k-h1">Christmas<br>graphics for your<br><span class="hi">shop window</span></h1>
-    <!-- swap for a photo of a window you have done: 303 × 114 mm -->
-    <div class="art" data-xmas="1"><div class="k-cap">Example design</div></div>
-    <div class="m rows">
-      <div class="k-row"><div class="k-t">Cut vinyl, fitted in a morning this December</div></div>
-      <div class="k-row"><div class="k-t">Removes cleanly in January</div></div>
-      <div class="k-row"><div class="k-t">Designed, cut and fitted in-house</div></div>
-    </div>
-    <div class="k-foot yellow">
-      <div class="k-say"><span class="k-phone">07348 580 359</span>Free mockup and price within 48 hours.<br>vectoredge.co.uk<br>Instagram @vectoredge.co.uk</div>
-      <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div><span>Free mockup</span></div>
-    </div>
-  </section>
-
-  <section class="page bg-oxford">
-    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1 class="m k-h1">Lettering<br>for your<br><span class="hi">shop window</span></h1>
-    <!-- swap for a photo of a window you have done: 303 × 114 mm -->
-    <div class="art"><div class="k-cap">Example shop front</div></div>
-    <div class="m rows">
-      <div class="k-row"><div class="k-t">Window lettering, fitted</div><div class="k-price"><small>From</small>£180</div></div>
-      <div class="k-row"><div class="k-t">Opening hours, logos, frosting, safety bands</div></div>
-      <div class="k-row"><div class="k-t">Shop windows and office glass</div></div>
-    </div>
-    <div class="k-foot yellow">
-      <div class="k-say"><span class="k-phone">07348 580 359</span>Free mockup and price within 48 hours.<br>We fit it at your shop.<br>vectoredge.co.uk</div>
-      <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div><span>Free mockup</span></div>
-    </div>
-  </section>
-
+  <div class="screen-label">Shop window posters · A3 + 3 mm bleed · all year, then one for every occasion</div>
 <script>
-  document.querySelectorAll('.art').forEach((el) => VE_SEASON.shopfront(el, { xmas: !!el.dataset.xmas }));
+  // to use a photo of a window you have done, put <img> into .art instead: 303 x 173 mm
+  VE_OCCASIONS.forEach((o) => document.write(`<section class="page bg-oxford">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">${VE_OCC_H(o.h)}</h1>
+    <div class="art" data-key="${o.key}"><div class="k-cap">Example design</div></div>
+    <div class="m rows">
+      <div class="k-row"><div class="k-t">${o.t}</div></div>
+      <div class="k-row"><div class="k-t">${o.p[0]}</div><div class="k-price"><small>From</small>${o.p[1]}</div></div>
+    </div>
+    <div class="k-foot yellow">
+      <div class="k-say"><span class="k-phone">07348 580 359</span>Free mockup and price in 48 hours.<br>vectoredge.co.uk</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div></div>
+    </div>
+  </section>`));
+  document.querySelectorAll('.art').forEach((el) => VE_SEASON.shopfront(el, { occasion: el.dataset.key }));
 </script>
 </body>
 </html>

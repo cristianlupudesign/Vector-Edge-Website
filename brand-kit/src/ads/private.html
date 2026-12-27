@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Ads with our own job photos · Vector Edge</title>
+<base href="../">
+<link rel="stylesheet" href="../assets/shared.css">
+<link rel="stylesheet" href="51-ads.css">
+<script src="51-ads-data.js"></script>
+<style>
+  /* Not in the public repo: the photos are in assets/own and the finished pictures go to digital/private/ads. "node tools/ads.js private" makes them.
+     Every photo is a job we did. Say only what the photo shows. The number plate is blanked out. */
+  .clean { position: relative; overflow: hidden; } .clean img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+<script>
+  const SIDE = '../assets/own/tyre-van-side.jpg', REAR = '../assets/own/tyre-van-rear.jpg';
+  const ADS = [
+    { name: 'own-van-side', lay: 'pic', pics: [SIDE, SIDE, SIDE], cap: 'Our own work', h: 'We lettered<br><b>this tyre van</b>', t: 'Yours from £149, a full package from £995', pos: ['60% 62%', '60% 60%', '32% 100%'] },
+    { name: 'own-van-back', lay: 'pic', pics: [REAR, REAR, REAR], cap: 'Our own work', captop: 1, h: 'The driver behind<br><b>reads this</b>', t: 'Chevrons, logo and number, fitted where you park', pos: ['50% 47%', '50% 44%', '50% 66%'] }
+  ];
+  ADS.forEach((a) => [['v', '4x5'], ['q', '1x1'], ['s', '9x16']].forEach(([c, n], i) =>
+    document.write(`<section class="page ${c} pic-l bg-oxford${a.captop ? ' captop' : ''}" data-dir="meta" data-scale="1.3333" data-name="${a.name}-${n}">${VE_AD(a, i)}</section>`)));
+  // for Google: no words or logo added
+  [[SIDE, 'van-side', ['60% 62%', '42% 100%', '40% 100%', '48% 100%']], [REAR, 'van-back', ['50% 45%', '50% 45%', '50% 60%', '50% 50%']]].forEach(([p, n, pos]) =>
+    [[1200, 628], [1200, 1200], [960, 1200], [900, 1600]].filter(([w]) => !(w === 900 && n === 'van-side')).forEach(([w, h], i) => document.write(`<section class="page clean" data-dir="google" data-scale="1" data-name="own-${n}-${w}x${h}" style="width:${w}px;height:${h}px"><img src="${p}" alt="" style="object-position:${pos[i]}"></section>`)));
+</script>
+</body>
+</html>

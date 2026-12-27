@@ -47,7 +47,7 @@
   .sw { flex: 1 0 70px; min-width: 0; border: 1px solid var(--rule); font: 600 14px/1.25 var(--cond); padding: 34px 6px 7px; }
 
   .group .wrap { padding-block: 40px 8px; }
-  .group h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(30px, 4.3vw, 45px);
+  .group h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1; font-size: clamp(30px, 4.3vw, 45px);
               margin: 0 0 20px; }
   .group h2 em { font-style: normal; font-size: 0.5em; color: var(--blue); }
   :root[data-theme="dark"] .group h2 em { color: var(--yellow); }
@@ -75,7 +75,8 @@
   .save { flex: none; min-width: 84px; min-height: 44px; padding: 4px 16px 0; border: 0; border-radius: 99px; background: #E5E521; color: #00205C; font: 400 18px/1 var(--display); letter-spacing: .02em; cursor: pointer; }
   .save:hover { background: #F0F05A; } .save:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .save[disabled] { opacity: .6; cursor: default; }
   .no-save .files .save { display: none; }
-  .word p { margin: 0 18px 14px; font-size: 16px; } .word .save { align-self: flex-start; margin: auto 18px 16px; }
+  .lead { max-width: 60ch; margin: -6px 0 14px; } .wg { border-top: 1px solid var(--tray); padding: 14px 0; } .wg .words { margin-top: 14px; }
+  .word p { white-space: pre-line; margin: 0 18px 14px; font-size: 16px; } .word .save { align-self: flex-start; margin: auto 18px 16px; }
   .words + .words { margin-top: 22px; }
 
   footer .wrap { padding-block: 48px 56px; color: var(--muted); font-size: 14px; }

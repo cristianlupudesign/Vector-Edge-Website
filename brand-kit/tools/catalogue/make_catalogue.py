@@ -8,7 +8,7 @@ os.makedirs(OUT+'/img',exist_ok=True)
 items=[]
 for f in sorted(glob.glob(KIT+'/manifest/*.json')):
     items+=json.load(open(f))
-ORDER=['Brand core','To send by email and WhatsApp','Forms to fill in on a phone or computer','Ads','Occasions','Stationery','Marketing','Social & digital','Stickers & labels','Reviews','Product instructions','Packaging & orders','Job paperwork','On-site notices','Promotional','Toolbox & kit labels','Workshop & van','Uniforms & workwear','Streetwear range','Vehicles','Signage']
+ORDER=['Brand core','To send by email and WhatsApp','Forms to fill in','Ads','Occasions','Stationery','Marketing','Social & digital','Stickers & labels','Reviews','Product instructions','Packaging & orders','Job paperwork','On-site notices','Promotional','Toolbox & kit labels','Workshop & van','Uniforms & workwear','Streetwear range','Vehicles','Signage']
 def gkey(g):
     return ORDER.index(g) if g in ORDER else len(ORDER)
 groups={}
@@ -33,13 +33,26 @@ def nice(o,it):
     elif n.startswith(stem+'-'): n=n[len(stem)+1:]
     n=re.sub(r'^\d+[a-z]?-','',n)
     n=n.replace('-',' ').strip(); return n[:1].upper()+n[1:]
+def served(f):
+    # one flat folder, the file's own name; a clash gets its folder in front
+    rel='f/'+os.path.basename(f)
+    if files.get(rel,f)!=f: rel='f/'+os.path.basename(os.path.dirname(f))+'-'+os.path.basename(f)
+    files[rel]=f; return rel
+def pics(it):
+    # phone and ad pictures are their own previews, so nothing is stored twice
+    o=it.get('outputs',[])
+    if o and all(x.startswith(('digital/ads','artwork/53','artwork/54','artwork/34')) and x.endswith(('.jpg','.png')) for x in o): return [(served(os.path.join(KIT,x)),x) for x in o]
+    return [(thumb(p),p) for p in it.get('previews',[]) if os.path.exists(os.path.join(KIT,p))]
+def dims(s):
+    if s.endswith('.svg'): return ''
+    w,h=Image.open(files[s]).size; return f' width="{w}" height="{h}"'
 def save_list(it):
     rows=[]
     for o in it.get('outputs',[]):
         src=os.path.join(KIT,o)
         for f in (sorted(glob.glob(src+'*')) if o.endswith('/') else [src]):
             if not os.path.exists(f) or not f.lower().endswith(KINDS): print('left out',o); continue
-            rel='files/'+os.path.relpath(f,KIT); files[rel]=f
+            rel=served(f)
             rows.append(f'<li><button type="button" class="save" data-file="{esc(rel)}">Save</button><span>{esc(nice(f,it))} <small>{f.rsplit(".",1)[1].upper()}, {size(os.path.getsize(f))}</small></span></li>')
     if not rows: return ''
     ul='<ul class="files">'+''.join(rows)+'</ul>'
@@ -52,7 +65,7 @@ for g in sorted(groups,key=gkey):
     cards=[]
     for it in groups[g]:
         count+=1
-        figs=[f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{thumb(p)}" alt="{esc(it["title"])} preview {i+1}" loading="lazy"></figure>' for i,p in enumerate(it.get('previews',[])) if os.path.exists(os.path.join(KIT,p))]
+        figs=[f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{s}"{dims(s)} alt="{esc(it["title"])} preview {i+1}" loading="lazy"></figure>' for i,(s,p) in enumerate(pics(it))]
         imgs=f'<div class="shots n{min(len(figs),4)}">{"".join(figs[:4])}</div>' if figs else ''
         if len(figs)>4: imgs+=f'<details class="more"><summary>See the other {len(figs)-4}</summary><div class="shots">{"".join(figs[4:])}</div></details>'
         cards.append(f'''<article class="item">
@@ -68,7 +81,12 @@ extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wr
 def put_after(after,part):
     i=next((k for k,s in enumerate(secs) if s.startswith(f'<section id="{after}"')),len(secs)-1); secs.insert(i+1,part[0]); nav.insert(i+1,part[1])
 msgs=KIT+'/digital/messages.json'
-if os.path.exists(msgs): put_after('forms-to-fill-in-on-a-phone-or-computer',extra('messages','Messages to copy',[(m['title'],m['text']) for m in json.load(open(msgs))]))
+if os.path.exists(msgs): put_after('forms-to-fill-in',extra('messages','Messages to copy',[(m['title'],m['text']) for m in json.load(open(msgs))]))
+ads=KIT+'/digital/ads/ad-words.json'
+if os.path.exists(ads):
+    W=json.load(open(ads)); G=list(dict.fromkeys(w['group'] for w in W))
+    body=''.join(f'<details class="wg"><summary>{esc(g)}</summary>{copy_cards([(w["title"],w["text"]) for w in W if w["group"]==g])}</details>' for g in G)
+    put_after('ads',(f'<section id="ad-words" class="group"><div class="wrap"><h2><span>Words for the ads</span><em>{len(W)}</em></h2><p class="lead">Every Google line fits the length Google allows. Open a subject and copy what you need.</p>{body}</div></section>','<a href="#ad-words">Words for the ads</a>'))
 shutil.copy(KIT+'/assets/logo-full-on-dark.svg',OUT+'/img/logo-full-on-dark.svg'); files['img/logo-full-on-dark.svg']=OUT+'/img/logo-full-on-dark.svg'
 tpl=open(os.path.join(os.path.dirname(__file__),'catalogue.tpl.html')).read()
 page=tpl.replace('{{NAV}}',''.join(nav)).replace('{{SECTIONS}}',''.join(secs)).replace('{{COUNT}}',str(count))
