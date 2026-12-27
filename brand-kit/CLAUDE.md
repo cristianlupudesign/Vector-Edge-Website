@@ -13,7 +13,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - Print-and-cut sheets: page 1 artwork (1.5 mm bleed per sticker), next page magenta (#FF00FF) kiss-cut lines in the same positions.
 
 ## Brand rules
-- Colours: blue `#0057FF`, yellow `#E5E521`, charcoal `#2B2B2B` (never pure black), paper `#F7F7F5`.
+- Colours: blue `#0057FF`, deep blue `#0040BD` (depth on large blue areas, never the logo), yellow `#E5E521`, charcoal `#2B2B2B` (never pure black), paper `#F7F7F5`.
 - Type: Bebas Neue (headlines, capitals), Barlow Condensed (subheads, short copy), Barlow (long text). Fonts are local in `assets/fonts/`.
 - Motif: yellow shard / blue slab cut at the logo's angle. Logos: `assets/logo-*.svg` (traced from the website PNG).
 - Voice: short, direct, UK English. Real facts only: 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk · @vectoredge.co.uk · Ruislip, West London · HA4 · Mon–Fri 9–5:30, Sat 9–1. Not VAT registered. No wraps (cut vinyl only). Don't invent prices, offers, awards, staff names or years.

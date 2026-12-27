@@ -79,7 +79,7 @@
   .motif .sw { height: 22mm; position: relative; overflow: hidden; background: var(--ve-paper); }
 
   /* ---------- 4 COLOUR ---------- */
-  .swatches { position: absolute; left: 0; right: 0; top: 50mm; display: grid; grid-template-columns: 1.35fr 1.35fr 1fr 1fr; gap: 5mm; }
+  .swatches { position: absolute; left: 0; right: 0; top: 50mm; display: grid; grid-template-columns: 1.2fr 1fr 1.2fr 1fr 1fr; gap: 4mm; }
   .swatch .chip { height: 62mm; position: relative; }
   .swatch .chip .name { position: absolute; left: 5mm; bottom: 4mm; font: 400 22pt/0.9 var(--ve-display); }
   .swatch .chip .role { position: absolute; left: 5mm; top: 4mm; font: 600 7.4pt/1 var(--ve-cond); letter-spacing: 0.14em; text-transform: uppercase; }
@@ -220,11 +220,15 @@
     <div class="m">
       <div class="num">03</div>
       <h2>COLOUR</h2>
-      <p class="intro" style="max-width:150mm">Blue leads, yellow shouts, charcoal does the talking. Yellow is a highlight — buttons, prices, one key word — never a background for long text.</p>
+      <p class="intro" style="max-width:150mm">Blue leads, yellow shouts, charcoal does the talking. Deep blue adds depth on large blue areas and never replaces the logo blue. Yellow is a highlight — buttons, prices, one key word — never a background for long text.</p>
       <div class="swatches">
         <div class="swatch">
           <div class="chip" style="background:var(--ve-blue);color:#fff"><span class="role">Primary</span><span class="name">VECTOR<br>BLUE</span></div>
           <dl><dt>HEX</dt><dd>#0057FF</dd><dt>RGB</dt><dd>0 · 87 · 255</dd><dt>CMYK</dt><dd>100 · 66 · 0 · 0</dd><dt>PANTONE</dt><dd>2728 C (nearest)</dd></dl>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--ve-blue-deep);color:#fff"><span class="role">Depth</span><span class="name">DEEP<br>BLUE</span></div>
+          <dl><dt>HEX</dt><dd>#0040BD</dd><dt>RGB</dt><dd>0 · 64 · 189</dd><dt>CMYK</dt><dd>100 · 66 · 0 · 26</dd><dt>PANTONE</dt><dd>Match to swatch</dd></dl>
         </div>
         <div class="swatch">
           <div class="chip" style="background:var(--ve-yellow)"><span class="role">Accent</span><span class="name">EDGE<br>YELLOW</span></div>
@@ -240,8 +244,8 @@
         </div>
       </div>
       <div class="ratio">
-        <p class="note"><b style="color:var(--ve-charcoal)">Balance.</b> Roughly: white/paper 50 · charcoal 20 · blue 20 · yellow 10. &nbsp; <b style="color:#C62828">Check CMYK and Pantone against a printed swatch</b> before a big run — these are starting points, not proofs. Match vinyl colours from the manufacturer's swatch book.</p>
-        <div class="bar"><div style="flex:50;background:var(--ve-paper);border:0.25mm solid var(--ve-rule)"></div><div style="flex:20;background:var(--ve-charcoal)"></div><div style="flex:20;background:var(--ve-blue)"></div><div style="flex:10;background:var(--ve-yellow)"></div></div>
+        <p class="note"><b style="color:var(--ve-charcoal)">Balance.</b> Roughly: white/paper 50 · charcoal 20 · blue 15 · deep blue 5 · yellow 10. &nbsp; <b style="color:#C62828">Check CMYK and Pantone against a printed swatch</b> before a big run — these are starting points, not proofs. Match vinyl colours from the manufacturer's swatch book.</p>
+        <div class="bar"><div style="flex:50;background:var(--ve-paper);border:0.25mm solid var(--ve-rule)"></div><div style="flex:20;background:var(--ve-charcoal)"></div><div style="flex:15;background:var(--ve-blue)"></div><div style="flex:5;background:var(--ve-blue-deep)"></div><div style="flex:10;background:var(--ve-yellow)"></div></div>
       </div>
     </div>
     <div class="corner"></div><div class="corner2"></div>

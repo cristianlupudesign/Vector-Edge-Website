@@ -18,6 +18,7 @@ Print-ready designs for running the business, built on the vectoredge.co.uk look
 ## Brand basics
 
 - **Blue** `#0057FF` is the primary colour (logo).
+- **Deep blue** `#0040BD` adds depth on large blue areas. It never replaces the logo blue.
 - **Yellow** `#E5E521` is the accent (logo shard, call-to-action blocks).
 - **Charcoal** `#2B2B2B` is for text and dark grounds. Don't use pure black.
 - **Paper** `#F7F7F5` is the off-white ground.
