@@ -31,6 +31,11 @@
   .row .p { font-family: var(--ve-display); font-size: 17pt; line-height: 1; white-space: nowrap; }
   .row .p small { font-size: 9pt; letter-spacing: 0.1em; color: var(--ve-muted); margin-right: 1mm; }
 
+  .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; padding: 4mm 5mm; }
+  .cols .sec { padding: 0 0 1mm; } .cols .row + .sec { padding-top: 3.6mm; }
+  .cols .row { padding: 1.35mm 0; } .cols .row .p { font-size: 15pt; text-align: right; }
+  .cols .row .p em { font: 600 8.6pt/1 var(--ve-cond); color: var(--ve-muted); margin-left: 0.6mm; }
+  .note.wide { grid-column: 1 / -1; }
   .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
   .note { font-size: 8.6pt; line-height: 1.3; font-weight: 600; padding-left: 3mm; border-left: 1.2mm solid var(--ve-yellow); }
   .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 26mm; background: var(--ve-blue); color: var(--ve-white); }
@@ -53,22 +58,36 @@
     </div>
 
     <div class="m wrap">
-    <div class="card">
-      <div class="sec">VANS</div>
-      <div class="row"><div class="n">Van lettering<small>Your name, number and services</small></div><div class="p"><small>FROM</small>£149</div></div>
-      <div class="row"><div class="n">The Van That Sells<small>Full van package, fitted at your address</small></div><div class="p"><small>FROM</small>£995</div></div>
-      <div class="sec">SHOPS &amp; OFFICES</div>
-      <div class="row"><div class="n">Window lettering<small>Fitted</small></div><div class="p"><small>FROM</small>£180</div></div>
-      <div class="row"><div class="n">Glass door safety bands<small>Per door</small></div><div class="p"><small>FROM</small>£60</div></div>
-      <div class="row"><div class="n">Branded frost<small>Per metre</small></div><div class="p"><small>FROM</small>£45</div></div>
-      <div class="sec">SIGNS &amp; STICKERS</div>
-      <div class="row"><div class="n">Panel signs<small>Made to order</small></div><div class="p"><small>FROM</small>£120</div></div>
-      <div class="row"><div class="n">Cut vinyl decals<small>Pack of 10</small></div><div class="p">£15.40</div></div>
+    <div class="card cols">
+      <div>
+        <div class="sec">VANS, FITTED</div>
+        <div class="row"><div class="n">Van lettering<small>Name, phone and services</small></div><div class="p"><small>FROM</small>£149</div></div>
+        <div class="row"><div class="n">Small van package<small>Caddy, Connect, Berlingo</small></div><div class="p">£995</div></div>
+        <div class="row"><div class="n">Medium van package<small>Transit Custom, Transporter, Vito</small></div><div class="p">£1,295</div></div>
+        <div class="row"><div class="n">Large van package<small>Transit LWB, Sprinter. High roof +£150</small></div><div class="p">£1,595</div></div>
+        <div class="row"><div class="n">Luton or box van package</div><div class="p">£1,895</div></div>
+        <div class="row"><div class="n">Cars and pickups<small>Quoted from your photo</small></div><div class="p"><small>FROM</small>£795</div></div>
+        <div class="sec">SIGNS &amp; STICKERS</div>
+        <div class="row"><div class="n">Panel signs<small>Foamex or Dibond, fitted</small></div><div class="p"><small>FROM</small>£120</div></div>
+        <div class="row"><div class="n">Cut vinyl decals<small>Pack of 10, posted UK-wide</small></div><div class="p">£15.40</div></div>
+      </div>
+      <div>
+        <div class="sec">SHOP WINDOWS, FITTED</div>
+        <div class="row"><div class="n">Window lettering<small>Name, services and phone</small></div><div class="p"><small>FROM</small>£180</div></div>
+        <div class="row"><div class="n">Opening hours decal<small>Hours, phone, website, socials</small></div><div class="p"><small>FROM</small>£75</div></div>
+        <div class="row"><div class="n">Printed graphics<small>Promotions, photos, seasonal</small></div><div class="p"><small>FROM</small>£55<em>/m²</em></div></div>
+        <div class="row"><div class="n">One-way vision<small>Private inside, advert outside</small></div><div class="p"><small>FROM</small>£65<em>/m²</em></div></div>
+        <div class="sec">OFFICE GLASS, FITTED</div>
+        <div class="row"><div class="n">Safety bands<small>Two frosted bands</small></div><div class="p"><small>FROM</small>£60<em> a door</em></div></div>
+        <div class="row"><div class="n">Branded frost<small>Your logo or name cut out</small></div><div class="p"><small>FROM</small>£45<em> a metre</em></div></div>
+        <div class="row"><div class="n">Privacy frosting<small>Meeting and treatment rooms</small></div><div class="p"><small>FROM</small>£60<em>/m²</em></div></div>
+      </div>
     </div>
 
     <div class="notes">
-      <div class="note">We're not VAT registered, so there's no VAT to add.</div>
-      <div class="note">Free mockup and price within 48 hours.</div>
+      <div class="note">Free mockup and fixed price within 48 hours. We're not VAT registered, so there's no VAT to add.</div>
+      <div class="note">Fleets of 3 or more identical vans get 10% off. Minimum fitted job for shop windows is £120.</div>
+      <div class="note wide">Fitted prices are for our free-fitting area: HA1–HA6, UB8, UB9, UB10 and WD3. Further afield, ask us.</div>
     </div>
     </div>
 

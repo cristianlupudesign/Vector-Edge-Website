@@ -1,17 +1,15 @@
 # Vector Edge review kit
 
 Every review QR code, plate and message points to one page:
-**vectoredge.co.uk/pages/leave-a-review**
+**vectoredge.co.uk/pages/review**
 
-That page sends people to Google (and Facebook, if you add it), gives them three prompts on what to write, and has a private feedback form. Because everything points at your own page, you can change the Google link at any time without reprinting a single sticker.
+That page is live and takes people straight to your Google reviews. Because everything points at your own page, you can change the Google link at any time without reprinting a single sticker.
 
-## One-time setup (about 10 minutes)
+## Before you print
 
-1. **Get your Google review link.** In your Google Business Profile, choose *Ask for reviews* (or *Get more reviews*) and copy the link. It looks like `https://g.page/r/…/review`.
-2. **Upload the theme files.** `sections/leave-a-review.liquid` and `templates/page.leave-a-review.json` from this repository go into your live theme (they arrive automatically if the theme is connected to this GitHub repo).
-3. **Create the page.** Shopify admin → *Online Store → Pages → Add page*. Title: `Leave a review`. Set the URL handle to `leave-a-review` and the template to `leave-a-review`. Save. Leave it out of your main menu if you like; it works from the QR codes alone.
-4. **Paste the Google link.** *Online Store → Themes → Customize*, open the Leave a review page, select the section, paste the link into **Google review link**. Add your Facebook reviews link too if you use it.
-5. **Test it.** Scan the QR on `print/36-review-plate.pdf` with your phone and check the Google button opens your review box.
+Scan the QR on `print/36-review-plate.pdf` with your phone and check your Google review box opens.
+
+`sections/leave-a-review.liquid` in this repository is a fuller version of the page (writing prompts and a private feedback form). It isn't on the website.
 
 ## The printed pieces
 
@@ -32,12 +30,12 @@ That page sends people to Google (and Facebook, if you add it), gives them three
 
 ### Text or WhatsApp — same day
 
-> Hi [name], thanks for having us out today. Hope the [van / window / sign] is already turning heads. If you've got a minute, a quick review really helps a small local business like ours: vectoredge.co.uk/pages/leave-a-review
+> Hi [name], thanks for having us out today. Hope the [van / window / sign] is already turning heads. If you've got a minute, a quick review really helps a small local business like ours: vectoredge.co.uk/pages/review
 > Any problems at all, just reply here. — [your name], Vector Edge
 
 ### Text or WhatsApp — one reminder, about five days later
 
-> Hi [name], [your name] from Vector Edge. How's the [van / window] looking? If you get a minute this week, a review would mean a lot: vectoredge.co.uk/pages/leave-a-review. Thanks either way.
+> Hi [name], [your name] from Vector Edge. How's the [van / window] looking? If you get a minute this week, a review would mean a lot: vectoredge.co.uk/pages/review. Thanks either way.
 
 ### Email
 
@@ -48,7 +46,7 @@ That page sends people to Google (and Facebook, if you add it), gives them three
 > Thanks for choosing Vector Edge for your [job]. It was good to get it fitted at [place] on [day].
 >
 > If you're happy with how it's turned out, a short review helps other people in [area] find us:
-> **vectoredge.co.uk/pages/leave-a-review**
+> **vectoredge.co.uk/pages/review**
 >
 > It takes about a minute. If anything isn't right, reply to this email or call 07348 580 359 and we'll sort it.
 >

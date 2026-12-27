@@ -30,7 +30,8 @@ The full rules are in `print/09-brand-guidelines.pdf`.
 ## Before you print
 
 - Replace every `YOUR NAME` placeholder and the bank detail placeholders on the invoice.
-- Review QR codes go to vectoredge.co.uk/pages/leave-a-review. Set that page up first (see `reviews/review-kit.md`).
+- Review QR codes go to vectoredge.co.uk/pages/review. That page is live and forwards to Google.
+- Fitting and care wording follows vectoredge.co.uk/pages/guides, and prices follow vectoredge.co.uk/pages/prices (checked 27 December 2026). If the site changes, update these files too.
 - Fill the `[Return address]` placeholder on the shipping label and packing slip.
 - The logo SVGs are traced from the website PNG. If you have the original vector artwork, check them against it before cutting large vinyl.
 - Colours are RGB. Ask your printer for a hard proof if an exact colour match matters, especially the yellow.

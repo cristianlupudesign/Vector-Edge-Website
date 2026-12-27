@@ -79,7 +79,7 @@
       "previews/15-review-card-1.png",
       "previews/15-review-card-2.png"
     ],
-    "notes": "The QR goes to vectoredge.co.uk/pages/leave-a-review, your review page, which sends people to Google. Create that page in Shopify first (see the review kit notes). Then you can change the Google link in the theme editor at any time without reprinting."
+    "notes": "The QR goes to vectoredge.co.uk/pages/review, your review page, which sends people to Google. You can change where that page leads at any time without reprinting."
   },
   {
     "src": "16-roller-banner.html",
