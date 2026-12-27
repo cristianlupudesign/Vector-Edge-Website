@@ -83,6 +83,12 @@ img.logo, img.mark, img.qr { display: block; }
 .contact li { display: flex; gap: 0.6em; align-items: baseline; }
 .contact b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.08em; color: var(--ve-blue); min-width: 1.6em; }
 
+/* Deep blue plane for large blue areas: flat, cut at the logo angle, runs into the bottom right.
+   --dh = height of the area, --dx = where the cut meets its bottom edge. Keep the cut clear of the logo. */
+.deep { isolation: isolate; }
+.deep::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ve-blue-deep);
+  clip-path: polygon(calc(var(--dx) + var(--dh) * 0.7536) 0, 300% 0, 300% 100%, var(--dx) 100%); }
+
 /* Hairline rule */
 .rule { height: 0; border-top: 0.25mm solid var(--ve-rule); }
 

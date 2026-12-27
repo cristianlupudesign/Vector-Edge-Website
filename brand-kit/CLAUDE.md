@@ -14,6 +14,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 
 ## Brand rules
 - Colours: blue `#0057FF`, deep blue `#0040BD` (depth on large blue areas, never the logo), yellow `#E5E521`, charcoal `#2B2B2B` (never pure black), paper `#F7F7F5`.
+- Deep blue goes on faces mostly covered in blue: add class `deep` with `--dh`/`--dx` (see `assets/shared.css`). Small blue strips and slabs stay logo blue.
 - Type: Bebas Neue (headlines, capitals), Barlow Condensed (subheads, short copy), Barlow (long text). Fonts are local in `assets/fonts/`.
 - Motif: yellow shard / blue slab cut at the logo's angle. Logos: `assets/logo-*.svg` (traced from the website PNG).
 - Voice: short, direct, UK English. Real facts only: 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk · @vectoredge.co.uk · Ruislip, West London · HA4 · Mon–Fri 9–5:30, Sat 9–1. Not VAT registered. No wraps (cut vinyl only). Don't invent prices, offers, awards, staff names or years.
