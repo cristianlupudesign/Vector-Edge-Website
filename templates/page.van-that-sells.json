@@ -78,7 +78,7 @@
           "type": "band",
           "settings": {
             "name": "LUTON / BOX",
-            "examples": "The biggest billboard you’ll ever own.",
+            "examples": "Two flat sides and the back doors",
             "price": "£1,895"
           }
         },
@@ -158,14 +158,14 @@
           "type": "faq",
           "settings": {
             "question": "I don’t have a logo.",
-            "answer": "<p>We’ll set your name in proper signwriting as part of the design. Full logo design available if you want to go further.</p>"
+            "answer": "<p>We’ll set your name in lettering that suits it, as part of the design. Full logo design available if you want to go further.</p>"
           }
         },
         "faq-6": {
           "type": "faq",
           "settings": {
             "question": "How long does it last?",
-            "answer": "<p>It’s outdoor vinyl, with a clear laminate over the print. For the cut lettering, the maker gives about five years outdoors in black and white, four in most colours. Hand wash is best. With a jet wash, stay at least 75 cm away and never aim at an edge. Wipe spilt fuel off straight away.</p>"
+            "answer": "<p>It’s outdoor vinyl, with a clear laminate over the print. For the cut lettering, the maker gives about five years outdoors in black and white, four in most colours. Hand wash is best. With a jet wash, stay at least 75 cm away and never aim at an edge. Wipe spilt fuel off straight away.</p>"
           }
         },
         "faq-7": {
@@ -233,16 +233,16 @@
         "hero_sub": "Your name, phone and services from £149. The full van package, designed, printed and fitted at your address, from £995. No VAT to add.",
         "trust_1": "We come to you",
         "trust_3": "Free mockup in 48 hours",
-        "maths_body": "£400? £2,000? If two customers find you through your van over the next five years, it can pay for itself. Spread over five years, a £1,295 package works out at about 71p a day.",
+        "maths_body": "Wait three days before the first wash, then wash by hand. If you use a jet wash, keep it at least 75 cm away and never point it at an edge.",
         "stack_h2": "WHAT’S IN THE FULL PACKAGE",
         "stack_subtotal": "",
         "stack_stamp": "THE FULL PACKAGE FROM £995, FITTED",
         "stack_stamp_note": "The price depends on the size of the van.",
-        "guarantee_h2": "FITTED RIGHT, OR WE PUT IT RIGHT",
-        "guarantee_body": "If any lettering we fit lifts, bubbles or isn’t straight, tell us and we’ll come back and fix it free.",
+        "guarantee_h2": "IF A LETTER LIFTS, WE COME BACK AND FIX IT FREE",
+        "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your address.",
         "step_3": "We fit it at your address. Lettering takes an hour or two, a full package half a day to a day.",
-        "step_4": "Something not right? Tell us and we come back.",
-        "form_sub": "No cost, no obligation.",
+        "step_4": "If a letter lifts later, tell us and we come back.",
+        "form_sub": "The mockup is free. If you don’t like it, that’s the end of it.",
         "proof_h2": "VANS AND CARS WE HAVE LETTERED",
         "bands_h2": "THE FULL PACKAGE, BY SIZE OF VAN",
         "bands_footnote": "Cars and pickups from £795, priced from your photo. Three or more matching vans: 10% off. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes.",

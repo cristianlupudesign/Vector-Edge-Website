@@ -332,12 +332,12 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
    build a new section, use these names or add yours to the lists.
    ============================================================ */
 
-:is(.ve-hero, .ve-stk, .ve-g, .ve-est, .ve-steps, .ve-svc, .ve-cov, .ve-faq, .ve-cta, .ve-trust, .ve-st, .ve-rv, .ve-ti, .ve-cat, .ve-q, .ve-c, .ve-vt, .ve-area, .ve-sa, .ve-frame) {
+:is(.ve-hero, .ve-vn, .ve-stk, .ve-g, .ve-est, .ve-steps, .ve-svc, .ve-cov, .ve-faq, .ve-cta, .ve-trust, .ve-st, .ve-rv, .ve-ti, .ve-cat, .ve-q, .ve-c, .ve-vt, .ve-area, .ve-sa, .ve-frame) {
   padding-left: var(--ve-gutter);
   padding-right: var(--ve-gutter);
 }
 
-:is(.ve-hero__inner, .ve-stk__inner, .ve-g__inner, .ve-est__inner, .ve-steps__inner, .ve-svc__inner, .ve-cov__inner, .ve-faq__inner, .ve-cta__inner, .ve-trust__grid, .ve-st__inner, .ve-rv__inner, .ve-ti__inner, .ve-cat__inner, .ve-q__inner, .ve-c__inner, .ve-vt__inner, .ve-area__w, .ve-sa__w, .ve-frame__inner) {
+:is(.ve-hero__inner, .ve-vn__inner, .ve-stk__inner, .ve-g__inner, .ve-est__inner, .ve-steps__inner, .ve-svc__inner, .ve-cov__inner, .ve-faq__inner, .ve-cta__inner, .ve-trust__grid, .ve-st__inner, .ve-rv__inner, .ve-ti__inner, .ve-cat__inner, .ve-q__inner, .ve-c__inner, .ve-vt__inner, .ve-area__w, .ve-sa__w, .ve-frame__inner) {
   width: 100%;
   max-width: var(--page-width, 160rem);
   margin-left: auto;
@@ -358,7 +358,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   color: var(--ve-accent);
 }
 
-:is(.ve-stk__title, .ve-g__title, .ve-est__title, .ve-steps__title, .ve-svc__title, .ve-cov__title, .ve-faq__title, .ve-rv__title, .ve-ti__title, .ve-vt__title, .ve-headline) {
+:is(.ve-vn__title, .ve-stk__title, .ve-g__title, .ve-est__title, .ve-steps__title, .ve-svc__title, .ve-cov__title, .ve-faq__title, .ve-rv__title, .ve-ti__title, .ve-vt__title, .ve-headline) {
   margin: 0 0 1rem;
   font-size: clamp(2.8rem, 4vw, 4.4rem);
   line-height: 1.2;
@@ -372,7 +372,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   text-transform: uppercase;
 }
 
-:is(.ve-stk__intro, .ve-g__intro, .ve-est__intro, .ve-svc__intro, .ve-faq__intro, .ve-ti__intro, .ve-q__intro, .ve-c__intro, .ve-intro) {
+:is(.ve-vn__intro, .ve-stk__intro, .ve-g__intro, .ve-est__intro, .ve-svc__intro, .ve-faq__intro, .ve-ti__intro, .ve-q__intro, .ve-c__intro, .ve-intro) {
   max-width: var(--ve-measure);
   margin: 0;
   font-size: 1.7rem;
@@ -755,3 +755,10 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-edge::before { left: 0; top: 1.5rem; bottom: 0; background: var(--ve-blue); clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
 .ve-edge::after { width: 56%; top: 0; height: 1.5rem; background: var(--ve-yellow); clip-path: polygon(1.2rem 0, 100% 0, 100% 100%, 0 100%); }
 @media screen and (max-width: 989px) { .ve-edge { --slant: 2rem; padding: 1.8rem var(--ve-gutter) .8rem calc(var(--slant) + 1.8rem); font-size: 1.8rem; } .ve-edge::before { top: 1rem; } .ve-edge::after { height: 1rem; } }
+
+/* the free-fix promise (snippets/ve-promise.liquid) */
+.ve-promise { padding: 2rem var(--ve-pad); background: var(--ve-navy); color: #fff; }
+.ve-promise p { margin: 0; color: inherit; }
+.ve-promise__t { font: 700 2.2rem/1.15 var(--ve-head-family); text-transform: uppercase; }
+.ve-promise__x { margin-top: .6rem !important; max-width: var(--ve-measure); font-size: 1.6rem; font-weight: 500; line-height: 1.45; }
+.ve-o__check { margin: 0 0 1.6rem; font-size: 1.7rem; font-weight: 700; }

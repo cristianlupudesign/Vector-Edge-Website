@@ -17,14 +17,14 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "New kits. First to know.",
+            "heading": "New kits by email",
             "heading_size": "h1"
           }
         },
         "paragraph": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>No spam. Just new kits and offers.</p>"
+            "text": "<p>We write when there is a new kit or an offer, and not otherwise.</p>"
           }
         },
         "email-form": {

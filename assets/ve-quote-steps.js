@@ -22,14 +22,22 @@
   var names = ['', 'Step 1 of 3: what is it for?', 'Step 2 of 3: a few details, skip any you like', 'Step 3 of 3: where should we send your mockup?'], step = 1, p = new URLSearchParams(location.search);
   $('[data-select]').classList.add('is-off'); els = els.filter(function (e) { return !e.hasAttribute('data-select'); });
   chips.hidden = prog.hidden = nav.hidden = false; $('[data-wa-alt]').hidden = false;
+  /* four answers to choose from first; the fourth opens the rest */
+  var few = ['Van or vehicle', 'Shop window', 'Office glass', 'Online design'], rest = [], more = document.createElement('button');
   Array.from(sel.options).forEach(function (o) {
     if (o.disabled) return;
     var b = document.createElement('button'); b.type = 'button'; b.textContent = o.text; b.dataset.v = o.value; if (o.text.length > 20) b.className = 'is-long';
     b.addEventListener('click', function () { if (sel.value !== o.value) dropPick(); sel.value = o.value; restore(); save(); mark(); go(2); });
+    if (few.indexOf(o.value) < 0) rest.push(b);
     chips.appendChild(b);
   });
+  more.type = 'button'; more.className = 'is-more'; more.textContent = 'Signs, stickers, clothing or something else'; more.setAttribute('aria-expanded', 'false');
+  chips.insertBefore(more, rest[0] || null);
+  function open(on) { rest.forEach(function (b) { b.hidden = !on; }); more.hidden = on; chips.classList.toggle('is-few', !on); }
+  more.addEventListener('click', function () { open(true); if (rest[0]) rest[0].focus(); });
+  open(false);
   function dropPick() { var i = $('[data-pick-in]'); i.value = ''; i.disabled = true; $('[data-pick]').hidden = true; }
-  function mark() { chips.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === sel.value)); }); }
+  function mark() { chips.querySelectorAll('button[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === sel.value)); }); if (rest.some(function (b) { return b.dataset.v === sel.value; })) open(true); }
   function show(n, move) {
     step = n;
     els.forEach(function (e) { e.classList.toggle('is-off', e.dataset.step !== String(n)); });

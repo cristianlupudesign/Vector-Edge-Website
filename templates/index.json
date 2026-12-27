@@ -60,7 +60,7 @@
           "type": "item",
           "settings": {
             "title": "Mockup & price in 48 hrs",
-            "subtitle": "Fast, no-obligation"
+            "subtitle": "With a fixed price"
           }
         },
         "b2": {
@@ -313,7 +313,7 @@
           "type": "step",
           "settings": {
             "title": "We design & proof",
-            "text": "You see your van or window mocked up, with two rounds of changes included. Nothing is cut until you approve it."
+            "text": "You see your van or window mocked up, with two rounds of changes included. Nothing is cut until you say yes."
           }
         },
         "p3": {
@@ -385,7 +385,7 @@
         "color_scheme": "scheme-3",
         "eyebrow": "",
         "heading": "Mobile signwriting across West London",
-        "copy": "Every job is fitted where you work: your yard, driveway, shop or office. No garage drop-offs, no closing up for the day. We bring the workshop to you.",
+        "copy": "We fit it where you park, or at your shop or office. You don’t drop the van off anywhere and you don’t close for the day.",
         "points": "Vans fitted on your driveway, yard or depot\nShop windows fitted around your opening hours\nOffice glass fitted around your working day\nWeekend and evening slots available",
         "panel_label": "",
         "panel_title": "We come to you",
@@ -607,7 +607,7 @@
       "type": "ve-cta",
       "settings": {
         "color_scheme": "scheme-4",
-        "title": "Plain vans and blank windows don’t get calls.",
+        "title": "Send us a photo of your van or window",
         "text": "Tell us about your van, shop window, office glass or stickers. Free mockup and fixed price back within 48 hours. No VAT to add.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote",
@@ -615,6 +615,19 @@
         "button_link_2": "/pages/design-online",
         "padding_top": 80,
         "padding_bottom": 80
+      }
+    },
+    "van_name": {
+      "type": "ve-van-name",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "title": "See your name on a van",
+        "intro": "Type it in, then change the van, the colours and the wording in the designer.",
+        "button_label": "Open It in the Designer",
+        "price": "Name, phone and services on a van from £149, fitted.",
+        "note": "The phone number and web address are examples. We draw your design for your own van.",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "stickers": {
@@ -719,7 +732,7 @@
         "intro": "Pick the job and see what it costs. There is no VAT to add.",
         "quote_link": "/pages/get-a-quote",
         "button_label": "Get a Free Mockup",
-        "after": "No obligation. You see your design and a fixed price before you decide.",
+        "after": "The mockup is free. If you don’t like it, that’s the end of it.",
         "footnote": "<p>There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. The smallest fitted shop window job is £120. <a href=\"/pages/prices\">See every price</a>.</p>",
         "padding_top": 72,
         "padding_bottom": 72
@@ -1064,6 +1077,7 @@
   },
   "order": [
     "hero",
+    "van_name",
     "stickers",
     "work",
     "prices",

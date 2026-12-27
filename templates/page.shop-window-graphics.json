@@ -16,7 +16,7 @@
           "type": "stack_item",
           "settings": {
             "title": "Free mockup on a photo of your shop",
-            "line": "See it on your own window before you spend a penny.",
+            "line": "See it on your own window before you pay anything.",
             "worth": "included",
             "included": true
           }
@@ -114,7 +114,7 @@
           "type": "addon",
           "settings": {
             "text": "Matching lettering for your van",
-            "price": "see The Van That Sells"
+            "price": "see the van page"
           }
         },
         "faq-1": {
@@ -190,7 +190,7 @@
       ],
       "settings": {
         "hero_eyebrow": "",
-        "hero_h1": "THE WINDOW THAT SELLS.",
+        "hero_h1": "LETTERING FOR YOUR SHOP WINDOW",
         "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Most shopfronts from £180, fitted. No VAT to add.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
@@ -198,16 +198,16 @@
         "trust_1": "Fitted at your shop",
         "trust_2": "Outdoor-rated vinyl",
         "trust_3": "Free mockup in 48 hours",
-        "maths_h2": "YOUR WINDOW WORKS EVERY DAY",
-        "maths_body": "<p>Everyone who walks past your shop reads your window, whether you meant them to or not. A clear name, what you sell, your hours and your number turn some of them into customers. A faded or empty window can make people think you’re closed. Fitted lettering does that job for years, for a one-off price.</p>",
+        "maths_h2": "WHAT PEOPLE READ FROM THE PAVEMENT",
+        "maths_body": "<p>Your name, what you sell, your opening hours and your phone number. We lay them out to be read from across the road, and usually fit them inside the glass, where the weather and the window cleaner can’t get at them.</p>",
         "stack_h2": "WHAT’S INCLUDED",
         "stack_subtotal": "",
         "stack_stamp": "SHOPFRONT LETTERING FROM £180, FITTED",
         "stack_stamp_small": "Exact price on your free mockup. No VAT to add.",
         "bands_h2": "PRICED BY THE JOB",
         "bands_footnote": "All prices are from, and include fitting in HA1 to HA6, UB8 to UB10 and WD3. Minimum fitted job £120. No VAT to add.",
-        "guarantee_h2": "FITTED RIGHT, OR WE PUT IT RIGHT",
-        "guarantee_body": "If any lettering we fit lifts, bubbles or isn’t straight, tell us and we’ll come back and fix it free.",
+        "guarantee_h2": "IF A LETTER LIFTS, WE COME BACK AND FIX IT FREE",
+        "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your shop.",
         "how_h2": "HOW IT WORKS",
         "step_1": "Send a photo of your shopfront, or just your address. Free mockup back within 48 hours.",
         "step_2": "Tweak it until it’s right. Two revision rounds included.",
@@ -218,7 +218,7 @@
         "addons_h2": "WORTH ADDING WHILE WE’RE THERE",
         "faq_h2": "FREQUENTLY ASKED",
         "form_h2": "GET YOUR FREE WINDOW MOCKUP",
-        "form_sub": "No cost, no obligation. We’ll reply and ask for a photo of your window.",
+        "form_sub": "The mockup is free. If you don’t like it, that’s the end of it. We’ll reply and ask for a photo of your window.",
         "form_submit_label": "Send Me My Mockup",
         "form_subject": "Shop window: mockup request",
         "form_detail_label": "Shop name & postcode",

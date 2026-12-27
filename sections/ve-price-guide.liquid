@@ -22,6 +22,7 @@
   .ve-rows > li:has(.ve-pg__name a):hover { background:var(--ve-fill); box-shadow:1.2rem 0 0 var(--ve-fill), -1.2rem 0 0 var(--ve-fill); }
   .ve-pg .ve-rows b { font:400 2.6rem/1.2 var(--font-heading-family); font-variant-numeric:tabular-nums; }
   .ve-pg__foot { display:grid; justify-items:start; gap:2.4rem; margin-top:3.2rem; }
+  .ve-pg__promise { margin-top:4rem; }
   @media (max-width:749px){
     .ve-pg { padding-top:4.8rem; padding-bottom:4.8rem; }
     .ve-pg__group { grid-template-columns:minmax(0,1fr); gap:.8rem; margin-top:3.6rem; padding-top:2rem; }
@@ -61,6 +62,7 @@
       {%- endif -%}
     {%- endfor -%}
 
+    <div class="ve-pg__promise">{% render 've-promise' %}</div>
     <div class="ve-pg__foot">
       {%- if section.settings.footnote != blank -%}<p class="ve-note" style="margin:0">{{ section.settings.footnote }}</p>{%- endif -%}
       {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}<a class="button button--primary" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label }}</a>{%- endif -%}

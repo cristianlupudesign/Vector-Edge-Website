@@ -1,0 +1,68 @@
+{%- comment -%}
+  Vector Edge: type your business name and see it on a van (home page).
+  The picture is the van designer's own drawing of the "Call Box" design with the name left out; the name goes on here in the
+  same lettering, place and colour. The button hands the name to /pages/van-designer in the part of the address that stays in
+  the customer's browser (#v=...), so it is on the van there too. Without JavaScript the button just opens the designer.
+{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-vn { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  .ve-vn__inner { display:grid; grid-template-columns:minmax(0,1fr) var(--ve-two); grid-template-rows:auto auto 1fr; column-gap:var(--ve-gap); align-items:start; }
+  .ve-vn__title { margin-bottom:1.4rem; }
+  .ve-vn__intro { margin:0 0 2.4rem; }
+  .ve-vn__form { margin:0; }
+  .ve-vn__form label { display:block; margin-bottom:.8rem; font-size:1.6rem; font-weight:700; }
+  .ve-vn__form input { width:100%; }
+  .ve-vn__form .button { margin:1.6rem 0 0; }
+  .ve-vn__price { margin:1.6rem 0 0; font-size:1.5rem; font-weight:500; line-height:1.5; color:var(--ve-muted); }
+  .ve-vn__pic { grid-column:2; grid-row:1 / 4; margin:0; }
+  .ve-vn__van { position:relative; mix-blend-mode:multiply; }
+  .ve-vn__van img { display:block; width:100%; height:auto; }
+  .ve-vn__van svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .ve-vn__van text { font-family:'Anton',Impact,'VE Head Fallback',sans-serif; font-weight:400; fill:#2B5A8E; text-anchor:middle; }
+  .ve-vn__pic figcaption { margin-top:.4rem; font-size:1.5rem; font-weight:500; line-height:1.45; color:var(--ve-muted); }
+  @media (max-width:989px){
+    .ve-vn__inner { grid-template-columns:minmax(0,1fr); grid-template-rows:none; }
+    .ve-vn__pic { grid-column:1; grid-row:auto; margin:0 0 2rem; }
+  }
+  @media (max-width:749px){ .ve-vn__van { margin:0 calc(var(--ve-gutter, 1.6rem) * -.5); } .ve-vn__form .button { width:100%; } }
+</style>
+<div class="ve-vn ve-form color-{{ section.settings.color_scheme }} gradient" data-vn>
+  <div class="ve-vn__inner">
+    <div class="ve-vn__copy">
+      <h2 class="ve-vn__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.intro != blank -%}<p class="ve-vn__intro">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    <figure class="ve-vn__pic">
+      <div class="ve-vn__van">
+        <img src="{{ 've-van-your-name.webp' | asset_url }}" alt="" width="1240" height="520" loading="lazy">
+        <svg viewBox="0 0 1240 520" role="img" aria-label="A white van with your business name on the side" data-vn-svg></svg>
+      </div>
+      <figcaption>{{ section.settings.note }}</figcaption>
+    </figure>
+    <form class="ve-vn__form" action="/pages/van-designer" method="get" data-vn-form>
+      <label for="vn-name-{{ section.id }}">Your business name</label>
+      <input type="text" id="vn-name-{{ section.id }}" maxlength="60" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="e.g. Harris Plumbing">
+      <button type="submit" class="button button--primary">{{ section.settings.button_label }}</button>
+      {%- if section.settings.price != blank -%}<p class="ve-vn__price">{{ section.settings.price }}</p>{%- endif -%}
+    </form>
+  </div>
+</div>
+<script src="{{ 've-van-name.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "VE Name on a van",
+  "tag": "section",
+  "class": "ve-section ve-section--van-name",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-3" },
+    { "type":"text","id":"title","label":"Title","default":"See your name on a van" },
+    { "type":"textarea","id":"intro","label":"Intro","default":"Type it in, then change the van, the colours and the wording in the designer." },
+    { "type":"text","id":"button_label","label":"Button label","default":"Open It in the Designer" },
+    { "type":"text","id":"price","label":"Line under the button","default":"Name, phone and services on a van from £149, fitted." },
+    { "type":"text","id":"note","label":"Line under the picture","default":"The phone number and web address are examples. We draw your design for your own van." },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64 }
+  ],
+  "presets": [ { "name":"VE Name on a van" } ]
+}
+{% endschema %}
