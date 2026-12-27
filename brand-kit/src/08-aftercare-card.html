@@ -7,73 +7,59 @@
 <meta name="ve:page" content="111mm 154mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* A6 105 x 148 mm trim + 3 mm bleed = 111 x 154 mm. Double-sided. */
-  .page { width: 111mm; height: 154mm; }
+  /* A6 105 x 148 mm trim + 3 mm bleed = 111 x 154 mm. Double-sided. Margin 10 mm from the bleed edge. */
+  .page { width: 111mm; height: 154mm; --m: 10mm; --cut: 4mm; }
+  .m { position: absolute; left: 10mm; right: 10mm; }
 
-  /* FRONT */
-  .front { background: var(--ve-blue); color: var(--ve-white); }
-  .front .logo { position: absolute; left: 11mm; top: 12mm; width: 44mm; }
-  .front .eyebrow { position: absolute; left: 11mm; top: 52mm; font-size: 9pt; color: var(--ve-yellow); }
-  .front h1 { position: absolute; left: 11mm; top: 58mm; font-family: var(--ve-head); font-weight: 400; font-size: 50pt; line-height: 0.86; text-transform: uppercase; }
-  .front h1 span { color: var(--ve-yellow); }
-  .front .sub { position: absolute; left: 11mm; right: 14mm; top: 104mm; font: 500 10.5pt/1.4 var(--ve-cond); }
-  .front .shard { position: absolute; left: 0; right: 0; bottom: 0; height: 18mm; background: var(--ve-yellow); transform: none;
-                  clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%); }
-  .front .tag { position: absolute; right: 11mm; bottom: 8mm; font: 400 12pt/1 var(--ve-display); letter-spacing: 0.08em; color: var(--ve-oxford); }
+  .front .logo { position: absolute; left: 10mm; top: 11mm; width: 40mm; }
+  .front h1 { top: 31mm; font-size: 40pt; }
+  .front .sub { top: 62mm; font-size: 9.5pt; color: var(--ve-muted-dark); }
+  .front .photo { position: absolute; left: 0; right: 0; top: 74mm; bottom: 27mm; background: url(../assets/web/example-van-valeter.svg) 40% 64% / 122mm auto; }
+  .k-cap { padding-right: 9mm; }
+  .front .k-foot { height: 27mm; padding: 5mm 10mm 8mm; }
 
-  /* BACK */
-  .back { background: var(--ve-white); }
-  .back h2 { position: absolute; left: 10mm; top: 10mm; font-family: var(--ve-head); font-weight: 400; font-size: 20pt; line-height: 0.95; text-transform: uppercase; }
-  .back h2 span { color: var(--ve-blue); }
-  .back ol { position: absolute; left: 10mm; right: 10mm; top: 21mm; list-style: none; counter-reset: s; }
-  .back ol li { counter-increment: s; display: grid; grid-template-columns: 8mm 1fr; column-gap: 2mm; padding: 2.6mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
-  .back ol li::before { content: counter(s, decimal-leading-zero); font: 400 13pt/1 var(--ve-display); color: var(--ve-blue); padding-top: 0.4mm; }
-  .back ol li strong { display: block; font: 400 10pt/1.05 var(--ve-display); letter-spacing: 0.06em; }
-  .back ol li p { font: 500 8.2pt/1.35 var(--ve-cond); color: var(--ve-muted); margin-top: 0.4mm; }
-  .back .rated { position: absolute; left: 10mm; right: 10mm; bottom: 40mm; background: var(--ve-yellow); padding: 2mm 3mm;
-                 font: 400 10pt/1.1 var(--ve-display); letter-spacing: 0.08em; }
-  .back .rated span { font-family: var(--ve-cond); font-weight: 500; letter-spacing: 0; font-size: 7.6pt; display: block; margin-top: 0.4mm; }
-  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 36mm; background: var(--ve-oxford); color: var(--ve-white); }
-  .back .foot .ask { position: absolute; left: 10mm; top: 6mm; right: 36mm; }
-  .back .foot .ask h3 { font: 400 15pt/0.95 var(--ve-display); letter-spacing: 0.02em; margin: 0; }
-  .back .foot .ask h3 span { color: var(--ve-yellow); }
-  .back .foot .ask p { font: 500 7.8pt/1.3 var(--ve-cond); color: rgba(255,255,255,0.85); margin: 1.4mm 0 0; }
-  .back .foot .line { position: absolute; left: 10mm; right: 10mm; bottom: 5.2mm; padding-top: 2mm; border-top: 0.25mm solid #4a4a47;
-                      font: 600 7.4pt/1 var(--ve-cond); letter-spacing: 0.03em; color: rgba(255,255,255,0.9); }
-  .back .foot .line b { color: var(--ve-yellow); font-weight: 600; }
-  .back .foot .qrbox { position: absolute; right: 10mm; top: 5mm; width: 20mm; padding: 1.5mm; background: var(--ve-white); }
-  .back .foot .qrbox img { width: 100%; }
+  .back h2 { top: 11mm; }
+  .back ol { top: 20mm; list-style: none; }
+  .back .k-row { justify-content: flex-start; gap: 4mm; padding: 1.9mm 0 1.8mm; }
+  .back .k-row b { flex: none; width: 4mm; font: 400 15pt/1 var(--ve-display); color: var(--ve-blue); }
+  .back .k-row .k-txt { font-size: 8pt; line-height: 1.3; margin-top: .3mm; text-wrap: balance; }
+  .back .k-card { top: 94mm; padding: 2.6mm 3.5mm; }
+  .back .k-card .k-txt { font-size: 8pt; margin-top: .3mm; }
+
+  .k-foot { padding-top: 5mm; padding-bottom: 8mm; gap: 5mm; }
+  .k-foot .k-t { font-size: 13pt; color: var(--ve-yellow); margin-bottom: 1mm; }
+  .k-foot .k-say { font-size: 8pt; line-height: 1.35; }
+  .k-foot .k-phone { font-size: 15pt; margin: 2mm 0 .6mm; }
+  .k-foot .k-scan { width: 23mm; } .k-foot .k-scan .k-q { padding: 2.3mm; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Vinyl aftercare card · A6 105 × 148 mm + 3 mm bleed · front / back</div>
+  <div class="screen-label">Vinyl aftercare card · A6 105 × 148 mm + 3 mm bleed · front and back</div>
 
-  <section class="page front deep" style="--dh:154mm;--dx:65mm">
-    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
-    <div class="eyebrow">AFTERCARE</div>
-    <h1>CARING FOR<br>YOUR <span>VINYL</span></h1>
-    <p class="sub">Your new graphics are made to last. A few simple habits keep them sharp for years.</p>
-    <div class="shard"></div>
-    <div class="tag">MAKE THEM SELL.</div>
+  <section class="page front bg-oxford">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Caring for<br>your <span class="hi">vinyl</span></h1>
+    <p class="m sub k-txt">No washing for the first 3 days. All five rules are on the back.</p>
+    <!-- swap for one of your own photos: 111 × 53 mm, a finished van side-on -->
+    <div class="photo"><div class="k-cap">Example design</div></div>
+    <div class="k-foot yellow">
+      <div class="k-say"><span class="k-phone">07348 580 359</span>Edge lifting? Don't pick at it. Call us.</div>
+    </div>
   </section>
 
-  <section class="page back">
-    <h2>FIVE <span>SIMPLE RULES</span></h2>
-    <ol>
-      <li><span><strong>NO WASHING FOR 3 DAYS</strong><p>No hand wash, car wash or window cleaning. Let the adhesive settle.</p></span></li>
-      <li><span><strong>WASH BY HAND, GENTLY</strong><p>Soapy water and a soft cloth or brush. Rinse well.</p></span></li>
-      <li><span><strong>KEEP JET WASHES OFF THE EDGES</strong><p>Keep the nozzle 75 cm away and never aim it at an edge.</p></span></li>
-      <li><span><strong>NO HARSH CHEMICALS</strong><p>No solvents, polish or wax on the vinyl.</p></span></li>
-      <li><span><strong>NO SCRAPERS OR BLADES</strong><p>Not on vans, not on glass. Edge lifting? Don't pick at it. Call us.</p></span></li>
+  <section class="page back bg-paper">
+    <h2 class="m k-h2">Five rules</h2>
+    <ol class="m">
+      <li class="k-row"><b>1</b><div><div class="k-t">No washing for 3 days</div><p class="k-txt k-soft">No hand wash, car wash or window cleaning. Let the adhesive settle.</p></div></li>
+      <li class="k-row"><b>2</b><div><div class="k-t">Wash by hand, gently</div><p class="k-txt k-soft">Soapy water and a soft cloth or brush. Rinse well.</p></div></li>
+      <li class="k-row"><b>3</b><div><div class="k-t">Keep jet washes off the edges</div><p class="k-txt k-soft">Keep the nozzle 75 cm away and never aim it at an edge.</p></div></li>
+      <li class="k-row"><b>4</b><div><div class="k-t">No harsh chemicals</div><p class="k-txt k-soft">No solvents, polish or wax on the vinyl.</p></div></li>
+      <li class="k-row"><b>5</b><div><div class="k-t">No scrapers or blades</div><p class="k-txt k-soft">Not on vans, not on glass. Edge lifting? Don't pick at it. Call us.</p></div></li>
     </ol>
-    <div class="rated">ABOUT 5 YEARS OUTDOORS IN BLACK OR WHITE<span>About 4 in most colours. Printed parts are laminated.</span></div>
-    <div class="foot">
-      <div class="ask">
-        <h3>HAPPY WITH THE JOB?<br><span>LEAVE US A REVIEW.</span></h3>
-        <p>Scan the code. It takes a minute and really helps a small local business.</p>
-      </div>
-      <div class="qrbox"><img class="qr" src="../assets/qr/review.svg" alt="QR code to the Vector Edge review page"></div>
-      <div class="line"><b>T</b> 07348 580 359 &nbsp;·&nbsp; <b>E</b> support@vectoredge.co.uk &nbsp;·&nbsp; <b>W</b> vectoredge.co.uk</div>
+    <div class="m k-card"><div class="k-t">About 5 years outdoors in black or white</div><p class="k-txt">About 4 in most colours. Printed parts are laminated.</p></div>
+    <div class="k-foot">
+      <div class="k-say"><div class="k-t">Happy with the job?</div>Leave us a review. It takes a minute and helps a small local business.<span class="k-phone">07348 580 359</span>support@vectoredge.co.uk<br>vectoredge.co.uk</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/review.svg" alt="QR code to the Vector Edge review page"></div><span>Leave a review</span></div>
     </div>
   </section>
 </body>

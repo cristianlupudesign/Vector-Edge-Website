@@ -7,84 +7,55 @@
 <meta name="ve:page" content="216mm 105mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* DL landscape: 210 x 99 mm trim, 3 mm bleed = 216 x 105 mm. Margin 11 mm from bleed edge. */
-  .page { width: 216mm; height: 105mm; }
+  /* DL landscape: 210 x 99 mm trim, 3 mm bleed = 216 x 105 mm. Margin 12 mm from the bleed edge. */
+  .page { width: 216mm; height: 105mm; --m: 12mm; --cut: 5mm; --e: 9mm; }
 
-  /* FRONT */
-  .front { background: var(--ve-oxford); color: var(--ve-white); }
-  .front .panel { position: absolute; right: -2mm; top: -2mm; bottom: -2mm; width: 92mm; background: var(--ve-blue);
-                  clip-path: polygon(24mm 0, 100% 0, 100% 100%, 0 100%); }
-  .front .shard { position: absolute; right: -2mm; top: -2mm; bottom: -2mm; width: 100mm; transform: none; background: var(--ve-yellow);
-                  clip-path: polygon(24mm 0, calc(24mm + 8mm) 0, 8mm 100%, 0 100%); }
-  .front .logo { position: absolute; left: 11mm; top: 11mm; width: 40mm; }
-  .front .eb { position: absolute; left: 11mm; top: 38mm; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.22em; color: var(--ve-yellow); }
-  .front h1 { position: absolute; left: 11mm; top: 42mm; font-family: var(--ve-head); font-weight: 400; font-size: 52pt; line-height: 0.86; text-transform: uppercase; }
-  .front p { position: absolute; left: 11mm; top: 78mm; width: 88mm; font-size: 9pt; line-height: 1.35; font-weight: 500; color: #d8d8d2; }
-  .front .value { position: absolute; right: 11mm; top: 26mm; width: 52mm; text-align: center; }
-  .front .value .l { font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.22em; color: var(--ve-yellow); }
-  .front .value .box { margin-top: 2.4mm; height: 30mm; background: var(--ve-white); color: var(--ve-oxford); border: 0.6mm solid var(--ve-oxford);
-                       box-shadow: 1.8mm 1.8mm 0 rgba(0,0,0,0.25); display: flex; align-items: center; padding-left: 5mm;
-                       font-family: var(--ve-display); font-size: 40pt; }
-  .front .value .n { margin-top: 3mm; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.04em; }
+  .front .logo { position: absolute; left: 12mm; top: 12mm; width: 44mm; }
+  .front h1 { position: absolute; left: 12mm; top: 33mm; font-size: 40pt; }
+  .front .sub { position: absolute; left: 12mm; top: 64.5mm; width: 100mm; font-size: 9pt; color: var(--ve-muted-dark); }
+  .front .value { position: absolute; right: 12mm; top: 34mm; width: 66mm; height: 40mm; padding: 4mm 5mm; background: #fff; color: var(--ve-oxford); }
+  .front .value b { display: block; font: 400 44pt/1 var(--ve-display); margin-top: 6mm; }
+  .front .k-foot { height: 24mm; padding: 0 12mm 3mm; justify-content: space-between; }
+  .front .k-foot .k-phone { margin: 0; }
+  .front .k-foot .k-txt { font-size: 10pt; }
 
-  /* BACK */
-  .back { background: var(--ve-white); }
-  .back .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 8mm; background: var(--ve-yellow); }
-  .back .stripe::after { content: ""; position: absolute; left: 0; bottom: 0; width: 8mm; height: 30mm; background: var(--ve-blue); }
-  .back .fields { position: absolute; left: 16mm; top: 11mm; width: 108mm; }
-  .back .f { position: relative; height: 13.5mm; border-bottom: 0.3mm solid var(--ve-oxford); margin-bottom: 3.6mm; }
-  .back .f span { position: absolute; left: 0; top: 0.6mm; font-family: var(--ve-display); font-size: 8.4pt; letter-spacing: 0.18em; color: var(--ve-blue); }
-  .back .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
-  .back .terms { position: absolute; right: 11mm; top: 11mm; width: 66mm; padding-left: 6mm; border-left: 0.25mm solid var(--ve-rule); }
-  .back .terms h3 { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; line-height: 1; margin-bottom: 2mm; }
-  .back .terms ol { padding-left: 4mm; font-size: 7.8pt; line-height: 1.38; font-weight: 500; color: var(--ve-muted); }
-  .back .terms ol li { margin-bottom: 1mm; }
-  .back .contact { position: absolute; right: 11mm; bottom: 10mm; width: 60mm; font-size: 8.2pt; line-height: 1.4; }
-  .back .contact b { font-size: 7pt; min-width: 4.5mm; }
+  .back .k-grid { position: absolute; left: 12mm; top: 12mm; width: 112mm; }
+  .back .k-f { min-height: 16mm; }
+  .back .k-card { position: absolute; right: 12mm; top: 12mm; width: 72mm; height: 71.5mm; padding: 5mm; }
+  .back .k-card .k-row { justify-content: flex-start; padding: 0; margin-top: 4.4mm; border: 0; }
+  .back .k-card .k-row b { flex: none; width: 3mm; font: 400 14pt/1 var(--ve-display); color: var(--ve-blue); }
+  .back .k-card .k-txt { font-size: 9pt; text-wrap: balance; }
+  .back .k-last { bottom: 9mm; font-size: 8pt; }
+  .back .k-last span { font: 400 11pt/1 var(--ve-display); color: var(--ve-oxford); margin-right: 1mm; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Gift voucher — front / back · DL 210 × 99 mm + 3 mm bleed</div>
+  <div class="screen-label">Gift voucher, front and back · DL 210 × 99 mm + 3 mm bleed</div>
 
-  <section class="page front">
-    <div class="shard"></div>
-    <div class="panel"></div>
+  <section class="page front bg-oxford">
     <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <div class="eb">SIGNWRITING GIFT VOUCHER</div>
-    <h1>A gift<br>that sells.</h1>
-    <p>Redeem against any Vector Edge job: vans, shop windows, office glass, signs, stickers or workwear.</p>
-    <div class="value">
-      <div class="l">VOUCHER VALUE</div>
-      <div class="box">£</div>
-      <div class="n">vectoredge.co.uk · 07348 580 359</div>
-    </div>
+    <h1 class="k-h1">Signwriting<br><span class="hi">gift voucher</span></h1>
+    <p class="sub k-txt">Redeem against any Vector Edge job: vans, shop windows, office glass, signs, stickers or workwear.</p>
+    <div class="value k-cut"><div class="k-lab">Voucher value</div><b>£</b></div>
+    <div class="k-foot yellow"><span class="k-phone">07348 580 359</span><span class="k-txt">vectoredge.co.uk</span></div>
   </section>
 
-  <section class="page back">
-    <div class="stripe"></div>
-    <div class="fields">
-      <div class="f"><span>TO</span></div>
-      <div class="f"><span>FROM</span></div>
-      <div class="row">
-        <div class="f"><span>VOUCHER CODE</span></div>
-        <div class="f"><span>VALID UNTIL</span></div>
-      </div>
-      <div class="f" style="width: 60%;"><span>ISSUED BY / SIGNED</span></div>
+  <section class="page back bg-white">
+    <div class="k-grid">
+      <div class="k-f"><b>To</b></div>
+      <div class="k-f"><b>From</b></div>
+      <div class="k-grid k-g2" style="position:static;width:auto"><div class="k-f"><b>Voucher code</b></div><div class="k-f"><b>Valid until</b></div></div>
+      <div class="k-f"><b>Issued by / signed</b></div>
     </div>
-    <div class="terms">
-      <h3>How to redeem</h3>
-      <ol>
-        <li>Send us a photo of the job and quote your voucher code.</li>
-        <li>We'll send a free mockup and price within 48 hours.</li>
-        <li>The voucher value comes off your final price.</li>
-        <li>Not exchangeable for cash. Use before the date shown.</li>
-      </ol>
+    <div class="k-card">
+      <h2 class="k-t">How to redeem</h2>
+      <div class="k-row"><b>1</b><p class="k-txt">Send us a photo of the job and quote your voucher code.</p></div>
+      <div class="k-row"><b>2</b><p class="k-txt">We'll send a free mockup and price within 48 hours.</p></div>
+      <div class="k-row"><b>3</b><p class="k-txt">The voucher value comes off your final price.</p></div>
+      <div class="k-row"><b>4</b><p class="k-txt">Not exchangeable for cash. Use before the date shown.</p></div>
     </div>
-    <ul class="contact">
-      <li><b>T</b>07348 580 359</li>
-      <li><b>E</b>support@vectoredge.co.uk</li>
-      <li><b>W</b>vectoredge.co.uk</li>
-    </ul>
+    <div class="k-last"><span>07348 580 359</span> support@vectoredge.co.uk · vectoredge.co.uk</div>
+    <div class="k-edge"></div>
   </section>
 </body>
 </html>

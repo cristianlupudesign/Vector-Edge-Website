@@ -7,31 +7,25 @@
 <meta name="ve:page" content="220mm 110mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* DL envelope front, 220 x 110 mm. Overprinted on stock envelopes, so no bleed:
+  /* DL envelope front, 220 x 110 mm. Overprinted on stock envelopes, so no bleed and no edge shape:
      everything sits at least 10 mm in from the edges. */
   .page { width: 220mm; height: 110mm; }
-  .logo { position: absolute; left: 12mm; top: 11mm; width: 40mm; }
-  .ret { position: absolute; left: 12mm; top: 27mm; font-family: var(--ve-cond); font-weight: 500; font-size: 7.6pt; letter-spacing: 0.06em; color: var(--ve-muted); line-height: 1.4; }
-  .ret b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; color: var(--ve-oxford); }
-  .accent { position: absolute; left: 12mm; top: 36mm; width: 22mm; height: 2.4mm; background: var(--ve-yellow);
-            clip-path: polygon(1.8mm 0, 100% 0, calc(100% - 1.8mm) 100%, 0 100%); }
-  .accent2 { position: absolute; left: 35.5mm; top: 36mm; width: 10mm; height: 2.4mm; background: var(--ve-blue);
-             clip-path: polygon(1.8mm 0, 100% 0, calc(100% - 1.8mm) 100%, 0 100%); }
-  /* Address window guide (standard DL window approx. 90 x 35 mm, 20 mm from left, 15 mm from bottom) — screen only */
-  .window { position: absolute; left: 20mm; bottom: 15mm; width: 90mm; height: 35mm; border: 0.3mm dashed #B9C7E4; }
-  .window span { position: absolute; left: 3mm; top: 2.5mm; font: 500 7pt var(--ve-body); color: #b0b0a8; }
+  .logo { position: absolute; left: 12mm; top: 11mm; width: 48mm; }
+  .ret { position: absolute; left: 12mm; top: 31mm; font-size: 8pt; color: var(--ve-muted); }
+  .web { position: absolute; right: 12mm; bottom: 11mm; font-size: 12pt; }
+  /* Address window guide (standard DL window approx. 90 x 35 mm, 20 mm from left, 15 mm from bottom), screen only */
+  .window { position: absolute; left: 20mm; bottom: 15mm; width: 90mm; height: 35mm; border: 0.3mm dashed var(--ve-field); }
+  .window span { position: absolute; left: 3mm; top: 2.5mm; font-size: 7.5pt; }
   @media print { .window { display: none; } }
-  .web { position: absolute; right: 12mm; bottom: 10mm; font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.14em; color: var(--ve-blue); }
 </style>
 </head>
 <body>
   <div class="screen-label">DL envelope front · 220 × 110 mm (dashed window guide is not printed)</div>
-  <section class="page">
+  <section class="page bg-white">
     <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-    <div class="ret"><b>FROM</b><br>Vector Edge · Ruislip, West London · HA4</div>
-    <div class="accent"></div><div class="accent2"></div>
-    <div class="window"><span>Address window (if windowed envelope)</span></div>
-    <div class="web">VECTOREDGE.CO.UK</div>
+    <div class="ret k-txt">From Vector Edge, Ruislip, West London, HA4</div>
+    <div class="window"><span class="k-txt k-ex">Address window (if windowed envelope)</span></div>
+    <div class="web k-lab">vectoredge.co.uk</div>
   </section>
 </body>
 </html>

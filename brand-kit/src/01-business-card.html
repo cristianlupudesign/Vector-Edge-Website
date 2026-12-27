@@ -7,58 +7,39 @@
 <meta name="ve:page" content="91mm 61mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* UK business card: 85 x 55 mm trim, 3 mm bleed = 91 x 61 mm */
-  .page { width: 91mm; height: 61mm; }
+  /* UK business card: 85 x 55 mm trim, 3 mm bleed = 91 x 61 mm. Margin 9 mm from the bleed edge. */
+  .page { width: 91mm; height: 61mm; --e: 6.5mm; }
+  .m { position: absolute; left: 9mm; }
 
-  /* FRONT */
-  .front { background: var(--ve-white); }
-  .front .logo { position: absolute; left: 9mm; top: 12mm; width: 52mm; }
-  .front .slab { position: absolute; right: -6mm; bottom: -1mm; width: 46mm; height: 16mm; background: var(--ve-blue);
-                 clip-path: polygon(21mm 0, 100% 0, 100% 100%, 0 100%); }
-  .front .shard { position: absolute; right: -6mm; bottom: -1mm; width: 58mm; height: 8mm; background: var(--ve-yellow);
-                  clip-path: polygon(10.6mm 0, 100% 0, 100% 100%, 0 100%); }
-  .front .tag { position: absolute; left: 9mm; bottom: 10mm; font-family: var(--ve-display); font-size: 9.5pt;
-                letter-spacing: 0.16em; color: var(--ve-oxford); }
-  .front .tag span { color: var(--ve-blue); }
+  .front .logo { top: 9mm; width: 38mm; }
+  .front h1 { top: 25.5mm; font-size: 23.5pt; }
+  .front .k-txt { bottom: 8.4mm; line-height: 1.35; color: var(--ve-muted-dark); }
 
-  /* BACK */
-  .back { background: var(--ve-oxford); color: var(--ve-white); }
-  .back .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 6mm; background: var(--ve-yellow); }
-  .back .name { position: absolute; left: 12mm; top: 10mm; font-family: var(--ve-display); font-size: 21pt; line-height: 0.9; letter-spacing: 0.01em; }
-  .back .role { position: absolute; left: 12mm; top: 18.6mm; font-family: var(--ve-cond); font-weight: 600; font-size: 7.6pt;
-                letter-spacing: 0.14em; text-transform: uppercase; color: var(--ve-yellow); }
-  .back .contact { position: absolute; left: 12mm; top: 27mm; font-size: 8.4pt; line-height: 1.5; }
-  .back .contact b { color: var(--ve-yellow); font-size: 7.4pt; min-width: 5mm; }
-  .back .qrbox { position: absolute; right: 9mm; bottom: 9mm; width: 17mm; padding: 1.6mm; background: var(--ve-white); }
-  .back .qrbox img { width: 100%; }
-  .back .qrlabel { position: absolute; right: 6mm; bottom: 4.8mm; width: 23mm; white-space: nowrap; text-align: center; font-family: var(--ve-display);
-                   font-size: 6pt; letter-spacing: 0.14em; color: #B9C7E4; }
-  .back .mark { position: absolute; right: 9mm; top: 9mm; width: 9mm; }
+  .back h2 { top: 9.5mm; font-size: 19pt; }
+  .back .role { top: 18.2mm; font-size: 10pt; color: var(--ve-muted); }
+  .back .say { top: 29mm; font-size: 8pt; line-height: 1.45; }
+  .back .k-phone { display: block; font: 400 17pt/1 var(--ve-display); margin-bottom: 1.2mm; }
+  .back .k-scan { position: absolute; right: 9mm; top: 9.5mm; width: 21mm; text-align: center; }
+  .back .k-q { background: #fff; padding: 2.4mm; }
+  .back .k-q img { display: block; width: 100%; }
+  .back .k-lab { margin-top: 1.4mm; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Business card — front / back · 85 × 55 mm + 3 mm bleed</div>
+  <div class="screen-label">Business card, front and back · 85 × 55 mm + 3 mm bleed</div>
 
-  <section class="page front">
-    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-    <div class="tag">MOBILE SIGNWRITING <span>·</span> WEST LONDON</div>
-    <div class="shard"></div>
-    <div class="slab"></div>
+  <section class="page front bg-oxford">
+    <img class="m logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Signwriting,<br><span class="hi">fitted at your address</span></h1>
+    <p class="m k-txt">Vans, shop windows, office glass, signs<br>Ruislip, West London</p>
   </section>
 
-  <section class="page back">
-    <div class="stripe"></div>
-    <img class="mark" src="../assets/logo-mark-mono-white.svg" alt="">
-    <div class="name">YOUR NAME</div>
-    <div class="role">Signwriter · Vector Edge</div>
-    <ul class="contact">
-      <li><b>T</b>07348 580 359</li>
-      <li><b>E</b>support@vectoredge.co.uk</li>
-      <li><b>W</b>vectoredge.co.uk</li>
-      <li><b>IG</b>@vectoredge.co.uk</li>
-    </ul>
-    <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
-    <div class="qrlabel">SCAN · FREE MOCKUP</div>
+  <section class="page back bg-paper">
+    <h2 class="m k-h2">Your name</h2>
+    <div class="m role k-t">Signwriter, Vector Edge</div>
+    <div class="m say k-txt"><span class="k-phone">07348 580 359</span>support@vectoredge.co.uk<br>vectoredge.co.uk<br>@vectoredge.co.uk</div>
+    <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt=""></div><div class="k-lab">Free mockup</div></div>
+    <div class="k-edge"></div>
   </section>
 </body>
 </html>

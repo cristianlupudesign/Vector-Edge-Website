@@ -8,303 +8,173 @@
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
   /* A4 210 x 297 mm, no bleed, office-printer safe. Fill in by hand.
-     p1 site survey & measure · p2 design proof approval · p3 job handover & sign-off */
-  .page { width: 210mm; height: 297mm; font-family: var(--ve-cond); font-size: 9.5pt; }
-  .in { position: absolute; left: 14mm; right: 14mm; top: 12mm; bottom: 12mm; display: flex; flex-direction: column; gap: 4.2mm; }
+     p1 site survey and measure · p2 design proof approval · p3 job handover and sign-off */
+  .page { width: 210mm; height: 297mm; --m: 16mm; --cut: 5mm; --e: 12mm; --bleed: 0mm; color: var(--ve-oxford); --ve-muted: #45557A; --ve-rule: #D3DAE8; }
+  .in { position: absolute; left: 16mm; right: 16mm; top: 14mm; bottom: 20mm; display: flex; flex-direction: column; gap: 5mm; }
+  .in > .k-top { margin-bottom: 3mm; }
+  .k-top .k-h2 { font-size: 30pt; }
+  .k-t { margin-bottom: 1.8mm; }
+  .k-t small { font: 500 8.5pt/1 var(--ve-body); text-transform: none; color: var(--ve-muted); margin-left: 1.5mm; }
+  .k-grid { gap: 2mm; }
+  .s2 { grid-column: span 2; }
+  .ticks { display: flex; flex-wrap: wrap; gap: 2.4mm 5.5mm; align-items: center; }
+  .list { display: grid; gap: 2.2mm; align-content: start; }
+  .col { display: flex; flex-direction: column; }
+  .grow { flex: 1 1 auto; min-height: 0; }
+  .inline { display: flex; align-items: center; gap: 6mm; }
+  .inline .k-t { margin: 0; }
+  .inline .k-f { flex: 1; }
+  .sign .k-f { min-height: 14mm; }
+  .sign3 { grid-template-columns: 1.4fr 1.4fr .8fr; }
 
-  .head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3mm; border-bottom: 0.5mm solid var(--ve-charcoal); }
-  .head .logo { width: 42mm; }
-  .head .doc { text-align: right; }
-  .head h1 { font-family: var(--ve-head); font-weight: 400; font-size: 30pt; line-height: 0.85; color: var(--ve-blue); text-transform: uppercase; }
-  .head .accent { display: inline-block; width: 26mm; height: 2.2mm; margin-top: 1.8mm; background: var(--ve-yellow); clip-path: polygon(2mm 0, 100% 0, calc(100% - 2mm) 100%, 0 100%); }
+  /* survey */
+  .survey { gap: 3.6mm; }
+  .addr { min-height: 15mm; }
+  .vans { display: grid; grid-template-columns: 1fr 1fr .4fr; gap: 2mm; }
+  .vans .k-f { padding-bottom: 1mm; }
+  .vans svg { display: block; width: 100%; height: auto; }
+  .sketch { position: relative; border: .25mm solid var(--ve-field);
+    background-image: linear-gradient(var(--ve-rule) .2mm, transparent .2mm), linear-gradient(90deg, var(--ve-rule) .2mm, transparent .2mm);
+    background-size: 5mm 5mm; background-position: -.1mm -.1mm; }
+  .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
 
-  h2 { font-family: var(--ve-display); font-weight: 400; font-size: 10pt; letter-spacing: 0.16em; color: var(--ve-blue); margin-bottom: 0.6mm; }
-  .sec { display: flex; flex-direction: column; }
-
-  /* write-in fields: label + rule. Row height 8 mm. */
-  .grid { display: grid; gap: 0 6mm; }
-  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: 1fr 1fr 1fr; } .g4 { grid-template-columns: repeat(4, 1fr); }
-  .f { display: flex; align-items: flex-end; gap: 2mm; height: 8mm; border-bottom: 0.25mm solid #9a9a92; min-width: 0; }
-  .f span { flex: none; font-family: var(--ve-display); font-size: 8pt; letter-spacing: 0.12em; color: var(--ve-muted); padding-bottom: 1mm; }
-  .span2 { grid-column: span 2; } .span3 { grid-column: span 3; }
-  .lines { display: flex; flex-direction: column; }
-  .lines i { display: block; height: 7.5mm; border-bottom: 0.25mm solid #9a9a92; }
-
-  /* tick boxes */
-  .ticks { display: flex; flex-wrap: wrap; gap: 2mm 6mm; align-items: center; min-height: 8mm; }
-  .tk { display: inline-flex; align-items: center; gap: 1.8mm; font-weight: 600; font-size: 9.5pt; }
-  .tk::before { content: ""; width: 4mm; height: 4mm; border: 0.35mm solid var(--ve-charcoal); flex: none; }
-  .tk.inl { font-weight: 500; }
-  .ticklist { display: grid; gap: 0 6mm; }
-  .ticklist .tk { height: 7.5mm; border-bottom: 0.25mm solid var(--ve-rule); }
-
-  /* van diagrams */
-  .vans { display: grid; grid-template-columns: 1fr 1fr 0.48fr; gap: 4mm; }
-  .vbox { border: 0.25mm solid var(--ve-rule); background: var(--ve-paper); padding: 2mm 2.4mm 1.4mm; }
-  .vbox .lab { font-family: var(--ve-display); font-size: 7.6pt; letter-spacing: 0.14em; color: var(--ve-muted); }
-  .vbox svg { display: block; width: 100%; height: auto; }
-
-  .sketch { border: 0.25mm solid var(--ve-rule); height: 100%; min-height: 40mm;
-            background-image: linear-gradient(#e3e3dc 0.2mm, transparent 0.2mm), linear-gradient(90deg, #e3e3dc 0.2mm, transparent 0.2mm);
-            background-size: 5mm 5mm; background-position: -0.1mm -0.1mm; position: relative; }
-  .sketch .hint { position: absolute; left: 2mm; top: 1.4mm; font-family: var(--ve-display); font-size: 7.4pt; letter-spacing: 0.14em; color: #9a9a92; background: var(--ve-white); padding: 0 1mm; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
-
-  .sign { display: grid; grid-template-columns: 1.4fr 1.4fr 0.8fr; gap: 0 6mm; }
-  .note { font-size: 8.6pt; color: var(--ve-muted); line-height: 1.35; }
-
-  .foot { margin-top: auto; display: flex; justify-content: space-between; border-top: 0.25mm solid var(--ve-rule); padding-top: 2.4mm;
-          font-size: 8pt; color: var(--ve-muted); letter-spacing: 0.03em; }
-  .foot b { font-family: var(--ve-display); font-weight: 400; font-size: 9.5pt; letter-spacing: 0.12em; color: var(--ve-charcoal); }
-
-  /* proof page */
-  .proof { flex: 1 1 auto; min-height: 0; border: 0.5mm solid var(--ve-charcoal); position: relative; background: var(--ve-paper);
-           display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2mm; }
-  .proof .ph { font-family: var(--ve-display); font-size: 16pt; letter-spacing: 0.16em; color: #b3b3ac; }
-  .proof .ph small { display: block; font-family: var(--ve-cond); font-size: 9pt; letter-spacing: 0.02em; text-align: center; }
-  .proof .corner { position: absolute; top: -0.5mm; right: -0.5mm; background: var(--ve-yellow); font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.12em; padding: 1.4mm 3mm; }
-  .banner { background: var(--ve-oxford); color: var(--ve-white); padding: 3mm 4mm; display: flex; align-items: center; gap: 4mm; }
-  .banner b { font-family: var(--ve-display); font-weight: 400; font-size: 14pt; letter-spacing: 0.03em; color: var(--ve-yellow); flex: none; }
-  .banner span { font-size: 9.5pt; line-height: 1.3; }
-  .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-  .opt { border: 0.35mm solid var(--ve-charcoal); padding: 2.6mm 3mm; display: flex; gap: 2.4mm; align-items: flex-start; }
-  .opt::before { content: ""; width: 5mm; height: 5mm; border: 0.4mm solid var(--ve-charcoal); flex: none; margin-top: 0.2mm; }
-  .opt b { display: block; font-family: var(--ve-display); font-weight: 400; font-size: 11.5pt; letter-spacing: 0.04em; line-height: 1; }
-  .opt small { display: block; font-size: 8.4pt; color: var(--ve-muted); margin-top: 0.8mm; line-height: 1.25; }
+  /* proof */
+  .proof { position: relative; border: .25mm solid var(--ve-field); background: var(--ve-paper); display: grid; place-content: center; text-align: center; }
+  .proof .k-t { margin-bottom: 1mm; }
+  .proof .k-lab { position: absolute; left: 2.5mm; top: 2.5mm; font-size: 11pt; }
+  .opts .k-f { display: flex; gap: 2.5mm; padding: 2.6mm; }
+  .opts .k-f::before { content: ""; flex: none; width: 5mm; height: 5mm; border: .4mm solid var(--ve-oxford); }
+  .opts .k-t { margin: .5mm 0 1mm; }
+  .opts .k-txt { font-size: 8.2pt; color: var(--ve-muted); }
 
   /* handover */
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-family: var(--ve-display); font-weight: 400; font-size: 8pt; letter-spacing: 0.14em; color: var(--ve-charcoal);
-       padding: 0 0 1.6mm; border-bottom: 0.5mm solid var(--ve-charcoal); }
-  td { height: 8mm; border-bottom: 0.25mm solid #9a9a92; }
-  td.ix { width: 7mm; font-family: var(--ve-display); color: var(--ve-blue); font-size: 9pt; }
-  .remind { background: var(--ve-yellow); padding: 3mm 4mm; display: flex; justify-content: space-between; align-items: center; gap: 4mm; }
-  .remind b { font-family: var(--ve-display); font-weight: 400; font-size: 15pt; letter-spacing: 0.03em; }
-  .remind span { font-size: 9pt; font-weight: 600; text-align: right; line-height: 1.3; }
+  .k-tab td { height: 8.4mm; padding-top: 2.2mm; padding-bottom: 0; }
+  .k-tab .ix { width: 9mm; font: 400 10.5pt/1.2 var(--ve-display); color: var(--ve-blue); }
+  .wash { background: var(--ve-yellow); display: flex; justify-content: space-between; align-items: center; padding: 3.6mm 8mm 3.6mm 3.5mm; }
+  .wash .k-t { font-size: 16pt; margin: 0; }
 </style>
 </head>
 <body class="one-ink">
   <div class="screen-label">Job paperwork · A4, no bleed · survey / proof approval / handover. Fill in by hand.</div>
 
   <!-- ============ 1. SITE SURVEY ============ -->
-  <section class="page">
-    <div class="in">
-      <div class="head">
-        <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-        <div class="doc"><h1>SITE SURVEY &amp; MEASURE</h1><span class="accent"></span></div>
+  <section class="page bg-white">
+    <div class="in survey">
+      <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Site survey and measure</h1></div>
+      <div class="k-grid k-g3"><div class="k-f"><b>Job no.</b></div><div class="k-f"><b>Survey date</b></div><div class="k-f"><b>Surveyed by</b></div></div>
+      <div>
+        <h2 class="k-t">Customer</h2>
+        <div class="k-grid k-g2"><div class="k-f"><b>Name</b></div><div class="k-f"><b>Business</b></div><div class="k-f"><b>Phone</b></div><div class="k-f"><b>Email</b></div></div>
+        <div class="k-grid" style="grid-template-columns: 1fr 42mm; margin-top: 2mm"><div class="k-f addr"><b>Fitting address</b></div><div class="k-f"><b>Postcode</b></div></div>
       </div>
-      <div class="grid g3">
-        <div class="f"><span>JOB NO.</span></div><div class="f"><span>SURVEY DATE</span></div><div class="f"><span>SURVEYED BY</span></div>
+      <div class="inline"><h2 class="k-t">Job type</h2><div class="ticks"><span class="k-tick">Van / vehicle</span><span class="k-tick">Shop window</span><span class="k-tick">Office glass</span><span class="k-tick">Sign</span><span class="k-tick">Other</span></div><div class="k-f" style="min-height:8mm"></div></div>
+      <div>
+        <h2 class="k-t">Vehicle</h2>
+        <div class="k-grid k-g4"><div class="k-f s2"><b>Make / model</b></div><div class="k-f"><b>Reg</b></div><div class="k-f"><b>Colour</b></div></div>
+        <div style="display:flex; justify-content:space-between; margin-top:2.6mm"><div class="ticks" style="gap:4mm"><span class="k-tick">SWB</span><span class="k-tick">MWB</span><span class="k-tick">LWB</span></div><div class="ticks" style="gap:4mm"><span class="k-tick">Standard roof</span><span class="k-tick">High roof</span></div><div class="ticks" style="gap:4mm"><span class="k-tick">Sliding door</span><span class="k-tick">N/S</span><span class="k-tick">O/S</span><span class="k-tick">Both</span></div></div>
       </div>
-
-      <div class="sec">
-        <h2>CUSTOMER</h2>
-        <div class="grid g2">
-          <div class="f"><span>NAME</span></div><div class="f"><span>BUSINESS</span></div>
-          <div class="f"><span>PHONE</span></div><div class="f"><span>EMAIL</span></div>
-          <div class="f span2"><span>FITTING ADDRESS</span></div>
-          <div class="f"><span>&nbsp;</span></div><div class="f"><span>POSTCODE</span></div>
-        </div>
-      </div>
-
-      <div class="sec">
-        <h2>JOB TYPE</h2>
-        <div class="ticks"><span class="tk">Van / vehicle</span><span class="tk">Shop window</span><span class="tk">Office glass</span><span class="tk">Sign</span><span class="tk">Other</span><span class="f" style="flex:1;height:6mm"></span></div>
-      </div>
-
-      <div class="sec">
-        <h2>VEHICLE</h2>
-        <div class="grid g4">
-          <div class="f span2"><span>MAKE / MODEL</span></div><div class="f"><span>REG</span></div><div class="f"><span>COLOUR</span></div>
-        </div>
-        <div class="ticks" style="margin-top:1mm; gap: 2mm 4mm">
-          <span class="tk inl">SWB</span><span class="tk inl">MWB</span><span class="tk inl">LWB</span>
-          <span style="width:1mm"></span><span class="tk inl">Standard roof</span><span class="tk inl">High roof</span>
-          <span style="width:1mm"></span><span class="tk inl">Sliding door</span><span class="tk inl">N/S</span><span class="tk inl">O/S</span><span class="tk inl">Both</span>
-        </div>
-      </div>
-
-      <div class="sec">
-        <h2>MEASUREMENTS · WRITE SIZES IN MM ON THE LINES</h2>
+      <div>
+        <h2 class="k-t">Measurements <small>Write sizes in mm on the lines</small></h2>
         <div class="vans">
-          <div class="vbox"><div class="lab">OFFSIDE · DRIVER</div><svg id="os" viewBox="0 0 700 300"></svg></div>
-          <div class="vbox"><div class="lab">NEARSIDE · KERB</div><svg id="ns" viewBox="0 0 700 300"></svg></div>
-          <div class="vbox"><div class="lab">REAR DOORS</div><svg id="rr" viewBox="0 0 260 300"></svg></div>
+          <div class="k-f"><b>Offside · driver</b><svg id="os" viewBox="0 0 700 300"></svg></div>
+          <div class="k-f"><b>Nearside · kerb</b><svg id="ns" viewBox="0 0 700 300"></svg></div>
+          <div class="k-f"><b>Rear doors</b><svg id="rr" viewBox="0 0 260 300"></svg></div>
         </div>
       </div>
-
-      <div class="two" style="flex: 1 1 auto; min-height: 0;">
-        <div class="sketch"><span class="hint">WINDOW / GLASS / SIGN SKETCH · 5 MM GRID</span></div>
-        <div class="sec">
-          <h2>SURFACE CONDITION</h2>
-          <div class="ticklist">
-            <span class="tk">Paint sound, no flaking or rust in the graphic area</span>
-            <span class="tk">Rivets / swage lines / handles noted on drawing</span>
-            <span class="tk">Old graphics or adhesive to remove</span>
-            <span class="tk">Glass clean, no film or tint on the fitting side</span>
-          </div>
-          <div class="lines"><i></i></div>
+      <div class="halves grow">
+        <div class="col"><h2 class="k-t">Window / glass / sign sketch <small>5 mm grid</small></h2><div class="sketch grow"></div></div>
+        <div class="col">
+          <h2 class="k-t">Surface condition</h2>
+          <div class="list"><span class="k-tick">Paint sound, no flaking or rust in the graphic area</span><span class="k-tick">Rivets / swage lines / handles noted on drawing</span><span class="k-tick">Old graphics or adhesive to remove</span><span class="k-tick">Glass clean, no film or tint on the fitting side</span></div>
+          <div class="k-f grow" style="margin-top:2.4mm"><b>Notes</b></div>
         </div>
       </div>
-
-      <div class="two">
-        <div class="sec">
-          <h2>ACCESS · PARKING · POWER</h2>
-          <div class="lines"><i></i><i></i></div>
-        </div>
-        <div class="sec">
-          <h2>PHOTOS TAKEN</h2>
-          <div class="ticks" style="min-height:15mm"><span class="tk inl">Front</span><span class="tk inl">Rear</span><span class="tk inl">Offside</span><span class="tk inl">Nearside</span><span class="tk inl">Close-ups of problem areas</span></div>
-        </div>
+      <div class="halves">
+        <div class="k-f" style="min-height:17mm"><b>Access, parking, power</b></div>
+        <div><h2 class="k-t">Photos taken</h2><div class="ticks" style="gap:2.2mm 4mm"><span class="k-tick">Front</span><span class="k-tick">Rear</span><span class="k-tick">Offside</span><span class="k-tick">Nearside</span><span class="k-tick">Close-ups of problem areas</span></div></div>
       </div>
-
-      <div class="sign">
-        <div class="f"><span>CUSTOMER SIGNATURE</span></div><div class="f"><span>PRINT NAME</span></div><div class="f"><span>DATE</span></div>
-      </div>
-      <div class="foot"><span><b>VECTOR EDGE</b> &nbsp;Measure twice, cut once.</span><span>07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</span></div>
+      <div class="k-grid sign sign3"><div class="k-f"><b>Customer signature</b></div><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Date</b></div></div>
     </div>
+    <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
+    <div class="k-edge"></div>
   </section>
 
   <!-- ============ 2. PROOF APPROVAL ============ -->
-  <section class="page">
+  <section class="page bg-white">
     <div class="in">
-      <div class="head">
-        <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-        <div class="doc"><h1>DESIGN PROOF</h1><span class="accent"></span></div>
-      </div>
-      <div class="grid g4">
-        <div class="f"><span>JOB NO.</span></div><div class="f"><span>PROOF NO.</span></div><div class="f"><span>REVISION</span></div><div class="f"><span>DATE SENT</span></div>
-        <div class="f span2"><span>CUSTOMER</span></div><div class="f span2"><span>JOB</span></div>
-      </div>
-
-      <div class="proof">
-        <div class="corner">PROOF · NOT TO SCALE</div>
-        <div class="ph">MOCKUP / PROOF IMAGE<small>Place the proof here, or staple it to this sheet</small></div>
-      </div>
-
-      <div class="banner"><b>CHECK EVERY DETAIL</b><span>We cut exactly what you approve, so please check every detail. Revision rounds as agreed in your quote.</span></div>
-
-      <div class="two">
-        <div class="sec">
-          <h2>PLEASE CHECK CAREFULLY</h2>
-          <div class="ticklist">
-            <span class="tk">Spelling of every word, names and addresses</span>
-            <span class="tk">Phone number(s), digit by digit</span>
-            <span class="tk">Email address</span>
-            <span class="tk">Web address and social handles</span>
-          </div>
-        </div>
-        <div class="sec">
-          <h2>&nbsp;</h2>
-          <div class="ticklist">
-            <span class="tk">Colours</span>
-            <span class="tk">Sizes of logo and lettering</span>
-            <span class="tk">Position on the van, window or sign</span>
-            <span class="tk">Anything missing that should be there</span>
-          </div>
+      <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Design proof</h1></div>
+      <div class="k-grid k-g4"><div class="k-f"><b>Job no.</b></div><div class="k-f"><b>Proof no.</b></div><div class="k-f"><b>Revision</b></div><div class="k-f"><b>Date sent</b></div><div class="k-f s2"><b>Customer</b></div><div class="k-f s2"><b>Job</b></div></div>
+      <div class="proof grow"><span class="k-lab">Proof · not to scale</span><div class="k-t">Mockup / proof image</div><p class="k-txt k-soft">Place the proof here, or staple it to this sheet</p></div>
+      <div>
+        <h2 class="k-t">Check every detail</h2>
+        <p class="k-txt" style="margin-bottom:3mm">We cut exactly what you approve, so please check every detail. Revision rounds as agreed in your quote.</p>
+        <div class="halves">
+          <div class="list"><span class="k-tick">Spelling of every word, names and addresses</span><span class="k-tick">Phone number(s), digit by digit</span><span class="k-tick">Email address</span><span class="k-tick">Web address and social handles</span></div>
+          <div class="list"><span class="k-tick">Colours</span><span class="k-tick">Sizes of logo and lettering</span><span class="k-tick">Position on the van, window or sign</span><span class="k-tick">Anything missing that should be there</span></div>
         </div>
       </div>
-
-      <div class="options">
-        <div class="opt"><div><b>APPROVED AS SHOWN</b><small>Go ahead and cut it.</small></div></div>
-        <div class="opt"><div><b>APPROVED WITH CHANGES</b><small>Make the changes below, no new proof needed.</small></div></div>
-        <div class="opt"><div><b>CHANGES NEEDED</b><small>Make the changes below and send a new proof.</small></div></div>
+      <div class="k-grid k-g3 opts">
+        <div class="k-f"><div><div class="k-t">Approved as shown</div><p class="k-txt">Go ahead and cut it.</p></div></div>
+        <div class="k-f"><div><div class="k-t">Approved with changes</div><p class="k-txt">Make the changes below, no new proof needed.</p></div></div>
+        <div class="k-f"><div><div class="k-t">Changes needed</div><p class="k-txt">Make the changes below and send a new proof.</p></div></div>
       </div>
-
-      <div class="sec">
-        <h2>CHANGES</h2>
-        <div class="lines"><i></i><i></i><i></i><i></i></div>
-      </div>
-
-      <div class="sign">
-        <div class="f"><span>SIGNATURE</span></div><div class="f"><span>PRINT NAME</span></div><div class="f"><span>DATE</span></div>
-      </div>
-      <div class="foot"><span><b>VECTOR EDGE</b> &nbsp;Designed, cut and fitted in-house.</span><span>Return by email to support@vectoredge.co.uk or a photo on WhatsApp: 07348 580 359</span></div>
+      <div class="k-f" style="min-height:32mm"><b>Changes</b></div>
+      <div class="k-grid sign sign3"><div class="k-f"><b>Signature</b></div><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Date</b></div></div>
     </div>
+    <div class="k-last">Return by email to support@vectoredge.co.uk or a photo on WhatsApp: 07348 580 359<br>Vector Edge · Designed, cut and fitted in-house</div>
+    <div class="k-edge"></div>
   </section>
 
   <!-- ============ 3. HANDOVER ============ -->
-  <section class="page">
+  <section class="page bg-white">
     <div class="in">
-      <div class="head">
-        <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-        <div class="doc"><h1>JOB HANDOVER</h1><span class="accent"></span></div>
-      </div>
-      <div class="grid g4">
-        <div class="f"><span>JOB NO.</span></div><div class="f"><span>DATE FITTED</span></div><div class="f span2"><span>FITTED BY</span></div>
-        <div class="f span2"><span>CUSTOMER</span></div><div class="f span2"><span>VEHICLE REG / SITE</span></div>
-      </div>
-
-      <div class="sec">
-        <h2>JOB SUMMARY</h2>
-        <div class="lines"><i></i><i></i><i></i></div>
-      </div>
-
-      <div class="sec">
-        <h2>ITEMS FITTED</h2>
-        <table>
-          <thead><tr><th style="width:7mm">#</th><th>ITEM</th><th style="width:44mm">WHERE</th><th style="width:30mm">COLOUR</th><th style="width:16mm">QTY</th></tr></thead>
+      <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Job handover</h1></div>
+      <div class="k-grid k-g4"><div class="k-f"><b>Job no.</b></div><div class="k-f"><b>Date fitted</b></div><div class="k-f s2"><b>Fitted by</b></div><div class="k-f s2"><b>Customer</b></div><div class="k-f s2"><b>Vehicle reg / site</b></div></div>
+      <div class="k-f" style="min-height:22mm"><b>Job summary</b></div>
+      <div>
+        <h2 class="k-t">Items fitted</h2>
+        <table class="k-tab">
+          <thead><tr><th class="k-n">#</th><th>Item</th><th style="width:44mm">Where</th><th style="width:30mm">Colour</th><th class="k-n" style="width:16mm">Qty</th></tr></thead>
           <tbody id="items"></tbody>
         </table>
       </div>
-
-      <div class="two">
-        <div class="sec">
-          <h2>CHECKS DONE</h2>
-          <div class="ticklist">
-            <span class="tk">Edges sealed and pressed down</span>
-            <span class="tk">Surface left clean</span>
-            <span class="tk">All application tape removed</span>
-          </div>
-        </div>
-        <div class="sec">
-          <h2>&nbsp;</h2>
-          <div class="ticklist">
-            <span class="tk">Aftercare explained</span>
-            <span class="tk">Aftercare leaflet handed over</span>
-            <span class="tk">Review card handed over</span>
-          </div>
+      <div>
+        <h2 class="k-t">Checks done</h2>
+        <div class="halves">
+          <div class="list"><span class="k-tick">Edges sealed and pressed down</span><span class="k-tick">Surface left clean</span><span class="k-tick">All application tape removed</span></div>
+          <div class="list"><span class="k-tick">Aftercare explained</span><span class="k-tick">Aftercare leaflet handed over</span><span class="k-tick">Review card handed over</span></div>
         </div>
       </div>
-
-      <div class="remind"><b>DON'T WASH FOR 3 DAYS</b><span>Let the adhesive settle. No washing,<br>car wash or window cleaning.</span></div>
-
-      <div class="sec">
-        <h2>CUSTOMER COMMENTS</h2>
-        <div class="lines"><i></i><i></i><i></i><i></i></div>
+      <div class="wash k-cut"><span class="k-t">Don’t wash for 3 days</span><p class="k-txt">Let the adhesive settle. No washing,<br>car wash or window cleaning.</p></div>
+      <div class="k-f grow"><b>Customer comments</b></div>
+      <div class="inline"><h2 class="k-t">Balance</h2><div class="ticks"><span class="k-tick">Balance paid</span><span class="k-tick">Card</span><span class="k-tick">Bank transfer</span></div><div class="k-f"><b>Amount £</b></div></div>
+      <div>
+        <div class="k-grid k-g2 sign"><div class="k-f"><b>Customer signature</b></div><div class="k-f"><b>Fitter signature</b></div></div>
+        <div class="k-grid k-g2" style="margin-top:2mm"><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Date</b></div></div>
+        <p class="k-txt k-soft" style="margin-top:2.6mm; font-size:8.2pt">By signing, the customer confirms the work has been fitted as approved. Anything not right? Tell us now or call 07348 580 359.</p>
       </div>
-
-      <div class="sec">
-        <h2>BALANCE</h2>
-        <div class="ticks"><span class="tk">Balance paid</span><span class="tk inl">Card</span><span class="tk inl">Bank transfer</span><span class="f" style="flex:1;height:7mm"><span>AMOUNT £</span></span></div>
-      </div>
-
-      <div class="grid g2" style="gap: 0 8mm">
-        <div class="f"><span>CUSTOMER SIGNATURE</span></div><div class="f"><span>FITTER SIGNATURE</span></div>
-        <div class="f"><span>PRINT NAME</span></div><div class="f"><span>DATE</span></div>
-      </div>
-      <p class="note">By signing, the customer confirms the work has been fitted as approved. Anything not right? Tell us now or call 07348 580 359.</p>
-      <div class="foot"><span><b>VECTOR EDGE</b> &nbsp;Thanks for choosing us.</span><span>07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</span></div>
     </div>
+    <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
+    <div class="k-edge"></div>
   </section>
 
 <script>
-  const LN = '#2B2B2B', DIM = '#0057FF';
+  const LN = '#00205C', DIM = '#0057FF';
   // simplified line-art side elevation (front to the right). Units ~cm.
   function side() {
     const wheel = (cx) => `<circle cx="${cx}" cy="216" r="31" fill="#fff" stroke="${LN}" stroke-width="2"/><circle cx="${cx}" cy="216" r="15" fill="none" stroke="${LN}" stroke-width="1.4"/>`;
     return `
     <path d="M60,44 Q60,40 64,40 L392,40 Q414,40 423,56 L486,130 Q526,136 543,150 Q553,158 553,174 L554,202 L548,212 L506,212 A41,41 0 0 0 424,212 L178,212 A41,41 0 0 0 96,212 L66,212 Q60,212 60,206 Z" fill="#fff" stroke="${LN}" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M372,64 L414,64 Q418,64 421,68 L474,126 L372,126 Z" fill="#e9e9e4" stroke="${LN}" stroke-width="1.4"/>
+    <path d="M372,64 L414,64 Q418,64 421,68 L474,126 L372,126 Z" fill="#E7ECF5" stroke="${LN}" stroke-width="1.4"/>
     <g fill="none" stroke="${LN}" stroke-width="1.2" opacity=".7"><path d="M365,42 L365,206 L420,206"/><path d="M486,132 L490,206"/><path d="M60,168 L552,168" stroke-dasharray="6 5" opacity=".6"/></g>
     ${wheel(137)}${wheel(465)}`;
   }
   const T = (x, y, t, a) => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Barlow Condensed" font-weight="700" font-size="26" fill="${DIM}">${t}</text>`;
   // horizontal dimension with a write-in line in the middle
   function dimH(x1, x2, y, label) {
-    const m = (x1 + x2) / 2, w = 150;
+    const m = (x1 + x2) / 2, tw = 10 + label.length * 13, w = 124 + tw;
     return `<g stroke="${DIM}" stroke-width="1.8"><path d="M${x1},${y} L${m - w / 2 - 6},${y}M${m + w / 2 + 6},${y} L${x2},${y}"/><path d="M${x1},${y - 9} L${x1},${y + 9}M${x2},${y - 9} L${x2},${y + 9}"/></g>
-            ${T(m - w / 2 + 2, y + 9, label, 'start')}<path d="M${m - w / 2 + 26},${y + 10} L${m + w / 2},${y + 10}" stroke="${DIM}" stroke-width="1.2"/>`;
+            ${T(m - w / 2 + 2, y + 9, label, 'start')}<path d="M${m - w / 2 + tw},${y + 10} L${m + w / 2},${y + 10}" stroke="${DIM}" stroke-width="1.2"/>`;
   }
   // vertical dimension; label + write-in line beside it (side = -1 left, +1 right)
   function dimV(x, y1, y2, label, side) {
@@ -323,7 +193,7 @@
     <rect x="36" y="210" width="188" height="14" rx="3" fill="#fff" stroke="${LN}" stroke-width="1.6"/>
     <rect x="52" y="224" width="30" height="34" rx="5" fill="#fff" stroke="${LN}" stroke-width="1.6"/><rect x="178" y="224" width="30" height="34" rx="5" fill="#fff" stroke="${LN}" stroke-width="1.6"/>
     ${dimH(40, 220, 280, 'W')}`;
-  document.getElementById('items').innerHTML = [1, 2, 3, 4, 5].map((n) => `<tr><td class="ix">${n}</td><td></td><td></td><td></td><td></td></tr>`).join('');
+  document.getElementById('items').innerHTML = [1, 2, 3, 4, 5].map((n) => `<tr><td class="k-n ix">${n}</td><td></td><td></td><td></td><td></td></tr>`).join('');
 </script>
 </body>
 </html>

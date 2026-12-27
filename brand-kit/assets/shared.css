@@ -129,7 +129,7 @@ img.logo, img.mark, img.qr { display: block; }
 .k-t { font-family: var(--ve-cond); font-weight: 700; text-transform: uppercase; font-size: 12pt; line-height: 1.05; letter-spacing: 0; }
 .k-txt { font-family: var(--ve-body); font-weight: 500; font-size: 8.5pt; line-height: 1.4; }
 .k-lab { font-family: var(--ve-display); font-size: 9pt; line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
-.k-price { font-family: var(--ve-display); font-size: 17pt; line-height: 1; white-space: nowrap; color: var(--ve-blue); }
+.k-price { font-family: var(--ve-display); font-size: 17pt; line-height: 1; white-space: nowrap; color: var(--ve-oxford); }
 .k-price small { font-size: .62em; margin-right: .2em; color: var(--ve-muted); }
 .k-code { font-family: var(--ve-body); font-weight: 600; font-feature-settings: "zero" 1; }
 .bg-oxford .k-price, .bg-panel .k-price { color: var(--ve-yellow); }
@@ -173,8 +173,8 @@ img.logo, img.mark, img.qr { display: block; }
 .k-foot .logo { width: 36mm; flex: none; }
 .k-foot .k-say { flex: 1; font: 500 9pt/1.4 var(--ve-body); }
 .k-foot .k-phone { display: block; font: 400 21pt/1 var(--ve-display); color: var(--ve-yellow); letter-spacing: .01em; margin-bottom: 1mm; }
-.k-foot .k-scan { flex: none; width: 22mm; text-align: center; }
-.k-foot .k-scan .k-q { background: #fff; padding: 1.8mm; }
+.k-foot .k-scan { flex: none; width: 23.5mm; text-align: center; }
+.k-foot .k-scan .k-q { background: #fff; padding: 2.4mm; }
 .k-foot .k-scan .k-q img { display: block; width: 100%; }
 .k-foot .k-scan span { display: block; margin-top: 1.4mm; font: 400 8pt/1 var(--ve-display); letter-spacing: .02em; color: var(--ve-white); }
 .k-foot.yellow { background: var(--ve-yellow); color: var(--ve-oxford); }
@@ -207,6 +207,6 @@ img.logo, img.mark, img.qr { display: block; }
 .one-ink .k-tab th { background: var(--ve-oxford); }
 
 /* caption on a picture: the edge with words in it, bottom right (the website's photo caption) */
-.k-cap { position: absolute; right: 0; bottom: 0; isolation: isolate; padding: 3.4mm 4mm 1.6mm 8.5mm; font: 400 10pt/1 var(--ve-display); letter-spacing: .02em; color: #fff; }
+.k-cap { position: absolute; right: 0; bottom: 0; isolation: isolate; padding: 3.4mm 9mm 1.6mm 8.5mm; font: 400 10pt/1 var(--ve-display); letter-spacing: .02em; color: #fff; }
 .k-cap::before { content: ""; position: absolute; z-index: -1; inset: 1.8mm 0 0 0; background: var(--ve-blue); clip-path: polygon(4mm 0, 100% 0, 100% 100%, 0 100%); }
 .k-cap::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; width: 56%; height: 1.8mm; background: var(--ve-yellow); clip-path: polygon(1.35mm 0, 100% 0, 100% 100%, 0 100%); }

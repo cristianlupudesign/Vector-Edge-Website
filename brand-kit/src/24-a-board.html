@@ -7,50 +7,41 @@
 <meta name="ve:page" content="600mm 847mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* Pavement A-frame insert: A1 portrait 594 x 841 mm trim + 3 mm bleed. Keep content 25 mm in from trim
-     (A-board frames cover ~15 mm of the edge). */
-  .page { width: 600mm; height: 847mm; background: var(--ve-white); }
-  .topbar { position: absolute; left: 0; right: 0; top: 0; height: 18mm; background: var(--ve-oxford); }
-  .topbar .y { position: absolute; right: 0; top: 0; width: 240mm; height: 18mm; background: var(--ve-yellow); clip-path: polygon(13.5mm 0, 100% 0, 100% 100%, 0 100%); }
-  .logo { position: absolute; left: 40mm; top: 50mm; width: 330mm; }
-  .eyebrow { position: absolute; right: 40mm; top: 62mm; text-align: right; font-size: 44pt; line-height: 1.05; color: var(--ve-oxford); }
-  .eyebrow span { color: var(--ve-blue); }
-  h1 { position: absolute; left: 38mm; top: 205mm; font-family: var(--ve-head); font-weight: 400; font-size: 198pt; line-height: 0.88; color: var(--ve-oxford); text-transform: uppercase; }
-  h1 .sell { display: inline-block; margin-top: 6mm; background: var(--ve-yellow); padding: 4mm 6mm 0; margin-left: -6mm; }
-  .services { position: absolute; left: 0; right: 0; top: 500mm; height: 160mm; background: var(--ve-blue); color: var(--ve-white); }
-  .services h2 { position: absolute; left: 40mm; top: 16mm; font-family: var(--ve-display); font-weight: 400; font-size: 40pt; letter-spacing: 0.18em; color: var(--ve-yellow); }
-  .services ul { position: absolute; left: 40mm; right: 40mm; top: 40mm; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9mm 20mm; }
-  .services li { font-family: var(--ve-display); font-size: 74pt; line-height: 1; display: flex; align-items: center; gap: 7mm; }
-  .services li::before { content: ""; width: 11mm; height: 11mm; background: var(--ve-yellow); flex: none; transform: skewX(-20deg); }
-  .call { position: absolute; left: 40mm; top: 680mm; font-family: var(--ve-display); font-size: 40pt; letter-spacing: 0.18em; color: var(--ve-blue); }
-  .phone { position: absolute; left: 37mm; top: 694mm; font-family: var(--ve-display); font-size: 206pt; line-height: 1; color: var(--ve-oxford); }
-  .sub { position: absolute; left: 40mm; top: 776mm; font-family: var(--ve-cond); font-weight: 600; font-size: 38pt; line-height: 1.1; color: var(--ve-oxford); }
-  .sub b { color: var(--ve-blue); font-weight: 600; }
-  .qrbox { position: absolute; right: 40mm; top: 680mm; width: 128mm; padding: 9mm; background: var(--ve-white); border: 1.4mm solid var(--ve-oxford); }
-  .qrbox img { width: 100%; }
-  .qrlabel { position: absolute; right: 40mm; top: 812mm; width: 128mm; text-align: center; font-family: var(--ve-display); font-size: 34pt; letter-spacing: 0.12em; color: var(--ve-oxford); }
+  /* Pavement A-frame insert: A1 portrait 594 x 841 mm trim + 3 mm bleed. Words stay 25 mm in from trim
+     (A-board frames cover about 15 mm of the edge). Margin 40 mm from the bleed edge. */
+  .page { width: 600mm; height: 847mm; }
+  .m { position: absolute; left: 40mm; right: 40mm; }
+  .logo { position: absolute; left: 40mm; top: 40mm; width: 220mm; }
+  .page h1 { top: 130mm; font-size: 238pt; }
+  .sub { top: 455mm; font-size: 40pt; line-height: 1.35; color: var(--ve-muted-dark); white-space: nowrap; }
+  .rows { top: 482mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24mm; }
+  .rows .k-row { padding: 6mm 0 4.6mm; border-bottom-width: .8mm; }
+  .rows .k-row:nth-last-child(-n+2) { border-bottom: 0; }
+  .rows .k-t { font-size: 66pt; }
+  .k-foot { top: 605mm; padding: 0; }
+  .k-foot .k-phone { position: absolute; left: 40mm; top: 13mm; font-size: 302pt; line-height: 1; white-space: nowrap; }
+  .k-foot .k-say { position: absolute; left: 40mm; top: 126mm; font-size: 41pt; line-height: 1.35; }
+  .k-foot .k-say b { display: block; font: 700 62pt/1.05 var(--ve-cond); text-transform: uppercase; margin-bottom: 4mm; }
+  .k-foot .k-scan { position: absolute; right: 40mm; top: 117mm; width: 92mm; display: block; }
+  .k-foot .k-scan .k-q { padding: 7mm; }
 </style>
 </head>
 <body>
   <div class="screen-label">A-board insert · A1 portrait 594 × 841 mm + 3 mm bleed</div>
-  <section class="page">
-    <div class="topbar"><div class="y"></div></div>
-    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-    <div class="eyebrow display">Mobile signwriting<br><span>West London</span></div>
-    <h1>Your van,<br>your window,<br>your door.<br><span class="sell">Make them sell.</span></h1>
-    <div class="services">
-      <h2>Designed, cut &amp; fitted in-house</h2>
-      <ul>
-        <li>Vans &amp; vehicles</li><li>Shop windows</li>
-        <li>Office glass</li><li>Signs</li>
-        <li>Stickers &amp; labels</li><li>Workwear</li>
-      </ul>
+  <section class="page bg-oxford">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Your van,<br>your window,<br>your door.<br><span class="hi">Make them sell.</span></h1>
+    <p class="m sub k-txt">Mobile signwriting, West London. Designed, cut and fitted in-house.</p>
+    <div class="m rows">
+      <div class="k-row"><div class="k-t">Vans and vehicles</div></div><div class="k-row"><div class="k-t">Shop windows</div></div>
+      <div class="k-row"><div class="k-t">Office glass</div></div><div class="k-row"><div class="k-t">Signs</div></div>
+      <div class="k-row"><div class="k-t">Stickers and labels</div></div><div class="k-row"><div class="k-t">Workwear</div></div>
     </div>
-    <div class="call">Call or WhatsApp</div>
-    <div class="phone">07348 580 359</div>
-    <div class="sub">Free mockup &amp; price within 48 hours · <b>vectoredge.co.uk</b></div>
-    <div class="qrbox"><img src="../assets/qr/website.svg" alt=""></div>
-    <div class="qrlabel">Scan · free mockup</div>
+    <div class="k-foot yellow">
+      <span class="k-phone">07348 580 359</span>
+      <div class="k-say"><b>Free mockup and price<br>within 48 hours</b>Call, WhatsApp or scan.<br>vectoredge.co.uk</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt=""></div></div>
+    </div>
   </section>
 </body>
 </html>

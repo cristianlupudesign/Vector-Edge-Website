@@ -92,7 +92,7 @@
 
   // Woven-label style tabs (printed DTF; can also be ordered as real woven labels)
   function label(w, h, m, mark) {
-    const ch = ink('#1E1E1F', m), ye = ink(C.yellow, m), wh = ink(C.white, m);
+    const ch = ink('#2B2B2B', m), ye = ink(C.yellow, m), wh = ink(C.white, m);
     return `<rect x="0" y="0" width="${w}" height="${h}" rx="1" fill="${ch}"/>` +
       `<rect x="1.6" y="1.6" width="${w - 3.2}" height="${h - 3.2}" fill="none" stroke="${ye}" stroke-width=".5" stroke-dasharray="1.6 1.1"/>` +
       (mark ? `<image href="../assets/logo-mark.svg" x="4.5" y="${(h - 11.5) / 2}" width="13.5" height="11.5" ${m === 'night' ? 'opacity=".16"' : ''}/>` : '') +

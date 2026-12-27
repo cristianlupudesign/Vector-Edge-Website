@@ -7,159 +7,121 @@
 <meta name="ve:scale" content="1">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* Social templates in px at native platform sizes. */
+  /* Social templates in px at native platform sizes. Side margin 72 px. */
   .sq { width: 1080px; height: 1080px; }
-  .ph { position: absolute; background: #0A2F73; color: #B9C7E4; display: flex; flex-direction: column; align-items: center; justify-content: center;
-        font-family: var(--ve-display); font-size: 34px; letter-spacing: 0.2em; text-align: center; line-height: 1.2;
-        background-image: repeating-linear-gradient(-53deg, rgba(255,255,255,0.03) 0 24px, transparent 24px 48px); }
-  .ph small { display: block; font-family: var(--ve-cond); font-size: 22px; letter-spacing: 0.04em; font-weight: 500; margin-top: 10px; color: #B9C7E4; }
+  .m { position: absolute; left: 72px; right: 72px; }
+  .page > .logo { position: absolute; left: 72px; top: 64px; width: 300px; }
+  .k-txt { font-size: 34px; }
+  .k-ph { position: absolute; font-size: 32px; }
+  .k-cap { zoom: 2.1; }
+  .k-foot { gap: 44px; padding: 34px 72px 30px; }
+  .k-foot .logo { width: 260px; }
+  .k-foot .k-say { font-size: 32px; line-height: 1.3; }
+  .k-foot .k-phone { font-size: 92px; margin-bottom: 4px; }
 
-  /* 1. Offer post */
-  .offer { background: var(--ve-blue); color: var(--ve-white); }
-  .offer .shard { position: absolute; right: -10px; top: -10px; width: 330px; height: 140px; transform: none; background: var(--ve-yellow);
-                  clip-path: polygon(105px 0, 100% 0, 100% 100%, 0 100%); }
-  .offer .slab { position: absolute; right: -10px; top: -10px; width: 200px; height: 140px; background: var(--ve-oxford);
-                 clip-path: polygon(105px 0, 100% 0, 100% 100%, 0 100%); }
-  .offer .eb { position: absolute; left: 80px; top: 90px; font-family: var(--ve-display); font-size: 36px; letter-spacing: 0.2em; color: var(--ve-yellow); }
-  .offer h1 { position: absolute; left: 80px; top: 150px; font-family: var(--ve-head); font-weight: 400; font-size: 196px; line-height: 0.86; text-transform: uppercase; }
-  .offer h1 span { color: var(--ve-yellow); }
-  .offer .price { position: absolute; left: 80px; right: 80px; top: 690px; background: var(--ve-white); color: var(--ve-oxford);
-                  padding: 30px 36px; font-family: var(--ve-display); line-height: 1; display: flex; gap: 40px; }
-  .offer .price div { flex: 1; font-size: 34px; letter-spacing: 0.04em; }
-  .offer .price div + div { border-left: 3px solid var(--ve-rule); padding-left: 40px; }
-  .offer .price b { display: block; font-weight: 400; font-size: 96px; color: var(--ve-blue); letter-spacing: 0; margin-top: 6px; }
-  .offer .price small { font-size: 30px; color: var(--ve-muted); }
-  .offer .logo { position: absolute; left: 80px; bottom: 70px; width: 250px; }
-  .offer .cta { position: absolute; right: 80px; bottom: 74px; text-align: right; font-family: var(--ve-display); line-height: 1; }
-  .offer .cta b { display: block; font-weight: 400; font-size: 26px; letter-spacing: 0.18em; color: var(--ve-yellow); margin-bottom: 8px; }
-  .offer .cta span { font-size: 56px; }
+  .offer h1 { top: 194px; font-size: 111px; }
+  .offer .photo { position: absolute; left: 0; right: 0; top: 412px; height: 408px; background: url(../assets/web/example-van-valeter.svg) 50% 59% / 1080px auto; }
+  .offer .rows { top: 826px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .offer .rows .k-row { padding: 14px 0; border: 0; align-items: center; gap: 16px; }
+  .offer .rows .k-t { font-size: 32px; }
+  .offer .rows .k-price { font-size: 78px; }
+  .offer .rows .k-price small { font-size: 32px; }
 
-  /* 2. Before / after */
-  .ba { background: var(--ve-oxford); color: var(--ve-white); }
-  .ba .ph.before { left: 0; top: 0; width: 1080px; height: 455px; }
-  .ba .ph.after { left: 0; top: 465px; width: 1080px; height: 455px; background-color: #0040BD; }
-  .ba .tag { position: absolute; left: 50px; font-family: var(--ve-display); font-size: 58px; line-height: 1; padding: 14px 24px 8px; letter-spacing: 0.04em; }
-  .ba .tag.b { top: 50px; background: var(--ve-white); color: var(--ve-oxford); }
-  .ba .tag.a { top: 515px; background: var(--ve-yellow); color: var(--ve-oxford); }
-  .ba .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: var(--ve-blue); }
-  .ba .bar::after { content: ""; position: absolute; right: -10px; top: 0; bottom: 0; width: 230px; background: var(--ve-yellow);
-                    clip-path: polygon(121px 0, 100% 0, 100% 100%, 0 100%); }
-  .ba .bar .logo { position: absolute; left: 50px; top: 38px; width: 260px; }
-  .ba .bar .job { position: absolute; left: 360px; top: 40px; font-family: var(--ve-display); font-size: 48px; line-height: 1; }
-  .ba .bar .job small { display: block; font-family: var(--ve-cond); font-weight: 600; font-size: 28px; letter-spacing: 0.02em; color: #dce6ff; margin-top: 8px; }
+  .offer .k-foot { height: 136px; padding: 0 72px; justify-content: space-between; }
+  .offer .k-foot .k-say { flex: none; font-size: 36px; }
+  .offer .k-foot .k-phone { margin: 8px 0 0; }
 
-  /* 3. Quote */
-  .quote { background: var(--ve-oxford); color: var(--ve-white); }
-  .quote .q { position: absolute; left: 70px; top: 40px; font-family: var(--ve-display); font-size: 460px; line-height: 1; color: var(--ve-yellow); }
-  .quote .stars { position: absolute; left: 80px; top: 330px; display: flex; gap: 14px; }
-  .quote .stars i { width: 44px; height: 44px; background: var(--ve-yellow);
-                    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-  .quote blockquote { position: absolute; left: 80px; right: 80px; top: 410px; font-family: var(--ve-head); font-size: 96px; line-height: 0.98; text-transform: uppercase; }
-  .quote .who { position: absolute; left: 80px; top: 790px; font-family: var(--ve-cond); font-weight: 600; font-size: 36px; color: #d8d8d2; }
-  .quote .who b { color: var(--ve-yellow); font-weight: 700; }
-  .quote .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: var(--ve-blue); }
-  .quote .foot .logo { position: absolute; left: 80px; top: 34px; width: 250px; }
-  .quote .foot .h { position: absolute; right: 80px; top: 52px; font-family: var(--ve-display); font-size: 44px; letter-spacing: 0.06em; }
-  .quote .shard { position: absolute; right: -10px; top: -10px; width: 260px; height: 190px; transform: none; background: var(--ve-blue);
-                  clip-path: polygon(143px 0, 100% 0, 100% 100%, 0 100%); }
+  .ba .before, .ba .after { left: 0; right: 0; height: 455px; background: var(--ve-panel); }
+  .ba .before { top: 0; }
+  .ba .after { top: 465px; }
+  .ba .k-foot { height: 160px; padding: 0 72px; }
+  .ba .k-foot .k-t { font-size: 46px; margin-bottom: 6px; }
 
-  /* 4. Story 1080 x 1920 (keep 250 px clear top and bottom for platform UI) */
-  .story { width: 1080px; height: 1920px; background: var(--ve-blue); color: var(--ve-white); }
-  .story .logo { position: absolute; left: 90px; top: 270px; width: 380px; }
-  .story .eb { position: absolute; left: 90px; top: 520px; font-family: var(--ve-display); font-size: 40px; letter-spacing: 0.2em; color: var(--ve-yellow); }
-  .story h1 { position: absolute; left: 90px; right: 90px; top: 580px; font-family: var(--ve-head); font-weight: 400; font-size: 210px; line-height: 0.86; text-transform: uppercase; }
-  .story h1 span { display: inline-block; background: var(--ve-yellow); color: var(--ve-oxford); padding: 16px 22px 0; margin-top: 18px; line-height: 0.95; }
-  .story .steps { position: absolute; left: 90px; right: 90px; top: 1210px; list-style: none; counter-reset: s; }
-  .story .steps li { counter-increment: s; display: flex; align-items: center; gap: 28px; font-family: var(--ve-cond); font-weight: 600; font-size: 46px;
-                     padding: 16px 0; border-top: 3px solid rgba(255,255,255,0.25); }
-  .story .steps li::before { content: "0" counter(s); font-family: var(--ve-display); font-weight: 400; font-size: 64px; color: var(--ve-yellow); width: 80px; }
-  .story .link { position: absolute; left: 90px; right: 90px; top: 1556px; height: 120px; border: 4px dashed rgba(255,255,255,0.55); display: flex;
-                 align-items: center; justify-content: center; font-family: var(--ve-display); font-size: 36px; letter-spacing: 0.16em; color: rgba(255,255,255,0.8); }
-  .story .shard { position: absolute; right: -10px; bottom: -10px; width: 520px; height: 230px; transform: none; background: var(--ve-yellow);
-                  clip-path: polygon(173px 0, 100% 0, 100% 100%, 0 100%); }
-  .story .slab { position: absolute; right: -10px; bottom: -10px; width: 330px; height: 230px; background: var(--ve-oxford);
-                 clip-path: polygon(173px 0, 100% 0, 100% 100%, 0 100%); }
+  .stars { position: absolute; left: 72px; top: 252px; display: flex; gap: 14px; }
+  .stars i { width: 48px; height: 48px; background: var(--ve-yellow); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  .quote blockquote { top: 344px; font-size: 102px; line-height: .95; text-indent: -.36em; }
+  .quote .who { top: 800px; font-size: 36px; }
 
-  /* 5. Facebook cover 1640 x 624. Key content kept within x 265-1375 (mobile crops the sides). */
-  .fb { width: 1640px; height: 624px; background: var(--ve-oxford); color: var(--ve-white); }
-  .fb .yel { position: absolute; right: -10px; top: 0; bottom: 0; width: 700px; background: var(--ve-yellow);
-             clip-path: polygon(380px 0, 100% 0, 100% 100%, 0 100%); }
-  .fb .blue { position: absolute; right: -10px; top: 0; bottom: 0; width: 620px; background: var(--ve-blue);
-              clip-path: polygon(380px 0, 100% 0, 100% 100%, 0 100%); }
-  .fb .logo { position: absolute; left: 290px; top: 70px; width: 300px; }
-  .fb h1 { position: absolute; left: 290px; top: 205px; font-family: var(--ve-head); font-weight: 400; font-size: 92px; line-height: 0.9; text-transform: uppercase; }
-  .fb h1 span { color: var(--ve-yellow); }
-  .fb .r { position: absolute; left: 290px; top: 490px; font-family: var(--ve-display); font-size: 40px; letter-spacing: 0.04em; line-height: 1; }
-  .fb .r span { color: var(--ve-yellow); margin: 0 14px; }
-  .fb .mk { position: absolute; right: 70px; top: 200px; width: 230px; }
+  /* Story 1080 x 1920: 250 px clear top and bottom for the app's own buttons */
+  .story { width: 1080px; height: 1920px; }
+  .story > .logo { top: 268px; width: 340px; }
+  .story h1 { top: 430px; font-size: 196px; }
+  .story .photo { position: absolute; left: 0; right: 0; top: 800px; height: 430px; background: url(../assets/web/example-van-gardener.svg) 50% 60% / 1080px auto; }
+  .story .steps { top: 1240px; }
+  .story .k-row { justify-content: flex-start; align-items: center; gap: 30px; padding: 14px 0; border-bottom-width: 3px; }
+  .story .k-row:last-child { border-bottom: 0; }
+  .story .k-no { font: 400 66px/1 var(--ve-display); color: var(--ve-yellow); width: 34px; }
+  .story .k-row .k-txt { font-size: 40px; }
+  .story .link { top: 1548px; height: 116px; border: 4px dashed var(--ve-muted-dark); display: grid; place-content: center; font-size: 40px; color: var(--ve-muted-dark); }
 
-  /* 6. Profile avatar 1080 x 1080 (reads inside a circle crop) */
-  .avatar { background: var(--ve-blue); }
+  /* Facebook cover 1640 x 624: words kept within x 265 to 1375 (phones crop the sides) */
+  .fb { width: 1640px; height: 624px; }
+  .fb > .logo { left: 265px; top: 52px; width: 270px; }
+  .fb h1 { position: absolute; left: 265px; top: 166px; font-size: 78px; }
+  .fb .photo { position: absolute; left: 935px; right: 0; top: 0; height: 484px; background: url(../assets/web/example-van-plumber.svg) 8% 50% / 864px auto; }
+  .fb .k-foot { height: 140px; padding: 0 265px; }
+  .fb .k-foot .k-phone { margin: 8px 0 0; }
+  .fb .k-foot .k-say { flex: none; font-size: 36px; }
+
+  /* Profile picture: reads inside a circle crop */
   .avatar .mark { position: absolute; left: 50%; top: 50%; width: 600px; transform: translate(-50%, -45%); margin-left: 10px; }
 </style>
 </head>
 <body>
   <div class="screen-label">Social templates · native px sizes</div>
 
-  <section class="page sq offer deep" style="--dh:1080px;--dx:460px" data-name="ig-post-offer">
-    <div class="shard"></div><div class="slab"></div>
-    <div class="eb">THE VAN THAT SELLS</div>
-    <h1>Plain vans<br>don't get<br><span>calls.</span></h1>
-    <div class="price">
-      <div>LETTERING <small>FROM</small><b>£149</b></div>
-      <div>FITTED VAN PACKAGE <small>FROM</small><b>£995</b></div>
-    </div>
-    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
-    <div class="cta"><b>FREE MOCKUP IN 48 HOURS</b><span>07348 580 359</span></div>
-  </section>
-
-  <section class="page sq ba" data-name="ig-post-before-after">
-    <div class="ph before">BEFORE PHOTO<small>Drop your "before" shot here · 1080 × 455</small></div>
-    <div class="ph after">AFTER PHOTO<small>Drop your "after" shot here · 1080 × 455</small></div>
-    <div class="tag b">BEFORE</div>
-    <div class="tag a">AFTER</div>
-    <div class="bar">
-      <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
-      <div class="job">[JOB TYPE] · [AREA]<small>Designed, cut and fitted in-house.</small></div>
-    </div>
-  </section>
-
-  <section class="page sq quote" data-name="ig-post-quote">
-    <div class="shard"></div>
-    <div class="q">“</div>
-    <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
-    <blockquote>[Customer quote goes here. Keep it to three short lines.]</blockquote>
-    <div class="who"><b>[Customer name]</b> · [Business], [Area]</div>
-    <div class="foot">
-      <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
-      <div class="h">VECTOREDGE.CO.UK</div>
-    </div>
-  </section>
-
-  <section class="page story deep" style="--dh:1920px;--dx:410px" data-name="ig-story">
-    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
-    <div class="eb">MOBILE SIGNWRITING · WEST LONDON</div>
-    <h1>Free<br>mockup<br><span>in 48 hours.</span></h1>
-    <ol class="steps">
-      <li>Send a photo of your van, window or door</li>
-      <li>Get your design and a fixed price</li>
-      <li>We fit it at your address</li>
-    </ol>
-    <div class="link">PLACE LINK STICKER HERE</div>
-    <div class="shard"></div><div class="slab"></div>
-  </section>
-
-  <section class="page fb" data-name="fb-cover">
-    <div class="yel"></div>
-    <div class="blue"></div>
+  <section class="page sq offer bg-oxford" data-name="ig-post-offer">
     <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1>Your van, your window,<br>your door.<br><span>Make them sell.</span></h1>
-    <div class="r">07348 580 359<span>·</span>VECTOREDGE.CO.UK</div>
-    <img class="mk" src="../assets/logo-mark-mono-white.svg" alt="">
+    <h1 class="m k-h1">Your name on the van,<br><span class="hi">fitted where you park.</span></h1>
+    <!-- swap for one of your own photos: 1080 × 408 px, a finished van side-on -->
+    <div class="photo"><div class="k-cap">Example design</div></div>
+    <div class="m rows">
+      <div class="k-row"><div class="k-t">Van<br>lettering</div><div class="k-price"><small>From</small>£149</div></div>
+      <div class="k-row"><div class="k-t">Full van<br>package, fitted</div><div class="k-price"><small>From</small>£995</div></div>
+    </div>
+    <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup in 48 hours.</div></div>
   </section>
 
-  <section class="page sq avatar" data-name="profile-avatar">
-    <img class="mark" src="../assets/logo-mark-on-blue.svg" alt="Vector Edge">
+  <section class="page sq ba bg-oxford" data-name="ig-post-before-after">
+    <div class="k-ph before">Your “before” photo here<br>1080 × 455 px<div class="k-cap">Before</div></div>
+    <div class="k-ph after">Your “after” photo here<br>1080 × 455 px<div class="k-cap">After</div></div>
+    <div class="k-foot">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+      <div class="k-say"><div class="k-t">[Job type], [Area]</div>Designed, cut and fitted in-house.</div>
+    </div>
+  </section>
+
+  <section class="page sq quote bg-oxford" data-name="ig-post-quote">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+    <blockquote class="m k-h1">“[Customer quote goes here. Keep it to three short lines.]”</blockquote>
+    <div class="m who k-txt">[Customer name], [Business], [Area]</div>
+    <div class="k-foot yellow"><div class="k-say"><span class="k-phone">vectoredge.co.uk</span></div></div>
+  </section>
+
+  <section class="page story bg-oxford" data-name="ig-story">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Free mockup<br><span class="hi">in 48 hours.</span></h1>
+    <!-- swap for one of your own photos: 1080 × 430 px, a finished van side-on -->
+    <div class="photo"><div class="k-cap">Example design</div></div>
+    <div class="m steps">
+      <div class="k-row"><div class="k-no">1</div><div class="k-txt">Send a photo of your van, window or door</div></div>
+      <div class="k-row"><div class="k-no">2</div><div class="k-txt">Get your design and a fixed price</div></div>
+      <div class="k-row"><div class="k-no">3</div><div class="k-txt">We fit it at your address in West London</div></div>
+    </div>
+    <div class="m link k-lab">Place link sticker here</div>
+  </section>
+
+  <section class="page fb bg-oxford" data-name="fb-cover">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="k-h1">Your van,<br>your window,<br>your door.<br><span class="hi">Make them sell.</span></h1>
+    <!-- swap for one of your own photos: 705 × 484 px -->
+    <div class="photo"><div class="k-cap">Example design</div></div>
+    <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">vectoredge.co.uk</div></div>
+  </section>
+
+  <section class="page sq avatar bg-oxford" data-name="profile-avatar">
+    <img class="mark" src="../assets/logo-mark.svg" alt="Vector Edge">
   </section>
 </body>
 </html>

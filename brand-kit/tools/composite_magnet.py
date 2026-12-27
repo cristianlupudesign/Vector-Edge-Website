@@ -6,6 +6,9 @@ Usage (from brand-kit/):
     PX_PER_MM  photo scale, e.g. measured from the wheelbase
     CX, CY     where the magnet centre goes, in photo pixels
     WIDTH_MM   magnet width (default 600)
+The two mockups in the kit were made with (run tools/export_magnet_png.js first):
+  python3 tools/composite_magnet.py artwork/mockups/source-photos/mazda3-saloon-2014-white.png artwork/mockups/magnet-flat-mazda3-saloon.jpg 0.59 1552 891
+  python3 tools/composite_magnet.py artwork/mockups/source-photos/superb-estate-2023-grey.png artwork/mockups/magnet-flat-superb-estate.jpg 0.545 1641.5 890
 The magnet keeps its real size, gets a soft contact shadow, and picks up a little of the
 door's own light and reflections so it sits on the paint instead of floating over it.
 """

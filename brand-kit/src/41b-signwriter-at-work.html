@@ -8,41 +8,33 @@
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
   /* A4 210 x 297 mm trim + 3 mm bleed = 216 x 303 mm. Tape inside the shop window, facing out, while fitting. */
-  .page { width: 216mm; height: 303mm; background: var(--ve-yellow); color: var(--ve-oxford); }
+  .page { width: 216mm; height: 303mm; }
+  .m { position: absolute; left: 15mm; right: 15mm; }
   .hazard { position: absolute; left: 0; right: 0; top: 0; height: 15mm;
             background: repeating-linear-gradient(-53deg, var(--ve-oxford) 0 9mm, var(--ve-yellow) 9mm 18mm); }
-  .logo { position: absolute; left: 17mm; top: 27mm; width: 72mm; }
-  .eyebrow2 { position: absolute; left: 17mm; top: 63mm; font-family: var(--ve-display); font-size: 17pt; letter-spacing: 0.2em; }
-  h1 { position: absolute; left: 15.4mm; right: 15mm; top: 71mm; font-family: var(--ve-head); font-weight: 400; font-size: 118pt; line-height: 0.84; text-transform: uppercase; }
-  .sub { position: absolute; left: 17mm; top: 162mm; font-family: var(--ve-display); font-size: 31pt; line-height: 1; }
-  .sub span { display: inline-block; background: var(--ve-oxford); color: var(--ve-yellow); padding: 1.4mm 3mm 0.6mm; margin-top: 2.4mm; }
-  .panel { position: absolute; left: 0; right: 0; bottom: 0; height: 86mm; background: var(--ve-blue); color: var(--ve-white);
-           clip-path: polygon(0 14mm, 100% 0, 100% 100%, 0 100%); }
-  .ask, .phone, .web, .qrlab { color: var(--ve-white); }
-  .ask { position: absolute; left: 17mm; bottom: 51mm; font-family: var(--ve-display); font-size: 30pt; line-height: 0.95; }
-  .ask em { font-style: normal; color: var(--ve-yellow); }
-  .phone { position: absolute; left: 17mm; bottom: 27mm; font-family: var(--ve-display); font-size: 44pt; line-height: 1; }
-  .web { position: absolute; left: 17mm; bottom: 17mm; font-family: var(--ve-cond); font-weight: 700; font-size: 15pt; letter-spacing: 0.02em; }
-  .web span { color: var(--ve-yellow); }
-  .qrbox { position: absolute; right: 17mm; bottom: 17mm; width: 48mm; height: 48mm; background: var(--ve-white); padding: 3.4mm; }
-  .qrbox img { width: 100%; display: block; }
-  .qrlab { position: absolute; right: 17mm; bottom: 67.5mm; width: 48mm; text-align: center; font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.16em; }
+  .logo { position: absolute; left: 15mm; top: 30mm; width: 78mm; }
+  .page h1 { top: 72mm; font-size: 124pt; }
+  .sub { top: 162mm; font-size: 22pt; line-height: 1.35; }
+  .page .glass { top: 188mm; font-size: 66pt; }
+  .k-foot { zoom: 1.6; --m: 9.375mm; padding-top: 6mm; padding-bottom: 7.5mm; }
+  .k-foot .k-t { font-size: 14pt; margin-bottom: 1mm; }
+  .k-foot .k-phone { font-size: 32pt; margin-bottom: 1mm; }
+  .k-foot .k-say { font-size: 8.5pt; }
+  .k-foot .k-scan { width: 27mm; }
 </style>
 </head>
 <body>
   <div class="screen-label">Signwriter at work · A4 + 3 mm bleed · tape inside the window, facing out</div>
-  <section class="page">
+  <section class="page bg-oxford">
     <div class="hazard"></div>
-    <img class="logo" src="../assets/logo-full-mono-black.svg" alt="Vector Edge">
-    <div class="eyebrow2">WORK IN PROGRESS</div>
-    <h1>SIGNWRITER<br>AT WORK</h1>
-    <div class="sub">NEW GRAPHICS GOING UP TODAY<br><span>MIND THE GLASS</span></div>
-    <div class="panel"></div>
-    <div class="qrlab">SCAN FOR A FREE MOCKUP</div>
-    <div class="ask">WANT YOUR <em>WINDOW</em> DONE?</div>
-    <div class="phone">07348 580 359</div>
-    <div class="web"><span>vectoredge.co.uk</span> · Designed, cut and fitted in-house.</div>
-    <div class="qrbox"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div>
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Signwriter<br>at work</h1>
+    <p class="m sub k-txt">Work in progress. New graphics going up today.</p>
+    <div class="m glass k-h1"><span class="hi">Mind the glass</span></div>
+    <div class="k-foot yellow">
+      <div class="k-say"><div class="k-t">Want your window done?</div><span class="k-phone">07348 580 359</span>vectoredge.co.uk<br>Designed, cut and fitted in-house.</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div><span>Free mockup</span></div>
+    </div>
   </section>
 </body>
 </html>

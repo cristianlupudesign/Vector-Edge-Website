@@ -11,112 +11,108 @@
      Page 1: placement mockup + sizes. Page 2: artwork at actual size (1.5 mm bleed each).
      Page 3: kiss-cut lines in magenta, same positions as page 2.
      Sizes are measured from the product photo (about 0.56 mm per pixel), so check them on the real box. */
-  .page { width: 297mm; height: 210mm; background: var(--ve-white); }
+  .page { width: 297mm; height: 210mm; }
 
-  /* ---- sticker components (mm) ---- */
+  /* ---- the stickers (mm): Oxford ground, .art is the bleed box, .in the trim box ---- */
   .stk { position: absolute; }
-  .stk .art { position: absolute; inset: -1.5mm; overflow: hidden; }
+  .stk .art { position: absolute; inset: -1.5mm; overflow: hidden; background: var(--ve-oxford); color: var(--ve-white); }
   .stk .in { position: absolute; inset: 1.5mm; }
+  .stk .in > * { position: absolute; white-space: nowrap; }
   .cutpage .stk .art { display: none; }
   .cutpage .stk::after { content: ""; position: absolute; inset: 0; border: 0.3mm solid #FF00FF; border-radius: var(--r); }
 
   /* front panel 255 x 76, r5 */
-  .front { width: 255mm; height: 76mm; --r: 5mm; }
-  .front .art { background: var(--ve-oxford); color: var(--ve-white); }
-  .front .logo { position: absolute; left: 12mm; top: 21mm; width: 92mm; }
-  .front .div { position: absolute; left: 113.5mm; top: 15mm; bottom: 15mm; border-left: 0.5mm solid #33508F; }
-  .front .eb { position: absolute; left: 123mm; top: 21mm; font: 400 9.6pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-yellow); }
-  .front .ph { position: absolute; left: 123mm; top: 27.5mm; font: 400 37pt/0.95 var(--ve-display); letter-spacing: 0.01em; }
-  .front .web { position: absolute; left: 123.4mm; top: 44.5mm; font: 700 12pt/1 var(--ve-cond); letter-spacing: 0.02em; color: #d6d6d0; }
-  .front .web span { color: var(--ve-yellow); }
-  .front .y { position: absolute; right: 0; bottom: 0; width: 70mm; height: 9mm; background: var(--ve-yellow); clip-path: polygon(6.8mm 0, 100% 0, 100% 100%, 0 100%); }
-  .front .b { position: absolute; right: 0; bottom: 0; width: 34mm; height: 9mm; background: var(--ve-blue); clip-path: polygon(6.8mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front { width: 255mm; height: 76mm; --r: 5mm; --e: 11mm; }
+  .front .logo { left: 13mm; top: 23mm; width: 92mm; }
+  .front .div { left: 116mm; top: 16mm; bottom: 16mm; border-left: 0.5mm solid var(--ve-muted); }
+  .front .k-lab { left: 126mm; top: 20mm; font-size: 14pt; color: var(--ve-yellow); }
+  .front .ph { left: 126mm; top: 27mm; font: 400 46pt/1 var(--ve-display); }
+  .front .web { left: 126mm; top: 47mm; font: 700 14pt/1 var(--ve-cond); }
 
   /* lid strip 250 x 32, r4 */
-  .lid { width: 250mm; height: 32mm; --r: 4mm; }
-  .lid .art { background: var(--ve-oxford); color: var(--ve-white); }
-  .lid .mark { position: absolute; left: 10mm; top: 9.7mm; width: 15mm; }
-  .lid .t { position: absolute; left: 31mm; top: 11.4mm; font: 400 15pt/1 var(--ve-display); letter-spacing: 0.1em; white-space: nowrap; }
-  .lid .t span { color: var(--ve-yellow); }
-  .lid .y { position: absolute; right: 0; top: 0; bottom: 0; width: 13mm; background: var(--ve-yellow); clip-path: polygon(7mm 0, 100% 0, 100% 100%, 0 100%); }
-  .lid .b { position: absolute; right: 0; top: 0; bottom: 0; width: 7.5mm; background: var(--ve-blue); clip-path: polygon(7mm 0, 100% 0, 100% 100%, 0 100%); }
+  .lid { width: 250mm; height: 32mm; --r: 4mm; --e: 8mm; }
+  .lid .mark { left: 11mm; top: 9.5mm; width: 15mm; }
+  .lid .k-lab { left: 32mm; top: 11.8mm; font-size: 24pt; }
+  .lid .k-lab span { color: var(--ve-yellow); }
 
-  /* badge 143 x 55, r4 — covers the maker's label panel */
+  /* badge 143 x 55, r4: covers the maker's label panel */
   .badge { width: 143mm; height: 55mm; --r: 4mm; }
-  .badge .art { background: var(--ve-blue); }
-  .badge .logo { position: absolute; left: 50%; top: 9.5mm; width: 96mm; transform: translateX(-50%); }
-  .badge .y { position: absolute; left: 0; right: 0; bottom: 0; height: 8.5mm; background: var(--ve-yellow); clip-path: polygon(0 0, 58% 0, calc(58% - 6.4mm) 100%, 0 100%); }
-  .badge .tag { position: absolute; left: 9.5mm; bottom: 4.9mm; font: 400 7.6pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-oxford); }
+  .badge .logo { left: 24.5mm; top: 7mm; width: 94mm; }
+  .badge .k-lab { left: -1.5mm; right: -1.5mm; bottom: -1.5mm; height: 12.5mm; font-size: 12.5pt; line-height: 11.6mm; text-align: center; background: var(--ve-yellow); color: var(--ve-oxford); }
 
-  /* ---- page 1: mockup ---- */
-  .hd { position: absolute; left: 14mm; top: 12mm; }
-  .hd .eyebrow { font-size: 8pt; color: var(--ve-blue); }
-  .hd h1 { font: 400 25pt/1 var(--ve-head); margin-top: 1.6mm; text-transform: uppercase; }
-  .hd .logo { position: absolute; }
-  .toplogo { position: absolute; right: 14mm; top: 11mm; width: 44mm; }
-  .bar { position: absolute; left: 14mm; right: 14mm; top: 33mm; border-top: 0.3mm solid var(--ve-rule); }
-  .stage { position: absolute; left: 14mm; top: 39mm; width: 176mm; height: 140mm; background: var(--ve-paper); }
-  .stage .lbl { position: absolute; left: 5mm; top: 4.5mm; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.18em; }
-  .box { position: absolute; left: 8mm; top: 13mm; width: 564mm; height: 393mm; transform: scale(0.284); transform-origin: 0 0; }
-  .box svg { position: absolute; inset: 0; width: 564mm; height: 393mm; }
-  .box .stk .art { inset: 0; }
-  .spec { position: absolute; left: 198mm; right: 14mm; top: 39mm; }
-  .spec h2 { font: 400 11pt/1 var(--ve-display); letter-spacing: 0.12em; color: var(--ve-blue); margin: 0 0 2mm; }
-  .spec table { width: 100%; border-collapse: collapse; font: 500 8pt/1.3 var(--ve-cond); margin-bottom: 5mm; }
-  .spec td { padding: 1.6mm 0; border-bottom: 0.25mm solid var(--ve-rule); vertical-align: top; }
-  .spec td:first-child { font-weight: 700; padding-right: 3mm; }
-  .spec td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .spec p { font: 500 8pt/1.35 var(--ve-cond); color: var(--ve-muted); margin: 0 0 2.4mm; }
-  .ft { position: absolute; left: 14mm; right: 14mm; bottom: 9mm; display: flex; justify-content: space-between; font: 600 7.4pt/1 var(--ve-cond); color: var(--ve-muted); border-top: 0.3mm solid var(--ve-rule); padding-top: 2.4mm; }
-  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-oxford); }
-  .sheetnote { position: absolute; left: 10mm; right: 10mm; bottom: 4.5mm; font: 600 6.6pt/1 var(--ve-cond); color: #9a9a92; display: flex; justify-content: space-between; }
+  /* SPEC SHEET: the same block in 20, 22, 26, 33, 44, 47, 48, 49. A4 and A3 differ only in the sizes on .sheet. */
+  .sheet { --m: 12mm; --cut: 5mm; --e: 9mm; --s: 8pt; }
+  .sheet > .k-top { position: absolute; left: var(--m); right: var(--m); top: 10mm; }
+  .sheet > .k-top .logo { width: 48mm; }
+  .sheet > .k-top .k-h2 { font-size: 28pt; }
+  .sheet > .k-top .k-txt, .side .k-txt, .side .k-tab { font-size: var(--s); }
+  .view { position: absolute; overflow: hidden; background: var(--ve-tint); }
+  .view svg { position: absolute; display: block; }
+  .view > .k-lab { position: absolute; left: 4mm; top: 4mm; font-size: 10pt; }
+  .view > .at { position: absolute; right: 7mm; top: 3.8mm; font-size: 7.5pt; line-height: 1.2; }
+  .side { position: absolute; }
+  .side section + section { margin-top: 5mm; }
+  .side .k-t { font-size: 11pt; margin-bottom: 1.6mm; }
+  .side li { list-style: none; } .side li + li { margin-top: 1.2mm; }
+  .side .k-tab td { padding: 1.5mm 2mm; } .side .k-tab th { padding: 1.8mm 2mm 1.5mm; }
+  .sw { display: flex; flex-wrap: wrap; gap: 1.6mm 4mm; }
+  .sw span { display: inline-flex; align-items: center; gap: 1.6mm; }
+  .sw i { flex: none; width: 4.4mm; height: 4.4mm; border: .25mm solid var(--ve-field); }
+  .stage { left: 12mm; top: 36mm; width: 178mm; height: 140mm; }
+  .box { position: absolute; left: 9mm; top: 17mm; width: 564mm; height: 393mm; transform: scale(0.284); transform-origin: 0 0; }
+  .box svg { inset: 0; width: 564mm; height: 393mm; }
+  .box .stk .art { inset: 0; } .box .stk .in { inset: 0; }
+  .box .badge .k-lab { left: 0; right: 0; bottom: 0; height: 11mm; }
+  .side { left: 198mm; right: 12mm; top: 36mm; }
+  .side .k-txt + .k-txt { margin-top: 1.6mm; }
+  .sheetnote { position: absolute; left: 12mm; right: 12mm; bottom: 4.5mm; font-size: 7.5pt; line-height: 1; display: flex; justify-content: space-between; }
   .cutpage .sheetnote { visibility: hidden; }
 </style>
 </head>
 <body>
   <div class="screen-label">Toolbox stickers · 22 in Connecx box · page 1 mockup, page 2 artwork, page 3 cut lines (A4 landscape)</div>
 
-  <section class="page" id="mock">
-    <div class="hd"><div class="eyebrow">TOOLBOX · 22 IN (564 MM) CONNECX BOX</div><h1>WHERE THE STICKERS GO</h1></div>
-    <img class="toplogo" src="../assets/logo-full.svg" alt="Vector Edge">
-    <div class="bar"></div>
-    <div class="stage"><div class="lbl">FRONT VIEW · TO SCALE</div><div class="box" id="box"></div></div>
-    <div class="spec">
-      <h2>STICKERS</h2>
-      <table>
-        <tr><td>Front panel<br><span style="font-weight:500;color:#45557A">Flat face between the latches</span></td><td>255 × 76 mm</td></tr>
-        <tr><td>Lid strip<br><span style="font-weight:500;color:#45557A">Lid front, under the handle recess</span></td><td>250 × 32 mm</td></tr>
-        <tr><td>Badge<br><span style="font-weight:500;color:#45557A">Over the maker's label panel</span></td><td>143 × 55 mm</td></tr>
-      </table>
-      <h2>BEFORE YOU CUT</h2>
-      <p>Sizes are measured from the product photo. Measure the flat areas on your box and scale if needed. Keep 3–5 mm clear of ridges and corners.</p>
-      <p>Clean the plastic with IPA first. Textured plastic grips best with a high-tack polymeric vinyl; press the edges down hard.</p>
-      <p>Print on white vinyl, laminate matt, kiss-cut on page 3's magenta lines.</p>
+  <section class="page sheet bg-white" id="mock">
+    <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><div><h1 class="k-h2">Where the stickers go</h1><p class="k-txt k-soft">Toolbox stickers · 22 in (564 mm) Connecx box</p></div></div>
+    <div class="view stage k-cut"><div class="k-lab">Front view, to scale</div><div class="box" id="box"></div></div>
+    <div class="side">
+      <section><h2 class="k-t">Stickers</h2>
+      <table class="k-tab">
+        <tr><th>Sticker</th><th class="k-n">Size</th></tr>
+        <tr><td><b>Front panel</b><br><span class="k-soft">Flat face between the latches</span></td><td class="k-n">255 × 76 mm</td></tr>
+        <tr><td><b>Lid strip</b><br><span class="k-soft">Lid front, under the handle recess</span></td><td class="k-n">250 × 32 mm</td></tr>
+        <tr><td><b>Badge</b><br><span class="k-soft">Over the maker's label panel</span></td><td class="k-n">143 × 55 mm</td></tr>
+      </table></section>
+      <section><h2 class="k-t">Before you cut</h2>
+      <p class="k-txt">Sizes are measured from the product photo. Measure the flat areas on your box and scale if needed. Keep 3–5 mm clear of ridges and corners.</p>
+      <p class="k-txt">Clean the plastic with IPA first. Textured plastic grips best with a high-tack polymeric vinyl; press the edges down hard.</p>
+      <p class="k-txt">Print on white vinyl, laminate matt, kiss-cut on page 3's magenta lines.</p></section>
     </div>
-    <div class="ft"><span><b>VECTOR EDGE</b> &nbsp;Mobile signwriting · West London</span><span>07348 580 359 · vectoredge.co.uk</span></div>
+    <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
+  <div class="k-edge"></div>
   </section>
 
-  <section class="page" id="sheet"></section>
-  <section class="page cutpage" id="cuts"></section>
+  <section class="page bg-white" id="sheet"></section>
+  <section class="page cutpage bg-white" id="cuts"></section>
 
 <script>
-  const front = (style) => `<div class="stk front" style="${style}"><div class="art"><div class="in" style="inset:1.5mm">
+  const front = (style) => `<div class="stk front" style="${style}"><div class="art"><div class="in">
       <img class="logo" src="../assets/logo-full-on-dark.svg" alt=""><div class="div"></div>
-      <div class="eb">MOBILE SIGNWRITING · WEST LONDON</div><div class="ph">07348 580 359</div>
-      <div class="web"><span>vectoredge.co.uk</span> · @vectoredge.co.uk</div>
-      <div class="y"></div><div class="b"></div></div></div></div>`;
-  const lid = (style) => `<div class="stk lid" style="${style}"><div class="art"><div class="in" style="inset:1.5mm">
+      <div class="k-lab">Mobile signwriting · West London</div><div class="ph">07348 580 359</div>
+      <div class="web">vectoredge.co.uk · @vectoredge.co.uk</div></div>
+      <div class="k-edge"></div></div></div>`;
+  const lid = (style) => `<div class="stk lid" style="${style}"><div class="art"><div class="in">
       <img class="mark" src="../assets/logo-mark-mono-white.svg" alt="">
-      <div class="t">PROPERTY OF VECTOR EDGE <span>· IF FOUND CALL 07348 580 359</span></div>
-      <div class="y"></div><div class="b"></div></div></div></div>`;
-  const badge = (style) => `<div class="stk badge" style="${style}"><div class="art"><div class="in" style="inset:1.5mm">
-      <img class="logo" src="../assets/logo-full-on-blue.svg" alt="">
-      <div class="y"></div><div class="tag">DESIGNED, CUT AND FITTED IN-HOUSE</div></div></div></div>`;
+      <div class="k-lab">Property of Vector Edge <span>· If found call 07348 580 359</span></div></div>
+      <div class="k-edge"></div></div></div>`;
+  const badge = (style) => `<div class="stk badge" style="${style}"><div class="art"><div class="in">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="">
+      <div class="k-lab">Designed, cut and fitted in-house</div></div></div></div>`;
 
   // Artwork + cut sheet (same positions)
   const layout = front('left:21mm;top:12mm;border-radius:5mm') + lid('left:23.5mm;top:96mm') + badge('left:77mm;top:136mm');
-  document.getElementById('sheet').innerHTML = layout + '<div class="sheetnote"><span>Artwork · 1.5 mm bleed past each cut line · white polymeric vinyl, matt laminate</span><span>VECTOR EDGE · vectoredge.co.uk</span></div>';
-  document.getElementById('cuts').innerHTML = layout + '<div class="sheetnote"><span>Cut lines</span><span></span></div>';
+  document.getElementById('sheet').innerHTML = layout + '<div class="sheetnote k-txt k-soft"><span>Artwork · 1.5 mm bleed past each cut line · white polymeric vinyl, matt laminate</span><span>Vector Edge · vectoredge.co.uk</span></div>';
+  document.getElementById('cuts').innerHTML = layout + '<div class="sheetnote k-txt k-soft"><span>Cut lines</span><span></span></div>';
 
   // Mockup: simplified front view of the box in its own mm, stickers placed at real size
   const K = '#1b1b1b', K2 = '#262626', E = '#3a3a3a', RED = '#C8241C', TEAL = '#3E7E97';

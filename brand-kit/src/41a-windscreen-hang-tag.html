@@ -10,94 +10,72 @@
   /* Rear-view-mirror hang tag / dashboard card: DL 99 x 210 mm trim + 3 mm bleed = 105 x 216 mm.
      Die-cut: 30 mm hole centred 23 mm below the top trim, with a slit up to the top edge.
      The magenta dashed hole and slit are cut guides only. Print on 350 gsm+ card, matt laminated. */
-  .page { width: 105mm; height: 216mm; }
+  .page { width: 105mm; height: 216mm; --m: 10mm; --cut: 5mm; }
   .hole { position: absolute; left: 50%; top: 11mm; width: 30mm; height: 30mm; margin-left: -15mm; border-radius: 50%;
           border: 0.3mm dashed #FF00FF; background: rgba(255,255,255,0.0); }
+  .slit { position: absolute; left: 50%; top: 0; height: 11.5mm; width: 0; border-left: 0.3mm dashed #FF00FF; }
   /* Guides show on screen; in the print PDF they only appear on page 3 (die line). */
   @media print { .art .hole, .art .slit { display: none; } }
   .dieline { background: #fff; }
   .dieline .trim { position: absolute; inset: 3mm; border: 0.3mm solid #FF00FF; }
   .dieline .note { position: absolute; left: 10mm; right: 10mm; bottom: 14mm; font: 600 8pt/1.3 var(--ve-cond); color: #FF00FF; }
-  .slit { position: absolute; left: 50%; top: 0; height: 11.5mm; width: 0; border-left: 0.3mm dashed #FF00FF; }
-  .holebg { position: absolute; left: 50%; top: 11mm; width: 30mm; height: 30mm; margin-left: -15mm; border-radius: 50%; }
+  .m { position: absolute; left: 10mm; right: 10mm; }
 
-  /* FRONT */
-  .front { background: var(--ve-blue); color: var(--ve-white); }
-  .front .holebg { background: #0049d6; }
-  .front .eyebrow2 { position: absolute; left: 9mm; top: 52mm; font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
-  .front h1 { position: absolute; left: 9mm; right: 9mm; top: 58mm; font-family: var(--ve-head); font-weight: 400; font-size: 46pt; line-height: 0.86; text-transform: uppercase; }
-  .front .card { position: absolute; left: 9mm; right: 9mm; top: 112mm; background: var(--ve-white); color: var(--ve-oxford); padding: 4mm 4.4mm 5mm; }
-  .front .card b { display: block; font-family: var(--ve-display); font-weight: 400; font-size: 15pt; letter-spacing: 0.04em; line-height: 1; }
-  .front .card .wl { height: 13mm; border-bottom: 0.5mm solid var(--ve-oxford); }
-  .front .card small { display: block; margin-top: 2mm; font-family: var(--ve-cond); font-weight: 600; font-size: 8.5pt; color: var(--ve-muted); }
-  .front .logo { position: absolute; left: 9mm; bottom: 31mm; width: 52mm; }
-  .front .tag { position: absolute; left: 9mm; bottom: 24mm; font-family: var(--ve-cond); font-weight: 600; font-size: 8.5pt; letter-spacing: 0.06em; text-transform: uppercase; }
-  .front .y { position: absolute; left: -1mm; bottom: -1mm; width: 70mm; height: 14mm; background: var(--ve-yellow); clip-path: polygon(0 0, 100% 0, calc(100% - 10.5mm) 100%, 0 100%); }
-  .front .c { position: absolute; left: 9mm; bottom: 8.6mm; font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.1em; color: var(--ve-oxford); }
+  .front .logo { position: absolute; left: 10mm; top: 49mm; width: 46mm; }
+  .front h1 { top: 72mm; font-size: 49pt; }
+  .front .wash { top: 115mm; padding: 6mm; background: #fff; color: var(--ve-oxford); }
+  .front .wash .k-t { font-size: 17pt; }
+  .front .wash .wl { height: 30mm; border-bottom: .4mm solid var(--ve-oxford); margin-bottom: 3mm; }
+  .front .wash .k-txt { font-size: 9.5pt; }
+  .front .k-foot { height: 30mm; padding: 6mm 10mm 9mm; }
 
-  /* BACK */
-  .back { background: var(--ve-white); }
-  .back .holebg { background: var(--ve-paper); }
-  .back .top { position: absolute; left: 0; right: 0; top: 0; height: 47mm; background: var(--ve-paper); }
-  .back h2 { position: absolute; left: 9mm; top: 52mm; font-family: var(--ve-head); font-weight: 400; font-size: 22pt; line-height: 0.9; text-transform: uppercase; }
-  .back h2 span { color: var(--ve-blue); }
-  .back ul { position: absolute; left: 9mm; right: 9mm; top: 69mm; list-style: none; display: flex; flex-direction: column; gap: 3.2mm; }
-  .back li { display: flex; gap: 2.4mm; font-family: var(--ve-cond); font-size: 10pt; line-height: 1.25; }
-  .back li i { flex: none; width: 4.6mm; height: 4.6mm; margin-top: 0.2mm; display: flex; align-items: center; justify-content: center;
-               font-style: normal; font-family: var(--ve-display); font-size: 9pt; line-height: 1; }
-  .back li.do i { background: var(--ve-blue); color: var(--ve-white); }
-  .back li.dont i { background: var(--ve-oxford); color: var(--ve-yellow); }
-  .back li b { font-weight: 700; }
-  .back .rev { position: absolute; left: 9mm; right: 9mm; bottom: 26mm; display: flex; gap: 4mm; align-items: center; background: var(--ve-yellow); padding: 3.4mm; }
-  .back .rev .qr { width: 24mm; height: 24mm; background: var(--ve-white); padding: 1.8mm; flex: none; }
-  .back .rev .qr img { width: 100%; display: block; }
-  .back .rev b { display: block; font-family: var(--ve-display); font-weight: 400; font-size: 14pt; line-height: 0.95; }
-  .back .rev small { display: block; margin-top: 1.4mm; font-family: var(--ve-cond); font-weight: 600; font-size: 8.4pt; line-height: 1.2; }
-  .back .rated { position: absolute; left: 9mm; right: 9mm; bottom: 62mm; background: var(--ve-oxford); color: var(--ve-yellow); padding: 2.6mm 3.4mm;
-                font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.04em; line-height: 1; }
-  .back .rated small { display: block; margin-top: 1mm; font-family: var(--ve-cond); font-weight: 600; font-size: 8pt; letter-spacing: 0.02em; color: var(--ve-white); }
-  .back .contact2 { position: absolute; left: 9mm; right: 9mm; bottom: 9mm; display: flex; justify-content: space-between; align-items: flex-end; }
-  .back .contact2 .ph { font-family: var(--ve-display); font-size: 15pt; line-height: 1; }
-  .back .contact2 .w { font-family: var(--ve-cond); font-weight: 600; font-size: 8.4pt; text-align: right; line-height: 1.3; color: var(--ve-muted); }
+  .back h2 { top: 49mm; }
+  .back .list { top: 58mm; }
+  .back .k-row { justify-content: flex-start; align-items: flex-start; gap: 3.5mm; padding: 2.3mm 0 2.2mm; }
+  .back .k-row svg { flex: none; width: 4mm; margin-top: .2mm; fill: none; stroke: var(--ve-blue); stroke-width: 1.8; }
+  .back .k-row .no { stroke: var(--ve-oxford); }
+  .back .k-row .k-txt { margin-top: .4mm; }
+  .back .k-card { top: 140mm; padding: 4mm; }
+  .back .k-card .k-txt { margin-top: .6mm; }
+
+  .k-foot { padding-top: 5mm; padding-bottom: 8mm; gap: 5mm; }
+  .k-foot .k-t { font-size: 13pt; color: var(--ve-yellow); margin-bottom: 1mm; }
+  .k-foot .k-say { font-size: 8pt; line-height: 1.35; }
+  .k-foot .k-phone { font-size: 15pt; margin: 2mm 0 .6mm; }
+  .k-foot .k-scan { width: 23mm; } .k-foot .k-scan .k-q { padding: 2.3mm; }
 </style>
 </head>
 <body>
   <div class="screen-label">Windscreen hang tag · DL 99 × 210 mm + 3 mm bleed · magenta = die-cut hole and slit (not printed)</div>
 
-  <section class="page art front deep" style="--dh:216mm;--dx:48mm">
-    <div class="holebg"></div><div class="hole"></div><div class="slit"></div>
-    <div class="eyebrow2">FRESH VINYL</div>
-    <h1>FRESHLY<br>SIGN&shy;WRITTEN</h1>
-    <div class="card">
-      <b>PLEASE DON'T WASH UNTIL:</b>
+  <section class="page art front bg-oxford">
+    <div class="hole"></div><div class="slit"></div>
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Freshly<br><span class="hi">signwritten</span></h1>
+    <div class="m wash k-cut">
+      <div class="k-t">Please don't wash until:</div>
       <div class="wl"></div>
-      <small>Give the adhesive 3 days to settle.</small>
+      <p class="k-txt">Give the adhesive 3 days to settle.</p>
     </div>
-    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
-    <div class="tag">Mobile signwriting · West London</div>
-    <div class="y"></div>
-    <div class="c">07348 580 359</div>
+    <div class="k-foot yellow">
+      <div class="k-say"><span class="k-phone">07348 580 359</span>Mobile signwriting, West London</div>
+    </div>
   </section>
 
-  <section class="page art back">
-    <div class="top"></div>
-    <div class="holebg"></div><div class="hole"></div><div class="slit"></div>
-    <h2>LOOK AFTER IT<br><span>AND IT LASTS.</span></h2>
-    <ul>
-      <li class="do"><i>✓</i><span><b>Wash by hand, gently.</b> Soapy water and a soft cloth or brush.</span></li>
-      <li class="do"><i>✓</i><span><b>Jet wash with care.</b> Nozzle 75 cm away, never aimed at an edge.</span></li>
-      <li class="dont"><i>✕</i><span><b>No harsh chemicals.</b> No solvents, polish or wax.</span></li>
-      <li class="dont"><i>✕</i><span><b>No scrapers or blades.</b> Not over any of the graphics.</span></li>
-      <li class="dont"><i>✕</i><span><b>Don't pick at edges.</b> Spot one lifting? Call us early.</span></li>
-    </ul>
-    <div class="rated">ABOUT 5 YEARS OUTDOORS IN BLACK OR WHITE<small>About 4 in most colours. Vinyl removes cleanly when it's time for a change.</small></div>
-    <div class="rev">
-      <div class="qr"><img src="../assets/qr/review.svg" alt="QR code to leave a review"></div>
-      <div><b>HAPPY WITH THE JOB?</b><small>Scan to leave a quick review. It helps a small local business.</small></div>
+  <section class="page art back bg-paper">
+    <div class="hole"></div><div class="slit"></div>
+    <h2 class="m k-h2">Looking after it</h2>
+    <div class="m list">
+      <div class="k-row"><svg viewBox="0 0 10 10"><path d="M1 5.4 3.9 8.2 9 2"/></svg><div><div class="k-t">Wash by hand, gently</div><p class="k-txt k-soft">Soapy water and a soft cloth or brush.</p></div></div>
+      <div class="k-row"><svg viewBox="0 0 10 10"><path d="M1 5.4 3.9 8.2 9 2"/></svg><div><div class="k-t">Jet wash with care</div><p class="k-txt k-soft">Nozzle 75 cm away, never aimed at an edge.</p></div></div>
+      <div class="k-row"><svg class="no" viewBox="0 0 10 10"><path d="M1.6 1.6 8.4 8.4M8.4 1.6 1.6 8.4"/></svg><div><div class="k-t">No harsh chemicals</div><p class="k-txt k-soft">No solvents, polish or wax.</p></div></div>
+      <div class="k-row"><svg class="no" viewBox="0 0 10 10"><path d="M1.6 1.6 8.4 8.4M8.4 1.6 1.6 8.4"/></svg><div><div class="k-t">No scrapers or blades</div><p class="k-txt k-soft">Not over any of the graphics.</p></div></div>
+      <div class="k-row"><svg class="no" viewBox="0 0 10 10"><path d="M1.6 1.6 8.4 8.4M8.4 1.6 1.6 8.4"/></svg><div><div class="k-t">Don't pick at edges</div><p class="k-txt k-soft">Spot one lifting? Call us early.</p></div></div>
     </div>
-    <div class="contact2">
-      <div class="ph">07348 580 359</div>
-      <div class="w">vectoredge.co.uk<br>@vectoredge.co.uk</div>
+    <div class="m k-card"><div class="k-t">About 5 years outdoors in black or white</div><p class="k-txt">About 4 in most colours. Vinyl removes cleanly when it's time for a change.</p></div>
+    <div class="k-foot">
+      <div class="k-say"><div class="k-t">Happy with the job?</div>Scan to leave a quick review. It helps a small local business.<span class="k-phone">07348 580 359</span>vectoredge.co.uk<br>@vectoredge.co.uk</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/review.svg" alt="QR code to the Vector Edge review page"></div><span>Leave a review</span></div>
     </div>
   </section>
   <section class="page dieline"><div class="trim"></div><div class="hole"></div><div class="slit"></div><div class="note">DIE LINE · trim + 30 mm mirror hole and slit. Same position as pages 1–2.</div></section>

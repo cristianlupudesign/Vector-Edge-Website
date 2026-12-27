@@ -7,97 +7,62 @@
 <meta name="ve:page" content="154mm 216mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* A5: 148 x 210 mm trim, 3 mm bleed = 154 x 216 mm. Margin 12 mm from bleed edge. */
-  .page { width: 154mm; height: 216mm; background: var(--ve-paper); }
-  .m { position: absolute; left: 12mm; right: 12mm; }
-  .head { position: absolute; left: 0; right: 0; top: 0; height: 46mm; background: var(--ve-oxford); color: var(--ve-white); }
-  .head .shard { position: absolute; right: -3mm; top: 0; height: 46mm; width: 66mm; transform: none; background: var(--ve-yellow);
-                 clip-path: polygon(34.7mm 0, 100% 0, 100% 100%, 0 100%); }
-  .head .slab { position: absolute; right: -3mm; top: 0; height: 46mm; width: 44mm; background: var(--ve-blue);
-                clip-path: polygon(34.7mm 0, 100% 0, 100% 100%, 0 100%); }
-  .head .logo { position: absolute; left: 12mm; top: 11mm; width: 36mm; }
-  .head h1 { position: absolute; left: 12mm; top: 27mm; font-family: var(--ve-head); font-weight: 400; font-size: 28pt; line-height: 0.9; text-transform: uppercase; }
-  .head h1 span { color: var(--ve-yellow); }
-
-  .wrap { top: 52mm; bottom: 31mm; display: flex; flex-direction: column; justify-content: space-between; }
-  .card { background: var(--ve-white); border: 0.5mm solid var(--ve-oxford); box-shadow: 2mm 2mm 0 rgba(0,32,92,0.12); padding: 4mm 6mm; }
-  .sec { font-family: var(--ve-display); font-size: 8.4pt; letter-spacing: 0.2em; color: var(--ve-blue); padding: 2.6mm 0 0.6mm; }
-  .sec:first-child { padding-top: 0; }
-  .row { display: flex; align-items: baseline; gap: 2mm; padding: 1.8mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
-  .row:last-child { border-bottom: 0; }
-  .row .n { flex: 1; font-family: var(--ve-display); font-size: 13pt; line-height: 1; }
-  .row .n small { display: block; font-family: var(--ve-cond); font-size: 8.2pt; font-weight: 500; color: var(--ve-muted); margin-top: 0.6mm; }
-  .row .dots { flex: 0 0 auto; }
-  .row .p { font-family: var(--ve-display); font-size: 17pt; line-height: 1; white-space: nowrap; }
-  .row .p small { font-size: 9pt; letter-spacing: 0.1em; color: var(--ve-muted); margin-right: 1mm; }
-
-  .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; padding: 4mm 5mm; }
-  .cols .sec { padding: 0 0 1mm; } .cols .row + .sec { padding-top: 3.6mm; }
-  .cols .row { padding: 1.35mm 0; } .cols .row .p { font-size: 15pt; text-align: right; }
-  .cols .row .p em { font: 600 8.6pt/1 var(--ve-cond); color: var(--ve-muted); margin-left: 0.6mm; }
-  .note.wide { grid-column: 1 / -1; }
-  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-  .note { font-size: 8.6pt; line-height: 1.3; font-weight: 600; padding-left: 3mm; border-left: 1.2mm solid var(--ve-yellow); }
-  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 26mm; background: var(--ve-blue); color: var(--ve-white); }
-  .foot .t { position: absolute; left: 12mm; top: 6mm; font-family: var(--ve-display); font-size: 15pt; line-height: 0.95; }
-  .foot .t span { color: var(--ve-yellow); }
-  .foot .contact { position: absolute; right: 12mm; top: 6mm; font-size: 9pt; line-height: 1.35; text-align: right; }
-  .foot .contact li { justify-content: flex-end; }
-  .foot .contact b { color: var(--ve-yellow); font-size: 7.6pt; min-width: 0; }
+  /* A5: 148 x 210 mm trim, 3 mm bleed = 154 x 216 mm. Margin 11 mm from the bleed edge. */
+  .page { width: 154mm; height: 216mm; --m: 11mm; }
+  .m { position: absolute; left: 11mm; right: 11mm; }
+  h1 { top: 13mm; }
+  .cols { top: 28mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+  .cols .k-h3 { font-size: 13pt; margin-bottom: .6mm; }
+  .cols .k-row + .k-h3 { margin-top: 5mm; }
+  .k-row { padding: 1.25mm 0; }
+  .k-row .k-t { font-size: 11pt; }
+  .k-row .k-txt { font-size: 7.5pt; line-height: 1.3; margin-top: .3mm; }
+  .k-row .k-price { font-size: 15pt; }
+  .k-price em { font: 600 8pt/1 var(--ve-body); color: var(--ve-muted); margin-left: .6mm; }
+  .notes { top: 143mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 8mm; }
+  .notes .k-txt { font-size: 8pt; line-height: 1.38; }
 </style>
 </head>
 <body>
   <div class="screen-label">A5 price list · 148 × 210 mm + 3 mm bleed</div>
 
-  <section class="page">
-    <div class="head">
+  <section class="page bg-paper">
+    <h1 class="m k-h2">Prices and packages</h1>
+    <div class="m cols">
+      <div>
+        <h2 class="k-h3">Vans, fitted</h2>
+        <div class="k-row"><div><div class="k-t">Van lettering</div><div class="k-txt k-soft">Name, phone and services</div></div><div class="k-price"><small>From</small>£149</div></div>
+        <div class="k-row"><div><div class="k-t">Small van package</div><div class="k-txt k-soft">Caddy, Connect, Berlingo</div></div><div class="k-price">£995</div></div>
+        <div class="k-row"><div><div class="k-t">Medium van package</div><div class="k-txt k-soft">Transit Custom, Transporter, Vito</div></div><div class="k-price">£1,295</div></div>
+        <div class="k-row"><div><div class="k-t">Large van package</div><div class="k-txt k-soft">Transit LWB, Sprinter. High roof +£150</div></div><div class="k-price">£1,595</div></div>
+        <div class="k-row"><div><div class="k-t">Luton or box van package</div></div><div class="k-price">£1,895</div></div>
+        <div class="k-row"><div><div class="k-t">Cars and pickups</div><div class="k-txt k-soft">Quoted from your photo</div></div><div class="k-price"><small>From</small>£795</div></div>
+        <h2 class="k-h3">Signs and stickers</h2>
+        <div class="k-row"><div><div class="k-t">Panel signs</div><div class="k-txt k-soft">Foamex or Dibond, fitted</div></div><div class="k-price"><small>From</small>£120</div></div>
+        <div class="k-row"><div><div class="k-t">Cut vinyl decals</div><div class="k-txt k-soft">Priced by size, posted UK-wide</div></div><div class="k-price"><small>From</small>£6.50</div></div>
+      </div>
+      <div>
+        <h2 class="k-h3">Shop windows, fitted</h2>
+        <div class="k-row"><div><div class="k-t">Window lettering</div><div class="k-txt k-soft">Name, services and phone</div></div><div class="k-price"><small>From</small>£180</div></div>
+        <div class="k-row"><div><div class="k-t">Opening hours decal</div><div class="k-txt k-soft">Hours, phone, website, socials</div></div><div class="k-price"><small>From</small>£75</div></div>
+        <div class="k-row"><div><div class="k-t">Printed graphics</div><div class="k-txt k-soft">Promotions, photos, seasonal</div></div><div class="k-price"><small>From</small>£55<em>/m²</em></div></div>
+        <div class="k-row"><div><div class="k-t">One-way vision</div><div class="k-txt k-soft">Private inside, advert outside</div></div><div class="k-price"><small>From</small>£65<em>/m²</em></div></div>
+        <h2 class="k-h3">Office glass, fitted</h2>
+        <div class="k-row"><div><div class="k-t">Safety bands</div><div class="k-txt k-soft">Two frosted bands</div></div><div class="k-price"><small>From</small>£60<em> a door</em></div></div>
+        <div class="k-row"><div><div class="k-t">Branded frost</div><div class="k-txt k-soft">Your logo or name cut out</div></div><div class="k-price"><small>From</small>£45<em> a metre</em></div></div>
+        <div class="k-row"><div><div class="k-t">Privacy frosting</div><div class="k-txt k-soft">Meeting and treatment rooms</div></div><div class="k-price"><small>From</small>£60<em>/m²</em></div></div>
+      </div>
+    </div>
+    <div class="m notes">
+      <p class="k-txt">Free mockup and fixed price within 48 hours. We are not VAT registered, so there is no VAT to add.</p>
+      <p class="k-txt">Fleets of 3 or more identical vans get 10% off. Minimum fitted job for shop windows is £120.</p>
+      <p class="k-txt">Fitted prices have no travel charge in HA1 to HA6, UB8, UB9, UB10 and WD3. Further afield, ask us.</p>
+      <p class="k-txt">Send a photo. We’ll send a mockup.</p>
+    </div>
+    <div class="k-foot">
       <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-      <h1>Prices <span>&amp;</span> packages</h1>
-      <div class="shard"></div>
-      <div class="slab"></div>
-    </div>
-
-    <div class="m wrap">
-    <div class="card cols">
-      <div>
-        <div class="sec">VANS, FITTED</div>
-        <div class="row"><div class="n">Van lettering<small>Name, phone and services</small></div><div class="p"><small>FROM</small>£149</div></div>
-        <div class="row"><div class="n">Small van package<small>Caddy, Connect, Berlingo</small></div><div class="p">£995</div></div>
-        <div class="row"><div class="n">Medium van package<small>Transit Custom, Transporter, Vito</small></div><div class="p">£1,295</div></div>
-        <div class="row"><div class="n">Large van package<small>Transit LWB, Sprinter. High roof +£150</small></div><div class="p">£1,595</div></div>
-        <div class="row"><div class="n">Luton or box van package</div><div class="p">£1,895</div></div>
-        <div class="row"><div class="n">Cars and pickups<small>Quoted from your photo</small></div><div class="p"><small>FROM</small>£795</div></div>
-        <div class="sec">SIGNS &amp; STICKERS</div>
-        <div class="row"><div class="n">Panel signs<small>Foamex or Dibond, fitted</small></div><div class="p"><small>FROM</small>£120</div></div>
-        <div class="row"><div class="n">Cut vinyl decals<small>Priced by size, posted UK-wide</small></div><div class="p"><small>FROM</small>£6.50</div></div>
-      </div>
-      <div>
-        <div class="sec">SHOP WINDOWS, FITTED</div>
-        <div class="row"><div class="n">Window lettering<small>Name, services and phone</small></div><div class="p"><small>FROM</small>£180</div></div>
-        <div class="row"><div class="n">Opening hours decal<small>Hours, phone, website, socials</small></div><div class="p"><small>FROM</small>£75</div></div>
-        <div class="row"><div class="n">Printed graphics<small>Promotions, photos, seasonal</small></div><div class="p"><small>FROM</small>£55<em>/m²</em></div></div>
-        <div class="row"><div class="n">One-way vision<small>Private inside, advert outside</small></div><div class="p"><small>FROM</small>£65<em>/m²</em></div></div>
-        <div class="sec">OFFICE GLASS, FITTED</div>
-        <div class="row"><div class="n">Safety bands<small>Two frosted bands</small></div><div class="p"><small>FROM</small>£60<em> a door</em></div></div>
-        <div class="row"><div class="n">Branded frost<small>Your logo or name cut out</small></div><div class="p"><small>FROM</small>£45<em> a metre</em></div></div>
-        <div class="row"><div class="n">Privacy frosting<small>Meeting and treatment rooms</small></div><div class="p"><small>FROM</small>£60<em>/m²</em></div></div>
-      </div>
-    </div>
-
-    <div class="notes">
-      <div class="note">Free mockup and fixed price within 48 hours. We're not VAT registered, so there's no VAT to add.</div>
-      <div class="note">Fleets of 3 or more identical vans get 10% off. Minimum fitted job for shop windows is £120.</div>
-      <div class="note wide">Fitted prices have no travel charge in HA1–HA6, UB8, UB9, UB10 and WD3. Further afield, ask us.</div>
-    </div>
-    </div>
-
-    <div class="foot">
-      <div class="t">Send a photo.<br><span>We'll send a mockup.</span></div>
-      <ul class="contact">
-        <li><b>T</b>07348 580 359</li>
-        <li><b>W</b>vectoredge.co.uk</li>
-        <li><b>E</b>support@vectoredge.co.uk</li>
-      </ul>
+      <div class="k-say"><span class="k-phone">07348 580 359</span>vectoredge.co.uk<br>support@vectoredge.co.uk</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt=""></div><span>Free mockup</span></div>
     </div>
   </section>
 </body>

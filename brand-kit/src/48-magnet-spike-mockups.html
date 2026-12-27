@@ -12,27 +12,37 @@
   /* Graphics on the three hand-cut spike magnet shapes (ideas A/B/C), shown flat and on a van.
      Shapes come from 47-magnet-spike-ideas.js (tools/gen_magnet_spikes.py). */
   .page { width: 420mm; height: 297mm; }
-  .hd { position: absolute; left: 16mm; top: 13mm; }
-  .hd .eyebrow { font-size: 8pt; color: var(--ve-blue); }
-  .hd h1 { font: 400 26pt/1 var(--ve-head); margin-top: 1.6mm; text-transform: uppercase; }
-  .toplogo { position: absolute; right: 16mm; top: 12mm; width: 44mm; }
-  .bar { position: absolute; left: 16mm; right: 16mm; top: 35mm; border-top: 0.3mm solid var(--ve-rule); }
-  .flat { position: absolute; left: 16mm; right: 16mm; top: 41mm; height: 96mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-  .cell { position: relative; background: #DCDDDA; }
-  .cell svg { width: 100%; height: 100%; display: block; }
-  .cell span { position: absolute; left: 4mm; top: 3.5mm; font: 400 7.6pt/1 var(--ve-display); letter-spacing: 0.16em; color: #55554F; }
-  .vans { position: absolute; left: 16mm; right: 16mm; top: 143mm; height: 132mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-  .vans .cell { background: var(--ve-paper); overflow: hidden; }
-  .flat, .vans { grid-template-rows: 100%; }
-  .ft { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font: 600 7.4pt/1 var(--ve-cond); color: var(--ve-muted); }
-  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-oxford); }
+  /* SPEC SHEET: the same block in 20, 22, 26, 33, 44, 47, 48, 49. A4 and A3 differ only in the sizes on .sheet. */
+  .sheet { --m: 16mm; --cut: 6mm; --e: 13mm; --s: 10pt; }
+  .sheet > .k-top { position: absolute; left: var(--m); right: var(--m); top: 13mm; }
+  .sheet > .k-top .logo { width: 60mm; }
+  .sheet > .k-top .k-h2 { font-size: 36pt; }
+  .sheet > .k-top .k-txt, .side .k-txt, .side .k-tab { font-size: var(--s); }
+  .sheet > .k-last { bottom: 10mm; font-size: 9pt; }
+  .view { position: absolute; overflow: hidden; background: var(--ve-tint); }
+  .view svg { position: absolute; display: block; }
+  .view > .k-lab { position: absolute; left: 5mm; top: 5mm; font-size: 12pt; }
+  .view > .at { position: absolute; right: 8mm; top: 4.6mm; font-size: 9pt; line-height: 1.2; }
+  .side { position: absolute; }
+  .side section + section { margin-top: 7mm; }
+  .side .k-t { font-size: 14pt; margin-bottom: 2.4mm; }
+  .side li { list-style: none; } .side li + li { margin-top: 1.6mm; }
+  .side .k-tab td { padding: 1.9mm 2.5mm; } .side .k-tab th { font-size: 11pt; }
+  .sw { display: flex; flex-wrap: wrap; gap: 2mm 5mm; }
+  .sw span { display: inline-flex; align-items: center; gap: 1.6mm; }
+  .sw i { flex: none; width: 6mm; height: 6mm; border: .25mm solid var(--ve-field); }
+  .view { width: 191mm; } .view svg { left: 0; top: 0; width: 100%; height: 100%; }
+  .l { left: 16mm; } .r { left: 213mm; }
+  .flat { top: 44mm; height: 94mm; } .flat svg { top: 5mm; height: 86mm; }
+  .van { top: 144mm; height: 124mm; }
+  .note { position: absolute; left: 16mm; top: 272mm; font-size: 10pt; }
 </style>
 </head>
 <body>
   <div class="screen-label">Spike magnets with graphics · A, B, C · flat and on the van</div>
-  <section class="page" data-idea="A"></section>
-  <section class="page" data-idea="B"></section>
-  <section class="page" data-idea="C"></section>
+  <section class="page sheet bg-white" data-idea="A"></section>
+  <section class="page sheet bg-white" data-idea="B"></section>
+  <section class="page sheet bg-white" data-idea="C"></section>
 <script>
   function flatSVG(idea, side) {
     const s = window.SPIKES[idea];
@@ -67,18 +77,14 @@
   document.querySelectorAll('.page').forEach((pg) => {
     const k = pg.dataset.idea, s = window.SPIKES[k];
     pg.innerHTML = `
-      <div class="hd"><div class="eyebrow">DOOR MAGNETS · GRAPHICS MOCKUP · ${s.width} × ${s.height} MM · HAND-CUT</div><h1>${TITLES[k]}</h1></div>
-      <img class="toplogo" src="../assets/logo-full.svg" alt="Vector Edge">
-      <div class="bar"></div>
-      <div class="flat">
-        <div class="cell"><span>OFFSIDE (DRIVER) DOOR</span>${flatSVG(k, 'offside')}</div>
-        <div class="cell"><span>NEARSIDE (PASSENGER) DOOR</span>${flatSVG(k, 'nearside')}</div>
-      </div>
-      <div class="vans">
-        <div class="cell"><span>ON THE VAN · OFFSIDE</span>${vanSVG(k, 'offside')}</div>
-        <div class="cell"><span>ON THE VAN · NEARSIDE</span>${vanSVG(k, 'nearside')}</div>
-      </div>
-      <div class="ft"><span><b>VECTOR EDGE</b> &nbsp;Print the graphics on the magnetic sheet, then cut the outline by hand (marking out: 47-magnet-spike-ideas.pdf)</span><span>Front half of a generic medium van, to scale</span></div>`;
+      <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><div><h1 class="k-h2">${TITLES[k]}</h1><p class="k-txt k-soft">Door magnets with graphics · ${s.width} × ${s.height} mm, cut by hand</p></div></div>
+      <div class="view flat l k-cut"><div class="k-lab">Offside (driver) door</div>${flatSVG(k, 'offside')}</div>
+      <div class="view flat r k-cut"><div class="k-lab">Nearside (passenger) door</div>${flatSVG(k, 'nearside')}</div>
+      <div class="view van l k-cut"><div class="k-lab">On the van, offside</div><div class="at k-txt k-soft">Front half of a generic medium van, to scale</div>${vanSVG(k, 'offside')}</div>
+      <div class="view van r k-cut"><div class="k-lab">On the van, nearside</div>${vanSVG(k, 'nearside')}</div>
+      <p class="k-txt note">Print the graphics on the magnetic sheet, then cut the outline by hand (marking out: 47-magnet-spike-ideas.pdf).</p>
+      <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
+  <div class="k-edge"></div>`;
   });
 </script>
 </body>

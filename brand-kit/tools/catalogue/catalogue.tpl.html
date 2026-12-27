@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,900&family=Barlow:wght@400;500;600&display=swap">
 <style>
-  /* Layout: a blue masthead with the yellow shard, then one band per category; cards show every printed side. */
+  /* Same look as the website and the print files: Oxford masthead with the edge bottom right, paper below, cards with the top right corner cut. */
   :root {
     --blue: #0057FF; --yellow: #E5E521; --oxford: #00205C;
     --bg: #F7F7F5; --surface: #FFFFFF; --fg: #00205C; --muted: #45557A; --rule: #D3DAE8; --tray: #E9EDF6; --link: #0057FF;
@@ -22,21 +22,21 @@
   body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
   .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-  .mast { position: relative; overflow: hidden; background: var(--blue); color: #fff;
+  .mast { position: relative; overflow: hidden; background: var(--oxford); color: #fff;
           margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 40px); padding-bottom: 44px; }
-  .mast::after { content: ""; position: absolute; right: -40px; bottom: 0; width: min(46vw, 560px); height: 64px; background: var(--yellow);
-                 clip-path: polygon(48px 0, 100% 0, 100% 100%, 0 100%); }
+  .mast::before, .mast::after { content: ""; position: absolute; right: 0; bottom: 0; }
+  .mast::before { width: 276px; height: 30px; background: var(--yellow); clip-path: polygon(23px 0, 100% 0, 100% 100%, 0 100%); }
+  .mast::after { width: 212px; height: 60px; background: var(--blue); clip-path: polygon(45px 0, 100% 0, 100% 100%, 0 100%); }
   .mast .logo { width: min(260px, 60vw); display: block; margin-bottom: 28px; }
   .mast h1 { font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(38px, 6.9vw, 80px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
   .mast p { font-family: var(--cond); font-size: clamp(17px, 2.2vw, 21px); font-weight: 500; max-width: 60ch; margin: 16px 0 0; position: relative; z-index: 1; }
-  .facts { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; padding: 0; margin: 22px 0 0; font-family: var(--cond); font-weight: 600;
-           text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; position: relative; z-index: 1; }
-  .facts b { color: var(--yellow); font-weight: 700; margin-right: 6px; }
+  .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; list-style: none; padding: 0; margin: 22px 0 0; font-weight: 500; font-size: 16px; position: relative; z-index: 1; }
+  .facts li:first-child { font-family: var(--display); font-size: 26px; line-height: 1; color: var(--yellow); }
 
   nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--oxford); }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--oxford); }
   nav.jump .wrap { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-block: 12px; }
-  nav.jump a { font-family: var(--display); font-size: 19px; letter-spacing: 0.08em; color: #fff; text-decoration: none; white-space: nowrap; }
+  nav.jump a { font-family: var(--display); font-size: 19px; letter-spacing: 0.02em; color: #fff; text-decoration: none; white-space: nowrap; }
   nav.jump a:hover, nav.jump a:focus-visible { color: var(--yellow); }
   a:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
@@ -48,16 +48,16 @@
 
   .group .wrap { padding-block: 40px 8px; }
   .group h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(30px, 4.3vw, 45px);
-              letter-spacing: 0.01em; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 3px solid var(--fg); }
+              margin: 0 0 20px; }
   .group h2 em { font-style: normal; font-size: 0.5em; color: var(--blue); }
   :root[data-theme="dark"] .group h2 em { color: var(--yellow); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .group h2 em { color: var(--yellow); } }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 22px; }
-  .item { background: var(--surface); border: 1px solid var(--rule); display: flex; flex-direction: column; min-width: 0; }
+  .item { background: var(--surface); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 21px, 100% 100%, 0 100%); display: flex; flex-direction: column; min-width: 0; }
   .item header { padding: 16px 18px 10px; }
   .item h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 23px; line-height: 1.05; margin: 0; }
-  .size { margin: 4px 0 0; font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+  .size { margin: 4px 0 0; font-weight: 500; font-size: 14px; color: var(--muted); }
   .shots { background: var(--tray); padding: 16px; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; justify-items: center; }
   .shots.n1 { grid-template-columns: minmax(0, 1fr); }
   .shot { margin: 0; max-width: 100%; }
@@ -66,8 +66,8 @@
   .shot.svg.dark img { background: #00205C; }
   .shot.svg.blue img { background: #0057FF; }
   .notes { margin: 14px 18px 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
-  details { margin: auto 18px 16px; }
-  summary { cursor: pointer; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; color: var(--link); }
+  details { margin: auto 18px 16px; } .item { padding-bottom: 2px; }
+  summary { cursor: pointer; font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 17px; color: var(--link); }
   .files { list-style: none; padding: 6px 0 0; margin: 0; display: grid; gap: 2px; }
   .files code { font-size: 14px; overflow-wrap: anywhere; color: var(--fg); }
 
@@ -76,15 +76,15 @@
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
   html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   @media (max-width: 1000px) { nav.jump { position: static; } }
-  @media (max-width: 700px) { .mast { padding-bottom: 96px; } }
+  @media (max-width: 700px) { .mast { padding-bottom: 88px; } }
 </style>
 
 <header class="mast">
   <div class="wrap">
-    <img class="logo" src="img/logo-full-on-blue.svg" alt="Vector Edge">
-    <h1>Brand kit. Every design the business needs.</h1>
-    <p>{{COUNT}} designs built from the vectoredge.co.uk look: stationery, marketing, social, reviews, workwear and streetwear, toolbox and kit labels, the van and site signage. Print files carry 3&nbsp;mm bleed, and transfer and sticker artwork is exported at 300&nbsp;dpi.</p>
-    <ul class="facts"><li><b>T</b>07348 580 359</li><li><b>E</b>support@vectoredge.co.uk</li><li><b>W</b>vectoredge.co.uk</li><li><b>IG</b>@vectoredge.co.uk</li></ul>
+    <img class="logo" src="img/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1>Brand kit</h1>
+    <p>{{COUNT}} pieces, all built from the same parts as vectoredge.co.uk: stationery, flyers, social posts, stickers, workwear, van and site signs. Print files carry 3&nbsp;mm bleed. Sticker and transfer artwork is exported at 300&nbsp;dpi with a transparent background.</p>
+    <ul class="facts"><li>07348 580 359</li><li>support@vectoredge.co.uk</li><li>vectoredge.co.uk</li><li>@vectoredge.co.uk</li></ul>
   </div>
 </header>
 <nav class="jump" aria-label="Categories"><div class="wrap">{{NAV}}</div></nav>
@@ -99,7 +99,7 @@
       <div class="sw" style="background:#F7F7F5;color:#00205C">Paper<br>#F7F7F5</div>
     </div></div>
   <div><h4>Type</h4><p>Three fonts on everything. Barlow Condensed for headlines, titles and short lines. Bebas Neue for prices, phone numbers, buttons and labels. Barlow for reading text.</p></div>
-  <div><h4>The edge</h4><p>The yellow shard and blue slab, cut at the logo's angle, tie every piece together. Use one per layout and bleed it off a corner.</p></div>
+  <div><h4>The edge</h4><p>The blue slab with its yellow shard has one place: bottom right, or as the caption on a picture. The same angle takes the top right corner off every card.</p></div>
 </div></section>
 
 {{SECTIONS}}

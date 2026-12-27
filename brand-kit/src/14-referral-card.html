@@ -7,59 +7,35 @@
 <meta name="ve:page" content="91mm 61mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* Business-card size: 85 x 55 mm trim, 3 mm bleed = 91 x 61 mm */
-  .page { width: 91mm; height: 61mm; }
+  /* Business-card size: 85 x 55 mm trim, 3 mm bleed = 91 x 61 mm. Margin 9 mm from the bleed edge. */
+  .page { width: 91mm; height: 61mm; --e: 6.5mm; }
+  .m { position: absolute; left: 9mm; right: 9mm; }
 
-  /* FRONT */
-  .front { background: var(--ve-blue); color: var(--ve-white); }
-  .front .eb { position: absolute; left: 9mm; top: 9mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
-  .front h1 { position: absolute; left: 9mm; top: 15mm; font-family: var(--ve-head); font-weight: 400; font-size: 25pt; line-height: 0.88; text-transform: uppercase; }
-  .front h1 span { background: linear-gradient(var(--ve-yellow), var(--ve-yellow)) 0 0.13em / 100% 0.82em no-repeat; color: var(--ve-oxford); padding: 0 1mm; }
-  .front p { position: absolute; left: 9mm; top: 37mm; width: 46mm; font-size: 7.6pt; line-height: 1.3; font-weight: 500; color: #dce6ff; }
-  .front .mark { position: absolute; right: 9mm; top: 9mm; width: 11mm; }
-  .front .shard { position: absolute; right: -4mm; bottom: -1mm; width: 34mm; height: 14mm; transform: none; background: var(--ve-yellow);
-                  clip-path: polygon(10.6mm 0, 100% 0, 100% 100%, 0 100%); }
-  .front .slab { position: absolute; right: -4mm; bottom: -1mm; width: 20mm; height: 14mm; background: var(--ve-oxford);
-                 clip-path: polygon(10.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .logo { right: auto; top: 9mm; width: 38mm; }
+  .front h1 { top: 26mm; font-size: 24.5pt; }
+  .front .k-txt { top: 44.5mm; font-size: 8pt; line-height: 1.35; color: var(--ve-muted-dark); }
 
-  /* BACK */
-  .back { background: var(--ve-white); }
-  .back .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 6mm; background: var(--ve-blue); }
-  .back .lbl { position: absolute; left: 12mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.16em; color: var(--ve-blue); }
-  .back .line { position: absolute; left: 12mm; right: 9mm; border-bottom: 0.3mm solid var(--ve-oxford); }
-  .back .thanks { position: absolute; left: 12mm; top: 33mm; right: 9mm; font-family: var(--ve-display); font-size: 11pt; line-height: 1; }
-  .back .thanks span { color: var(--ve-blue); }
-  .back .contact { position: absolute; left: 12mm; bottom: 7.5mm; font-size: 7.6pt; line-height: 1.4; display: grid; grid-template-columns: auto auto; column-gap: 5mm; }
-  .back .contact b { font-size: 6.6pt; min-width: 3.6mm; }
-  .back .logo { position: absolute; right: 9mm; top: 8mm; width: 22mm; }
+  .back .k-grid { top: 9mm; }
+  .back .k-f { min-height: 13mm; }
+  .back .ask { top: 26mm; }
+  .back .say { top: 32.6mm; font-size: 8pt; line-height: 1.38; }
+  .back .k-phone { display: block; font: 400 17pt/1 var(--ve-display); margin: 1.4mm 0 1mm; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Referral card — front / back · 85 × 55 mm + 3 mm bleed</div>
+  <div class="screen-label">Referral card, front and back · 85 × 55 mm + 3 mm bleed</div>
 
-  <section class="page front deep" style="--dh:61mm;--dx:60mm">
-    <div class="eb">VECTOR EDGE · REFERRALS</div>
-    <img class="mark" src="../assets/logo-mark-on-blue.svg" alt="">
-    <h1>Recommend<br><span>a mate.</span></h1>
-    <p>Know someone with a plain van or a blank window? Pass this on. We'll look after them like we looked after you.</p>
-    <div class="shard"></div>
-    <div class="slab"></div>
+  <section class="page front bg-oxford">
+    <img class="m logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Recommend<br><span class="hi">a mate</span></h1>
+    <p class="m k-txt">Know someone with a plain van or a blank window? Put your name on the back and pass this on.</p>
   </section>
 
-  <section class="page back">
-    <div class="stripe"></div>
-    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-    <div class="lbl" style="top: 9mm;">RECOMMENDED BY</div>
-    <div class="line" style="top: 19mm; right: 34mm;"></div>
-    <div class="lbl" style="top: 22mm;">FOR</div>
-    <div class="line" style="top: 30mm;"></div>
-    <div class="thanks">Ask about our <span>referral thank-you.</span></div>
-    <ul class="contact">
-      <li><b>T</b>07348 580 359</li>
-      <li><b>W</b>vectoredge.co.uk</li>
-      <li><b>WA</b>wa.me/447348580359</li>
-      <li><b>IG</b>@vectoredge.co.uk</li>
-    </ul>
+  <section class="page back bg-white">
+    <div class="m k-grid k-g2"><div class="k-f"><b>Recommended by</b></div><div class="k-f"><b>For</b></div></div>
+    <h2 class="m ask k-t">Ask about our referral thank-you</h2>
+    <div class="m say k-txt">Call or WhatsApp<span class="k-phone">07348 580 359</span>vectoredge.co.uk<br>@vectoredge.co.uk</div>
+    <div class="k-edge"></div>
   </section>
 </body>
 </html>

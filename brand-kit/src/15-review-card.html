@@ -7,62 +7,49 @@
 <meta name="ve:page" content="111mm 154mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* A6: 105 x 148 mm trim, 3 mm bleed = 111 x 154 mm. Margin 10 mm from bleed edge. */
-  .page { width: 111mm; height: 154mm; }
+  /* A6: 105 x 148 mm trim, 3 mm bleed = 111 x 154 mm. Margin 10 mm from the bleed edge. */
+  .page { width: 111mm; height: 154mm; --m: 10mm; --cut: 4mm; }
   .m { position: absolute; left: 10mm; right: 10mm; }
 
-  /* FRONT */
-  .front { background: var(--ve-yellow); color: var(--ve-oxford); }
-  .front .slab { position: absolute; left: -2mm; right: -2mm; top: -2mm; height: 22mm; background: var(--ve-oxford); }
-  .front .slab::after { content: ""; position: absolute; right: 0; top: 0; width: 46mm; height: 100%; background: var(--ve-blue);
-                        clip-path: polygon(16.6mm 0, 100% 0, 100% 100%, 0 100%); }
-  .front .logo { position: absolute; left: 10mm; top: 6.5mm; width: 32mm; z-index: 1; }
-  .front h1 { top: 28mm; font-family: var(--ve-head); font-weight: 400; font-size: 27pt; line-height: 0.9; text-transform: uppercase; }
-  .front h1 span { color: var(--ve-blue); }
-  .front .qrbox { position: absolute; left: 50%; transform: translateX(-50%); top: 63mm; width: 54mm; padding: 4mm; background: var(--ve-white);
-                  border: 0.5mm solid var(--ve-oxford); box-shadow: 2mm 2mm 0 rgba(0,32,92,0.18); }
-  .front .qrbox img { width: 100%; }
-  .front .scan { top: 125mm; text-align: center; font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.14em; }
-  .front .thx { top: 133mm; text-align: center; font-size: 8.6pt; font-weight: 600; }
+  .front .logo { position: absolute; left: 10mm; top: 11mm; width: 40mm; }
+  .front h1 { top: 31mm; font-size: 28pt; }
+  .front .qr { position: absolute; left: 10mm; top: 66mm; width: 58mm; padding: 6mm; background: #fff; }
+  .front .scan { position: absolute; left: 73mm; right: 9mm; bottom: 30mm; font-size: 13pt; }
+  .front .k-foot { height: 22mm; padding: 0 10mm 3mm; }
+  .front .k-foot .k-say { font-size: 10.5pt; }
 
-  /* BACK */
-  .back { background: var(--ve-oxford); color: var(--ve-white); }
-  .back .logo { position: absolute; left: 10mm; top: 12mm; width: 44mm; }
-  .back h2 { top: 40mm; font-family: var(--ve-head); font-weight: 400; font-size: 22pt; line-height: 0.92; text-transform: uppercase; }
-  .back h2 span { color: var(--ve-yellow); }
-  .back p { top: 66mm; font-size: 9.4pt; line-height: 1.4; font-weight: 500; color: #d8d8d2; }
-  .back .contact { top: 92mm; font-size: 10pt; line-height: 1.55; }
-  .back .contact b { color: var(--ve-yellow); font-size: 8.4pt; min-width: 6mm; }
-  .back .shard { position: absolute; left: -2mm; bottom: -2mm; width: 80mm; height: 16mm; transform: none; background: var(--ve-yellow);
-                 clip-path: polygon(0 0, calc(100% - 12mm) 0, 100% 100%, 0 100%); }
-  .back .slab { position: absolute; right: -2mm; bottom: -2mm; width: 48mm; height: 16mm; background: var(--ve-blue);
-                clip-path: polygon(0 0, 100% 0, 100% 100%, 12mm 100%); }
+  .back h2 { top: 11mm; }
+  .back .say { top: 31mm; font-size: 9.5pt; }
+  .back .photo { position: absolute; left: 0; right: 0; top: 50mm; bottom: 38mm; background: url(../assets/web/example-van-electrician.svg) 40% 60% / 122mm auto; }
+  .k-cap { padding-right: 9mm; }
+  .back .k-foot { gap: 5mm; padding-top: 5mm; padding-bottom: 8mm; height: 38mm; }
+  .back .k-foot .logo { width: 28mm; }
+  .back .k-foot .k-phone { font-size: 15pt; }
+  .back .k-foot .k-say { font-size: 7.6pt; }
+  .back .k-foot .k-scan { width: 20mm; } .back .k-foot .k-scan .k-q { padding: 2.4mm; }
 </style>
 </head>
 <body>
-  <div class="screen-label">Review card — front / back · A6 105 × 148 mm + 3 mm bleed</div>
+  <div class="screen-label">Review card, front and back · A6 105 × 148 mm + 3 mm bleed</div>
 
-  <section class="page front">
-    <div class="slab"></div>
+  <section class="page front bg-oxford">
     <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h1 class="m">Happy with your<br>signwriting?<br><span>Leave us a review.</span></h1>
-    <div class="qrbox"><img class="qr" src="../assets/qr/review.svg" alt=""></div>
-    <div class="m scan">SCAN WITH YOUR PHONE CAMERA</div>
-    <div class="m thx">It takes a minute and helps a small local business.</div>
+    <h1 class="m k-h1">Happy with your<br>signwriting?<br><span class="hi">Leave us a review</span></h1>
+    <img class="qr" src="../assets/qr/review.svg" alt="QR code to the Vector Edge review page">
+    <div class="scan k-t">Scan with your phone camera</div>
+    <div class="k-foot yellow"><div class="k-say">It takes a minute and helps a small local business.</div></div>
   </section>
 
-  <section class="page back">
-    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-    <h2 class="m">Thanks for choosing<br><span>Vector Edge.</span></h2>
-    <p class="m">Designed, cut and fitted in-house. Need more signwriting, or know someone who does? Get in touch.</p>
-    <ul class="m contact">
-      <li><b>T</b>07348 580 359</li>
-      <li><b>E</b>support@vectoredge.co.uk</li>
-      <li><b>W</b>vectoredge.co.uk</li>
-      <li><b>IG</b>@vectoredge.co.uk</li>
-    </ul>
-    <div class="shard"></div>
-    <div class="slab"></div>
+  <section class="page back bg-paper">
+    <h2 class="m k-h2">Thanks for choosing<br>Vector Edge</h2>
+    <p class="m say k-txt">Designed, cut and fitted in-house. Need more signwriting, or know someone who does? Get in touch.</p>
+    <!-- swap for one of your own photos: 111 × 66 mm, a finished van side-on -->
+    <div class="photo"><div class="k-cap">Example design</div></div>
+    <div class="k-foot">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+      <div class="k-say"><span class="k-phone">07348 580 359</span>support@vectoredge.co.uk<br>vectoredge.co.uk<br>@vectoredge.co.uk</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt=""></div><span>Free mockup</span></div>
+    </div>
   </section>
 </body>
 </html>

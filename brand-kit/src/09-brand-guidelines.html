@@ -7,509 +7,251 @@
 <meta name="ve:page" content="303mm 216mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* A4 landscape 297 x 210 mm trim + 3 mm bleed = 303 x 216 mm */
-  .page { width: 303mm; height: 216mm; background: var(--ve-white); font-family: var(--ve-cond); }
-  .m { position: absolute; left: 21mm; right: 21mm; top: 19mm; bottom: 17mm; }
-
-  /* Running header / footer */
-  .rh { position: absolute; left: 21mm; right: 21mm; top: 12mm; display: flex; justify-content: space-between;
-        font: 400 8pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-muted); }
-  .rh b { font-weight: 400; color: var(--ve-blue); }
-  .pn { position: absolute; right: 21mm; bottom: 10mm; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-muted); }
-  .corner { position: absolute; left: 0; bottom: 0; width: 46mm; height: 6mm; background: var(--ve-yellow);
-            clip-path: polygon(0 0, calc(100% - 4.5mm) 0, 100% 100%, 0 100%); clip-path: polygon(0 0, 100% 0, calc(100% - 4.5mm) 100%, 0 100%); }
-  .corner2 { position: absolute; left: 0; bottom: 0; width: 22mm; height: 10mm; background: var(--ve-blue);
-             clip-path: polygon(0 0, 100% 0, calc(100% - 7.5mm) 100%, 0 100%); }
-
-  .num { font: 400 11pt/1 var(--ve-display); letter-spacing: 0.18em; color: var(--ve-blue); }
-  h2 { font: 400 42pt/0.9 var(--ve-head); letter-spacing: 0; margin-top: 2mm; }
-  h3 { font: 400 13pt/1 var(--ve-display); letter-spacing: 0.1em; margin-bottom: 2mm; }
-  p, li { font: 500 9.6pt/1.45 var(--ve-cond); }
-  .intro { color: var(--ve-muted); max-width: 70mm; margin-top: 4mm; }
-  .cap { font: 600 7.6pt/1.3 var(--ve-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ve-muted); margin-top: 2mm; }
-
-  /* ---------- 1 COVER ---------- */
-  .cover { background: var(--ve-blue); color: var(--ve-white); }
-  .cover .logo { position: absolute; left: 21mm; top: 22mm; width: 120mm; }
-  .cover .title { position: absolute; left: 21mm; bottom: 44mm; font: 400 66pt/0.86 var(--ve-head); }
-  .cover .title span { color: var(--ve-yellow); }
-  .cover .meta { position: absolute; left: 21mm; bottom: 27mm; font: 400 10pt/1 var(--ve-display); letter-spacing: 0.18em; color: #bcd0ff; }
-  .cover .slab { position: absolute; right: 0; bottom: 0; width: 150mm; height: 70mm; background: var(--ve-oxford);
-                 clip-path: polygon(52.8mm 0, 100% 0, 100% 100%, 0 100%); }
-  .cover .shard { position: absolute; right: 0; bottom: 0; width: 196mm; height: 26mm; background: var(--ve-yellow); transform: none;
-                  clip-path: polygon(19.6mm 0, 100% 0, 100% 100%, 0 100%); }
-  .cover .tag { position: absolute; right: 21mm; bottom: 38mm; text-align: right; font: 400 21pt/1 var(--ve-head); }
-  .cover .sub { position: absolute; right: 21mm; bottom: 31mm; text-align: right; font: 500 9.5pt/1 var(--ve-cond); letter-spacing: 0.06em; color: var(--ve-muted-dark); }
-
-  /* ---------- 2 LOGO ---------- */
-  .logos { position: absolute; left: 92mm; right: 0; top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-  .tile { height: 50mm; display: flex; align-items: center; justify-content: center; position: relative; border: 0.25mm solid var(--ve-rule); }
-  .tile img { width: 64%; }
-  .tile img.mk { width: 26%; }
-  .tile .lab { position: absolute; left: 3mm; bottom: 2.4mm; font: 600 7pt/1 var(--ve-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ve-muted); }
-  .tile.dk { background: var(--ve-oxford); border-color: var(--ve-oxford); } .tile.dk .lab { color: var(--ve-muted-dark); }
-  .tile.bl { background: var(--ve-blue); border-color: var(--ve-blue); } .tile.bl .lab { color: #bcd0ff; }
-  .tile.pp { background: var(--ve-paper); }
-  .logo-rules { position: absolute; left: 0; width: 80mm; top: 58mm; }
-  .logo-rules ul { list-style: none; }
-  .logo-rules li { padding-left: 4mm; position: relative; margin-bottom: 1.4mm; }
-  .logo-rules li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 1.8mm; height: 1.8mm; background: var(--ve-yellow); }
-
-  /* ---------- 3 USAGE ---------- */
-  .cs { position: absolute; left: 0; top: 42mm; width: 118mm; height: 70mm; background: var(--ve-paper); }
-  .cs .zone { position: absolute; left: 16.2mm; top: 17mm; box-sizing: content-box; width: 85.6mm; height: 37.42mm; background: var(--ve-white); border: 0.3mm dashed var(--ve-blue); }
-  .cs .zone img { position: absolute; left: 7.1mm; top: 7.1mm; width: 71.4mm; }
-  .cs .x { position: absolute; background: rgba(0,87,255,0.14); display: flex; align-items: center; justify-content: center;
-           font: 400 8pt/1 var(--ve-display); color: var(--ve-blue); }
-  .minsz { position: absolute; left: 128mm; top: 42mm; width: 50mm; }
-  .minsz .demo { display: flex; align-items: flex-end; gap: 6mm; margin: 3mm 0 3mm; }
-  .minsz .demo img { width: 30mm; }
-  .minsz .demo .ruler { width: 30mm; border-top: 0.3mm solid var(--ve-oxford); position: relative; margin-top: 2mm; }
-  .donts { position: absolute; left: 0; right: 0; top: 128mm; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4mm; }
-  .donts-h { position: absolute; left: 0; top: 120mm; }
-  .dont { height: 36mm; border: 0.25mm solid var(--ve-rule); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .dont img { width: 66%; margin-bottom: 6mm; }
-  .dont .lab { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6mm 2.4mm; background: var(--ve-white); border-top: 0.25mm solid var(--ve-rule);
-               font: 600 7.4pt/1 var(--ve-cond); letter-spacing: 0.1em; text-transform: uppercase; }
-  .dont .lab::before { content: '✕  '; color: #B42318; font-weight: 700; }
-  .dont .busy { position: absolute; inset: 0; background:
-      repeating-linear-gradient(45deg, #8a6b4e 0 4mm, #3d7a5a 4mm 8mm, #c8b27a 8mm 11mm, #2e4f8f 11mm 15mm); }
-  .motif { position: absolute; left: 188mm; right: 0; top: 42mm; }
-  .motif .row { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 3mm; }
-  .motif .sw { height: 22mm; position: relative; overflow: hidden; background: var(--ve-paper); }
-
-  /* ---------- 4 COLOUR ---------- */
-  .swatches { position: absolute; left: 0; right: 0; top: 50mm; display: grid; grid-template-columns: 1.35fr 1.15fr 1fr 1fr 0.9fr 0.9fr; gap: 4mm; }
-  .swatch .chip { height: 62mm; position: relative; }
-  .swatch .chip .name { position: absolute; left: 5mm; bottom: 4mm; font: 400 22pt/0.9 var(--ve-display); }
-  .swatch .chip .role { position: absolute; left: 5mm; right: 3mm; top: 4mm; font: 600 7.4pt/1 var(--ve-cond); letter-spacing: 0.1em; text-transform: uppercase; }
-  .swatch dl { display: grid; grid-template-columns: 14.5mm 1fr; row-gap: 1mm; margin-top: 3mm; font: 500 8.8pt/1.3 var(--ve-cond); }
-  .swatch dt { font: 400 8pt/1.5 var(--ve-display); letter-spacing: 0.08em; color: var(--ve-muted); }
-  .swatch dd { font-weight: 600; }
-  .ratio { position: absolute; left: 0; right: 0; bottom: 4mm; }
-  .ratio .bar { display: flex; height: 6mm; margin-top: 2mm; }
-  .note { font: 500 8pt/1.35 var(--ve-cond); color: var(--ve-muted); }
-
-  /* ---------- 5 TYPE ---------- */
-  .types { position: absolute; left: 0; right: 0; top: 46mm; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 9mm; }
-  .spec .big { font-size: 64pt; line-height: 0.9; }
-  .spec .face { font: 400 15pt/1 var(--ve-display); letter-spacing: 0.06em; margin: 3mm 0 1mm; color: var(--ve-blue); }
-  .spec .alpha { font-size: 11pt; line-height: 1.4; word-break: break-all; margin-top: 2mm; }
-  .scale { position: absolute; left: 0; right: 0; bottom: 0; }
-  .scale table { width: 100%; border-collapse: collapse; }
-  .scale th { text-align: left; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.14em; color: var(--ve-muted); padding-bottom: 2mm; border-bottom: 0.4mm solid var(--ve-oxford); }
-  .scale td { padding: 1.7mm 0; border-bottom: 0.25mm solid var(--ve-rule); font: 500 9pt/1.2 var(--ve-cond); vertical-align: baseline; }
-
-  /* ---------- 6 VOICE ---------- */
-  .quotes { position: absolute; left: 0; top: 44mm; width: 150mm; }
-  .quotes blockquote { font: 400 24pt/0.98 var(--ve-head); padding: 3.2mm 0 3.2mm 5mm; border-left: 1.4mm solid var(--ve-yellow); margin-bottom: 3.6mm; }
-  .quotes blockquote span { color: var(--ve-blue); }
-  .dodont { position: absolute; left: 162mm; right: 0; top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
-  .dodont ul { list-style: none; }
-  .dodont li { padding: 1.5mm 0; border-bottom: 0.25mm solid var(--ve-rule); font-size: 9pt; }
-  .pl { list-style: none; } .pl li { padding: 2.1mm 0; border-bottom: 0.25mm solid var(--ve-rule); font-size: 9.6pt; line-height: 1.36; }
-  .dodont .do h3 { color: var(--ve-blue); } .dodont .dn h3 { color: #B42318; }
-  .cblock { position: absolute; left: 162mm; right: 0; bottom: 0; height: 66mm; background: var(--ve-oxford); color: var(--ve-white); padding: 6mm 7mm; }
-  .cblock h3 { color: var(--ve-yellow); }
-  .cblock .contact { font-size: 9.6pt; line-height: 1.6; margin-top: 1mm; }
-  .cblock .contact b { color: var(--ve-yellow); font-size: 8pt; min-width: 7mm; }
-  .cblock .svc { margin-top: 3mm; font: 500 8.4pt/1.45 var(--ve-cond); color: var(--ve-muted-dark); }
-
   @font-face { font-family: 'VE Zero'; src: url('../assets/fonts/ve-zero-700.woff2') format('woff2'); font-weight: 600 900; unicode-range: U+0030; }
-  /* ---------- WEBSITE + RULES PAGES ---------- */
-  .tbl { width: 100%; border-collapse: collapse; }
-  .tbl th { text-align: left; font: 400 8.6pt/1 var(--ve-display); letter-spacing: 0.1em; color: var(--ve-muted); padding: 0 3mm 2mm 0; border-bottom: 0.4mm solid var(--ve-oxford); }
-  .tbl td { padding: 2.35mm 3mm 2.35mm 0; border-bottom: 0.25mm solid var(--ve-rule); font: 500 9pt/1.25 var(--ve-cond); vertical-align: baseline; }
-  .tbl td.s { font-family: var(--ve-display); font-size: 15pt; line-height: 0.95; white-space: nowrap; }
-  .pairs { position: absolute; left: 0; right: 0; top: 50mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
-  .pair { height: 41mm; padding: 5mm; display: flex; flex-direction: column; justify-content: space-between; }
-  .pair .t { font: 400 21pt/0.92 var(--ve-display); }
-  .pair .k { font: 600 8.6pt/1.25 var(--ve-cond); }
-  .no { position: relative; } .no::after { content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(to top right, transparent calc(50% - 0.3mm), #B42318 calc(50% - 0.3mm), #B42318 calc(50% + 0.3mm), transparent calc(50% + 0.3mm)); }
-  .plan { position: absolute; left: 0; top: 50mm; width: 78mm; }
-  .plan .b { position: relative; padding: 0 4mm; display: flex; align-items: center; justify-content: space-between; font: 400 12pt/1 var(--ve-display); letter-spacing: 0.03em; }
-  .plan .b span { font: 500 8.4pt/1.15 var(--ve-cond); letter-spacing: 0; text-align: right; }
-  .shots { position: absolute; right: 0; width: 170mm; top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 4mm; }
-  .shots img { width: 100%; display: block; border: 0.25mm solid var(--ve-rule); }
-  .shots p { margin-top: 1.6mm; font: 500 8.6pt/1.3 var(--ve-cond); } .shots b { font-weight: 700; }
-  .parts { position: absolute; left: 0; right: 0; top: 38mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; }
-  .part h3 { margin-bottom: 2.4mm; } .part .demo { padding: 5mm; height: 45mm; margin-bottom: 2.4mm; position: relative; }
-  .part p { font-size: 8.8pt; line-height: 1.36; }
-  .wb { display: inline-block; font: 400 12.5pt/1 var(--ve-display); letter-spacing: 0.04em; padding: 3mm 5.4mm 2.5mm; border-radius: 20mm; border: 0.4mm solid transparent; white-space: nowrap; }
-  .wcard { width: 60mm; height: 35mm; background: rgba(255,255,255,0.07); border: 0.25mm solid rgba(255,255,255,0.2); clip-path: polygon(0 0, calc(100% - 4mm) 0, 100% 4mm, 100% 100%, 0 100%); color: #fff; padding: 4.4mm 5mm; }
-  .fld { background: rgba(255,255,255,0.04); border: 0.3mm solid rgba(255,255,255,0.55); color: #fff; padding: 2.4mm 3mm; font: 600 10.5pt/1 var(--ve-cond); width: 44mm; }
-  .find p { margin-top: 0 !important; } .find h3 { font-size: 11pt; margin-bottom: 1.4mm; }
-  .rules { position: absolute; left: 0; right: 0; top: 39mm; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: column; grid-template-rows: repeat(6, auto); column-gap: 9mm; }
-  .rule1 { display: grid; grid-template-columns: 9mm 1fr; padding: 2.5mm 0; border-bottom: 0.25mm solid var(--ve-rule); min-height: 21mm; }
-  .rule1 i { font: 400 15pt/1 var(--ve-display); color: var(--ve-blue); }
-  .rule1 b { display: block; font: 400 12.5pt/1 var(--ve-display); letter-spacing: 0.03em; margin-bottom: 1.2mm; }
-  .rule1 p { font-size: 8.9pt; line-height: 1.34; }
-  .col3 { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; }
-  .col3 p { font-size: 9pt; }
-  .hi { white-space: nowrap; }
+  /* A4 landscape 297 x 210 mm trim + 3 mm bleed. Written by hand from the kit's own parts (shared.css, k- classes). */
+  .page { width: 303mm; height: 216mm; --m: 19mm; --e: 13mm; --cut: 4mm; }
+  .page > h2 { position: absolute; left: 19mm; top: 16mm; font-size: 30pt; }
+  .intro { position: absolute; left: 19mm; top: 30mm; max-width: 190mm; font-size: 10.5pt; line-height: 1.45; }
+  .b { position: absolute; left: 19mm; right: 19mm; top: 48mm; bottom: 22mm; }
+  .bot { position: absolute; left: 0; right: 0; bottom: 0; }
+  h3.k-t { margin-bottom: 1.2mm; }
+  .b .k-txt { font-size: 9.8pt; } .b h3.k-t { font-size: 13pt; } .k-last b { color: var(--ve-oxford); }
+  .ls { list-style: none; } .ls li { padding: 1.9mm 0; border-bottom: .25mm solid var(--ve-rule); font: 500 9.8pt/1.42 var(--ve-body); }
+  .tb { width: 100%; border-collapse: collapse; } .tb th { text-align: left; font: 400 9pt/1 var(--ve-display); letter-spacing: .03em; color: var(--ve-muted); padding: 0 4mm 2mm 0; border-bottom: .4mm solid var(--ve-oxford); text-transform: uppercase; }
+  .tb td { padding: 1.95mm 4mm 1.95mm 0; border-bottom: .25mm solid var(--ve-rule); font: 500 9.6pt/1.32 var(--ve-body); vertical-align: baseline; } .tb td b { font-weight: 700; } .tb.web td { padding: 2.55mm 4mm 2.55mm 0; }
+  .ask td { padding: 2.05mm 4mm 2.05mm 0; } .ask td b.k-t { font-size: 11.5pt; } .say td { padding: 1.85mm 4mm 1.85mm 0; }
+  .cover h1 { position: absolute; left: 19mm; top: 62mm; font-size: 62pt; } .cover .logo { position: absolute; left: 19mm; top: 18mm; width: 74mm; }
+  .cover .sub { position: absolute; left: 19mm; top: 116mm; width: 84mm; font-size: 11.5pt; color: var(--ve-muted-dark); }
+  .cover .pic { position: absolute; right: 0; top: 62mm; width: 176mm; bottom: 30mm; background: url(../assets/web/example-van-valeter.svg) 46% 50% / cover no-repeat; }
+  .cover .k-foot { height: 30mm; }
+  .looks { display: grid; grid-template-columns: 54mm 54mm 54mm 1fr; gap: 8mm; } .looks .fr { height: 78mm; margin-bottom: 3mm; overflow: hidden; } .looks .fr img { display: block; box-shadow: 0 0 0 .25mm var(--ve-rule); }
+  .logos { position: absolute; right: 0; top: 0; width: 176mm; height: 143mm; display: grid; grid-template-columns: repeat(3,1fr); gap: 3.5mm; } .tile { position: relative; display: grid; place-content: center; } .tile img { width: 39mm; } .tile img.mk { width: 20mm; } .tile span { position: absolute; left: 3.5mm; bottom: 3mm; font: 500 8pt/1 var(--ve-body); }
+  .side { width: 78mm; }
+  .two { display: grid; grid-template-columns: 1.25fr .8fr 1fr 1fr; gap: 7mm; } .zone { position: relative; height: 52mm; margin-bottom: 3mm; background: var(--ve-tint); } .zone img { position: absolute; left: 50%; top: 50%; width: 52mm; transform: translate(-50%,-50%); background: #fff; }
+  .zone i { position: absolute; font: 400 10pt/1 var(--ve-display); color: var(--ve-blue); } .zone i:nth-child(1) { left: 50%; top: 5.5mm; } .zone i:nth-child(2) { left: 50%; bottom: 5mm; } .zone i:nth-child(3) { left: 5mm; top: 45%; } .zone i:nth-child(4) { right: 5mm; top: 45%; }
+  .mn, .ed { position: relative; height: 52mm; margin-bottom: 3mm; background: #fff; overflow: hidden; } .mn img { position: absolute; left: 50%; top: 42%; width: 30mm; transform: translate(-50%,-50%); } .mn div { position: absolute; left: calc(50% - 15mm); width: 30mm; top: 31mm; border-top: .3mm solid var(--ve-oxford); }
+  .donts { display: grid; grid-template-columns: repeat(6,1fr); gap: 5mm; font: 500 9pt/1.2 var(--ve-body); } .donts p { height: 30mm; background: #fff; display: grid; place-content: center; overflow: hidden; margin-bottom: 2mm; } .donts img { width: 26mm; } .busy { background: repeating-linear-gradient(52deg,#7d6a4f 0 4mm,#4f7d6a 4mm 8mm,#b08d57 8mm 12mm) !important; }
+  .sws { display: grid; grid-template-columns: repeat(6,1fr); gap: 4mm; } .chip { height: 60mm; padding: 4mm; display: flex; flex-direction: column; justify-content: space-between; } .b .chip .k-txt { font-size: 9pt; line-height: 1.3; } .chip .k-h3 { font-size: 17pt; } .sw dl { display: grid; grid-template-columns: 14.5mm 1fr; row-gap: 1.3mm; margin-top: 3mm; } .sw dt { font: 400 8.5pt/1.3 var(--ve-display); letter-spacing: .03em; color: var(--ve-muted); text-transform: uppercase; } .sw dd { font: 600 8.6pt/1.3 var(--ve-body); }
+  .bar { display: flex; height: 6mm; }
+  .pairs { display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 44mm; gap: 4mm; } .pair { position: relative; padding: 5mm; display: flex; flex-direction: column; justify-content: space-between; } .pair .k-h3 { font-size: 19pt; } .no::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - .3mm), #B42318 calc(50% - .3mm), #B42318 calc(50% + .3mm), transparent calc(50% + .3mm)); }
+  .faces { gap: 9mm; } .faces > div > p:first-child { height: 42mm; } 
+  .plan { width: 72mm; } .plan > div { display: flex; justify-content: space-between; align-items: center; gap: 3mm; padding: 0 4mm; border-bottom: .25mm solid rgba(138,151,181,.35); } .plan .k-t { font-size: 11pt; } .b .plan .k-txt { font-size: 8.4pt; line-height: 1.25; text-align: right; }
+  .shots { position: absolute; right: 0; top: 0; width: 183mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; } .shots img { display: block; width: 100%; height: 49mm; object-fit: cover; object-position: top; box-shadow: 0 0 0 .25mm var(--ve-rule); margin-bottom: 2mm; }
+  .parts { display: grid; grid-template-columns: repeat(3,1fr); gap: 6mm 7mm; } .demo { position: relative; height: 46mm; padding: 6mm; margin-bottom: 2.5mm; overflow: hidden; } .demo .ondark { background: var(--ve-panel); } .ondark .k-price { color: var(--ve-yellow); } .ondark .k-price small { color: var(--ve-muted-dark); } .fld { border: .3mm solid rgba(255,255,255,.6); color: #fff; padding: 2.2mm 3mm; font: 600 10pt/1 var(--ve-cond); width: 26mm; } .fld.on { border: .6mm solid var(--ve-yellow); }
+  .bar3 { position: absolute; left: 0; right: 0; bottom: 0; height: 10mm; display: grid; grid-template-columns: 1fr 1.1fr 1.2fr; } .bar3 i { font: 400 11pt/10.4mm var(--ve-display); letter-spacing: .02em; text-align: center; }
+  .pp1 { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 6mm; } .demo2 { position: relative; height: 72mm; padding: 6mm; overflow: hidden; box-shadow: 0 0 0 .25mm var(--ve-rule); } .demo2 .k-card { padding: 3mm 3.5mm; } .b .demo2 .k-card .k-txt { font-size: 8.2pt; line-height: 1.3; } .demo2 .k-row { padding: 1.6mm 0; }
+  .rules { display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(6,auto); grid-auto-flow: column; column-gap: 10mm; } .rules > div { display: grid; grid-template-columns: 9mm 1fr; min-height: 22.5mm; } .rules i { font: 400 16pt/1 var(--ve-display); color: var(--ve-blue); }
 </style>
 </head>
 <body>
-  <div class="screen-label">Brand guidelines · A4 landscape + 3 mm bleed · 12 pages</div>
+  <div class="screen-label">Brand guidelines · A4 landscape, 15 pages, 3 mm bleed</div>
 
-  <!-- 1 COVER -->
-  <section class="page cover deep" style="--dh:216mm;--dx:90mm">
-    <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
-    <div class="title">BRAND<br><span>GUIDELINES</span></div>
-    <div class="meta">VERSION 2.0 · DECEMBER 2026</div>
-    <div class="shard"></div>
-    <div class="slab"></div>
-    <div class="tag">MAKE THEM SELL.</div>
-    <div class="sub">Logo · Colour · Type · Website · Voice</div>
+  <section class="page cover bg-oxford">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="k-h1">Brand<br><span class="hi">guidelines</span></h1>
+    <p class="sub k-txt">The logo, colours, lettering, parts and wording for everything we print, fit and put online.</p>
+    <div class="pic"><div class="k-cap">Example design</div></div>
+    <div class="k-foot yellow"><div class="k-say"><b>December 2026.</b> The website and this guide are one system. Change one, change the other the same day.</div></div>
   </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">One look</h2>
+    <p class="intro k-txt">Every piece is built from the same few parts as the website. Pick the kind of piece, then use the parts for it.</p>
+    <div class="b">
 
-  <!-- 2 LOGO -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>LOGO</span></div>
-    <div class="m">
-      <div class="num">01</div>
-      <h2>THE LOGO</h2>
-      <p class="intro">The mark is a blue arrowhead cut by a yellow shard: a sharp edge, the way we cut vinyl. Always use the supplied artwork; never redraw or retype it.</p>
-      <div class="logo-rules">
-        <h3>WHICH VERSION</h3>
-        <ul>
-          <li><b>Full colour</b> on white or paper. First choice, every time.</li>
-          <li><b>On dark</b>, white wordmark: on Oxford blue and on photos with a dark, calm area. The website header uses this one.</li>
-          <li><b>On blue</b>, white with a yellow shard: on Vector blue and Deep blue only.</li>
-          <li><b>One colour</b> (charcoal or white) for single-colour vinyl, embroidery, engraving and stamps.</li>
-          <li><b>Mark only</b> where space is square or tiny: social avatars, caps, stickers, favicons.</li>
-        </ul>
-        <p class="cap" style="margin-top:3mm">Files: brand-kit/assets/logo-*.svg</p>
+      <div class="looks"><div><div class="fr"><img src="../previews/10-flyer-a5-1.png" alt="" style="height:100%"></div><h3 class="k-t">The front</h3><p class="k-txt">Oxford blue ground. Logo top left, one headline with one yellow highlight, one picture, a yellow strip with the phone number.</p></div><div><div class="fr"><img src="../previews/10-flyer-a5-2.png" alt="" style="height:100%"></div><h3 class="k-t">The side people read</h3><p class="k-txt">Paper ground, Oxford words. Rows, step cards and one strip at the bottom with the phone number and one QR code.</p></div><div><div class="fr"><img src="../previews/05-quote-invoice-1.png" alt="" style="height:100%"></div><h3 class="k-t">Forms and letters</h3><p class="k-txt">White. Logo left, title right, boxes with the label inside, the edge bottom right. Yellow only on the total.</p></div>
+        <div><div class="fr"><img src="../assets/web/quote.jpg" alt="" style="width:100%"></div><h3 class="k-t">The website</h3><p class="k-txt">Oxford to look and choose, paper to read and compare, yellow for the one thing to press.</p></div>
       </div>
-      <div class="logos">
-        <div class="tile"><img src="../assets/logo-full.svg" alt=""><span class="lab">Full colour</span></div>
-        <div class="tile dk"><img src="../assets/logo-full-on-dark.svg" alt=""><span class="lab">On dark</span></div>
-        <div class="tile bl"><img src="../assets/logo-full-on-blue.svg" alt=""><span class="lab">On blue</span></div>
-        <div class="tile pp"><img src="../assets/logo-full-mono-black.svg" alt=""><span class="lab">One colour · charcoal</span></div>
-        <div class="tile dk"><img src="../assets/logo-full-mono-white.svg" alt=""><span class="lab">One colour · white</span></div>
-        <div class="tile"><img class="mk" src="../assets/logo-mark.svg" alt=""><span class="lab">Mark only</span></div>
-        <div class="tile bl"><img class="mk" src="../assets/logo-mark-on-blue.svg" alt=""><span class="lab">Mark on blue</span></div>
-        <div class="tile pp"><img class="mk" src="../assets/logo-mark-mono-black.svg" alt=""><span class="lab">Mark · one colour</span></div>
-        <div class="tile dk"><img class="mk" src="../assets/logo-mark-mono-white.svg" alt=""><span class="lab">Mark · white</span></div>
+      <div class="k-grid k-g3 bot" style="gap:9mm">
+        <div><h3 class="k-t">The edge has one place</h3><p class="k-txt">Bottom right corner, or as the caption on a picture. Never both on one side, never in another corner.</p></div>
+        <div><h3 class="k-t">One of each</h3><p class="k-txt">One headline, one highlight, one phone number, one QR code on a side. If two things shout, cut one.</p></div>
+        <div><h3 class="k-t">Not used any more</h3><p class="k-txt">Large vector blue grounds, wide-spaced labels above headings, offset shadows, coloured bars down the left of a box, “01 02 03” on things that have no order.</p></div>
       </div>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">02</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>2</b></p>
+    <div class="k-edge"></div>
   </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">The logo</h2>
+    <p class="intro k-txt">A blue arrowhead with a yellow slice cut out of it. Always use the supplied files. Never redraw it or type it out.</p>
+    <div class="b">
 
-  <!-- 3 LOGO USAGE -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>USING THE LOGO</span></div>
-    <div class="m">
-      <div class="num">02</div>
-      <h2>SPACE, SIZE<br>&amp; THE EDGE</h2>
-
-      <div class="cs">
-        <div class="zone">
-          <div class="x" style="left:0;top:0;right:0;height:7.1mm">X</div>
-          <div class="x" style="left:0;bottom:0;right:0;height:7.1mm">X</div>
-          <div class="x" style="left:0;top:7.1mm;bottom:7.1mm;width:7.1mm">X</div>
-          <div class="x" style="right:0;top:7.1mm;bottom:7.1mm;width:7.1mm">X</div>
-          <img src="../assets/logo-full.svg" alt="">
-        </div>
-        <div style="position:absolute;left:5mm;top:4mm"><h3 style="margin:0">CLEAR SPACE</h3></div>
-        <p class="note" style="position:absolute;left:5mm;right:5mm;bottom:3mm">X = the height of the “E” in the wordmark. Keep at least X clear on every side: no text, edges or other graphics.</p>
-      </div>
-
-      <div class="minsz">
-        <h3>MINIMUM SIZE</h3>
-        <div class="demo"><img src="../assets/logo-full.svg" alt=""></div>
-        <div class="ruler" style="width:30mm;border-top:0.3mm solid var(--ve-oxford)"></div>
-        <p class="note" style="margin-top:1.6mm"><b>30 mm</b> wide in print<br><b>120 px</b> wide on screen</p>
-        <p class="note" style="margin-top:3mm">Smaller than this? Use the mark on its own.</p>
-      </div>
-
-      <h3 class="donts-h" style="margin:0">DON'T</h3>
-      <div class="donts">
-        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="transform:scaleX(1.45) scaleY(0.8)"><span class="lab">Don't stretch</span></div>
-        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="filter:hue-rotate(150deg)"><span class="lab">Don't recolour</span></div>
-        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="transform:rotate(-14deg)"><span class="lab">Don't rotate</span></div>
-        <div class="dont"><div class="busy"></div><img src="../assets/logo-full.svg" alt="" style="position:relative"><span class="lab">No busy backgrounds</span></div>
-        <div class="dont"><img src="../assets/logo-full.svg" alt="" style="filter:drop-shadow(1.2mm 1.2mm 0.8mm rgba(0,0,0,.55))"><span class="lab">No shadows / effects</span></div>
-        <div class="dont" style="background:var(--ve-blue)"><img src="../assets/logo-full.svg" alt=""><span class="lab">Full colour on blue</span></div>
-      </div>
-
-      <div class="motif">
-        <h3>THE EDGE: OUR GRAPHIC DEVICE</h3>
-        <p class="note">Diagonal cuts at the angle of the yellow shard. A blue slab with a yellow shard running under it, anchored to a corner and bleeding off the edge. Use one per surface. On screen the same cut takes the top right corner off cards and panels (16 px).</p>
-        <div class="row">
-          <div class="sw" style="grid-column:span 2"><div style="position:absolute;right:0;bottom:0;width:44mm;height:7mm;background:var(--ve-yellow);clip-path:polygon(5.3mm 0,100% 0,100% 100%,0 100%)"></div><div style="position:absolute;right:0;bottom:0;width:30mm;height:13mm;background:var(--ve-blue);clip-path:polygon(9.8mm 0,100% 0,100% 100%,0 100%)"></div></div>
-          <div class="sw" style="background:var(--ve-oxford)"><div style="position:absolute;left:0;top:0;bottom:0;width:5mm;background:var(--ve-yellow)"></div><div style="position:absolute;left:8mm;top:7.5mm;font:400 11pt/1 var(--ve-head);color:#fff">MAKE THEM <span style="color:var(--ve-yellow)">SELL.</span></div></div>
-          <div class="sw" style="background:var(--ve-blue)"><div style="position:absolute;left:0;right:0;bottom:0;height:10mm;background:var(--ve-yellow);clip-path:polygon(0 55%,100% 0,100% 100%,0 100%)"></div></div>
-        </div>
-      </div>
+      <div class="logos"><div class="tile" style="background:#fff;color:var(--ve-oxford)"><img src="../assets/logo-full.svg" alt="" class=""><span>Full colour</span></div><div class="tile" style="background:var(--ve-oxford);color:#fff"><img src="../assets/logo-full-on-dark.svg" alt="" class=""><span>On dark</span></div><div class="tile" style="background:var(--ve-blue);color:#fff"><img src="../assets/logo-full-on-blue.svg" alt="" class=""><span>On blue</span></div><div class="tile" style="background:#fff;color:var(--ve-oxford)"><img src="../assets/logo-full-mono-black.svg" alt="" class=""><span>One colour, charcoal</span></div><div class="tile" style="background:var(--ve-oxford);color:#fff"><img src="../assets/logo-full-mono-white.svg" alt="" class=""><span>One colour, white</span></div><div class="tile" style="background:#fff;color:var(--ve-oxford)"><img src="../assets/logo-mark.svg" alt="" class="mk"><span>Mark only</span></div><div class="tile" style="background:var(--ve-blue-deep);color:#fff"><img src="../assets/logo-mark-on-blue.svg" alt="" class="mk"><span>Mark on blue</span></div><div class="tile" style="background:#fff;color:var(--ve-oxford)"><img src="../assets/logo-mark-mono-black.svg" alt="" class="mk"><span>Mark, charcoal</span></div><div class="tile" style="background:var(--ve-oxford);color:#fff"><img src="../assets/logo-mark-mono-white.svg" alt="" class="mk"><span>Mark, white</span></div></div>
+      <div class="side"><h3 class="k-t">Which version</h3><ul class="ls"><li><b>Full colour</b> on white or paper. First choice.</li><li><b>On dark</b>, white letters: on Oxford blue, and on photos with a dark, calm area. The website header uses this one.</li><li><b>On blue</b>: on vector blue and deep blue only.</li><li><b>One colour</b>, charcoal or white: single-colour vinyl, engraving, stamps and thermal labels.</li><li><b>Mark only</b> where the space is square or small: profile pictures, caps, stickers.</li></ul><p class="k-txt k-soft" style="margin-top:3mm">Files: assets/logo-*.svg</p></div>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">03</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>3</b></p>
+    <div class="k-edge"></div>
   </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Space, size and the edge</h2>
+    <p class="intro k-txt">Leave room round the logo, keep it big enough to read, and use the edge once.</p>
+    <div class="b">
 
-  <!-- 4 COLOUR -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>COLOUR</span></div>
-    <div class="m">
-      <div class="num">03</div>
-      <h2>COLOUR</h2>
-      <p class="intro" style="max-width:168mm">Oxford blue is the dark: grounds, headlines and words. Vector blue is the logo and the action. Yellow shouts: one button, one price, one key word. Every dark, tint and shadow is made from Oxford, so all the shades share one hue. No black, no greys.</p>
-      <div class="swatches">
-        <div class="swatch">
-          <div class="chip" style="background:var(--ve-oxford);color:#fff"><span class="role">Dark, headlines, text</span><span class="name">OXFORD<br>BLUE</span></div>
-          <dl><dt>HEX</dt><dd>#00205C</dd><dt>RGB</dt><dd>0 · 32 · 92</dd><dt>CMYK</dt><dd>100 · 65 · 0 · 64</dd><dt>PANTONE</dt><dd>Match to swatch</dd></dl>
-        </div>
-        <div class="swatch">
-          <div class="chip" style="background:var(--ve-blue);color:#fff"><span class="role">Primary</span><span class="name">VECTOR<br>BLUE</span></div>
-          <dl><dt>HEX</dt><dd>#0057FF</dd><dt>RGB</dt><dd>0 · 87 · 255</dd><dt>CMYK</dt><dd>100 · 66 · 0 · 0</dd><dt>PANTONE</dt><dd>2728 C (nearest)</dd></dl>
-        </div>
-        <div class="swatch">
-          <div class="chip" style="background:var(--ve-blue-deep);color:#fff"><span class="role">Panels, depth</span><span class="name">DEEP<br>BLUE</span></div>
-          <dl><dt>HEX</dt><dd>#0040BD</dd><dt>RGB</dt><dd>0 · 64 · 189</dd><dt>CMYK</dt><dd>100 · 66 · 0 · 26</dd><dt>PANTONE</dt><dd>Match to swatch</dd></dl>
-        </div>
-        <div class="swatch">
-          <div class="chip" style="background:var(--ve-yellow);color:var(--ve-oxford)"><span class="role">Accent</span><span class="name">EDGE<br>YELLOW</span></div>
-          <dl><dt>HEX</dt><dd>#E5E521</dd><dt>RGB</dt><dd>229 · 229 · 33</dd><dt>CMYK</dt><dd>12 · 0 · 90 · 0</dd><dt>PANTONE</dt><dd>396 C (nearest)</dd></dl>
-        </div>
-        <div class="swatch">
-          <div class="chip" style="background:var(--ve-paper);color:var(--ve-oxford);border:0.25mm solid var(--ve-rule)"><span class="role">Light ground</span><span class="name">PAPER</span></div>
-          <dl><dt>HEX</dt><dd>#F7F7F5</dd><dt>RGB</dt><dd>247 · 247 · 245</dd><dt>CMYK</dt><dd>2 · 1 · 3 · 0</dd><dt>PRINT</dt><dd>Use white stock</dd></dl>
-        </div>
-        <div class="swatch">
-          <div class="chip" style="background:var(--ve-charcoal);color:#fff"><span class="role">One-ink print only</span><span class="name">CHARCOAL</span></div>
-          <dl><dt>HEX</dt><dd>#2B2B2B</dd><dt>RGB</dt><dd>43 · 43 · 43</dd><dt>CMYK</dt><dd>0 · 0 · 0 · 90</dd><dt>PANTONE</dt><dd>Black 7 C (nearest)</dd></dl>
-        </div>
+      <div class="two">
+        <div class="box"><div class="zone"><i>X</i><i>X</i><i>X</i><i>X</i><img src="../assets/logo-full.svg" alt=""></div><h3 class="k-t">Clear space</h3><p class="k-txt">X is the height of the “E” in the logo. Keep at least X clear on every side.</p></div>
+        <div class="box"><div class="mn"><img src="../assets/logo-full.svg" alt=""><div></div></div><h3 class="k-t">Smallest size</h3><p class="k-txt">30 mm wide in print, 120 px on screen. Smaller than that, use the mark on its own.</p></div>
+        <div class="box"><div class="ed"><div class="k-edge" style="--e:15mm"></div></div><h3 class="k-t">The edge</h3><p class="k-txt">A blue slab with a half-height yellow shard, cut at the logo’s angle. Bottom right, running off the page.</p></div>
+        <div class="box"><div class="ed" style="background:none"><div class="k-card" style="--cut:6mm;position:absolute;inset:4mm 8mm"></div></div><h3 class="k-t">The cut corner</h3><p class="k-txt">The same angle takes the top right corner off cards, boxes and pictures. 16 px on screen, 4 to 5 mm in print.</p></div>
       </div>
-      <div class="ratio">
-        <p class="note"><b style="color:var(--ve-oxford)">Balance.</b> White and paper 40 · Oxford blue 30 · Vector blue 15 · Deep blue 7 · yellow 8. &nbsp; <b style="color:#B42318">Check CMYK and Pantone against a printed swatch</b> before a big run: these are starting points, not proofs. Match vinyl from the manufacturer's swatch book.</p>
-        <div class="bar"><div style="flex:40;background:var(--ve-paper);border:0.25mm solid var(--ve-rule)"></div><div style="flex:30;background:var(--ve-oxford)"></div><div style="flex:15;background:var(--ve-blue)"></div><div style="flex:7;background:var(--ve-blue-deep)"></div><div style="flex:8;background:var(--ve-yellow)"></div></div>
-      </div>
+      <div class="bot"><h3 class="k-t">Don’t</h3><div class="donts">
+        <div><p><img src="../assets/logo-full.svg" alt="" style="transform:scaleX(1.4) scaleY(.8)"></p>Stretch it</div>
+        <div><p><img src="../assets/logo-full.svg" alt="" style="filter:hue-rotate(150deg)"></p>Change the colours</div>
+        <div><p><img src="../assets/logo-full.svg" alt="" style="transform:rotate(-14deg)"></p>Tilt it</div>
+        <div><p class="busy"><img src="../assets/logo-full.svg" alt=""></p>Put it on a busy picture</div>
+        <div><p><img src="../assets/logo-full.svg" alt="" style="filter:drop-shadow(1.2mm 1.2mm .8mm rgba(0,32,92,.6))"></p>Add a shadow</div>
+        <div><p style="background:var(--ve-blue)"><img src="../assets/logo-full.svg" alt=""></p>Full colour on blue</div>
+      </div></div>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">04</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>4</b></p>
+    <div class="k-edge"></div>
   </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Colour</h2>
+    <p class="intro k-txt">Oxford blue is the dark: grounds, headlines and words. Vector blue is the logo, links and buttons on paper. Yellow is for one button, one price or one key phrase. Tints and shadows are mixed from Oxford. No black.</p>
+    <div class="b">
 
-  <!-- 5 COLOUR IN USE -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>COLOUR IN USE</span></div>
-    <div class="m">
-      <div class="num">04</div>
-      <h2>COLOUR IN USE</h2>
-      <p class="intro" style="max-width:168mm">Which words go on which ground. The number is the contrast: small words need 4.5 or more, big headlines 3 or more. Use the same pairs in print.</p>
-      <div class="pairs"><div class="pair " style="background:var(--ve-oxford);color:#fff"><div class="t">WHITE ON<br>OXFORD</div><div class="k">15.4 · any size</div></div><div class="pair " style="background:var(--ve-oxford);color:var(--ve-yellow)"><div class="t">YELLOW ON<br>OXFORD</div><div class="k">11.4 · prices, links, one key word</div></div><div class="pair " style="background:var(--ve-blue-deep);color:#fff"><div class="t">WHITE ON<br>DEEP BLUE</div><div class="k">8.5 · any size</div></div><div class="pair " style="background:var(--ve-blue);color:#fff"><div class="t">WHITE ON<br>VECTOR BLUE</div><div class="k">5.5 · any size</div></div><div class="pair " style="background:var(--ve-paper);outline:0.25mm solid var(--ve-rule);outline-offset:-0.25mm;color:var(--ve-oxford)"><div class="t">OXFORD ON<br>PAPER</div><div class="k">14.4 · any size</div></div><div class="pair " style="background:var(--ve-paper);outline:0.25mm solid var(--ve-rule);outline-offset:-0.25mm;color:var(--ve-blue)"><div class="t">BLUE ON<br>PAPER</div><div class="k">5.1 · links, step numbers, one key word</div></div><div class="pair " style="background:var(--ve-yellow);color:var(--ve-oxford)"><div class="t">OXFORD ON<br>YELLOW</div><div class="k">11.4 · buttons, highlights, closing band</div></div><div class="pair " style="background:var(--ve-yellow);color:var(--ve-blue)"><div class="t">BLUE ON<br>YELLOW</div><div class="k">4.1 · big headlines only</div></div></div>
-      <div style="position:absolute;left:0;top:140mm;width:calc(50% - 2mm);display:grid;grid-template-columns:1fr 1fr;gap:4mm"><div class="pair no" style="background:var(--ve-oxford);color:var(--ve-blue)"><div class="t">BLUE ON<br>OXFORD</div><div class="k" style="color:#fff">2.8 · too dark to read</div></div><div class="pair no" style="background:var(--ve-paper);outline:0.25mm solid var(--ve-rule);outline-offset:-0.25mm;color:var(--ve-yellow)"><div class="t">YELLOW ON<br>PAPER</div><div class="k" style="color:var(--ve-oxford)">1.3 · disappears</div></div></div>
-      <div style="position:absolute;left:calc(50% + 2mm);right:0;top:140mm;display:grid;grid-template-columns:1fr 1fr;gap:8mm">
-        <div><h3>TWO READING RULES</h3><p>No blue words on Oxford blue or Deep blue. Use white or yellow.</p><p style="margin-top:1.6mm">No yellow words on white or paper. Put the word on a yellow highlight, or set it in Vector blue.</p></div>
-        <div><h3>MESSAGES ON SCREEN</h3><p>On dark: problem <b>#FFB4A8</b>, done <b>#7BE3A5</b>. On light: problem <b>#B42318</b>, done <b>#0E7A3D</b>. Say it in words too, never by colour alone.</p><p style="margin-top:1.6mm">WhatsApp buttons keep WhatsApp's own green, <b>#25D366</b>.</p></div>
-      </div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:var(--ve-oxford);color:#fff"><span class="k-txt">Dark grounds, all words</span><b class="k-h3">Oxford<br>blue</b></div><dl><dt>HEX</dt><dd class="k-code">#00205C</dd><dt>RGB</dt><dd class="k-code">0 32 92</dd><dt>CMYK</dt><dd class="k-code">100 65 0 64</dd><dt>Pantone</dt><dd>Match a swatch</dd></dl></div><div class="sw"><div class="chip" style="background:var(--ve-blue);color:#fff"><span class="k-txt">Logo, links, the edge</span><b class="k-h3">Vector<br>blue</b></div><dl><dt>HEX</dt><dd class="k-code">#0057FF</dd><dt>RGB</dt><dd class="k-code">0 87 255</dd><dt>CMYK</dt><dd class="k-code">100 66 0 0</dd><dt>Pantone</dt><dd>2728 C, nearest</dd></dl></div><div class="sw"><div class="chip" style="background:var(--ve-blue-deep);color:#fff"><span class="k-txt">Panels and strips on Oxford</span><b class="k-h3">Deep<br>blue</b></div><dl><dt>HEX</dt><dd class="k-code">#0040BD</dd><dt>RGB</dt><dd class="k-code">0 64 189</dd><dt>CMYK</dt><dd class="k-code">100 66 0 26</dd><dt>Pantone</dt><dd>Match a swatch</dd></dl></div><div class="sw"><div class="chip" style="background:var(--ve-yellow);color:var(--ve-oxford)"><span class="k-txt">Highlight, buttons, prices</span><b class="k-h3">Edge<br>yellow</b></div><dl><dt>HEX</dt><dd class="k-code">#E5E521</dd><dt>RGB</dt><dd class="k-code">229 229 33</dd><dt>CMYK</dt><dd class="k-code">12 0 90 0</dd><dt>Pantone</dt><dd>396 C, nearest</dd></dl></div><div class="sw"><div class="chip" style="background:#F7F7F5;outline:.25mm solid var(--ve-rule);outline-offset:-.25mm;color:var(--ve-oxford)"><span class="k-txt">Reading sides</span><b class="k-h3">Paper</b></div><dl><dt>HEX</dt><dd class="k-code">#F7F7F5</dd><dt>RGB</dt><dd class="k-code">247 247 245</dd><dt>CMYK</dt><dd class="k-code">2 1 3 0</dd><dt>Print</dt><dd>White stock</dd></dl></div><div class="sw"><div class="chip" style="background:var(--ve-charcoal);color:#fff"><span class="k-txt">One-colour vinyl, stamps</span><b class="k-h3">Charcoal</b></div><dl><dt>HEX</dt><dd class="k-code">#2B2B2B</dd><dt>RGB</dt><dd class="k-code">43 43 43</dd><dt>CMYK</dt><dd class="k-code">0 0 0 90</dd><dt>Pantone</dt><dd>Black 7 C, nearest</dd></dl></div></div>
+      <div class="bot"><div class="bar"><i style="flex:40;background:#fff"></i><i style="flex:30;background:var(--ve-oxford)"></i><i style="flex:12;background:var(--ve-blue)"></i><i style="flex:10;background:var(--ve-blue-deep)"></i><i style="flex:8;background:var(--ve-yellow)"></i></div>
+      <div class="k-grid k-g3" style="gap:9mm;margin-top:4mm"><div><h3 class="k-t">How much of each</h3><p class="k-txt">Across everything: white and paper 40, Oxford 30, vector blue 12, deep blue 10, yellow 8.</p></div><div><h3 class="k-t">Tints</h3><p class="k-txt">Panels on Oxford <b class="k-code">#00338F</b>, cards on paper <b class="k-code">#E7ECF5</b>, form lines <b class="k-code">#8A97B5</b>.</p></div><div><h3 class="k-t">Before a big run</h3><p class="k-txt">Check CMYK and Pantone against a printed swatch. Match vinyl from the maker’s swatch book.</p></div></div></div>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">05</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>5</b></p>
+    <div class="k-edge"></div>
   </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Colour in use</h2>
+    <p class="intro k-txt">Which words go on which ground. The number is the contrast: small words need 4.5 or more, large headlines 3 or more.</p>
+    <div class="b">
 
-  <!-- 5 TYPE -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>TYPOGRAPHY</span></div>
-    <div class="m">
-      <div class="num">05</div>
-      <h2>TYPOGRAPHY</h2>
-      <p class="intro" style="max-width:160mm">Three fonts on everything: print, vehicles, packaging, the website and its online editors. All three are free Google Fonts. No fourth font, ever. Fonts a customer picks for their own design are theirs, not ours.</p>
-      <div class="types">
-        <div class="spec">
-          <div class="big" style="font-family:var(--ve-head);font-weight:400;font-size:66pt;line-height:.9">MAKE THEM<br><span class="c-blue">SELL.</span></div>
-          <div class="face">BARLOW CONDENSED</div>
-          <p class="note">Headlines: Black Italic 900, capitals. Card names and small titles on the website: Bold 700, capitals. Also the menu, every choice in the editors, and copy and tables in print: Medium 500 to Bold 700.</p>
-          <p style="margin-top:3mm;font-size:10.5pt">Cut-vinyl signwriting for vans, shop windows and office glass. <b>Designed and cut in our Ruislip workshop.</b></p>
-        </div>
-        <div class="spec">
-          <div class="big display" style="font-size:40pt;margin-bottom:5mm">FROM £149<br>07348 580 359</div>
-          <div class="face">BEBAS NEUE</div>
-          <p class="note">Prices, phone numbers, buttons, links and small labels. Uppercase only. Tracked out +160 for small print labels, +40 on buttons.</p>
-          <div class="alpha display" style="font-size:14pt;letter-spacing:.04em">GET A FREE MOCKUP · SEE PRICES</div>
-        </div>
-        <div class="spec">
-          <div class="big" style="font-family:var(--ve-body);font-weight:500;font-size:46pt;line-height:1">Aa</div>
-          <div class="face">BARLOW</div>
-          <p class="note">Anything you sit and read: all paragraphs on the website, letters and terms. Regular 400, Medium 500 below 16 px, Bold 700 for emphasis.</p>
-          <p style="margin-top:3mm;font:400 9.5pt/1.55 var(--ve-body)">We specialise in cut-vinyl signwriting: sharp, legible signage that looks the part and gets you noticed.</p>
-        </div>
-      </div>
-      <div class="scale">
-        <table>
-          <thead><tr><th style="width:52mm">ROLE</th><th style="width:62mm">FONT</th><th style="width:50mm">PRINT SIZE</th><th>NOTES</th></tr></thead>
-          <tbody>
-            <tr><td><b>Headline</b></td><td>Barlow Condensed Black Italic</td><td>24–72 pt</td><td>Uppercase, slanted, leading 0.9. One key word in blue, or on a yellow highlight.</td></tr>
-            <tr><td><b>Price, phone, button, label</b></td><td>Bebas Neue</td><td>8–60 pt</td><td>Small labels tracked +160 to +180. Numbers never tracked.</td></tr>
-            <tr><td><b>Body (print)</b></td><td>Barlow Condensed 500</td><td>9–11 pt</td><td>Leading 1.4–1.5. Oxford blue, or charcoal on one-ink forms and labels. Never pure black.</td></tr>
-            <tr><td><b>Long text</b></td><td>Barlow 400</td><td>9.5–10.5 pt</td><td>Letters, terms and conditions.</td></tr>
-            <tr><td><b>Smallest</b></td><td>Any</td><td>6 pt minimum</td><td>Nothing smaller, on any printed item.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="pairs"><div class="pair " style="background:var(--ve-oxford);color:#fff"><b class="k-h3">White on<br>Oxford</b><span class="k-txt" style="color:#fff">15.4, any size</span></div><div class="pair " style="background:var(--ve-oxford);color:var(--ve-yellow)"><b class="k-h3">Yellow on<br>Oxford</b><span class="k-txt" style="color:var(--ve-yellow)">11.4, prices and links</span></div><div class="pair " style="background:var(--ve-blue-deep);color:#fff"><b class="k-h3">White on<br>deep blue</b><span class="k-txt" style="color:#fff">8.5, any size</span></div><div class="pair " style="background:var(--ve-blue);color:#fff"><b class="k-h3">White on<br>vector blue</b><span class="k-txt" style="color:#fff">5.5, any size</span></div><div class="pair " style="background:#fff;color:var(--ve-oxford)"><b class="k-h3">Oxford on<br>paper</b><span class="k-txt" style="color:var(--ve-oxford)">14.4, any size</span></div><div class="pair " style="background:#fff;color:var(--ve-blue)"><b class="k-h3">Blue on<br>paper</b><span class="k-txt" style="color:var(--ve-blue)">5.1, links and step numbers</span></div><div class="pair " style="background:var(--ve-yellow);color:var(--ve-oxford)"><b class="k-h3">Oxford on<br>yellow</b><span class="k-txt" style="color:var(--ve-oxford)">11.4, buttons and highlights</span></div><div class="pair " style="background:var(--ve-yellow);color:var(--ve-blue)"><b class="k-h3">Blue on<br>yellow</b><span class="k-txt" style="color:var(--ve-blue)">4.1, the logo’s own colours only</span></div><div class="pair no" style="background:var(--ve-oxford);color:var(--ve-blue)"><b class="k-h3">Blue on<br>Oxford</b><span class="k-txt" style="color:#fff">2.8, too dark to read</span></div><div class="pair no" style="background:#fff;color:var(--ve-yellow)"><b class="k-h3">Yellow on<br>paper</b><span class="k-txt" style="color:var(--ve-oxford)">1.3, disappears</span></div>
+        <div class="k-card" style="grid-column:span 2"><h3 class="k-t">On screen, say it in words too</h3><p class="k-txt">Problem <b class="k-code">#FFB4A8</b> on dark, <b class="k-code">#B42318</b> on light. Done <b class="k-code">#7BE3A5</b> on dark, <b class="k-code">#0E7A3D</b> on light. WhatsApp buttons keep WhatsApp’s own green, <b class="k-code">#25D366</b>.</p></div></div>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">06</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>6</b></p>
+    <div class="k-edge"></div>
   </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Type</h2>
+    <p class="intro k-txt">Three fonts on everything: print, vehicles, packaging, the website and its editors. All three are free Google Fonts. Fonts a customer picks for their own design are theirs.</p>
+    <div class="b">
 
-  <!-- 7 TYPE ON THE WEBSITE -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>TYPE ON THE WEBSITE</span></div>
-    <div class="m">
-      <div class="num">06</div>
-      <h2>TYPE ON THE WEBSITE</h2>
-      <p class="intro" style="max-width:150mm">The same three fonts, and where each one goes on vectoredge.co.uk.</p>
-      <div style="position:absolute;left:0;right:0;top:36mm"><table class="tbl"><thead><tr><th style="width:58mm">LOOKS LIKE</th><th style="width:40mm">WHERE</th><th style="width:39mm">FONT</th><th style="width:22mm">COMPUTER</th><th style="width:22mm">PHONE</th><th>RULE</th></tr></thead><tbody><tr><td class="s" style="font-size:15pt;font-family:var(--ve-head)">YOUR VAN, YOUR DOOR.</td><td><b>Home page headline</b></td><td>Barlow Condensed 900 italic</td><td>64 px</td><td>36 px</td><td>Leading 0.95. One line on a yellow highlight.</td></tr><tr><td class="s" style="font-size:14pt;font-family:var(--ve-head)">STICKERS &amp; LABELS</td><td><b>Page title</b></td><td>Barlow Condensed 900 italic</td><td>52 px</td><td>30 px</td><td>Leading 1.04.</td></tr><tr><td class="s" style="font-size:13pt;font-family:var(--ve-head)">HOW IT WORKS</td><td><b>Section title</b></td><td>Barlow Condensed 900 italic</td><td>44 px</td><td>28 px</td><td>Leading 1.2. White on Oxford, Oxford on paper.</td></tr><tr><td class="s" style="font-size:12pt;font-family:var(--ve-cond);font-weight:700">WINDOW LETTERING</td><td><b>Card names, small titles</b></td><td>Barlow Condensed 700</td><td>17–21 px</td><td>17–21 px</td><td>Capitals, upright.</td></tr><tr><td class="s" style="font-size:12pt">FROM £12</td><td><b>Prices</b></td><td>Bebas Neue</td><td>22–25 px</td><td>20–22 px</td><td>Yellow on dark, Oxford on paper. The £ and the number stay together.</td></tr><tr><td class="s" style="font-size:11.5pt">GET A FREE MOCKUP</td><td><b>Buttons</b></td><td>Bebas Neue</td><td>20 px</td><td>20 px</td><td>Tracked +40. Always on one line.</td></tr><tr><td class="s" style="font-size:11.5pt">SEE ALL OUR WORK →</td><td><b>Links that lead on</b></td><td>Bebas Neue</td><td>19 px</td><td>19 px</td><td>Yellow on dark, Vector blue on paper. One arrow.</td></tr><tr><td><span style="font:600 10.5pt/1 var(--ve-cond)">Vans &amp; Vehicles · Our Work</span></td><td><b>Menu</b></td><td>Barlow Condensed 600</td><td>16.5 px</td><td>In the drawer</td><td>No capitals, one line.</td></tr><tr><td><span style="font:600 10pt/1 var(--ve-cond)">200 × 100 cm · 12 eyelets</span></td><td><b>Choices in the editors</b></td><td>Barlow Condensed 500–700</td><td>15–17 px</td><td>15–17 px</td><td>Narrow, so every choice fits on a phone.</td></tr><tr><td><span style="font:400 10pt/1.2 var(--ve-body)">We fit on driveways and in depots.</span></td><td><b>Reading text</b></td><td>Barlow 400</td><td>17 px</td><td>17 px</td><td>Leading 1.6. No wider than 760 px.</td></tr><tr><td><span style="font:500 8.8pt/1.2 var(--ve-body)">Name, phone and services</span></td><td><b>Text on cards, notes</b></td><td>Barlow 500</td><td>14–15 px</td><td>14–15 px</td><td>14 px is the smallest. Never below weight 500 at this size.</td></tr><tr><td><span style="font:700 10pt/1 'VE Zero',var(--ve-body)">HA4 · KV-001</span></td><td><b>Codes and postcodes</b></td><td>Barlow 700</td><td>15–21 px</td><td>15–21 px</td><td>The zero has a slash, so it is never read as the letter O.</td></tr></tbody></table></div>
-    </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">07</div>
-  </section>
-  <!-- 8 WEBSITE -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>THE WEBSITE</span></div>
-    <div class="m">
-      <div class="num">07</div>
-      <h2>THE WEBSITE</h2>
-      <p class="intro" style="max-width:74mm">What we found when we went through every page: the site works in three bands of colour, always in this order.</p>
-      <div class="plan"><h3>THE HOME PAGE, TOP TO BOTTOM</h3><div class="b" style="height:17mm;background:var(--ve-oxford);color:#fff">HEADLINE<span>a real van, one offer,<br>four ways to start</span></div><div class="b" style="height:13mm;background:var(--ve-oxford);color:#fff">DESIGN IT ONLINE<span>six cards with prices</span></div><div class="b" style="height:10mm;background:var(--ve-oxford);color:#fff">REAL VANS<span>customers’ own jobs</span></div><div class="b" style="height:13mm;background:var(--ve-paper);color:var(--ve-oxford)">SEE YOUR PRICE<span>pick the job, see the price</span></div><div class="b" style="height:8mm;background:var(--ve-paper);color:var(--ve-oxford)">HOW IT WORKS<span>three steps</span></div><div class="b" style="height:13mm;background:var(--ve-paper);color:var(--ve-oxford)">WHAT WE MAKE<span>six cards</span></div><div class="b" style="height:9mm;background:var(--ve-paper);color:var(--ve-oxford)">WHERE WE GO<span>postcode check</span></div><div class="b" style="height:9mm;background:var(--ve-paper);color:var(--ve-oxford)">QUESTIONS<span>folded away</span></div><div class="b" style="height:10mm;background:var(--ve-yellow);color:var(--ve-oxford)">LAST CALL<span>one button, one link</span></div>
-        <p style="margin-top:3mm"><b>Oxford blue</b> to look and choose, <b>paper</b> to read and compare, <b>yellow</b> once, to ask. Editors, categories, the quote form and the basket stay on Oxford all the way down. The price page is on paper.</p></div>
-      <div class="shots">
-        <div><img src="../assets/web/prices.jpg" alt=""><p><b>Paper: prices.</b> Oxford words, one blue line, prices in a straight column on the right.</p></div>
-        <div><img src="../assets/web/col.jpg" alt=""><p><b>Oxford: a category.</b> Picture, name, price in yellow, one line, one link. Four across, two on a phone.</p></div>
-        <div><img src="../assets/web/banner.jpg" alt=""><p><b>Oxford: an editor.</b> The design on the left, numbered choices on the right, the price always in view.</p></div>
-        <div><img src="../assets/web/quote.jpg" alt=""><p><b>Oxford: the quote form.</b> Big tap targets, one question at a time, phone and WhatsApp beside it.</p></div>
-        <div style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;margin-top:3mm" class="find">
-          <div><h3>KEEP</h3><p>The price sits next to the thing it is for, on every card and in every editor.</p></div>
-          <div><h3>KEEP</h3><p>One main action on a page: free mockup for fitted work, add to cart for posted work.</p></div>
-          <div><h3>NEVER BACK</h3><p>The old navy, a fourth font, and small tracked labels above every heading.</p></div>
-        </div>
+      <div class="k-grid k-g3 faces">
+        <div><p class="k-h1" style="font-size:46pt">Fitted where<br><span class="hi">you park</span></p><h3 class="k-t">Barlow Condensed</h3><p class="k-txt">Headlines in Black Italic 900, capitals. Small titles and card names in Bold 700, capitals, upright.</p></div>
+        <div><p style="font:400 46pt/.98 var(--ve-display)">From £149<br>07348 580 359</p><h3 class="k-t">Bebas Neue</h3><p class="k-txt">Prices, phone numbers, buttons, links and the small label inside a form box.</p></div>
+        <div><p style="font:500 19pt/1.35 var(--ve-body)">We lay the letters out to be read from across the road.</p><h3 class="k-t">Barlow</h3><p class="k-txt">Everything you read in sentences. Medium 500 for small sizes, Bold 700 to stress a word.</p></div>
       </div>
+      <table class="tb bot"><thead><tr><th>In print</th><th>Font</th><th>Flyers, leaflets</th><th>Cards</th><th>Posters A3</th><th>Rule</th></tr></thead><tbody>
+      <tr><td><b>Headline</b></td><td>Barlow Condensed 900 italic</td><td>36–44 pt</td><td>18–24 pt</td><td>90 pt and up</td><td>Leading 0.92. Four lines at most. One phrase on yellow.</td></tr>
+      <tr><td><b>Section title</b></td><td>Barlow Condensed 900 italic</td><td>24 pt</td><td>13–16 pt</td><td>40 pt</td><td>No label above it.</td></tr>
+      <tr><td><b>Small title</b></td><td>Barlow Condensed 700</td><td>12 pt</td><td>9–10 pt</td><td>24 pt</td><td>Capitals, upright, no extra spacing.</td></tr>
+      <tr><td><b>Price, phone</b></td><td>Bebas Neue</td><td>17–21 pt</td><td>14–18 pt</td><td>60 pt and up</td><td>Oxford on paper, yellow on Oxford. £ and number on one line.</td></tr>
+      <tr><td><b>Reading text</b></td><td>Barlow 500</td><td>8.5–10 pt</td><td>7.5–8.5 pt</td><td>18 pt</td><td>Smallest: 7.5 pt for customers, 7 pt on labels and workshop sheets.</td></tr></tbody></table>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">08</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>7</b></p>
+    <div class="k-edge"></div>
   </section>
-  <!-- 9 PARTS -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>PARTS OF THE WEBSITE</span></div>
-    <div class="m">
-      <div class="num">08</div>
-      <h2>PARTS OF THE WEBSITE</h2>
-      <div class="parts">
-        <div class="part"><h3>BUTTONS</h3><div class="demo" style="background:var(--ve-oxford)"><span class="wb" style="background:var(--ve-yellow);color:var(--ve-oxford)">GET A FREE MOCKUP</span><br><span class="wb" style="margin-top:3mm;border-color:#fff;color:#fff">SEE PRICES</span><span class="wb" style="margin-left:3mm;background:var(--ve-paper);color:var(--ve-paper);background:var(--ve-blue);color:#fff">ON PAPER</span></div>
-          <p>49 px high, fully round ends, 30 px at the sides, words on one line. One full button in a section, the second one an outline. Yellow on dark, Vector blue on paper, Oxford on yellow.</p></div>
-        <div class="part"><h3>CARDS</h3><div class="demo" style="background:var(--ve-oxford)"><div class="wcard"><div style="font:700 13pt/1 var(--ve-cond)">WINDOW LETTERING</div><div style="font:400 12pt/1 var(--ve-display);letter-spacing:.02em;color:var(--ve-yellow);margin-top:2mm">FROM £12</div><div style="font:500 8.4pt/1.35 var(--ve-body);margin-top:2.2mm">Type your words, pick a font, colour and size.</div><div style="font:400 10.5pt/1 var(--ve-display);letter-spacing:.04em;color:var(--ve-yellow);margin-top:2.6mm">DESIGN YOURS →</div></div></div>
-          <p>Square corners, with 16 px cut off the top right one, like the edge of the logo. Picture first, then name, price, one line, one link. 24 px inside, 16 px on a phone. The whole card can be pressed.</p></div>
-        <div class="part"><h3>FORM BOXES AND CHOICES</h3><div class="demo" style="background:var(--ve-oxford)"><div style="font:400 11pt/1 var(--ve-display);letter-spacing:.03em;color:#fff;margin-bottom:1.8mm">WIDTH</div><div class="fld">200 <span style="float:right;font-weight:500;color:var(--ve-muted-dark)">cm</span></div><div style="display:flex;gap:2mm;margin-top:4mm"><div class="fld" style="width:26mm;border-color:var(--ve-yellow);border-width:0.6mm;background:rgba(255,255,255,.12)">200 × 100</div><div class="fld" style="width:26mm">300 × 100</div></div></div>
-          <p>Label above, never inside the box. 48 px high, square corners. The chosen one gets a yellow line and a lighter ground. The 2 px focus ring always shows for keyboard users.</p></div>
-        <div class="part"><h3>HIGHLIGHT</h3><div class="demo" style="background:var(--ve-oxford);color:#fff;font:400 28pt/1 var(--ve-head)">YOUR WINDOW,<br>YOUR DOOR.<br><span class="hi">MAKE THEM SELL.</span></div>
-          <p>One per page, on the line that matters. The yellow stands a little proud of the letters and never cuts the line above. Oxford letters, never white.</p></div>
-        <div class="part"><h3>SPACE AND SCREENS</h3><div class="demo" style="background:var(--ve-paper)"><div style="position:absolute;left:5mm;right:5mm;top:5mm;bottom:5mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm"><div style="background:#DCE4F3"></div><div style="background:#DCE4F3"></div><div style="background:#DCE4F3"></div></div></div>
-          <p>20 px from the screen edge to the content and 20 px between columns, on every page. Up to 1600 px wide, one left edge all the way down. Layouts change at 990 and 750 px. Checked at 320, 390, 990 and 1440 px: nothing scrolls sideways.</p></div>
-        <div class="part"><h3>HEADER, PHONE BAR, NOTICES</h3><div class="demo" style="background:var(--ve-paper);padding:0"><div style="height:7mm;background:var(--ve-yellow);font:400 8.6pt/7.6mm var(--ve-display);letter-spacing:.04em;text-align:center">FREE MOCKUP &amp; PRICE IN 48 HOURS →</div><div style="height:15mm;background:var(--ve-oxford);display:flex;align-items:center;justify-content:space-between;padding:0 4mm"><img src="../assets/logo-full-on-dark.svg" style="width:22mm" alt=""><span class="wb" style="background:var(--ve-yellow);color:var(--ve-oxford);font-size:9pt;padding:2.2mm 3.6mm 1.8mm">GET A FREE MOCKUP</span></div><div style="position:absolute;left:0;right:0;bottom:0;height:10mm;display:grid;grid-template-columns:1fr 1.1fr 1.2fr;font:400 10pt/10.6mm var(--ve-display);letter-spacing:.04em;text-align:center"><div style="background:var(--ve-oxford);color:#fff">CALL</div><div style="background:#25D366;color:#06341E">WHATSAPP</div><div style="background:var(--ve-yellow)">FREE MOCKUP</div></div></div>
-          <p>The on-dark logo, 180 px wide, on Oxford. On phones a bar stays at the bottom: call, WhatsApp, free mockup. Holiday notices are Vector blue with the date on yellow.</p></div>
-      </div>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Type on the website</h2>
+    <p class="intro k-txt">The same three fonts, and where each one goes on vectoredge.co.uk.</p>
+    <div class="b">
+<table class="tb web"><thead><tr><th style="width:62mm">Looks like</th><th style="width:40mm">Where</th><th style="width:47mm">Font</th><th style="width:22mm">Computer</th><th style="width:24mm">Phone</th><th>Rule</th></tr></thead><tbody><tr><td><span class="k-h3">Your van, your door</span></td><td><b>Home page headline</b></td><td>Barlow Condensed 900 italic</td><td>64 px</td><td>36 px</td><td>Leading 0.95. One line on yellow.</td></tr><tr><td><span class="k-h3" style="font-size:13.5pt">Stickers and labels</span></td><td><b>Page title</b></td><td>Barlow Condensed 900 italic</td><td>52 px</td><td>30 px</td><td>Leading 1.04.</td></tr><tr><td><span class="k-h3" style="font-size:12.5pt">How it works</span></td><td><b>Section title</b></td><td>Barlow Condensed 900 italic</td><td>44 px</td><td>28 px</td><td>White on Oxford, Oxford on paper.</td></tr><tr><td><span class="k-t">Window lettering</span></td><td><b>Card names</b></td><td>Barlow Condensed 700</td><td>17–21 px</td><td>17–21 px</td><td>Capitals, upright.</td></tr><tr><td><span class="k-price" style="font-size:13pt">From £12</span></td><td><b>Prices</b></td><td>Bebas Neue</td><td>22–25 px</td><td>20–22 px</td><td>Yellow on dark, Oxford on paper.</td></tr><tr><td><span class="k-lab" style="font-size:12pt">Get a free mockup</span></td><td><b>Buttons</b></td><td>Bebas Neue</td><td>20 px</td><td>20 px</td><td>Always on one line.</td></tr><tr><td><span class="k-lab" style="font-size:12pt;color:var(--ve-blue)">See all our work →</span></td><td><b>Links that lead on</b></td><td>Bebas Neue</td><td>19 px</td><td>19 px</td><td>Yellow on dark, vector blue on paper. One arrow.</td></tr><tr><td><span style="font:600 11pt/1 var(--ve-cond)">Vans &amp; Vehicles &nbsp; Our Work</span></td><td><b>Menu</b></td><td>Barlow Condensed 600</td><td>16.5 px</td><td>In the drawer</td><td>No capitals, one line.</td></tr><tr><td><span style="font:600 10.5pt/1 var(--ve-cond)">200 × 100 cm, 12 eyelets</span></td><td><b>Choices in the editors</b></td><td>Barlow Condensed 500–700</td><td>15–17 px</td><td>15–17 px</td><td>Narrow, so each choice fits on a phone.</td></tr><tr><td><span style="font:400 10.5pt/1.2 var(--ve-body)">We fit on driveways and in yards.</span></td><td><b>Reading text</b></td><td>Barlow 400</td><td>17 px</td><td>17 px</td><td>Leading 1.6. No wider than 760 px.</td></tr><tr><td><span style="font:500 9pt/1.2 var(--ve-body)">Name, phone and services</span></td><td><b>Text on cards, notes</b></td><td>Barlow 500</td><td>14–15 px</td><td>14–15 px</td><td>14 px is the smallest.</td></tr><tr><td><span class="k-code" style="font-size:10.5pt;font-family:'VE Zero',var(--ve-body)">HA4, KV-001</span></td><td><b>Codes, postcodes</b></td><td>Barlow 700</td><td>15–21 px</td><td>15–21 px</td><td>The zero has a slash, so nobody reads it as an O.</td></tr></tbody></table>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">09</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>8</b></p>
+    <div class="k-edge"></div>
   </section>
-  <!-- 10 PICTURES, OFFER, FACTS -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>PICTURES, OFFER AND FACTS</span></div>
-    <div class="m">
-      <div class="num">09</div>
-      <h2>PICTURES,<br>OFFER &amp; FACTS</h2>
-      <div style="position:absolute;left:0;right:0;top:52mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:9mm" class="fx">
-        <div><h3>PICTURES</h3><ul class="pl">
-          <li>Real jobs first: whole vehicle, daylight, plain background.</li>
-          <li>Only name a customer who is already on the website, and only show a photo they are happy with.</li>
-          <li>No real photo yet? Use a mockup with our made-up demo brand, KERVO, and say it is an example.</li>
-          <li>Never drop our lettering into a photo of a real job and pass it off as done.</li>
-          <li>One picture per card, same shape, nothing over it except the cut corner.</li>
-          <li>Every picture has a short description for people who can't see it.</li>
-        </ul></div>
-        <div><h3>THE OFFER, WORD FOR WORD</h3><ul class="pl">
-          <li>“Free mockup &amp; price in 48 hours.”</li>
-          <li>“Fitted right, or we put it right.”</li>
-          <li>“No VAT to add.”</li>
-          <li>Buttons say what happens next: “Get a free mockup”, “See prices”, “Design yours”, “Add to cart”.</li>
-          <li>Prices: “From £149” when it varies, “£995” when it's fixed. Always as text, never inside a picture.</li>
-          <li>Hurry only with a true reason: “Orders placed now ship after 3 January”.</li>
-        </ul></div>
-        <div><h3>FACTS THAT MUST MATCH EVERYWHERE</h3><ul class="pl">
-          <li>No travel charge in HA1 to HA6, UB8 to UB10 and WD3. Then £25 or less up to an hour away, £50 up to 90 minutes.</li>
-          <li>Cut vinyl outdoors: about 5 years in black or white, 4 in most colours.</li>
-          <li>No washing for 3 days. Then by hand, or a jet wash from 75 cm, never at an edge.</li>
-          <li>Smallest fitted job £120. Free UK delivery from £50.</li>
-          <li>Safety bands on glass doors at the Approved Document K heights.</li>
-          <li>We cut, print and fit. We don't wrap vehicles.</li>
-        </ul></div>
-      </div>
-      <div style="position:absolute;left:0;right:0;bottom:0;background:var(--ve-oxford);color:#fff;padding:7mm 8mm;display:grid;grid-template-columns:58mm 1fr;gap:9mm;align-items:center">
-        <div style="font:400 26pt/0.92 var(--ve-head)">CHANGE ONE,<br><span style="color:var(--ve-yellow)">CHANGE BOTH.</span></div>
-        <p style="font-size:10pt">This guide and the website are one system. When a colour, font, price or promise changes on one, change it on the other the same day. The website's prices page and care guides are the source for every price and care line in print.</p>
-      </div>
-    </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">10</div>
-  </section>
-  <!-- 11 RULES -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>DESIGN RULES</span></div>
-    <div class="m">
-      <div class="num">10</div>
-      <h2>SEVENTEEN DESIGN RULES</h2>
-      <div class="rules"><div class="rule1"><i>1</i><div><b>FEWER LINES</b><p>Line things up by their edges. A drawn line only where rows need splitting.</p></div></div><div class="rule1"><i>2</i><div><b>TITLE AND PREVIEW PICTURE</b><p>Every web page has its own title, short description and picture for when it is shared.</p></div></div><div class="rule1"><i>3</i><div><b>SMOOTH, OR STILL</b><p>Movement at 24 frames a second or more, short and only when it helps. None for people who switch it off.</p></div></div><div class="rule1"><i>4</i><div><b>ONE HUE</b><p>Darks, tints, lines and shadows are all made from Oxford blue. No stray greys or blacks.</p></div></div><div class="rule1"><i>5</i><div><b>BUTTONS ON ONE LINE</b><p>If the words don’t fit, use fewer words.</p></div></div><div class="rule1"><i>6</i><div><b>EASED GRADIENTS</b><p>Where a colour fades, it fades softly at both ends, with no hard band.</p></div></div><div class="rule1"><i>7</i><div><b>SLASHED ZEROS IN CODES</b><p>Postcodes, serial and order numbers use the zero with a slash.</p></div></div><div class="rule1"><i>8</i><div><b>FADE AS ONE</b><p>When things overlap and fade, fade the group, not each piece.</p></div></div><div class="rule1"><i>9</i><div><b>HIGHLIGHTS STICK OUT</b><p>The yellow behind a word stands proud of the letters and leaves the next line alone.</p></div></div><div class="rule1"><i>10</i><div><b>USE THIS SYSTEM</b><p>Three fonts, these colours, these parts. Nothing invented for one page.</p></div></div><div class="rule1"><i>11</i><div><b>KEEP THE FOCUS RING</b><p>People who use a keyboard must see where they are.</p></div></div><div class="rule1"><i>12</i><div><b>NOTHING SCROLLS SIDEWAYS</b><p>Check at 320 px, on a real phone and on a tablet.</p></div></div><div class="rule1"><i>13</i><div><b>NO THIN SMALL TEXT</b><p>On screen 14 px is the smallest, at weight 500 or more. In print, 6 pt.</p></div></div><div class="rule1"><i>14</i><div><b>HURRY IN WORDS</b><p>Say the real date. No countdowns, no “only 2 left”, no flashing.</p></div></div><div class="rule1"><i>15</i><div><b>FULL SCREENS THAT FIT</b><p>Full-height screens allow for the phone’s own bars (svh).</p></div></div><div class="rule1"><i>16</i><div><b>TINT THE SHADOWS</b><p>A shadow takes the colour it falls on, so it’s dark blue, not grey.</p></div></div><div class="rule1"><i>17</i><div><b>HANG THE QUOTE MARKS</b><p>Quote marks sit outside the edge, so the words line up.</p></div></div></div>
-      <p class="note" style="position:absolute;right:0;width:73mm;bottom:3mm">They keep the brand looking hand-made and calm. Use them as the last check before anything is printed or put online.</p>
-    </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">11</div>
-  </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">The website</h2>
+    <p class="intro k-txt">Oxford to look and choose, paper to read and compare, yellow once at the end, to ask.</p>
+    <div class="b">
 
-  <!-- 6 VOICE + CONTACT -->
-  <section class="page">
-    <div class="rh"><span><b>VECTOR EDGE</b> · BRAND GUIDELINES</span><span>VOICE &amp; CONTACT</span></div>
-    <div class="m">
-      <div class="num">11</div>
-      <h2>HOW WE SOUND</h2>
-      <div class="quotes">
-        <blockquote>YOUR VAN, YOUR WINDOW, YOUR DOOR.<br><span>MAKE THEM SELL.</span></blockquote>
-        <blockquote>MOBILE SIGNWRITING, <span>DONE PROPERLY.</span></blockquote>
-        <blockquote>PLAIN VANS AND BLANK WINDOWS <span>DON'T GET CALLS.</span></blockquote>
-        <blockquote>WE BRING THE <span>WORKSHOP TO YOU.</span></blockquote>
-      </div>
-      <div class="dodont">
-        <div class="do"><h3>DO</h3><ul>
-          <li>Short sentences. Say it once.</li>
-          <li>Plain UK English: “van”, “shop window”, “fitted”.</li>
-          <li>Talk about the customer's result: calls, trust, looking the part.</li>
-          <li>Give real prices and timings: “From £149”, “Free mockup &amp; price in 48 hours”.</li>
-          <li>Sizes in cm, prices in £. We are not VAT registered, so there is no VAT to add.</li>
-          <li>Mention it's mobile: we fit at your address.</li>
-        </ul></div>
-        <div class="dn"><h3>DON'T</h3><ul>
-          <li>Jargon or buzzwords (“solutions”, “synergy”).</li>
-          <li>Exclamation marks and ALL-CAPS shouting in body text.</li>
-          <li>Promise wraps. We do cut-vinyl signwriting, not full or half wraps.</li>
-          <li>Hide the price behind “call for a quote”.</li>
-          <li>“Cheapest”, “free fitting”, “+ VAT”, countdowns or invented hurry. A real date is fine.</li>
-          <li>Long dashes. Use a full stop, a comma or a colon.</li>
-        </ul></div>
-      </div>
-      <div class="cblock">
-        <h3>CONTACT BLOCK</h3>
-        <ul class="contact">
-          <li><b>T</b>07348 580 359</li>
-          <li><b>E</b>support@vectoredge.co.uk</li>
-          <li><b>W</b>vectoredge.co.uk</li>
-          <li><b>IG</b>@vectoredge.co.uk</li>
-          <li><b>WA</b>wa.me/447348580359</li>
-          <li><b>A</b>Ruislip, West London · HA4</li>
-        </ul>
-        <p class="svc">Mon–Fri 9–5:30 · Sat 9–1<br>Vans · Shop windows · Office glass · Signs · Stickers &amp; labels · Workwear<br>Designed, cut and fitted in-house.</p>
-      </div>
+      <div class="plan"><div style="height:16mm;background:var(--ve-oxford);color:#fff"><b class="k-t">Headline</b><span class="k-txt">a real van, free mockup</span></div><div style="height:12mm;background:#fff;color:var(--ve-oxford)"><b class="k-t">Your name on a van</b><span class="k-txt">type it and see</span></div><div style="height:12mm;background:var(--ve-oxford);color:#fff"><b class="k-t">Design it online</b><span class="k-txt">six cards with prices</span></div><div style="height:11mm;background:var(--ve-oxford);color:#fff"><b class="k-t">Vans we have lettered</b><span class="k-txt">customers’ own jobs</span></div><div style="height:12mm;background:#fff;color:var(--ve-oxford)"><b class="k-t">See your price</b><span class="k-txt">pick the job</span></div><div style="height:14mm;background:#fff;color:var(--ve-oxford)"><b class="k-t">How it works</b><span class="k-txt">three steps, then the<br>free-fix promise</span></div><div style="height:11mm;background:#fff;color:var(--ve-oxford)"><b class="k-t">What we make</b><span class="k-txt">six cards</span></div><div style="height:10mm;background:#fff;color:var(--ve-oxford)"><b class="k-t">Where we go</b><span class="k-txt">postcode check</span></div><div style="height:10mm;background:#fff;color:var(--ve-oxford)"><b class="k-t">Questions</b><span class="k-txt">folded away</span></div><div style="height:12mm;background:var(--ve-yellow);color:var(--ve-oxford)"><b class="k-t">Last call</b><span class="k-txt">one button</span></div>
+        <p class="k-txt k-soft" style="margin-top:2.5mm">The home page, top to bottom</p></div>
+      <div class="shots"><div><img src="../assets/web/quote.jpg" alt=""><h3 class="k-t">Oxford: the quote form</h3><p class="k-txt">Four choices first, the rest behind the last one. One question at a time.</p></div><div><img src="../assets/web/prices.jpg" alt=""><h3 class="k-t">Paper: prices</h3><p class="k-txt">Prices in a straight column on the right, with the free-fix promise under them.</p></div><div><img src="../assets/web/col.jpg" alt=""><h3 class="k-t">Oxford: a category</h3><p class="k-txt">Picture, name, price in yellow, one line, one link. Four across, two on a phone.</p></div><div><img src="../assets/web/banner.jpg" alt=""><h3 class="k-t">Oxford: an editor</h3><p class="k-txt">The design on the left, numbered choices on the right, the price always in view.</p></div></div>
     </div>
-    <div class="corner"></div><div class="corner2"></div>
-    <div class="pn">12</div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>9</b></p>
+    <div class="k-edge"></div>
+  </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Parts of the website</h2>
+    <p class="intro k-txt">Use these as they are. Print has the same card, row, step and strip.</p>
+    <div class="b">
+
+      <div class="parts"><div><div class="demo" style="background:var(--ve-oxford);"><span class="k-btn">Get a free mockup</span><br><span class="k-btn" style="background:none;color:#fff;box-shadow:inset 0 0 0 .4mm #fff;margin-top:3mm">See prices</span> <span class="k-btn" style="background:var(--ve-blue);color:#fff;margin-left:2mm">On paper</span></div><h3 class="k-t">Buttons</h3><p class="k-txt">49 px high, round ends, words on one line. One full button in a section, the second is an outline.</p></div><div><div class="demo" style="background:var(--ve-oxford);"><div class="k-card ondark" style="color:#fff;width:62mm;padding:4mm 5mm"><b class="k-t">Window lettering</b><div class="k-price" style="font-size:13pt;margin:1.5mm 0">From £12</div><p class="k-txt" style="margin:0">Type your words, pick a font, colour and size.</p><div class="k-lab" style="color:var(--ve-yellow);margin-top:2mm;font-size:11pt">Design yours →</div></div></div><h3 class="k-t">Cards</h3><p class="k-txt">Square corners with the top right cut off. Picture, name, price, one line, one link. The whole card can be pressed.</p></div><div><div class="demo" style="background:var(--ve-oxford);"><div class="k-lab" style="color:#fff;font-size:11pt;margin-bottom:1.6mm">Width</div><div class="fld" style="width:50mm">200 <span style="float:right">cm</span></div><div style="display:flex;gap:2mm;margin-top:3mm"><div class="fld on">200 × 100</div><div class="fld">300 × 100</div></div></div><h3 class="k-t">Boxes and choices</h3><p class="k-txt">Label above, never inside. 48 px high. The chosen one gets a yellow line. The focus ring always shows for people who use a keyboard.</p></div><div><div class="demo" style="background:var(--ve-oxford);"><div class="k-cut" style="--cut:4mm;background:var(--ve-blue-deep);color:#fff;padding:4.5mm 5mm;width:72mm"><b class="k-t">If a letter lifts, we come back and fix it free</b><p class="k-txt" style="margin-top:1mm">The same goes for a bubble or a line that isn’t straight.</p></div></div><h3 class="k-t">The free-fix promise</h3><p class="k-txt">On the home page after the three steps, under the prices, and by the quote form. Same words every time.</p></div><div><div class="demo" style="background:var(--ve-oxford);"><p class="k-txt" style="font-weight:700;color:#fff;font-size:10pt;margin-bottom:3mm">We draw it, you check it. Nothing is cut until you say yes.</p><span class="k-btn">Send my request</span></div><h3 class="k-t">The line by the Send button</h3><p class="k-txt">Above the button on every form. After sending, three short lines say what happens next.</p></div><div><div class="demo" style="background:#fff;padding:0"><div style="height:7mm;background:var(--ve-yellow);color:var(--ve-oxford);font:700 9pt/7mm var(--ve-cond);text-align:center">Free mockup &amp; price in 48 hours →</div><div style="height:14mm;background:var(--ve-oxford);display:flex;align-items:center;justify-content:space-between;padding:0 4mm"><img src="../assets/logo-full-on-dark.svg" style="width:22mm" alt=""><span class="k-btn" style="font-size:9.5pt">Get a free mockup</span></div><div class="bar3"><i style="background:var(--ve-oxford);color:#fff">Call</i><i style="background:#25D366">WhatsApp</i><i style="background:var(--ve-yellow)">Free mockup</i></div></div><h3 class="k-t">Header and phone bar</h3><p class="k-txt">The on-dark logo, 180 px wide. On phones a bar stays at the bottom: call, WhatsApp, free mockup.</p></div></div>
+    </div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>10</b></p>
+    <div class="k-edge"></div>
+  </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Parts for print</h2>
+    <p class="intro k-txt">The same parts, measured for paper. They live in assets/shared.css, so change them there and rebuild, not in one file.</p>
+    <div class="b">
+
+      <div class="pp1">
+        <div class="demo2 bg-paper"><div class="k-grid k-g3" style="gap:4mm"><div class="k-card k-step"><div class="k-no">1</div><b class="k-t">Send a photo</b><p class="k-txt" style="margin-top:1mm">Your van or window, or just the model.</p></div><div class="k-card k-step"><div class="k-no">2</div><b class="k-t">Check the mockup</b><p class="k-txt" style="margin-top:1mm">Two rounds of changes are included.</p></div><div class="k-card k-step"><div class="k-no">3</div><b class="k-t">We fit it</b><p class="k-txt" style="margin-top:1mm">At your home, yard or shop.</p></div></div>
+          <div class="k-row" style="margin-top:3mm"><div><b class="k-t">Van lettering</b><p class="k-txt k-soft">Name, phone and services, fitted</p></div><div class="k-price"><small>From</small>£149</div></div>
+          <div class="k-row"><div><b class="k-t">Window lettering</b><p class="k-txt k-soft">Shop fronts, fitted</p></div><div class="k-price"><small>From</small>£180</div></div></div>
+        <div class="demo2 bg-white"><div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="" style="width:32mm"><div class="k-h2" style="font-size:15pt;white-space:nowrap">Job handover</div></div><div class="k-grid k-g3" style="margin-top:5mm"><div class="k-f"><b>Customer</b></div><div class="k-f"><b>Date</b></div><div class="k-f"><b>Job no.</b></div></div><div class="k-edge" style="--e:9mm"></div></div>
+        <div class="demo2 bg-oxford" style="padding:0"><div class="k-pic" style="--cut:0mm;height:100%;background:url(../assets/web/example-van-plumber.svg) 40% 50%/cover no-repeat"><div class="k-cap">Example design</div></div></div>
+      </div>
+      <table class="tb bot"><thead><tr><th style="width:44mm">Part</th><th style="width:78mm">Size</th><th>Rule</th></tr></thead><tbody>
+      <tr><td><b>Side margin</b></td><td>8 mm from the trim on small pieces, 12 to 15 on A4</td><td>One left edge all the way down. Words at least 5 mm inside the trim.</td></tr>
+      <tr><td><b>Bleed</b></td><td>3 mm; stickers 1.5 mm</td><td>Colour and pictures run into it. Words never do.</td></tr>
+      <tr><td><b>The edge</b></td><td>9 mm high on cards, 13 on A5, 16 on A4</td><td>Bottom right, or as the picture caption.</td></tr>
+      <tr><td><b>Contact strip</b></td><td>Logo, phone in yellow, web, one QR at least 18 mm wide</td><td>Same order on every piece. White margin round the code.</td></tr>
+      <tr><td><b>Pictures</b></td><td>300 dpi at the printed size</td><td>A drawn van says “Example design” until your own photo replaces it.</td></tr></tbody></table>
+    </div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>11</b></p>
+    <div class="k-edge"></div>
+  </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">What people need to know</h2>
+    <p class="intro k-txt">Before someone hands over their van or shop window, they want these answers. Give them plainly, close to the thing they are about to press or sign.</p>
+    <div class="b">
+
+      <table class="tb ask"><thead><tr><th style="width:62mm">They are thinking</th><th>We answer</th><th style="width:72mm">Where it goes</th></tr></thead><tbody><tr><td><b class="k-t">What will mine look like?</b></td><td>Show it. Their name on a van, or a free mockup on their own photo.</td><td class="k-soft">Home page box, every designer, flyers</td></tr><tr><td><b class="k-t">What does it cost?</b></td><td>The price, next to the thing. “From” only when it really varies.</td><td class="k-soft">Every card and row, the price list</td></tr><tr><td><b class="k-t">Is there more to pay?</b></td><td>No VAT to add. Say the travel charge and the smallest job in the same place as the price.</td><td class="k-soft">Prices, quote form, quote sheet</td></tr><tr><td><b class="k-t">What if I don’t like it?</b></td><td>The mockup is free. If you don’t like it, that’s the end of it.</td><td class="k-soft">By the form, on the quote</td></tr><tr><td><b class="k-t">Could you get it wrong?</b></td><td>We draw it, you check it. Nothing is cut until you say yes.</td><td class="k-soft">Right by Send, on the design proof</td></tr><tr><td><b class="k-t">What if it peels?</b></td><td>If a letter lifts, we come back and fix it free.</td><td class="k-soft">After the steps, under prices, aftercare card</td></tr><tr><td><b class="k-t">Do I lose the van for a day?</b></td><td>We fit it where you park. Lettering takes an hour or two, a full package half a day to a day.</td><td class="k-soft">Van page, leaflet</td></tr><tr><td><b class="k-t">How long will it last?</b></td><td>Black and white about five years outdoors, most colours about four.</td><td class="k-soft">Van page, aftercare, swatch card</td></tr></tbody></table>
+      <div class="bot k-grid" style="grid-template-columns:1fr 1.45fr;gap:9mm">
+        <div><h3 class="k-t">Check before it goes out</h3><div class="k-grid" style="gap:1.7mm;margin-top:2mm"><div class="k-tick"><i></i>Can they see the price without asking?</div><div class="k-tick"><i></i>Is it clear what happens after they send or call?</div><div class="k-tick"><i></i>Is there one thing to do, not three?</div><div class="k-tick"><i></i>Is every claim true and every picture ours or marked “Example”?</div></div></div>
+        <div><h3 class="k-t">Never</h3><p class="k-txt" style="margin-top:1.5mm">Countdowns. “Only 2 left.” Reviews we didn’t get. Extras ticked for them. “Most popular” on something that isn’t. A phone call as the only way to find out the price. A real date is fine: “Orders placed now ship after 3 January”.</p></div></div>
+    </div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>12</b></p>
+    <div class="k-edge"></div>
+  </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">How we sound</h2>
+    <p class="intro k-txt">Like the person who turns up to do the job. Say the plain thing about this van or this window, then stop.</p>
+    <div class="b">
+
+      <table class="tb say"><thead><tr><th style="width:50%">Write this</th><th>Not this</th></tr></thead><tbody><tr><td><b>Your name on the van, fitted where you park</b></td><td class="k-soft">The van that sells</td></tr><tr><td><b>Lettering for your shop window</b></td><td class="k-soft">The window that sells</td></tr><tr><td><b>Frosting and safety bands for office glass</b></td><td class="k-soft">Mark the glass. Make it your brand</td></tr><tr><td><b>Send us a photo of your van or window</b></td><td class="k-soft">Plain vans and blank windows don’t get calls</td></tr><tr><td><b>Black and white last about five years outdoors, most colours about four</b></td><td class="k-soft">What’s one job worth to you?</td></tr><tr><td><b>Two flat sides and the back doors</b></td><td class="k-soft">The biggest billboard you’ll ever own</td></tr><tr><td><b>We fit it where you park</b></td><td class="k-soft">We bring the workshop to you</td></tr><tr><td><b>The mockup is free. If you don’t like it, that’s the end of it</b></td><td class="k-soft">No cost, no obligation</td></tr><tr><td><b>If a letter lifts, we come back and fix it free</b></td><td class="k-soft">Fitted right, or we put it right</td></tr><tr><td><b>Signwriting, fitted at your address</b></td><td class="k-soft">Mobile signwriting, done properly</td></tr></tbody></table>
+      <div class="bot k-grid k-g3" style="gap:9mm">
+        <div><h3 class="k-t">Our one big line</h3><p class="k-h3" style="margin-top:2mm">Your van, your window,<br>your door. <span class="hi">Make them sell.</span></p><p class="k-txt" style="margin-top:2.5mm">Only as the front headline. Everything round it is plain fact.</p></div>
+        <div><h3 class="k-t">Do</h3><ul class="ls"><li>Short sentences, UK English, “van” not “vehicle solution”.</li><li>Give the number: £149, 48 hours, 75 cm.</li><li>Buttons say what happens: “Get a free mockup”, “Design yours”.</li></ul></div>
+        <div><h3 class="k-t">Don’t</h3><ul class="ls"><li>Exclamation marks, buzzwords, long dashes.</li><li>“Premium”, “stand out”, “take your business to the next level”.</li><li>“Cheapest”, “free fitting”, “+ VAT”, or anything about wraps.</li></ul></div></div>
+    </div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>13</b></p>
+    <div class="k-edge"></div>
+  </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Pictures, offer and facts</h2>
+    <p class="intro k-txt">If one of these changes, change it here, on the website and on the printed pieces the same day.</p>
+    <div class="b">
+
+      <div class="k-grid k-g3" style="gap:9mm">
+        <div><h3 class="k-t">Pictures</h3><ul class="ls"><li>Real jobs first: the whole van or window, daylight, calm background.</li><li>Name a customer only if they are already on the website, and use only a photo they are happy with.</li><li>No photo yet? Use a drawn example with our made-up company, KERVO, and mark it “Example design”.</li><li>Never put a design into a photo of a real job and pass it off as done.</li><li>Every website picture has a short description for people who can’t see it.</li></ul></div>
+        <div><h3 class="k-t">The offer, word for word</h3><ul class="ls"><li>Free mockup &amp; price in 48 hours.</li><li>Two rounds of changes included.</li><li>We draw it, you check it. Nothing is cut until you say yes.</li><li>If a letter lifts, we come back and fix it free. The same goes for a bubble or a line that isn’t straight.</li><li>No VAT to add.</li></ul></div>
+        <div><h3 class="k-t">Facts</h3><ul class="ls"><li>No travel charge in HA1 to HA6, UB8 to UB10 and WD3. £25 or less up to an hour away, £50 up to 90 minutes.</li><li>Smallest fitted job £120. Free UK delivery from £50.</li><li>No washing for 3 days. Then by hand, or a jet wash from 75 cm, never at an edge.</li><li>Outdoors: about 5 years in black or white, 4 in most colours.</li><li>Safety bands on glass doors at the Approved Document K heights.</li></ul></div></div>
+      <div class="bot k-cut" style="--cut:6mm;background:var(--ve-oxford);color:#fff;padding:7mm 9mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:9mm;align-items:center">
+        <div><span style="font:400 27pt/1 var(--ve-display);color:var(--ve-yellow)">07348 580 359</span><p class="k-txt">Call or WhatsApp</p></div>
+        <p class="k-txt">support@vectoredge.co.uk<br>vectoredge.co.uk<br>@vectoredge.co.uk</p>
+        <p class="k-txt">Ruislip, West London, HA4<br>Mon–Fri 9–5:30, Sat 9–1<br>Not VAT registered</p></div>
+    </div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>14</b></p>
+    <div class="k-edge"></div>
+  </section>
+  <section class="page bg-paper ">
+    <h2 class="k-h2">Seventeen design rules</h2>
+    <p class="intro k-txt">The last check before anything is printed or goes online.</p>
+    <div class="b">
+<div class="rules"><div><i>1</i><div><h3 class="k-t">Fewer lines</h3><p class="k-txt">Line things up by their edges. Draw a line only where rows need splitting.</p></div></div><div><i>2</i><div><h3 class="k-t">Title and preview picture</h3><p class="k-txt">Each web page has its own title, description and picture for when it is shared.</p></div></div><div><i>3</i><div><h3 class="k-t">Smooth, or still</h3><p class="k-txt">24 frames a second or more, short, and off for people who switch movement off.</p></div></div><div><i>4</i><div><h3 class="k-t">One hue</h3><p class="k-txt">Darks, tints, lines and shadows are all mixed from Oxford blue.</p></div></div><div><i>5</i><div><h3 class="k-t">Buttons on one line</h3><p class="k-txt">If the words don’t fit, use fewer words.</p></div></div><div><i>6</i><div><h3 class="k-t">Eased gradients</h3><p class="k-txt">Where a colour fades, it fades softly at both ends.</p></div></div><div><i>7</i><div><h3 class="k-t">Slashed zeros in codes</h3><p class="k-txt">Postcodes, serial and order numbers use the zero with a slash.</p></div></div><div><i>8</i><div><h3 class="k-t">Fade as one</h3><p class="k-txt">When things overlap and fade, fade the group, not each piece.</p></div></div><div><i>9</i><div><h3 class="k-t">Highlights stick out</h3><p class="k-txt">The yellow stands proud of the letters and leaves the next line alone.</p></div></div><div><i>10</i><div><h3 class="k-t">Use this system</h3><p class="k-txt">Three fonts, these colours, these parts. Nothing invented for one page.</p></div></div><div><i>11</i><div><h3 class="k-t">Keep the focus ring</h3><p class="k-txt">People who use a keyboard must see where they are.</p></div></div><div><i>12</i><div><h3 class="k-t">Nothing scrolls sideways</h3><p class="k-txt">Check at 320 px, on a real phone and on a tablet.</p></div></div><div><i>13</i><div><h3 class="k-t">No thin small text</h3><p class="k-txt">On screen 14 px at weight 500 or more. In print 7.5 pt.</p></div></div><div><i>14</i><div><h3 class="k-t">Hurry in words</h3><p class="k-txt">Say the real date. No clocks, no flashing.</p></div></div><div><i>15</i><div><h3 class="k-t">Full screens that fit</h3><p class="k-txt">Full-height screens allow for the phone’s own bars (svh).</p></div></div><div><i>16</i><div><h3 class="k-t">Tint the shadows</h3><p class="k-txt">A shadow takes the colour it falls on, so it is dark blue, not grey.</p></div></div><div><i>17</i><div><h3 class="k-t">Hang the quote marks</h3><p class="k-txt">Quote marks sit outside the edge, so the words line up.</p></div></div></div>
+    </div>
+    <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>15</b></p>
+    <div class="k-edge"></div>
   </section>
 </body>
 </html>

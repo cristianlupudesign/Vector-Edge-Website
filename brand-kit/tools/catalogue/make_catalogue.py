@@ -40,7 +40,7 @@ for g in sorted(groups,key=gkey):
   <details><summary>Files</summary><ul class="files">{outs}</ul></details>
 </article>''')
     secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{esc(g)}</span><em>{len(groups[g])}</em></h2><div class="grid">{"".join(cards)}</div></div></section>')
-shutil.copy(KIT+'/assets/logo-full-on-blue.svg',OUT+'/img/logo-full-on-blue.svg'); files['img/logo-full-on-blue.svg']=OUT+'/img/logo-full-on-blue.svg'
+shutil.copy(KIT+'/assets/logo-full-on-dark.svg',OUT+'/img/logo-full-on-dark.svg'); files['img/logo-full-on-dark.svg']=OUT+'/img/logo-full-on-dark.svg'
 tpl=open(os.path.join(os.path.dirname(__file__),'catalogue.tpl.html')).read()
 page=tpl.replace('{{NAV}}',''.join(nav)).replace('{{SECTIONS}}',''.join(secs)).replace('{{COUNT}}',str(count))
 open(OUT+'/vector-edge-brand-kit.html','w').write(page)

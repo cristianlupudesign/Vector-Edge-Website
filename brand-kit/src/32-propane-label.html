@@ -8,38 +8,32 @@
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
   /* Propane canister band: 150 x 50 mm trim + 3 mm bleed = 156 x 56 mm.
-     Fit it so the manufacturer's own label and warnings stay fully visible. */
-  .page { width: 156mm; height: 56mm; background: var(--ve-white); }
+     Fit it so the manufacturer's own label and warnings stay fully visible.
+     The hazard words are the standard ones: do not shorten them or set them smaller than 7 pt. */
+  .page { width: 156mm; height: 56mm; }
+  .id { position: absolute; left: 0; top: 0; bottom: 0; width: 45mm; }
+  .id > * { position: absolute; left: 8mm; }
+  .id .logo { top: 8.5mm; width: 29mm; }
+  .id .k-h2 { top: 24.5mm; font-size: 25pt; line-height: 1; }
+  .id .k-t { top: 36.5mm; font-size: 9.5pt; line-height: 1.15; }
 
-  .id { position: absolute; left: 0; top: 0; bottom: 0; width: 53mm; background: var(--ve-oxford); color: var(--ve-white); overflow: hidden; }
-  .id .logo { position: absolute; left: 8mm; top: 8mm; width: 27mm; }
-  .id .name { position: absolute; left: 8mm; top: 20.5mm; font-family: var(--ve-display); font-size: 33pt; line-height: 0.9; letter-spacing: 0.01em; }
-  .id .use { position: absolute; left: 8mm; top: 33.6mm; font-family: var(--ve-cond); font-weight: 700; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ve-yellow); }
-  .id .shard { position: absolute; left: 0; bottom: -0.5mm; width: 40mm; height: 6.5mm; transform: none; background: var(--ve-yellow);
-               clip-path: polygon(0 0, 35mm 0, 30mm 100%, 0 100%); }
-  .id .slab { position: absolute; right: -1mm; top: 0; bottom: 0; width: 6mm; background: var(--ve-blue);
-              clip-path: polygon(4.6mm 0, 100% 0, 100% 100%, 0 100%); }
-
-  .pics { position: absolute; left: 57mm; top: 8mm; display: flex; flex-direction: column; gap: 1mm; }
+  .pics { position: absolute; left: 49mm; top: 8mm; display: grid; gap: 2mm; }
   .pics img { width: 19mm; height: 19mm; display: block; }
 
-  .haz { position: absolute; left: 78.5mm; right: 8mm; top: 7.6mm; }
-  .sig { font-family: var(--ve-display); font-size: 15pt; letter-spacing: 0.08em; line-height: 1; color: #C8000D; }
-  .hs { font-family: var(--ve-body); font-weight: 700; font-size: 7.4pt; line-height: 1.22; margin-top: 1mm; }
-  .ps { font-family: var(--ve-body); font-size: 5.7pt; line-height: 1.25; margin-top: 1.6mm; color: var(--ve-charcoal); }
-  .rule2 { height: 0; border-top: 0.25mm solid var(--ve-rule); margin: 1.6mm 0 1.4mm; }
-  .carry { font-family: var(--ve-cond); font-weight: 700; font-size: 7pt; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ve-blue); }
+  .haz { position: absolute; left: 71mm; right: 8mm; top: 7.6mm; }
+  .sig { font: 400 17pt/1 var(--ve-display); letter-spacing: .03em; color: #C8000D; }
+  .hs { font: 700 8.4pt/1.2 var(--ve-body); margin-top: .4mm; }
+  .ps { font: 500 7.7pt/1.2 var(--ve-body); margin-top: 1.1mm; }
+  .carry { font-size: 8pt; line-height: 1.12; margin-top: 1.3mm; padding-top: 1.3mm; border-top: .25mm solid var(--ve-rule); color: var(--ve-oxford); }
 </style>
 </head>
 <body class="one-ink">
   <div class="screen-label">Propane canister band · 150 × 50 mm + 3 mm bleed</div>
-  <section class="page">
-    <div class="id">
+  <section class="page bg-white">
+    <div class="id bg-oxford">
       <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
-      <div class="name">PROPANE</div>
-      <div class="use">Torch fuel · Keep it secured</div>
-      <div class="slab"></div>
-      <div class="shard"></div>
+      <div class="k-h2">Propane</div>
+      <div class="k-t">Torch fuel<br>Keep it secured</div>
     </div>
     <div class="pics">
       <img src="../assets/ghs/ghs02-flame.svg" alt="Flammable">
@@ -49,8 +43,7 @@
       <div class="sig">DANGER</div>
       <div class="hs">Extremely flammable gas. Contains gas under pressure; may explode if heated.</div>
       <div class="ps">Keep away from heat, hot surfaces, sparks, open flames and other ignition sources. No smoking. Leaking gas fire: do not extinguish unless the leak can be stopped safely. In case of leakage, eliminate all ignition sources. Protect from sunlight. Store in a well-ventilated place.</div>
-      <div class="rule2"></div>
-      <div class="carry">Close the valve after use<br>Carry upright and secured, never in the cab</div>
+      <div class="k-t carry">Close the valve after use<br>Carry upright and secured, never in the cab</div>
     </div>
   </section>
 </body>

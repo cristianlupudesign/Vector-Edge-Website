@@ -9,51 +9,49 @@
 <style>
   /* A4 landscape print-and-cut: 8 labels per sheet, 100 x 40 mm. Pages 1-2 artwork, page 3 magenta cut lines
      (same layout for both sheets). Each label's art bleeds 1.5 mm. */
-  .page { width: 297mm; height: 210mm; background: var(--ve-white); }
+  .page { width: 297mm; height: 210mm; --e: 7.5mm; }
   .grid { position: absolute; left: 46.5mm; top: 18mm; display: grid; grid-template-columns: 100mm 100mm; gap: 4mm; }
   .st { position: relative; width: 100mm; height: 40mm; }
-  .st .art { position: absolute; inset: -1.5mm; overflow: hidden; background: var(--ve-white); }
+  .st .art { position: absolute; inset: -1.5mm; overflow: hidden; }
   .cutpage .st .art { display: none; }
   .cutpage .st { outline: 0.25mm solid #FF00FF; }
   .cutpage .note, .cutpage .ttl { visibility: hidden; }
 
-  .art .side { position: absolute; left: 0; top: 0; bottom: 0; width: 22mm; background: var(--ve-oxford); clip-path: polygon(0 0, 100% 0, calc(100% - 7mm) 100%, 0 100%); }
-  .art .side img { position: absolute; left: 4.6mm; top: 14.4mm; width: 11mm; }
-  .art .fr { position: absolute; inset: 1.5mm; border: 0.4mm solid var(--ve-oxford); }
-  .art .nm { position: absolute; left: 24mm; right: 6mm; top: 50%; transform: translateY(-58%); font-family: var(--ve-display); font-size: 30pt; line-height: 0.88; color: var(--ve-oxford); }
-  .art .ws { position: absolute; left: 24mm; bottom: 5mm; font-family: var(--ve-cond); font-weight: 700; font-size: 6.8pt; letter-spacing: 0.14em; color: var(--ve-muted); }
-  .art .bar { position: absolute; right: 1.5mm; top: 1.5mm; bottom: 1.5mm; width: 4mm; }
-  .c0 .bar { background: var(--ve-blue); } .c1 .bar { background: var(--ve-yellow); }
-  .blank .nm { top: auto; bottom: 12.5mm; transform: none; height: 0; border-bottom: 0.35mm solid #9a9a92; right: 12mm; }
-  .blank .hint { position: absolute; left: 24mm; top: 7mm; font-family: var(--ve-display); font-size: 8pt; letter-spacing: 0.18em; color: #9a9a92; }
+  /* positions inside .art: the cut line is 1.5 mm in from its edge */
+  .art img { position: absolute; left: 7mm; top: 13mm; width: 13mm; }
+  .art .k-h2 { position: absolute; left: 25mm; top: 13.2mm; font-size: 28pt; line-height: 1; white-space: nowrap; }
+  .art .k-txt { position: absolute; left: 25mm; bottom: 6mm; font-size: 8pt; line-height: 1; }
+  .blank .art { box-shadow: inset 0 0 0 1mm var(--ve-tint); } /* in the bleed only: shows where a white label is, cut away */
+  .blank .k-lab { position: absolute; left: 25mm; top: 7mm; }
+  .blank .line { position: absolute; left: 25mm; right: 8mm; top: 26mm; border-bottom: .35mm solid var(--ve-field); }
 
-  .ttl { position: absolute; left: 46.5mm; top: 10mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.18em; color: #9a9a92; }
-  .note { position: absolute; left: 46.5mm; right: 46.5mm; bottom: 9mm; display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; color: #9a9a92; letter-spacing: 0.04em; }
+  .ttl { position: absolute; left: 46.5mm; top: 10.4mm; color: var(--ve-muted); }
+  .note { position: absolute; left: 46.5mm; right: 46.5mm; bottom: 9mm; color: var(--ve-muted); font-size: 7.5pt; line-height: 1.2; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
   <div class="screen-label">Storage & shelf labels · A4 landscape · 100 × 40 mm · sheets 1–2 artwork, page 3 cut lines</div>
   <template id="sheet">
-    <div class="ttl"></div>
+    <div class="ttl k-lab"></div>
     <div class="grid"></div>
-    <div class="note"><span>Print on white matt sticker vinyl, or on card to slide into shelf-edge holders. Kiss-cut on the magenta lines (page 3).</span><span>VECTOR EDGE</span></div>
+    <div class="note k-txt"><span>Print on white matt sticker vinyl, or on card to slide into shelf-edge holders. Kiss-cut on the magenta lines (page 3).</span><span>Vector Edge</span></div>
   </template>
-  <section class="page" data-s="1"></section>
-  <section class="page" data-s="2"></section>
-  <section class="page cutpage" data-s="1"></section>
+  <section class="page bg-white" data-s="1"></section>
+  <section class="page bg-white" data-s="2"></section>
+  <section class="page bg-white cutpage" data-s="1"></section>
 <script>
   const sheets = {
     1: ['Vinyl offcuts', 'Application tape', 'Laminate', 'Printed stock', 'Finished orders', 'Returns', 'Sign blanks', 'Fixings'],
     2: ['To be fitted', 'Packaging', 'Samples &amp; swatches', 'Cleaning &amp; prep', '', '', '', ''],
   };
-  const label = (n, i) => n
-    ? `<div class="st c${i % 2}"><div class="art"><div class="side"><img src="../assets/logo-mark.svg" alt=""></div><div class="fr"></div><div class="bar"></div><div class="nm"${n.replace('&amp;','&').length > 16 ? ' style="font-size:25pt"' : ''}>${n}</div><div class="ws">VECTOR EDGE · WORKSHOP</div></div></div>`
-    : `<div class="st c${i % 2} blank"><div class="art"><div class="side"><img src="../assets/logo-mark.svg" alt=""></div><div class="fr"></div><div class="bar"></div><div class="hint">CONTENTS</div><div class="nm"></div><div class="ws">VECTOR EDGE · WORKSHOP</div></div></div>`;
+  const label = (n) => n
+    ? `<div class="st"><div class="art bg-oxford"><img src="../assets/logo-mark.svg" alt=""><div class="k-h2">${n}</div><div class="k-txt k-soft">Vector Edge workshop</div><div class="k-edge"></div></div></div>`
+    : `<div class="st blank"><div class="art bg-white"><img src="../assets/logo-mark.svg" alt=""><div class="k-lab k-soft">Contents</div><div class="line"></div><div class="k-txt k-soft">Vector Edge workshop</div></div></div>`;
   const tpl = document.getElementById('sheet');
   document.querySelectorAll('.page').forEach((pg) => {
     pg.appendChild(tpl.content.cloneNode(true));
     const s = pg.dataset.s;
-    pg.querySelector('.ttl').textContent = `STORAGE & SHELF LABELS · SHEET ${s} OF 2 · 100 × 40 MM`;
+    pg.querySelector('.ttl').textContent = `Storage & shelf labels · sheet ${s} of 2 · 100 × 40 mm`;
     pg.querySelector('.grid').innerHTML = sheets[s].map(label).join('');
   });
 </script>

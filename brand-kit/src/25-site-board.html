@@ -8,34 +8,28 @@
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
   /* Site / job board: 1220 x 610 mm (half 8x4 sheet) + 3 mm bleed. Correx (temporary) or 3 mm Dibond (long term).
-     Phone cap height ≈ 105 mm and logo 600 mm wide: readable from 10 m+. Keep 40 mm clear of the edges for fixings. */
-  .page { width: 1226mm; height: 616mm; background: var(--ve-white); }
-  .by { position: absolute; left: 63mm; top: 52mm; font-family: var(--ve-display); font-size: 120pt; letter-spacing: 0.22em; line-height: 1; color: var(--ve-oxford); }
-  .logo { position: absolute; left: 60mm; top: 110mm; width: 600mm; }
-  .right { position: absolute; right: 63mm; top: 88mm; text-align: right; font-family: var(--ve-display); font-size: 205pt; line-height: 0.9; color: var(--ve-oxford); }
-  .right span { color: var(--ve-blue); }
-  .right small { display: block; margin-top: 8mm; font-family: var(--ve-cond); font-weight: 600; font-size: 70pt; line-height: 1; color: var(--ve-muted); }
-  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 226mm; background: var(--ve-oxford); }
-  .shard { position: absolute; right: 0; bottom: 226mm; width: 560mm; height: 26mm; background: var(--ve-yellow); clip-path: polygon(34mm 0, 100% 0, 100% 100%, 0 100%); transform: none; }
-  .slab { position: absolute; right: 0; bottom: 226mm; width: 300mm; height: 52mm; background: var(--ve-blue); clip-path: polygon(68mm 0, 100% 0, 100% 100%, 0 100%); }
-  .call { position: absolute; left: 63mm; bottom: 172mm; font-family: var(--ve-display); font-size: 70pt; letter-spacing: 0.2em; line-height: 1; color: var(--ve-yellow); }
-  .phone { position: absolute; left: 58mm; bottom: 30mm; font-family: var(--ve-display); font-size: 425pt; line-height: 1; color: var(--ve-white); }
-  .web { position: absolute; right: 63mm; bottom: 52mm; text-align: right; font-family: var(--ve-cond); font-weight: 600; font-size: 150pt; line-height: 1; color: var(--ve-yellow); }
-  .web small { display: block; font-family: var(--ve-display); font-weight: 400; font-size: 70pt; letter-spacing: 0.16em; color: var(--ve-white); margin-bottom: 8mm; }
+     Phone digits are about 115 mm high and the logo 520 mm wide: readable from 10 m or more. Keep 40 mm clear of the edges for fixings. */
+  .page { width: 1226mm; height: 616mm; }
+  .by { position: absolute; left: 63mm; top: 58mm; font-size: 150pt; }
+  .logo { position: absolute; left: 63mm; top: 130mm; width: 520mm; }
+  .right { position: absolute; left: 690mm; top: 58mm; font-size: 255pt; }
+  .in { position: absolute; left: 690mm; top: 316mm; font-size: 69pt; line-height: 1; color: var(--ve-muted-dark); white-space: nowrap; }
+  .k-foot { height: 244mm; padding: 0; }
+  .k-foot .k-phone { position: absolute; left: 60mm; top: 48mm; font-size: 462pt; line-height: 1; white-space: nowrap; }
+  .k-foot .k-say { position: absolute; left: 905mm; top: 48mm; font-size: 78pt; line-height: 1.3; white-space: nowrap; }
+  .k-foot .k-say b { display: block; font: 700 128pt/1 var(--ve-cond); text-transform: uppercase; margin-bottom: 9mm; }
 </style>
 </head>
 <body>
   <div class="screen-label">Site board · 1220 × 610 mm + 3 mm bleed · Correx / Dibond</div>
-  <section class="page">
-    <div class="by">Signage by</div>
-    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
-    <div class="right">Mobile<br>signwriting<br><span>West London</span><small>Designed, cut and fitted in-house.</small></div>
-    <div class="shard"></div>
-    <div class="slab"></div>
-    <div class="band">
-      <div class="call">Want yours? Call</div>
-      <div class="phone">07348 580 359</div>
-      <div class="web"><small>Free mockup</small>vectoredge.co.uk</div>
+  <section class="page bg-oxford">
+    <div class="by k-h1">Signage by</div>
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <div class="right k-h1">Mobile<br>signwriting<br><span class="hi">West London</span></div>
+    <div class="in k-txt">Designed, cut and fitted in-house.</div>
+    <div class="k-foot yellow">
+      <span class="k-phone">07348 580 359</span>
+      <div class="k-say"><b>Want yours?<br>Call us</b>Free mockup<br>vectoredge.co.uk</div>
     </div>
   </section>
 </body>
