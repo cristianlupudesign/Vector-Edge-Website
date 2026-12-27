@@ -16,7 +16,7 @@
    "notes":"Prints on any office printer on plain paper. It has order details, a 12-line item table, Packed by and Checked boxes, and an In the box tick list. Add your return address where it says [Return address]."},
   {"src":"42a-roll-end-labels.html","title":"Vinyl roll labels","group":"Workshop & van","size":"A4 · 14 × 70×35 mm · artwork + cut lines",
    "outputs":["print/42a-roll-end-labels.pdf"],"previews":["previews/42a-roll-end-labels-1.png","previews/42a-roll-end-labels-2.png"],
-   "notes":"Write-in labels for roll ends or roll cores: colour, code/brand, width, date opened and finish tick boxes. Tab colours rotate blue, yellow, charcoal and white, so you can colour-code by range or supplier. Print on white matt sticker vinyl and write with a fine permanent marker."},
+   "notes":"Write-in labels for roll ends or roll cores: colour, code/brand, width, date opened and finish tick boxes. Tab colours rotate blue, yellow, Oxford blue and white, so you can colour-code by range or supplier. Print on white matt sticker vinyl and write with a fine permanent marker."},
   {"src":"42b-storage-labels.html","title":"Storage and shelf labels","group":"Workshop & van","size":"A4 landscape · 16 × 100×40 mm · 2 sheets + cut lines",
    "outputs":["print/42b-storage-labels.pdf"],"previews":["previews/42b-storage-labels-1.png","previews/42b-storage-labels-2.png"],
    "notes":"Sheet 1: Vinyl offcuts, Application tape, Laminate, Printed stock, Finished orders, Returns, Sign blanks, Fixings. Sheet 2: To be fitted, Packaging, Samples & swatches, Cleaning & prep, and 4 blank write-in labels. Page 3 is the cut lines, which are the same for both sheets. Print on sticker vinyl, or on card for shelf-edge holders."},

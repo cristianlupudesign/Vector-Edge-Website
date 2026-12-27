@@ -37,7 +37,7 @@
       "previews/21-workwear-artwork-5.png",
       "previews/21-workwear-artwork-6.png"
     ],
-    "notes": "DTF-ready transfers: left chest 90 mm (light and dark garments), full back 280 mm (light and dark), hi-vis back 250 mm (mono charcoal), cap front 60 mm. Use the -dark files on charcoal, black and navy; the -light files on white and grey. Print at 100% — the PNGs carry 300 dpi pixel dimensions."
+    "notes": "DTF-ready transfers: left chest 90 mm (light and dark garments), full back 280 mm (light and dark), hi-vis back 250 mm (mono charcoal), cap front 60 mm. Use the -dark files on charcoal, black and navy; the -light files on white and grey. Print at 100%: the PNGs carry 300 dpi pixel dimensions."
   },
   {
     "src": "22-van-livery.html",
@@ -67,7 +67,7 @@
       "previews/23-magnetic-door-sign-2.png",
       "previews/23-magnetic-door-sign-3.png"
     ],
-    "notes": "An aggressive arrowhead shape: a nose pointing forward, a deep stepped notch taken from the logo mark, and a clipped back corner. It's near-black with a blue wedge in the nose, a yellow slash band, and italic lettering that leans like the logo. Corners are rounded at 10 mm and no angle is sharper than about 95°, so it still sits flat and won't peel at speed. Page 1 is the offside (driver) door and page 2 the nearside (passenger) door. The shape is mirrored so the nose points forward on both doors, but the lettering is never mirrored. Pages 3–4 are the cut lines. Print on 0.85 mm white magnetic sheet with a gloss laminate. Fit on a flat, clean, dry door panel, clear of swage lines and handles. Take them off to wash the van and store them flat."
+    "notes": "An aggressive arrowhead shape: a nose pointing forward, a deep stepped notch taken from the logo mark, and a clipped back corner. It's Oxford blue with a Vector blue wedge in the nose, a yellow slash band, and italic lettering that leans like the logo. Corners are rounded at 10 mm and no angle is sharper than about 95°, so it still sits flat and won't peel at speed. Page 1 is the offside (driver) door and page 2 the nearside (passenger) door. The shape is mirrored so the nose points forward on both doors, but the lettering is never mirrored. Pages 3–4 are the cut lines. Print on 0.85 mm white magnetic sheet with a gloss laminate. Fit on a flat, clean, dry door panel, clear of swage lines and handles. Take them off to wash the van and store them flat."
   },
   {
     "src": "24-a-board.html",
@@ -121,7 +121,7 @@
       "previews/27-hard-hat-sticker-1.png",
       "previews/27-hard-hat-sticker-2.png"
     ],
-    "notes": "Hard hat sticker: print on conformable white vinyl with laminate, die-cut with 3 mm corners. Fleet number “VE 01” for the van/kit: cut vinyl in blue + charcoal, change the number per vehicle."
+    "notes": "Hard hat sticker: print on conformable white vinyl with laminate, die-cut with 3 mm corners. Fleet number “VE 01” for the van/kit: cut vinyl in Vector blue + dark blue, change the number per vehicle."
   },
   {
     "src": "28-opening-hours-vinyl.html",
@@ -134,6 +134,6 @@
     "previews": [
       "previews/28-opening-hours-vinyl-1.png"
     ],
-    "notes": "Single-colour white cut vinyl. The charcoal background is a preview of the glass only — it is one separate rectangle, so hide or delete it in the cutting software and cut the white. Minimum stroke ≈ 3 mm, so it weeds cleanly."
+    "notes": "Single-colour white cut vinyl. The charcoal background is a preview of the glass only: it is one separate rectangle, so hide or delete it in the cutting software and cut the white. Minimum stroke ≈ 3 mm, so it weeds cleanly."
   }
 ]

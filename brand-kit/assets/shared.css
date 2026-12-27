@@ -8,13 +8,16 @@
   /* Brand colours (from the logo + vectoredge.co.uk theme) */
   --ve-blue: #0057FF;      /* Primary. Logo blue. */
   --ve-yellow: #E5E521;    /* Accent. Logo shard, CTAs, highlights. */
-  --ve-charcoal: #2B2B2B;  /* Text + dark grounds. Never pure black. */
+  --ve-oxford: #00205C;    /* The dark: dark grounds, headlines, text. Same as the website. */
+  --ve-charcoal: #2B2B2B;  /* One-ink printing only: forms, labels, tiny print. Never pure black. */
   --ve-paper: #F7F7F5;     /* Off-white ground. */
   --ve-white: #FFFFFF;
-  --ve-rule: #D9D9D2;      /* Hairlines, dividers. */
-  --ve-muted: #55554F;     /* Secondary text on light. */
+  --ve-rule: #D3DAE8;      /* Hairlines, dividers: a tint of Oxford. */
+  --ve-muted: #45557A;     /* Secondary text on light: Oxford, softened. */
+  --ve-muted-dark: #B9C7E4; /* Secondary text on Oxford and Deep blue. */
   --ve-blue-deep: #0040BD; /* Blue shade for depth on large blue fields. */
 
+  --ve-head: 'VE Headline', 'Barlow Condensed', 'Arial Narrow', sans-serif;  /* Headlines. */
   --ve-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
   --ve-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --ve-body: 'Barlow', Arial, sans-serif;
@@ -25,10 +28,10 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #8d8d88; }
+html, body { background: #8a90a0; }
 body {
   font-family: var(--ve-cond);
-  color: var(--ve-charcoal);
+  color: var(--ve-oxford);
   -webkit-font-smoothing: antialiased;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -51,23 +54,25 @@ body {
 
 /* Grounds */
 .bg-blue { background: var(--ve-blue); color: var(--ve-white); }
-.bg-yellow { background: var(--ve-yellow); color: var(--ve-charcoal); }
-.bg-charcoal { background: var(--ve-charcoal); color: var(--ve-white); }
+.bg-yellow { background: var(--ve-yellow); color: var(--ve-oxford); }
+.bg-oxford { background: var(--ve-oxford); color: var(--ve-white); }
 .bg-paper { background: var(--ve-paper); }
 .bg-white { background: var(--ve-white); }
 
 /* Type helpers */
 .display { font-family: var(--ve-display); font-weight: 400; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.01em; }
+.head { font-family: var(--ve-head); font-weight: 400; text-transform: uppercase; line-height: 0.9; }
 .eyebrow { font-family: var(--ve-display); text-transform: uppercase; letter-spacing: 0.18em; }
 .cond { font-family: var(--ve-cond); }
 .body { font-family: var(--ve-body); }
 .upper { text-transform: uppercase; }
 .c-blue { color: var(--ve-blue); }
 .c-yellow { color: var(--ve-yellow); }
+.c-oxford { color: var(--ve-oxford); }
 .c-charcoal { color: var(--ve-charcoal); }
 .c-white { color: var(--ve-white); }
 .c-muted { color: var(--ve-muted); }
-.hl { background: var(--ve-yellow); color: var(--ve-charcoal); padding: 0 0.12em; }
+.hl { background: var(--ve-yellow); color: var(--ve-oxford); padding: 0 0.12em; }
 
 /* Logo images: use <img class="logo" src="../assets/logo-full.svg"> and size via width */
 img.logo, img.mark, img.qr { display: block; }
@@ -92,8 +97,14 @@ img.logo, img.mark, img.qr { display: block; }
 /* Hairline rule */
 .rule { height: 0; border-top: 0.25mm solid var(--ve-rule); }
 
-/* "Job sheet" box from the website: hard offset shadow */
-.jobsheet { background: var(--ve-white); border: 0.5mm solid var(--ve-charcoal); box-shadow: 2mm 2mm 0 rgba(43,43,43,0.12); }
+/* "Job sheet" box: hard offset shadow, tinted with the brand's dark */
+.jobsheet { background: var(--ve-white); border: 0.5mm solid var(--ve-oxford); box-shadow: 2mm 2mm 0 rgba(0,32,92,0.12); }
+
+/* Forms and labels printed in one black ink: put class="one-ink" on <body>. Grounds stay Oxford. */
+.one-ink { color: var(--ve-charcoal); --ve-muted: #55554F; --ve-rule: #D9D9D2; }
+
+/* Highlight behind one word in a Bebas headline: stands proud of the capitals, never cuts the line above. */
+.hi { color: var(--ve-oxford); padding: 0 0.12em 0 0.07em; background: linear-gradient(var(--ve-yellow), var(--ve-yellow)) 0 0.13em / 100% 0.82em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* Label shown on screen only (not printed) */
 .screen-label { font: 600 11px/1.2 'Barlow', sans-serif; color: #fff; width: 100%; letter-spacing: 0.04em; text-transform: uppercase; }

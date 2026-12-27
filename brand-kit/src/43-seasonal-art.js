@@ -34,7 +34,7 @@
   // Generic shop front with window graphics (evergreen theme). w x h user units.
   function shopfront(w, h, o) {
     o = o || {};
-    const C = o.charcoal || '#2B2B2B', B = '#0057FF', Y = '#E5E521', W = '#FFFFFF';
+    const C = o.charcoal || '#00205C', B = '#0057FF', Y = '#E5E521', W = '#FFFFFF';
     const fascia = h * 0.16, gx = w * 0.06, gy = fascia + h * 0.06, gw = w * 0.6, gh = h * 0.68, dx = gx + gw + w * 0.04, dw = w - dx - w * 0.06;
     const frost = `<rect x="${gx}" y="${gy + gh * 0.56}" width="${gw}" height="${gh * 0.16}" fill="#DDE7FF" opacity=".85"/>
       ${[...Array(9)].map((_, i) => `<rect x="${gx + gw * 0.06 + i * gw * 0.1}" y="${gy + gh * 0.6}" width="${gw * 0.05}" height="${gh * 0.08}" fill="${W}" opacity=".9"/>`).join('')}`;

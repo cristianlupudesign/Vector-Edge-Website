@@ -37,7 +37,7 @@
     "previews": [
       "previews/04-envelope-dl-1.png"
     ],
-    "notes": "For overprinting stock DL envelopes (plain or window). The dashed window guide is screen-only. Return line is 'Ruislip, West London · HA4' only — add a full postal address if you want undeliverables returned."
+    "notes": "For overprinting stock DL envelopes (plain or window). The dashed window guide is screen-only. Return line is 'Ruislip, West London · HA4' only: add a full postal address if you want undeliverables returned."
   },
   {
     "src": "05-quote-invoice.html",
@@ -93,13 +93,13 @@
       "previews/08-aftercare-card-1.png",
       "previews/08-aftercare-card-2.png"
     ],
-    "notes": "Leave one with every fitted job. General cut-vinyl care advice — check it matches the manufacturer guidance for the vinyl you use. 350–400 gsm silk recommended. QR goes to vectoredge.co.uk. The back asks for a review: its QR goes to vectoredge.co.uk/pages/review."
+    "notes": "Leave one with every fitted job. General cut-vinyl care advice: check it matches the manufacturer guidance for the vinyl you use. 350–400 gsm silk recommended. QR goes to vectoredge.co.uk. The back asks for a review: its QR goes to vectoredge.co.uk/pages/review."
   },
   {
     "src": "09-brand-guidelines.html",
     "title": "Brand guidelines",
     "group": "Brand core",
-    "size": "A4 landscape · 297×210 mm + 3 mm bleed · 6 pages",
+    "size": "A4 landscape · 297×210 mm + 3 mm bleed · 12 pages",
     "outputs": [
       "print/09-brand-guidelines.pdf"
     ],
@@ -109,8 +109,14 @@
       "previews/09-brand-guidelines-3.png",
       "previews/09-brand-guidelines-4.png",
       "previews/09-brand-guidelines-5.png",
-      "previews/09-brand-guidelines-6.png"
+      "previews/09-brand-guidelines-6.png",
+      "previews/09-brand-guidelines-7.png",
+      "previews/09-brand-guidelines-8.png",
+      "previews/09-brand-guidelines-9.png",
+      "previews/09-brand-guidelines-10.png",
+      "previews/09-brand-guidelines-11.png",
+      "previews/09-brand-guidelines-12.png"
     ],
-    "notes": "Logo versions, clear space, minimum size, misuse, colour, type and voice. CMYK/Pantone values are suggested starting points — check against a printed swatch before a large run."
+    "notes": "Version 2, December 2026. Logo versions, clear space and misuse; colour and which words go on which ground; the three fonts with their print and website sizes; how the website is laid out, its buttons, cards and forms; pictures, offer and facts; the seventeen design rules; voice and contact block. CMYK/Pantone values are suggested starting points: check against a printed swatch before a large run."
   }
 ]

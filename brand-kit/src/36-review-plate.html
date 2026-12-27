@@ -2,20 +2,20 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Review plate — Vector Edge</title>
+<title>Review plate · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="106mm 106mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
   /* Review plate: 100 x 100 mm trim + 3 mm bleed = 106 x 106 mm.
-     Page 1 scan-only (blue), page 2 tap-or-scan for an NFC tag behind the plate (charcoal). */
+     Page 1 scan-only (blue), page 2 tap-or-scan for an NFC tag behind the plate (Oxford blue). */
   .page { width: 106mm; height: 106mm; }
   .blue { background: var(--ve-blue); color: var(--ve-white); }
-  .dark { background: var(--ve-charcoal); color: var(--ve-white); }
+  .dark { background: var(--ve-oxford); color: var(--ve-white); }
   .stars { position: absolute; left: 11mm; top: 11mm; display: flex; gap: 1.2mm; color: var(--ve-yellow); }
   .stars svg { width: 5mm; height: 5mm; display: block; }
   .ask { position: absolute; left: 11mm; top: 18.5mm; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.18em; color: var(--ve-yellow); }
-  .h { position: absolute; left: 11mm; top: 23.5mm; width: 44mm; font-family: var(--ve-display); font-size: 27pt; line-height: 0.88; }
+  .h { position: absolute; left: 11mm; top: 23.5mm; width: 44mm; font-family: var(--ve-head); font-size: 27pt; line-height: 0.88; text-transform: uppercase; }
   .qrbox { position: absolute; right: 11mm; top: 11mm; width: 41mm; height: 41mm; background: var(--ve-white); padding: 3.2mm; }
   .qrbox img { width: 100%; display: block; }
   .how { position: absolute; left: 11mm; top: 61mm; right: 11mm; display: flex; gap: 3mm; align-items: center;
@@ -30,7 +30,7 @@
 </style>
 </head>
 <body>
-  <div class="screen-label">Review plate · 100 × 100 mm + 3 mm bleed · scan (blue) / tap or scan (charcoal)</div>
+  <div class="screen-label">Review plate · 100 × 100 mm + 3 mm bleed · scan (blue) / tap or scan (Oxford blue)</div>
 
   <section class="page blue deep" style="--dh:106mm;--dx:43mm">
     <div class="stars" aria-hidden="true"></div>

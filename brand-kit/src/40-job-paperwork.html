@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Job paperwork — Vector Edge</title>
+<title>Job paperwork · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="210mm 297mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -15,7 +15,7 @@
   .head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3mm; border-bottom: 0.5mm solid var(--ve-charcoal); }
   .head .logo { width: 42mm; }
   .head .doc { text-align: right; }
-  .head h1 { font-family: var(--ve-display); font-weight: 400; font-size: 30pt; line-height: 0.85; letter-spacing: 0.02em; color: var(--ve-blue); }
+  .head h1 { font-family: var(--ve-head); font-weight: 400; font-size: 30pt; line-height: 0.85; color: var(--ve-blue); text-transform: uppercase; }
   .head .accent { display: inline-block; width: 26mm; height: 2.2mm; margin-top: 1.8mm; background: var(--ve-yellow); clip-path: polygon(2mm 0, 100% 0, calc(100% - 2mm) 100%, 0 100%); }
 
   h2 { font-family: var(--ve-display); font-weight: 400; font-size: 10pt; letter-spacing: 0.16em; color: var(--ve-blue); margin-bottom: 0.6mm; }
@@ -63,7 +63,7 @@
   .proof .ph { font-family: var(--ve-display); font-size: 16pt; letter-spacing: 0.16em; color: #b3b3ac; }
   .proof .ph small { display: block; font-family: var(--ve-cond); font-size: 9pt; letter-spacing: 0.02em; text-align: center; }
   .proof .corner { position: absolute; top: -0.5mm; right: -0.5mm; background: var(--ve-yellow); font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.12em; padding: 1.4mm 3mm; }
-  .banner { background: var(--ve-charcoal); color: var(--ve-white); padding: 3mm 4mm; display: flex; align-items: center; gap: 4mm; }
+  .banner { background: var(--ve-oxford); color: var(--ve-white); padding: 3mm 4mm; display: flex; align-items: center; gap: 4mm; }
   .banner b { font-family: var(--ve-display); font-weight: 400; font-size: 14pt; letter-spacing: 0.03em; color: var(--ve-yellow); flex: none; }
   .banner span { font-size: 9.5pt; line-height: 1.3; }
   .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
@@ -83,7 +83,7 @@
   .remind span { font-size: 9pt; font-weight: 600; text-align: right; line-height: 1.3; }
 </style>
 </head>
-<body>
+<body class="one-ink">
   <div class="screen-label">Job paperwork · A4, no bleed · survey / proof approval / handover. Fill in by hand.</div>
 
   <!-- ============ 1. SITE SURVEY ============ -->

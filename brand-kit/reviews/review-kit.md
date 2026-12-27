@@ -28,12 +28,12 @@ Scan the QR on `print/36-review-plate.pdf` with your phone and check your Google
 
 ## Messages to copy
 
-### Text or WhatsApp — same day
+### Text or WhatsApp: same day
 
 > Hi [name], thanks for having us out today. Hope the [van / window / sign] is already turning heads. If you've got a minute, a quick review really helps a small local business like ours: vectoredge.co.uk/pages/review
-> Any problems at all, just reply here. — [your name], Vector Edge
+> Any problems at all, just reply here. [your name], Vector Edge
 
-### Text or WhatsApp — one reminder, about five days later
+### Text or WhatsApp: one reminder, about five days later
 
 > Hi [name], [your name] from Vector Edge. How's the [van / window] looking? If you get a minute this week, a review would mean a lot: vectoredge.co.uk/pages/review. Thanks either way.
 
@@ -63,11 +63,11 @@ Reply to every review, good or bad, within a couple of days. People read the rep
 
 **Good review**
 
-> Thanks [name]. It was a pleasure fitting the [job] in [area]. Glad it's getting noticed. Give us a shout when the next van arrives. — [your name], Vector Edge
+> Thanks [name]. It was a pleasure fitting the [job] in [area]. Glad it's getting noticed. Give us a shout when the next van arrives. [your name], Vector Edge
 
 **Unhappy review**
 
-> Hi [name], sorry to hear this. That's not the finish we aim for. I'd like to put it right. Please call me on 07348 580 359 or reply to our last message and I'll come and look at it. — [your name], Vector Edge
+> Hi [name], sorry to hear this. That's not the finish we aim for. I'd like to put it right. Please call me on 07348 580 359 or reply to our last message and I'll come and look at it. [your name], Vector Edge
 
 Keep it short, polite and offline. Don't argue in public.
 

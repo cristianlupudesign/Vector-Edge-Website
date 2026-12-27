@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>A5 flyer — Vector Edge</title>
+<title>A5 flyer · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="154mm 216mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -15,11 +15,11 @@
   .front .logo { position: absolute; left: 11mm; top: 12mm; width: 50mm; }
   .front .loc { top: 15mm; left: auto; text-align: right; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.16em; line-height: 1.25; }
   .front .loc span { color: var(--ve-blue); }
-  .front h1 { top: 40mm; font-family: var(--ve-display); font-weight: 400; font-size: 44pt; line-height: 0.9; text-transform: uppercase; letter-spacing: 0.005em; }
+  .front h1 { top: 40mm; font-family: var(--ve-head); font-weight: 400; font-size: 44pt; line-height: 0.9; text-transform: uppercase; }
   .front h1 .sell { color: var(--ve-blue); display: block; margin-top: 2mm; }
-  .front h1 .sell em { font-style: normal; background: var(--ve-yellow); color: var(--ve-charcoal); padding: 0 1.2mm; }
-  .front .photo { top: 102mm; height: 46mm; background: var(--ve-charcoal); display: flex; align-items: center; justify-content: center;
-                  color: #9a9a92; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.2em; overflow: hidden; }
+  .front h1 .sell em { font-style: normal; background: var(--ve-yellow); color: var(--ve-oxford); padding: 0 1.2mm; }
+  .front .photo { top: 102mm; height: 46mm; background: var(--ve-oxford); display: flex; align-items: center; justify-content: center;
+                  color: #B9C7E4; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.2em; overflow: hidden; }
   .front .photo::after { content: ""; position: absolute; right: -2mm; top: 0; width: 36mm; height: 100%; background: var(--ve-blue);
                          clip-path: polygon(20mm 0, 100% 0, 100% 100%, 0 100%); }
   .front .photo::before { content: ""; position: absolute; right: 29mm; bottom: 0; width: 21mm; height: 18mm; background: var(--ve-yellow);
@@ -29,7 +29,7 @@
   .front .svc .t { font-family: var(--ve-display); font-size: 16pt; line-height: 0.95; }
   .front .svc .d { font-size: 8.4pt; line-height: 1.3; color: var(--ve-muted); margin-top: 1.2mm; font-weight: 500; }
   .front .cta { position: absolute; left: 0; right: 0; bottom: 0; height: 33mm; background: var(--ve-yellow); }
-  .front .cta .slab { position: absolute; right: 0; top: 0; bottom: 0; width: 52mm; background: var(--ve-charcoal);
+  .front .cta .slab { position: absolute; right: 0; top: 0; bottom: 0; width: 52mm; background: var(--ve-oxford);
                       clip-path: polygon(19mm 0, 100% 0, 100% 100%, 0 100%); }
   .front .cta .big { position: absolute; left: 11mm; top: 7.5mm; font-family: var(--ve-display); font-size: 20pt; line-height: 0.95; }
   .front .cta .small { position: absolute; left: 11mm; top: 21mm; font-size: 9pt; font-weight: 600; letter-spacing: 0.02em; }
@@ -39,12 +39,12 @@
 
   /* BACK */
   .back { background: var(--ve-paper); }
-  .back .top { position: absolute; left: 0; right: 0; top: 0; height: 30mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .top { position: absolute; left: 0; right: 0; top: 0; height: 30mm; background: var(--ve-oxford); color: var(--ve-white); }
   .back .top .shard { position: absolute; right: -4mm; top: 0; height: 30mm; width: 62mm; background: var(--ve-yellow); transform: none;
                       clip-path: polygon(22.6mm 0, 100% 0, 100% 100%, 0 100%); }
   .back .top .slab { position: absolute; right: -4mm; top: 0; height: 30mm; width: 40mm; background: var(--ve-blue);
                      clip-path: polygon(22.6mm 0, 100% 0, 100% 100%, 0 100%); }
-  .back .top h2 { position: absolute; left: 11mm; top: 11mm; font-family: var(--ve-display); font-weight: 400; font-size: 26pt; line-height: 0.9; }
+  .back .top h2 { position: absolute; left: 11mm; top: 11mm; font-family: var(--ve-head); font-weight: 400; font-size: 26pt; line-height: 0.9; text-transform: uppercase; }
   .back .top .eb { position: absolute; left: 11mm; top: 6.6mm; font-family: var(--ve-display); font-size: 7.5pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
   .back .list { top: 36mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; }
   .back .row { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; padding: 2.1mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
@@ -55,7 +55,7 @@
   .back .vat { top: 92mm; font-size: 8pt; font-weight: 600; color: var(--ve-muted); }
   .back .how-h { top: 104mm; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.2em; color: var(--ve-blue); }
   .back .steps { top: 110mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-  .back .step { background: var(--ve-white); border: 0.4mm solid var(--ve-charcoal); box-shadow: 1.4mm 1.4mm 0 rgba(43,43,43,0.12); padding: 3.4mm; height: 33mm; }
+  .back .step { background: var(--ve-white); border: 0.4mm solid var(--ve-oxford); box-shadow: 1.4mm 1.4mm 0 rgba(0,32,92,0.12); padding: 3.4mm; height: 33mm; }
   .back .step .no { font-family: var(--ve-display); font-size: 22pt; line-height: 0.85; color: var(--ve-blue); }
   .back .step .t { font-family: var(--ve-display); font-size: 12pt; line-height: 0.95; margin-top: 1.4mm; }
   .back .step .d { font-size: 8pt; line-height: 1.3; margin-top: 1.2mm; font-weight: 500; color: var(--ve-muted); }

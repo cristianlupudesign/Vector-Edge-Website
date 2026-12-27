@@ -17,15 +17,16 @@ Print-ready designs for running the business, built on the vectoredge.co.uk look
 
 ## Brand basics
 
-- **Blue** `#0057FF` is the primary colour (logo).
+- **Oxford blue** `#00205C` is the dark: dark grounds, headlines and text. The website uses the same one.
+- **Vector blue** `#0057FF` is the primary colour (logo, buttons on white).
 - **Deep blue** `#0040BD` adds depth on large blue areas. It never replaces the logo blue.
 - **Yellow** `#E5E521` is the accent (logo shard, call-to-action blocks).
-- **Charcoal** `#2B2B2B` is for text and dark grounds. Don't use pure black.
+- **Charcoal** `#2B2B2B` is for one-ink printing only: forms, workshop labels, one-colour vinyl and garments. Don't use pure black.
 - **Paper** `#F7F7F5` is the off-white ground.
-- **Type:** Bebas Neue for headlines (always capitals), Barlow Condensed for subheads and short copy, Barlow for long text. All are free Google Fonts (OFL) and are saved in `assets/fonts/`.
+- **Type:** Barlow Condensed for headlines (extra heavy, slanted, capitals), small titles and short lines, Bebas Neue for prices, phone numbers, buttons and small labels, Barlow for reading text. Only these three, on everything. All are free Google Fonts (OFL) and are saved in `assets/fonts/`.
 - **Motif:** the yellow shard and blue slab, cut at the logo's angle.
 
-The full rules are in `print/09-brand-guidelines.pdf`.
+The full rules, with the website's sizes and parts, are in `print/09-brand-guidelines.pdf`. A change to the look goes on both the kit and the website.
 
 ## Before you print
 

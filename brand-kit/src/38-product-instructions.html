@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Product instruction cards — Vector Edge</title>
+<title>Product instruction cards · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="111mm 154mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -14,22 +14,22 @@
   /* ---------- FRONT ---------- */
   .hd { position: absolute; left: 0; right: 0; top: 0; height: 46mm; overflow: hidden; }
   .k-blue .hd { background: var(--ve-blue); color: var(--ve-white); }
-  .k-yellow .hd { background: var(--ve-yellow); color: var(--ve-charcoal); }
-  .k-charcoal .hd { background: var(--ve-charcoal); color: var(--ve-white); }
+  .k-yellow .hd { background: var(--ve-yellow); color: var(--ve-oxford); }
+  .k-charcoal .hd { background: var(--ve-oxford); color: var(--ve-white); }
   .hd .logo { position: absolute; left: 10mm; top: 9mm; width: 30mm; }
   .chip { position: absolute; right: 10mm; top: 8.6mm; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.1em; line-height: 1;
           padding: 1.3mm 2.2mm 1mm; border: 0.45mm solid currentColor; }
   .hd .eb { position: absolute; left: 10mm; top: 21.5mm; font-family: var(--ve-display); font-size: 8.5pt; letter-spacing: 0.2em; }
   .k-blue .hd .eb, .k-charcoal .hd .eb { color: var(--ve-yellow); }
   .k-yellow .hd .eb { color: var(--ve-blue); }
-  .hd h1 { position: absolute; left: 10mm; right: 10mm; top: 26mm; font-family: var(--ve-display); font-weight: 400; font-size: 23pt; line-height: 0.9; text-wrap: balance; }
+  .hd h1 { position: absolute; left: 10mm; right: 10mm; top: 26mm; font-family: var(--ve-head); font-weight: 400; font-size: 23pt; line-height: 0.9; text-wrap: balance; text-transform: uppercase; }
   .hd .cut { position: absolute; right: -2mm; bottom: -0.5mm; width: 34mm; height: 6mm; clip-path: polygon(4.5mm 0, 100% 0, 100% 100%, 0 100%); }
   .k-blue .hd .cut, .k-charcoal .hd .cut { background: var(--ve-yellow); }
   .k-yellow .hd .cut { background: var(--ve-blue); }
 
   .need { position: absolute; left: 10mm; right: 10mm; top: 49.5mm; padding: 2.2mm 3mm 2.4mm; background: var(--ve-paper); border-left: 1.2mm solid var(--ve-blue); }
   .k-yellow .need { border-left-color: var(--ve-yellow); }
-  .k-charcoal .need { border-left-color: var(--ve-charcoal); }
+  .k-charcoal .need { border-left-color: var(--ve-oxford); }
   .need b { display: block; font-family: var(--ve-display); font-weight: 400; font-size: 8.5pt; letter-spacing: 0.16em; color: var(--ve-blue); }
   .need p { font-family: var(--ve-cond); font-weight: 500; font-size: 8pt; line-height: 1.3; margin-top: 0.4mm; }
 
@@ -38,7 +38,7 @@
   .step { display: grid; grid-template-columns: 15mm 1fr; column-gap: 3mm; align-items: start; }
   .step .ic { position: relative; width: 15mm; height: 15mm; background: var(--ve-paper); }
   .step .ic svg { width: 15mm; height: 15mm; display: block; }
-  .step .ic i { position: absolute; left: -1.4mm; top: -1.4mm; width: 5mm; height: 5mm; background: var(--ve-charcoal); color: var(--ve-white);
+  .step .ic i { position: absolute; left: -1.4mm; top: -1.4mm; width: 5mm; height: 5mm; background: var(--ve-oxford); color: var(--ve-white);
                 font: normal 400 8pt/5.2mm var(--ve-display); text-align: center; }
   .step h3 { font-family: var(--ve-display); font-weight: 400; font-size: 11pt; letter-spacing: 0.04em; line-height: 1; margin-top: 0.6mm; }
   .step p { font-family: var(--ve-cond); font-weight: 500; font-size: 8pt; line-height: 1.3; color: #3d3d3a; margin-top: 0.8mm; }
@@ -48,13 +48,13 @@
   /* ---------- BACK ---------- */
   .strip { position: absolute; left: 0; right: 0; top: 0; height: 15mm; }
   .k-blue .strip { background: var(--ve-blue); color: var(--ve-white); }
-  .k-yellow .strip { background: var(--ve-yellow); color: var(--ve-charcoal); }
-  .k-charcoal .strip { background: var(--ve-charcoal); color: var(--ve-white); }
+  .k-yellow .strip { background: var(--ve-yellow); color: var(--ve-oxford); }
+  .k-charcoal .strip { background: var(--ve-oxford); color: var(--ve-white); }
   .strip .t { position: absolute; left: 10mm; bottom: 3mm; font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.06em; line-height: 1; }
   .strip .chip { top: auto; bottom: 2.4mm; font-size: 9pt; padding: 1mm 1.8mm 0.8mm; }
   .back .body { position: absolute; left: 10mm; right: 10mm; top: 19mm; bottom: 33mm; display: flex; flex-direction: column; gap: 3.2mm; }
   .back .steps { position: static; gap: 3.2mm; }
-  .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3mm; border-top: 0.35mm solid var(--ve-charcoal); padding-top: 2.4mm; }
+  .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3mm; border-top: 0.35mm solid var(--ve-oxford); padding-top: 2.4mm; }
   .tips h4 { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.14em; margin-bottom: 0.8mm; }
   .tips .do h4 { color: var(--ve-blue); }
   .tips .dont h4 { color: #C8000D; }
@@ -65,7 +65,7 @@
   .care { background: var(--ve-paper); padding: 2mm 3mm; font-family: var(--ve-cond); font-weight: 500; font-size: 7.6pt; line-height: 1.3; }
   .care b { font-family: var(--ve-display); font-weight: 400; font-size: 8.5pt; letter-spacing: 0.14em; color: var(--ve-blue); margin-right: 1.4mm; }
 
-  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: var(--ve-oxford); color: var(--ve-white); }
   .foot .q { position: absolute; left: 10mm; top: 4.4mm; font-family: var(--ve-display); font-size: 11.5pt; letter-spacing: 0.04em; line-height: 1.05; }
   .foot .q span { color: var(--ve-yellow); }
   .foot .contact { position: absolute; left: 10mm; top: 12.4mm; font-size: 7.6pt; line-height: 1.45; }
@@ -80,7 +80,7 @@
 
 <script>
 /* ---------- Icon set: 48 x 48, 2.2 stroke, charcoal line, blue/yellow accents ---------- */
-const S = 'fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const S = 'fill="none" stroke="#00205C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const B = '#0057FF', Y = '#E5E521';
 const icon = (body) => `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
 const ICONS = {
@@ -93,7 +93,7 @@ const ICONS = {
   clock: icon(`<circle cx="24" cy="24" r="15" fill="#fff" ${S}/><path d="M24 15v9l6 4" ${S} stroke="${B}"/><path d="M24 9v-3M39 24h3" ${S}/>`),
   sticker: icon(`<rect x="8" y="10" width="28" height="28" rx="3" fill="${B}" opacity=".2"/><path d="M36 26V13a3 3 0 0 0-3-3H11a3 3 0 0 0-3 3v22a3 3 0 0 0 3 3h13z" fill="#fff" ${S}/><path d="M24 38c0-7 5-12 12-12z" fill="${Y}" ${S}/><path d="M16 18l4 4 7-8" ${S} stroke="${B}"/>`),
   press: icon(`<rect x="9" y="12" width="30" height="24" rx="3" fill="${B}" opacity=".2" ${S}/><path d="M9 15v-3h3M36 12h3v3M39 33v3h-3M12 36H9v-3" ${S} stroke="${B}"/><path d="M30 26c3 0 5 2 5 5v9" ${S}/><circle cx="30" cy="22" r="3" fill="${Y}" ${S}/>`),
-  glass: icon(`<rect x="8" y="7" width="32" height="34" fill="#fff" ${S}/><path d="M24 7v34M8 24h32" ${S} opacity=".35"/><path d="M14 13l6-6M14 19l12-12M30 30l6-6" ${S} stroke="${B}"/><circle cx="31" cy="15" r="2" fill="${Y}" stroke="#2B2B2B" stroke-width="1.4"/><circle cx="17" cy="33" r="1.6" fill="${Y}" stroke="#2B2B2B" stroke-width="1.4"/>`),
+  glass: icon(`<rect x="8" y="7" width="32" height="34" fill="#fff" ${S}/><path d="M24 7v34M8 24h32" ${S} opacity=".35"/><path d="M14 13l6-6M14 19l12-12M30 30l6-6" ${S} stroke="${B}"/><circle cx="31" cy="15" r="2" fill="${Y}" stroke="#00205C" stroke-width="1.4"/><circle cx="17" cy="33" r="1.6" fill="${Y}" stroke="#00205C" stroke-width="1.4"/>`),
   place: icon(`<rect x="8" y="7" width="32" height="34" fill="#fff" ${S}/><rect x="13" y="15" width="22" height="16" fill="${B}" opacity=".25" ${S}/><path d="M18 36h12M18 36l3-2.5M18 36l3 2.5M30 36l-3-2.5M30 36l-3 2.5" ${S} stroke="${B}"/>`),
   ruler: icon(`<path d="M6 30l24-24 12 12-24 24z" fill="${Y}" ${S}/><path d="M12 24l4 4M17 19l3 3M22 14l4 4M27 9l3 3" ${S}/>`),
   knife: icon(`<path d="M6 34h36" ${S}/><rect x="6" y="36" width="36" height="5" fill="${B}" opacity=".25"/><path d="M14 30l16-16 6 2-16 16z" fill="#fff" ${S}/><path d="M30 14l6-6 4 4-4 4" fill="${Y}" ${S}/><path d="M20 32l-4 2" ${S} stroke="${B}"/>`),

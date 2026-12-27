@@ -1,6 +1,6 @@
 /* Shared magnet artwork (used by 48-magnet-spike-mockups.html and 49-magnet-cars.html).
    Needs 47-magnet-spike-ideas.js loaded first. */
-  const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B', DK = '#1E1E1E', LINE = '#3A3A3A', GLASS = '#3C4854';
+  const BL = '#0057FF', YL = '#E5E521', CH = '#00205C', DK = '#00205C', LINE = '#3A3A3A', GLASS = '#3C4854';
   const TITLES = { A: 'IDEA A · SWEEP UP', B: 'IDEA B · SWEEP DOWN', C: 'IDEA C · CLEAN TAPER' };
   const BANDS = { A: [YL, BL, YL, BL], B: [BL, YL, BL, YL], C: [BL, YL, BL] };
   let uid = 0;
@@ -16,7 +16,7 @@
     // one smooth surface: the spikes fade from the body colour into blue at the tips (no separate triangles)
     const gx1 = X(V[0]), gx2 = X(rootX + 30);
     const grad = `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${gx1}" y1="0" x2="${gx2}" y2="0">
-        <stop offset="0" stop-color="${BL}"/><stop offset="0.55" stop-color="#123c9e"/><stop offset="1" stop-color="${DK}"/></linearGradient>`;
+        <stop offset="0" stop-color="${BL}"/><stop offset="0.55" stop-color="#0040BD"/><stop offset="1" stop-color="${DK}"/></linearGradient>`;
     const tailFill = `<rect x="${Math.min(X(-20), X(rootX + 30))}" y="-20" width="${rootX + 50}" height="${H + 40}" fill="url(#${id}g)"/>`;
     // a single thin yellow line running parallel to the nose, nothing else up front
     const n = o.slice(0, 3);   // top-front, nose point, bottom-front

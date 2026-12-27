@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Spike magnet ideas — Vector Edge</title>
+<title>Spike magnet ideas · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="420mm 297mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -13,7 +13,7 @@
   .page { width: 420mm; height: 297mm; }
   .hd { position: absolute; left: 16mm; top: 13mm; }
   .hd .eyebrow { font-size: 8pt; color: var(--ve-blue); }
-  .hd h1 { font: 400 26pt/1 var(--ve-display); margin-top: 1.6mm; }
+  .hd h1 { font: 400 26pt/1 var(--ve-head); margin-top: 1.6mm; text-transform: uppercase; }
   .hd p { font: 500 9pt/1.35 var(--ve-cond); color: var(--ve-muted); margin-top: 2mm; max-width: 230mm; }
   .toplogo { position: absolute; right: 16mm; top: 12mm; width: 44mm; }
   .bar { position: absolute; left: 16mm; right: 16mm; top: 44mm; border-top: 0.3mm solid var(--ve-rule); }
@@ -27,12 +27,12 @@
   .tbl { position: absolute; left: 288mm; right: 16mm; top: 50mm; }
   .tbl h2 { font: 400 11pt/1 var(--ve-display); letter-spacing: 0.12em; color: var(--ve-blue); margin: 0 0 2mm; }
   .tbl table { width: 100%; border-collapse: collapse; font: 500 8.6pt/1 var(--ve-cond); font-variant-numeric: tabular-nums; }
-  .tbl th { text-align: right; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.1em; padding: 1.4mm 0; border-bottom: 0.4mm solid var(--ve-charcoal); }
+  .tbl th { text-align: right; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.1em; padding: 1.4mm 0; border-bottom: 0.4mm solid var(--ve-oxford); }
   .tbl th:first-child, .tbl td:first-child { text-align: left; }
   .tbl td { text-align: right; padding: 1.25mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
   .tbl p { font: 500 8pt/1.35 var(--ve-cond); color: var(--ve-muted); margin: 3mm 0 0; }
   .ft { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font: 600 7.4pt/1 var(--ve-cond); color: var(--ve-muted); }
-  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-charcoal); }
+  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-oxford); }
 </style>
 </head>
 <body>
@@ -55,7 +55,7 @@
       pts.forEach((p, i) => {
         const dx = p[0] - cx, dy = p[1] - cy, L = Math.hypot(dx, dy) || 1;
         const lx = p[0] + dx / L * 16, ly = p[1] + dy / L * 16;
-        labels += `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#E5E521" stroke="#2B2B2B" stroke-width="0.8"/>` +
+        labels += `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#E5E521" stroke="#00205C" stroke-width="0.8"/>` +
                   `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Bebas Neue" font-size="12" fill="#0057FF">${i + 1}</text>`;
       });
       // overall dimensions

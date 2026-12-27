@@ -7,3 +7,5 @@
 @font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:block;src:url('fonts/BarlowCondensed-600.woff2') format('woff2');}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:block;src:url('fonts/BarlowCondensed-700.woff2') format('woff2');}
 @font-face{font-family:'Bebas Neue';font-weight:400;font-style:normal;font-display:block;src:url('fonts/BebasNeue-400.woff2') format('woff2');}
+/* Headlines: Barlow Condensed Black Italic, drawn to the width of Bebas Neue and centred on its capitals, so a headline fits where Bebas did. */
+@font-face{font-family:'VE Headline';font-weight:100 900;font-style:normal;font-display:block;src:url('fonts/BarlowCondensed-900italic.woff2') format('woff2');size-adjust:86%;ascent-override:98.8%;descent-override:40.7%;line-gap-override:0%;}

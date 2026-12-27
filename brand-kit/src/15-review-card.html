@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Review card — Vector Edge</title>
+<title>Review card · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="111mm 154mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -12,23 +12,23 @@
   .m { position: absolute; left: 10mm; right: 10mm; }
 
   /* FRONT */
-  .front { background: var(--ve-yellow); color: var(--ve-charcoal); }
-  .front .slab { position: absolute; left: -2mm; right: -2mm; top: -2mm; height: 22mm; background: var(--ve-charcoal); }
+  .front { background: var(--ve-yellow); color: var(--ve-oxford); }
+  .front .slab { position: absolute; left: -2mm; right: -2mm; top: -2mm; height: 22mm; background: var(--ve-oxford); }
   .front .slab::after { content: ""; position: absolute; right: 0; top: 0; width: 46mm; height: 100%; background: var(--ve-blue);
                         clip-path: polygon(16.6mm 0, 100% 0, 100% 100%, 0 100%); }
   .front .logo { position: absolute; left: 10mm; top: 6.5mm; width: 32mm; z-index: 1; }
-  .front h1 { top: 28mm; font-family: var(--ve-display); font-weight: 400; font-size: 27pt; line-height: 0.9; text-transform: uppercase; }
+  .front h1 { top: 28mm; font-family: var(--ve-head); font-weight: 400; font-size: 27pt; line-height: 0.9; text-transform: uppercase; }
   .front h1 span { color: var(--ve-blue); }
   .front .qrbox { position: absolute; left: 50%; transform: translateX(-50%); top: 63mm; width: 54mm; padding: 4mm; background: var(--ve-white);
-                  border: 0.5mm solid var(--ve-charcoal); box-shadow: 2mm 2mm 0 rgba(43,43,43,0.18); }
+                  border: 0.5mm solid var(--ve-oxford); box-shadow: 2mm 2mm 0 rgba(0,32,92,0.18); }
   .front .qrbox img { width: 100%; }
   .front .scan { top: 125mm; text-align: center; font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.14em; }
   .front .thx { top: 133mm; text-align: center; font-size: 8.6pt; font-weight: 600; }
 
   /* BACK */
-  .back { background: var(--ve-charcoal); color: var(--ve-white); }
+  .back { background: var(--ve-oxford); color: var(--ve-white); }
   .back .logo { position: absolute; left: 10mm; top: 12mm; width: 44mm; }
-  .back h2 { top: 40mm; font-family: var(--ve-display); font-weight: 400; font-size: 22pt; line-height: 0.92; }
+  .back h2 { top: 40mm; font-family: var(--ve-head); font-weight: 400; font-size: 22pt; line-height: 0.92; text-transform: uppercase; }
   .back h2 span { color: var(--ve-yellow); }
   .back p { top: 66mm; font-size: 9.4pt; line-height: 1.4; font-weight: 500; color: #d8d8d2; }
   .back .contact { top: 92mm; font-size: 10pt; line-height: 1.55; }

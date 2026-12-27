@@ -15,7 +15,7 @@
   },
   {
     "src": "11-leaflet-dl.html",
-    "title": "DL door-drop leaflet — The Van That Sells",
+    "title": "DL door-drop leaflet: The Van That Sells",
     "group": "Marketing",
     "size": "DL · 99×210 mm + 3 mm bleed",
     "outputs": [
@@ -25,7 +25,7 @@
       "previews/11-leaflet-dl-1.png",
       "previews/11-leaflet-dl-2.png"
     ],
-    "notes": "Replace 'YOUR VAN PHOTO' with a fitted van shot. Package items and the “Fitted right, or we put it right” promise come from the Van That Sells page — keep them in sync if the offer changes. QR goes to /pages/van-that-sells. 170–350 gsm silk."
+    "notes": "Replace 'YOUR VAN PHOTO' with a fitted van shot. Package items and the “Fitted right, or we put it right” promise come from the Van That Sells page, so keep them in sync if the offer changes. QR goes to /pages/van-that-sells. 170–350 gsm silk."
   },
   {
     "src": "12-window-poster-a3.html",
@@ -55,7 +55,7 @@
   },
   {
     "src": "14-referral-card.html",
-    "title": "Referral card — Recommend a mate",
+    "title": "Referral card: Recommend a mate",
     "group": "Marketing",
     "size": "85×55 mm + 3 mm bleed",
     "outputs": [
@@ -65,7 +65,7 @@
       "previews/14-referral-card-1.png",
       "previews/14-referral-card-2.png"
     ],
-    "notes": "Back has write-in 'Recommended by' / 'For' lines — use an uncoated or matt stock so it takes a pen. No reward amount is stated; decide your referral thank-you before handing out."
+    "notes": "Back has write-in 'Recommended by' / 'For' lines, so use an uncoated or matt stock so it takes a pen. No reward amount is stated; decide your referral thank-you before handing out."
   },
   {
     "src": "15-review-card.html",
@@ -92,7 +92,7 @@
     "previews": [
       "previews/16-roller-banner-1.png"
     ],
-    "notes": "Vector PDF at full size. Bottom 200 mm sits in the cassette — only background colour there. Check your banner supplier's exact base allowance and bleed before ordering."
+    "notes": "Vector PDF at full size. Bottom 200 mm sits in the cassette: only background colour there. Check your banner supplier's exact base allowance and bleed before ordering."
   },
   {
     "src": "17-stickers.html",
@@ -134,7 +134,7 @@
       "previews/18-social-templates-5.png",
       "previews/18-social-templates-6.png"
     ],
-    "notes": "Before/after and quote posts are templates: replace the photo placeholders, [JOB TYPE] · [AREA], and the bracketed quote/customer name in the HTML (or in your editor) — only use real customer quotes with permission. Story: keep the top and bottom 250 px clear; place the link sticker in the dashed box. FB cover keeps key content in the centre for mobile crop. Avatar is built to read inside a circle crop."
+    "notes": "Before/after and quote posts are templates: replace the photo placeholders, [JOB TYPE] · [AREA], and the bracketed quote/customer name in the HTML (or in your editor). Only use real customer quotes with permission. Story: keep the top and bottom 250 px clear; place the link sticker in the dashed box. FB cover keeps key content in the centre for mobile crop. Avatar is built to read inside a circle crop."
   },
   {
     "src": "19-gift-voucher.html",
@@ -148,6 +148,6 @@
       "previews/19-gift-voucher-1.png",
       "previews/19-gift-voucher-2.png"
     ],
-    "notes": "Write-in value, To/From, code, expiry and signature. Redemption terms on the back ('Not exchangeable for cash', etc.) are suggested wording — confirm they match how you want vouchers to work. Number codes sequentially and keep a log."
+    "notes": "Write-in value, To/From, code, expiry and signature. Redemption terms on the back ('Not exchangeable for cash', etc.) are suggested wording: confirm they match how you want vouchers to work. Number codes sequentially and keep a log."
   }
 ]

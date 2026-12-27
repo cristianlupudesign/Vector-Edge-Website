@@ -1,4 +1,4 @@
-# Vector Edge brand kit — notes for Claude Code
+# Vector Edge brand kit: notes for Claude Code
 
 Print, sticker, workwear, vehicle and signage designs for Vector Edge (mobile cut-vinyl signwriting,
 Ruislip, West London). Everything is HTML/SVG source rendered to print files with Playwright.
@@ -13,9 +13,11 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - Print-and-cut sheets: page 1 artwork (1.5 mm bleed per sticker), next page magenta (#FF00FF) kiss-cut lines in the same positions.
 
 ## Brand rules
-- Colours: blue `#0057FF`, deep blue `#0040BD` (depth on large blue areas, never the logo), yellow `#E5E521`, charcoal `#2B2B2B` (never pure black), paper `#F7F7F5`.
+- Colours: blue `#0057FF`, deep blue `#0040BD` (depth on large blue areas, never the logo), yellow `#E5E521`, Oxford blue `#00205C` (`--ve-oxford`: every dark ground, headline and text; owner's choice, 27 Dec 2026, same as the website), paper `#F7F7F5`. Charcoal `#2B2B2B` is for one-ink printing only (`<body class="one-ink">`), one-colour vinyl and garments. Never pure black. Tints and shadows come from Oxford.
+- No blue words on dark grounds, no yellow words on white or paper.
+- The owner's rule: any change to the look goes on both this kit and the website (theme "VE UPGRADE 2026-12-23"). `src/09-brand-guidelines.html` holds the website's measured sizes and parts, and the owner's 17 design rules.
 - Deep blue goes on faces mostly covered in blue: add class `deep` with `--dh`/`--dx` (see `assets/shared.css`). Small blue strips and slabs stay logo blue.
-- Type: Bebas Neue (headlines, capitals), Barlow Condensed (subheads, short copy), Barlow (long text). Fonts are local in `assets/fonts/`.
+- Type: Barlow Condensed (headlines in 900 italic capitals: use `var(--ve-head)`; small titles 700, short lines), Bebas Neue (prices, phone numbers, buttons, small labels: `var(--ve-display)`), Barlow (reading text). Only these three, on everything. Yellow highlight behind a word: class `hi`. Fonts are local in `assets/fonts/`.
 - Motif: yellow shard / blue slab cut at the logo's angle. Logos: `assets/logo-*.svg` (traced from the website PNG).
 - Voice: short, direct, UK English. Real facts only: 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk · @vectoredge.co.uk · Ruislip, West London · HA4 · Mon–Fri 9–5:30, Sat 9–1. Not VAT registered. No wraps (cut vinyl only). Don't invent prices, offers, awards, staff names or years.
 - Review QR codes point at `vectoredge.co.uk/pages/review` (live, forwards to Google). `../sections/leave-a-review.liquid` is an unused fuller version; `/pages/leave-a-review` does not exist. Never filter unhappy customers away from the public review links.

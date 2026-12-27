@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>DL leaflet — The Van That Sells — Vector Edge</title>
+<title>DL leaflet · The Van That Sells · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="105mm 216mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -12,17 +12,17 @@
   .m { position: absolute; left: 10mm; right: 10mm; }
 
   /* FRONT */
-  .front { background: var(--ve-charcoal); color: var(--ve-white); }
+  .front { background: var(--ve-oxford); color: var(--ve-white); }
   .front .eb { top: 12mm; font-family: var(--ve-display); font-size: 8.4pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
-  .front h1 { top: 18mm; font-family: var(--ve-display); font-weight: 400; font-size: 46pt; line-height: 0.88; text-transform: uppercase; }
+  .front h1 { top: 18mm; font-family: var(--ve-head); font-weight: 400; font-size: 46pt; line-height: 0.88; text-transform: uppercase; }
   .front h1 span { color: var(--ve-yellow); }
   .front .sub { top: 75mm; font-size: 10.5pt; line-height: 1.35; font-weight: 500; color: #d8d8d2; }
-  .front .van { position: absolute; left: 0; right: 0; top: 94mm; height: 50mm; background: #3a3a38; display: flex; align-items: center; justify-content: center;
+  .front .van { position: absolute; left: 0; right: 0; top: 94mm; height: 50mm; background: #0A2F73; display: flex; align-items: center; justify-content: center;
                 font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.2em; color: #8f8f88; }
-  .front .offer { position: absolute; left: 0; right: 0; top: 144mm; height: 44mm; background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .front .offer { position: absolute; left: 0; right: 0; top: 144mm; height: 44mm; background: var(--ve-yellow); color: var(--ve-oxford); }
   .front .offer .slab { position: absolute; right: -2mm; top: 0; bottom: 0; width: 26mm; background: var(--ve-blue);
                         clip-path: polygon(14mm 0, 100% 0, 100% 100%, 0 100%); }
-  .front .offer .t { position: absolute; left: 10mm; top: 6mm; font-family: var(--ve-display); font-size: 21pt; line-height: 0.9; }
+  .front .offer .t { position: absolute; left: 10mm; top: 6mm; font-family: var(--ve-head); font-size: 21pt; line-height: 0.9; text-transform: uppercase; }
   .front .offer .p { position: absolute; left: 10mm; top: 19mm; font-family: var(--ve-display); line-height: 0.95; }
   .front .offer .p div { font-size: 12.5pt; }
   .front .offer .p b { font-weight: 400; font-size: 17pt; color: var(--ve-blue); }
@@ -37,7 +37,7 @@
   .back .head { position: absolute; left: 0; right: 0; top: 0; height: 26mm; background: var(--ve-blue); color: var(--ve-white); }
   .back .head .shard { position: absolute; right: -2mm; top: 0; bottom: 0; width: 30mm; transform: none; background: var(--ve-yellow);
                        clip-path: polygon(19.6mm 0, 100% 0, 100% 100%, 0 100%); }
-  .back .head h2 { position: absolute; left: 10mm; top: 11mm; font-family: var(--ve-display); font-weight: 400; font-size: 20pt; line-height: 0.9; }
+  .back .head h2 { position: absolute; left: 10mm; top: 11mm; font-family: var(--ve-head); font-weight: 400; font-size: 20pt; line-height: 0.9; text-transform: uppercase; }
   .back .head .eb { position: absolute; left: 10mm; top: 6.4mm; font-family: var(--ve-display); font-size: 7pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
   .back .stack { top: 32mm; }
   .back .item { display: flex; gap: 3mm; padding: 2.4mm 0; border-bottom: 0.25mm solid var(--ve-rule); }
@@ -49,14 +49,14 @@
   .back .how .h { font-family: var(--ve-display); font-size: 8pt; letter-spacing: 0.2em; color: var(--ve-blue); margin-bottom: 2mm; }
   .back .how ol { list-style: none; counter-reset: s; }
   .back .how li { counter-increment: s; display: flex; gap: 2.6mm; align-items: baseline; font-size: 9pt; line-height: 1.3; font-weight: 500; padding: 1mm 0; }
-  .back .how li::before { content: "0" counter(s); font-family: var(--ve-display); font-size: 13pt; color: var(--ve-charcoal); background: var(--ve-yellow); padding: 0.4mm 1.2mm 0; line-height: 1; }
+  .back .how li::before { content: "0" counter(s); font-family: var(--ve-display); font-size: 13pt; color: var(--ve-oxford); background: var(--ve-yellow); padding: 0.4mm 1.2mm 0; line-height: 1; }
   .back .area { top: 150mm; font-size: 7.8pt; line-height: 1.35; color: var(--ve-muted); font-weight: 500; }
-  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 46mm; background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 46mm; background: var(--ve-oxford); color: var(--ve-white); }
   .back .foot .qrbox { position: absolute; left: 10mm; top: 8mm; width: 26mm; padding: 2mm; background: var(--ve-white); }
   .back .foot .qrbox img { width: 100%; }
   .back .foot .ql { position: absolute; left: 41mm; top: 9mm; font-family: var(--ve-display); font-size: 14pt; line-height: 0.95; }
   .back .foot .ql span { color: var(--ve-yellow); }
-  .back .foot .ql small { display: block; font-family: var(--ve-cond); font-size: 7.6pt; font-weight: 500; color: #bdbdb6; margin-top: 1.4mm; line-height: 1.3; letter-spacing: 0; }
+  .back .foot .ql small { display: block; font-family: var(--ve-cond); font-size: 7.6pt; font-weight: 500; color: #B9C7E4; margin-top: 1.4mm; line-height: 1.3; letter-spacing: 0; }
   .back .foot .contact { position: absolute; left: 41mm; top: 26.5mm; font-size: 8.6pt; line-height: 1.4; }
   .back .foot .contact b { color: var(--ve-yellow); font-size: 7.4pt; min-width: 4.5mm; }
 </style>

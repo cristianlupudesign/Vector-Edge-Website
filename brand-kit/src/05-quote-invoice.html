@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Quote &amp; invoice — Vector Edge</title>
+<title>Quote &amp; invoice · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="210mm 297mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -15,7 +15,7 @@
   .head { display: flex; justify-content: space-between; align-items: flex-start; }
   .head .logo { width: 50mm; }
   .head .doc { text-align: right; }
-  .head .doc h1 { font-family: var(--ve-display); font-weight: 400; font-size: 44pt; line-height: 0.85; letter-spacing: 0.02em; color: var(--ve-blue); }
+  .head .doc h1 { font-family: var(--ve-head); font-weight: 400; font-size: 44pt; line-height: 0.85; color: var(--ve-blue); text-transform: uppercase; }
   .head .doc .accent { display: inline-block; width: 30mm; height: 2.6mm; margin-top: 2.4mm; background: var(--ve-yellow);
                        clip-path: polygon(2mm 0, 100% 0, calc(100% - 2mm) 100%, 0 100%); }
 
@@ -68,7 +68,7 @@
   .foot .tag span { color: var(--ve-blue); }
 </style>
 </head>
-<body>
+<body class="one-ink">
   <div class="screen-label">Quote + invoice templates · A4 210 × 297 mm (no bleed — office-printer safe). Grey text = fill in.</div>
 
   <!-- ===================== QUOTE ===================== -->
@@ -94,10 +94,10 @@
         <table>
           <thead><tr><th>DESCRIPTION</th><th class="num c-qty">QTY</th><th class="num c-unit">UNIT</th><th class="num c-tot">TOTAL</th></tr></thead>
           <tbody>
-            <tr><td>Van lettering — both sides + rear doors<small class="fill">Vehicle make / model · reg</small></td><td class="num">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
-            <tr><td>Design &amp; mockup<small>Your name set in proper signwriting, approved before we cut</small></td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
-            <tr><td>Mobile fitting at your address<small>Cut in our Ruislip workshop, fitted on your doorstep</small></td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
-            <tr><td>Shop window lettering<small class="fill">Optional — delete if not needed</small></td><td class="num fill">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr><td>Van lettering, both sides + rear doors<small class="fill">Vehicle make / model · reg</small></td><td class="num">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr><td>Design &amp; mockup<small>Your name set in proper signwriting, approved before we cut</small></td><td class="num">1</td><td class="num">-</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Mobile fitting at your address<small>Cut in our Ruislip workshop, fitted on your doorstep</small></td><td class="num">1</td><td class="num">-</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Shop window lettering<small class="fill">Optional: delete if not needed</small></td><td class="num fill">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
             <tr class="blank"><td></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>
@@ -163,10 +163,10 @@
         <table>
           <thead><tr><th>DESCRIPTION</th><th class="num c-qty">QTY</th><th class="num c-unit">UNIT</th><th class="num c-tot">TOTAL</th></tr></thead>
           <tbody>
-            <tr><td>Van lettering — both sides + rear doors<small class="fill">Vehicle make / model · reg · fitted DD/MM/YYYY</small></td><td class="num">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
-            <tr><td>Design &amp; mockup</td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
-            <tr><td>Mobile fitting at your address</td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
-            <tr><td>Die-cut logo stickers<small class="fill">Optional — delete if not needed</small></td><td class="num fill">0</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr><td>Van lettering, both sides + rear doors<small class="fill">Vehicle make / model · reg · fitted DD/MM/YYYY</small></td><td class="num">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr><td>Design &amp; mockup</td><td class="num">1</td><td class="num">-</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Mobile fitting at your address</td><td class="num">1</td><td class="num">-</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Die-cut logo stickers<small class="fill">Optional: delete if not needed</small></td><td class="num fill">0</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
             <tr class="blank"><td></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>

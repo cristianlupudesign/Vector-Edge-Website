@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Aftercare leaflet — Vector Edge</title>
+<title>Aftercare leaflet · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="303mm 216mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -13,10 +13,10 @@
   .page { width: 303mm; height: 216mm; background: var(--ve-white); }
   .panel { position: absolute; top: 0; bottom: 0; overflow: hidden; }
   .pad { position: absolute; top: 12mm; bottom: 12mm; }  /* 3 bleed + 9 */
-  .fold { position: absolute; top: 0; bottom: 0; width: 0; border-left: 0.2mm dashed #c8c8c0; z-index: 5; }
+  .fold { position: absolute; top: 0; bottom: 0; width: 0; border-left: 0.2mm dashed #B9C7E4; z-index: 5; }
   @media print { .fold { display: none; } }
 
-  h2.h { font-family: var(--ve-display); font-weight: 400; font-size: 19pt; line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; }
+  h2.h { font-family: var(--ve-head); font-weight: 400; font-size: 19pt; line-height: 0.95; text-transform: uppercase; }
   .kick { font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.18em; color: var(--ve-blue); margin-bottom: 1.6mm; }
   .sec { display: flex; gap: 3.4mm; align-items: center; margin-bottom: 5.4mm; }
   .sec svg { width: 13mm; height: 13mm; flex: none; }
@@ -24,7 +24,7 @@
   ul.tips li { font-family: var(--ve-body); font-size: 8.8pt; line-height: 1.36; padding-left: 4.4mm; position: relative; }
   ul.tips li::before { content: ""; position: absolute; left: 0; top: 1.25mm; width: 2.2mm; height: 2.2mm; background: var(--ve-yellow); transform: skewX(-20deg); }
   ul.tips li b { font-family: var(--ve-cond); font-weight: 700; font-size: 9.6pt; letter-spacing: 0.02em; text-transform: uppercase; display: block; margin-bottom: 0.3mm; }
-  ul.tips.dont li::before { background: var(--ve-charcoal); }
+  ul.tips.dont li::before { background: var(--ve-oxford); }
   .sub { margin-top: 8mm; }
 
   /* ---------- OUTSIDE ---------- */
@@ -37,22 +37,22 @@
 
   .cover .logo { width: 56mm; }
   .cover .eb { position: absolute; left: 6mm; top: 74mm; font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.2em; color: var(--ve-yellow); }
-  .cover h1 { position: absolute; left: 6mm; right: 4mm; top: 81mm; font-family: var(--ve-display); font-weight: 400; font-size: 46pt; line-height: 0.88; letter-spacing: 0.005em; }
+  .cover h1 { position: absolute; left: 6mm; right: 4mm; top: 81mm; font-family: var(--ve-head); font-weight: 400; font-size: 46pt; line-height: 0.88; text-transform: uppercase; }
   .cover h1 span { color: var(--ve-yellow); }
   .cover .lead { position: absolute; left: 6mm; right: 6mm; top: 137mm; font-family: var(--ve-cond); font-weight: 500; font-size: 12pt; line-height: 1.3; }
-  .cover .slab { position: absolute; right: -2mm; bottom: -1mm; width: 74mm; height: 26mm; background: var(--ve-charcoal);
+  .cover .slab { position: absolute; right: -2mm; bottom: -1mm; width: 74mm; height: 26mm; background: var(--ve-oxford);
                  clip-path: polygon(19.6mm 0, 100% 0, 100% 100%, 0 100%); }
   .cover .shard { position: absolute; left: -2mm; bottom: -1mm; width: 72mm; height: 12mm; background: var(--ve-yellow);
                   clip-path: polygon(0 0, 100% 0, calc(100% - 9mm) 100%, 0 100%); }
   .cover .tag { position: absolute; right: 9mm; bottom: 10mm; font-family: var(--ve-display); font-size: 12pt; letter-spacing: 0.16em; color: var(--ve-white); }
 
-  .rated { margin-top: 7mm; background: var(--ve-charcoal); color: var(--ve-white); padding: 4.4mm 4.6mm; position: relative; overflow: hidden; }
+  .rated { margin-top: 7mm; background: var(--ve-oxford); color: var(--ve-white); padding: 4.4mm 4.6mm; position: relative; overflow: hidden; }
   .rated .n { font-family: var(--ve-display); font-size: 25pt; line-height: 0.9; color: var(--ve-yellow); }
   .rated .t { font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.25; margin-top: 1.4mm; }
   .rated::after { content: ""; position: absolute; right: -2mm; top: 0; bottom: 0; width: 9mm; background: var(--ve-blue); clip-path: polygon(5mm 0, 100% 0, 100% 100%, 0 100%); }
 
   /* back panel */
-  .review { background: var(--ve-yellow); color: var(--ve-charcoal); padding: 5mm; display: flex; gap: 4mm; align-items: center; }
+  .review { background: var(--ve-yellow); color: var(--ve-oxford); padding: 5mm; display: flex; gap: 4mm; align-items: center; }
   .review .q { width: 25mm; flex: none; background: var(--ve-white); padding: 1.6mm; }
   .review .q img { width: 100%; display: block; }
   .review h3 { font-family: var(--ve-display); font-weight: 400; font-size: 19pt; line-height: 0.92; }
@@ -62,14 +62,14 @@
   .contact2 b { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.1em; color: var(--ve-blue); width: 7mm; flex: none; }
   .contact2 .big { font-family: var(--ve-display); font-weight: 400; font-size: 21pt; letter-spacing: 0.01em; line-height: 1; }
   .hours { margin-top: 4.4mm; font-family: var(--ve-cond); font-weight: 500; font-size: 9pt; line-height: 1.35; color: var(--ve-muted); }
-  .hours strong { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.12em; color: var(--ve-charcoal); display: block; }
+  .hours strong { font-family: var(--ve-display); font-weight: 400; font-size: 9pt; letter-spacing: 0.12em; color: var(--ve-oxford); display: block; }
   .webrow { position: absolute; left: 0; right: 0; bottom: 18mm; display: flex; gap: 4mm; align-items: center; }
   .webrow .q2 { width: 19mm; flex: none; }
   .webrow .q2 img { width: 100%; display: block; }
   .webrow p { font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.25; }
   .webrow p span { font-family: var(--ve-display); font-weight: 400; font-size: 13pt; letter-spacing: 0.02em; display: block; color: var(--ve-blue); }
   .job { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 2mm; align-items: flex-end; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.12em; }
-  .job span { flex: 1; border-bottom: 0.3mm solid var(--ve-charcoal); height: 4.4mm; }
+  .job span { flex: 1; border-bottom: 0.3mm solid var(--ve-oxford); height: 4.4mm; }
 
   /* ---------- INSIDE ---------- */
   .i1 { left: 0; width: 103mm; }
@@ -81,7 +81,7 @@
   .topbar { position: absolute; left: 0; right: 0; top: 0; height: 5.6mm; }
   .i1 .topbar { background: var(--ve-blue); }
   .i2 .topbar { background: var(--ve-yellow); }
-  .i3 .topbar { background: var(--ve-charcoal); }
+  .i3 .topbar { background: var(--ve-oxford); }
   .note { margin-top: 5mm; border-left: 1.2mm solid var(--ve-blue); padding: 1.4mm 0 1.4mm 3.4mm; font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; line-height: 1.3; }
   .call { margin-top: 6mm; background: var(--ve-blue); color: var(--ve-white); padding: 4.4mm 4.6mm; }
   .call h3 { font-family: var(--ve-display); font-weight: 400; font-size: 16pt; line-height: 0.95; }
@@ -101,10 +101,10 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-van" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#0057FF"/><path d="M7 31V15h22v16M29 20h7l5 6v5h-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 31h3m8 0h14" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="32" r="3.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="35" cy="32" r="3.2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 20h13" stroke="#E5E521" stroke-width="2.6"/></symbol>
-      <symbol id="i-window" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#2B2B2B"/><path d="M8 13h32v24H8z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8 13l4-5h24l4 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 23h22" stroke="#E5E521" stroke-width="2.6"/><path d="M13 28h14" stroke="#fff" stroke-width="2.2"/></symbol>
+      <symbol id="i-window" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#00205C"/><path d="M8 13h32v24H8z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8 13l4-5h24l4 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 23h22" stroke="#E5E521" stroke-width="2.6"/><path d="M13 28h14" stroke="#fff" stroke-width="2.2"/></symbol>
       <symbol id="i-door" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#0057FF"/><path d="M14 7h20v34H14z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14 22h20M14 27h20" stroke="#E5E521" stroke-width="2.4"/><path d="M30 31v5" stroke="#fff" stroke-width="2.2"/></symbol>
-      <symbol id="i-sign" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#E5E521"/><path d="M8 11h32v18H8z" fill="none" stroke="#2B2B2B" stroke-width="2.2"/><path d="M17 29v10M31 29v10" stroke="#2B2B2B" stroke-width="2.2"/><path d="M13 18h22" stroke="#0057FF" stroke-width="2.6"/><path d="M13 23h14" stroke="#2B2B2B" stroke-width="2.2"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#2B2B2B"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M24 16v8l6 4" fill="none" stroke="#E5E521" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <symbol id="i-sign" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#E5E521"/><path d="M8 11h32v18H8z" fill="none" stroke="#00205C" stroke-width="2.2"/><path d="M17 29v10M31 29v10" stroke="#00205C" stroke-width="2.2"/><path d="M13 18h22" stroke="#0057FF" stroke-width="2.6"/><path d="M13 23h14" stroke="#00205C" stroke-width="2.2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#00205C"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M24 16v8l6 4" fill="none" stroke="#E5E521" stroke-width="2.6" stroke-linecap="square"/></symbol>
       <symbol id="i-swap" viewBox="0 0 48 48"><rect x="0" y="0" width="48" height="48" fill="#0057FF"/><path d="M11 19h24l-5-5M37 29H13l5 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 19h10" stroke="#E5E521" stroke-width="2.6"/></symbol>
     </defs>
   </svg>
@@ -179,7 +179,7 @@
           <li><b>Skip the car wash brushes</b>Automatic brush washes are hard on graphics. A hand wash is kinder.</li>
           <li><b>Wipe spills off quickly</b>Fuel, oil or bird mess: rinse or wipe it away promptly.</li>
         </ul>
-        <div class="kick sub" style="color:var(--ve-charcoal)">KEEP OFF THE VINYL</div>
+        <div class="kick sub" style="color:var(--ve-oxford)">KEEP OFF THE VINYL</div>
         <ul class="tips dont">
           <li>Solvents, thinners and tar removers</li>
           <li>T-Cut, polish and wax</li>

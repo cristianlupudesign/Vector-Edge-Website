@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Workwear spec sheets — Vector Edge</title>
+<title>Workwear spec sheets · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="297mm 210mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -11,7 +11,7 @@
   .page { width: 297mm; height: 210mm; background: var(--ve-white); }
   .hd { position: absolute; left: 12mm; right: 12mm; top: 10mm; height: 22mm; border-bottom: 0.3mm solid var(--ve-rule); }
   .hd .eyebrow { font-size: 9pt; color: var(--ve-blue); }
-  .hd h1 { font-family: var(--ve-display); font-weight: 400; font-size: 30pt; line-height: 0.95; letter-spacing: 0.01em; margin-top: 1mm; }
+  .hd h1 { font-family: var(--ve-head); font-weight: 400; font-size: 30pt; line-height: 0.95; margin-top: 1mm; text-transform: uppercase; }
   .hd .logo { position: absolute; right: 0; top: 2mm; width: 44mm; }
   .corner { position: absolute; right: -2mm; top: 0; width: 70mm; height: 6mm; background: var(--ve-yellow); clip-path: polygon(8mm 0, 100% 0, 100% 100%, 0 100%); }
   .corner2 { position: absolute; right: -2mm; top: 0; width: 34mm; height: 6mm; background: var(--ve-blue); clip-path: polygon(8mm 0, 100% 0, 100% 100%, 0 100%); }
@@ -36,7 +36,7 @@
   .files li::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 1.4mm; height: 1.4mm; background: var(--ve-yellow); }
   .ft { position: absolute; left: 12mm; right: 12mm; bottom: 9mm; padding-top: 2.4mm; border-top: 0.3mm solid var(--ve-rule);
         display: flex; justify-content: space-between; font-family: var(--ve-cond); font-weight: 500; font-size: 8pt; color: var(--ve-muted); letter-spacing: 0.03em; }
-  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; color: var(--ve-charcoal); }
+  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; color: var(--ve-oxford); }
 </style>
 </head>
 <body>
@@ -74,7 +74,7 @@ function logo(src, x, y, w) { return `<image href="${src}" x="${x}" y="${y}" wid
 /* Back print block: logo + strapline + url, as on the DTF artwork (280 mm wide => ~131 mm tall) */
 function backPrint(variant, x, y, w) {
   const s = w / 280, lh = w * LR;
-  const line = variant === 'dark' ? '#FFFFFF' : '#2B2B2B', acc = variant === 'dark' ? '#E5E521' : '#0057FF', dot = acc;
+  const line = variant === 'dark' ? '#FFFFFF' : '#00205C', acc = variant === 'dark' ? '#E5E521' : '#0057FF', dot = acc;
   return logo(variant === 'dark' ? LOGO.dark : LOGO.light, x, y, w) +
     `<text x="${x + w / 2}" y="${y + lh + 24 * s}" fill="${line}" font-family="Bebas Neue" font-size="${15.9 * s * 1.0}" letter-spacing="${1.6 * s}" text-anchor="middle" textLength="${251 * s}" lengthAdjust="spacingAndGlyphs">MOBILE SIGNWRITING <tspan fill="${dot}">·</tspan> WEST LONDON</text>` +
     `<text x="${x + w / 2}" y="${y + lh + 37 * s}" fill="${acc}" font-family="Barlow Condensed" font-weight="600" font-size="${12 * s}" text-anchor="middle">vectoredge.co.uk</text>`;

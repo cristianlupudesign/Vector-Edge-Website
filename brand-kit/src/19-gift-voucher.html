@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Gift voucher — Vector Edge</title>
+<title>Gift voucher · Vector Edge</title>
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="216mm 105mm">
 <link rel="stylesheet" href="../assets/shared.css">
@@ -11,18 +11,18 @@
   .page { width: 216mm; height: 105mm; }
 
   /* FRONT */
-  .front { background: var(--ve-charcoal); color: var(--ve-white); }
+  .front { background: var(--ve-oxford); color: var(--ve-white); }
   .front .panel { position: absolute; right: -2mm; top: -2mm; bottom: -2mm; width: 92mm; background: var(--ve-blue);
                   clip-path: polygon(24mm 0, 100% 0, 100% 100%, 0 100%); }
   .front .shard { position: absolute; right: -2mm; top: -2mm; bottom: -2mm; width: 100mm; transform: none; background: var(--ve-yellow);
                   clip-path: polygon(24mm 0, calc(24mm + 8mm) 0, 8mm 100%, 0 100%); }
   .front .logo { position: absolute; left: 11mm; top: 11mm; width: 40mm; }
   .front .eb { position: absolute; left: 11mm; top: 38mm; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.22em; color: var(--ve-yellow); }
-  .front h1 { position: absolute; left: 11mm; top: 42mm; font-family: var(--ve-display); font-weight: 400; font-size: 52pt; line-height: 0.86; text-transform: uppercase; }
+  .front h1 { position: absolute; left: 11mm; top: 42mm; font-family: var(--ve-head); font-weight: 400; font-size: 52pt; line-height: 0.86; text-transform: uppercase; }
   .front p { position: absolute; left: 11mm; top: 78mm; width: 88mm; font-size: 9pt; line-height: 1.35; font-weight: 500; color: #d8d8d2; }
   .front .value { position: absolute; right: 11mm; top: 26mm; width: 52mm; text-align: center; }
   .front .value .l { font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.22em; color: var(--ve-yellow); }
-  .front .value .box { margin-top: 2.4mm; height: 30mm; background: var(--ve-white); color: var(--ve-charcoal); border: 0.6mm solid var(--ve-charcoal);
+  .front .value .box { margin-top: 2.4mm; height: 30mm; background: var(--ve-white); color: var(--ve-oxford); border: 0.6mm solid var(--ve-oxford);
                        box-shadow: 1.8mm 1.8mm 0 rgba(0,0,0,0.25); display: flex; align-items: center; padding-left: 5mm;
                        font-family: var(--ve-display); font-size: 40pt; }
   .front .value .n { margin-top: 3mm; font-size: 7.6pt; font-weight: 600; letter-spacing: 0.04em; }
@@ -32,7 +32,7 @@
   .back .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 8mm; background: var(--ve-yellow); }
   .back .stripe::after { content: ""; position: absolute; left: 0; bottom: 0; width: 8mm; height: 30mm; background: var(--ve-blue); }
   .back .fields { position: absolute; left: 16mm; top: 11mm; width: 108mm; }
-  .back .f { position: relative; height: 13.5mm; border-bottom: 0.3mm solid var(--ve-charcoal); margin-bottom: 3.6mm; }
+  .back .f { position: relative; height: 13.5mm; border-bottom: 0.3mm solid var(--ve-oxford); margin-bottom: 3.6mm; }
   .back .f span { position: absolute; left: 0; top: 0.6mm; font-family: var(--ve-display); font-size: 8.4pt; letter-spacing: 0.18em; color: var(--ve-blue); }
   .back .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
   .back .terms { position: absolute; right: 11mm; top: 11mm; width: 66mm; padding-left: 6mm; border-left: 0.25mm solid var(--ve-rule); }

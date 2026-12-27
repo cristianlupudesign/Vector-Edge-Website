@@ -2,22 +2,23 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,900&family=Barlow:wght@400;500;600&display=swap">
 <style>
   /* Layout: a blue masthead with the yellow shard, then one band per category; cards show every printed side. */
   :root {
-    --blue: #0057FF; --yellow: #E5E521; --charcoal: #2B2B2B;
-    --bg: #F7F7F5; --surface: #FFFFFF; --fg: #2B2B2B; --muted: #5F5F58; --rule: #DCDCD4; --tray: #E9E9E4; --link: #0047D6;
+    --blue: #0057FF; --yellow: #E5E521; --oxford: #00205C;
+    --bg: #F7F7F5; --surface: #FFFFFF; --fg: #00205C; --muted: #45557A; --rule: #D3DAE8; --tray: #E9EDF6; --link: #0057FF;
     --display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
     --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     --body: 'Barlow', Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    --bg: #1E1E1D; --surface: #2B2B2B; --fg: #F2F2EE; --muted: #B4B4AC; --rule: #3C3C3A; --tray: #232322; --link: #7FA6FF; color-scheme: dark } }
+    --bg: #00205C; --surface: #0A2F73; --fg: #FFFFFF; --muted: #C9D6EE; --rule: #33508F; --tray: #002C80; --link: #E5E521; color-scheme: dark } }
   :root[data-theme="dark"] {
-    --bg: #1E1E1D; --surface: #2B2B2B; --fg: #F2F2EE; --muted: #B4B4AC; --rule: #3C3C3A; --tray: #232322; --link: #7FA6FF; color-scheme: dark }
+    --bg: #00205C; --surface: #0A2F73; --fg: #FFFFFF; --muted: #C9D6EE; --rule: #33508F; --tray: #002C80; --link: #E5E521; color-scheme: dark }
 
-  body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
   .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
   .mast { position: relative; overflow: hidden; background: var(--blue); color: #fff;
@@ -25,27 +26,27 @@
   .mast::after { content: ""; position: absolute; right: -40px; bottom: 0; width: min(46vw, 560px); height: 64px; background: var(--yellow);
                  clip-path: polygon(48px 0, 100% 0, 100% 100%, 0 100%); }
   .mast .logo { width: min(260px, 60vw); display: block; margin-bottom: 28px; }
-  .mast h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 8vw, 92px); line-height: 0.92; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+  .mast h1 { font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(38px, 6.9vw, 80px); line-height: 0.95; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
   .mast p { font-family: var(--cond); font-size: clamp(17px, 2.2vw, 21px); font-weight: 500; max-width: 60ch; margin: 16px 0 0; position: relative; z-index: 1; }
   .facts { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; padding: 0; margin: 22px 0 0; font-family: var(--cond); font-weight: 600;
            text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; position: relative; z-index: 1; }
   .facts b { color: var(--yellow); font-weight: 700; margin-right: 6px; }
 
-  nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--charcoal); }
-  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--charcoal); }
-  nav.jump .wrap { display: flex; gap: 4px 22px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
+  nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--oxford); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--oxford); }
+  nav.jump .wrap { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-block: 12px; }
   nav.jump a { font-family: var(--display); font-size: 19px; letter-spacing: 0.08em; color: #fff; text-decoration: none; white-space: nowrap; }
   nav.jump a:hover, nav.jump a:focus-visible { color: var(--yellow); }
   a:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
   .intro .wrap { padding-block: 36px 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-  .intro h4 { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: 0.04em; margin: 0 0 4px; }
+  .intro h4 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 19px; margin: 0 0 4px; }
   .intro p { margin: 0; color: var(--muted); max-width: 52ch; }
   .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .sw { flex: 1 0 60px; min-width: 0; border: 1px solid var(--rule); font: 600 12px/1.3 var(--cond); letter-spacing: 0.04em; padding: 30px 8px 6px; }
+  .sw { flex: 1 0 70px; min-width: 0; border: 1px solid var(--rule); font: 600 14px/1.25 var(--cond); padding: 34px 6px 7px; }
 
   .group .wrap { padding-block: 40px 8px; }
-  .group h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 5vw, 52px);
+  .group h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--cond); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(30px, 4.3vw, 45px);
               letter-spacing: 0.01em; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 3px solid var(--fg); }
   .group h2 em { font-style: normal; font-size: 0.5em; color: var(--blue); }
   :root[data-theme="dark"] .group h2 em { color: var(--yellow); }
@@ -54,25 +55,27 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 22px; }
   .item { background: var(--surface); border: 1px solid var(--rule); display: flex; flex-direction: column; min-width: 0; }
   .item header { padding: 16px 18px 10px; }
-  .item h3 { font-family: var(--display); font-weight: 400; font-size: 27px; letter-spacing: 0.02em; line-height: 1; margin: 0; }
+  .item h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 23px; line-height: 1.05; margin: 0; }
   .size { margin: 4px 0 0; font-family: var(--cond); font-weight: 600; font-size: 14px; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
   .shots { background: var(--tray); padding: 16px; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; justify-items: center; }
   .shots.n1 { grid-template-columns: minmax(0, 1fr); }
   .shot { margin: 0; max-width: 100%; }
-  .shot img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 6px 18px rgba(0,0,0,.10); }
+  .shot img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; box-shadow: 0 1px 2px rgba(0,16,46,.18), 0 6px 18px rgba(0,16,46,.12); }
   .shot.svg img { box-shadow: none; padding: 14px; background: #fff; width: 100%; }
-  .shot.svg.dark img { background: #2B2B2B; }
+  .shot.svg.dark img { background: #00205C; }
   .shot.svg.blue img { background: #0057FF; }
-  .notes { margin: 14px 18px 8px; color: var(--muted); font-size: 14px; }
+  .notes { margin: 14px 18px 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
   details { margin: auto 18px 16px; }
-  summary { cursor: pointer; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; color: var(--link); }
+  summary { cursor: pointer; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; color: var(--link); }
   .files { list-style: none; padding: 6px 0 0; margin: 0; display: grid; gap: 2px; }
-  .files code { font-size: 12px; overflow-wrap: anywhere; color: var(--fg); }
+  .files code { font-size: 14px; overflow-wrap: anywhere; color: var(--fg); }
 
   footer .wrap { padding-block: 48px 56px; color: var(--muted); font-size: 14px; }
-  footer strong { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: 0.04em; color: var(--fg); display: block; }
+  footer strong { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 19px; color: var(--fg); display: block; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
   html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+  @media (max-width: 1000px) { nav.jump { position: static; } }
+  @media (max-width: 700px) { .mast { padding-bottom: 96px; } }
 </style>
 
 <header class="mast">
@@ -88,13 +91,13 @@
 <section class="intro"><div class="wrap">
   <div><h4>Colours</h4>
     <div class="swatches">
-      <div class="sw" style="background:#0057FF;color:#fff">Blue<br>#0057FF</div>
+      <div class="sw" style="background:#00205C;color:#fff">Oxford blue<br>#00205C</div>
+      <div class="sw" style="background:#0057FF;color:#fff">Vector blue<br>#0057FF</div>
       <div class="sw" style="background:#0040BD;color:#fff">Deep blue<br>#0040BD</div>
-      <div class="sw" style="background:#E5E521;color:#2B2B2B">Yellow<br>#E5E521</div>
-      <div class="sw" style="background:#2B2B2B;color:#fff">Charcoal<br>#2B2B2B</div>
-      <div class="sw" style="background:#F7F7F5;color:#2B2B2B">Paper<br>#F7F7F5</div>
+      <div class="sw" style="background:#E5E521;color:#00205C">Edge yellow<br>#E5E521</div>
+      <div class="sw" style="background:#F7F7F5;color:#00205C">Paper<br>#F7F7F5</div>
     </div></div>
-  <div><h4>Type</h4><p>Bebas Neue for headlines, always in capitals. Barlow Condensed for subheads and short copy. Barlow for long reading text.</p></div>
+  <div><h4>Type</h4><p>Three fonts on everything. Barlow Condensed for headlines, titles and short lines. Bebas Neue for prices, phone numbers, buttons and labels. Barlow for reading text.</p></div>
   <div><h4>The edge</h4><p>The yellow shard and blue slab, cut at the logo's angle, tie every piece together. Use one per layout and bleed it off a corner.</p></div>
 </div></section>
 

@@ -4,7 +4,7 @@
    All units are millimetres. Each art piece is drawn with its top-left at 0,0.
    Needs window.VE_PATHS from 33-streetwear-paths.js (generated geometry). */
 (function () {
-  const C = { blue: '#0057FF', yellow: '#E5E521', charcoal: '#2B2B2B', white: '#FFFFFF', refl: '#B9BCC0' };
+  const C = { blue: '#0057FF', yellow: '#E5E521', charcoal: '#00205C', white: '#FFFFFF', refl: '#B9BCC0' };
   const LR = 213 / 655; // full logo height / width
   const P = window.VE_PATHS;
 
