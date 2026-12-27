@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Magnets on the cars — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="420mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<script src="47-magnet-spike-ideas.js"></script>
+<script src="48-magnet-art.js"></script>
+<style>
+  /* The three tail-magnet ideas on a 2014 4-door saloon and a 2023 estate, driver's side, to scale.
+     Car outlines are generic side profiles built from published length / wheelbase / height,
+     not traced from the manufacturers: use them to judge size and placement only. */
+  .page { width: 420mm; height: 297mm; }
+  .hd { position: absolute; left: 16mm; top: 12mm; }
+  .hd .eyebrow { font-size: 8pt; color: var(--ve-blue); }
+  .hd h1 { font: 400 25pt/1 var(--ve-display); margin-top: 1.6mm; }
+  .toplogo { position: absolute; right: 16mm; top: 11mm; width: 44mm; }
+  .bar { position: absolute; left: 16mm; right: 16mm; top: 33mm; border-top: 0.3mm solid var(--ve-rule); }
+  .rows { position: absolute; left: 16mm; top: 38mm; width: 262mm; display: grid; gap: 4mm; }
+  .row { position: relative; height: 77mm; background: var(--ve-paper); }
+  .row svg { width: 100%; height: 100%; display: block; }
+  .row span { position: absolute; left: 4mm; top: 3.5mm; font: 400 8pt/1 var(--ve-display); letter-spacing: 0.16em; }
+  .notes { position: absolute; left: 288mm; right: 16mm; top: 38mm; }
+  .notes h2 { font: 400 11pt/1 var(--ve-display); letter-spacing: 0.12em; color: var(--ve-blue); margin: 0 0 2mm; }
+  .notes table { width: 100%; border-collapse: collapse; font: 500 8.4pt/1.25 var(--ve-cond); margin-bottom: 5mm; font-variant-numeric: tabular-nums; }
+  .notes td { padding: 1.4mm 0; border-bottom: 0.25mm solid var(--ve-rule); vertical-align: top; }
+  .notes td:last-child { text-align: right; white-space: nowrap; padding-left: 3mm; }
+  .notes ul { list-style: none; display: grid; gap: 2.2mm; margin-bottom: 5mm; }
+  .notes li { font: 500 8.4pt/1.3 var(--ve-cond); color: var(--ve-charcoal); padding-left: 4mm; position: relative; }
+  .notes li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 2mm; height: 2mm; background: var(--ve-yellow); }
+  .notes p { font: 500 7.8pt/1.35 var(--ve-cond); color: var(--ve-muted); }
+  .ft { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font: 600 7.4pt/1 var(--ve-cond); color: var(--ve-muted); }
+  .ft b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.12em; color: var(--ve-charcoal); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Tail magnets on a 2014 saloon and a 2023 estate · driver's side · to scale</div>
+  <section class="page" data-car="saloon"></section>
+  <section class="page" data-car="estate"></section>
+<script>
+  /* Side profiles in mm, front of the car at x = 0, heights above the ground (h).
+     Built from published dimensions; details (glass, creases, doors) are approximate. */
+  const CARS = {
+    saloon: {
+      title: 'MAZDA 3 SALOON · 2014', L: 4580, Hgt: 1450, axles: [900, 3600], r: 316, arch: 372,
+      body: 'M60,230 L0,420 Q4,600 40,640 L120,700 Q760,820 1480,965 L2130,1440 Q2700,1475 3150,1400 Q3600,1260 3880,1065 Q4300,1060 4520,1025 L4580,880 L4572,430 L4470,262 L3972,262 A372,372 0 0 0 3228,262 L1272,282 A372,372 0 0 0 528,270 Z',
+      glass: 'M1600,1002 L2160,1384 Q2700,1410 3070,1356 L3540,1085 Q2600,1040 1600,1002 Z',
+      doors: ['M1490,995 L1470,330 Q1480,296 1520,292 L2626,292 L2640,1012', 'M2640,292 L3180,292 Q3290,310 3320,470 Q3360,700 3470,1070'],
+      pillars: [[2640, 1015, 2650, 1395]],
+      lines: ['M1150,820 Q2600,880 4420,985', 'M1450,470 Q2400,500 3220,575'],
+      handles: [[2400, 880], [3260, 905]],
+      mirror: [1600, 1000],
+      door: { x: [1490, 2630], creaseTop: 860, creaseBottom: 495 },
+      magnetAt: { cx: 2070, cy: 684 },
+      sizes: [['Front door, below the window', '≈ 1,100 mm long'], ['Flat band between the creases', '≈ 330–370 mm tall'], ['Magnet size that fits', '800 × 290 mm']],
+      notes: [
+        'This car\'s doors are heavily sculpted: the side sweeps in and out, with a crease rising from the front wheel. Find the flattest band on the front door and keep the magnet clear of both creases.',
+        'If the edges don\'t sit flat when you press them, go down a size (try 700 mm wide). Air getting under an edge is what pulls a magnet off at speed.',
+      ],
+    },
+    estate: {
+      title: 'SKODA SUPERB ESTATE · 2023', L: 4862, Hgt: 1477, axles: [880, 3721], r: 334, arch: 386,
+      body: 'M60,262 L0,450 Q4,640 40,690 L150,772 Q800,880 1500,1012 L2180,1452 Q3400,1490 4500,1442 L4700,1404 L4840,1085 L4862,900 L4852,452 L4760,282 L4107,282 A386,386 0 0 0 3335,282 L1266,292 A386,386 0 0 0 494,282 Z',
+      glass: 'M1640,1022 L2210,1402 Q3400,1428 4460,1394 L4640,1350 L4560,1062 Q3000,1040 1640,1022 Z',
+      doors: ['M1520,1015 L1500,330 Q1510,300 1550,298 L2650,298 L2660,1030', 'M2660,298 L3250,298 Q3380,320 3410,480 Q3450,760 3600,1052'],
+      pillars: [[2660, 1032, 2668, 1408], [3600, 1052, 3640, 1414]],
+      lines: ['M260,840 L4820,880', 'M1420,440 L3330,455'],
+      handles: [[2420, 872], [3360, 878]],
+      mirror: [1640, 1020],
+      door: { x: [1520, 2650], creaseTop: 860, creaseBottom: 445 },
+      magnetAt: { cx: 2085, cy: 652 },
+      sizes: [['Front door, below the window', '≈ 1,130 mm long'], ['Flat band under the waist crease', '≈ 380–410 mm tall'], ['Magnet size that fits', '800 × 290 mm']],
+      notes: [
+        'The estate has a sharp horizontal crease running through the door handles. Keep the magnet just below it: the panel between that crease and the lower one is fairly flat, which suits a magnet well.',
+        'There\'s room for the full 800 mm on the front door, clear of the handle. Don\'t let the tail run over the gap onto the rear door.',
+      ],
+    },
+  };
+  const IDEAS = ['A', 'B', 'C'];
+  const NAMES = { A: 'A · SWEEP UP', B: 'B · SWEEP DOWN', C: 'C · CLEAN TAPER' };
+
+  // Driver's side (UK offside): front of the car to the right, so flip x.
+  function carSVG(c, idea) {
+    const G = 0, top = c.Hgt + 60, pad = 120;
+    const flip = `transform="translate(${c.L},0) scale(-1,1)"`;          // front on the right
+    const yf = (h) => -h;                                               // heights up
+    const conv = (d) => d.replace(/A(\d+),(\d+) 0 0 0 /g, 'ARC$1|$2 ')
+                         .replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g, (m, x, y) => `${x},${-y}`)
+                         .replace(/ARC(\d+)\|(\d+) /g, 'A$1,$2 0 0 0 ');   // arches cut up into the body
+    const wheel = (x) => `<circle cx="${x}" cy="${yf(c.r)}" r="${c.r}" fill="#262626"/><circle cx="${x}" cy="${yf(c.r)}" r="${c.r * 0.62}" fill="#A7AAAD"/><circle cx="${x}" cy="${yf(c.r)}" r="${c.r * 0.5}" fill="#8C9094"/><circle cx="${x}" cy="${yf(c.r)}" r="${c.r * 0.14}" fill="#5B5F63"/>`;
+    const L = '#3A3A3A';
+    const s = window.SPIKES[idea];
+    const sc = 1;                                                        // magnets are drawn at real size (mm)
+    // magnet: offside art (nose right) centred on the front door; car is flipped, so place in screen x
+    const mx = c.L - c.magnetAt.cx - s.width / 2, my = -c.magnetAt.cy - s.height / 2;
+    return `<svg viewBox="${-pad} ${-top} ${c.L + pad * 2} ${top + 90}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <ellipse cx="${c.L / 2}" cy="12" rx="${c.L * 0.5}" ry="22" fill="#000" opacity=".08"/>
+      <g ${flip}>
+        <path d="${conv(c.body)}" fill="#FFFFFF" stroke="${L}" stroke-width="8" stroke-linejoin="round"/>
+        <path d="${conv(c.glass)}" fill="#3C4854"/>
+        ${c.pillars.map(([x1, h1, x2, h2]) => `<path d="M${x1},${-h1} L${x2},${-h2}" stroke="#2B2B2B" stroke-width="34"/>`).join('')}
+        ${c.doors.map((d) => `<path d="${conv(d)}" fill="none" stroke="${L}" stroke-width="5"/>`).join('')}
+        ${c.lines.map((d) => `<path d="${conv(d)}" fill="none" stroke="#9a9a96" stroke-width="6"/>`).join('')}
+        ${c.handles.map(([x, h]) => `<rect x="${x}" y="${-h - 14}" width="150" height="28" rx="14" fill="#7d7f82"/>`).join('')}
+        <path d="M${c.mirror[0]},${-c.mirror[1]} l-40,-90 l170,-20 l30,90 Z" fill="#2E2E2E"/>
+        ${wheel(c.axles[0])}${wheel(c.axles[1])}
+      </g>
+      <g transform="translate(${mx},${my}) scale(${sc})">${magnetArt(idea, 'offside')}</g>
+    </svg>`;
+  }
+
+  document.querySelectorAll('.page').forEach((pg) => {
+    const c = CARS[pg.dataset.car];
+    pg.innerHTML = `
+      <div class="hd"><div class="eyebrow">DOOR MAGNETS ON THE CAR · DRIVER'S SIDE · TO SCALE</div><h1>${c.title}</h1></div>
+      <img class="toplogo" src="../assets/logo-full.svg" alt="Vector Edge">
+      <div class="bar"></div>
+      <div class="rows">${IDEAS.map((k) => `<div class="row"><span>${NAMES[k]}</span>${carSVG(c, k)}</div>`).join('')}</div>
+      <div class="notes">
+        <h2>FRONT DOOR</h2>
+        <table>${c.sizes.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
+        <h2>FITTING</h2>
+        <ul>${c.notes.map((n) => `<li>${n}</li>`).join('')}
+          <li>Check the door is steel: a fridge magnet should grab it firmly. Some cars use aluminium or plastic panels.</li>
+          <li>Passenger side: use the mirrored version, so the tail still trails behind.</li>
+          <li>Take magnets off before a car wash, and check them before every journey.</li>
+        </ul>
+        <p>Car outlines are generic side profiles drawn to the published length, wheelbase and height. Doors, glass and creases are approximate, so use them to judge size and placement, and measure the real door before cutting.</p>
+      </div>
+      <div class="ft"><span><b>VECTOR EDGE</b> &nbsp;Magnets shown at 800 mm wide (outline files: artwork/shapes/spikes-*)</span><span>${c.L.toLocaleString('en-GB')} mm long</span></div>`;
+  });
+</script>
+</body>
+</html>

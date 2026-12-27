@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>DL envelope — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="220mm 110mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* DL envelope front, 220 x 110 mm. Overprinted on stock envelopes, so no bleed:
+     everything sits at least 10 mm in from the edges. */
+  .page { width: 220mm; height: 110mm; }
+  .logo { position: absolute; left: 12mm; top: 11mm; width: 40mm; }
+  .ret { position: absolute; left: 12mm; top: 27mm; font-family: var(--ve-cond); font-weight: 500; font-size: 7.6pt; letter-spacing: 0.06em; color: var(--ve-muted); line-height: 1.4; }
+  .ret b { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; color: var(--ve-charcoal); }
+  .accent { position: absolute; left: 12mm; top: 36mm; width: 22mm; height: 2.4mm; background: var(--ve-yellow);
+            clip-path: polygon(1.8mm 0, 100% 0, calc(100% - 1.8mm) 100%, 0 100%); }
+  .accent2 { position: absolute; left: 35.5mm; top: 36mm; width: 10mm; height: 2.4mm; background: var(--ve-blue);
+             clip-path: polygon(1.8mm 0, 100% 0, calc(100% - 1.8mm) 100%, 0 100%); }
+  /* Address window guide (standard DL window approx. 90 x 35 mm, 20 mm from left, 15 mm from bottom) — screen only */
+  .window { position: absolute; left: 20mm; bottom: 15mm; width: 90mm; height: 35mm; border: 0.3mm dashed #c9c9c2; }
+  .window span { position: absolute; left: 3mm; top: 2.5mm; font: 500 7pt var(--ve-body); color: #b0b0a8; }
+  @media print { .window { display: none; } }
+  .web { position: absolute; right: 12mm; bottom: 10mm; font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.14em; color: var(--ve-blue); }
+</style>
+</head>
+<body>
+  <div class="screen-label">DL envelope front · 220 × 110 mm (dashed window guide is not printed)</div>
+  <section class="page">
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="ret"><b>FROM</b><br>Vector Edge · Ruislip, West London · HA4</div>
+    <div class="accent"></div><div class="accent2"></div>
+    <div class="window"><span>Address window (if windowed envelope)</span></div>
+    <div class="web">VECTOREDGE.CO.UK</div>
+  </section>
+</body>
+</html>

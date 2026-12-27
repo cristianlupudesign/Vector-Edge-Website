@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Business card — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="91mm 61mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* UK business card: 85 x 55 mm trim, 3 mm bleed = 91 x 61 mm */
+  .page { width: 91mm; height: 61mm; }
+
+  /* FRONT */
+  .front { background: var(--ve-white); }
+  .front .logo { position: absolute; left: 9mm; top: 12mm; width: 52mm; }
+  .front .slab { position: absolute; right: -6mm; bottom: -1mm; width: 46mm; height: 16mm; background: var(--ve-blue);
+                 clip-path: polygon(21mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .shard { position: absolute; right: -6mm; bottom: -1mm; width: 58mm; height: 8mm; background: var(--ve-yellow);
+                  clip-path: polygon(10.6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .front .tag { position: absolute; left: 9mm; bottom: 10mm; font-family: var(--ve-display); font-size: 9.5pt;
+                letter-spacing: 0.16em; color: var(--ve-charcoal); }
+  .front .tag span { color: var(--ve-blue); }
+
+  /* BACK */
+  .back { background: var(--ve-charcoal); color: var(--ve-white); }
+  .back .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 6mm; background: var(--ve-yellow); }
+  .back .name { position: absolute; left: 12mm; top: 10mm; font-family: var(--ve-display); font-size: 21pt; line-height: 0.9; letter-spacing: 0.01em; }
+  .back .role { position: absolute; left: 12mm; top: 18.6mm; font-family: var(--ve-cond); font-weight: 600; font-size: 7.6pt;
+                letter-spacing: 0.14em; text-transform: uppercase; color: var(--ve-yellow); }
+  .back .contact { position: absolute; left: 12mm; top: 27mm; font-size: 8.4pt; line-height: 1.5; }
+  .back .contact b { color: var(--ve-yellow); font-size: 7.4pt; min-width: 5mm; }
+  .back .qrbox { position: absolute; right: 9mm; bottom: 9mm; width: 17mm; padding: 1.6mm; background: var(--ve-white); }
+  .back .qrbox img { width: 100%; }
+  .back .qrlabel { position: absolute; right: 6mm; bottom: 4.8mm; width: 23mm; white-space: nowrap; text-align: center; font-family: var(--ve-display);
+                   font-size: 6pt; letter-spacing: 0.14em; color: #bdbdb6; }
+  .back .mark { position: absolute; right: 9mm; top: 9mm; width: 9mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Business card — front / back · 85 × 55 mm + 3 mm bleed</div>
+
+  <section class="page front">
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="tag">MOBILE SIGNWRITING <span>·</span> WEST LONDON</div>
+    <div class="shard"></div>
+    <div class="slab"></div>
+  </section>
+
+  <section class="page back">
+    <div class="stripe"></div>
+    <img class="mark" src="../assets/logo-mark-mono-white.svg" alt="">
+    <div class="name">YOUR NAME</div>
+    <div class="role">Signwriter · Vector Edge</div>
+    <ul class="contact">
+      <li><b>T</b>07348 580 359</li>
+      <li><b>E</b>support@vectoredge.co.uk</li>
+      <li><b>W</b>vectoredge.co.uk</li>
+      <li><b>IG</b>@vectoredge.co.uk</li>
+    </ul>
+    <div class="qrbox"><img class="qr" src="../assets/qr/website.svg" alt=""></div>
+    <div class="qrlabel">SCAN · FREE MOCKUP</div>
+  </section>
+</body>
+</html>

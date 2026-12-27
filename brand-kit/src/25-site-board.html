@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Site board — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="1226mm 616mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Site / job board: 1220 x 610 mm (half 8x4 sheet) + 3 mm bleed. Correx (temporary) or 3 mm Dibond (long term).
+     Phone cap height ≈ 105 mm and logo 600 mm wide: readable from 10 m+. Keep 40 mm clear of the edges for fixings. */
+  .page { width: 1226mm; height: 616mm; background: var(--ve-white); }
+  .by { position: absolute; left: 63mm; top: 52mm; font-family: var(--ve-display); font-size: 120pt; letter-spacing: 0.22em; line-height: 1; color: var(--ve-charcoal); }
+  .logo { position: absolute; left: 60mm; top: 110mm; width: 600mm; }
+  .right { position: absolute; right: 63mm; top: 88mm; text-align: right; font-family: var(--ve-display); font-size: 205pt; line-height: 0.9; color: var(--ve-charcoal); }
+  .right span { color: var(--ve-blue); }
+  .right small { display: block; margin-top: 8mm; font-family: var(--ve-cond); font-weight: 600; font-size: 70pt; line-height: 1; color: var(--ve-muted); }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 226mm; background: var(--ve-charcoal); }
+  .shard { position: absolute; right: 0; bottom: 226mm; width: 560mm; height: 26mm; background: var(--ve-yellow); clip-path: polygon(34mm 0, 100% 0, 100% 100%, 0 100%); transform: none; }
+  .slab { position: absolute; right: 0; bottom: 226mm; width: 300mm; height: 52mm; background: var(--ve-blue); clip-path: polygon(68mm 0, 100% 0, 100% 100%, 0 100%); }
+  .call { position: absolute; left: 63mm; bottom: 172mm; font-family: var(--ve-display); font-size: 70pt; letter-spacing: 0.2em; line-height: 1; color: var(--ve-yellow); }
+  .phone { position: absolute; left: 58mm; bottom: 30mm; font-family: var(--ve-display); font-size: 425pt; line-height: 1; color: var(--ve-white); }
+  .web { position: absolute; right: 63mm; bottom: 52mm; text-align: right; font-family: var(--ve-cond); font-weight: 600; font-size: 150pt; line-height: 1; color: var(--ve-yellow); }
+  .web small { display: block; font-family: var(--ve-display); font-weight: 400; font-size: 70pt; letter-spacing: 0.16em; color: var(--ve-white); margin-bottom: 8mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Site board · 1220 × 610 mm + 3 mm bleed · Correx / Dibond</div>
+  <section class="page">
+    <div class="by">Signage by</div>
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="right">Mobile<br>signwriting<br><span>West London</span><small>Designed, cut and fitted in-house.</small></div>
+    <div class="shard"></div>
+    <div class="slab"></div>
+    <div class="band">
+      <div class="call">Want yours? Call</div>
+      <div class="phone">07348 580 359</div>
+      <div class="web"><small>Free mockup</small>vectoredge.co.uk</div>
+    </div>
+  </section>
+</body>
+</html>

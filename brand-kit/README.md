@@ -1,0 +1,49 @@
+# Vector Edge brand kit
+
+Print-ready designs for running the business, built on the vectoredge.co.uk look.
+
+| Folder | What's in it |
+| --- | --- |
+| `print/` | Print-ready PDFs. Pages include 3 mm bleed where the design runs to the edge. Send these to the printer. |
+| `artwork/` | PNG artwork: transparent 300 dpi files for DTF workwear transfers and stickers, plus social media images at their posting sizes. |
+| `assets/` | Logo SVGs (full logo and mark only, in colour, reverse and single-colour versions), QR codes, brand fonts and `shared.css`. |
+| `artwork/cut/` | Reflective heat-transfer vinyl cut files for the streetwear range (actual size, mirror before cutting). |
+| `email/` | Paste-ready HTML email signature. |
+| `reviews/` | Review kit: how to set up the review page, messages to send, how to reply. |
+| `tools/` | Generator script for the streetwear reflective cut files. |
+| `src/` | Editable HTML source for every design. |
+| `previews/` | PNG previews of every page. |
+| `manifest/` | Sizes and print notes for each design. |
+
+## Brand basics
+
+- **Blue** `#0057FF` is the primary colour (logo).
+- **Deep blue** `#0040BD` adds depth on large blue areas. It never replaces the logo blue.
+- **Yellow** `#E5E521` is the accent (logo shard, call-to-action blocks).
+- **Charcoal** `#2B2B2B` is for text and dark grounds. Don't use pure black.
+- **Paper** `#F7F7F5` is the off-white ground.
+- **Type:** Bebas Neue for headlines (always capitals), Barlow Condensed for subheads and short copy, Barlow for long text. All are free Google Fonts (OFL) and are saved in `assets/fonts/`.
+- **Motif:** the yellow shard and blue slab, cut at the logo's angle.
+
+The full rules are in `print/09-brand-guidelines.pdf`.
+
+## Before you print
+
+- Replace every `YOUR NAME` placeholder and the bank detail placeholders on the invoice.
+- Review QR codes go to vectoredge.co.uk/pages/review. That page is live and forwards to Google.
+- Fitting and care wording follows vectoredge.co.uk/pages/guides, and prices follow vectoredge.co.uk/pages/prices (checked 27 December 2026). If the site changes, update these files too.
+- Fill the `[Return address]` placeholder on the shipping label and packing slip.
+- The logo SVGs are traced from the website PNG. If you have the original vector artwork, check them against it before cutting large vinyl.
+- Colours are RGB. Ask your printer for a hard proof if an exact colour match matters, especially the yellow.
+
+## Editing and re-exporting
+
+Edit a file in `src/`, then run:
+
+```bash
+cd brand-kit
+node build.js              # rebuild everything
+node build.js 01-business  # rebuild one design
+```
+
+This needs Node with Playwright and Chromium installed.

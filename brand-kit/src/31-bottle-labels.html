@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Spray bottle labels — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="76mm 106mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Spray bottle labels: 70 x 100 mm trim + 3 mm bleed = 76 x 106 mm.
+     Print on white polypropylene/vinyl and laminate (solvent-resistant for IPA). */
+  .page { width: 76mm; height: 106mm; background: var(--ve-white); }
+
+  .top { position: absolute; left: 0; right: 0; top: 0; height: 42mm; overflow: hidden; }
+  .top.blue { background: var(--ve-blue); color: var(--ve-white); }
+  .top.yellow { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .top.charcoal { background: var(--ve-charcoal); color: var(--ve-white); }
+  .top .logo { position: absolute; left: 7mm; top: 7mm; width: 25mm; }
+  .top .code { position: absolute; right: 7mm; top: 6.6mm; font-family: var(--ve-display); font-size: 21pt; line-height: 1; letter-spacing: 0.02em; opacity: 0.9; }
+  .top .name { position: absolute; left: 7mm; right: 7mm; top: 17.5mm; font-family: var(--ve-display); font-size: 25pt; line-height: 0.88; text-transform: uppercase; }
+  .top .use { position: absolute; left: 7mm; bottom: 4.6mm; font-family: var(--ve-cond); font-weight: 700; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; }
+  .top.blue .use, .top.charcoal .use { color: var(--ve-yellow); }
+  .top .cut { position: absolute; right: -2mm; bottom: -0.5mm; width: 26mm; height: 6mm; clip-path: polygon(4.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .top.blue .cut { background: var(--ve-yellow); }
+  .top.yellow .cut { background: var(--ve-blue); }
+  .top.charcoal .cut { background: var(--ve-yellow); }
+
+  .mid { position: absolute; left: 7mm; right: 7mm; top: 45.5mm; }
+  .h { font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.12em; color: var(--ve-blue); margin-bottom: 1mm; }
+  ol.steps { list-style: none; counter-reset: s; font-family: var(--ve-cond); font-weight: 500; font-size: 7.3pt; line-height: 1.25; }
+  ol.steps li { counter-increment: s; display: flex; gap: 1.6mm; margin-bottom: 0.7mm; }
+  ol.steps li::before { content: counter(s); flex: none; width: 3.4mm; height: 3.4mm; margin-top: 0.15mm; background: var(--ve-charcoal); color: var(--ve-white);
+                        font-family: var(--ve-display); font-size: 6.6pt; line-height: 3.5mm; text-align: center; }
+
+  .haz { position: absolute; left: 7mm; right: 7mm; top: 66mm; display: flex; gap: 2mm; align-items: flex-start; }
+  .haz .pics { display: flex; flex: none; gap: 0.6mm; }
+  .haz .pics img { width: 12mm; height: 12mm; display: block; }
+  .haz .txt { font-family: var(--ve-body); font-size: 5.7pt; line-height: 1.22; min-width: 0; }
+  .haz .sig { font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.08em; line-height: 1; color: #C8000D; display: block; margin-bottom: 0.6mm; }
+  .haz .txt b { font-weight: 700; }
+  .prec { position: absolute; left: 7mm; right: 7mm; top: 81mm; font-family: var(--ve-body); font-size: 5.5pt; line-height: 1.22; color: var(--ve-charcoal); }
+
+  /* write-in hazard box for products whose hazards depend on the brand used */
+  .wbox { position: absolute; left: 7mm; right: 7mm; top: 66mm; height: 22.5mm; border: 0.3mm solid var(--ve-charcoal); padding: 1.6mm 2mm; }
+  .wbox .t { font-family: var(--ve-display); font-size: 8.5pt; letter-spacing: 0.1em; }
+  .wbox .s { font-family: var(--ve-cond); font-weight: 500; font-size: 6.4pt; line-height: 1.2; color: var(--ve-muted); margin-top: 0.4mm; max-width: 29mm; }
+  .wbox .line { display: flex; gap: 1.5mm; align-items: flex-end; font-family: var(--ve-cond); font-weight: 600; font-size: 6.8pt; margin-top: 1.6mm; }
+  .wbox .line span { flex: 1; border-bottom: 0.25mm solid var(--ve-rule); height: 3.2mm; }
+  /* slots fit the 10 mm spare hazard stickers on the toolbox sheet */
+  .wbox .slots { position: absolute; right: 3.6mm; top: 3.4mm; display: flex; gap: 4mm; }
+  .wbox .slots i { width: 7.1mm; height: 7.1mm; border: 0.25mm dashed #9a9a92; transform: rotate(45deg); }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 13.5mm; background: var(--ve-paper); border-top: 0.3mm solid var(--ve-rule); }
+  .foot .mark { position: absolute; left: 7mm; top: 3.3mm; width: 7mm; }
+  .foot .who { position: absolute; left: 16mm; top: 3.2mm; font-family: var(--ve-display); font-size: 8pt; letter-spacing: 0.08em; line-height: 1.05; }
+  .foot .who small { display: block; font-family: var(--ve-cond); font-weight: 600; font-size: 6.2pt; letter-spacing: 0.02em; color: var(--ve-muted); }
+  .foot .fill { position: absolute; right: 7mm; top: 3.2mm; width: 24mm; font-family: var(--ve-cond); font-weight: 600; font-size: 6pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ve-muted); }
+  .foot .fill span { display: block; border-bottom: 0.25mm solid var(--ve-charcoal); height: 3.6mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Spray bottle labels · 70 × 100 mm + 3 mm bleed · IPA / panel cleaner / application fluid</div>
+
+  <!-- 1. ISOPROPYL ALCOHOL -->
+  <section class="page">
+    <div class="top blue">
+      <img class="logo" src="../assets/logo-full-on-blue.svg" alt="Vector Edge">
+      <div class="code">IPA</div>
+      <div class="name">Isopropyl<br>alcohol</div>
+      <div class="use">Final wipe before vinyl</div>
+      <div class="cut"></div>
+    </div>
+    <div class="mid">
+      <div class="h">HOW TO USE</div>
+      <ol class="steps">
+        <li>Clean the surface first. IPA is the last wipe, not the wash.</li>
+        <li>Spray onto a lint-free cloth and wipe in one direction.</li>
+        <li>Let it flash off fully before the vinyl goes down.</li>
+      </ol>
+    </div>
+    <div class="haz">
+      <div class="pics"><img src="../assets/ghs/ghs02-flame.svg" alt="Flammable"><img src="../assets/ghs/ghs07-exclamation.svg" alt="Harmful"></div>
+      <div class="txt"><span class="sig">DANGER</span>
+        Contains propan-2-ol. <b>Highly flammable liquid and vapour. Causes serious eye irritation. May cause drowsiness or dizziness.</b></div>
+    </div>
+    <div class="prec">Keep away from heat, hot surfaces, sparks, open flames and other ignition sources. No smoking. Keep container tightly closed. IF IN EYES: rinse cautiously with water for several minutes; remove contact lenses if easy to do and continue rinsing. Store in a well-ventilated place. Keep cool.</div>
+    <div class="foot">
+      <img class="mark" src="../assets/logo-mark.svg" alt="">
+      <div class="who">VECTOR EDGE<small>07348 580 359 · Ruislip HA4</small></div>
+      <div class="fill">Strength / filled<span></span></div>
+    </div>
+  </section>
+
+  <!-- 2. PANEL CLEANER -->
+  <section class="page">
+    <div class="top yellow">
+      <img class="logo" src="../assets/logo-full-mono-black.svg" alt="Vector Edge">
+      <div class="code">CLN</div>
+      <div class="name">Surface<br>cleaner</div>
+      <div class="use">Step one: get the dirt off</div>
+      <div class="cut"></div>
+    </div>
+    <div class="mid">
+      <div class="h">HOW TO USE</div>
+      <ol class="steps">
+        <li>Spray the panel or glass and work it over the whole area.</li>
+        <li>Wipe off with a clean cloth. Pay attention to edges and seals.</li>
+        <li>Finish with an IPA wipe before fitting.</li>
+      </ol>
+    </div>
+    <div class="wbox">
+      <div class="t">PRODUCT &amp; HAZARDS</div>
+      <div class="s">Copy the pictograms and warnings from the supplier's label or safety data sheet.</div>
+      <div class="slots"><i></i><i></i></div>
+      <div class="line">Product<span></span></div>
+      <div class="line">Hazards<span></span></div>
+    </div>
+    <div class="foot">
+      <img class="mark" src="../assets/logo-mark.svg" alt="">
+      <div class="who">VECTOR EDGE<small>07348 580 359 · Ruislip HA4</small></div>
+      <div class="fill">Filled<span></span></div>
+    </div>
+  </section>
+
+  <!-- 3. APPLICATION FLUID -->
+  <section class="page">
+    <div class="top charcoal">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+      <div class="code">APP</div>
+      <div class="name">Application<br>fluid</div>
+      <div class="use">Wet-apply · slide &amp; position</div>
+      <div class="cut"></div>
+    </div>
+    <div class="mid">
+      <div class="h">HOW TO USE</div>
+      <ol class="steps">
+        <li>Mist the clean surface and the vinyl's adhesive side.</li>
+        <li>Slide into position, then squeegee from the centre out.</li>
+        <li>Leave to bond before you lift the application tape.</li>
+      </ol>
+    </div>
+    <div class="wbox">
+      <div class="t">PRODUCT &amp; HAZARDS</div>
+      <div class="s">Copy the pictograms and warnings from the supplier's label or safety data sheet.</div>
+      <div class="slots"><i></i><i></i></div>
+      <div class="line">Product<span></span></div>
+      <div class="line">Hazards<span></span></div>
+    </div>
+    <div class="foot">
+      <img class="mark" src="../assets/logo-mark.svg" alt="">
+      <div class="who">VECTOR EDGE<small>07348 580 359 · Ruislip HA4</small></div>
+      <div class="fill">Filled<span></span></div>
+    </div>
+  </section>
+</body>
+</html>

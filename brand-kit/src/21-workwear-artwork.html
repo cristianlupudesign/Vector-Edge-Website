@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Workwear DTF artwork — Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="3.125">
+<meta name="ve:transparent" content="1">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* DTF transfer artwork at actual size, 300 dpi, transparent background. */
+  .page { background: transparent; }
+  .page img { display: block; width: 100%; }
+
+  .lc { width: 90mm; height: 29.3mm; }
+  .back { width: 280mm; padding-bottom: 1mm; display: flex; flex-direction: column; align-items: center; }
+  .back img { width: 280mm; }
+  .back .line { margin-top: 8mm; font-family: var(--ve-display); font-size: 45pt; letter-spacing: 0.1em; line-height: 1; white-space: nowrap; }
+  .back .url { margin-top: 3mm; font-family: var(--ve-cond); font-weight: 600; font-size: 34pt; letter-spacing: 0.06em; line-height: 1; }
+  .back-light .line { color: var(--ve-charcoal); } .back-light .line span { color: var(--ve-blue); }
+  .back-light .url { color: var(--ve-blue); }
+  .back-dark .line { color: var(--ve-white); } .back-dark .line span { color: var(--ve-yellow); }
+  .back-dark .url { color: var(--ve-yellow); }
+
+  .hivis { width: 250mm; padding-bottom: 1mm; display: flex; flex-direction: column; align-items: center; }
+  .hivis img { width: 250mm; }
+  .hivis .line { margin-top: 8mm; font-family: var(--ve-display); font-size: 52pt; letter-spacing: 0.12em; line-height: 1; color: var(--ve-charcoal); white-space: nowrap; }
+
+  .cap { width: 60mm; height: 19.5mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Workwear DTF artwork · actual size · 300 dpi transparent PNG</div>
+
+  <section class="page lc" data-name="left-chest-light"><img src="../assets/logo-full.svg" alt="Vector Edge"></section>
+  <section class="page lc" data-name="left-chest-dark"><img src="../assets/logo-full-on-dark.svg" alt="Vector Edge"></section>
+
+  <section class="page back back-light" data-name="back-light">
+    <img src="../assets/logo-full.svg" alt="Vector Edge">
+    <div class="line">MOBILE SIGNWRITING <span>·</span> WEST LONDON</div>
+    <div class="url">vectoredge.co.uk</div>
+  </section>
+
+  <section class="page back back-dark" data-name="back-dark">
+    <img src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <div class="line">MOBILE SIGNWRITING <span>·</span> WEST LONDON</div>
+    <div class="url">vectoredge.co.uk</div>
+  </section>
+
+  <section class="page hivis" data-name="hivis-back">
+    <img src="../assets/logo-full-mono-black.svg" alt="Vector Edge">
+    <div class="line">MOBILE SIGNWRITING</div>
+  </section>
+
+  <section class="page cap" data-name="cap-front"><img src="../assets/logo-full-on-dark.svg" alt="Vector Edge"></section>
+</body>
+</html>

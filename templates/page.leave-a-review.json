@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "leave-a-review",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

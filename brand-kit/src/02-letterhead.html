@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Letterhead — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="216mm 303mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 210 x 297 mm trim + 3 mm bleed = 216 x 303 mm */
+  .page { width: 216mm; height: 303mm; background: var(--ve-white); }
+
+  /* Header */
+  .lh .logo { position: absolute; left: 21mm; top: 19mm; width: 58mm; }
+  .lh .contact { position: absolute; right: 21mm; top: 20mm; text-align: right; font-size: 9pt; line-height: 1.55; }
+  .lh .contact li { justify-content: flex-end; }
+  .lh .contact b { font-size: 8pt; min-width: 0; color: var(--ve-blue); }
+  .lh .headrule { position: absolute; left: 21mm; right: 21mm; top: 46mm; border-top: 0.25mm solid var(--ve-rule); }
+
+  /* Corner motif top-right (bleeds) */
+  .lh .shard-top { position: absolute; right: -1mm; top: -1mm; width: 46mm; height: 7mm; background: var(--ve-yellow);
+                   clip-path: polygon(0 0, 100% 0, 100% 100%, 9.3mm 100%); }
+
+  /* Footer strap */
+  .lh .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 21mm; }
+  .lh .foot .slab { position: absolute; right: 0; bottom: 0; width: 90mm; height: 21mm; background: var(--ve-blue);
+                    clip-path: polygon(15.8mm 0, 100% 0, 100% 100%, 0 100%); }
+  .lh .foot .shard { position: absolute; right: 0; bottom: 0; width: 104mm; height: 9mm; background: var(--ve-yellow); transform: none;
+                     clip-path: polygon(6.8mm 0, 100% 0, 100% 100%, 0 100%); }
+  .lh .foot .strap { position: absolute; left: 21mm; bottom: 13mm; font-family: var(--ve-display); font-size: 11pt; letter-spacing: 0.16em; color: var(--ve-charcoal); }
+  .lh .foot .strap span { color: var(--ve-blue); }
+  .lh .foot .services { position: absolute; left: 21mm; bottom: 8.4mm; font-family: var(--ve-cond); font-weight: 500; font-size: 7.6pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ve-muted); }
+  .lh .foot .tagline { position: absolute; right: 21mm; bottom: 12.6mm; font-family: var(--ve-display); font-size: 15pt; letter-spacing: 0.06em; color: var(--ve-white); }
+
+  /* Body area guide (screen only) */
+  .bodyarea { position: absolute; left: 21mm; right: 21mm; top: 58mm; bottom: 34mm; font-family: var(--ve-body); font-size: 10.5pt; line-height: 1.55; color: var(--ve-charcoal); }
+  .bodyarea .ph { color: #b9b9b1; }
+  @media print { .bodyarea .ph { display: none; } }
+
+  /* Continuation sheet */
+  .cont .mark { position: absolute; left: 21mm; top: 17mm; width: 11mm; }
+  .cont .name { position: absolute; left: 35mm; top: 18.4mm; font-family: var(--ve-display); font-size: 13pt; letter-spacing: 0.12em; color: var(--ve-blue); }
+  .cont .web { position: absolute; right: 21mm; top: 19.4mm; font-family: var(--ve-cond); font-weight: 600; font-size: 9pt; letter-spacing: 0.08em; color: var(--ve-muted); }
+  .cont .headrule { position: absolute; left: 21mm; right: 21mm; top: 30mm; border-top: 0.25mm solid var(--ve-rule); }
+  .cont .bodyarea { top: 40mm; bottom: 20mm; }
+  .cont .foot-shard { position: absolute; right: 0; bottom: 0; width: 60mm; height: 6mm; background: var(--ve-yellow);
+                      clip-path: polygon(4.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .cont .foot-slab { position: absolute; right: 0; bottom: 0; width: 34mm; height: 10mm; background: var(--ve-blue);
+                     clip-path: polygon(7.5mm 0, 100% 0, 100% 100%, 0 100%); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Letterhead — first page / continuation · A4 + 3 mm bleed (grey text shows body area, not printed)</div>
+
+  <section class="page lh">
+    <div class="shard-top"></div>
+    <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+    <ul class="contact">
+      <li>07348 580 359 <b>T</b></li>
+      <li>support@vectoredge.co.uk <b>E</b></li>
+      <li>vectoredge.co.uk <b>W</b></li>
+      <li>Ruislip, West London · HA4 <b>A</b></li>
+    </ul>
+    <div class="headrule"></div>
+    <div class="bodyarea"><p class="ph">Date<br><br>Recipient name<br>Address line<br><br>Dear …<br><br>Letter body area — 168 mm wide. Set in Barlow 10.5 pt, charcoal.</p></div>
+    <div class="foot">
+      <div class="strap">MOBILE SIGNWRITING <span>·</span> WEST LONDON</div>
+      <div class="services">Vans · Shop windows · Office glass · Signs · Stickers · Workwear</div>
+      <div class="shard"></div>
+      <div class="slab"></div>
+      <div class="tagline">MAKE THEM SELL.</div>
+    </div>
+  </section>
+
+  <section class="page lh cont">
+    <img class="mark" src="../assets/logo-mark.svg" alt="">
+    <div class="name">VECTOR EDGE</div>
+    <div class="web">vectoredge.co.uk · 07348 580 359</div>
+    <div class="headrule"></div>
+    <div class="bodyarea"><p class="ph">Continuation sheet — letter body continues here.</p></div>
+    <div class="foot-shard"></div>
+    <div class="foot-slab"></div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,284 @@
+{%- comment -%}
+  Vector Edge — "Leave a review" page (/pages/leave-a-review).
+  Every printed review QR points here, so the Google link can change without reprinting.
+  Shows every review option to everyone and the private feedback form to everyone:
+  no filtering of unhappy customers (Google treats that "review gating" as a policy breach).
+  Renders inside the normal theme layout. Vanilla JS only.
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600&display=swap">
+
+<style>
+  #shopify-section-{{ section.id }} .ver {
+    --ve-yellow: #E5E521;
+    --ve-blue: #0057FF;
+    --ve-charcoal: #2B2B2B;
+    --ve-paper: #F7F7F5;
+    --ve-white: #FFFFFF;
+    --ve-rule: #D9D9D2;
+    --ver-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+    --ver-body: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-family: var(--ver-body);
+    color: var(--ve-charcoal);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  #shopify-section-{{ section.id }} .ver *,
+  #shopify-section-{{ section.id }} .ver *::before,
+  #shopify-section-{{ section.id }} .ver *::after { box-sizing: border-box; }
+
+  #shopify-section-{{ section.id }} .ver-band { padding: 6rem 2rem; position: relative; overflow: hidden; }
+  #shopify-section-{{ section.id }} .ver-band--blue { background: var(--ve-blue); color: var(--ve-white); }
+  #shopify-section-{{ section.id }} .ver-band--paper { background: var(--ve-paper); }
+  #shopify-section-{{ section.id }} .ver-band--dark { background: var(--ve-charcoal); color: var(--ve-white); }
+  #shopify-section-{{ section.id }} .ver-inner { width: 100%; max-width: 820px; margin: 0 auto; position: relative; }
+
+  #shopify-section-{{ section.id }} .ver h1,
+  #shopify-section-{{ section.id }} .ver h2 {
+    font-family: var(--ver-display); font-weight: 400; text-transform: uppercase;
+    letter-spacing: 0.01em; line-height: 0.96; margin: 0;
+  }
+  #shopify-section-{{ section.id }} .ver h1 { font-size: clamp(4.4rem, 8vw, 7.6rem); }
+  #shopify-section-{{ section.id }} .ver h2 { font-size: clamp(3rem, 4.6vw, 4.6rem); margin-bottom: 1.6rem; }
+  #shopify-section-{{ section.id }} .ver p { margin: 0 0 1.4rem; font-size: 1.9rem; }
+  #shopify-section-{{ section.id }} .ver p:last-child { margin-bottom: 0; }
+  #shopify-section-{{ section.id }} .ver__eyebrow {
+    display: inline-block; font-family: var(--ver-display); font-size: 1.6rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ve-yellow); margin: 0 0 1.4rem;
+  }
+  #shopify-section-{{ section.id }} .ver-band--paper .ver__eyebrow { color: var(--ve-blue); }
+
+  /* Hero shard */
+  #shopify-section-{{ section.id }} .ver-shard {
+    position: absolute; right: -4rem; bottom: 0; width: min(46vw, 520px); height: 5.4rem;
+    background: var(--ve-yellow); clip-path: polygon(4rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+  #shopify-section-{{ section.id }} .ver-hero__sub { font-size: 2.1rem !important; line-height: 1.45; max-width: 40ch; margin-top: 1.8rem !important; }
+  #shopify-section-{{ section.id }} .ver-stars { display: flex; gap: 0.6rem; margin: 0 0 2rem; color: var(--ve-yellow); }
+  #shopify-section-{{ section.id }} .ver-stars svg { width: 3.2rem; height: 3.2rem; }
+
+  /* Buttons */
+  #shopify-section-{{ section.id }} .ver-actions { display: grid; gap: 1.2rem; margin-top: 2.8rem; max-width: 520px; }
+  #shopify-section-{{ section.id }} .ver-btn {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    font-family: var(--ver-display); font-size: 2.3rem; letter-spacing: 0.05em; line-height: 1;
+    text-transform: uppercase; text-decoration: none; cursor: pointer;
+    padding: 1.7rem 2.4rem; border: 2px solid transparent; min-height: 5.6rem;
+  }
+  #shopify-section-{{ section.id }} .ver-btn svg { width: 2.4rem; height: 2.4rem; flex: none; }
+  #shopify-section-{{ section.id }} .ver-btn--primary { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  #shopify-section-{{ section.id }} .ver-btn--primary:hover { filter: brightness(0.95); }
+  #shopify-section-{{ section.id }} .ver-btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+  #shopify-section-{{ section.id }} .ver-btn--ghost:hover { background: rgba(255,255,255,0.08); }
+  #shopify-section-{{ section.id }} .ver-adminnote {
+    background: #fff3b0; color: #2B2B2B; border: 2px dashed #2B2B2B; padding: 1.4rem 1.6rem; font-size: 1.6rem; max-width: 520px;
+  }
+
+  /* Prompts */
+  #shopify-section-{{ section.id }} .ver-prompts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
+  #shopify-section-{{ section.id }} .ver-prompts li {
+    background: var(--ve-white); border: 2px solid var(--ve-charcoal); box-shadow: 8px 8px 0 rgba(43,43,43,0.08);
+    padding: 1.4rem 1.8rem; font-size: 1.9rem; display: flex; gap: 1.4rem; align-items: baseline;
+  }
+  #shopify-section-{{ section.id }} .ver-prompts b { font-family: var(--ver-display); font-weight: 400; font-size: 2.2rem; color: var(--ve-blue); flex: none; min-width: 2.2rem; }
+  #shopify-section-{{ section.id }} .ver p.ver-photo { margin-top: 2.4rem; font-size: 1.8rem; }
+  #shopify-section-{{ section.id }} .ver-photo a { color: var(--ve-blue); font-weight: 600; }
+
+  /* Feedback form */
+  #shopify-section-{{ section.id }} .ver-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.4rem; }
+  #shopify-section-{{ section.id }} .ver-field { display: flex; flex-direction: column; gap: 0.6rem; }
+  #shopify-section-{{ section.id }} .ver-field--full { grid-column: 1 / -1; }
+  #shopify-section-{{ section.id }} .ver-field label { font-size: 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  #shopify-section-{{ section.id }} .ver-field input,
+  #shopify-section-{{ section.id }} .ver-field textarea {
+    font: inherit; font-size: 1.8rem; color: var(--ve-charcoal); background: var(--ve-white);
+    border: 2px solid #4a4a47; border-radius: 0; padding: 1.2rem 1.4rem; width: 100%;
+  }
+  #shopify-section-{{ section.id }} .ver-field textarea { min-height: 13rem; resize: vertical; }
+  #shopify-section-{{ section.id }} .ver-form__submit { grid-column: 1 / -1; }
+  #shopify-section-{{ section.id }} .ver-form__submit .ver-btn { width: 100%; }
+  #shopify-section-{{ section.id }} .ver-form__msg { grid-column: 1 / -1; padding: 1.4rem 1.6rem; font-size: 1.7rem; }
+  #shopify-section-{{ section.id }} .ver-form__msg--ok { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  #shopify-section-{{ section.id }} .ver-form__msg--err { background: #ffdede; color: #7a1c1c; }
+  #shopify-section-{{ section.id }} .ver p.ver-direct { margin-top: 2rem; font-size: 1.7rem; color: rgba(255,255,255,0.85); }
+  #shopify-section-{{ section.id }} .ver-direct a { color: var(--ve-yellow); font-weight: 600; text-decoration: none; }
+
+  #shopify-section-{{ section.id }} .ver a:focus-visible,
+  #shopify-section-{{ section.id }} .ver button:focus-visible,
+  #shopify-section-{{ section.id }} .ver input:focus-visible,
+  #shopify-section-{{ section.id }} .ver textarea:focus-visible { outline: 3px solid var(--ve-blue); outline-offset: 2px; }
+  #shopify-section-{{ section.id }} .ver-band--blue a:focus-visible,
+  #shopify-section-{{ section.id }} .ver-band--dark a:focus-visible,
+  #shopify-section-{{ section.id }} .ver-band--dark button:focus-visible,
+  #shopify-section-{{ section.id }} .ver-band--dark input:focus-visible,
+  #shopify-section-{{ section.id }} .ver-band--dark textarea:focus-visible { outline-color: var(--ve-yellow); }
+
+  @media (max-width: 640px) {
+    #shopify-section-{{ section.id }} .ver-band { padding: 4.8rem 1.6rem; }
+    #shopify-section-{{ section.id }} .ver-form { grid-template-columns: 1fr; }
+    #shopify-section-{{ section.id }} .ver-shard { height: 3.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .ver * { transition: none !important; }
+  }
+</style>
+
+{%- assign star = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>' -%}
+{%- assign ext = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>' -%}
+
+<div class="ver">
+
+  {%- comment -%} 1. ASK {%- endcomment -%}
+  <section class="ver-band ver-band--blue" aria-labelledby="ver-h1">
+    <div class="ver-inner">
+      {%- if section.settings.eyebrow != blank -%}<span class="ver__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <div class="ver-stars" aria-hidden="true">{{ star }}{{ star }}{{ star }}{{ star }}{{ star }}</div>
+      <h1 id="ver-h1">{{ section.settings.h1 }}</h1>
+      {%- if section.settings.sub != blank -%}<p class="ver-hero__sub">{{ section.settings.sub }}</p>{%- endif -%}
+
+      <div class="ver-actions">
+        {%- if section.settings.google_url != blank -%}
+          <a class="ver-btn ver-btn--primary" href="{{ section.settings.google_url }}" target="_blank" rel="noopener" data-ve-event="review_google">{{ star }}<span>{{ section.settings.google_label }}</span></a>
+        {%- elsif request.design_mode -%}
+          <p class="ver-adminnote">Only you can see this. Add your Google review link in the theme editor (Leave a review → Google review link) and the main button will appear. Get it from your Google Business Profile: "Ask for reviews", then copy the link.</p>
+        {%- endif -%}
+        {%- if section.settings.facebook_url != blank -%}
+          <a class="ver-btn ver-btn--ghost" href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener" data-ve-event="review_facebook">{{ ext }}<span>{{ section.settings.facebook_label }}</span></a>
+        {%- endif -%}
+        {%- if section.settings.other_url != blank and section.settings.other_label != blank -%}
+          <a class="ver-btn ver-btn--ghost" href="{{ section.settings.other_url }}" target="_blank" rel="noopener" data-ve-event="review_other">{{ ext }}<span>{{ section.settings.other_label }}</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="ver-shard" aria-hidden="true"></div>
+  </section>
+
+  {%- comment -%} 2. WHAT TO WRITE {%- endcomment -%}
+  {%- if section.settings.prompt_1 != blank or section.settings.prompt_2 != blank or section.settings.prompt_3 != blank -%}
+  <section class="ver-band ver-band--paper" aria-labelledby="ver-prompts-h">
+    <div class="ver-inner">
+      {%- if section.settings.prompts_eyebrow != blank -%}<span class="ver__eyebrow">{{ section.settings.prompts_eyebrow }}</span>{%- endif -%}
+      <h2 id="ver-prompts-h">{{ section.settings.prompts_h2 }}</h2>
+      {%- if section.settings.prompts_intro != blank -%}<p>{{ section.settings.prompts_intro }}</p>{%- endif -%}
+      <ol class="ver-prompts">
+        {%- assign n = 0 -%}
+        {%- for p in (1..3) -%}
+          {%- capture key -%}prompt_{{ p }}{%- endcapture -%}
+          {%- if section.settings[key] != blank -%}
+            {%- assign n = n | plus: 1 -%}
+            <li><b>{{ n }}</b><span>{{ section.settings[key] }}</span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+      {%- if section.settings.photo_line != blank -%}
+        <p class="ver-photo">{{ section.settings.photo_line }}{% if section.settings.whatsapp_url != blank %} <a href="{{ section.settings.whatsapp_url }}" target="_blank" rel="noopener" data-ve-event="review_whatsapp_photo">{{ section.settings.whatsapp_label }}</a>{% endif %}</p>
+      {%- endif -%}
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} 3. FEEDBACK (shown to everyone, alongside the review links) {%- endcomment -%}
+  <section class="ver-band ver-band--dark" aria-labelledby="ver-fb-h" id="ver-feedback">
+    <div class="ver-inner">
+      {%- if section.settings.fb_eyebrow != blank -%}<span class="ver__eyebrow">{{ section.settings.fb_eyebrow }}</span>{%- endif -%}
+      <h2 id="ver-fb-h">{{ section.settings.fb_h2 }}</h2>
+      {%- if section.settings.fb_body != blank -%}<p>{{ section.settings.fb_body }}</p>{%- endif -%}
+
+      {%- form 'contact', id: 'ver-contact-form', class: 'ver-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="ver-form__msg ver-form__msg--ok" role="status">{{ section.settings.fb_success }}</div>
+        {%- elsif form.errors -%}
+          <div class="ver-form__msg ver-form__msg--err" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <input type="hidden" name="contact[Subject]" value="Customer feedback (review page)">
+        <div class="ver-field">
+          <label for="ver-name">Name</label>
+          <input type="text" id="ver-name" name="contact[name]" autocomplete="name" required>
+        </div>
+        <div class="ver-field">
+          <label for="ver-email">Email</label>
+          <input type="email" id="ver-email" name="contact[email]" autocomplete="email" required>
+        </div>
+        <div class="ver-field ver-field--full">
+          <label for="ver-job">Which job? (van, shop, address or date)</label>
+          <input type="text" id="ver-job" name="contact[Job]">
+        </div>
+        <div class="ver-field ver-field--full">
+          <label for="ver-msg">Your feedback</label>
+          <textarea id="ver-msg" name="contact[body]" required></textarea>
+        </div>
+        <div class="ver-form__submit">
+          <button type="submit" class="ver-btn ver-btn--primary">{{ section.settings.fb_submit }}</button>
+        </div>
+      {%- endform -%}
+
+      {%- if section.settings.phone_display != blank -%}
+        <p class="ver-direct">{{ section.settings.direct_line }} <a href="tel:{{ section.settings.phone_tel }}" data-ve-event="review_call">{{ section.settings.phone_display }}</a></p>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    function vePush(label) {
+      try {
+        if (window.dataLayer && typeof window.dataLayer.push === 'function') {
+          window.dataLayer.push({ event: 've_cta', label: label, page: 'leave-a-review' });
+        }
+      } catch (e) {}
+    }
+    root.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-ve-event]');
+      if (el) vePush(el.getAttribute('data-ve-event'));
+    });
+    var form = root.querySelector('#ver-contact-form');
+    if (form) form.addEventListener('submit', function () { vePush('review_feedback_submit'); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Leave a review",
+  "tag": "section",
+  "class": "ve-section ve-section--leave-a-review",
+  "settings": [
+    { "type": "header", "content": "1 · The ask" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THANKS FOR CHOOSING VECTOR EDGE" },
+    { "type": "text", "id": "h1", "label": "Heading", "default": "HOW DID WE DO?" },
+    { "type": "textarea", "id": "sub", "label": "Sub", "default": "A quick review takes a minute and helps a small West London signwriter more than any advert. Honest is good — tell people what we fitted and how it's going." },
+    { "type": "url", "id": "google_url", "label": "Google review link", "info": "Google Business Profile → Ask for reviews → copy the link (looks like g.page/r/…/review). The main button only shows once this is set." },
+    { "type": "text", "id": "google_label", "label": "Google button label", "default": "Review us on Google" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook reviews link (optional)" },
+    { "type": "text", "id": "facebook_label", "label": "Facebook button label", "default": "Review us on Facebook" },
+    { "type": "url", "id": "other_url", "label": "Other review site link (optional)" },
+    { "type": "text", "id": "other_label", "label": "Other review site button label" },
+
+    { "type": "header", "content": "2 · What to write" },
+    { "type": "text", "id": "prompts_eyebrow", "label": "Eyebrow", "default": "STUCK FOR WORDS?" },
+    { "type": "text", "id": "prompts_h2", "label": "Heading", "default": "THREE THINGS PEOPLE WANT TO KNOW" },
+    { "type": "textarea", "id": "prompts_intro", "label": "Intro", "default": "Your words, your opinion. If it helps, these are the things other customers look for:" },
+    { "type": "text", "id": "prompt_1", "label": "Prompt 1", "default": "What we did — van lettering, shop window, office glass, signs or stickers." },
+    { "type": "text", "id": "prompt_2", "label": "Prompt 2", "default": "Where you are — Ruislip, Uxbridge, Harrow or wherever we came to you." },
+    { "type": "text", "id": "prompt_3", "label": "Prompt 3", "default": "How it went — the fitting day, the finish, and whether it's getting you noticed." },
+    { "type": "text", "id": "photo_line", "label": "Photo line", "default": "Got a photo of the finished job? Add it to your review, tag @vectoredge.co.uk, or" },
+    { "type": "url", "id": "whatsapp_url", "label": "WhatsApp link", "default": "https://wa.me/447348580359" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp link text", "default": "send it on WhatsApp." },
+
+    { "type": "header", "content": "3 · Feedback" },
+    { "type": "text", "id": "fb_eyebrow", "label": "Eyebrow", "default": "SOMETHING NOT RIGHT?" },
+    { "type": "text", "id": "fb_h2", "label": "Heading", "default": "TELL US AND WE'LL PUT IT RIGHT" },
+    { "type": "textarea", "id": "fb_body", "label": "Body", "default": "A lifting edge, a bubble, or anything you're not happy with — send it here and it comes straight to us. You can still leave a public review as well." },
+    { "type": "text", "id": "fb_submit", "label": "Button label", "default": "SEND FEEDBACK" },
+    { "type": "text", "id": "fb_success", "label": "Success message", "default": "Thanks — that's with us now. We'll get back to you within a day." },
+    { "type": "text", "id": "direct_line", "label": "Direct line text", "default": "Rather talk? Call or WhatsApp" },
+    { "type": "text", "id": "phone_display", "label": "Phone (display)", "default": "07348 580 359" },
+    { "type": "text", "id": "phone_tel", "label": "Phone (tel: link)", "default": "+447348580359" }
+  ],
+  "presets": [{ "name": "Leave a review" }]
+}
+{% endschema %}

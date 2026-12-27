@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Quote &amp; invoice — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="210mm 297mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 210 x 297 mm, no bleed: nothing touches the edge, so it prints on any office printer
+     and works as a PDF template. */
+  .page { width: 210mm; height: 297mm; font-family: var(--ve-cond); font-size: 9.5pt; }
+  .in { position: absolute; left: 16mm; right: 16mm; top: 14mm; bottom: 14mm; }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .head .logo { width: 50mm; }
+  .head .doc { text-align: right; }
+  .head .doc h1 { font-family: var(--ve-display); font-weight: 400; font-size: 44pt; line-height: 0.85; letter-spacing: 0.02em; color: var(--ve-blue); }
+  .head .doc .accent { display: inline-block; width: 30mm; height: 2.6mm; margin-top: 2.4mm; background: var(--ve-yellow);
+                       clip-path: polygon(2mm 0, 100% 0, calc(100% - 2mm) 100%, 0 100%); }
+
+  .meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 6mm; margin-top: 10mm; padding: 3.4mm 0; border-top: 0.5mm solid var(--ve-charcoal); border-bottom: 0.25mm solid var(--ve-rule); }
+  .meta div span, .parties h3, th { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; font-size: 8.4pt; color: var(--ve-muted); }
+  .meta div span { display: block; }
+  .meta div strong { font-weight: 600; font-size: 10.5pt; }
+  .fill { color: #9a9a92; font-weight: 500; }
+
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 7mm; }
+  .parties h3 { margin-bottom: 1.6mm; }
+  .parties p { line-height: 1.5; font-size: 9.6pt; }
+  .parties .box { border-left: 1mm solid var(--ve-yellow); padding-left: 3.4mm; }
+  .parties .box.to { border-left-color: var(--ve-blue); }
+
+  .jobsheet { margin-top: 8mm; padding: 4mm 5mm 3mm; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 0 0 2.4mm; border-bottom: 0.5mm solid var(--ve-charcoal); color: var(--ve-charcoal); }
+  td { padding: 2.7mm 0; border-bottom: 0.25mm solid var(--ve-rule); vertical-align: top; font-size: 10pt; }
+  td small { display: block; color: var(--ve-muted); font-size: 8.6pt; margin-top: 0.4mm; }
+  .num { text-align: right; white-space: nowrap; }
+  th.num { text-align: right; }
+  .c-qty { width: 14mm; } .c-unit { width: 24mm; } .c-tot { width: 26mm; }
+  td.inc { color: var(--ve-blue); font-family: var(--ve-display); letter-spacing: 0.06em; font-size: 10.5pt; }
+  tr.blank td { height: 8mm; }
+
+  .totals { display: flex; justify-content: flex-end; margin-top: 3mm; }
+  .totals table { width: 74mm; }
+  .totals td { font-size: 10pt; padding: 1.7mm 0; }
+  .totals tr.grand td { border-bottom: none; padding: 2.2mm 3mm; vertical-align: middle; }
+  .totals table { border-collapse: collapse; } .totals tr.grand td + td { padding-left: 0; }
+  .totals tr.grand td:first-child { font-family: var(--ve-display); letter-spacing: 0.1em; font-size: 12pt; }
+  .totals tr.grand td.num { font-family: var(--ve-display); font-size: 18pt; }
+  .stamp { background: var(--ve-yellow); padding: 2mm 3mm; }
+
+  .lower { position: absolute; left: 0; right: 0; bottom: 18mm; display: grid; grid-template-columns: 1.25fr 1fr; gap: 8mm; }
+  .lower h3 { font-family: var(--ve-display); font-weight: 400; letter-spacing: 0.14em; font-size: 9pt; margin-bottom: 1.6mm; color: var(--ve-blue); }
+  .lower p, .lower li { font-size: 9pt; line-height: 1.5; }
+  .lower ul { list-style: none; }
+  .lower ul li { padding-left: 3.4mm; position: relative; }
+  .lower ul li::before { content: ''; position: absolute; left: 0; top: 1.7mm; width: 1.6mm; height: 1.6mm; background: var(--ve-yellow); }
+  .bank { border: 0.25mm solid var(--ve-rule); padding: 3mm 3.4mm; background: var(--ve-paper); }
+  .bank dl { display: grid; grid-template-columns: 24mm 1fr; row-gap: 1mm; font-size: 9pt; }
+  .bank dt { color: var(--ve-muted); }
+  .bank dd { font-weight: 600; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center;
+          border-top: 0.25mm solid var(--ve-rule); padding-top: 3mm; font-size: 8.4pt; color: var(--ve-muted); letter-spacing: 0.03em; }
+  .foot .tag { font-family: var(--ve-display); font-size: 10.5pt; letter-spacing: 0.12em; color: var(--ve-charcoal); }
+  .foot .tag span { color: var(--ve-blue); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Quote + invoice templates · A4 210 × 297 mm (no bleed — office-printer safe). Grey text = fill in.</div>
+
+  <!-- ===================== QUOTE ===================== -->
+  <section class="page">
+    <div class="in">
+      <div class="head">
+        <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+        <div class="doc"><h1>QUOTE</h1><span class="accent"></span></div>
+      </div>
+
+      <div class="meta">
+        <div><span>QUOTE NO.</span><strong class="fill">VE-Q-0000</strong></div>
+        <div><span>DATE</span><strong class="fill">DD / MM / YYYY</strong></div>
+        <div><span>VALID UNTIL</span><strong class="fill">30 days from date</strong></div>
+      </div>
+
+      <div class="parties">
+        <div class="box"><h3>FROM</h3><p><strong>Vector Edge</strong><br>Ruislip, West London · HA4<br>07348 580 359<br>support@vectoredge.co.uk</p></div>
+        <div class="box to"><h3>PREPARED FOR</h3><p class="fill">Customer name<br>Business name<br>Address / postcode<br>Phone · email</p></div>
+      </div>
+
+      <div class="jobsheet">
+        <table>
+          <thead><tr><th>DESCRIPTION</th><th class="num c-qty">QTY</th><th class="num c-unit">UNIT</th><th class="num c-tot">TOTAL</th></tr></thead>
+          <tbody>
+            <tr><td>Van lettering — both sides + rear doors<small class="fill">Vehicle make / model · reg</small></td><td class="num">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr><td>Design &amp; mockup<small>Your name set in proper signwriting, approved before we cut</small></td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Mobile fitting at your address<small>Cut in our Ruislip workshop, fitted on your doorstep</small></td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Shop window lettering<small class="fill">Optional — delete if not needed</small></td><td class="num fill">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr class="blank"><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="totals">
+        <table>
+          <tr><td>Subtotal</td><td class="num fill">£0.00</td></tr>
+          <tr><td>Deposit to book print slot</td><td class="num fill">£0.00</td></tr>
+          <tr><td>Balance on fitting day</td><td class="num fill">£0.00</td></tr>
+          <tr class="grand"><td class="stamp">QUOTE TOTAL</td><td class="num stamp">£0.00</td></tr>
+        </table>
+      </div>
+
+      <div class="lower">
+        <div>
+          <h3>HOW IT WORKS</h3>
+          <ul>
+            <li>Approve this quote and your mockup.</li>
+            <li>Deposit to book your print slot, balance on the day it's fitted. Card or bank transfer.</li>
+            <li>We're not VAT registered, so there's no VAT to add.</li>
+            <li>This quote is valid for 30 days from the date above.</li>
+          </ul>
+        </div>
+        <div class="bank">
+          <h3>BANK TRANSFER</h3>
+          <dl>
+            <dt>Account name</dt><dd class="fill">[Account name]</dd>
+            <dt>Sort code</dt><dd class="fill">[00-00-00]</dd>
+            <dt>Account no.</dt><dd class="fill">[00000000]</dd>
+            <dt>Reference</dt><dd>Your quote number</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="tag">VECTOR EDGE <span>·</span> MAKE THEM SELL.</div>
+        <div>vectoredge.co.uk · 07348 580 359 · support@vectoredge.co.uk</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INVOICE ===================== -->
+  <section class="page">
+    <div class="in">
+      <div class="head">
+        <img class="logo" src="../assets/logo-full.svg" alt="Vector Edge">
+        <div class="doc"><h1>INVOICE</h1><span class="accent"></span></div>
+      </div>
+
+      <div class="meta">
+        <div><span>INVOICE NO.</span><strong class="fill">VE-0000</strong></div>
+        <div><span>INVOICE DATE</span><strong class="fill">DD / MM / YYYY</strong></div>
+        <div><span>DUE</span><strong class="fill">On the day of fitting</strong></div>
+      </div>
+
+      <div class="parties">
+        <div class="box"><h3>FROM</h3><p><strong>Vector Edge</strong><br>Ruislip, West London · HA4<br>07348 580 359<br>support@vectoredge.co.uk</p></div>
+        <div class="box to"><h3>BILL TO</h3><p class="fill">Customer name<br>Business name<br>Address / postcode<br>Quote ref: VE-Q-0000</p></div>
+      </div>
+
+      <div class="jobsheet">
+        <table>
+          <thead><tr><th>DESCRIPTION</th><th class="num c-qty">QTY</th><th class="num c-unit">UNIT</th><th class="num c-tot">TOTAL</th></tr></thead>
+          <tbody>
+            <tr><td>Van lettering — both sides + rear doors<small class="fill">Vehicle make / model · reg · fitted DD/MM/YYYY</small></td><td class="num">1</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr><td>Design &amp; mockup</td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Mobile fitting at your address</td><td class="num">1</td><td class="num">—</td><td class="num inc">INCLUDED</td></tr>
+            <tr><td>Die-cut logo stickers<small class="fill">Optional — delete if not needed</small></td><td class="num fill">0</td><td class="num fill">£0.00</td><td class="num fill">£0.00</td></tr>
+            <tr class="blank"><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="totals">
+        <table>
+          <tr><td>Subtotal</td><td class="num fill">£0.00</td></tr>
+          <tr><td>VAT</td><td class="num">Not charged</td></tr>
+          <tr><td>Less deposit paid</td><td class="num fill">−£0.00</td></tr>
+          <tr class="grand"><td class="stamp">BALANCE DUE</td><td class="num stamp">£0.00</td></tr>
+        </table>
+      </div>
+
+      <div class="lower">
+        <div>
+          <h3>PAYMENT</h3>
+          <ul>
+            <li>Balance due on the day it's fitted. Card or bank transfer.</li>
+            <li>We're not VAT registered, so there's no VAT to add.</li>
+            <li>Please use your invoice number as the payment reference.</li>
+          </ul>
+          <p style="margin-top:3mm;font-family:var(--ve-display);letter-spacing:.1em;font-size:11pt;">THANKS FOR YOUR BUSINESS.</p>
+        </div>
+        <div class="bank">
+          <h3>BANK TRANSFER</h3>
+          <dl>
+            <dt>Account name</dt><dd class="fill">[Account name]</dd>
+            <dt>Sort code</dt><dd class="fill">[00-00-00]</dd>
+            <dt>Account no.</dt><dd class="fill">[00000000]</dd>
+            <dt>Reference</dt><dd>Your invoice number</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="tag">VECTOR EDGE <span>·</span> MAKE THEM SELL.</div>
+        <div>vectoredge.co.uk · 07348 580 359 · support@vectoredge.co.uk</div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

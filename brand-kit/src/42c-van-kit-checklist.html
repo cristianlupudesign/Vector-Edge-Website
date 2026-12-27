@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Van kit checklist — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="154mm 216mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A5 van kit checklist: 148 x 210 mm trim + 3 mm bleed = 154 x 216 mm.
+     Laminate (gloss or matt) and tick with a dry-wipe pen; wipe clean for the next job. */
+  .page { width: 154mm; height: 216mm; background: var(--ve-white); }
+  .hd { position: absolute; left: 0; right: 0; top: 0; height: 37mm; background: var(--ve-charcoal); color: var(--ve-white); overflow: hidden; }
+  .hd .logo { position: absolute; left: 10mm; top: 9.5mm; width: 33mm; }
+  .hd .eb { position: absolute; right: 10mm; top: 10mm; font-family: var(--ve-display); font-size: 9pt; letter-spacing: 0.18em; color: var(--ve-yellow); text-align: right; }
+  .hd h1 { position: absolute; left: 10mm; top: 22.5mm; font-family: var(--ve-display); font-weight: 400; font-size: 25pt; line-height: 0.9; }
+  .hd h1 span { color: var(--ve-yellow); }
+  .hd .sl { position: absolute; right: -1mm; bottom: -0.5mm; width: 46mm; height: 8mm; background: var(--ve-blue); clip-path: polygon(6mm 0, 100% 0, 100% 100%, 0 100%); }
+  .hd .sy { position: absolute; right: 38mm; bottom: -0.5mm; width: 20mm; height: 8mm; background: var(--ve-yellow); clip-path: polygon(6mm 0, 100% 0, calc(100% - 6mm) 100%, 0 100%); }
+
+  .job { position: absolute; left: 10mm; right: 10mm; top: 41mm; display: grid; grid-template-columns: 1fr 1.6fr; gap: 6mm;
+         font-family: var(--ve-cond); font-weight: 700; font-size: 7.6pt; letter-spacing: 0.1em; text-transform: uppercase; }
+  .job div { display: flex; gap: 2mm; align-items: flex-end; }
+  .job i { flex: 1; border-bottom: 0.3mm solid var(--ve-charcoal); height: 4mm; }
+
+  .cols { position: absolute; left: 10mm; right: 10mm; top: 51mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; row-gap: 4.4mm; }
+  .grp h2 { font-family: var(--ve-display); font-weight: 400; font-size: 12pt; letter-spacing: 0.08em; line-height: 1; display: flex; align-items: center; gap: 2mm;
+            border-bottom: 0.4mm solid var(--ve-charcoal); padding-bottom: 1.2mm; margin-bottom: 1.6mm; }
+  .grp h2 b { font-weight: 400; display: inline-block; width: 5.2mm; height: 5.2mm; background: var(--ve-blue); color: var(--ve-white); text-align: center; font-size: 9pt; line-height: 5.4mm; letter-spacing: 0; }
+  .grp:nth-child(even) h2 b { background: var(--ve-yellow); color: var(--ve-charcoal); }
+  .grp ul { list-style: none; font-family: var(--ve-cond); font-weight: 500; font-size: 8.6pt; line-height: 1.2; }
+  .grp li { display: flex; gap: 2mm; align-items: flex-start; padding: 0.9mm 0; }
+  .grp li::before { content: ""; flex: none; width: 3.6mm; height: 3.6mm; border: 0.35mm solid var(--ve-charcoal); margin-top: -0.1mm; }
+  .grp li small { color: var(--ve-muted); font-weight: 600; font-size: 7pt; display: block; }
+
+  .extra { position: absolute; left: 10mm; width: 63.5mm; top: 158mm; }
+  .extra h2 b { background: var(--ve-charcoal) !important; color: var(--ve-white) !important; }
+  .extra li { padding: 1.5mm 0 !important; }
+  .extra li i { flex: 1; border-bottom: 0.3mm solid #9a9a92; height: 3.6mm; }
+  .ft { position: absolute; left: 0; right: 0; bottom: 0; height: 17mm; background: var(--ve-paper); border-top: 0.3mm solid var(--ve-rule); }
+  .ft .t { position: absolute; left: 10mm; top: 4.4mm; font-family: var(--ve-display); font-size: 10.5pt; letter-spacing: 0.08em; }
+  .ft .t small { display: block; font-family: var(--ve-cond); font-weight: 600; font-size: 7pt; letter-spacing: 0.02em; color: var(--ve-muted); }
+  .ft .ok { position: absolute; right: 10mm; top: 4mm; display: flex; gap: 2mm; align-items: center; font-family: var(--ve-display); font-size: 10pt; letter-spacing: 0.1em; }
+  .ft .ok i { width: 7mm; height: 7mm; border: 0.45mm solid var(--ve-charcoal); background: var(--ve-white); }
+</style>
+</head>
+<body>
+  <div class="screen-label">Van kit checklist · A5 · 148 × 210 mm + 3 mm bleed · laminate, dry-wipe</div>
+  <section class="page">
+    <div class="hd">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+      <div class="eb">BEFORE YOU<br>SET OFF</div>
+      <h1>VAN KIT <span>CHECK</span></h1>
+      <div class="sy"></div><div class="sl"></div>
+    </div>
+    <div class="job"><div>Date<i></i></div><div>Job<i></i></div></div>
+
+    <div class="cols">
+      <div class="grp"><h2><b>1</b>CUTTING</h2><ul>
+        <li>Knives</li><li>Spare blades</li><li>Knifeless tape</li><li>Cutting mat</li></ul></div>
+      <div class="grp"><h2><b>2</b>APPLICATION</h2><ul>
+        <li>Squeegees</li><li>Felt squeegee</li><li>Masking tape</li><li>Application tape</li>
+        <li>Spray bottles<small>Soapy water / application fluid</small></li></ul></div>
+      <div class="grp"><h2><b>3</b>PREP</h2><ul>
+        <li>IPA</li><li>Surface cleaner</li><li>Lint-free cloths</li><li>Glass scraper<small>Bare glass only</small></li></ul></div>
+      <div class="grp"><h2><b>4</b>MEASURING</h2><ul>
+        <li>Tape measure</li><li>Level</li><li>Magnets</li><li>Pencil / chinagraph</li></ul></div>
+      <div class="grp"><h2><b>5</b>HEAT</h2><ul>
+        <li>Heat gun</li><li>Extension lead</li><li>Propane torch + canister</li></ul></div>
+      <div class="grp"><h2><b>6</b>SAFETY &amp; ADMIN</h2><ul>
+        <li>Gloves</li><li>First-aid kit</li><li>Hi-vis</li><li>Job sheet</li><li>Proof printout</li>
+        <li>Aftercare leaflets</li><li>Review card</li><li>Card reader</li></ul></div>
+    </div>
+
+    <div class="extra grp">
+      <h2><b>+</b>THIS JOB</h2>
+      <ul><li><i></i></li><li><i></i></li><li><i></i></li></ul>
+    </div>
+
+    <div class="ft">
+      <div class="t">ALL PACKED?<small>Tick with a dry-wipe pen. Wipe clean for the next job.</small></div>
+      <div class="ok">READY<i></i></div>
+    </div>
+  </section>
+</body>
+</html>

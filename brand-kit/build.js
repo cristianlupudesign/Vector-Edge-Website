@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+/*
+  Vector Edge brand kit renderer.
+  Usage:  node build.js            (all designs)
+          node build.js card flyer (only files whose name contains a term)
+
+  Each brand-kit/src/*.html declares how it is output with meta tags:
+    <meta name="ve:kind"  content="print">    -> print/<name>.pdf, one PDF page per .page
+    <meta name="ve:page"  content="91mm 61mm"> (print only: PDF page size incl. bleed)
+    <meta name="ve:kind"  content="image">    -> artwork/<name>-<n>.png per .page
+    <meta name="ve:scale" content="1">        (image only: device scale factor; 3.125 = 300dpi)
+    <meta name="ve:transparent" content="1">  (image only: transparent background, for DTF/vinyl)
+  Every file also gets previews/<name>-<n>.png for the catalogue.
+*/
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = __dirname;
+const SRC = path.join(ROOT, 'src');
+const OUT = { print: path.join(ROOT, 'print'), image: path.join(ROOT, 'artwork'), preview: path.join(ROOT, 'previews') };
+Object.values(OUT).forEach((d) => fs.mkdirSync(d, { recursive: true }));
+
+const terms = process.argv.slice(2);
+const files = fs.readdirSync(SRC).filter((f) => f.endsWith('.html'))
+  .filter((f) => !terms.length || terms.some((t) => f.includes(t))).sort();
+
+function meta(html, name) {
+  const m = html.match(new RegExp(`<meta\\s+name="ve:${name}"\\s+content="([^"]*)"`, 'i'));
+  return m ? m[1] : null;
+}
+
+async function settle(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })));
+  });
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  for (const f of files) {
+    const name = f.replace(/\.html$/, '');
+    const html = fs.readFileSync(path.join(SRC, f), 'utf8');
+    const kind = meta(html, 'kind') || 'print';
+    const url = 'file://' + path.join(SRC, f);
+
+    // Measure pages at 1x
+    const probeCtx = await browser.newContext({ viewport: { width: 1600, height: 1200 } });
+    const probe = await probeCtx.newPage();
+    await probe.goto(url); await settle(probe);
+    const sizes = await probe.$$eval('.page', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height }; }));
+    await probeCtx.close();
+    if (!sizes.length) { console.warn(`! ${f}: no .page elements`); continue; }
+
+    if (kind === 'print') {
+      const size = meta(html, 'page');
+      if (!size) { console.warn(`! ${f}: missing ve:page`); continue; }
+      const [w, h] = size.split(/\s+/);
+      const ctx = await browser.newContext();
+      const p = await ctx.newPage();
+      await p.goto(url); await settle(p);
+      await p.addStyleTag({ content: `@page { size: ${w} ${h}; margin: 0; } html,body{padding:0!important;gap:0!important;display:block!important;background:none!important}` });
+      await p.pdf({ path: path.join(OUT.print, name + '.pdf'), width: w, height: h, printBackground: true, preferCSSPageSize: true });
+      await ctx.close();
+      console.log(`pdf  ${name}.pdf (${sizes.length}p, ${w} x ${h})`);
+    } else {
+      const scale = parseFloat(meta(html, 'scale') || '1');
+      const transparent = meta(html, 'transparent') === '1';
+      const ctx = await browser.newContext({ deviceScaleFactor: scale, viewport: { width: 1600, height: 1200 } });
+      const p = await ctx.newPage();
+      await p.goto(url); await settle(p);
+      if (transparent) await p.addStyleTag({ content: 'html,body{background:transparent!important}' });
+      const els = await p.$$('.page');
+      for (let i = 0; i < els.length; i++) {
+        const label = await els[i].getAttribute('data-name');
+        const out = path.join(OUT.image, `${name}${label ? '-' + label : els.length > 1 ? '-' + (i + 1) : ''}.png`);
+        await els[i].screenshot({ path: out, omitBackground: transparent });
+      }
+      await ctx.close();
+      console.log(`png  ${name} x${els.length} @${scale}x${transparent ? ' transparent' : ''}`);
+    }
+
+    // Previews (max ~1600px on the long edge)
+    const maxDim = Math.max(...sizes.map((s) => Math.max(s.w, s.h)));
+    const dsf = Math.min(2, 1600 / maxDim);
+    const pctx = await browser.newContext({ deviceScaleFactor: dsf, viewport: { width: 1600, height: 1200 } });
+    const pp = await pctx.newPage();
+    await pp.goto(url); await settle(pp);
+    const pels = await pp.$$('.page');
+    for (let i = 0; i < pels.length; i++) {
+      await pels[i].screenshot({ path: path.join(OUT.preview, `${name}-${i + 1}.png`) });
+    }
+    await pctx.close();
+  }
+  await browser.close();
+})().catch((e) => { console.error(e); process.exit(1); });

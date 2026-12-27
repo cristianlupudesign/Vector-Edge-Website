@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Flat sharp door magnets — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="606mm 306mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Shaped magnetic door signs, 600 x 300 mm overall + 3 mm bleed.
+     Aggressive arrowhead outline: forward-pointing nose, deep stepped notch from the logo mark,
+     clipped back corner, all rounded at 10 mm (round corners keep a magnet from lifting at speed).
+     Page 1 offside (driver door, leans right), page 2 nearside (passenger door, leans left),
+     pages 3-4 the matching cut lines. Text is never mirrored. */
+  .page { width: 606mm; height: 306mm; background: transparent; }
+  @media screen { .page { background: #c9cbc8; } }
+  .page svg { position: absolute; inset: 0; width: 606mm; height: 306mm; display: block; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Flat sharp door magnets · 600 × 300 mm + 3 mm bleed · offside / nearside / cut lines</div>
+  <section class="page" data-side="os" data-mode="art"></section>
+  <section class="page" data-side="ns" data-mode="art"></section>
+  <section class="page" data-side="os" data-mode="cut"></section>
+  <section class="page" data-side="ns" data-mode="cut"></section>
+
+<script>
+  const W = 600, H = 300, R = 0, BLEED = 3;   // R = 0: sharp corners for cutting by hand
+  const BL = '#0057FF', YL = '#E5E521', CH = '#2B2B2B', DK = '#1E1E1E';
+
+  // Aggressive "arrowhead" outline. Offside (front of the van to the right):
+  // a forward-pointing nose, a deep stepped notch at the back top (from the logo mark),
+  // a clipped back-bottom corner. Corners rounded at 10 mm, no angle sharper than ~95 deg,
+  // so it still sits flat and won't peel at speed.
+  const OS = [[0, 58], [78, 58], [116, 0], [498, 0], [600, 128], [540, 300], [58, 300], [0, 236]];
+  function shape(side) {
+    return side === 'os' ? OS : OS.map(([x, y]) => [W - x, y]).reverse();
+  }
+  // Offset a simple polygon outward by d (mitred), works for this shape's one concave corner too.
+  function offset(pts, d) {
+    const n = pts.length, lines = [];
+    let area = 0; for (let i = 0; i < n; i++) { const [a, b] = pts[i], [c, e] = pts[(i + 1) % n]; area += a * e - c * b; }
+    const sgn = area > 0 ? 1 : -1;
+    for (let i = 0; i < n; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % n];
+      const len = Math.hypot(x2 - x1, y2 - y1), nx = sgn * (y2 - y1) / len, ny = -sgn * (x2 - x1) / len;
+      lines.push([[x1 + nx * d, y1 + ny * d], [x2 + nx * d, y2 + ny * d]]);
+    }
+    return lines.map((l, i) => {
+      const m = lines[(i + n - 1) % n];
+      const [[x1, y1], [x2, y2]] = m, [[x3, y3], [x4, y4]] = l;
+      const den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+      const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den;
+      return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+    });
+  }
+  // Rounded-corner path through polygon points.
+  function rounded(pts, r) {
+    const n = pts.length; let d = '';
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      const v1 = [p0[0] - p1[0], p0[1] - p1[1]], v2 = [p2[0] - p1[0], p2[1] - p1[1]];
+      const l1 = Math.hypot(...v1), l2 = Math.hypot(...v2);
+      const a = [p1[0] + v1[0] / l1 * r, p1[1] + v1[1] / l1 * r], b = [p1[0] + v2[0] / l2 * r, p1[1] + v2[1] / l2 * r];
+      d += (i ? 'L' : 'M') + a.map((v) => v.toFixed(2)).join(',') + 'Q' + p1.map((v) => v.toFixed(2)).join(',') + ' ' + b.map((v) => v.toFixed(2)).join(',');
+    }
+    return d + 'Z';
+  }
+
+  function art(side) {
+    const os = side === 'os';
+    const X = (x) => (os ? x : W - x);                    // mirror positions, never the lettering
+    const bleed = offset(shape(side), BLEED), id = 'clip-' + side;
+    const poly = (pts, fill) => `<polygon points="${pts.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="${fill}"/>`;
+    // blue wedge filling the nose, a thin yellow blade along its edge
+    const wedge = poly([[452, -10], [620, -10], [620, 320], [500, 320], [544, 150]], BL)
+                + poly([[434, -10], [446, -10], [538, 150], [494, 320], [482, 320], [526, 150]], YL);
+    // yellow slash band (services) and the blue strip under it, both raked at the front
+    const bands = poly([[-10, 212], [470, 212], [452, 248], [-10, 248]], YL)
+                + poly([[-10, 254], [449, 254], [425, 310], [-10, 310]], BL);
+    // italic lean pushes glyph tops forward, so the nearside (right-aligned) copy sits 14 mm further in
+    const it = (x, y, attrs, txt) => `<text transform="translate(${X(os ? x : x + 14)},${y}) skewX(-11)" text-anchor="${os ? 'start' : 'end'}" ${attrs}>${txt}</text>`;
+    const logoW = 206, logoH = logoW * 213 / 655;
+    return `
+    <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="${id}"><path d="${rounded(bleed, 0)}"/></clipPath></defs>
+      <g clip-path="url(#${id})">
+        <rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="${DK}"/>
+        ${wedge}${bands}
+        <image href="../assets/logo-full-on-dark.svg" x="${os ? 132 : W - 132 - logoW}" y="18" width="${logoW}" height="${logoH}"/>
+        ${it(40, 112, `font-family="Bebas Neue" font-size="16" letter-spacing="3.4" fill="${YL}"`, 'MOBILE SIGNWRITING · WEST LONDON')}
+        ${it(36, 196, `font-family="Bebas Neue" font-size="88" letter-spacing="0.4" fill="#fff"`, '07348 580 359')}
+        ${it(44, 238, `font-family="Bebas Neue" font-size="19" letter-spacing="2" fill="${CH}"`, 'VANS · SHOP WINDOWS · OFFICE GLASS · SIGNS')}
+        ${it(64, 291, `font-family="Barlow Condensed" font-weight="700" font-size="27" fill="#fff"`, 'vectoredge.co.uk')}
+      </g>
+    </svg>`;
+  }
+  function cut(side) {
+    return `
+    <svg viewBox="${-BLEED} ${-BLEED} ${W + 2 * BLEED} ${H + 2 * BLEED}" xmlns="http://www.w3.org/2000/svg">
+      <rect x="${-BLEED}" y="${-BLEED}" width="${W + 2 * BLEED}" height="${H + 2 * BLEED}" fill="#fff"/>
+      <path d="${rounded(shape(side), R)}" fill="none" stroke="#FF00FF" stroke-width="0.4"/>
+      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="9" fill="#FF00FF">CUT LINE · ${side === 'os' ? 'OFFSIDE (DRIVER) DOOR' : 'NEARSIDE (PASSENGER) DOOR'} · 600 × 300 mm overall · sharp corners, cut by hand</text>
+    </svg>`;
+  }
+  document.querySelectorAll('.page').forEach((p) => {
+    p.innerHTML = p.dataset.mode === 'art' ? art(p.dataset.side) : cut(p.dataset.side);
+  });
+</script>
+</body>
+</html>

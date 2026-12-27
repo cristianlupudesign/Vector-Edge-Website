@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>A-board panels — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="506mm 756mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Swap-in panels for a metal A-board with a 500 x 750 mm panel (+3 mm bleed = 506 x 756).
+     Check the exact panel size on the board you buy before printing.
+     Panel 1: on a job (outside the customer's shop). Panel 2: the van offer. Panel 3: windows.
+     Text sizes are set to read from across a pavement (headline cap height 60 mm+). */
+  .page { width: 506mm; height: 756mm; }
+  .top { position: absolute; left: 0; right: 0; top: 0; height: 120mm; background: var(--ve-charcoal); }
+  .top .logo { position: absolute; left: 33mm; top: 30mm; width: 210mm; }
+  .top .area { position: absolute; right: 33mm; top: 40mm; text-align: right; font: 400 13mm/1.15 var(--ve-display); letter-spacing: 0.14em; color: var(--ve-white); }
+  .top .area span { color: var(--ve-yellow); }
+  .eb { position: absolute; left: 33mm; top: 158mm; font: 400 15mm/1 var(--ve-display); letter-spacing: 0.16em; }
+  .h { position: absolute; left: 33mm; right: 30mm; top: 180mm; font: 400 104mm/0.86 var(--ve-display); letter-spacing: 0.005em; }
+  .h span { background: var(--ve-yellow); color: var(--ve-charcoal); padding: 0 3mm; }
+  .sub { position: absolute; left: 33mm; right: 40mm; font: 600 19mm/1.15 var(--ve-cond); }
+  .ticks { position: absolute; left: 33mm; right: 40mm; list-style: none; display: grid; gap: 7mm; font: 400 21mm/1 var(--ve-display); letter-spacing: 0.04em; }
+  .ticks li { display: flex; gap: 6mm; align-items: center; }
+  .ticks li::before { content: ""; width: 14mm; height: 14mm; flex: none; background: var(--ve-yellow); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 196mm; background: var(--ve-blue); color: var(--ve-white); }
+  .foot .qrbox { position: absolute; right: 33mm; top: 30mm; width: 124mm; padding: 9mm; background: var(--ve-white); }
+  .foot .qrbox img { width: 100%; display: block; }
+  .foot .scan { position: absolute; right: 33mm; top: 162mm; width: 120mm; text-align: center; font: 400 9mm/1 var(--ve-display); letter-spacing: 0.16em; color: var(--ve-yellow); }
+  .foot .call { position: absolute; left: 33mm; top: 30mm; font: 400 12mm/1 var(--ve-display); letter-spacing: 0.16em; color: var(--ve-yellow); }
+  .foot .phone { position: absolute; left: 31mm; top: 46mm; font: 400 52mm/0.95 var(--ve-display); letter-spacing: 0.005em; }
+  .foot .web { position: absolute; left: 33mm; top: 104mm; font: 700 17mm/1 var(--ve-cond); }
+  .foot .free { position: absolute; left: 33mm; top: 130mm; width: 250mm; font: 600 12.5mm/1.2 var(--ve-cond); color: rgba(255,255,255,0.9); }
+  .shard { position: absolute; right: 0; top: 102mm; width: 240mm; height: 36mm; background: var(--ve-yellow); clip-path: polygon(27mm 0, 100% 0, 100% 100%, 0 100%); }
+  .slab { position: absolute; right: 0; bottom: 196mm; width: 150mm; height: 22mm; background: var(--ve-blue); clip-path: polygon(16.5mm 0, 100% 0, 100% 100%, 0 100%); }
+  .bg-y { background: var(--ve-yellow); }
+  .hazard { position: absolute; left: 0; right: 0; top: 120mm; height: 16mm;
+            background: repeating-linear-gradient(-53deg, var(--ve-charcoal) 0 12mm, var(--ve-yellow) 12mm 24mm); }
+</style>
+</head>
+<body>
+  <div class="screen-label">A-board panels · 500 × 750 mm + 3 mm bleed · on a job / van offer / window graphics</div>
+
+  <!-- 1. ON A JOB: outside the customer's shop while you fit -->
+  <section class="page bg-y">
+    <div class="top"><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><div class="area">MOBILE SIGNWRITING<br><span>WEST LONDON</span></div></div>
+    <div class="hazard"></div>
+    <div class="eb" style="top:162mm">IN PROGRESS · RIGHT HERE</div>
+    <div class="h" style="top:186mm">SIGN&shy;WRITER<br>AT WORK</div>
+    <div class="sub" style="top:380mm">New graphics going up on this shop today. Like what you see? Yours could be next.</div>
+    <ul class="ticks" style="top:488mm"><li>Vans · shop windows · office glass</li></ul>
+    <div class="foot">
+      <div class="call">CALL OR WHATSAPP</div><div class="phone">07348 580 359</div>
+      <div class="web">vectoredge.co.uk</div>
+      <div class="free">Free mockup and price within 48 hours.</div>
+      <div class="qrbox"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div><div class="scan">SCAN FOR A MOCKUP</div>
+    </div>
+  </section>
+
+  <!-- 2. THE VAN THAT SELLS -->
+  <section class="page">
+    <div class="top"><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><div class="area">MOBILE SIGNWRITING<br><span>WEST LONDON</span></div></div>
+    <div class="shard"></div>
+    <div class="eb c-blue">THE VAN THAT SELLS</div>
+    <div class="h" style="font-size:86mm">PLAIN VANS DON'T GET <span>CALLS.</span></div>
+    <ul class="ticks" style="top:428mm">
+      <li>Lettering from £149</li>
+      <li>Full van package from £995 fitted</li>
+      <li>Fitted at your address</li>
+    </ul>
+    <div class="slab"></div>
+    <div class="foot">
+      <div class="call">CALL OR WHATSAPP</div><div class="phone">07348 580 359</div>
+      <div class="web">vectoredge.co.uk</div>
+      <div class="free">Free mockup and price within 48 hours.</div>
+      <div class="qrbox"><img src="../assets/qr/van-that-sells.svg" alt="QR code to The Van That Sells page"></div><div class="scan">SCAN FOR A MOCKUP</div>
+    </div>
+  </section>
+
+  <!-- 3. WINDOWS -->
+  <section class="page">
+    <div class="top"><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><div class="area">MOBILE SIGNWRITING<br><span>WEST LONDON</span></div></div>
+    <div class="shard"></div>
+    <div class="eb c-blue">SHOP WINDOWS · OFFICE GLASS</div>
+    <div class="h">WINDOWS THAT <span>SELL.</span></div>
+    <ul class="ticks" style="top:412mm">
+      <li>Window lettering from £180 fitted</li>
+      <li>Opening hours · logos · frosting</li>
+      <li>Glass door safety bands</li>
+    </ul>
+    <div class="slab"></div>
+    <div class="foot">
+      <div class="call">CALL OR WHATSAPP</div><div class="phone">07348 580 359</div>
+      <div class="web">vectoredge.co.uk</div>
+      <div class="free">Free mockup and price within 48 hours.</div>
+      <div class="qrbox"><img src="../assets/qr/website.svg" alt="QR code to vectoredge.co.uk"></div><div class="scan">SCAN FOR A MOCKUP</div>
+    </div>
+  </section>
+</body>
+</html>

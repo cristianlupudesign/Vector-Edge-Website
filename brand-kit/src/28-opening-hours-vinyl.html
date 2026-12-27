@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Opening hours vinyl — Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="500mm 400mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Opening-hours window panel at ACTUAL SIZE, 500 x 400 mm. Single-colour white cut vinyl.
+     The charcoal ground is a preview of the glass only: it is one separate rectangle — hide or delete it in the
+     cutting software and cut only the white artwork. Minimum stroke ≈ 3 mm, so it weeds cleanly. */
+  .page { width: 500mm; height: 400mm; background: var(--ve-charcoal); }
+  .page svg { position: absolute; inset: 0; width: 500mm; height: 400mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">Opening hours window vinyl · actual size 500 × 400 mm · white cut vinyl (charcoal = glass preview)</div>
+  <section class="page">
+    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+      <g id="cut" fill="#FFFFFF">
+        <image href="../assets/logo-full-mono-white.svg" x="40" y="34" width="250" height="81.3"/>
+        <text x="40" y="172" font-family="Bebas Neue" font-size="50" letter-spacing="5">OPENING HOURS</text>
+        <rect x="40" y="188" width="420" height="3"/>
+        <text x="40" y="244" font-family="Bebas Neue" font-size="44">MON – FRI</text>
+        <text x="460" y="244" font-family="Bebas Neue" font-size="44" text-anchor="end">9:00 – 5:30</text>
+        <text x="40" y="298" font-family="Bebas Neue" font-size="44">SAT</text>
+        <text x="460" y="298" font-family="Bebas Neue" font-size="44" text-anchor="end">9:00 – 1:00</text>
+        <rect x="40" y="316" width="420" height="3"/>
+        <text x="40" y="362" font-family="Barlow Condensed" font-weight="600" font-size="30">We come to you · 07348 580 359</text>
+      </g>
+    </svg>
+  </section>
+</body>
+</html>
