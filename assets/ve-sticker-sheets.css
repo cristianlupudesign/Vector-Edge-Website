@@ -49,7 +49,7 @@
 }
 @media (max-width: 400px) {
   .ve-sheets #ss-sheets .se-fcard { --ps: clamp(.8rem, 4.2vw - .6rem, 1rem); }
-  .ve-sheets #ss-sheets .sub { font-size: clamp(1.3rem, 4.2vw - .1rem, 1.4rem); white-space: nowrap; }
+  .ve-sheets #ss-sheets .sub { font-size: 1.4rem; letter-spacing: -.01em; white-space: nowrap; }
 }
 @media (max-width: 339px) {
   /* no room for two boxes beside the picture: one under the other, each with its own label */

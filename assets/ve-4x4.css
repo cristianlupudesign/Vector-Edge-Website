@@ -38,7 +38,7 @@
 .v4d--sa .v4-designs { max-height: 520px; overflow-y: auto; padding-right: 4px; }
 .v4d--sa .v4-card { border: 1px solid var(--v4-line); background: var(--v4-field); color: var(--v4-ink); padding: 11px 12px 13px; cursor: pointer; text-align: left; transition: background .15s, border-color .15s; }
 .v4d--sa .v4-card:hover { border-color: var(--v4-accent); }
-.v4d--sa .v4-card .n { display: block; font: 400 14.7px/1.15 var(--v4-display); text-transform: uppercase; letter-spacing: .02em; }
+.v4d--sa .v4-card .n { display: block; font: 700 14px/1.15 var(--ve-head-family); text-transform: uppercase; letter-spacing: .02em; }
 .v4d--sa .v4-card .d { display: block; font-size: 11px; margin-top: 3px; color: var(--v4-muted); }
 .v4d--sa .v4-card.on { background: var(--v4-accent); border-color: var(--v4-accent); color: var(--v4-on-accent); }
 .v4d--sa .v4-card.on .d { color: var(--v4-on-accent); opacity: .8; }
@@ -75,7 +75,7 @@
 
 .v4d--sa .v4-back { color: var(--v4-muted); font-size: 13px; text-decoration: none; }
 .v4d--sa .v4-eyebrow { display: block; margin: 16px 0 8px; font: 400 13.6px var(--v4-display); letter-spacing: .14em; text-transform: uppercase; color: var(--v4-accent); }
-.v4d--sa .v4-h1 { margin: 0; font: 400 clamp(33.9px, 5.2vw, 63.3px)/.95 var(--v4-display); text-transform: uppercase; color: var(--v4-ink); }
+.v4d--sa .v4-h1 { margin: 0; font: italic 900 clamp(30px, 4.6vw, 56px)/.95 var(--ve-head-family); text-transform: uppercase; color: var(--v4-ink); }
 .v4d--sa .v4-h1 em { background: var(--v4-accent); color: var(--v4-on-accent); padding: 0 .14em; }
 .v4d--sa .v4-intro { margin: 14px 0 26px; max-width: 60ch; color: var(--v4-muted); }
 

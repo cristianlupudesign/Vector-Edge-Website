@@ -102,10 +102,10 @@ cart-items .title-wrapper-with-link > a,
 .cart-item__name {
   display: block;
   color: rgb(var(--color-foreground));
-  font: 400 2.3rem/1.2 var(--font-heading-family);
+  font: 700 2rem/1.2 var(--ve-head-family);
   letter-spacing: 0;
-  text-decoration: none;
   text-transform: uppercase;
+  text-decoration: none;
 }
 
 .cart-item__title {
@@ -671,7 +671,7 @@ cart-remove-button .button { gap: .7rem; padding: 0 .6rem; }
 .ve-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding: .7rem 0; font-size: 1.6rem; font-weight: 500; line-height: 1.3; }
 .ve-sum p, .ve-sum h2 { margin: 0; }
 .ve-sum--total { margin-top: .5rem; padding-top: 1.2rem; border-top: 1px solid var(--ve-line, rgba(var(--color-foreground), .16)); }
-.ve-sum--total > h2 { font: 400 2.3rem/1.1 var(--font-heading-family); letter-spacing: 0; text-transform: uppercase; }
+.ve-sum--total > h2 { font: 700 2rem/1.1 var(--ve-head-family); letter-spacing: 0; text-transform: uppercase; }
 .ve-sum--total > p { font: 400 3.2rem/1.1 var(--font-heading-family); }
 .ve-sum-note { margin: .4rem 0 0; font-size: 1.5rem; font-weight: 500; line-height: 1.5; }
 .ve-cart-note > summary { display: inline-flex; align-items: center; min-height: 4.4rem; font-size: 1.5rem; font-weight: 700; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; list-style: none; }

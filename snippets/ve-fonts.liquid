@@ -1,7 +1,8 @@
 {%- comment -%}
   Brand fonts, served from Shopify's own CDN (Theme settings > Typography).
-    VE Display   the headline font (Bebas Neue). It has one weight, so that one file answers
+    VE Display   the font for prices, buttons and links (Bebas Neue). It has one weight, so that one file answers
                  for every weight and the browser never thickens it by itself.
+    Headlines    Barlow Condensed under its own name, 900 slanted and 700 upright.
     VE Short     the font for the menu, labels and the editors (Barlow Condensed), drawn 6% larger
                  so that it reads as large as the body font beside it.
     Body font    Barlow, for reading.
@@ -42,5 +43,6 @@
 {{ b_i4 | font_face: font_display: 'swap' }}
 {{ b_i7 | font_face: font_display: 'swap' }}
 @font-face { font-family: 'VE Display Fallback'; src: local('Arial Bold'), local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 56%; ascent-override: 161%; descent-override: 54%; line-gap-override: 0%; unicode-range: U+0-218F, U+2200-FFFF; }
+@font-face { font-family: 'VE Head Fallback'; src: local('Arial Bold'), local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 72%; ascent-override: 139%; descent-override: 28%; line-gap-override: 0%; unicode-range: U+0-218F, U+2200-FFFF; }
 @font-face { font-family: 'VE Short Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 85%; ascent-override: 125%; descent-override: 25%; line-gap-override: 0%; unicode-range: U+0-218F, U+2200-FFFF; }
 @font-face { font-family: 'VE Body Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 96%; ascent-override: 104%; descent-override: 21%; line-gap-override: 0%; }

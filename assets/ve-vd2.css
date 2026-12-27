@@ -86,7 +86,7 @@
 /* ---------- 04 designs: the customer's own words on the van they chose ---------- */
 .vd2-dcard { --pt: .8rem; --pb: 1.1rem; --ps: 1rem; }
 .vd2-dcard canvas { display: block; width: calc(100% + 2 * var(--ps)); max-width: none; height: auto; aspect-ratio: 260 / 128; margin: calc(-1 * var(--pt)) calc(-1 * var(--ps)) .7rem; background: #E9EDF6; }
-.vd2 .vd2-dcard .h { font-size: 1.8rem; }
+.vd2 .vd2-dcard .h { font-size: 1.6rem; }
 .vd2-dcard[aria-pressed="true"] canvas { width: calc(100% + 2 * var(--ps) - 2px); margin: calc(2px - var(--pt)) calc(1px - var(--ps)) .7rem; }
 /* one under the other (very small phones): the picture in front of the name */
 .vd2 .vd2-designs[data-c="1"] > .vd2-dcard { grid-template-columns: 10.4rem minmax(0, 1fr); }

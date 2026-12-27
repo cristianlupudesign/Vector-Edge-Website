@@ -285,6 +285,8 @@
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
       <link rel="preload" as="font" href="{{ settings.type_short_font | font_modify: 'weight', '600' | font_url }}" type="font/woff2" crossorigin>
+      {%- assign ve_head = settings.type_short_font | font_modify: 'style', 'italic' | font_modify: 'weight', '900' %}
+      <link rel="preload" as="font" href="{{ ve_head | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
     {%- endunless -%}
     {%- unless settings.type_header_font.system? -%}
