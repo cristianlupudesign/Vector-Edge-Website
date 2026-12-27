@@ -45,7 +45,7 @@
     2: ['To be fitted', 'Packaging', 'Samples &amp; swatches', 'Cleaning &amp; prep', '', '', '', ''],
   };
   const label = (n) => n
-    ? `<div class="st"><div class="art bg-oxford"><img src="../assets/logo-mark.svg" alt=""><div class="k-h2">${n}</div></div></div>`
+    ? `<div class="st"><div class="art bg-oxford"><img src="../assets/logo-mark.svg" alt=""><div class="k-h2">${n}</div><div class="k-edge"></div></div></div>`
     : `<div class="st blank"><div class="art bg-white"><img src="../assets/logo-mark.svg" alt=""><div class="k-lab k-soft">Contents</div><div class="line"></div></div></div>`;
   const tpl = document.getElementById('sheet');
   document.querySelectorAll('.page').forEach((pg) => {

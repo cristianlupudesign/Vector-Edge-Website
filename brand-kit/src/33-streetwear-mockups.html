@@ -21,7 +21,7 @@
   .view svg { position: absolute; display: block; }
   .view > .k-lab { position: absolute; left: 4mm; top: 4mm; font-size: 10pt; }
   .view > .at { position: absolute; right: 7mm; top: 3.8mm; font-size: 7.5pt; line-height: 1.2; }
-  .dark { background: var(--ve-oxford); color: var(--ve-white); } .dark > .at { color: var(--ve-muted-dark); }
+  .dark { background: var(--ve-oxford); color: var(--ve-white); } .dark > .k-lab { color: var(--ve-yellow); } .dark > .at { color: var(--ve-muted-dark); }
   .worn { top: 36mm; width: 83mm; height: 94mm; } .worn.v1 { left: 12mm; } .worn.v2 { left: 99mm; }
   .worn svg { left: 3mm; top: 10mm; width: 77mm; height: 81mm; }
   .low { position: absolute; left: 12mm; top: 134mm; width: 170mm; height: 56mm; display: flex; gap: 4mm; }
@@ -48,9 +48,9 @@
   .cell svg { inset: 0 0 6mm 0; width: 100%; height: calc(100% - 6mm); }
   .cell .k-lab { position: absolute; left: 0; right: 0; bottom: 0; }
   .ideas { position: absolute; left: 12mm; right: 12mm; top: 36mm; height: 155mm; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 3mm; }
-  .idea .pic { background: var(--ve-tint); padding: 3mm; }
-  .idea svg { display: block; width: 100%; height: 42mm; }
-  .idea .k-t { font-size: 12pt; margin-top: 2.2mm; }
+  .idea { position: relative; background: var(--ve-tint); padding: 0 3mm; }
+  .idea svg { display: block; width: 100%; height: 42mm; margin-top: 3mm; }
+  .idea .k-t { font-size: 12pt; margin-top: 1.5mm; }
   .idea p { font: 500 7.5pt/1.32 var(--ve-body); margin-top: .8mm; }
 
   /* Page 3 */
@@ -131,7 +131,7 @@ pages.push(`<section class="page sheet bg-white">${head('Streetwear, cut from fi
   ${LAST}</section>`);
 
 pages.push(`<section class="page sheet bg-white">${head('Twelve more ideas', 'Each one comes from something a sign maker does every day')}
-  <div class="ideas">${ideas.map((d) => `<div class="idea"><div class="pic k-cut">${wear(d, hero(d))}</div><h2 class="k-t">${d.title}</h2><p>${d.idea}</p></div>`).join('')}</div>${LAST}</section>`);
+  <div class="ideas">${ideas.map((d) => `<div class="idea k-cut">${wear(d, hero(d))}<h2 class="k-t">${d.title}</h2><p>${d.idea}</p></div>`).join('')}</div>${LAST}</section>`);
 
 const use = (f) => SW.filter((d) => d.films.includes(f)).length;
 const kc = byId('kiss-cut');
@@ -168,7 +168,7 @@ SW.forEach((d) => {
     <section><table class="k-tab"><tr><th>Part and place</th><th>Film</th><th class="k-n">Size, mm</th></tr>${d.parts.map((p, i) => `<tr><td><b>${p.name}</b>${d.qty[i] > 1 ? `, cut ${d.qty[i]}` : ''}<br>${S.where[i]}</td><td>${Object.keys(p.films).map((f) => `<i style="background:${FILM[f]}"></i>${FILMNAME[f].replace(' reflective', '')}`).join('<br>')}</td><td class="k-n">${N(p.w)} × ${N(p.h)}</td></tr>`).join('')}</table></section>
     <section><h2 class="k-t">Press order</h2><ol class="k-txt">${S.press.map((x) => `<li>${x}</li>`).join('')}</ol></section>
     <section><h2 class="k-t">Files, mirror before cutting</h2><p class="k-txt">In artwork/cut, each ${N(d.sheet[0])} × ${N(d.sheet[1])} mm:<br>${d.files.map((f) => f.name).join('<br>')}</p></section>
-    ${S.note || silver ? `<section class="k-txt">${[S.note, silver ? WARN : ''].filter(Boolean).join(' ')}</section>` : ''}
+    ${S.note || silver ? `<section class="k-card k-txt">${[S.note, silver ? WARN : ''].filter(Boolean).join(' ')}</section>` : ''}
   </div>${LAST}</section>`);
 });
 document.getElementById('pages').outerHTML = pages.join('\n');

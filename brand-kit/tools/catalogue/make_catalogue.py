@@ -66,21 +66,20 @@ for g in sorted(groups,key=gkey):
     for it in groups[g]:
         count+=1
         figs=[f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{s}"{dims(s)} alt="{esc(it["title"])} preview {i+1}" loading="lazy"></figure>' for i,(s,p) in enumerate(pics(it))]
-        show=4 if 'class="shot svg' in ''.join(figs) else 2   # two pictures at first, the logo in its four versions
+        show=4   # four pictures at first
         imgs=f'<div class="shots n{min(len(figs),show)}">{"".join(figs[:show])}</div>' if figs else ''
-        more=f'<details class="more"><summary>See {len(figs)-show} more picture{"" if len(figs)-show==1 else "s"}</summary><div class="shots">{"".join(figs[show:])}</div></details>' if len(figs)>show else ''
+        if len(figs)>show: imgs+=f'<details class="more"><summary>See {len(figs)-show} more picture{"" if len(figs)-show==1 else "s"}</summary><div class="shots">{"".join(figs[show:])}</div></details>'
         notes=f'<details class="notes"><summary>Notes</summary><p>{esc(it["notes"])}</p></details>' if it.get('notes') else ''
         cards.append(f'''<article class="item">
+  <header><h3>{esc(it["title"])}</h3><p class="size">{esc(it.get("size",""))}</p></header>
   {imgs}
-  <h3>{esc(it["title"])}</h3><p class="size">{esc(it.get("size",""))}</p>
   {save_list(it)}
-  {more}
   {notes}
 </article>''')
-    secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2>{esc(g)}</h2><div class="grid">{"".join(cards)}</div></div></section>')
+    secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{esc(g)}</span><em>{len(groups[g])}</em></h2><div class="grid">{"".join(cards)}</div></div></section>')
 def copy_cards(rows):
-    return '<div class="grid words">'+''.join(f'<article class="item word"><h3>{esc(t)}</h3><p>{esc(x)}</p><button type="button" class="save copy">Copy</button></article>' for t,x in rows)+'</div>'
-extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wrap"><h2>{title}</h2>{copy_cards(rows)}</div></section>', f'<a href="#{gid}">{title}</a>')
+    return '<div class="grid words">'+''.join(f'<article class="item word"><header><h3>{esc(t)}</h3></header><p>{esc(x)}</p><button type="button" class="save copy">Copy</button></article>' for t,x in rows)+'</div>'
+extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{title}</span><em>{len(rows)}</em></h2>{copy_cards(rows)}</div></section>', f'<a href="#{gid}">{title}</a>')
 def put_after(after,part):
     i=next((k for k,s in enumerate(secs) if s.startswith(f'<section id="{after}"')),len(secs)-1); secs.insert(i+1,part[0]); nav.insert(i+1,part[1])
 msgs=KIT+'/digital/messages.json'
@@ -91,7 +90,7 @@ def short(t,g):   # the subject is already on the fold
 if os.path.exists(ads):
     W=json.load(open(ads)); G=list(dict.fromkeys(w['group'] for w in W))
     body=''.join(f'<details class="wg"><summary>{esc(g)}</summary>{copy_cards([(short(w["title"],g),w["text"]) for w in W if w["group"]==g])}</details>' for g in G)
-    put_after('ads-and-posts',(f'<section id="ad-words" class="group"><div class="wrap"><h2>Words for the ads</h2><p class="lead">Every Google line fits the length Google allows. Open a subject and copy what you need.</p>{body}</div></section>','<a href="#ad-words">Words for the ads</a>'))
+    put_after('ads-and-posts',(f'<section id="ad-words" class="group"><div class="wrap"><h2><span>Words for the ads</span><em>{len(W)}</em></h2><p class="lead">Every Google line fits the length Google allows. Open a subject and copy what you need.</p>{body}</div></section>','<a href="#ad-words">Words for the ads</a>'))
 shutil.copy(KIT+'/assets/logo-full-on-dark.svg',OUT+'/img/logo-full-on-dark.svg'); files['img/logo-full-on-dark.svg']=OUT+'/img/logo-full-on-dark.svg'
 tpl=open(os.path.join(os.path.dirname(__file__),'catalogue.tpl.html')).read()
 page=tpl.replace('{{NAV}}',''.join(nav)).replace('{{SECTIONS}}',''.join(secs)).replace('{{COUNT}}',str(count))

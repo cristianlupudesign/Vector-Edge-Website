@@ -25,8 +25,8 @@ Print-ready designs for running the business, built on the vectoredge.co.uk look
 - **Charcoal** `#2B2B2B` is for one-ink printing only: forms, workshop labels, one-colour vinyl and garments. Don't use pure black.
 - **Paper** `#F7F7F5` is the off-white ground.
 - **Type:** Barlow Condensed for headlines (extra heavy, slanted, capitals), small titles and short lines, Bebas Neue for prices, phone numbers, buttons and small labels, Barlow for reading text. Only these three, on everything. All are free Google Fonts (OFL) and are saved in `assets/fonts/`.
-- **The edge:** a blue slab with a half-height yellow shard, cut at the logo's angle. Bottom right of a form or letter, once.
-- **Calm:** space instead of boxes and lines, one yellow phrase and one yellow strip or button on a side, pictures with the words under them, nothing twice.
+- **The edge:** a blue slab with a half-height yellow shard, cut at the logo's angle. Bottom right corner, or as the caption on a picture.
+- **Words:** short, and each thing said once. A card is a picture, a name, a price and at most one line.
 - **One look:** fronts are Oxford blue, reading sides are paper, forms are white, and all of them use the same `k-` parts from `assets/shared.css`. See `print/09-brand-guidelines.pdf`.
 
 The full rules, with the website's sizes and parts, are in `print/09-brand-guidelines.pdf`. A change to the look goes on both the kit and the website.

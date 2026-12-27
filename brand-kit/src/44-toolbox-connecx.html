@@ -24,7 +24,8 @@
   /* front panel 255 x 76, r5 */
   .front { width: 255mm; height: 76mm; --r: 5mm; --e: 11mm; }
   .front .logo { left: 13mm; top: 23mm; width: 92mm; }
-  .front .k-lab { left: 126mm; top: 20mm; font-size: 14pt; color: var(--ve-white); }
+  .front .div { left: 116mm; top: 16mm; bottom: 16mm; border-left: 0.5mm solid var(--ve-muted); }
+  .front .k-lab { left: 126mm; top: 20mm; font-size: 14pt; color: var(--ve-yellow); }
   .front .ph { left: 126mm; top: 27mm; font: 400 46pt/1 var(--ve-display); }
   .front .web { left: 126mm; top: 47mm; font: 700 14pt/1 var(--ve-cond); }
 
@@ -96,7 +97,7 @@
 
 <script>
   const front = (style) => `<div class="stk front" style="${style}"><div class="art"><div class="in">
-      <img class="logo" src="../assets/logo-full-on-dark.svg" alt="">
+      <img class="logo" src="../assets/logo-full-on-dark.svg" alt=""><div class="div"></div>
       <div class="k-lab">Mobile signwriting · West London</div><div class="ph">07348 580 359</div>
       <div class="web">vectoredge.co.uk · @vectoredge.co.uk</div></div>
       <div class="k-edge"></div></div></div>`;

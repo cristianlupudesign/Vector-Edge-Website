@@ -21,10 +21,10 @@
 
   .back .k-grid { position: absolute; left: 12mm; top: 12mm; width: 112mm; }
   .back .k-f { min-height: 16mm; }
-  .back .redeem { position: absolute; right: 12mm; top: 12mm; width: 68mm; }
-  .back .redeem .k-row { justify-content: flex-start; padding: 0; margin-top: 4.4mm; border: 0; }
-  .back .redeem .k-row b { flex: none; width: 3mm; font: 400 16pt/1 var(--ve-display); }
-  .back .redeem .k-txt { font-size: 9pt; text-wrap: balance; }
+  .back .k-card { position: absolute; right: 12mm; top: 12mm; width: 72mm; height: 71.5mm; padding: 5mm; }
+  .back .k-card .k-row { justify-content: flex-start; padding: 0; margin-top: 4.4mm; border: 0; }
+  .back .k-card .k-row b { flex: none; width: 3mm; font: 400 14pt/1 var(--ve-display); color: var(--ve-blue); }
+  .back .k-card .k-txt { font-size: 9pt; text-wrap: balance; }
   .back .k-last { bottom: 9mm; font-size: 8pt; }
   .back .k-last span { font: 400 11pt/1 var(--ve-display); color: var(--ve-oxford); margin-right: 1mm; }
 </style>
@@ -47,7 +47,7 @@
       <div class="k-grid k-g2" style="position:static;width:auto"><div class="k-f"><b>Voucher code</b></div><div class="k-f"><b>Valid until</b></div></div>
       <div class="k-f"><b>Issued by / signed</b></div>
     </div>
-    <div class="redeem">
+    <div class="k-card">
       <h2 class="k-t">How to redeem</h2>
       <div class="k-row"><b>1</b><p class="k-txt">Send us a photo of the job and quote your voucher code.</p></div>
       <div class="k-row"><b>2</b><p class="k-txt">We'll send a free mockup and price within 48 hours.</p></div>

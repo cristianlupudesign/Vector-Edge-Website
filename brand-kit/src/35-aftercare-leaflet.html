@@ -23,16 +23,21 @@
   .k-h2 { font-size: 24pt; }
   .k-txt { font-size: 9.3pt; line-height: 1.38; text-wrap: pretty; }
   .hd { display: flex; gap: 3.4mm; align-items: center; min-height: 17mm; }
+  .hd .ic { width: 13mm; height: 13mm; padding: 2.3mm; flex: none; background: var(--ve-oxford); color: var(--ve-yellow); }
+  .hd .ic svg { display: block; width: 100%; height: 100%; }
   .hd.sm { min-height: 0; margin-top: 7.5mm; }
-  .hd .k-ic { width: 12mm; height: 12mm; } .hd.sm .k-ic { width: 9.5mm; height: 9.5mm; }
+  .hd.sm .ic { width: 10mm; height: 10mm; padding: 1.7mm; }
   .lead { margin: 3mm 0 2mm; }
   .tips { list-style: none; }
-  .tips li { padding: 2.4mm 0; }
+  .tips li { padding: 2.9mm 0; border-bottom: .25mm solid var(--ve-rule); }
   .tips .k-t { font-size: 12pt; margin-bottom: .8mm; }
+  .tips li:last-child { border-bottom: 0; }
+  .k-card .k-t { margin-bottom: 1.2mm; }
   .off { list-style: none; }
   .off li { position: relative; padding-left: 4.5mm; }
   .off li::before { content: "×"; position: absolute; left: 0; top: .3mm; font: 700 11pt/1 var(--ve-body); }
-  .normal { margin: 7mm 0 1mm; }
+  .normal { margin: 6mm 0 1mm; }
+  .k-cap { padding-right: 9mm; }  /* words 6 mm inside the trim */
   .k-foot .k-say { text-wrap: balance; }
   .k-foot { height: 34mm; padding-top: 0; padding-bottom: 3mm; }
 
@@ -46,7 +51,7 @@
 
   /* back */
   .review { display: flex; gap: 4.5mm; align-items: center; margin-top: 5mm; }
-  .review .q { width: 29mm; flex: none; background: #fff; padding: 2mm; }
+  .review .q { width: 27mm; flex: none; background: #fff; padding: 2mm; }
   .review .q img, .k-q img { display: block; width: 100%; }
   .touch { margin: 6mm 0 9mm; }
   .touch .k-row { padding: 2.4mm 0; }
@@ -58,7 +63,8 @@
   .back .k-foot .k-t { margin-bottom: .8mm; }
 
   /* inside */
-  .last .photo { position: absolute; left: 0; right: 0; bottom: 34mm; height: 61mm; background: url(../assets/web/example-van-valeter.svg) 50% 52% / 112mm auto; }
+  .last .k-card { margin-top: 4mm; }
+  .last .photo { position: absolute; left: 0; right: 0; bottom: 34mm; height: 61mm; border-top: .25mm solid var(--ve-rule); background: url(../assets/web/example-van-valeter.svg) 50% 52% / 112mm auto; }
   .strip { padding: 0; gap: 0; display: grid; grid-template-columns: 103mm 100mm 100mm; align-items: center; padding-bottom: 3mm; }
   .strip > div:nth-child(1) { padding: 0 6mm 0 9mm; display: flex; gap: 5mm; align-items: center; }
   .strip > div:nth-child(2) { padding: 0 6mm; }
@@ -70,11 +76,13 @@
 <body>
   <div class="screen-label">Aftercare leaflet · A4 roll fold to DL · page 1 outside (flap | back | cover) · page 2 inside</div>
 
+  <!-- Icons: white line on Oxford, one yellow stroke -->
+
   <!-- ================= OUTSIDE ================= -->
   <section class="page out bg-paper">
     <!-- inside flap (folds in, read first on opening) -->
     <div class="panel a">
-      <div class="hd"><span class="k-ic" data-ic="clock"></span><h2 class="k-h2">The first<br>3 days</h2></div>
+      <div class="hd"><span class="ic" data-ic="clock"></span><h2 class="k-h2">The first<br>3 days</h2></div>
       <p class="lead k-txt k-soft">Let it settle in.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Hold off washing</div>No washing, car wash or window cleaning for 3 days. Let the adhesive settle.</li>
@@ -84,15 +92,15 @@
       <h2 class="k-h3 normal">What’s normal</h2>
       <ul class="tips k-txt">
         <li><div class="k-t">Slow fading over years</div>All outdoor vinyl softens in colour over its life. That’s normal wear.</li>
-        <li><div class="k-t">About 5 years outdoors in black or white</div>About 4 in most colours. Printed parts are laminated.</li>
         <li><div class="k-t">Call us early</div>If an edge lifts, the vinyl cracks or it starts to peel well before its time, send us a photo and we’ll take a look.</li>
       </ul>
+      <div class="k-card k-txt" style="margin-top:3mm"><div class="k-t">About 5 years outdoors in black or white</div>About 4 in most colours. Printed parts are laminated.</div>
     </div>
 
     <!-- back panel -->
     <div class="panel b back">
       <div class="hd"><h2 class="k-h2">Happy with<br>the job?</h2></div>
-      <div class="review">
+      <div class="k-card review">
         <div class="q"><img src="../assets/qr/review.svg" alt="Review QR"></div>
         <p class="k-txt">Scan to leave us a quick review. It helps a small local business more than you’d think.</p>
       </div>
@@ -126,7 +134,7 @@
   <!-- ================= INSIDE ================= -->
   <section class="page in bg-paper">
     <div class="panel a">
-      <div class="hd"><span class="k-ic" data-ic="van"></span><h2 class="k-h2">Vans and<br>vehicles</h2></div>
+      <div class="hd"><span class="ic" data-ic="van"></span><h2 class="k-h2">Vans and<br>vehicles</h2></div>
       <p class="lead k-txt k-soft">Wash by hand, gently.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Mild soapy water</div>Use a soft cloth or brush, then rinse with clean water.</li>
@@ -134,31 +142,31 @@
         <li><div class="k-t">Skip the car wash brushes</div>Automatic brush washes are hard on graphics. A hand wash is kinder.</li>
         <li><div class="k-t">Wipe spills off quickly</div>Fuel, oil or bird mess: rinse or wipe it away promptly.</li>
       </ul>
-      <div class="k-txt" style="margin-top:4mm"><h2 class="k-h3" style="margin-bottom:2.4mm">Keep off the vinyl</h2><ul class="off"><li>Solvents, thinners and tar removers</li><li>T-Cut, polish and wax</li><li>Stiff or abrasive brushes</li></ul></div>
+      <div class="k-card k-txt" style="margin-top:5mm"><div class="k-t">Keep off the vinyl</div><ul class="off"><li>Solvents, thinners and tar removers</li><li>T-Cut, polish and wax</li><li>Stiff or abrasive brushes</li></ul></div>
     </div>
 
     <div class="panel b">
-      <div class="hd"><span class="k-ic" data-ic="shop"></span><h2 class="k-h2">Shop windows,<br>office glass</h2></div>
+      <div class="hd"><span class="ic" data-ic="shop"></span><h2 class="k-h2">Shop windows,<br>office glass</h2></div>
       <p class="lead k-txt k-soft">Soft cloth, no blades.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Gentle clean</div>Soft cloth and soapy water only.</li>
         <li><div class="k-t">No scrapers on the vinyl</div>Window scrapers, blades and scourers will lift or cut the letters. Work around the graphics, not across them.</li>
         <li><div class="k-t">Ice and condensation</div>Let it clear or wipe it with a cloth. Never scrape a graphic.</li>
       </ul>
-      <div class="hd sm"><span class="k-ic" data-ic="door"></span><h2 class="k-h3">Frosted film<br>and safety bands</h2></div>
+      <div class="hd sm"><span class="ic" data-ic="door"></span><h2 class="k-h3">Frosted film<br>and safety bands</h2></div>
       <ul class="tips k-txt"><li><div class="k-t">Wipe, don’t scrub</div>Frosted film marks if it’s scrubbed. Wipe it gently with a damp cloth and dry it off.</li></ul>
-      <div class="hd sm" style="margin-top:4mm"><span class="k-ic" data-ic="sign"></span><h2 class="k-h3">Signs<br>and stickers</h2></div>
+      <div class="hd sm" style="margin-top:4mm"><span class="ic" data-ic="sign"></span><h2 class="k-h3">Signs<br>and stickers</h2></div>
       <ul class="tips k-txt"><li><div class="k-t">Damp cloth</div>A wipe with a damp cloth is all they need. No glass cleaner or alcohol on acrylic: it clouds the surface.</li></ul>
     </div>
 
     <div class="panel c last">
-      <div class="hd"><span class="k-ic" data-ic="swap"></span><h2 class="k-h2">Changes<br>and removal</h2></div>
+      <div class="hd"><span class="ic" data-ic="swap"></span><h2 class="k-h2">Changes<br>and removal</h2></div>
       <p class="lead k-txt k-soft">New van, same design.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Removes cleanly</div>Our vinyl comes off cleanly when it’s time. Let us take it off so the paint is looked after.</li>
         <li><div class="k-t">Your design stays on file</div>We’ll re-fit it to your next van. You only pay for print and fitting.</li>
       </ul>
-      <p class="k-txt" style="margin-top:4mm;font-weight:700">Not sure about a product or a cleaning method? Ask us first. It’s quicker than fixing it.</p>
+      <div class="k-card k-txt">Not sure about a product or a cleaning method? Ask us first. It’s quicker than fixing it.</div>
       <!-- swap for one of your own photos: 100 × 61 mm, a van being washed by hand, or a finished van -->
       <div class="photo"><div class="k-cap">Example design</div></div>
     </div>

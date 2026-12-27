@@ -6,7 +6,7 @@
 .m { position: absolute; left: 72px; right: 72px; }
 .page > .logo { position: absolute; left: 72px; top: 50px; width: 250px; }
 .pic { position: absolute; left: 0; width: 100%; object-fit: cover; }
-.k-cap { zoom: 2.7; padding-right: 5mm; }
+.k-cap { zoom: 2.3; }
 .k-t { font-size: 46px; }
 .k-foot { gap: 20px; height: 158px; padding: 0 72px; justify-content: space-between; }
 .k-foot .k-phone { font-size: 93px; margin: 10px 0 0; }
@@ -43,19 +43,18 @@
 .q.ask-l .pic, .q.ask-l .pw { top: 460px; height: 474px; }
 .ask-l .k-foot { background: var(--ve-oxford); }
 .ask-l .k-foot .k-t { font-size: 40px; color: #fff; }
-.ask-l .k-foot .k-price { font-size: 74px; color: #fff; margin-top: 6px; } .ask-l .k-foot .k-price small { color: var(--ve-muted-dark); }
+.ask-l .k-foot .k-price { font-size: 74px; color: var(--ve-yellow); margin-top: 6px; } .ask-l .k-foot .k-price small { color: var(--ve-muted-dark); }
 
 /* four services, a picture each */
-.grid { position: absolute; left: 72px; right: 72px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 28px; }
-.exs { font-size: 28px; line-height: 1; color: var(--ve-muted-dark); text-align: right; }
-.v .exs { top: 452px; } .q .exs { top: 338px; }
+.grid { position: absolute; left: 72px; right: 72px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 48px; }
+.grid div { position: relative; }
 .grid img { display: block; width: 100%; object-fit: cover; }
 .grid .tx { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
 .grid .k-t { font-size: 40px; } .grid .k-price { font-size: 56px; }
 .grid .k-price small { font-size: 30px; }
 .v.grid-l h1 { top: 172px; font-size: 118px; } .v.grid-l .grid { top: 540px; } .v.grid-l .grid img { height: 226px; }
 .q.grid-l .logo { top: 40px; width: 220px; }
-.q.grid-l h1 { top: 136px; font-size: 88px; } .q.grid-l .grid { top: 406px; gap: 18px 28px; } .q.grid-l .grid img { height: 182px; }
+.q.grid-l h1 { top: 136px; font-size: 88px; } .q.grid-l .grid { top: 402px; gap: 18px 48px; } .q.grid-l .grid img { height: 178px; }
 .q.grid-l .grid .tx { margin-top: 10px; } .q.grid-l .grid .k-t { font-size: 36px; } .q.grid-l .grid .k-price { font-size: 48px; }
 
 /* story and reel: words from 269 to 1248, picture runs on behind the app's buttons */
@@ -64,12 +63,12 @@
 .s .k-foot { bottom: auto; top: 800px; height: 156px; }
 .s .k-t { top: 720px; }
 .s .pic, .s .pw { top: 956px; height: 964px; }
-.s .k-cap { bottom: auto; top: -.2mm; }
+.s .k-cap { bottom: auto; top: 0; padding-top: 2.2mm; } .s .k-cap::before { top: 0; } .s .k-cap::after { display: none; }
 .s.pic-l h1 { font-size: 118px; white-space: nowrap; } .s.pic-l .k-t { top: 672px; }
 .s.price-l .big { left: 66px; top: 410px; font-size: 280px; } .s.price-l h1 { top: 668px; font-size: 108px; } .s.price-l h1 br, .s.price-l .k-t { display: none; }
 .s.ask-l h1 { top: 422px; font-size: 124px; } .s.ask-l .k-foot .k-t { position: static; }
 .s.grid-l h1 { font-size: 104px; top: 382px; }
-.s.grid-l .rows { top: 690px; } .s.grid-l .k-row { padding: 14px 0 8px; border-bottom-width: 2px; }
+.s.grid-l .rows { top: 690px; } .s.grid-l .k-row { padding: 14px 0 8px; border-bottom-width: 2px; } .s.grid-l .k-row:last-child { border: 0; }
 .s.grid-l .k-row .k-t { position: static; font-size: 42px; } .s.grid-l .k-row .k-price { font-size: 58px; } .s.grid-l .k-row .k-price small { font-size: 34px; }
 .s.grid-l .k-foot { top: 1092px; }
 .four { position: absolute; left: 0; right: 0; top: 1248px; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; } .four img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
@@ -78,15 +77,18 @@
 .c h1 { font-size: 112px; }
 .c .no { position: absolute; right: 72px; top: 44px; font: 400 40px/1 var(--ve-display); color: var(--ve-muted-dark); }
 .c > .logo { top: 40px; width: 220px; }
-.c .rows { top: 316px; } .c .k-row { padding: 32px 0 22px; border-bottom-width: 3px; }
+.c .rows { top: 316px; } .c .k-row { padding: 32px 0 22px; border-bottom-width: 3px; } .c .k-row:last-child { border: 0; }
 .c .k-row .k-price { font-size: 88px; } .c .k-row .k-price small { font-size: 40px; }
 .c .k-txt { font-size: 36px; line-height: 1.35; }
 
 /* caption at the top of the picture, where the bottom right corner is needed */
-.captop .k-cap { bottom: auto; top: -.2mm; }
+.captop .k-cap { bottom: auto; top: 0; padding-top: 2.2mm; } .captop .k-cap::before { top: 0; } .captop .k-cap::after { display: none; }
 
 /* story backgrounds with an empty place for the owner's own photo */
 .own .slot { position: absolute; left: 72px; right: 72px; top: 760px; height: 1000px; background: var(--ve-panel); }
 .own .k-foot { top: 560px; } .own h1 { top: 396px; font-size: 128px; }
 .own.ask h1 { font-size: 112px; } .own.ask .k-foot { top: 660px; } .own.ask .slot { top: 860px; height: 900px; }
 .own.two .slot { height: 490px; } .own.two .b2 { top: 1270px; }
+
+/* all services: the example label sits at the right edge, level with the last headline line */
+.v .exs { top: 380px; height: 110px; } .q .exs { top: 270px; height: 98px; }

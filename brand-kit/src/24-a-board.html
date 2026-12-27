@@ -15,7 +15,8 @@
   .page h1 { top: 130mm; font-size: 238pt; }
   .sub { top: 455mm; font-size: 40pt; line-height: 1.35; color: var(--ve-muted-dark); white-space: nowrap; }
   .rows { top: 482mm; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24mm; }
-  .rows .k-row { padding: 6mm 0 4.6mm; border: 0; }
+  .rows .k-row { padding: 6mm 0 4.6mm; border-bottom-width: .8mm; }
+  .rows .k-row:nth-last-child(-n+2) { border-bottom: 0; }
   .rows .k-t { font-size: 66pt; }
   .k-foot { top: 605mm; padding: 0; }
   .k-foot .k-phone { position: absolute; left: 40mm; top: 13mm; font-size: 302pt; line-height: 1; white-space: nowrap; }
