@@ -1,0 +1,14 @@
+/* For a thermal label printer: solid black on white, no greys. A module of the code is 0.75 mm, six dots at 203 dpi. */
+.page { background: #fff; color: #000; }
+.lab { position: absolute; overflow: hidden; }
+.lab .logo { position: absolute; left: 3mm; top: 3.25mm; width: 30mm; }
+.lab .pic { position: absolute; right: 3mm; top: 3.25mm; width: 9.75mm; height: 9.75mm; padding: 1.5mm; background: #000; color: #fff; }
+.lab .pic svg { display: block; width: 100%; height: 100%; }
+.lab .no { padding: 0; font: 400 21pt/10.6mm var(--ve-display); text-align: center; font-style: normal; }
+.lab .code { position: absolute; left: 3mm; top: 16mm; width: 24.75mm; height: 24.75mm; }
+.lab .say { position: absolute; left: 30.75mm; right: 3mm; top: 16mm; height: 24.75mm; }
+.lab h2 { font: 400 15.5pt/.94 var(--ve-head); text-transform: uppercase; margin: -.6mm 0 1.6mm; }
+.lab .say p { font: 600 8pt/1.25 var(--ve-body); }
+.lab .foot { position: absolute; left: 3mm; right: 3mm; bottom: 3mm; display: flex; justify-content: space-between; font: 400 10.5pt/.72 var(--ve-display); letter-spacing: .01em; }
+.marks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marks path { stroke: #000; stroke-width: .25; fill: none; }

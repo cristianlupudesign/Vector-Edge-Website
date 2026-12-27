@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vector Edge · Round box stickers, one on a page</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="133mm 133mm">
+<meta name="ve:previews" content="800 van-signwriting opening-hours see-your-van floor-graphics">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* The 105 stickers of 55-round-box-stickers.html, one on a page, to print more of one design. */
+  .page { width: 133mm; height: 133mm; }
+  .page svg { display: block; width: 133mm; height: 133mm; }
+  @media screen { .page { clip-path: circle(63.5mm); } }   /* the previews: as cut */
+</style>
+</head>
+<body>
+<script src="../assets/stock/icons.js"></script>
+<script src="../assets/stock/pictures.js"></script>
+<script src="../assets/drawn.js"></script>
+<script src="55-box-stickers.js"></script>
+<script>
+  VE_BOX.ready(() => { document.body.insertAdjacentHTML('beforeend', VE_BOX.SHEETS.flatMap((s) => s.items).map((s) => `<section class="page bg-white" data-name="${s.id}">${VE_BOX.svg(s)}</section>`).join('')); });
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 """Build the brand kit catalogue page (catalogue-build/vector-edge-brand-kit.html) from manifest/*.json.
-Run from anywhere: python3 brand-kit/tools/catalogue/make_catalogue.py  (needs Pillow)."""
+Run from anywhere: python3 brand-kit/tools/catalogue/make_catalogue.py  (needs Pillow).
+In the manifest a file can have the name to show after a bar: "print/56-labels.pdf|A6 labels". "sets" is for many pictures in
+groups: {"Vans and cars": ["artwork/a.png|Van lettering", ...]}, one fold per group with a Save button under every picture."""
 import json, glob, os, html, re, shutil
 from PIL import Image
 KIT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
@@ -18,11 +20,12 @@ def thumb(p):
     src=os.path.join(KIT,p); name=os.path.basename(p)
     if p.endswith('.svg'):
         dst='img/'+name; shutil.copy(src,OUT+'/'+dst); files[dst]=OUT+'/'+dst; return dst
+    dst='img/'+name.rsplit('.',1)[0]+'.webp'; files[dst]=OUT+'/'+dst
+    if os.path.exists(OUT+'/'+dst) and os.path.getmtime(OUT+'/'+dst)>os.path.getmtime(src): return dst   # made already
     im=Image.open(src); im.thumbnail((1100,1100))
     if im.mode in ('RGBA','LA','P'):
         im=im.convert('RGBA')
-    dst='img/'+name.rsplit('.',1)[0]+'.webp'
-    im.save(OUT+'/'+dst,'WEBP',quality=84,method=6); files[dst]=OUT+'/'+dst; return dst
+    im.save(OUT+'/'+dst,'WEBP',quality=84,method=6); return dst
 def esc(s): return html.escape(s or '')
 KINDS=('.pdf','.png','.jpg','.svg','.html','.gif')
 def nice(o,it):
@@ -40,23 +43,39 @@ def served(f):
     files[rel]=f; return rel
 def pics(it):
     # phone and ad pictures are their own previews, so nothing is stored twice
-    o=it.get('outputs',[])
-    if o and all(x.startswith(('digital/ads','artwork/53','artwork/54','artwork/34')) and x.endswith(('.jpg','.png')) for x in o): return [(served(os.path.join(KIT,x)),x) for x in o]
-    return [(thumb(p),p) for p in it.get('previews',[]) if os.path.exists(os.path.join(KIT,p))]
+    o=[x.split('|')[0] for x in it.get('outputs',[])]
+    if o and all(x.startswith(('digital/ads','artwork/53','artwork/54','artwork/34','artwork/56b')) and x.endswith(('.jpg','.png')) for x in o): return [(served(os.path.join(KIT,x)),x) for x in o]
+    own={x.split('|')[0] for s in it.get('sets',{}).values() for x in s}
+    return [(served(os.path.join(KIT,p)) if p in own else thumb(p),p) for p in it.get('previews',[]) if os.path.exists(os.path.join(KIT,p))]
+def cut(s):
+    # a round sticker has no corners, so no square shadow behind it
+    if s.endswith('.svg'): return ''
+    im=Image.open(files[s]); return ' cut' if im.mode in ('RGBA','LA') and im.convert('RGBA').getpixel((1,1))[3]==0 else ''
+def caption(it,i):   # "captions" in the manifest: names under the first pictures, for pictures that look alike
+    c=it.get('captions',[]); return f'<figcaption>{esc(c[i])}</figcaption>' if i<len(c) else ''
 def dims(s):
     if s.endswith('.svg'): return ''
     w,h=Image.open(files[s]).size; return f' width="{w}" height="{h}"'
 def save_list(it):
     rows=[]
     for o in it.get('outputs',[]):
-        src=os.path.join(KIT,o)
+        o,_,label=o.partition('|'); src=os.path.join(KIT,o)
         for f in (sorted(glob.glob(src+'*')) if o.endswith('/') else [src]):
             if not os.path.exists(f) or not f.lower().endswith(KINDS): print('left out',o); continue
             rel=served(f)
-            rows.append(f'<li><button type="button" class="save" data-file="{esc(rel)}">Save</button><span>{esc(nice(f,it))} <small>{f.rsplit(".",1)[1].upper()}, {size(os.path.getsize(f))}</small></span></li>')
+            rows.append(f'<li><button type="button" class="save" data-file="{esc(rel)}">Save</button><span>{esc(label or nice(f,it))} <small>{f.rsplit(".",1)[1].upper()}, {size(os.path.getsize(f))}</small></span></li>')
     if not rows: return ''
     ul='<ul class="files">'+''.join(rows)+'</ul>'
     return ul if len(rows)<=3 else f'<details><summary>{len(rows)} files to save</summary>{ul}</details>'
+def set_folds(it):
+    out=''
+    for name,ps in it.get('sets',{}).items():
+        figs=''
+        for o in ps:
+            o,_,label=o.partition('|'); rel=served(os.path.join(KIT,o))
+            figs+=f'<figure class="shot pick"><img src="{esc(rel)}"{dims(rel)} alt="{esc(label or nice(o,it))}" loading="lazy"><button type="button" class="save" data-file="{esc(rel)}">Save</button></figure>'
+        out+=f'<details class="more"><summary>{esc(name)}: {len(ps)} pictures</summary><div class="shots">{figs}</div></details>'
+    return out
 def size(b): return f'{b/1048576:.1f} MB' if b>=1048576 else f'{max(1,round(b/1024))} KB'
 secs=[]; nav=[]; count=0
 for g in sorted(groups,key=gkey):
@@ -65,14 +84,14 @@ for g in sorted(groups,key=gkey):
     cards=[]
     for it in groups[g]:
         count+=1
-        figs=[f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{s}"{dims(s)} alt="{esc(it["title"])} preview {i+1}" loading="lazy"></figure>' for i,(s,p) in enumerate(pics(it))]
+        figs=[f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{cut(s)}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{s}"{dims(s)} alt="{esc(it["title"])} preview {i+1}" loading="lazy">{caption(it,i)}</figure>' for i,(s,p) in enumerate(pics(it))]
         show=4   # four pictures at first
         imgs=f'<div class="shots n{min(len(figs),show)}">{"".join(figs[:show])}</div>' if figs else ''
         if len(figs)>show: imgs+=f'<details class="more"><summary>See {len(figs)-show} more picture{"" if len(figs)-show==1 else "s"}</summary><div class="shots">{"".join(figs[show:])}</div></details>'
         notes=f'<details class="notes"><summary>Notes</summary><p>{esc(it["notes"])}</p></details>' if it.get('notes') else ''
         cards.append(f'''<article class="item">
   <header><h3>{esc(it["title"])}</h3><p class="size">{esc(it.get("size",""))}</p></header>
-  {imgs}
+  {imgs}{set_folds(it)}
   {save_list(it)}
   {notes}
 </article>''')

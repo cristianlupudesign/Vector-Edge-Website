@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vector Edge · Round pictures to send</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="1">
+<meta name="ve:previews" content="none">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* The round stickers as pictures for WhatsApp, email and Instagram: the phone number where the handling words are.
+     The ones that only make sense on a parcel are left out. tools/box_stickers.py makes the files smaller. */
+  .page { width: 1080px; height: 1080px; background: #E7ECF5; }
+  .page svg { position: absolute; left: 40px; top: 40px; width: 1000px; height: 1000px; filter: drop-shadow(0 6px 14px rgba(0, 32, 92, .22)); }
+</style>
+</head>
+<body>
+<script src="../assets/stock/icons.js"></script>
+<script src="../assets/stock/pictures.js"></script>
+<script src="../assets/drawn.js"></script>
+<script src="55-box-stickers.js"></script>
+<script>
+  VE_BOX.ready(() => {
+    document.body.insertAdjacentHTML('beforeend', VE_BOX.SHEETS.map((g, i) => g.items.filter((s) => !s.print)
+      .map((s) => `<section class="page" data-name="${i + 1}-${s.id}">${VE_BOX.svg(s, true)}</section>`).join('')).join(''));
+  });
+</script>
+</body>
+</html>

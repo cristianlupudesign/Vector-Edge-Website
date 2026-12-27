@@ -11,6 +11,8 @@
     <meta name="ve:scale" content="1">        (image only: device scale factor; 3.125 = 300dpi)
     <meta name="ve:transparent" content="1">  (image only: transparent background, for DTF/vinyl)
   Every file also gets previews/<name>-<n>.png for the catalogue.
+    <meta name="ve:previews" content="none">  (no previews: the pictures are their own)
+    <meta name="ve:previews" content="900 name name">  (only the pages with these data-names, 900 px on the long edge, no background)
 */
 const fs = require('fs');
 const path = require('path');
@@ -37,6 +39,7 @@ function meta(html, name) {
 async function settle(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    await window.VE_READY;       // pieces that measure their words before they draw them
     await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })));
   });
 }
@@ -90,15 +93,20 @@ async function settle(page) {
       console.log(`png  ${name} x${els.length} @${scale}x${transparent ? ' transparent' : ''}`);
     }
 
-    // Previews (max ~1600px on the long edge)
+    // Previews (max ~1600px on the long edge; ve:previews can turn them off or pick the pages)
+    const [long, ...only] = (meta(html, 'previews') || '1600').split(/\s+/);
+    if (long === 'none') continue;
     const maxDim = Math.max(...sizes.map((s) => Math.max(s.w, s.h)));
-    const dsf = Math.min(2, 1600 / maxDim);
+    const dsf = Math.min(2, parseFloat(long) / maxDim);
     const pctx = await browser.newContext({ deviceScaleFactor: dsf, viewport: { width: 1600, height: 1200 } });
     const pp = await pctx.newPage();
     await pp.goto(url); await settle(pp);
+    if (only.length) await pp.addStyleTag({ content: 'html,body{background:transparent!important}' });
     const pels = await pp.$$('.page');
     for (let i = 0; i < pels.length; i++) {
-      await pels[i].screenshot({ path: path.join(OUT.preview, `${name}-${i + 1}.png`) });
+      const label = only.length ? await pels[i].getAttribute('data-name') : i + 1;
+      if (only.length && !only.includes(label)) continue;
+      await pels[i].screenshot({ path: path.join(OUT.preview, `${name}-${label}.png`), omitBackground: only.length > 0 });
     }
     await pctx.close();
   }

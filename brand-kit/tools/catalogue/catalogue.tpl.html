@@ -63,6 +63,9 @@
   .shots.n1 { grid-template-columns: minmax(0, 1fr); }
   .shot { margin: 0; max-width: 100%; }
   .shot img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; box-shadow: 0 1px 2px rgba(0,16,46,.18), 0 6px 18px rgba(0,16,46,.12); }
+  .shot.cut img { box-shadow: none; filter: drop-shadow(0 3px 8px rgba(0,16,46,.2)); }
+  .shot figcaption { margin-top: 6px; font-size: 14px; font-weight: 500; text-align: center; }
+  .pick { display: grid; gap: 8px; justify-items: center; } .item > .more + .more { padding-top: 0; }
   .shot.svg img { box-shadow: none; padding: 14px; background: #fff; width: 100%; }
   .shot.svg.dark img { background: #00205C; }
   .shot.svg.blue img { background: #0057FF; }
@@ -75,7 +78,7 @@
   .files span { min-width: 0; overflow-wrap: anywhere; } .files small { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .save { flex: none; min-width: 84px; min-height: 44px; padding: 4px 16px 0; border: 0; border-radius: 0; background: #E5E521; color: #00205C; font: 400 18px/1 var(--display); letter-spacing: .02em; cursor: pointer; }
   .save:hover { background: #F0F05A; } .save:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .save[disabled] { opacity: .6; cursor: default; }
-  .no-save .files .save { display: none; }
+  .no-save .files .save, .no-save .pick .save { display: none; }
   .lead { max-width: 60ch; margin: -6px 0 14px; } .wg { border-top: 1px solid var(--tray); padding: 14px 0; } .wg .words { margin-top: 14px; }
   .word p { white-space: pre-line; margin: 0 18px 14px; font-size: 16px; } .word .save { align-self: flex-start; margin: auto 18px 2px; }
   .words + .words { margin-top: 22px; }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vector Edge · Fitting guide QR pictures</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="1">
+<meta name="ve:previews" content="none">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* 1080 x 1080 px: one for each fitting guide, for emails, invoices and posts. The code is 33 x 11 px, with a clear edge of four modules. */
+  .page { width: 1080px; height: 1080px; }
+  .m { position: absolute; left: 72px; right: 72px; }
+  .page > .logo { position: absolute; left: 72px; top: 60px; width: 290px; }
+  .page h1 { top: 196px; font-size: 92px; }
+  .plate { position: absolute; left: 72px; top: 448px; width: 451px; height: 451px; padding: 44px; background: #fff; color: var(--ve-oxford); }
+  .plate svg { display: block; width: 363px; height: 363px; }
+  .side { position: absolute; left: 571px; right: 72px; top: 448px; height: 451px; display: flex; flex-direction: column; justify-content: space-between; }
+  .side i { width: 180px; height: 180px; color: var(--ve-yellow); } .side i svg { display: block; max-width: 100%; height: 180px; }
+  .side p { font: 600 36px/1.3 var(--ve-body); } .side b { display: block; margin-top: 14px; font: 400 39px/1 var(--ve-display); letter-spacing: .01em; color: var(--ve-yellow); }
+  .k-foot { height: 118px; padding: 0 72px; justify-content: space-between; }
+  .k-foot .k-phone { font-size: 62px; margin: 6px 0 0; }
+  .k-foot .k-say { flex: none; font-size: 32px; }
+</style>
+</head>
+<body>
+<script src="../assets/stock/icons.js"></script>
+<script src="../assets/drawn.js"></script>
+<script src="../assets/guide-codes.js"></script>
+<script src="56-guide-labels.js"></script>
+<script>
+  document.body.insertAdjacentHTML('beforeend', VE_GUIDES.map(([id, name, pic, line, link, say]) => `<section class="page bg-oxford" data-name="${id}">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">${name.split('|').join(' ')}<br><span class="hi">${say}</span></h1>
+    <div class="plate">${VE_CODE(id)}</div>
+    <div class="side"><i>${VE_PIC(pic)}</i><p>${id === 'help' ? 'Point your phone’s camera at the code, or message the number below.' : 'Point your phone’s camera at the code, or open <b>vectoredge.co.uk/pages/guides</b>'}</p></div>
+    <div class="k-foot yellow"><span class="k-phone">07348 580 359</span><div class="k-say">${id === 'help' ? 'vectoredge.co.uk' : 'Stuck? Send us a photo'}</div></div>
+  </section>`).join(''));
+</script>
+</body>
+</html>

@@ -18,7 +18,7 @@
   .b .k-txt { font-size: 9.8pt; } .b h3.k-t { font-size: 13pt; } .k-last b { color: var(--ve-oxford); }
   .ls { list-style: none; } .ls li { padding: 1.9mm 0; border-bottom: .25mm solid var(--ve-rule); font: 500 9.8pt/1.42 var(--ve-body); }
   .tb { width: 100%; border-collapse: collapse; } .tb th { text-align: left; font: 400 9pt/1 var(--ve-display); letter-spacing: .03em; color: var(--ve-muted); padding: 0 4mm 2mm 0; border-bottom: .4mm solid var(--ve-oxford); text-transform: uppercase; }
-  .tb td { padding: 1.95mm 4mm 1.95mm 0; border-bottom: .25mm solid var(--ve-rule); font: 500 9.6pt/1.32 var(--ve-body); vertical-align: baseline; } .tb td b { font-weight: 700; } .tb.web td { padding: 2.55mm 4mm 2.55mm 0; }
+  .tb td { padding: 1.95mm 4mm 1.95mm 0; border-bottom: .25mm solid var(--ve-rule); font: 500 9.6pt/1.32 var(--ve-body); vertical-align: baseline; } .tb td b { font-weight: 700; } .tb.web td { padding: 2.55mm 4mm 2.55mm 0; } .tb.tight td { padding: 1.45mm 4mm 1.45mm 0; }
   .ask td { padding: 2.05mm 4mm 2.05mm 0; } .ask td b.k-t { font-size: 11.5pt; } .say td { padding: 1.85mm 4mm 1.85mm 0; }
   .cover h1 { position: absolute; left: 19mm; top: 62mm; font-size: 62pt; } .cover .logo { position: absolute; left: 19mm; top: 18mm; width: 74mm; }
   .cover .sub { position: absolute; left: 19mm; top: 116mm; width: 84mm; font-size: 11.5pt; color: var(--ve-muted-dark); }
@@ -190,13 +190,15 @@
         <div class="demo2 bg-white"><div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="" style="width:32mm"><div class="k-h2" style="font-size:15pt;white-space:nowrap">Job handover</div></div><div class="k-grid k-g3" style="margin-top:5mm"><div class="k-f"><b>Customer</b></div><div class="k-f"><b>Date</b></div><div class="k-f"><b>Job no.</b></div></div><div class="k-edge" style="--e:9mm"></div></div>
         <div class="demo2 bg-oxford" style="padding:0"><div class="k-pic" style="--cut:0mm;height:100%;background:url(../assets/web/example-van-plumber.svg) 40% 50%/cover no-repeat"><div class="k-cap">Example design</div></div></div>
       </div>
-      <table class="tb bot"><thead><tr><th style="width:44mm">Part</th><th style="width:78mm">Size</th><th>Rule</th></tr></thead><tbody>
+      <table class="tb bot tight"><thead><tr><th style="width:44mm">Part</th><th style="width:78mm">Size</th><th>Rule</th></tr></thead><tbody>
       <tr><td><b>Side margin</b></td><td>8 mm from the trim on small pieces, 12 to 15 on A4</td><td>One left edge all the way down. Words at least 5 mm inside the trim.</td></tr>
-      <tr><td><b>Bleed</b></td><td>3 mm; stickers 1.5 mm</td><td>Colour and pictures run into it. Words never do.</td></tr>
+      <tr><td><b>Bleed</b></td><td>3 mm; small stickers 1.5 mm</td><td>Colour and pictures run into it. Words never do.</td></tr>
       <tr><td><b>The edge</b></td><td>9 mm high on cards, 13 on A5, 16 on A4</td><td>Bottom right, or as the picture caption.</td></tr>
-      <tr><td><b>Contact strip</b></td><td>Logo, phone in yellow, web, one QR at least 18 mm wide</td><td>Same order on every piece. White margin round the code.</td></tr>
+      <tr><td><b>Contact strip</b></td><td>Logo, phone in yellow, web, a QR from 18 mm</td><td>Same order on every piece. White margin round the code.</td></tr>
       <tr><td><b>Pictures</b></td><td>300 dpi at the printed size</td><td>A drawn van or the stock shop window says “Example design” until your own photo replaces it.</td></tr>
-      <tr><td><b>Small pictures</b></td><td>One set only: yellow on an Oxford square</td><td>On fitting steps, aftercare, tool labels and packing stickers. Nowhere else: no icon on every heading, none on buttons.</td></tr></tbody></table>
+      <tr><td><b>Small pictures</b></td><td>One set only: yellow on an Oxford square</td><td>Fitting steps, aftercare, tool, packing and QR labels. Never on headings or buttons.</td></tr>
+      <tr><td><b>Round box stickers</b></td><td>127 mm, words 3 mm inside the cut</td><td>One headline, one picture that stands alone, the handling words round the edge.</td></tr>
+      <tr><td><b>Label printer</b></td><td>Black <b class="k-code">#000</b>, words from 8 pt, QR 24.75 mm</td><td>It prints dots: no greys, no thin lines. Print at 100%, or the code blurs.</td></tr></tbody></table>
     </div>
     <p class="k-last">Vector Edge brand guidelines, December 2026 &nbsp; <b>11</b></p>
     <div class="k-edge"></div>

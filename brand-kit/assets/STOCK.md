@@ -88,3 +88,30 @@ The shop front: the wall and windows are repeated left and right so it fits wide
 | `wash` | Signs | 481033 | Magnific |
 | `wind` | Wind | 3093291 | Magnific |
 | `wipe` | Clean | 4689882 | Magnific |
+
+## Pictures on the round box stickers
+
+In 55. They go into `assets/stock/pictures.js` with `python3 tools/stock_pictures.py <folder with the SVGs, named by their number>`. The other pictures on those stickers are our own, drawn by `python3 tools/draw_pictures.py` (`assets/drawn.js`), or from the set above.
+
+| Name | Title | Number | By |
+|---|---|---|---|
+| `van-signwriting` | Van | 9639488 | logisstudio |
+| `van-kits` | Van | 17803325 | POD Gladiator |
+| `fleet-branding` | Cargo truck | 16133238 | zero_wing |
+| `website-decals` | Browser | 4904689 | Andrean Prabowo |
+| `printed-logo` | Paint palette | 544188 | Magnific |
+| `windscreen-banner` | Windshield | 1672787 | Magnific |
+| `car-kits` | Car | 14183797 | Nur syifa fauziah |
+| `pickup` | Pickup | 6643512 | kerismaker |
+| `luton` | Delivery truck | 3988396 | Mehwish |
+| `truck-cab` | Trailer | 5442357 | cah nggunung |
+| `4x4` | Car | 3581963 | surang |
+| `racing-stripes` | Car | 4568000 | Andrejs Kirma |
+| `sun-strips` | Sun | 2163522 | Magnific |
+| `fleet-numbers` | Hashtag | 16745627 | meaicon |
+| `driving-school` | Steering wheel | 310733 | Magnific |
+| `moped` | Scooter | 16923375 | Aranagraphics |
+| `hows-my-driving` | Speedometer | 165622 | Magnific |
+| `vehicle-check` | Checklist | 1770427 | SBTS2018 |
+| `fuel-labels` | Nozzle | 4491298 | Magnific |
+| `tyre-pressure` | Tire | 1723560 | deemakdaksina |

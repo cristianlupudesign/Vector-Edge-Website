@@ -7,13 +7,14 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - `src/NN-*.html` — one design per file. Each links `../assets/shared.css` and declares its output:
   - `<meta name="ve:kind" content="print">` + `<meta name="ve:page" content="91mm 61mm">` → `print/NN-*.pdf` (page size includes 3 mm bleed where the design runs to the edge)
   - `<meta name="ve:kind" content="image">` (+ `ve:scale`, `ve:transparent`) → `artwork/*.png` (3.125 = 300 dpi)
-  - every `.page` element is one page; previews go to `previews/`.
+  - every `.page` element is one page; previews go to `previews/`. `<meta name="ve:previews" content="none">` when the pictures are their own previews, `content="800 name name"` for only the pages with those `data-name`s.
+  - a piece that measures its words first sets `window.VE_READY` (a promise); `build.js` waits for it.
 - Build: `node build.js` (all) or `node build.js 23-` (files whose name contains the term). Needs Node + `npm i playwright` + `npx playwright install chromium`.
-- Catalogue page: `python3 tools/catalogue/make_catalogue.py` → `catalogue-build/vector-edge-brand-kit.html` (reads `manifest/*.json`; needs Pillow). Ten shelves: `group` in the manifest, their order in `ORDER`. A piece is a white card: title and size, up to four pictures, then its files; more than three files and the notes are folded. Yellow Save buttons, straight.
-- Print-and-cut sheets: page 1 artwork (1.5 mm bleed per sticker), next page magenta (#FF00FF) kiss-cut lines in the same positions.
+- Catalogue page: `python3 tools/catalogue/make_catalogue.py` → `catalogue-build/vector-edge-brand-kit.html` (reads `manifest/*.json`; needs Pillow). Ten shelves: `group` in the manifest, their order in `ORDER`. A piece is a white card: title and size, up to four pictures, then its files; more than three files and the notes are folded. Yellow Save buttons, straight. A file's shown name: `"print/x.pdf|Name"`. Many pictures in groups: `sets` (a fold per group, Save under every picture).
+- Print-and-cut sheets: page 1 artwork (1.5 mm bleed per sticker), next page magenta (#FF00FF) kiss-cut lines in the same positions. The round box stickers have the line in the same file instead, as the spot colour CutContour.
 
 ## Brand rules
-- Colours: blue `#0057FF`, deep blue `#0040BD` (depth on large blue areas, never the logo), yellow `#E5E521`, Oxford blue `#00205C` (`--ve-oxford`: every dark ground, headline and text; owner's choice, 27 Dec 2026, same as the website), paper `#F7F7F5`. Charcoal `#2B2B2B` is for one-ink printing only (`<body class="one-ink">`), one-colour vinyl and garments. Never pure black. Tints and shadows come from Oxford.
+- Colours: blue `#0057FF`, deep blue `#0040BD` (depth on large blue areas, never the logo), yellow `#E5E521`, Oxford blue `#00205C` (`--ve-oxford`: every dark ground, headline and text; owner's choice, 27 Dec 2026, same as the website), paper `#F7F7F5`. Charcoal `#2B2B2B` is for one-ink printing only (`<body class="one-ink">`), one-colour vinyl and garments. Never pure black, except on the label printer (39a page 2, 56): it prints dots, so a grey comes out speckled. There solid `#000` and `assets/logo-full-thermal.svg`. Tints and shadows come from Oxford.
 - No blue words on dark grounds, no yellow words on white or paper.
 - The owner's rule: any change to the look goes on both this kit and the website (theme "VE UPGRADE 2026-12-23"). `src/09-brand-guidelines.html` holds the website's measured sizes and parts, the print parts, the wording rules and the owner's 17 design rules.
 - One look (27 Dec 2026): build every piece from the `k-` parts at the end of `assets/shared.css`. Fronts: Oxford, logo top left, `.k-h1` with one `.hi`, picture, yellow `.k-foot`. Reading sides: paper, `.k-row`, `.k-card`/`.k-step`, one `.k-foot`. Forms: white, `.k-top`, `.k-f` boxes, `.k-edge`. Deep blue is for panels and strips on Oxford; vector blue is never a large ground (the old `deep` class is kept only for older artwork).
@@ -36,6 +37,12 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - Ads: `node tools/ads.js scenes` (only when the example scenes change), then `node build.js 43 51- 52-`, then `node tools/ads.js private export words`. Edit the ad words in `src/ads/words.js`.
 - `python3 tools/make_digital.py` after a build: trimmed PDFs in `digital/send/`, PDFs to type in in `digital/fill-in/`. `digital/messages.json` holds messages to copy, `digital/ads/ad-words.json` the words for the ads.
 - A new customer piece gets a digital version too (owner's wish, 27 Dec 2026).
+
+## Round box stickers (55) and instruction QR labels (56)
+- 55, 55a, 55b: 105 round stickers, 127 mm, one for every delivery box. The list and the drawing are in `src/55-box-stickers.js` (six looks; handling words round the edge; `print: 1` = no picture to send). Words and looks come from the set the owner made in December 2026; designs they took out then stay out. `node build.js 55`, then `python3 tools/box_stickers.py` (one PDF per sheet, CutContour line on its own layer, bookmarks).
+- 56, 56b: labels for the label printer (A6 and 100 × 150 mm, six on a sheet) and pictures to send. Each code opens its part of `/pages/guides`: the names after the `#` must match the ids in the theme's `sections/ve-guides.liquid`. List in `src/56-guide-labels.js`; after a change to a link `python3 tools/guide_codes.py`, then `node build.js 56`. Owner's rule: no cut lines to see, only small marks where the cuts cross.
+- One customer's own guide is only for people with its exact link (owner's rule). Its labels: `python3 tools/guide_codes.py own <link> "Name=part" ...`, which writes only to `private/`. Never put the link or the customer's name in the kit, on the Brand Kit page or in this repo.
+- A module of a printed code is 0.75 mm (six dots at 203 dpi), so the label is printed at 100%.
 
 ## Streetwear
 - Heat-transfer vinyl film only (owner's choice, 27 Dec 2026): flat colours, no more than three films, one cut file per film in `artwork/cut/`. All made by `tools/gen_streetwear.py`.

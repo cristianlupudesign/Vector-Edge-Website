@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vector Edge · Round box stickers 127 mm</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="450mm 994mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Five sheets, 21 stickers each: 127 mm cut, 3 mm bleed, 3 mm between them. tools/box_stickers.py adds the cut lines. */
+  .page { width: 450mm; height: 994mm; }
+  .grid { position: absolute; left: 22.5mm; top: 22.5mm; display: grid; grid-template-columns: repeat(3, 133mm); grid-auto-rows: 133mm; gap: 3mm; }
+  .grid svg { display: block; width: 133mm; height: 133mm; }
+  .slug { position: absolute; left: 22.5mm; right: 22.5mm; top: 9.5mm; display: flex; justify-content: space-between; font: 600 10pt/1.2 var(--ve-body); color: var(--ve-muted); }
+</style>
+</head>
+<body>
+<script src="../assets/stock/icons.js"></script>
+<script src="../assets/stock/pictures.js"></script>
+<script src="../assets/drawn.js"></script>
+<script src="55-box-stickers.js"></script>
+<script>
+  VE_BOX.SHEETS.forEach((s, i) => {
+    const p = document.createElement('section'); p.className = 'page bg-white';
+    p.innerHTML = `<div class="slug"><span>Round box stickers ${i + 1} of ${VE_BOX.SHEETS.length}: ${s.name}</span><span>127 mm, 3 mm bleed. Cut on the CutContour lines.</span></div><div class="grid"></div>`;
+    document.body.append(p);
+  });
+  VE_BOX.ready(() => document.querySelectorAll('.grid').forEach((g, i) => { g.innerHTML = VE_BOX.SHEETS[i].items.map((s) => VE_BOX.svg(s)).join(''); }));
+</script>
+</body>
+</html>
