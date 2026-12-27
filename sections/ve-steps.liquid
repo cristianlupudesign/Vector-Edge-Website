@@ -2,8 +2,8 @@
 <style>
   #shopify-section-{{ section.id }} .ve-steps { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
   .ve-steps__title { margin-bottom:3.2rem; }
-  .ve-steps__promise { margin-top:var(--ve-gap); }
-  .ve-steps__grid { display:grid; gap:var(--ve-gap); }
+  .ve-steps__promise { margin-top:var(--ve-row); }
+  .ve-steps__grid { display:grid; gap:2.8rem var(--ve-gap); }
   @media (min-width:750px){ #shopify-section-{{ section.id }} .ve-steps__grid { grid-template-columns:repeat({{ section.blocks.size }},minmax(0,1fr)); } }
 </style>
 <div class="ve-steps color-{{ section.settings.color_scheme }} gradient">

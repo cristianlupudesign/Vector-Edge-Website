@@ -24,8 +24,10 @@
 {{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
 <div class="page-width" style="padding-top:4.8rem;padding-bottom:6.4rem">
   <div class="ve-dts__head">
-    <h1 class="ve-headline">Pick what you need</h1>
-    <p class="ve-intro">This is made to your size, so you set it up first. Choose one below: you see it, and the price, before you pay.</p>
+    <div>
+      <h1 class="ve-headline">Pick what you need</h1>
+      <p class="ve-intro">This is made to your size, so you set it up first. Choose one below: you see it, and the price, before you pay.</p>
+    </div>
   </div>
   <ul class="ve-dts ve-dts--3" role="list">
     {%- for k in keys -%}<li>{%- render 've-designer-tile', key: k -%}</li>{%- endfor -%}

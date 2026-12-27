@@ -383,7 +383,7 @@
   }
   function label(x, text, X, Y, u) {
     x.font = '700 ' + Math.round(16 * u) + 'px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    var w = x.measureText(text).width + 12 * u; x.fillStyle = '#00205C'; x.fillRect(X - w / 2, Y - 11 * u, w, 22 * u); x.fillStyle = '#E5E521'; x.fillText(text, X, Y + 1);
+    var w = x.measureText(text).width + 12 * u; x.fillStyle = '#00205C'; x.fillRect(X - w / 2, Y - 11 * u, w, 22 * u); x.fillStyle = '#F7F7F5'; x.fillText(text, X, Y + 1);
   }
   function draw() {
     var x = ctx, W = stage.width, H = stage.height, u = W / (stage.clientWidth || 700), top = 12 * u, foot = 30 * u, side = 66 * u, k, X, Y, w, h;   /* u = canvas px per screen px, so words read the same on a phone */

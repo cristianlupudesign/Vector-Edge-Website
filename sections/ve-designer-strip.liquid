@@ -20,8 +20,11 @@
   <div class="color-{{ section.settings.color_scheme }} gradient">
     <div class="page-width" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px" {{ pick.shopify_attributes }}>
       <div class="ve-dts__head">
-        <h2 class="ve-headline">{{ pick.settings.title }}</h2>
-        {%- if pick.settings.line != blank -%}<p class="ve-intro">{{ pick.settings.line }}</p>{%- endif -%}
+        <div>
+          <h2 class="ve-headline">{{ pick.settings.title }}</h2>
+          {%- if pick.settings.line != blank -%}<p class="ve-intro">{{ pick.settings.line }}</p>{%- endif -%}
+        </div>
+        {%- unless own -%}<a class="ve-link" href="/pages/design-online">All designers</a>{%- endunless -%}
       </div>
       <ul class="ve-dts" role="list">
         {%- for k in keys -%}

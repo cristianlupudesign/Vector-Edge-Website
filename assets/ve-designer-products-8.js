@@ -106,7 +106,7 @@
       var dm = get('Door magnet'), rp = get('Roof panel'), rm = get('Rear magnet'), k = .9;   /* px per cm on the car */
       if (dm) { var dw = dm[1] * k * 1.1, dh = dm[2] * k * 1.1; o += face(dm, 300 - dw / 2, 172 - dh / 2, dw, dh); }
       if (rp) { var rw = Math.min(110, rp[1] * 1.6), rh = rw * rp[2] / rp[1]; o += '<path d="M' + (318 - rw / 2) + ' 96h' + rw + 'l-6 ' + -8 + 'h' + (-rw + 12) + 'z" fill="#B8C0CB"/>' + face(rp, 318 - rw / 2, 88 - rh, rw, rh, true); }
-      if (rm) o += '<path d="M118 196V158Q120 150 132 150" fill="none" stroke="#E5E521" stroke-width="2" stroke-dasharray="4 3"/>' + D.text(130, 140, 'REAR', 10 * D.big, '#E5E521', 'Mono');
+      if (rm) o += '<path d="M118 196V158Q120 150 132 150" fill="none" stroke="' + D.ink() + '" stroke-width="2" stroke-dasharray="4 3"/>' + D.text(130, 140, 'REAR', 10 * D.big, D.ink(), 'Mono');
       /* every piece flat, to one scale: no taller than leaves room for the words under it, and no piece gets less width than its own
          caption, so no two captions touch */
       var says = function (p) { return p[3] + ' × ' + p[0].toUpperCase() + (D.big > 1.2 ? '' : ' ' + p[1] + '×' + p[2]); }, sum = function (f) { return P.reduce(function (t, p) { return t + f(p); }, (P.length - 1) * 20); };
@@ -114,7 +114,7 @@
       var room = function (p) { return Math.max(p[1] * sc, D.wide(says(p), D.px(10))); }, left;
       while (sum(room) > 520.5 && sc > .2) sc *= .97;
       left = 300 - sum(room) / 2;
-      P.forEach(function (p) { var w = p[1] * sc, h = p[2] * sc, y = 246, x = left + (room(p) - w) / 2; o += face(p, x, y, w, h, p[0] === 'Roof panel') + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="rgba(234,240,251,.35)"/>' + D.word(x + w / 2, y + h + 5 + 10 * D.big, says(p), 10, '#E5E521'); left += room(p) + 20; });
+      P.forEach(function (p) { var w = p[1] * sc, h = p[2] * sc, y = 246, x = left + (room(p) - w) / 2; o += face(p, x, y, w, h, p[0] === 'Roof panel') + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="rgba(234,240,251,.35)"/>' + D.word(x + w / 2, y + h + 5 + 10 * D.big, says(p), 10, D.ink()); left += room(p) + 20; });
       if (!P.length) o += D.text(300, 300, 'PICK THE SIGNS YOU NEED', 16 * D.big, 'rgba(234,240,251,.5)', 'Barlow');
       return o + D.note('CAR IS A SCHEMATIC · PANELS BELOW ARE TO SCALE', 392);
     }

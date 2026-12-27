@@ -8,9 +8,9 @@
   .ve-q__form > .button { grid-column:1 / -1; justify-self:start; margin:0; }
   .ve-q :is(form,input,select,textarea) { scroll-margin:14rem 0 9rem; }
   .ve-q__prog { margin:0 0 1.6rem; font-size:1.7rem; font-weight:700; }
-  /* what the customer picked on the page before: the yellow sticks out, the words stay on the edge */
-  .ve-q__picked { margin:0; padding:1.2rem 0; background:var(--ve-yellow); box-shadow:1.2rem 0 0 var(--ve-yellow), -1.2rem 0 0 var(--ve-yellow); color:var(--ve-ink); font-size:1.7rem; font-weight:700; }
-  .ve-q__picked button { min-height:4.4rem; padding:0 .8rem; background:none; border:0; color:inherit; font:700 1.5rem var(--font-body-family); text-decoration:underline; text-underline-offset:.3rem; cursor:pointer; --ve-focus:var(--ve-ink); }
+  /* what the customer picked on the page before */
+  .ve-q__picked { margin:0; font-size:1.7rem; font-weight:700; }
+  .ve-q__picked button { min-height:4.4rem; padding:0 .8rem; background:none; border:0; color:inherit; font:700 1.5rem var(--font-body-family); text-decoration:underline; text-underline-offset:.3rem; cursor:pointer; }
   .ve-q__chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ve-gap); }
   .ve-q__chips button { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:8.4rem; padding:1.4rem 1.6rem; text-align:left; border:0; background:var(--ve-btn2); color:var(--ve-on-btn2); font:700 1.8rem/1.25 var(--font-body-family); cursor:pointer; }
   .ve-q__chips.is-few { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -32,18 +32,18 @@
   .ve-q__next { margin:.8rem 0 1.4rem; padding-left:2.2rem; }
   .ve-q__next li { padding:.3rem 0; }
   .ve-q__check { margin:0; font-size:1.7rem; font-weight:700; }
-  .ve-q__promise { margin-top:2.8rem; }
+  .ve-q__promise { margin-top:4rem; }
+  .ve-q__promise .ve-promise { padding:0; background:none; clip-path:none; color:inherit; }   /* plain words here: a panel would look like a fifth answer */
   .ve-q__success--bad { border-color:var(--ve-danger); }
-  .ve-q__aside { padding:var(--ve-pad); }
   .ve-q__aside h2 { margin:0 0 1.2rem; font:700 2.1rem/1.2 var(--ve-head-family); letter-spacing:0; }
   .ve-q__aside .ve-q__wa { margin:.8rem 0 2.8rem; }
   .ve-q__contact a { display:flex; align-items:center; gap:.9rem; min-height:4.4rem; color:rgb(var(--color-foreground)); font-size:1.7rem; font-weight:700; text-decoration:none; }
   .ve-q__contact a:hover { text-decoration:underline; text-underline-offset:.3rem; }
-  .ve-q__contact svg { width:2rem; height:2rem; color:var(--ve-accent); flex:none; }
+  .ve-q__contact svg { width:2rem; height:2rem; flex:none; }
   .ve-q__zones { width:100%; border-collapse:collapse; font-size:1.55rem; font-weight:500; line-height:1.4; }
-  .ve-q__zones td { padding:.9rem 0; border-bottom:1px solid var(--ve-line); }
+  .ve-q__zones td { padding:0 0 1.2rem; vertical-align:top; }
   .ve-q__zones td:first-child { padding-right:1.4rem; }
-  .ve-q__zones td:last-child { text-align:right; font-weight:700; color:var(--ve-accent); white-space:nowrap; }
+  .ve-q__zones td:last-child { text-align:right; font-weight:700; white-space:nowrap; }
   @media (max-width:989px){ .ve-q__grid { grid-template-columns:minmax(0,1fr); gap:3.2rem; } }
   @media (max-width:749px){
     .ve-q__form, .ve-q__svc { grid-template-columns:minmax(0,1fr); }
@@ -160,6 +160,7 @@
                 <a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ 'Hi Vector Edge, here is my logo and a photo for my free mockup.' | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} Send it on WhatsApp</a>
               </div>
             {%- endif -%}
+            <p class="ve-q__full ve-hint" data-step="2" style="margin:0">Got them as files? Email them to {{ section.settings.email }} and we&rsquo;ll match them to your request.</p>
             <p class="ve-q__success ve-q__full" data-step="3" data-slow role="alert" hidden>This is taking longer than it should. Your answers are safe. Press Send again, call {{ section.settings.phone_display }}, or use the WhatsApp link below.</p>
             <p class="ve-q__full ve-q__check" data-step="3">We draw it, you check it. Nothing is cut until you say yes.</p>
             <button type="submit" class="button button--primary" data-step="3">{{ section.settings.button_label }}</button>
@@ -212,11 +213,10 @@
             upd();
           })();
         </script>
-        <p class="ve-hint" style="margin-top:1.6rem">Got your logo or photos as files? Email them to {{ section.settings.email }} and we&rsquo;ll match them to your request.</p>
         <div class="ve-q__promise">{% render 've-promise' %}</div>
         {%- endif -%}
       </div>
-      <aside class="ve-q__aside color-scheme-2">
+      <aside class="ve-q__aside">
         <h2>Talk to us</h2>
         <div class="ve-q__contact">
           {%- if section.settings.phone_display != blank -%}<a href="tel:{{ section.settings.phone_e164 }}">{% render 've-icon-phone' %}{{ section.settings.phone_display }}</a>{%- endif -%}

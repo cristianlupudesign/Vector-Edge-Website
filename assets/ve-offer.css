@@ -27,26 +27,23 @@
 .ve-o-hero figcaption { margin-top: .8rem; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
 .ve-o-ticks { display: flex; flex-wrap: wrap; gap: .8rem 2.4rem; margin: 2.8rem 0 0; padding: 0; list-style: none; }
 .ve-o-ticks li { display: flex; align-items: center; gap: .7rem; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
-.ve-o-ticks svg { flex: none; width: 1.9rem; height: 1.9rem; color: var(--ve-accent); }
+.ve-o-ticks svg { flex: none; width: 1.9rem; height: 1.9rem; color: var(--ve-quiet); }
 
-/* what is in it: the list on two columns, the price beside it on the third */
-.ve-o-sheet { display: grid; grid-template-columns: var(--ve-two) minmax(0, 1fr); gap: var(--ve-gap); align-items: start; }
-.ve-o-sheet .ve-title { display: block; font-size: 1.9rem; }
-.ve-o-sheet .ve-text { display: block; margin-top: .3rem; }
-.ve-o-sheet b { flex: none; font: 400 2.3rem/1.2 var(--font-heading-family); color: var(--ve-accent); white-space: nowrap; }
-.ve-o-sheet s { opacity: .78; }
-.ve-o-stamp { padding: var(--ve-pad); clip-path: var(--ve-cut-shape); }
-.ve-o-stamp__big { font: 700 clamp(2.8rem, 3vw, 4rem)/1.1 var(--ve-head-family); text-transform: uppercase; text-wrap: balance; }
-.ve-o-stamp__small { margin: 1rem 0 0; font-size: 1.6rem; font-weight: 600; line-height: 1.4; }
+/* what is included: ticks on two columns. The headline says it is included, so no line repeats the word */
+.ve-o-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem var(--ve-gap); margin: 0; padding: 0; list-style: none; }
+.ve-o-in li { position: relative; padding: 0 2.4rem 0 3.6rem; }
+.ve-o-in svg { position: absolute; left: 0; top: .1rem; width: 2.2rem; height: 2.2rem; color: var(--ve-quiet); }
+.ve-o-in .ve-text { display: block; margin-top: .5rem; font-size: 1.6rem; }
+.ve-o-from { margin: 3.2rem 0 0; font-size: 1.7rem; font-weight: 500; line-height: 1.5; }
+.ve-o-from b { font-weight: 700; }
 
-/* price cards */
-.ve-o-cards { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ve-gap); }
-.ve-o-card { position: relative; display: flex; flex-direction: column; --in: var(--ve-pad); padding: var(--in); border: 1px solid var(--ve-line); background: var(--ve-fill); }
-.ve-o-card.is-pop { --in: calc(var(--ve-pad) - 1px); border: 2px solid var(--ve-accent); }
-.ve-o-card__badge { position: absolute; top: -1.4rem; left: calc(var(--ve-pad) - 1.2rem); padding: .5rem 1.2rem; border-radius: var(--ve-radius-button); background: var(--ve-yellow); color: var(--ve-ink); font-size: 1.3rem; font-weight: 700; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
-.ve-o-card__pic { display: block; width: calc(100% + 2 * var(--in)); max-width: none; height: auto; margin: calc(-1 * var(--in)) calc(-1 * var(--in)) 1.8rem; aspect-ratio: 4/3; object-fit: cover; }
+/* prices side by side: the picture if there is one, then the words on its left edge. No box */
+.ve-o-cards { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ve-row) var(--ve-gap); }
+.ve-o-card { display: flex; flex-direction: column; }
+.ve-o-card > :not(.ve-o-card__pic) { padding-right: 2rem; }
+.ve-o-card__pic { display: block; width: 100%; height: auto; margin: 0 0 1.6rem; aspect-ratio: 4/3; object-fit: cover; clip-path: var(--ve-cut-shape); }
 .ve-o-card__pic--wide { aspect-ratio: 2/1; object-position: 50% 0; }   /* the example photos carry a caption strip along the bottom */
-.ve-o-card.is-pop .ve-o-card__pic--wide { object-position: 50% 45%; }
+.ve-o-card__pic--mid { object-position: 50% 45%; }
 .ve-o-card .ve-text { flex: 1; margin: .6rem 0 1.4rem; }
 .ve-o-card__price { font: 400 4.3rem/1 var(--font-heading-family); }
 .ve-o-card__note { margin: .8rem 0 0; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
@@ -79,14 +76,14 @@
 .ve-o-form__fields > :is(.is-full, .ve-o-msg) { grid-column: 1 / -1; }
 .ve-o-form__fields .button { justify-self: start; margin: 0; }
 .ve-o-form__foot { margin: 1.6rem 0 0; font-size: 1.6rem; line-height: 1.6; }
-.ve-o-form__foot a { color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
+.ve-o-form__foot a { color: inherit; font-weight: 700; text-underline-offset: .3rem; }
 .ve-o-msg { margin: 0; padding: 1.6rem; border: 2px solid var(--ve-success); background: var(--ve-fill); font-size: 1.7rem; font-weight: 600; line-height: 1.5; }
 .ve-o-msg--bad { border-color: var(--ve-danger); }
 .ve-o-msg ul { margin: .6rem 0 0; padding-left: 2rem; }
 
 @media (max-width: 989px) {
   .ve-o-cards, .ve-o-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ve-o-sheet, .ve-o-form { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+  .ve-o-form { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
 }
 @media (min-width: 750px) and (max-width: 989px) {
   .ve-o-card:nth-child(n + 3) { margin-top: 2.8rem; }
@@ -100,10 +97,18 @@
   .ve-o-hero figure { order: -1; }   /* on a phone the picture comes first */
   .ve-o-hero figure img { aspect-ratio: 16/10; }
   .ve-o-hero__cta .button { width: 100%; }
-  .ve-o-card:has(> .ve-o-card__badge) { padding-top: 2.6rem; }   /* the badge stands on the frame: keep the name clear of it */
-  .ve-o-cards, .ve-o-steps, .ve-o-photos, .ve-o-form__fields { grid-template-columns: minmax(0, 1fr); }
-  .ve-o-cards { row-gap: 2rem; }
-  .ve-o-card__badge + .ve-title { margin-top: .8rem; }
+  .ve-o-in, .ve-o-cards, .ve-o-steps, .ve-o-photos, .ve-o-form__fields { grid-template-columns: minmax(0, 1fr); }
+  .ve-o-in { row-gap: 2rem; }
+  .ve-o-steps { row-gap: 1.8rem; }
+  .ve-o-steps .ve-step { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); align-items: start; }   /* the number stands beside its words */
+  .ve-o-steps .ve-step__n { font-size: 3.4rem; }
+  .ve-o-steps .ve-step__x { margin-top: .3rem; }
+  .ve-o-card > :not(.ve-o-card__pic) { padding-right: 0; }
+  /* words only: the price stands across from the name */
+  .ve-o-card:not(:has(> .ve-o-card__pic)) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.6rem; align-items: baseline; }
+  .ve-o-card:not(:has(> .ve-o-card__pic)) > * { grid-column: 1 / -1; margin: .4rem 0 0; }
+  .ve-o-card:not(:has(> .ve-o-card__pic)) > .ve-title { grid-area: 1 / 1; margin: 0; }
+  .ve-o-card:not(:has(> .ve-o-card__pic)) > .ve-o-card__price { grid-area: 1 / 2; margin: 0; font-size: 3rem; }
   .ve-o-form__fields .button { width: 100%; }
   /* a price card with a small picture: the picture stands beside the words */
   .ve-o-card--side { display: grid; grid-template-columns: minmax(0, 1fr) clamp(9rem, 38%, 13rem); column-gap: 1.6rem; align-content: center; }

@@ -273,6 +273,7 @@
               >
                 {%- assign skip_card_product_styles = false -%}
                 {%- assign ve_more = '' -%}
+                {%- assign ve_links = '' -%}
                 {%- assign ve_shown = ',' -%}
                 {%- if paginate.current_page == 1 -%}{%- assign ve_shown = ve_match | prepend: ',' | append: ',' -%}{%- endif -%}
                 {%- for item in search.results -%}
@@ -287,15 +288,19 @@
                       {%- capture ve_more -%}{{ ve_more }}<li>{%- render 've-designer-tile', key: ve_k -%}</li>{%- endcapture -%}
                     {%- endif -%}
                     {%- if ve_k == blank -%}
-                      {%- capture ve_more -%}{{ ve_more }}<li><a class="ve-dt ve-dt--svc" href="{{ item.url }}"><span class="ve-dt__body"><span class="ve-dt__name">{{ item.title | split: ' | ' | first | split: ', West London' | first | split: ': West London' | first | escape }}</span><span class="ve-dt__go" aria-hidden="true">Open the page<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span></span></a></li>{%- endcapture -%}
+                      {%- capture ve_links -%}{{ ve_links }}<li><a href="{{ item.url }}">{{ item.title | split: ' | ' | first | split: ', West London' | first | split: ': West London' | first | escape }}</a></li>{%- endcapture -%}
                     {%- endif -%}
                     {%- continue -%}
                   {%- elsif item.object_type == 'article' -%}
-                    {%- capture ve_more -%}{{ ve_more }}<li><a class="ve-dt{% unless item.image %} ve-dt--svc{% endunless %}" href="{{ item.url }}">
+                    {%- if item.image == blank -%}
+                      {%- capture ve_links -%}{{ ve_links }}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{%- endcapture -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- capture ve_more -%}{{ ve_more }}<li><a class="ve-dt" href="{{ item.url }}">
                       {%- if item.image -%}<img class="ve-dt__img" src="{{ item.image | image_url: width: 580 }}" alt="" width="580" height="435" loading="lazy">{%- endif -%}
                       <span class="ve-dt__body"><span class="ve-dt__name">{{ item.title | escape }}</span>
                         {%- if section.settings.article_show_date or section.settings.article_show_author -%}<span class="ve-dt__text">{% if section.settings.article_show_date %}{{ item.published_at | date: '%-d %B %Y' }}{% endif %}{% if section.settings.article_show_author %} {{ item.author | escape }}{% endif %}</span>{%- endif -%}
-                        <span class="ve-dt__go" aria-hidden="true">Read it<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span></span></a></li>
+                        </span></a></li>
                     {%- endcapture -%}
                     {%- continue -%}
                   {%- endif -%}
@@ -329,11 +334,12 @@
                   </li>
                 {%- endfor -%}
               </ul>
-              {%- if ve_more != blank -%}
+              {%- if ve_more != blank or ve_links != blank -%}
                 {{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
                 <div class="ve-more">
                   <div class="ve-dts__head"><h2 class="ve-headline">Also on the site</h2></div>
-                  <ul class="ve-dts" role="list">{{ ve_more }}</ul>
+                  {%- if ve_more != blank -%}<ul class="ve-dts" role="list">{{ ve_more }}</ul>{%- endif -%}
+                  {%- if ve_links != blank -%}<ul class="ve-links" role="list">{{ ve_links }}</ul>{%- endif -%}
                 </div>
               {%- endif -%}
               {%- if paginate.pages > 1 -%}

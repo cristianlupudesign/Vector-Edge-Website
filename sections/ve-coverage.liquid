@@ -7,15 +7,14 @@
   .ve-cov__copy { max-width:var(--ve-measure); margin:0 0 2rem; font-size:1.7rem; line-height:1.6; color:var(--ve-muted); }
   .ve-cov__points { list-style:none; padding:0; margin:0; }
   .ve-cov__points li { display:flex; gap:1rem; padding:.8rem 0; font-size:1.6rem; }
-  .ve-cov__points svg { width:1.9rem; height:1.9rem; color:var(--ve-accent); flex:none; margin-top:.2rem; }
-  .ve-cov__panel { padding:var(--ve-pad); border:2px solid var(--ve-yellow); }
-  .ve-cov__panel-lab { font:400 1.8rem/1.3 var(--font-heading-family); letter-spacing:.1em; text-transform:uppercase; color:var(--ve-yellow); }
+  .ve-cov__points svg { width:1.9rem; height:1.9rem; color:var(--ve-quiet); flex:none; margin-top:.2rem; }
+  .ve-cov__panel { padding:var(--ve-pad); clip-path:var(--ve-cut-shape); }
+  .ve-cov__panel-lab { font:400 1.8rem/1.3 var(--font-heading-family); letter-spacing:.1em; text-transform:uppercase; }
   .ve-cov__panel-title { margin:.4rem 0 1.8rem; font:700 2.6rem/1.2 var(--ve-head-family); text-transform:uppercase; }
-  .ve-cov__codes { display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:1.8rem; }
-  .ve-cov__codes span { background:var(--ve-btn2); color:var(--ve-on-btn2); font-size:1.5rem; font-weight:600; padding:.4rem 1.2rem; }
+  .ve-cov__codes { display:grid; grid-template-columns:repeat(5,max-content); gap:.2rem 2rem; margin-bottom:.8rem; font-size:1.7rem; font-weight:700; }
   .ve-cov__places { font-size:1.5rem; font-weight:500; line-height:1.6; color:var(--ve-muted); }
-  .ve-cov__note { margin-top:1.6rem; padding-top:1.4rem; border-top:1px solid var(--ve-line); font-size:1.5rem; font-weight:500; line-height:1.5; color:var(--ve-muted); }
-  .ve-cov__note strong { color:var(--ve-yellow); }
+  .ve-cov__note { margin-top:1.6rem; font-size:1.5rem; font-weight:500; line-height:1.5; color:var(--ve-muted); }
+  .ve-cov__note strong { color:var(--ve-paper); }
   .ve-cov__check { margin:0 0 2.2rem; }
   .ve-cov__check label { display:block; font-weight:700; font-size:1.6rem; margin-bottom:.8rem; }
   .ve-cov__check div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; }

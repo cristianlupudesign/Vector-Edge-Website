@@ -1,29 +1,30 @@
 /* VE designer tile (snippets/ve-designer-tile.liquid): category pages, search page, 404.
-   The card itself (cut corner, hairline, lift, title, text, link) is the shop's shared one, in ve-brand.css.
+   The card itself (picture, words under it, no box) is the shop's shared one, in ve-brand.css.
    Here: the grid, the picture, and the phone's list: one line per designer, picture on the left. */
-.ve-dts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ve-gap); margin: 0; padding: 0; list-style: none; }
+.ve-dts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ve-row) var(--ve-gap); margin: 0; padding: 0; list-style: none; }
 .ve-dts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ve-dts__head { margin: 0 0 2rem; }
+.ve-dts__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--ve-gap); margin: 0 0 2rem; }
 .ve-dts__head p { margin: .4rem 0 0; }
 .ve-more { margin: 4.8rem 0 0; }   /* search: pages and news under the products */
 .section + .ve-section--designers { margin-top: 0; }   /* straight under the category's title */
 .ve-dt { height: 100%; }
-.ve-dt--svc { border-color: transparent; background: var(--ve-btn2); color: var(--ve-on-btn2); }   /* no picture: a solid tile, not an outline */
+.ve-dt--svc { background: var(--ve-btn2); color: var(--ve-on-btn2); clip-path: var(--ve-cut-shape); }   /* no picture: a solid tile */
 .ve-dt--svc:hover { background: var(--ve-btn2-over); }
+.ve-dt--svc:focus-visible { outline-offset: -.5rem; }   /* inside: the cut corner would clip a ring outside */
 .ve-dt__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.ve-dt__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0; padding: var(--ve-pad); }
-.ve-dt__price { margin-top: .4rem; font: 400 2.2rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-transform: uppercase; color: var(--ve-accent); }
-.ve-dt .ve-dt__text { margin: .8rem 0 1.6rem; }
-.ve-dt__go { margin-top: auto; }
-.ve-dt__name + .ve-dt__go { margin-top: 1.2rem; }
+.ve-dt__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.4rem 0 0; }
+.ve-dt--svc .ve-dt__body { padding: var(--ve-pad); }
+.ve-dt__price { margin-top: .3rem; font: 400 2.2rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-transform: uppercase; color: var(--ve-quiet); }
+.ve-dt .ve-dt__text { margin: .6rem 0 0; }
 @media screen and (max-width: 989px) {
   .ve-dts, .ve-dts--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media screen and (max-width: 749px) {
-  .ve-dts, .ve-dts--3 { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .ve-dts, .ve-dts--3 { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .ve-dt { flex-direction: row; min-height: 7.8rem; }
   .ve-dt__img { flex: none; width: 10.4rem; aspect-ratio: auto; }
-  .ve-dt__body { justify-content: center; padding: 1rem 2rem 1rem 1.4rem; }
+  .ve-dt__body { justify-content: center; padding: .4rem 0 .4rem 1.6rem; }
+  .ve-dt--svc .ve-dt__body { padding: 1rem 2rem 1rem 1.6rem; }
   .ve-dt__name { font-size: 1.9rem; }
-  .ve-dt .ve-dt__text, .ve-dt__go { display: none; }
+  .ve-dt .ve-dt__text { display: none; }
 }

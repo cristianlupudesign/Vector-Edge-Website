@@ -2,7 +2,7 @@
   margin-top: 3.2rem;
 }
 
-/* The same square tiles as the options on a product: a solid fill, and the chosen one in the accent colour */
+/* Square tiles for the pages to go to. The page you are on is only its number, with the accent line under it */
 .pagination__list {
   display: flex;
   flex-wrap: wrap;
@@ -34,8 +34,9 @@ a.pagination__item:hover {
 }
 
 .pagination__item--current {
-  background: var(--ve-accent);
-  color: var(--ve-on-accent);
+  background: none;
+  box-shadow: inset 0 -3px 0 var(--ve-accent);
+  color: rgb(var(--color-foreground));
   font-weight: 700;
 }
 

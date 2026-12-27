@@ -19,11 +19,18 @@
             wide as Theme settings > Layout > Page width. Columns keep the
             same 20px gap in every section, so they line up down the page.
    FADES    Always eased: linear-gradient(to right, var(--ve-fade)).
-   SHAPE    Square, with one 16px cut in the top-right corner. Buttons,
-            nothing is a pill. No button is only an outline and words: the
-            second button has a fill of its own, --ve-btn2.
-   MOTION   .2s on --ve-ease: buttons lift 1px, cards 3px. Off for people
-            who ask for less motion.
+   SHAPE    Square, with one 16px cut in the top-right corner of pictures and
+            panels. Nothing is a pill. No button is only an outline and words:
+            the second button has a fill of its own, --ve-btn2.
+   CALM     One loud thing at a time (owner's wish, 27 Dec 2026). The accent
+            colour, yellow on the blues, is for the main button, the marked
+            phrase in a page's title, a link in a sentence and the line round
+            what is chosen. Prices, ticks, numbers and plus signs have the
+            words' own colour, --ve-quiet. A picture has its words under it and
+            no box round them. Space keeps things apart, not lines. Nothing is
+            offered twice on one screen.
+   MOTION   .2s on --ve-ease: buttons lift 1px. Off for people who ask for
+            less motion.
    FOCUS    2px ring in the section's action colour, 3px away. Never remove it.
    ============================================================ */
 
@@ -59,6 +66,7 @@
 
   --ve-gutter: 2rem;       /* screen edge to content, on every page and every screen */
   --ve-gap: 2rem;          /* between columns, in every section */
+  --ve-row: 4rem;          /* between two rows of picture cards: the space does what a box round them did */
   --ve-pad: 2.4rem;        /* card edge to its words */
   --ve-scrim: rgba(0, 32, 92, .85);   /* the veil behind an open menu or a pop-up */
   --ve-measure: 76rem;     /* section heads and page text */
@@ -66,7 +74,7 @@
 }
 
 @media screen and (max-width: 749px) {
-  :root { --ve-gap: 1.2rem; --ve-pad: 1.6rem; }
+  :root { --ve-gap: 1.2rem; --ve-row: 2.8rem; --ve-pad: 1.6rem; }
 }
 
 /* What changes with the section's colours. The five schemes are set in
@@ -76,6 +84,7 @@ body,
   --ve-accent: rgb(var(--color-button));
   --ve-on-accent: rgb(var(--color-button-text));
   --ve-focus: rgb(var(--color-button));
+  --ve-quiet: rgb(var(--color-foreground));   /* a price, a tick, a number, a plus sign: not for pressing, so not in the accent colour */
   --ve-muted: rgba(var(--color-foreground), .78);
   --ve-line: rgba(var(--color-foreground), .16);
   --ve-fill: rgba(var(--color-foreground), .04);
@@ -395,38 +404,37 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   color: var(--ve-muted);
 }
 
-/* Cards: square, one cut corner, a hairline, and a 3px lift */
-:is(.ve-svc-card, .ve-stk-card, .ve-ti__card, .ve-rv__card, .ve-step, .ve-g__cell, .ve-cat__card, .ve-c__map, .ve-cov__panel, .ve-q__aside, .ve-personaliser) {
+/* Panels: square */
+:is(.ve-ti__card, .ve-rv__card, .ve-g__cell, .ve-c__map, .ve-cov__panel) {
   border-radius: var(--ve-radius-card);
 }
 
-:is(.ve-svc-card, .ve-stk-card, .ve-g__cell, .ve-cat__card, .ve-dt) { overflow: hidden; }
+.ve-g__cell { overflow: hidden; }
 
-/* The cut: feature cards only, not where a badge or an accent border would be clipped */
-:is(.ve-svc-card, .ve-stk-card, .ve-dt, .ve-rv__card, .ve-step, .ve-q__aside, .ve-personaliser, .card--card, .ve-cut) {
+/* The cut: a picture, or a panel with a fill of its own */
+:is(.ve-svc-card__media, .ve-stk-card__media, .ve-dt__img, .ve-cat__card img, .ve-rv__card, .card--card > .card__inner, .ve-cut) {
   clip-path: var(--ve-cut-shape);
 }
 
+/* A picture card: the picture, then its words on the same left edge. No box, no "read more": the whole card is the link */
 :is(.ve-svc-card, .ve-stk-card, .ve-dt) {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--ve-line);
-  background: var(--ve-fill);
   color: rgb(var(--color-foreground));
   text-decoration: none;
-  transition: border-color .2s var(--ve-ease), transform .2s var(--ve-ease);
 }
-:is(.ve-svc-card, .ve-stk-card, .ve-dt):hover { border-color: var(--ve-accent); transform: translateY(-3px); }
-:is(.ve-svc-card, .ve-stk-card, .ve-dt) img { transition: transform .4s var(--ve-ease); }
-:is(.ve-svc-card, .ve-stk-card, .ve-dt):hover img { transform: scale(1.04); }
-/* a cut card would clip a ring drawn around it, so there the ring sits inside */
-:is(.ve-svc-card, .ve-stk-card, .ve-cat__card, .ve-dt):focus-visible { outline-offset: -5px; }
+:is(.ve-svc-card, .ve-stk-card, .ve-dt):focus-visible { outline-offset: 6px; }
+a:hover > :is(.ve-svc-card__body, .ve-stk-card__body, .ve-dt__body, .ve-cat__label) :is(.ve-svc-card__title, .ve-stk-card__title, .ve-dt__name, .ve-cat__name) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .4rem;
+}
 
 :is(.ve-svc-card__body, .ve-stk-card__body) {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: var(--ve-pad);
+  padding: 1.4rem 0 0;
 }
 
 :is(.ve-svc-card__title, .ve-stk-card__title, .ve-dt__name, .ve-step__t, .ve-ti__name, .ve-vt-card__title, .ve-title) {
@@ -444,7 +452,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   color: var(--ve-muted);
 }
 
-:is(.ve-svc-card__link, .ve-stk-card__link, .ve-dt__go, .ve-link) {
+.ve-link {
   font-family: var(--font-heading-family);
   font-size: 1.9rem;
   font-weight: 400;
@@ -459,14 +467,24 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .rte .ve-link { color: var(--ve-accent); }
 .ve-link:hover { text-decoration: underline; text-underline-offset: .4rem; }
 @media (max-width: 359px) {
-  :is(.ve-svc-card__link, .ve-stk-card__link, .ve-dt__go, .ve-link) { font-size: 1.8rem; }
+  .ve-link { font-size: 1.8rem; }
   .ve-go { display: none; }
 }
 
+/* A row of places to go: words with a line under them, tall enough for a thumb, not a row of filled boxes */
+.ve-links { display: flex; flex-wrap: wrap; gap: 0 2.4rem; margin: 0; padding: 0; list-style: none; }
+.ve-links a:not(.button) {
+  display: inline-flex; align-items: center; min-height: 4.4rem; color: inherit; font: 600 1.8rem/1.2 var(--ve-short-family);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4rem;
+}
+.ve-links a:not(.button):hover { text-decoration-thickness: 2px; }
+.ve-links[hidden], .ve-links [hidden] { display: none; }
+
 /* Numbered steps */
-.ve-step { padding: var(--ve-pad); border-top: 3px solid var(--ve-accent); background: var(--ve-fill); }
-.ve-step__n { font: 400 5rem/1 var(--font-heading-family); color: var(--ve-accent); }
-.ve-step__t { margin: 1rem 0 .8rem; }
+.ve-step { padding: 0; }
+.ve-step__n { font: 400 5rem/1 var(--font-heading-family); color: var(--ve-quiet); }
+.ve-step__t { margin: .8rem 0 .6rem; }
+@media (min-width: 750px) { .ve-step__x { padding-right: 2.4rem; } }   /* no boxes: the words of two steps never touch */
 
 /* Questions that open: <details class="ve-fold"><summary>…</summary><div class="ve-fold__a">…</div></details> */
 .ve-fold { border-bottom: 1px solid var(--ve-line); }
@@ -487,20 +505,22 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-fold > summary::after {
   content: '';
   flex: none;
-  width: 2.2rem;
-  height: 2.2rem;
-  background: linear-gradient(var(--ve-accent) 0 0) center / 100% 3px no-repeat, linear-gradient(var(--ve-accent) 0 0) center / 3px 100% no-repeat;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: linear-gradient(var(--ve-quiet) 0 0) center / 100% 2px no-repeat, linear-gradient(var(--ve-quiet) 0 0) center / 2px 100% no-repeat;
   transition: background-size .25s var(--ve-ease);
 }
-.ve-fold[open] > summary::after { background-size: 100% 3px, 3px 0; }
+.ve-fold[open] > summary::after { background-size: 100% 2px, 2px 0; }
 .ve-fold > div { max-width: 80ch; padding: 0 0 2rem; font-size: 1.6rem; line-height: 1.6; color: var(--ve-muted); }
 .ve-fold > div > * { margin: 0 0 1rem; }
 .ve-fold > div > :last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .ve-fold > summary::after { transition: none; } }
 
-/* A plain list of rows: words left, price right */
-.ve-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ve-line); }
+/* A plain list of rows: words left, price right. A line between two rows, none round the list */
+.ve-rows { margin: 0; padding: 0; list-style: none; }
 .ve-rows > * { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--ve-line); font-size: 1.7rem; line-height: 1.4; }
+.ve-rows > :first-child { padding-top: 0; }
+.ve-rows > :last-child { padding-bottom: 0; border-bottom: 0; }
 .ve-rows b { flex: none; font-weight: 700; text-align: right; white-space: nowrap; }
 @media (max-width: 374px) { .ve-rows b { max-width: 52%; white-space: normal; } }   /* a short price stays on one line, a long one takes two */
 
@@ -512,10 +532,6 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   font-weight: 500;
   line-height: 1.5;
   color: var(--ve-muted);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is(.ve-svc-card, .ve-stk-card, .ve-dt), :is(.ve-svc-card, .ve-stk-card, .ve-dt):hover, :is(.ve-svc-card, .ve-stk-card, .ve-dt) img, :is(.ve-svc-card, .ve-stk-card, .ve-dt):hover img { transform: none; transition: none; }
 }
 
 /* ============================================================
@@ -557,11 +573,11 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-form :is(input:not([type='checkbox'], [type='radio']), select, textarea):hover { border-color: rgb(var(--color-foreground)); }
 .ve-form :is(input:not([type='checkbox'], [type='radio']), select, textarea):focus-visible { outline: .2rem solid var(--ve-focus); outline-offset: 0; box-shadow: none; border-color: var(--ve-focus); }
 
-/* The file picker: a dashed box with a small button, the same box as the designers' upload */
+/* The file picker: a field like the others, with a small solid button in it */
 .ve-form input[type='file'] {
   width: 100%;
   padding: 1.2rem;
-  border: 2px dashed var(--ve-field-line);
+  border: 1px solid var(--ve-field-line);
   background: var(--ve-fill);
   color: var(--ve-muted);
   font: 500 1.5rem/1.5 var(--font-body-family);
@@ -689,20 +705,19 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .product-card-wrapper .card__inner { --ratio-percent: 80% !important; }
 .grid__item > product-component,
 .grid__item product-component { display: block; height: 100%; }
-/* the same card as the designers' tiles: hairline, light fill, upright capitals, price in the accent colour */
+/* the same card as the designers' tiles: the picture, its words under it, no box */
+.product-grid { row-gap: var(--ve-row); }
 .product-card-wrapper .card--card,
-.article-card-wrapper .card--card { border: 1px solid var(--ve-line); background: var(--ve-fill); transition: border-color .2s var(--ve-ease), transform .2s var(--ve-ease); }
-.product-card-wrapper:hover .card--card,
-.article-card-wrapper:hover .card--card { border-color: var(--ve-accent); transform: translateY(-3px); }
+.article-card-wrapper .card--card { border: 0; background: none; }
+:is(.product-card-wrapper, .article-card-wrapper):hover .card__heading a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4rem; }
 .product-card-wrapper .card__heading,
 .article-card-wrapper .card__heading { font: 700 2.1rem/1.2 var(--ve-head-family); letter-spacing: 0; text-transform: uppercase; }
 .product-card-wrapper .card__heading a { text-decoration: none; }
 :is(.product-card-wrapper, .article-card-wrapper) .card--card > .card__content { padding: 0; }
-:is(.product-card-wrapper, .article-card-wrapper) .card .card__information { padding: 2.4rem var(--ve-pad); }
-@media (prefers-reduced-motion: reduce) { :is(.product-card-wrapper, .article-card-wrapper) .card--card, :is(.product-card-wrapper, .article-card-wrapper):hover .card--card { transform: none; transition: none; } }
+:is(.product-card-wrapper, .article-card-wrapper) .card .card__information { padding: 1.4rem 0 0; }
 @media screen and (max-width: 749px) {
   .product-card-wrapper .card__heading { font-size: 1.7rem; }
-  .product-card-wrapper .card .card__information { padding: 1.4rem 1.4rem 1.6rem; }
+  .product-card-wrapper .card .card__information { padding: 1rem 0 0; }
 }
 
 /* ------------------------------------------------------------
@@ -735,7 +750,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 }
 
 /* small lines that used to be 13 or 14 px */
-.product__info-wrapper p.product__text.inline-richtext, .ve-o-card .ve-o-card__badge { font-size: 1.4rem; letter-spacing: .02em; }
+.product__info-wrapper p.product__text.inline-richtext { font-size: 1.4rem; letter-spacing: .02em; }
 .article-card-wrapper .card time { font: 500 1.4rem/1.4 var(--font-body-family); letter-spacing: 0; text-transform: none; }
 /* what a product costs, on its card */
 :is(.product-card-wrapper, .article-card-wrapper) .card .price { font: 400 2.2rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-transform: uppercase; }
@@ -747,21 +762,17 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 @media screen and (max-width: 749px) { .header .header__heading-logo { width: 14.2rem; height: auto; } }
 
 /* ------------------------------------------------------------
-   "The edge": a blue slab with a yellow shard, cut at the logo's
-   angle, in one corner. One on a page: it carries the words on the
-   home page's photo.
+   "The edge": the label on the home page's photo. A corner of the
+   page's own dark ground, cut at the logo's angle. One on a page.
    ------------------------------------------------------------ */
 .ve-edge {
-  --slant: 2.6rem;
+  --slant: 1.8rem;
   position: absolute; right: 0; bottom: 0; z-index: 2;
-  padding: 2.5rem var(--ve-gutter) 1rem calc(var(--slant) + 2.6rem);
-  color: #fff;
-  font: 400 2rem/1.1 var(--font-heading-family); letter-spacing: .05em; text-transform: uppercase;
+  padding: .9rem var(--ve-gutter) .8rem calc(var(--slant) + 1.6rem);
+  background: var(--ve-ink); color: #fff;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  font: 500 1.5rem/1.3 var(--font-body-family);
 }
-.ve-edge::before, .ve-edge::after { content: ''; position: absolute; right: 0; z-index: -1; }
-.ve-edge::before { left: 0; top: 1.5rem; bottom: 0; background: var(--ve-blue); clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
-.ve-edge::after { width: 56%; top: 0; height: 1.5rem; background: var(--ve-yellow); clip-path: polygon(1.2rem 0, 100% 0, 100% 100%, 0 100%); }
-@media screen and (max-width: 989px) { .ve-edge { --slant: 2rem; padding: 1.8rem var(--ve-gutter) .8rem calc(var(--slant) + 1.8rem); font-size: 1.8rem; } .ve-edge::before { top: 1rem; } .ve-edge::after { height: 1rem; } }
 
 /* the free-fix promise (snippets/ve-promise.liquid) */
 .ve-promise { padding: 2rem var(--ve-pad); background: var(--ve-navy); color: #fff; }

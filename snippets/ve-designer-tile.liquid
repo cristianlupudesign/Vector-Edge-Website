@@ -21,7 +21,6 @@
   assign p = ''
   assign s = ''
   assign img = key
-  assign cta = 'Design yours'
   case key
     when 'id-labels'
       assign t = 'ID and asset labels'
@@ -276,52 +275,43 @@
       assign u = '/pages/van-that-sells'
       assign p = 'Free mockup and price'
       assign s = 'Designed, made and fitted at your address'
-      assign cta = 'See how it works'
     when 'svc-shop'
       assign t = 'Shop windows, fitted'
       assign u = '/pages/shop-window-graphics'
       assign p = 'Free mockup and price'
       assign s = 'Lettering, hours and offers, fitted for you'
-      assign cta = 'See how it works'
     when 'svc-office'
       assign t = 'Office glass, fitted'
       assign u = '/pages/office-glass'
       assign p = 'Free mockup and price'
       assign s = 'Frosting, logos and door bands, fitted for you'
-      assign cta = 'See how it works'
     when 'svc-prices'
       assign t = 'Prices for fitted work'
       assign u = '/pages/prices'
       assign s = 'Vans, shop windows, office glass, walls and signs'
-      assign cta = 'See prices'
     when 'svc-quote'
       assign t = 'Get a free mockup and price'
       assign u = '/pages/get-a-quote'
       assign p = 'Within 48 hours'
       assign s = 'Send a photo and a few details'
-      assign cta = 'Start here'
     when 'svc-delivery'
       assign t = 'Shipping and delivery'
       assign u = '/pages/shipping-delivery'
       assign p = '£5.99, free from £50'
       assign s = 'Made to order and posted UK-wide'
-      assign cta = 'Read more'
     when 'svc-contact'
       assign t = 'Call, WhatsApp or email us'
       assign u = '/pages/contact'
       assign p = '07348 580 359'
       assign s = 'support@vectoredge.co.uk'
-      assign cta = 'Contact us'
     when 'svc-returns'
       assign t = 'Returns and refunds'
       assign u = '/pages/returns-refunds'
       assign s = 'Cancelling, returns and what to do if something is wrong'
-      assign cta = 'Read more'
     when 'svc-all'
       assign t = 'All designers'
       assign u = '/pages/design-online'
       assign s = 'Set it up, see it and see the price before you pay'
-      assign cta = 'See them all'
   endcase
   if h != blank
     assign u = pages[h].url
@@ -375,7 +365,6 @@
         <span class="ve-dt__name">{{ t }}</span>
         {%- if p != blank %} <span class="ve-dt__price">{{ p }}</span>{%- endif %}
         <span class="ve-dt__text">{{ s }}</span>
-        <span class="ve-dt__go" aria-hidden="true">{{ cta }}<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span>
       </span>
     </a>
   {%- endif -%}

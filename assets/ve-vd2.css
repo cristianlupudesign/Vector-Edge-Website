@@ -68,13 +68,12 @@
 .vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs, [data-k="number"] .ved-field) { font-family: var(--ve-code-family); }
 .vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs) { text-transform: uppercase; }
 
-/* ---------- 03 what goes on it: a tick, the name, its field under it on the same edge ---------- */
-.vd2-elements { display: grid; }
-.vd2-el { display: grid; gap: 1rem; padding: 1.6rem 0; border-top: 1px solid var(--ve-line); }
-.vd2-el:first-child { padding-top: 0; border-top: 0; }
-.vd2-el:last-child { padding-bottom: 0; }
+/* ---------- 03 what goes on it: a tick, the name, its field under it on the same edge. Not ticked: only the tick and the name ---------- */
+.vd2-elements { display: grid; gap: 2rem; }
+.vd2-el { display: grid; gap: 1rem; }
 .vd2 .vd2-tg { font-weight: 700; }
-.vd2-eb { display: grid; gap: 1rem; min-width: 0; transition: opacity .2s var(--ve-ease); }
+.vd2-eb { display: grid; gap: 1rem; min-width: 0; }
+.vd2-el.off .vd2-eb { display: none; }
 .vd2-eb > * { margin: 0; }
 .vd2-at { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 .vd2-at > span { display: grid; place-items: center; padding: 0 1.4rem; border: 1px solid var(--ve-field-line); border-right: 0; font: 700 1.6rem/1 var(--font-body-family); color: var(--ve-muted); }
@@ -87,7 +86,7 @@
 .vd2-dcard { --pt: .8rem; --pb: 1.1rem; --ps: 1rem; }
 .vd2-dcard canvas { display: block; width: calc(100% + 2 * var(--ps)); max-width: none; height: auto; aspect-ratio: 260 / 128; margin: calc(-1 * var(--pt)) calc(-1 * var(--ps)) .7rem; background: #E9EDF6; }
 .vd2 .vd2-dcard .h { font-size: 1.6rem; }
-.vd2-dcard[aria-pressed="true"] canvas { width: calc(100% + 2 * var(--ps) - 2px); margin: calc(2px - var(--pt)) calc(1px - var(--ps)) .7rem; }
+.vd2-dcard[aria-pressed="true"] canvas { width: calc(100% + 2 * var(--ps) - 2px); margin: calc(1px - var(--pt)) calc(1px - var(--ps)) .7rem; }
 /* one under the other (very small phones): the picture in front of the name */
 .vd2 .vd2-designs[data-c="1"] > .vd2-dcard { grid-template-columns: 10.4rem minmax(0, 1fr); }
 .vd2 .vd2-designs[data-c="1"] > .vd2-dcard canvas { grid-row: 1 / span 2; width: 10.4rem; margin: calc(1px - var(--pt)) 0 calc(1px - var(--pb)) calc(1px - var(--ps)); align-self: center; }
@@ -114,4 +113,4 @@
 
 @media (max-width: 749px) { .vd2-tile { font-size: 1.4rem; } .vd2 .vd2-plats { gap: .6rem; } .vd2 .vd2-plat { --ps: .7rem; font-size: 1.5rem; } }
 @media (pointer: coarse) { .vd2-wait .v4-views { min-height: 4.5rem; } .vd2 :is(.vd2-topen, #vd2-share) { min-height: 4.4rem; } .vd2 .vd2-topen { margin: -.8rem 0; } .vd2-under { align-items: center; } }
-@media (prefers-reduced-motion: reduce) { .vd2 #vd2-canvas, .vd2-eb, .vd2-tile { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .vd2 #vd2-canvas, .vd2-tile { transition: none; } }

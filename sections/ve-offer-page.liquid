@@ -78,23 +78,16 @@
   <section class="ve-frame ve-o is-same color-scheme-3 gradient" aria-labelledby="vts-stack-h">
     <div class="ve-frame__inner">
       <h2 class="ve-headline" id="vts-stack-h">{{ section.settings.stack_h2 }}</h2>
-      <div class="ve-o-sheet">
-        <ul class="ve-rows">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'stack_item' -%}
-            <li {{ block.shopify_attributes }}>
-              <span><span class="ve-title">{{ block.settings.title }}</span>{% if block.settings.line != blank %}<span class="ve-text">{{ block.settings.line }}</span>{% endif %}</span>
-              <b{% unless block.settings.included %} style="color:inherit"{% endunless %}>{{ block.settings.worth }}</b>
-            </li>
-            {%- endif -%}
-          {%- endfor -%}
-          {%- if section.settings.stack_subtotal != blank -%}<li><span></span><s>{{ section.settings.stack_subtotal }}</s></li>{%- endif -%}
-        </ul>
-        <div class="ve-o-stamp color-scheme-4">
-          <div class="ve-o-stamp__big">{{ section.settings.stack_stamp }}</div>
-          {%- if section.settings.stack_stamp_small != blank -%}<p class="ve-o-stamp__small">{{ section.settings.stack_stamp_small }}</p>{%- endif -%}
-        </div>
-      </div>
+      <ul class="ve-o-in">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stack_item' -%}
+          <li {{ block.shopify_attributes }}>{% render 've-check' %}<span class="ve-title">{{ block.settings.title }}</span>{% unless block.settings.included %} <b>{{ block.settings.worth }}</b>{% endunless %}{% if block.settings.line != blank %}<span class="ve-text">{{ block.settings.line }}</span>{% endif %}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.stack_stamp != blank or section.settings.stack_subtotal != blank -%}
+        <p class="ve-o-from">{% if section.settings.stack_subtotal != blank %}<s>{{ section.settings.stack_subtotal }}</s> {% endif %}<b>{{ section.settings.stack_stamp }}</b> {{ section.settings.stack_stamp_small }}</p>
+      {%- endif -%}
     </div>
   </section>
   {%- endif -%}
@@ -109,13 +102,12 @@
           {%- if block.type == 'price_band' -%}
           {%- capture pic -%}{%- render 've-photo', key: block.settings.pic, width: 580 -%}{%- endcapture -%}
           {%- assign pic = pic | strip -%}
-          <div class="ve-o-card{% if block.settings.badge != blank %} is-pop{% endif %}{% if pic != blank %} ve-o-card--side{% endif %}" {{ block.shopify_attributes }}>
-            {%- if block.settings.badge != blank -%}<span class="ve-o-card__badge">{{ block.settings.badge }}</span>{%- endif -%}
+          <div class="ve-o-card{% if pic != blank %} ve-o-card--side{% endif %}" {{ block.shopify_attributes }}>
             {%- if pic != blank -%}<img class="ve-o-card__pic" src="{{ pic }}" alt="" width="580" height="435" loading="lazy">{%- endif -%}
             <h3 class="ve-title">{{ block.settings.name }}</h3>
             {%- if block.settings.examples != blank -%}<p class="ve-text">{{ block.settings.examples }}</p>{%- endif -%}
             <div class="ve-o-card__price">{{ block.settings.price }}</div>
-            {%- if block.settings.note != blank -%}<p class="ve-o-card__note">{{ block.settings.note }}</p>{%- endif -%}
+            {%- if block.settings.note != blank or block.settings.badge != blank -%}<p class="ve-o-card__note">{{ block.settings.note }}{% if block.settings.note != blank and block.settings.badge != blank %}<br>{% endif %}{{ block.settings.badge | capitalize }}</p>{%- endif -%}
           </div>
           {%- endif -%}
         {%- endfor -%}

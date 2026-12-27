@@ -86,16 +86,11 @@
     banner: 'From £18', workwear: 'From £35', 'kit-numbers': 'From £15', 'marshal-vests': 'From £20', 'club-stickers': 'From £15',
     'magnetic-signs': 'A pair from £63', 'vehicle-lettering': 'From £12', 'fridge-magnets': 'From £25.90', 'site-boards': 'From £15', 'price-lists': 'From £16', 'show-boards': 'From £29.85', 'service-labels': 'From £15', 'weight-stack-labels': 'From £15', 'parking-permits': 'From £15', 'sticker-sheets': 'From £12', 'van-trades': 'From £169', 'car-canvas': 'From £16'
   };
-  /* All designers page: the most used first, then every group. A string is a designer
+  /* All designers page: every designer once, in its group. A string is a designer
      run by this engine; an object is an editor with its own page (q = what opens it while that page is
      still hidden in Shopify). Each tile shows
      assets/ve-hub-<key>.jpg, captured from the live editor (a photo mockup where it has one). */
   VED.HUB = [
-    ['Popular', [
-      { key: 'id-labels', name: 'ID and asset labels', url: '/pages/id-labels', s: 'Numbered, barcode or QR, from your own list' },
-      'window-posters',
-      'window-lettering',
-      { key: 'cut-vinyl', name: 'Cut vinyl decals', url: '/pages/cut-vinyl-editor', s: 'Your logo in one vinyl colour, up to 58 cm' }], 'popular'],
     ['Stickers and labels', [
       { key: 'sticker', name: 'Printed stickers', url: '/pages/sticker-editor', s: 'Full colour, cut round your artwork, up to 58 cm' },
       { key: 'sticker-sheets', name: 'Sticker sheets', url: '/pages/sticker-sheets', q: 'view=sticker-sheets', s: 'Up to 12 of your pictures on a sheet, each cut to shape' },

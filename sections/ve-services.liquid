@@ -1,16 +1,16 @@
 {%- comment -%} Vector Edge services grid {%- endcomment -%}
 <style>
   #shopify-section-{{ section.id }} .ve-svc { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
-  .ve-svc__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ve-gap); }
+  .ve-svc__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ve-row) var(--ve-gap); }
   .ve-svc-card__media { aspect-ratio:16/10; overflow:hidden; background:var(--ve-line); }
   .ve-svc-card__media img { width:100%; height:100%; object-fit:cover; display:block; }
-  .ve-svc-card__title { margin:0 0 .9rem; }
-  .ve-svc-card__text { margin:0 0 1.8rem; flex:1; }
-  /* phones: two across, like the tiles above, so the picture keeps its shape */
+  .ve-svc-card__title { margin:0; }
+  .ve-svc-card__text { margin:.6rem 0 0; }
+  /* phones: two across, like the tiles above: the picture and its name. The prices are in the price picker on the same page and behind each picture */
   @media (max-width:989px){ .ve-svc__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:749px){
-    .ve-svc-card__title { font-size:1.9rem; margin-bottom:.6rem; }
-    .ve-svc-card__text { line-height:1.4; margin-bottom:1.2rem; }
+    .ve-svc-card__title { font-size:1.9rem; }
+    .ve-svc-card__text { display:none; }
   }
 </style>
 <div class="ve-svc color-{{ section.settings.color_scheme }} gradient">
@@ -31,7 +31,6 @@
         <div class="ve-svc-card__body">
           <h3 class="ve-svc-card__title">{{ block.settings.title }}</h3>
           <p class="ve-svc-card__text">{{ block.settings.text }}</p>
-          <span class="ve-svc-card__link">{{ block.settings.link_label | default: 'View' }}<span class="ve-go" aria-hidden="true">&nbsp;&rarr;</span></span>
         </div>
       </a>
       {%- endfor -%}

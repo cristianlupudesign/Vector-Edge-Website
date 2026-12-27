@@ -843,7 +843,7 @@
   function styleThumb(key) {
     var flat = colours().flat;
     var C = { cut: false, flat: flat, bg: flat ? 'none' : '#101820',
-              icon: '#E8F338', text: '#F5F7FA', line: '#F5F7FA', stroke: 0 };
+              icon: flat ? '#F7F7F5' : '#E5E521', text: '#F7F7F5', line: '#F7F7F5', stroke: 0 };   /* one colour of vinyl: the sample is in one colour too */
     var saveP = state.platforms, saveS = state.same, saveA = state.allName, saveB = state.allPre, saveHead = state.headline;
     state.platforms = ['instagram', 'facebook', 'tiktok'];
     state.same = true; state.allName = 'yourname'; state.allPre = '@';

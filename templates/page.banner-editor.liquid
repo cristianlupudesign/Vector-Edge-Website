@@ -596,8 +596,8 @@
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
     const tw = c.measureText(label).width + 12 * u, th = 22 * u;
-    c.fillStyle = '#16233D'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
-    c.fillStyle = '#E8F338'; c.fillText(label, cx, cy + 1);
+    c.fillStyle = '#00205C'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
+    c.fillStyle = '#F7F7F5'; c.fillText(label, cx, cy + 1);
     c.restore();
   }
 
@@ -746,11 +746,11 @@
 
     // Drop shadow
     ctx.save();
-    ctx.shadowColor = 'rgba(11,19,34,0.6)';
+    ctx.shadowColor = 'rgba(0,16,46,0.6)';
     ctx.shadowBlur = 32;
     ctx.shadowOffsetY = 14;
     // Banner face
-    ctx.fillStyle = empty && !forCart ? '#2563EB' : (state.file ? spaceRound() : !empty) ? hexOf(state.bg) : '#FFFFFF';
+    ctx.fillStyle = empty && !forCart ? '#0057FF' : (state.file ? spaceRound() : !empty) ? hexOf(state.bg) : '#FFFFFF';
     ctx.fillRect(bx, by, bw, bh);
     ctx.restore();
 
@@ -765,15 +765,15 @@
       const img = state.image, whole = spaceRound() && !state.edge;   /* a logo stays inside the fold; a picture with its own background runs to the edge */
       const fit = whole ? Math.min(inW / img.width, inH / img.height) : Math[spaceRound() ? 'min' : 'max'](bw / img.width, bh / img.height);
       ctx.drawImage(img, bx + (bw - img.width * fit) / 2, by + (bh - img.height * fit) / 2, img.width * fit, img.height * fit);
-    } else if (state.file) setWords(['FILE ADDED', state.imageName], inX, inY + inH * 0.2, inW, inH * 0.6, '#16233D', '#16233D');
+    } else if (state.file) setWords(['FILE ADDED', state.imageName], inX, inY + inH * 0.2, inW, inH * 0.6, '#00205C', '#00205C');
     else if (!empty) setWords(text, inX, inY, inW, inH, hexOf(state.ink), hexOf(state.ink));
-    else if (forCart) setWords(['ARTWORK TO FOLLOW'], inX, inY + inH * 0.3, inW, inH * 0.4, '#16233D', '#16233D');
-    else setWords(['KERVO', 'OPENING SATURDAY'], inX, inY, inW, inH, '#FFFFFF', '#E8F338');
+    else if (forCart) setWords(['ARTWORK TO FOLLOW'], inX, inY + inH * 0.3, inW, inH * 0.4, '#00205C', '#00205C');
+    else setWords(['KERVO', 'OPENING SATURDAY'], inX, inY, inW, inH, '#FFFFFF', '#E5E521');
     ctx.restore();
 
     // Fold band + fold line
     ctx.save();
-    ctx.fillStyle = 'rgba(22,35,61,0.10)';
+    ctx.fillStyle = 'rgba(0,32,92,0.10)';
     ctx.fillRect(bx, by, bw, foldPx);
     ctx.fillRect(bx, by + bh - foldPx, bw, foldPx);
     ctx.fillRect(bx, by + foldPx, foldPx, bh - foldPx * 2);
@@ -781,7 +781,7 @@
     ctx.lineWidth = 2;
     ctx.strokeStyle = 'rgba(255,255,255,0.85)';
     ctx.strokeRect(bx + foldPx, by + foldPx, bw - foldPx * 2, bh - foldPx * 2);
-    ctx.strokeStyle = '#16233D';
+    ctx.strokeStyle = '#00205C';
     ctx.setLineDash([10, 7]);
     ctx.strokeRect(bx + foldPx, by + foldPx, bw - foldPx * 2, bh - foldPx * 2);
     ctx.restore();
@@ -796,7 +796,7 @@
       const drawEye = (x, y) => {
         ctx.fillStyle = '#8A6A2D'; ctx.strokeStyle = '#5A4520'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(x, y, Math.max(5, 2 * u), 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#16233D';
+        ctx.fillStyle = '#00205C';
         ctx.beginPath(); ctx.arc(x, y, Math.max(2.6, u), 0, 2 * Math.PI); ctx.fill();
       };
       for (let i = 0; i <= plan.top.gaps; i++) { const x = ex0 + (ex1 - ex0) * i / plan.top.gaps; drawEye(x, ey0); drawEye(x, ey1); }
@@ -806,7 +806,7 @@
 
     // Border outline
     ctx.save();
-    ctx.strokeStyle = 'rgba(22,35,61,0.35)';
+    ctx.strokeStyle = 'rgba(0,32,92,0.35)';
     ctx.lineWidth = 1;
     ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
     ctx.restore();

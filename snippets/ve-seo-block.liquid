@@ -24,15 +24,13 @@
     .ved-seo__grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--ve-two); gap: 3.2rem var(--ve-gap); margin-top: 3.2rem; }
     .ved-seo ul { margin: 0; padding: 0; list-style: none; }
     .ved-seo__points li { position: relative; padding: 0 0 .8rem 2.6rem; font-size: 1.65rem; line-height: 1.5; }
-    .ved-seo__points li::before { content: ''; position: absolute; left: 0; top: .4em; width: 1.2rem; height: .7rem; border: solid var(--ve-accent); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+    .ved-seo__points li::before { content: ''; position: absolute; left: 0; top: .4em; width: 1.2rem; height: .7rem; border: solid var(--ve-quiet); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
     .ved-seo table { width: 100%; border-collapse: collapse; box-shadow: none; font-size: 1.6rem; }
-    .ved-seo table :is(th, td) { padding: .9rem 0; border: 0; border-bottom: 1px solid var(--ve-line); text-align: left; vertical-align: top; }
+    .ved-seo table :is(th, td) { padding: 0 0 1rem; border: 0; text-align: left; vertical-align: top; }
     .ved-seo table th { width: 30%; padding-right: var(--ve-gap); font-weight: 700; }
     .ved-seo__faq { max-width: 98rem; }
     .ved-seo__block { margin-top: 4.8rem; }
-    .ved-seo__related { display: flex; flex-wrap: wrap; gap: .8rem; }
-    .ved-seo__related a:not(.button) { display: inline-flex; align-items: center; min-height: 4.4rem; padding: .6rem 1.6rem; border-radius: var(--ve-radius-button); background: var(--ve-btn2); color: var(--ve-on-btn2); text-decoration: none; font-weight: 600; font-size: 1.5rem; white-space: nowrap; }
-    .ved-seo__related a:hover { border-color: rgb(var(--color-foreground)); }
+    .ved-seo .ved-seo__related a:not(.button) { color: inherit; font-weight: 600; }
     .ved-seo__cta { margin-top: 4.8rem; padding: var(--ve-pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 2.4rem; }
     .ved-seo__cta p { flex: 1 1 32rem; margin: 0; }
     .ved-seo__cta .button { margin: 0; }
@@ -59,7 +57,7 @@
 
   {%- if faqs != blank -%}
   <div class="ved-seo__block ved-seo__faq">
-    <h2 class="ve-headline">Questions worth <em>asking</em></h2>
+    <h2 class="ve-headline">Questions worth asking</h2>
     {%- assign qa = faqs | split: '|' -%}
     {%- for item in qa -%}{%- assign q = item | split: '::' -%}
     <details class="ve-fold"{% if forloop.first %} open{% endif %}><summary>{{ q[0] | strip }}</summary><div class="ve-fold__a"><p>{{ q[1] | strip | replace: ' × ', '&nbsp;×&nbsp;' | replace: ' mm', '&nbsp;mm' | replace: ' cm', '&nbsp;cm' }}</p></div></details>
@@ -70,7 +68,7 @@
   {%- if related != blank -%}
   <div class="ved-seo__block">
     <h3>Also made here</h3>
-    <div class="ved-seo__related">
+    <div class="ved-seo__related ve-links">
       {%- assign rel = related | split: ',' -%}
       {%- for rk in rel -%}{%- for L in LINKS -%}{%- assign lp = L | split: '::' -%}{%- if lp[0] == rk -%}<a href="{{ lp[1] }}">{{ lp[2] }}</a>{%- endif -%}{%- endfor -%}
         {%- for L in NEW_LINKS -%}{%- assign lp = L | split: '::' -%}{%- if lp[0] == rk -%}{%- assign lu = pages[lp[1]].url -%}{%- if lu == blank -%}{%- assign lu = '/pages/design-online?' | append: lp[3] -%}{%- endif -%}<a href="{{ lu }}">{{ lp[2] }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
