@@ -17,7 +17,7 @@
 </div>
 {{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
 <div class="page-width" style="padding-bottom:6.4rem">
-  <div class="ve-dts__head"><h2 class="ve-headline">Design it online</h2></div>
+  <div class="ve-dts__head"><h2 class="ve-headline">Jobs small enough to post</h2></div>
   <ul class="ve-dts ve-dts--3" role="list">
     {%- assign keys = 'id-labels,window-posters,window-lettering,cut-vinyl,canvas,hard-hat-stickers' | split: ',' -%}
     {%- for k in keys -%}<li>{%- render 've-designer-tile', key: k -%}</li>{%- endfor -%}

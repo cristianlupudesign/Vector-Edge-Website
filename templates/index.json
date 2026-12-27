@@ -136,7 +136,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-photo-stickers.jpg",
             "title": "Stickers & Labels",
-            "text": "Design online, see it to scale and see the price before you pay. Decals, labels, QR codes and review plates, posted UK-wide.",
+            "text": "Decals, labels, QR codes and review plates. You set them up online, to scale, and we post them UK-wide.",
             "link": "/pages/design-online",
             "link_label": "Design online"
           }
@@ -173,8 +173,8 @@
       "settings": {
         "color_scheme": "scheme-3",
         "eyebrow": "",
-        "title": "What we make",
-        "intro": "One local workshop for the van, the window, the office and the sign outside.",
+        "title": "What comes out of the workshop",
+        "intro": "The van, the shop window, the office glass and the sign outside can all match, because one workshop makes them.",
         "note": "The van and the lettering on glass are our own jobs, the glass on two customers’ vehicles. Pictures with the KERVO name show example designs.",
         "padding_top": 64,
         "padding_bottom": 64
@@ -305,22 +305,22 @@
         "p1": {
           "type": "step",
           "settings": {
-            "title": "Get a free mockup & price",
-            "text": "Send your vehicle, wording and logo. We reply with a free mockup and a fixed price within 48 hours."
+            "title": "You send a photo and the words",
+            "text": "A photo of the van or window from your phone, what it should say, and your logo if you have one. A free mockup and a fixed price come back within 48 hours."
           }
         },
         "p2": {
           "type": "step",
           "settings": {
-            "title": "We design & proof",
-            "text": "You see your van or window mocked up, with two rounds of changes included. Nothing is cut until you say yes."
+            "title": "You check the drawing",
+            "text": "Tell us what to move, two rounds of changes are included. Nothing is cut until you say yes."
           }
         },
         "p3": {
           "type": "step",
           "settings": {
-            "title": "Fitted or shipped",
-            "text": "We fit on-site across West London, or ship supply-only anywhere in the UK."
+            "title": "We come and fit it",
+            "text": "At your drive, yard, shop or office across West London. Fitting it yourself? We post it, anywhere in the UK."
           }
         }
       },
@@ -331,7 +331,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-3",
-        "title": "How it works",
+        "title": "From your photo to the finished job",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -384,11 +384,11 @@
       "settings": {
         "color_scheme": "scheme-3",
         "eyebrow": "",
-        "heading": "Mobile signwriting across West London",
-        "copy": "We fit it where you park, or at your shop or office. You don’t drop the van off anywhere and you don’t close for the day.",
+        "heading": "We fit it where you park",
+        "copy": "Mobile signwriting across West London, at your drive, yard, shop or office. You don’t drop the van off anywhere and you don’t close for the day.",
         "points": "Vans fitted on your driveway, yard or depot\nShop windows fitted around your opening hours\nOffice glass fitted around your working day\nWeekend and evening slots available",
         "panel_label": "",
-        "panel_title": "We come to you",
+        "panel_title": "Travel to your postcode",
         "postcodes": "HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3",
         "places": "Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip",
         "note": "<p>Outside these postcodes, travel is £25 or less up to an hour away, and £50 up to 90 minutes. It is shown in your fixed price.</p>",
@@ -530,7 +530,7 @@
           "type": "qa",
           "settings": {
             "question": "Do you do full or half wraps?",
-            "answer": "<p>No. We do cut-vinyl signwriting: crisp lettering, numbers and logos. For most businesses it does the same job as a wrap for far less, and it comes off with a little heat when you sell or hand back the van. Ask for a free mockup and we’ll show you.</p>"
+            "answer": "<p>No. We cut lettering, numbers and logos, and the paint shows between them. It costs far less than a wrap, and it comes off with a little heat when you sell or hand back the van.</p>"
           }
         },
         "qa_shop": {
@@ -571,10 +571,10 @@
       "settings": {
         "color_scheme": "scheme-3",
         "eyebrow": "",
-        "heading": "Frequently asked",
-        "intro": "What customers usually want to know before booking.",
+        "heading": "Asked before booking",
+        "intro": "",
         "open_first": true,
-        "cta_text": "Question not covered? Ask when you request your mockup.",
+        "cta_text": "Yours isn’t here? Ask it when you send your photo.",
         "cta_label": "Get a Free Mockup",
         "cta_url": "/pages/get-a-quote",
         "padding_top": 64,
@@ -608,7 +608,7 @@
       "settings": {
         "color_scheme": "scheme-4",
         "title": "Send us a photo of your van or window",
-        "text": "Tell us about your van, shop window, office glass or stickers. Free mockup and fixed price back within 48 hours. No VAT to add.",
+        "text": "One from your phone is enough to draw on. The free mockup and a fixed price come back within 48 hours, with no VAT to add.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote",
         "button_label_2": "Design Stickers Online",
@@ -715,8 +715,8 @@
       "settings": {
         "color_scheme": "scheme-1",
         "eyebrow": "",
-        "title": "Design it online",
-        "intro": "Set it up, see it to scale and see the price before you pay. Made in our Ruislip workshop and posted anywhere in the UK.",
+        "title": "Jobs small enough to post",
+        "intro": "Set these up yourself, to scale, with the price on the page. We make them in Ruislip and post them anywhere in the UK.",
         "all_label": "See All Designers",
         "all_url": "/pages/design-online",
         "note": "",
@@ -728,8 +728,8 @@
       "type": "ve-estimator",
       "settings": {
         "color_scheme": "scheme-3",
-        "title": "See your price now",
-        "intro": "Pick the job and see what it costs. There is no VAT to add.",
+        "title": "What your job costs",
+        "intro": "The price changes as you pick the job. There is no VAT to add.",
         "quote_link": "/pages/get-a-quote",
         "button_label": "Get a Free Mockup",
         "after": "The mockup is free. If you don’t like it, that’s the end of it.",

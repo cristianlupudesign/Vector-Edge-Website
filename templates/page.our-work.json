@@ -16,7 +16,7 @@
         "columns": 2,
         "eyebrow": "",
         "title": "Vans and cars we have lettered",
-        "intro": "Real jobs for local businesses, cut in Ruislip and fitted at the customer’s address.",
+        "intro": "Every job here was cut in Ruislip and fitted at the customer’s address.",
         "title_h1": true,
         "layout": "banner"
       },
@@ -85,8 +85,8 @@
       "type": "ve-cta",
       "settings": {
         "color_scheme": "scheme-2",
-        "title": "Want your van to look like this?",
-        "text": "Free mockup and fixed price within 48 hours.",
+        "title": "Send us a photo of your van",
+        "text": "We draw your name on it and send it back with a fixed price within 48 hours. The mockup is free.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote?service=van",
         "button_label_2": "See Prices",
