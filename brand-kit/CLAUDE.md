@@ -19,7 +19,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - Motif: yellow shard / blue slab cut at the logo's angle. Logos: `assets/logo-*.svg` (traced from the website PNG).
 - Voice: short, direct, UK English. Real facts only: 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk · @vectoredge.co.uk · Ruislip, West London · HA4 · Mon–Fri 9–5:30, Sat 9–1. Not VAT registered. No wraps (cut vinyl only). Don't invent prices, offers, awards, staff names or years.
 - Review QR codes point at `vectoredge.co.uk/pages/review` (live, forwards to Google). `../sections/leave-a-review.liquid` is an unused fuller version; `/pages/leave-a-review` does not exist. Never filter unhappy customers away from the public review links.
-- Keep facts in step with the live site: prices from `/pages/prices`, fitting and care wording from `/pages/guides` (cards 08, 35, 38, 39c, 39d, 40, 41a).
+- Keep facts in step with the website's newest version, the unpublished theme "VE UPGRADE 2026-12-23" (the live site still shows older care figures until it is published): prices from `/pages/prices`, fitting and care wording from `/pages/guides` (cards 08, 35, 38, 39c, 39d, 40, 41a). Agreed with the owner on 27 Dec 2026: no washing for 3 days; jet wash from 75 cm, never at an edge; about 5 years outdoors in black or white, 4 in most colours; "Fitted right, or we put it right" instead of the 90-day guarantee; cut vinyl decals from £6.50; the workwear print method isn't named on customer pieces.
 
 ## Door magnets (current thread)
 - `src/50-magnet-flat.html` — latest direction: flat colours, sharp corners, no tail, 600 × 300 mm, hand-cut. Pages: offside, nearside, cut lines.
