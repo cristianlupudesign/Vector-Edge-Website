@@ -417,7 +417,7 @@
         var tag = !cut ? '' : isCut(s) ? tags[1] : tags[0], phone = D.big > 1.2;
         out += D.note(words(n).toUpperCase() + (isCut(s) ? ' · CUT VINYL, NO BACKGROUND' : o.note ? ' · ' + o.note(s, api) : phone && tag ? ' · ' + tag : ''), 390, light);
         /* which background is picked, in the corner where it can't be missed. A phone's picture has no room for a second line: the one below says it */
-        if (cut && !phone) { var tw = tag.length * 6.7 + 22; out += '<rect x="10" y="10" width="' + tw + '" height="22" fill="#00205C"/><text x="' + (10 + tw / 2) + '" y="25" text-anchor="middle" fill="#F7F7F5" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="11">' + tag + '</text>'; }
+        if (cut && !phone) { var tw = tag.length * 6.7 + 22; out += '<rect x="10" y="10" width="' + tw + '" height="22" rx="11" fill="' + (isCut(s) ? '#E5E521' : 'rgba(0,16,46,.72)') + '"/><text x="' + (10 + tw / 2) + '" y="25" text-anchor="middle" fill="' + (isCut(s) ? '#0E1826' : '#EAF0FB') + '" font-family="Barlow Condensed, sans-serif" font-weight="600" letter-spacing="1" font-size="11">' + tag + '</text>'; }
         return out;
       }
     };

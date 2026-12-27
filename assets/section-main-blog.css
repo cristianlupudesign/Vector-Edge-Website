@@ -5,7 +5,7 @@
 .blog-articles {
   display: grid;
   column-gap: var(--grid-mobile-horizontal-spacing);
-  row-gap: var(--ve-row, 4rem);
+  row-gap: var(--grid-mobile-vertical-spacing);
 }
 
 .blog-articles .card-wrapper {
@@ -16,7 +16,7 @@
   .blog-articles {
     grid-template-columns: 1fr 1fr;
     column-gap: var(--grid-desktop-horizontal-spacing);
-    row-gap: var(--ve-row, 4rem);
+    row-gap: var(--grid-desktop-vertical-spacing);
   }
 
   .blog-articles--collage > *:nth-child(3n + 1),

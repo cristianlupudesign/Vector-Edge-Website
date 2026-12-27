@@ -1505,13 +1505,13 @@ a.product__text {
 .product__text.caption-with-letter-spacing {
   font: 700 1.3rem/1.4 var(--font-body-family);
   letter-spacing: 0.14em;
-  color: var(--ve-muted);
+  color: var(--ve-accent);
 }
 
 .product__info-container .price--large {
   font: 400 3.4rem/1.1 var(--font-heading-family);
   letter-spacing: 0;
-  color: var(--ve-quiet);
+  color: var(--ve-accent);
 }
 
 .product__info-container .price--large.price--on-sale .price-item--regular {

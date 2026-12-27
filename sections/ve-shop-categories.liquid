@@ -5,30 +5,38 @@
   .ve-cat__hint { font-size:1.5rem; font-weight:500; color:var(--ve-muted); }
   .ve-cat__grid { display:grid; gap:var(--ve-gap); }
   @media (min-width:990px){ #shopify-section-{{ section.id }} .ve-cat__grid { grid-template-columns:repeat(auto-fit,minmax(calc((100% - var(--ve-gap) * {{ section.settings.columns | minus: 1 }}) / {{ section.settings.columns }}),1fr)); } }
-  /* the picture in full light with the words under it and no box, like the designers' cards */
-  .ve-cat__card { display:flex; flex-direction:column; text-decoration:none; color:rgb(var(--color-foreground)); }
-  .ve-cat__card:focus-visible { outline-offset:6px; }
+  /* the picture in full light with the words under it, like the designers' cards */
+  .ve-cat__card { display:flex; flex-direction:column; text-decoration:none; border:1px solid var(--ve-line); background:var(--ve-fill); color:rgb(var(--color-foreground)); transition:border-color .2s var(--ve-ease); }
+  .ve-cat__card:hover { border-color:var(--ve-accent); }
+  @media (min-width:750px){ .ve-cat__card { clip-path:var(--ve-cut-shape); } }
   .ve-cat__card img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
-  .ve-cat__label { display:grid; gap:.2rem; padding:1rem 0 0; }
+  .ve-cat__card.is-active { position:relative; border-color:var(--ve-accent); box-shadow:inset 0 0 0 1px var(--ve-accent); }
+  /* the frame of the category you are in goes along the cut corner too */
+  @media (min-width:750px){ .ve-cat__card.is-active::after { content:''; position:absolute; top:-1px; right:-1px; width:var(--ve-cut); height:var(--ve-cut); background:linear-gradient(45deg, transparent calc(50% - 2px), var(--ve-accent) calc(50% - 2px)); } }
+  .ve-cat__label { display:grid; gap:.2rem; padding:1rem 1.2rem 1.2rem; }
   .ve-cat__name { font:700 1.7rem/1.15 var(--ve-head-family); text-transform:uppercase; }
-  .ve-cat__count { font-size:1.4rem; font-weight:500; line-height:1.3; color:var(--ve-muted); }
-  /* the category you are in: a line under its name */
-  .ve-cat__card.is-active .ve-cat__name { text-decoration:underline; text-decoration-color:var(--ve-accent); text-decoration-thickness:3px; text-underline-offset:.5rem; }
+  .ve-cat__count { font-size:1.4rem; font-weight:600; line-height:1.3; color:var(--ve-accent); }
+  .ve-cat__card--all { align-items:center; justify-content:center; background:var(--ve-accent); }
+  .ve-cat__card--all .ve-cat__name { color:var(--ve-on-accent); text-align:center; }
+  {%- if section.settings.title_h1 %}
+  @media (min-width:990px){ #shopify-section-{{ section.id }} .ve-cat__card--all .ve-cat__name { font-size:2.6rem; } }
+  {%- endif %}
   /* tablets: four across. Phones: two across, a small picture beside the name; every category in sight, nothing to swipe */
   @media (max-width:989px){ .ve-cat__grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .ve-cat__card.is-active { order:-1; } }
   @media (max-width:749px){
     .ve-cat__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem var(--ve-gap); }
-    .ve-cat__card { flex-direction:row; align-items:center; gap:1.2rem; min-height:6.4rem; }
-    .ve-cat__card img { width:6.4rem; height:6.4rem; aspect-ratio:auto; flex:none; }
-    .ve-cat__label { padding:0; }
+    .ve-cat__card { flex-direction:row; align-items:center; min-height:6.4rem; }
+    .ve-cat__card img { width:6.4rem; height:100%; min-height:6.4rem; aspect-ratio:auto; flex:none; }
+    .ve-cat__label { padding:.6rem .8rem; }
     .ve-cat__name { font-size:1.6rem; }
+    .ve-cat__card--all { justify-content:center; }
   }
   @media (max-width:419px){
-    .ve-cat__card { gap:1rem; }
-    .ve-cat__card img { width:5.2rem; height:5.2rem; }
+    .ve-cat__card img { width:5.2rem; }
+    .ve-cat__label { padding:.6rem; }
     .ve-cat__name { font-size:1.5rem; }
   }
-  @media (max-width:339px){ .ve-cat__card img { width:4rem; height:4rem; } }
+  @media (max-width:339px){ .ve-cat__card img { width:4rem; } }
 </style>
 <div class="ve-cat color-{{ section.settings.color_scheme }} gradient">
   <div class="ve-cat__inner">
@@ -36,7 +44,6 @@
       {%- if section.settings.title_h1 -%}<h1 class="ve-headline--page">{{ section.settings.title }}</h1>{%- else -%}<h2 class="ve-headline">{{ section.settings.title }}</h2>{%- endif -%}
       {%- comment -%} the filter and sort bar is hidden when a category has only designers in it {%- endcomment -%}
       {%- if section.settings.hint != blank and collection.all_products_count != 0 -%}<span class="ve-cat__hint">{{ section.settings.hint }}</span>{%- endif -%}
-      {%- if section.settings.show_all and collection.handle != 'all' -%}<a class="ve-link" href="/collections/all">All products</a>{%- endif -%}
     </div>
     <div class="ve-cat__grid">
       {%- capture cat_sizes -%}(min-width: 1600px) {{ 1600 | divided_by: section.settings.columns }}px, (min-width: 990px) calc(100vw / {{ section.settings.columns }}), (min-width: 750px) 25vw, 110px{%- endcapture -%}
@@ -51,6 +58,9 @@
         </a>
         {%- endif -%}
       {%- endfor -%}
+      {%- if section.settings.show_all -%}
+        <a class="ve-cat__card ve-cat__card--all {% if template.name == 'collection' and collection.handle == 'all' %}is-active{% endif %}" href="/collections/all"><span class="ve-cat__label"><span class="ve-cat__name">All products</span></span></a>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -61,7 +71,7 @@
     {"type":"text","id":"title","label":"Title","default":"Shop by category"},
     {"type":"checkbox","id":"title_h1","label":"Main heading of the page (only on the page that lists the categories)","default":false},
     {"type":"text","id":"hint","label":"Hint","default":"Choose a category, or filter & sort below"},
-    {"type":"checkbox","id":"show_all","label":"Link to All products beside the title","default":true},
+    {"type":"checkbox","id":"show_all","label":"Show All products tile","default":true},
     {"type":"range","id":"columns","label":"Columns (desktop)","min":3,"max":8,"step":1,"default":8},
     {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":80,"step":4,"unit":"px","default":28},
     {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":80,"step":4,"unit":"px","default":16}

@@ -511,7 +511,7 @@
   function size() { var st = $('.ved-stage'); stage = stage || [st.clientWidth, st.clientHeight]; return stage; }
   /* small print is 12 of the drawing's 600 across: how much bigger it has to be drawn to stand 11px high here (at most twice, 1 on a computer) */
   function fine() { var k = Math.min(size()[0] / 600, stage[1] / 400); return k > 0 ? Math.max(1, Math.min(2, Math.round(1100 / 12 / k) / 100)) : 1; }
-  function clear(draw, v) { VED.D.said = []; return draw.call(cfg, v, api); }   /* each drawing counts its own words */
+  function clear(draw, v) { VED.D.said = []; return VED.D.room(draw.call(cfg, v, api)); }   /* a drawing whose words stand clear of the ground's chevrons */
   function fitScene() {
     var st = $('.ved-stage'), sc = st && st.querySelector('.ved-scene'); if (!sc) return;
     var Z = VED.SCENES[sc.dataset.scene], v = Z.view || [0, 0, Z.w, Z.h], w, h;
@@ -913,7 +913,7 @@
     var from = VED.FROM || {}, pics = VED.PICS || {};
     var tile = function (url, name, s, key) { return '<a class="ved-tile" href="' + esc(url) + '">' + (key && VED.ASSET_BASE ? '<img class="ved-tile-img" src="' + esc(pics[key] || VED.ASSET_BASE + 've-hub-' + key + '.jpg') + '" alt="" width="580" height="435" loading="lazy">' : '') + '<span class="h">' + esc(name) + '</span>' + (key && from[key] ? '<span class="p">' + esc(from[key]) + '</span>' : '') + '<span class="s">' + esc(s) + '</span></a>'; };
     if (VED.HUB) {
-      html += '<nav class="ved-jump ve-links" aria-label="Kinds of designer">' + VED.HUB.map(function (g, i) { return '<a href="#' + esc(g[2] || 'ved-g' + i) + '">' + esc(g[0]) + '</a>'; }).join('') + '</nav>';
+      html += '<nav class="ved-jump" aria-label="Kinds of designer">' + VED.HUB.map(function (g, i) { return '<a href="#' + esc(g[2] || 'ved-g' + i) + '">' + esc(g[0]) + '</a>'; }).join('') + '</nav>';
       VED.HUB.forEach(function (g, i) {
         var tiles = g[1].map(function (x) {
           /* q = what opens on the All designers page while its own page is still hidden: view=<page template>, or p=<designer> */

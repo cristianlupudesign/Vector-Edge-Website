@@ -799,7 +799,8 @@ a.active-facets__button:is(:focus-visible, .focused) .active-facets__button-inne
 
 .mobile-facets__count {
   color: var(--ve-muted, rgba(var(--color-foreground), 0.78));
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+  font-weight: 500;
   margin: 0;
   flex-grow: 1;
 }

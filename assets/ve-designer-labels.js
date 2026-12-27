@@ -183,7 +183,7 @@
       /* a whole sheet to the right, so the buyer sees what 10 (or 5) to a sheet looks like */
       var k = 300 / SHEET.w, sx = 270, sy = 120;
       out += '<g transform="translate(' + sx + ' ' + sy + ') scale(' + k + ')"><rect width="' + SHEET.w + '" height="' + SHEET.h + '" fill="#F4F6F8"/>' + L.sheet(d, o, 1, parseInt(s.pack, 10) / lay.per) + '</g>';
-      out += D.word(sx + 150, sy - 10, 'ONE SHEET · ' + lay.per + ' LABELS · 292 × 190 MM', 11, D.ink());
+      out += D.word(sx + 150, sy - 10, 'ONE SHEET · ' + lay.per + ' LABELS · 292 × 190 MM', 11, '#E5E521');
       return out + D.note('DASHED LINE: KEEP WRITING INSIDE IT · ' + (isTall(d) ? 'TALL LABEL 50 × 180 MM' : 'LABEL 50 × 90 MM'), 390);
     }
   });

@@ -11,9 +11,7 @@
 
    It follows the design system's "Forms and editors": every control is square
    with a field line round it, buttons and choices with a solid fill and straight corners,
-   yellow means "this is chosen", and stands on the one button to press. A step's
-   number, a price and a note are in the words' own colour, and space parts one step
-   from the next, not a line. Nothing is drawn behind the preview. Under 16px nothing is
+   yellow means "this is chosen" or "this is the price". Under 16px nothing is
    thinner than 500. A message says how urgent it is in words, not in colour.
    Colours, fonts, gutter and motion come from ve-brand.css. 1rem = 10px.
    ============================================================ */
@@ -60,13 +58,13 @@
 :is(.ved-rail, .se-controls, .ve-rpe-controls) { min-width: 0; padding: 0; background: var(--ve-rail-ground); border: 0; }
 
 /* ---------- the preview ---------- */
-/* one ground everywhere: a fade from Deep blue to Oxford, with nothing drawn on it. The engine draws the same picture inline (D.ground) */
+/* one ground everywhere: the chevron stage. The engine draws the same picture inline (D.ground) */
 :is(.ved-stage, .se-canvas-wrap, .ve-rpe-svgwrap, .smt-stage) { position: relative; box-sizing: border-box; width: 100%; min-height: 0; margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border: 0; border-radius: 0; background: var(--ve-ink) url("ve-stage-ground.svg") center / cover no-repeat; clip-path: var(--ve-cut-shape); }
 .smt-stage[data-bd="white"] { background: #E9EDF6 url("ve-stage-ground-light.svg") center / cover no-repeat; }
 .smt-stage svg { max-height: 100%; }
 /* which picture you look at: tabs, not buttons */
-.ved-views { display: flex; flex-wrap: wrap; gap: 0 2.4rem; margin: 0; padding: 0; }
-.ved-tab { min-height: 3.6rem; margin: 0; padding: 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--ve-muted); font: 400 1.7rem/1.2 var(--font-heading-family); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.ved-views { display: flex; flex-wrap: wrap; gap: 0 2.4rem; margin: 0; padding: 0; border-bottom: 1px solid var(--ve-line); }
+.ved-tab { min-height: 3.6rem; margin: 0 0 -1px; padding: 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--ve-muted); font: 400 1.7rem/1.2 var(--font-heading-family); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
 .ved-tab:hover { color: rgb(var(--color-foreground)); }
 .ved-tab[aria-pressed="true"] { color: rgb(var(--color-foreground)); border-bottom-color: var(--ve-accent); background: none; }
 /* the line under it: how big, and how true to life */
@@ -75,14 +73,13 @@
 :is(.ved-stagefoot, .se-legend, .ve-rpe-plate-caption, .smt-cap) b { font-weight: 700; color: rgb(var(--color-foreground)); }
 
 /* ---------- a step: number and name, then the control, then help ---------- */
-:is(.ved-step, .se-block, .ve-rpe-block) { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; margin: 0; padding: 2rem var(--ve-rail) 2.4rem; border: 0; }
+:is(.ved-step, .se-block, .ve-rpe-block) { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; margin: 0; padding: 2rem var(--ve-rail) 2.4rem; border: 0; background: linear-gradient(var(--ve-line) 0 0) 50% 100% / calc(100% - 2 * var(--ve-rail)) 1px no-repeat; }
 :is(.ved-family, .ved-steps) { padding: 0 var(--ve-rail); }
-:is(.ved-family, .ved-steps) > .ved-step { padding-left: 0; padding-right: 0; }
-.ved-step + .ved-step:has(> .ved-note.is-info:only-child) { padding-top: 0; }   /* a note with no name of its own belongs to the step above it */
+:is(.ved-family, .ved-steps) > .ved-step { padding-left: 0; padding-right: 0; background-size: 100% 1px; }
 :is(.ved-step, .se-block, .ve-rpe-block) > * { margin: 0; }
 :is(.ved-label, .se-label, .ve-rpe-label) { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; margin: 0; font: 700 1.7rem/1.25 var(--ve-head-family); letter-spacing: .03em; text-transform: uppercase; color: rgb(var(--color-foreground)); }
 /* the number has one width, so every name starts at the same place */
-:is(.ved-label, .se-label, .ve-rpe-label) b { display: inline-block; flex: none; width: 2.9rem; margin: 0; font: 700 2.2rem/1 var(--ve-head-family); letter-spacing: 0; color: var(--ve-muted); }
+:is(.ved-label, .se-label, .ve-rpe-label) b { display: inline-block; flex: none; width: 2.9rem; margin: 0; font: 700 2.2rem/1 var(--ve-head-family); letter-spacing: 0; color: var(--ve-accent); }
 :is(.se-label, .ve-rpe-label, .v4-label) { justify-content: flex-start; gap: 0; }
 :is(.ved-opt, .se-opt, .ve-rpe-count) { flex: none; margin-left: auto; font: 500 1.4rem/1.3 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); }
 :is(.se-lab, .rp-word) { display: block; margin: 0; font: 700 1.6rem/1.4 var(--font-body-family); letter-spacing: 0; text-transform: none; color: rgb(var(--color-foreground)); }
@@ -93,7 +90,7 @@
 /* ---------- choices ----------
    Tiles in equal columns. --c says how many: ve-designer-core.js (the shared designers) and ve-editor-a11y.js (the older editors) measure
    the names so none is broken over two lines; without --c the browser fits them.
-   A name on its own is a tile, a name with an explanation is a card: the same tile, with more in it. */
+   A name on its own is a tile, a name with an explanation is a card with the cut corner. */
 :is(.ved-chips, .ved-cards, .ved-tiers, .se-fcards, .se-size-chips, .se-tiers, .rp-chips, .ve-rpe-styles, .smt-mat, .smt-styles, .smt-plats, .smt-ways, .smt-fonts) { display: grid; grid-template-columns: repeat(var(--c, auto-fit), minmax(var(--least, 0), 1fr)); gap: 1rem; margin: 0; padding: 0; }
 :is(.ved-cards, .se-fcards, .smt-mat):not([style*="--c"]) { --least: 15rem; }
 :is(.ved-chips, .se-size-chips, .se-tiers, .rp-chips, .smt-styles, .smt-plats, .smt-ways, .smt-fonts, .ve-rpe-styles):not([style*="--c"]) { --least: 12rem; }
@@ -106,20 +103,28 @@
 :is(.rp-chip, .smt-plat) { display: flex; gap: .8rem; }
 :is(.ved-chip, .se-preset, .rp-chip, .smt-plat, .smt-font) { align-items: center; min-height: 4.8rem; font: 700 1.6rem/1.25 var(--font-body-family); text-transform: none; }
 :is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-plat, .smt-way, .smt-font):hover { background: var(--ve-btn2-over); }
-/* chosen: a 2px yellow line, on every kind of choice */
-:is(.ved-chip, .ved-card, .ved-tier)[aria-pressed="true"], :is(.se-preset, .se-fcard, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-way, .smt-font).is-active, .smt-plat:is(.is-on, [aria-pressed="true"]) { border: 2px solid var(--ve-accent); padding: calc(var(--pt) - 1px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); }
-:is(.ved-chip, .se-preset) small, :is(.ved-card .x, .se-fcard .pct) { font: 500 1.4rem/1.25 var(--font-body-family); letter-spacing: 0; text-transform: none; white-space: nowrap; color: inherit; }
+/* chosen: a 2px yellow line. A card also gets the rule along its top */
+:is(.ved-chip, .ved-tier)[aria-pressed="true"], :is(.se-preset, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-way, .smt-font).is-active, .smt-plat:is(.is-on, [aria-pressed="true"]) { border: 2px solid var(--ve-accent); padding: calc(var(--pt) - 1px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); }
+:is(.ved-chip, .se-preset) small, :is(.ved-card .x, .se-fcard .pct) { font: 700 1.4rem/1.25 var(--font-body-family); letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--ve-accent); }
 :is(.ved-chip, .se-preset) small { margin-left: .8rem; }
 .ved-chip > i { width: 2.6rem; height: 2.6rem; margin-right: .8rem; border: 1px solid var(--ve-field-line); }
 .ved-chip:has(> i) { grid-template-columns: auto minmax(0, 1fr) auto; }
 .ved-fonts .ved-chip > span { font-size: 1.9rem; font-weight: 400; line-height: 1.2; }
 
-/* a card: name, one line of explanation, what it adds */
-:is(.ved-card, .se-fcard) { --pt: 1.4rem; --pb: 1.4rem; display: flex; flex-direction: column; gap: .4rem; }
+/* a card: name, one line of explanation, what it adds. The cut corner is clipped, so its slanted edge is drawn: --edge, --w */
+:is(.ved-card, .se-fcard) {
+  --edge: transparent; --w: 1px; --pt: 1.4rem; --pb: 1.4rem;
+  display: flex; flex-direction: column; gap: .4rem; clip-path: var(--ve-cut-shape);
+  background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-btn2);
+}
+:is(.ved-card, .se-fcard):hover { background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-btn2-over); }
 :is(.ved-card .h, .se-fcard .head) { font: 700 1.9rem/1.2 var(--ve-head-family); letter-spacing: .02em; text-transform: uppercase; color: inherit; }
 :is(.ved-card .s, .se-fcard .sub) { font: 500 1.4rem/1.45 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); text-wrap: pretty; }
 :is(.ved-card .x, .se-fcard .pct) { position: static; margin-top: auto; padding-top: .2rem; font-size: 1.6rem; }
 :is(.se-fcard .pct:empty, .se-fcard .meta) { display: none; }
+.ved-card[aria-pressed="true"], .se-fcard.is-active { --edge: var(--ve-accent); --w: 2px; border: solid var(--ve-accent); border-width: 3px 2px 2px; padding: calc(var(--pt) - 2px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); }
+.ved-card[aria-pressed="true"], .se-fcard.is-active { background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-btn2); }
+:is(.ved-card, .se-fcard):focus-visible { outline-offset: -.6rem; }   /* inside: the cut corner would clip a ring outside */
 /* cards with a small drawing */
 .ved-card > svg { display: block; width: 100%; height: 5.6rem; margin-bottom: .4rem; }
 .ved-picker .ved-card { --pt: 1.2rem; --pb: 1.2rem; }
@@ -146,9 +151,11 @@
 :is(.ved-tier b, .se-tier b) { display: block; font: 700 1.6rem/1.3 var(--font-body-family); color: rgb(var(--color-foreground)); }
 :is(.ved-tier, .se-tier) span { color: var(--ve-muted); }
 .se-tier > * { pointer-events: none; }
-div.se-tier, div.se-tier:not(.is-active):hover { background: none; }   /* workwear: prices to read, the sizes above say how many */
+div.se-tier { border-color: var(--ve-line); background: none; }   /* workwear: prices to read, the sizes above say how many */
+div.se-tier:not(.is-active):hover { border-color: var(--ve-line); background: none; }
 .ved-tiers > span, .ved-tier.is-tip { grid-column: 1 / -1; }
 .ved-tiers > span { font: 500 1.5rem/1.5 var(--font-body-family); color: var(--ve-muted); }
+.ved-tier.is-tip { border-color: var(--ve-accent); }
 
 /* colours: squares that fill the row; the name and code of the chosen one stand under them */
 :is(.ved-swatches, .se-colour-grid, .ve-rpe-swatches) { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); gap: .8rem; margin: 0; }
@@ -178,6 +185,7 @@ div.se-tier, div.se-tier:not(.is-active):hover { background: none; }   /* workwe
 .has-pics > .ved-chip small { margin-left: 0; }
 :is(.has-pics > .ved-chip, .ved-cards > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), :is(#se-bases, #se-laminations) > .se-fcard)::before { display: block; flex: none; align-self: stretch; height: 5.2rem; margin: calc(-1 * var(--pt)) calc(-1 * var(--ps)) .8rem; background-color: var(--ve-navy-2); background-position: center; background-size: auto 350%; background-repeat: no-repeat; }   /* each drawing is 40 high with ground for 50 more above and below: 140 / 40 = 350% */
 :is(.has-pics > .ved-chip[aria-pressed="true"], .ved-cards > .ved-card[aria-pressed="true"], :is(#se-bases, #se-laminations) > .se-fcard.is-active)::before { height: calc(5.2rem - 1px); margin: calc(1px - var(--pt)) calc(1px - var(--ps)) .8rem; }
+.ved-cards > .ved-card[aria-pressed="true"]::before, :is(#se-bases, #se-laminations) > .se-fcard.is-active::before { height: calc(5.2rem - 2px); margin-top: calc(2px - var(--pt)); }   /* less by what the chosen line adds, so the name stays where it is */
 /* one choice under the other (phones): each card becomes a line. Its picture in front, name and explanation beside it, what it adds at the end */
 :is(.ved-cards:is([style*="--c:1"], [data-c="1"]), .se-fcards[data-c="1"]) > :is(.ved-card, .se-fcard) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.4rem; min-height: 5.8rem; --pt: 1.2rem; --pb: 1.2rem; }
 :is(.ved-cards:is([style*="--c:1"], [data-c="1"]), .se-fcards[data-c="1"]) > * > :is(.h, .head) { grid-column: 1; align-self: end; font-size: 1.8rem; letter-spacing: 0; }
@@ -190,7 +198,7 @@ div.se-tier, div.se-tier:not(.is-active):hover { background: none; }   /* workwe
 :is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), .ved-picker[style*="--c:1"] > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard):has(> :is(.s, .sub):not(:empty)) > :is(.h, .head) { grid-column: 2 / -1; }
 :is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), .ved-picker[style*="--c:1"] > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard):has(> :is(.s, .sub):not(:empty)) > :is(.x, .pct) { grid-row: 2; align-self: start; margin-top: .3rem; }
 :is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard)::before { grid-column: 1; grid-row: 1 / span 2; height: auto; margin: calc(-1 * var(--pt)) 0 calc(-1 * var(--pb)) calc(-1 * var(--ps)); background-size: auto 19rem; }   /* one size however tall the tile gets, so nothing falls off its sides */
-:is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card[aria-pressed="true"], :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard.is-active)::before { height: auto; margin: calc(1px - var(--pt)) 0 calc(1px - var(--pb)) calc(1px - var(--ps)); }
+:is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card[aria-pressed="true"], :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard.is-active)::before { height: auto; margin: calc(2px - var(--pt)) 0 calc(1px - var(--pb)) calc(1px - var(--ps)); }
 .ved-picker[style*="--c:1"] > .ved-card > svg { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; }
 @media (max-width: 359px) {   /* the smallest phones: a narrower picture, so the name keeps to one line */
   :is(.ved-cards:is([style*="--c:1"], [data-c="1"]) > .ved-card:is([data-set="glass"], [data-set="fit"], [data-set="mat"], [data-set="film"], [data-set="face"], [data-set="refl"], [data-set="lam"], [data-set="acr"], [data-set="edge"], [data-set="sit"]):not(:only-child), .ved-picker[style*="--c:1"] > .ved-card, :is(#se-bases, #se-laminations)[data-c="1"] > .se-fcard) { grid-template-columns: 5.2rem minmax(0, 1fr) auto; column-gap: 1rem; }
@@ -284,18 +292,17 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
 :is(.ved-upload small, .se-upload-btn .hint, .ve-rpe-uploadbtn .hint) { font: 500 1.4rem/1.45 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); }
 :is(.ved-upload input, .se-file, .ve-rpe-file) { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 :is(.ved-upload:focus-within, :is(.se-file, .ve-rpe-file):focus-visible + label) { outline: 2px solid var(--ve-focus); outline-offset: 3px; }
-:is(.ved-file, .se-filename, .ve-rpe-filename):not(.is-empty) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem 1.2rem; padding: 1rem 1.4rem; border: 0; background: var(--ve-ink); font: 500 1.5rem/1.4 var(--font-body-family); letter-spacing: 0; text-transform: none; color: rgb(var(--color-foreground)); overflow-wrap: anywhere; }
+:is(.ved-file, .se-filename, .ve-rpe-filename):not(.is-empty) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .4rem 1.2rem; padding: 1rem 1.4rem; border: 1px solid var(--ve-line); background: var(--ve-fill); font: 500 1.5rem/1.4 var(--font-body-family); letter-spacing: 0; text-transform: none; color: rgb(var(--color-foreground)); overflow-wrap: anywhere; }
 :is(.se-filename, .ve-rpe-filename) { font: 500 1.5rem/1.4 var(--font-body-family); color: var(--ve-muted); }
-:is(.se-filename, .ve-rpe-filename) .tag { grid-column: 1 / -1; font-weight: 700; color: inherit; }
+:is(.se-filename, .ve-rpe-filename) .tag { grid-column: 1 / -1; font-weight: 700; color: var(--ve-accent); }
 :is(.ved-file, .ve-rpe-filename) button { min-height: 2.8rem; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
 
 /* ---------- messages: a word first (ve-designer-core.js, note()), then what to do ----------
    In the older editors a .se-note is plain help; it is a message when it speaks up by itself (role="status"). */
-:is(.ved-note, .ve-hello, .se-limit, .rp-status, .rp-full, .ve-rpe-gate, .se-note:where([role="status"], [data-hard])) { margin: 0; padding: 1.3rem 1.5rem; border: 0; background: var(--ve-ink); font: 500 1.5rem/1.5 var(--font-body-family); letter-spacing: 0; color: rgb(var(--color-foreground)); }
+:is(.ved-note, .ve-hello, .se-limit, .rp-status, .rp-full, .ve-rpe-gate, .se-note:where([role="status"], [data-hard])) { margin: 0; padding: 1.2rem 1.4rem; border: 1px solid var(--ve-line); background: var(--ve-fill); font: 500 1.5rem/1.5 var(--font-body-family); letter-spacing: 0; color: rgb(var(--color-foreground)); }
 :is(.ved-note, .se-note, .se-limit, .rp-status) :is(a, .se-swap) { font-weight: 700; }
 :is(.rp-status, .rp-full, .ve-rpe-gate):empty, .ve-rpe-gate.ok { display: none; }
-.ved-note.is-info { padding: 0; background: none; color: var(--ve-muted); }   /* what the step has to say, not a message: plain words */
-.ved-note.is-info b { color: rgb(var(--color-foreground)); }
+.ved-note.is-warn { border-color: var(--ve-field-line); }
 :is(.ved-note.is-error, .is-bad .rp-status, .ve-rpe-gate.bad, .ve-rpe-filename.is-bad) { padding: 1.1rem 1.3rem; border: 2px solid var(--ve-danger); }
 .ved-note .ved-chip { display: inline-grid; margin: 1rem 1rem 0 0; }
 .ved-say:empty { display: none; }
@@ -305,7 +312,7 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
 
 /* the first line of the pay bar: what just went wrong, or that it is in the cart (.v4-msg: the van and 4x4 designers) */
 .se-flash { display: none; }
-.se-flash:is(.is-error, .is-success), .v4d:not(.v4d--sa) .v4-msg:not(:empty) { display: block; grid-column: 1 / -1; margin: 0 0 1rem; padding: 1.3rem 1.5rem; border: 0; background: var(--ve-rail-ground); color: rgb(var(--color-foreground)); font: 500 1.5rem/1.5 var(--font-body-family); }
+.se-flash:is(.is-error, .is-success), .v4d:not(.v4d--sa) .v4-msg:not(:empty) { display: block; grid-column: 1 / -1; margin: 0 0 1rem; padding: 1.2rem 1.4rem; border: 1px solid var(--ve-field-line); background: var(--ve-fill); color: rgb(var(--color-foreground)); font: 500 1.5rem/1.5 var(--font-body-family); }
 .se-flash.is-error, .v4d:not(.v4d--sa) .v4-msg:has(> b:first-child) { padding: 1.1rem 1.3rem; border: 2px solid var(--ve-danger); }
 /* in the cart: instead of the price and the button, where to go next */
 .ve-added { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.2rem; margin: 0; outline: none; }
@@ -314,9 +321,9 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
 .ve-added p b { display: block; font: 700 2.1rem/1.2 var(--ve-head-family); letter-spacing: .02em; text-transform: uppercase; color: rgb(var(--color-foreground)); }
 
 /* ---------- pay bar: what it costs, and the one button ---------- */
-:is(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { box-sizing: border-box; position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: .2rem 1.6rem; margin: auto 0 0; padding: 1.4rem var(--ve-rail); border: 0; background: var(--ve-ink); }
+:is(.ved-pricebar, .ve-paybar, .ve-rpe-cart) { box-sizing: border-box; position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: .2rem 1.6rem; margin: auto 0 0; padding: 1.2rem var(--ve-rail); border: 0; border-top: 3px solid var(--ve-accent); background: var(--ve-ink); }
 .ved-pricerow { display: block; }
-:is(.ved-total, .se-summary-row.is-total .val, .ve-rpe-price .val, .vd2-price .p) { font: 400 3.8rem/1.05 var(--font-heading-family); letter-spacing: 0; color: rgb(var(--color-foreground)); -webkit-text-fill-color: currentColor; font-variant-numeric: tabular-nums; }
+:is(.ved-total, .se-summary-row.is-total .val, .ve-rpe-price .val, .vd2-price .p) { font: 400 3.8rem/1.05 var(--font-heading-family); letter-spacing: 0; color: var(--ve-accent); -webkit-text-fill-color: currentColor; font-variant-numeric: tabular-nums; }
 :is(.ved-unit, .ved-post, .se-summary-row, .se-summary-row .val, .ve-rpe-price small), .se-summary::after, .ve-rpe-price::after { font: 500 1.4rem/1.35 var(--font-body-family); letter-spacing: 0; text-transform: none; text-align: left; text-wrap: balance; color: var(--ve-muted); }
 /* the older editors: the same three lines from what their scripts write. data-n = how many, data-post = with delivery (ve-order-files.js) */
 :is(.se-summary, .ve-rpe-price) { display: grid; justify-items: start; margin: 0; padding: 0; border: 0; background: none; }

@@ -335,13 +335,13 @@
     under.insertAdjacentHTML('afterend', '<p class="se-post se-ask">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener">ask on WhatsApp</a>.</p>');
     under.nextElementSibling.lastElementChild.addEventListener('click', function () { this.href = whatsapp([document.querySelector('.se-headline, .ve-rpe-title').textContent.trim() + ', ' + document.querySelector('#se-total, #smt-total, #rp-total').textContent.trim()]); });
   }
-  /* a small dark label on a drawing. x is its left end, or its right end when right is set; u = canvas dots per screen dot */
+  /* a small yellow label on a drawing. x is its left end, or its right end when right is set; u = canvas dots per screen dot */
   function badge(c, words, x, y, u, right) {
     var r = 12 * u, w;
     c.save(); c.font = '700 ' + Math.round(14 * u) + 'px "VE Zero Short", "Barlow Condensed", sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
     w = c.measureText(words).width + 2 * r; if (right) x = Math.max(4 * u, x - w);
-    c.fillStyle = '#00205C'; c.fillRect(x, y, w, 2 * r);
-    c.fillStyle = '#F7F7F5'; c.fillText(words, x + r, y + r + u); c.restore();
+    c.fillStyle = '#E5E521'; c.beginPath(); c.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); c.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
+    c.fillStyle = '#00205C'; c.fillText(words, x + r, y + r + u); c.restore();
   }
   window.VEFiles = { badge: badge, whatsapp: whatsapp, post: post, until: until, ready: ready, sorry: sorry, tell: tell, form: form, shot: shot, toQuote: toQuote, lines: lines, snug: snug, keep: keep, start: start, hold: hold, reopen: reopen, swapping: function () { return !!swap; }, toCart: toCart, extra: extra, worth: worth, cutout: cutout, insides: insides, added: added };
 })();

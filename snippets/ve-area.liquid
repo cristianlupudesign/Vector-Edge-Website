@@ -64,7 +64,6 @@
   .ve-area--next { padding-top:0; }                      /* follows a band of the same ground */
   .ve-area__hero, .ve-area__two { display:grid; grid-template-columns:minmax(0,1fr) var(--ve-two); gap:var(--ve-gap); align-items:center; }
   .ve-area__two { grid-template-columns:var(--ve-two) minmax(0,1fr); align-items:start; }
-  @media (min-width:990px){ .ve-area__two > div:first-child { padding-right:4rem; } }   /* so a price never stands against the first step's number */
   .ve-area__hero p { margin:0 0 1.4rem; }
   .ve-area__travel { font-weight:700; }
   .ve-area__ctas { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:2.4rem; }
@@ -73,15 +72,17 @@
   .ve-area .ve-headline { margin-bottom:2rem; }
   .ve-area__what { display:block; font-size:1.5rem; font-weight:500; color:var(--ve-muted); }
   .ve-area__more { margin:2rem 0 0; font-size:1.6rem; line-height:1.6; }
-  .ve-area__steps { counter-reset:s; list-style:none; margin:0; padding:0; }
-  .ve-area__steps li { counter-increment:s; position:relative; padding:0 0 2.4rem 3.4rem; font-size:1.7rem; line-height:1.4; }
-  .ve-area__steps li::before { content:counter(s); position:absolute; left:0; top:-.1rem; font:400 2.7rem/1 var(--font-heading-family); }
+  .ve-area__steps { counter-reset:s; list-style:none; margin:0; padding:0; border-top:1px solid var(--ve-line); }
+  .ve-area__steps li { counter-increment:s; position:relative; padding:1.5rem 0 1.5rem 3.4rem; border-bottom:1px solid var(--ve-line); font-size:1.7rem; line-height:1.4; }
+  .ve-area__steps li::before { content:counter(s); position:absolute; left:0; top:1.4rem; font:400 2.7rem/1 var(--font-heading-family); color:var(--ve-accent); }
   .ve-area__shots { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--ve-gap); }
   .ve-area__shots figure { margin:0; }
   .ve-area__shots img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
   .ve-area__shots figcaption { margin-top:1rem; font-size:1.5rem; font-weight:500; line-height:1.4; }
   .ve-area__faq { max-width:98rem; }
-  .ve-area__towns { margin-top:3.2rem; }
+  .ve-area__towns { display:flex; flex-wrap:wrap; gap:.8rem; margin:3.2rem 0 0; padding:0; list-style:none; }
+  .ve-area__towns a { display:inline-flex; align-items:center; min-height:4.4rem; padding:.6rem 1.6rem; border-radius:var(--ve-radius-button); background:var(--ve-btn2); color:var(--ve-on-btn2); text-decoration:none; font-size:1.5rem; font-weight:600; white-space:nowrap; }
+  .ve-area__towns a:hover { border-color:rgb(var(--color-foreground)); }
   @media (max-width:989px){ .ve-area__two { grid-template-columns:minmax(0,1fr); gap:4rem; } .ve-area__hero { grid-template-columns:repeat(2, minmax(0,1fr)); } .ve-area__photo { aspect-ratio:4/3; } }
   @media (max-width:749px){
     .ve-area { padding-top:4rem; padding-bottom:4rem; }
@@ -159,7 +160,7 @@
     <details class="ve-fold"><summary>{{ q4 }}</summary><div><p>{{ a4 }}</p></div></details>
   </div>
   <div class="ve-area__ctas"><a class="button button--primary" href="/pages/get-a-quote?service=van">Get a Free Mockup</a><a class="button button--secondary" href="tel:+447348580359">Call 07348 580 359</a></div>
-  <ul class="ve-links ve-area__towns" role="list" aria-label="Other areas we cover">
+  <ul class="ve-area__towns" role="list" aria-label="Other areas we cover">
     {%- assign towns = 'ruislip,harrow,uxbridge,hillingdon,hayes,northolt,ealing,wembley' | split: ',' -%}
     {%- for t in towns -%}{%- unless t == slug -%}<li><a href="/pages/vehicle-graphics-{{ t }}">{{ t | capitalize }}</a></li>{%- endunless -%}{%- endfor -%}
     <li><a href="/pages/service-areas">All areas</a></li>

@@ -114,7 +114,7 @@ variant-selects {
 }
 
 .product-form__input--pill .ve-opt-price {
-  color: inherit;
+  color: var(--ve-accent);
   font-weight: 700;
   white-space: nowrap;
 }

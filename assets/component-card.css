@@ -474,7 +474,7 @@
 }
 
 .card-information > .price {
-  color: var(--ve-quiet, rgb(var(--color-foreground)));
+  color: var(--ve-accent, rgb(var(--color-foreground)));
 }
 
 .card--horizontal .card-information > .price {

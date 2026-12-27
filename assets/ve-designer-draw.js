@@ -74,7 +74,7 @@
     odd: {},
     /* The words a drawing adds itself: sizes, "bank card", notes. A phone shows the whole picture smaller, so they are drawn
        bigger by `big`, which the engine works out from the picture's real size: never under 11px. 1 = as drawn on a computer.
-       `said` is where they stand, so a strip behind them knows how many lines there are. */
+       `said` is where they stand, so the ground's chevrons can make way (D.room). */
     big: 1,
     said: [],
     px: function (px) { return Math.round((D.big > 1 ? Math.max(12, px) : px) * D.big * 10) / 10; },
@@ -126,12 +126,34 @@
       return s;
     },
     grounds: [],
-    /* The Vector Edge stage: a fade from Deep blue to Oxford (or from white to pale blue), with nothing drawn on it, so the
-       customer's design is the only thing to look at. Keep in step with ve-stage-ground.svg and -light.svg. */
+    /* The Vector Edge stage: navy gradient, the logo chevron as a texture that clears behind the
+       work, yellow in the far corner. Keep in step with ve-stage-ground.svg and -light.svg. */
     ground: function (light) {
       if (D.grounds[light ? 1 : 0]) return D.grounds[light ? 1 : 0];   /* the same picture for every redraw: made once */
-      var id = 'vedb' + (light ? 'l' : 'd');
-      return D.grounds[light ? 1 : 0] = '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" gradientTransform="scale(600 400)" x1="0" y1="0" x2="1" y2="1">' + (light ? D.fade('#FFFFFF', '#E9EDF6', 0, .9) : D.fade('#00338F', '#00205C', 0, .9)) + '</linearGradient></defs><rect width="600" height="400" fill="url(#' + id + ')"/>';
+      var id = light ? 'l' : 'd', a = light ? '#FFFFFF' : '#00338F', b = light ? '#E9EDF6' : '#00205C', c = light ? '#C9D6EE' : '#0A48B8', y = light ? '#0057FF' : '#E5E521';
+      var ch = '<path d="M-3 17l10 15l44-30M-63 17l10 15l44-30M57 17l10 15l44-30" fill="none" stroke-width="2.4" stroke="';
+      var tile = function (n, col) { return '<pattern id="' + n + id + '" width="60" height="44" patternUnits="userSpaceOnUse" patternTransform="translate(4.5 6)">' + ch + col + '"/></pattern>'; };
+      return D.grounds[light ? 1 : 0] = '<defs><linearGradient id="vedb' + id + '" gradientUnits="userSpaceOnUse" gradientTransform="scale(600 400)" x1="0" y1="0" x2="1" y2="1">' + D.fade(a, b, 0, .9) + '</linearGradient>' +
+        tile('vedc', c) + tile('vedk', y) +
+        '<radialGradient id="vedf' + id + '" cx=".46" cy=".46" r=".78">' + D.fade('#000000', '#ffffff', .24, 1) + '</radialGradient><mask id="vedm' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedf' + id + ')"/></mask>' +
+        '<linearGradient id="vedy' + id + '" x1="1" y1="1" x2=".8" y2=".62">' + D.fade('#ffffff', '#000000', 0, 1) + '</linearGradient><mask id="vedn' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="400"><rect width="600" height="400" fill="url(#vedy' + id + ')"/></mask></defs>' +
+        '<rect width="600" height="400" fill="url(#vedb' + id + ')"/><rect width="600" height="400" fill="url(#vedc' + id + ')" mask="url(#vedm' + id + ')"/><rect width="600" height="400" fill="url(#vedk' + id + ')" mask="url(#vedn' + id + ')"/>';
+    },
+    /* no chevron runs through a letter: each one that touches a word is left out whole */
+    CHEV: (function () { var P = [], i; for (i = 0; i <= 5; i++) P.push([-3 + 2 * i, 17 + 3 * i]); for (i = 1; i <= 15; i++) P.push([7 + 44 * i / 15, 32 - 2 * i]); return P; })(),
+    room: function (svg) {
+      D.grounds.forEach(function (g, n) {
+        if (!g || svg.indexOf(g) < 0) return;
+        var gone = {}, p = '';
+        D.said.forEach(function (b) {
+          for (var j = Math.floor((b[1] - 46) / 44); j <= Math.floor(b[3] / 44); j++) for (var i = Math.floor((b[0] - 60) / 60); i <= Math.floor((b[2] + 10) / 60); i++) {
+            if (gone[i + ' ' + j] || !D.CHEV.some(function (q) { var x = 60 * i + 4.5 + q[0], y = 44 * j + 6 + q[1]; return x > b[0] - 7 && x < b[2] + 7 && y > b[1] - 6 && y < b[3] + 6; })) continue;
+            gone[i + ' ' + j] = 1; p += 'M' + (60 * i - .5) + ' ' + (44 * j + 6) + 'h59v35h-59z';
+          }
+        });
+        if (p) svg = svg.replace(g, function () { return g + '<path d="' + p + '" fill="url(#vedb' + (n ? 'l' : 'd') + ')"/>'; });
+      });
+      return svg;
     },
     /* A lit room seen through glass. Frost only reads as frost when there is something
        behind it to blur, so the frosted products draw this sharp, then again blurred and
@@ -155,7 +177,7 @@
     plate: function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#00205C" opacity=".78"/>'; },
     /* stage flips light when the vinyl is too dark to see */
     isLight: function (hex) { return D.lum(hex) < 85; },
-    ink: function (light) { return light ? '#00205C' : '#F7F7F5'; },
+    ink: function (light) { return light ? '#00205C' : '#E5E521'; },
     /* a size line and its size, both kept inside the picture */
     dimH: function (x1, x2, y, label, light) { var c = D.ink(light), t = 4 + 13 * D.big; y = Math.min(y, 396 - t); return '<path d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + x1 + ' ' + (y - 5) + 'v10M' + x2 + ' ' + (y - 5) + 'v10" stroke="' + c + '" stroke-width="' + 1.2 * D.big + '" fill="none"/>' + D.word((x1 + x2) / 2, y + t, label, 13, c); },
     dimV: function (x, y1, y2, label, light) {

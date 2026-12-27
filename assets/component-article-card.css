@@ -58,10 +58,9 @@
   margin-bottom: 0.6rem;
 }
 
-/* no box round a post, so its words start on the picture's left edge */
 .blog-articles .article-card .card__information,
 .blog__posts .article-card .card__information {
-  padding: 1.4rem 0 0;
+  padding: var(--ve-pad, 2.4rem);
 }
 
 .article-card__info {
