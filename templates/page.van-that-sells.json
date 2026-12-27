@@ -15,8 +15,8 @@
         "stack-1": {
           "type": "stack",
           "settings": {
-            "title": "Drawn for your van, with two rounds of changes",
-            "line": "Your logo and colours on the exact make and length you drive.",
+            "title": "Custom design + two revision rounds",
+            "line": "Your logo, colours and layout drawn for your exact van.",
             "worth": "included",
             "included": true
           }
@@ -34,7 +34,7 @@
           "type": "stack",
           "settings": {
             "title": "Mobile fitting at your address",
-            "line": "Half a day to a day, on your drive or in your yard.",
+            "line": "Half a day to a day. You keep working, the van stays home.",
             "worth": "included",
             "included": true
           }
@@ -244,10 +244,6 @@
         "step_4": "If a letter lifts later, tell us and we come back.",
         "form_sub": "The mockup is free. If you don’t like it, that’s the end of it.",
         "proof_h2": "VANS AND CARS WE HAVE LETTERED",
-        "how_h2": "FROM YOUR PHOTO TO THE FITTED VAN",
-        "step_2": "Tell us what to move or change. Two rounds are included.",
-        "faq_h2": "WHAT VAN OWNERS ASK US",
-        "form_h2": "SEE IT ON YOUR OWN VAN FIRST",
         "bands_h2": "THE FULL PACKAGE, BY SIZE OF VAN",
         "bands_footnote": "Cars and pickups from £795, priced from your photo. Three or more matching vans: 10% off. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes.",
         "way3_text": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes."

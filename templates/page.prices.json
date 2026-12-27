@@ -252,7 +252,7 @@
           "type": "group",
           "settings": {
             "title": "Order online",
-            "intro": "You set it up to scale and the price changes as you go. Posted UK-wide: £5.99, free from £50.",
+            "intro": "Design it yourself, see it to scale and see the price before you pay. Posted UK-wide: £5.99, free from £50.",
             "link_label": "See all designers",
             "link_url": "/pages/design-online"
           }
@@ -383,7 +383,7 @@
       "settings": {
         "eyebrow": "",
         "title": "WHAT IT COSTS",
-        "lead": "What our most common jobs start from, fitted in HA1 to HA6, UB8 to UB10 and WD3, with no VAT to add. Your own price comes with a free mockup, and it stays fixed.",
+        "lead": "Starting prices for our most common jobs, fitted in HA1 to HA6, UB8 to UB10 and WD3, with no VAT to add. Every fitted job starts with a free mockup and a fixed price, so you know the exact cost before you commit.",
         "footnote": "There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. Further than that, ask us. We are not VAT registered, so there is no VAT to add.",
         "cta_label": "Get a Free Mockup",
         "cta_url": "/pages/get-a-quote"

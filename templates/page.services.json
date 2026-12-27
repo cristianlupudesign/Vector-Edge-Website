@@ -14,9 +14,9 @@
       "settings": {
         "color_scheme": "scheme-1",
         "eyebrow": "",
-        "title": "Signwriting, signs and stickers from Ruislip",
+        "title": "What we do",
         "note": "Pictures with the KERVO name show example designs.",
-        "intro": "Lettering for vans, shop windows and office glass is fitted at your address across West London. Stickers, labels and workwear come in the post.",
+        "intro": "Cut-vinyl signwriting for vans, shop windows and office glass, plus signs, stickers and workwear. Designed and cut in Ruislip, fitted across West London.",
         "padding_top": 64,
         "padding_bottom": 40,
         "title_h1": true
@@ -57,7 +57,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-photo-stickers.jpg",
             "title": "Stickers & Labels",
-            "text": "Decals, labels, QR codes and review plates. You set them up online, to scale, and we post them UK-wide.",
+            "text": "Design online, see it to scale and see the price before you pay. Decals, labels, QR codes and review plates, posted UK-wide.",
             "link": "/pages/design-online",
             "link_label": "Design online"
           }
@@ -96,8 +96,8 @@
       "type": "ve-cta",
       "settings": {
         "color_scheme": "scheme-2",
-        "title": "Say it in your own words",
-        "text": "“The door needs our opening hours on it” is enough to start. We say what to use and send a free mockup and price within 48 hours.",
+        "title": "Not sure what you need?",
+        "text": "Tell us about your job and we will recommend the right option, with a free mockup and price within 48 hours.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote",
         "button_label_2": "Browse the Shop",
