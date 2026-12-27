@@ -65,6 +65,7 @@
   .shot img { display: block; max-width: 100%; max-height: 420px; width: auto; height: auto; box-shadow: 0 1px 2px rgba(0,16,46,.18), 0 6px 18px rgba(0,16,46,.12); }
   .shot.cut img { box-shadow: none; filter: drop-shadow(0 3px 8px rgba(0,16,46,.2)); }
   .shot figcaption { margin-top: 6px; font-size: 14px; font-weight: 500; text-align: center; }
+  .set > .state { margin: 12px 0 0; font-size: 15px; } .set > .state:empty { display: none; }
   .pick { display: grid; gap: 8px; justify-items: center; } .item > .more + .more { padding-top: 0; }
   .shot.svg img { box-shadow: none; padding: 14px; background: #fff; width: 100%; }
   .shot.svg.dark img { background: #00205C; }
@@ -78,7 +79,7 @@
   .files span { min-width: 0; overflow-wrap: anywhere; } .files small { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .save { flex: none; min-width: 84px; min-height: 44px; padding: 4px 16px 0; border: 0; border-radius: 0; background: #E5E521; color: #00205C; font: 400 18px/1 var(--display); letter-spacing: .02em; cursor: pointer; }
   .save:hover { background: #F0F05A; } .save:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .save[disabled] { opacity: .6; cursor: default; }
-  .no-save .files .save, .no-save .pick .save { display: none; }
+  .no-save .files .save, .no-save .pick .save, .no-save .set > .files { display: none; }
   .lead { max-width: 60ch; margin: -6px 0 14px; } .wg { border-top: 1px solid var(--tray); padding: 14px 0; } .wg .words { margin-top: 14px; }
   .word p { white-space: pre-line; margin: 0 18px 14px; font-size: 16px; } .word .save { align-self: flex-start; margin: auto 18px 2px; }
   .words + .words { margin-top: 22px; }
@@ -132,11 +133,38 @@
     }
     if (!downloads) { wait(b, 'Not yet'); return; }
     try {
-      const file = b.dataset.file; const r = await fetch(file); if (!r.ok) throw new Error(r.status);
-      const data = await r.blob();
-      await downloads.save({ filename: file.split('/').pop(), data }); wait(b, 'Saved');
+      const d = b.closest('[data-pack]'); let filename, data;
+      if (d) { const rows = await pack(d), n = [...d.querySelectorAll('.pick .save')].indexOf(b); [filename, data] = n < 0 ? [d.dataset.zip, zip(rows)] : [rows[n].name, bytes(rows[n].data)]; }
+      else { const r = await fetch(b.dataset.file); if (!r.ok) throw new Error(r.status); filename = b.dataset.file.split('/').pop(); data = await r.blob(); }
+      await downloads.save({ filename, data }); wait(b, 'Saved');
     } catch (err) { wait(b, err?.code === 'declined' ? 'Not saved' : err?.code === 'rate_limited' ? 'Wait a bit' : 'Try again', 2500); }
   });
+  // A group of pictures is one file: [{ name, title, data }, ...]. It is fetched when its fold is opened.
+  const packs = new Map(), bytes = (uri) => Uint8Array.from(atob(uri.slice(uri.indexOf(',') + 1)), (c) => c.charCodeAt(0));
+  const pack = (d) => { const f = d.dataset.pack; if (!packs.has(f)) packs.set(f, fetch(f).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((err) => { packs.delete(f); throw err; })); return packs.get(f); };
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+  document.addEventListener('toggle', async (e) => {
+    const d = e.target; if (!d.open || !d.dataset?.pack) return;
+    const box = d.querySelector('.shots'), state = d.querySelector('.state'); if (box.children.length) return;
+    state.textContent = 'Getting the pictures';
+    try {
+      const rows = await pack(d); state.textContent = ''; if (box.children.length) return;
+      box.append(...rows.map((r) => { const f = make('figure', { className: 'shot pick' }); f.append(make('img', { width: 1080, height: 1080, alt: r.title, src: r.data }), make('button', { type: 'button', className: 'save', textContent: 'Save', ariaLabel: 'Save: ' + r.title })); return f; }));
+    } catch { state.textContent = 'The pictures didn’t load. Close this and open it again.'; }
+  }, true);
+  // A plain ZIP, nothing squeezed: the pictures are small already.
+  const crc = (b) => { let c = -1; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; };
+  const zip = (rows) => {
+    const now = new Date(), day = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate(), out = [], dir = []; let at = 0, end = 0;
+    const head = (...f) => { const v = new DataView(new ArrayBuffer(f.reduce((s, [n]) => s + n, 0))); let p = 0; for (const [n, x] of f) { n === 2 ? v.setUint16(p, x, true) : v.setUint32(p, x, true); p += n; } return v; };
+    for (const r of rows) {
+      const b = bytes(r.data), n = new TextEncoder().encode(r.name), same = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, day], [4, crc(b)], [4, b.length], [4, b.length], [2, n.length], [2, 0]];
+      out.push(head([4, 0x04034b50], ...same), n, b);
+      dir.push(head([4, 0x02014b50], [2, 20], ...same, [2, 0], [2, 0], [2, 0], [4, 0], [4, at]), n);
+      at += 30 + n.length + b.length; end += 46 + n.length;
+    }
+    return new Blob([...out, ...dir, head([4, 0x06054b50], [2, 0], [2, 0], [2, rows.length], [2, rows.length], [4, end], [4, at], [2, 0])]);
+  };
   let downloads = null;
   (async () => { try { downloads = await self.claude?.use('downloads') ?? null; } catch {} if (!downloads) document.body.classList.add('no-save'); })();
 }

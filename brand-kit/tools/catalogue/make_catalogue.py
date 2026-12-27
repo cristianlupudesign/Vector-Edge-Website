@@ -1,8 +1,9 @@
 """Build the brand kit catalogue page (catalogue-build/vector-edge-brand-kit.html) from manifest/*.json.
 Run from anywhere: python3 brand-kit/tools/catalogue/make_catalogue.py  (needs Pillow).
 In the manifest a file can have the name to show after a bar: "print/56-labels.pdf|A6 labels". "sets" is for many pictures in
-groups: {"Vans and cars": ["artwork/a.png|Van lettering", ...]}, one fold per group with a Save button under every picture."""
-import json, glob, os, html, re, shutil
+groups: {"Vans and cars": ["artwork/a.png|Van lettering", ...]}, one fold per group with a Save button under every picture and
+one for all of them. "save_as" is how their saved names begin. The page on claude.ai can hold 512 files, so each group is one file."""
+import base64, json, glob, os, html, re, shutil
 from PIL import Image
 KIT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 OUT=os.path.join(KIT,'catalogue-build')   # the browsable catalogue page + images (not committed)
@@ -44,9 +45,8 @@ def served(f):
 def pics(it):
     # phone and ad pictures are their own previews, so nothing is stored twice
     o=[x.split('|')[0] for x in it.get('outputs',[])]
-    if o and all(x.startswith(('digital/ads','artwork/53','artwork/54','artwork/34','artwork/56b')) and x.endswith(('.jpg','.png')) for x in o): return [(served(os.path.join(KIT,x)),x) for x in o]
-    own={x.split('|')[0] for s in it.get('sets',{}).values() for x in s}
-    return [(served(os.path.join(KIT,p)) if p in own else thumb(p),p) for p in it.get('previews',[]) if os.path.exists(os.path.join(KIT,p))]
+    if o and all(x.startswith(('digital/ads','artwork/53','artwork/54','artwork/34')) and x.endswith(('.jpg','.png')) for x in o): return [(served(os.path.join(KIT,x)),x) for x in o]
+    return [(served(os.path.join(KIT,p)) if p.endswith('.svg') and p in o else thumb(p),p) for p in it.get('previews',[]) if os.path.exists(os.path.join(KIT,p))]
 def cut(s):
     # a round sticker has no corners, so no square shadow behind it
     if s.endswith('.svg'): return ''
@@ -68,13 +68,15 @@ def save_list(it):
     ul='<ul class="files">'+''.join(rows)+'</ul>'
     return ul if len(rows)<=3 else f'<details><summary>{len(rows)} files to save</summary>{ul}</details>'
 def set_folds(it):
-    out=''
+    out=''; stem=os.path.basename(it['src']).rsplit('.',1)[0]; own=it.get('save_as','')
     for name,ps in it.get('sets',{}).items():
-        figs=''
+        rows=[]; total=0
         for o in ps:
-            o,_,label=o.partition('|'); rel=served(os.path.join(KIT,o))
-            figs+=f'<figure class="shot pick"><img src="{esc(rel)}"{dims(rel)} alt="{esc(label or nice(o,it))}" loading="lazy"><button type="button" class="save" data-file="{esc(rel)}">Save</button></figure>'
-        out+=f'<details class="more"><summary>{esc(name)}: {len(ps)} pictures</summary><div class="shots">{figs}</div></details>'
+            o,_,label=o.partition('|'); b=open(os.path.join(KIT,o),'rb').read(); total+=len(b); assert o.endswith('.png'),o
+            rows.append(json.dumps({'name':own+re.sub(r'^\d-','',os.path.basename(o)[len(stem)+1:]),'title':label or nice(o,it),'data':'data:image/png;base64,'+base64.b64encode(b).decode()},ensure_ascii=False))
+        slug=re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-'); rel=f'f/{stem}{"-"+slug if slug else ""}.json'
+        os.makedirs(OUT+'/f',exist_ok=True); open(OUT+'/'+rel,'w').write('[\n'+',\n'.join(rows)+'\n]\n'); files[rel]=OUT+'/'+rel
+        out+=f'<details class="more set" data-pack="{rel}" data-zip="{own}{slug or "pictures"}.zip"><summary>{esc(name)+": " if name else "All "}{len(ps)} pictures</summary><ul class="files"><li><button type="button" class="save">Save</button><span>All {len(ps)} in one file <small>ZIP, {size(total)}</small></span></li></ul><p class="state" role="status"></p><div class="shots"></div></details>'
     return out
 def size(b): return f'{b/1048576:.1f} MB' if b>=1048576 else f'{max(1,round(b/1024))} KB'
 secs=[]; nav=[]; count=0

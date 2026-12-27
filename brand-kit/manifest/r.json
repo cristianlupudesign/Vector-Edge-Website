@@ -37,6 +37,7 @@
    "artwork/55b-round-pictures-3-printed-stickers.png",
    "artwork/55b-round-pictures-4-pitchside.png"
   ],
+  "save_as": "vector-edge-",
   "sets": {
    "Vans and cars": [
     "artwork/55b-round-pictures-1-van-signwriting.png|Van signwriting, West London",
@@ -170,34 +171,30 @@
   "title": "Fitting guide pictures",
   "group": "To send by email and WhatsApp",
   "size": "1080×1080 px · 12 pictures",
-  "outputs": [
-   "artwork/56b-guide-pictures-cut-vinyl.png|Cut vinyl",
-   "artwork/56b-guide-pictures-printed.png|Stickers and labels",
-   "artwork/56b-guide-pictures-glass.png|Window film and posters",
-   "artwork/56b-guide-pictures-floor.png|Floor graphics",
-   "artwork/56b-guide-pictures-magnets.png|Magnets",
-   "artwork/56b-guide-pictures-banners.png|Banners and canvas",
-   "artwork/56b-guide-pictures-signs.png|Signs and plaques",
-   "artwork/56b-guide-pictures-tags.png|NFC and QR tags",
-   "artwork/56b-guide-pictures-workwear.png|Workwear and kit",
-   "artwork/56b-guide-pictures-fitted.png|Fitted by us",
-   "artwork/56b-guide-pictures-all.png|Every guide",
-   "artwork/56b-guide-pictures-help.png|Stuck? Send us a photo"
-  ],
+  "outputs": [],
   "previews": [
    "artwork/56b-guide-pictures-cut-vinyl.png",
    "artwork/56b-guide-pictures-printed.png",
    "artwork/56b-guide-pictures-glass.png",
-   "artwork/56b-guide-pictures-floor.png",
-   "artwork/56b-guide-pictures-magnets.png",
-   "artwork/56b-guide-pictures-banners.png",
-   "artwork/56b-guide-pictures-signs.png",
-   "artwork/56b-guide-pictures-tags.png",
-   "artwork/56b-guide-pictures-workwear.png",
-   "artwork/56b-guide-pictures-fitted.png",
-   "artwork/56b-guide-pictures-all.png",
-   "artwork/56b-guide-pictures-help.png"
+   "artwork/56b-guide-pictures-floor.png"
   ],
+  "save_as": "vector-edge-guide-",
+  "sets": {
+   "": [
+    "artwork/56b-guide-pictures-cut-vinyl.png|Cut vinyl",
+    "artwork/56b-guide-pictures-printed.png|Stickers and labels",
+    "artwork/56b-guide-pictures-glass.png|Window film and posters",
+    "artwork/56b-guide-pictures-floor.png|Floor graphics",
+    "artwork/56b-guide-pictures-magnets.png|Magnets",
+    "artwork/56b-guide-pictures-banners.png|Banners and canvas",
+    "artwork/56b-guide-pictures-signs.png|Signs and plaques",
+    "artwork/56b-guide-pictures-tags.png|NFC and QR tags",
+    "artwork/56b-guide-pictures-workwear.png|Workwear and kit",
+    "artwork/56b-guide-pictures-fitted.png|Fitted by us",
+    "artwork/56b-guide-pictures-all.png|Every guide",
+    "artwork/56b-guide-pictures-help.png|Stuck? Send us a photo"
+   ]
+  },
   "notes": "Send the one that matches the order. To paste a link instead, add the ending to vectoredge.co.uk/pages/guides: #cut-vinyl, #printed, #glass, #floor, #magnets, #banners, #signs, #tags, #workwear or #fitted."
  },
  {
