@@ -14,7 +14,6 @@
   .logo { position: absolute; left: 20mm; top: 21mm; width: 88mm; }
   .page h1 { top: 62mm; font-size: 95pt; }
   .art { position: absolute; left: 0; right: 0; top: 160mm; height: 114mm; }
-  .art svg { display: block; width: 100%; height: 100%; }
   .k-cap { zoom: 1.9; }
   .rows { top: 279mm; }
   .rows .k-row { padding: 4mm 0 3.4mm; border-bottom-width: .4mm; }
@@ -33,7 +32,7 @@
     <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
     <h1 class="m k-h1">Christmas<br>graphics for your<br><span class="hi">shop window</span></h1>
     <!-- swap for a photo of a window you have done: 303 × 114 mm -->
-    <div class="art"><svg data-xmas="1" viewBox="0 0 303 114"></svg><div class="k-cap">Example design</div></div>
+    <div class="art" data-xmas="1"><div class="k-cap">Example design</div></div>
     <div class="m rows">
       <div class="k-row"><div class="k-t">Cut vinyl, fitted in a morning this December</div></div>
       <div class="k-row"><div class="k-t">Removes cleanly in January</div></div>
@@ -49,7 +48,7 @@
     <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
     <h1 class="m k-h1">Lettering<br>for your<br><span class="hi">shop window</span></h1>
     <!-- swap for a photo of a window you have done: 303 × 114 mm -->
-    <div class="art"><svg viewBox="0 0 303 114"></svg><div class="k-cap">Example shop front</div></div>
+    <div class="art"><div class="k-cap">Example shop front</div></div>
     <div class="m rows">
       <div class="k-row"><div class="k-t">Window lettering, fitted</div><div class="k-price"><small>From</small>£180</div></div>
       <div class="k-row"><div class="k-t">Opening hours, logos, frosting, safety bands</div></div>
@@ -62,7 +61,7 @@
   </section>
 
 <script>
-  document.querySelectorAll('.art svg').forEach((el) => { el.innerHTML = VE_SEASON.shopfront(303, 114, { xmas: !!el.dataset.xmas }); });
+  document.querySelectorAll('.art').forEach((el) => VE_SEASON.shopfront(el, { xmas: !!el.dataset.xmas }));
 </script>
 </body>
 </html>

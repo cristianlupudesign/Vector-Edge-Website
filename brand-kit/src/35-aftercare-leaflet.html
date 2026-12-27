@@ -6,6 +6,7 @@
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="303mm 216mm">
 <link rel="stylesheet" href="../assets/shared.css">
+<script src="../assets/stock/icons.js"></script>
 <style>
   /* A4 roll-fold (tri-fold) to DL. 297 x 210 mm trim + 3 mm bleed = 303 x 216 mm.
      Outside (trim): flap 97 | back 100 | cover 100.  Inside (trim): 100 | 100 | 97.
@@ -22,9 +23,10 @@
   .k-h2 { font-size: 24pt; }
   .k-txt { font-size: 9.3pt; line-height: 1.38; text-wrap: pretty; }
   .hd { display: flex; gap: 3.4mm; align-items: center; min-height: 17mm; }
-  .hd svg { width: 13mm; height: 13mm; flex: none; }
+  .hd .ic { width: 13mm; height: 13mm; padding: 2.3mm; flex: none; background: var(--ve-oxford); color: var(--ve-yellow); }
+  .hd .ic svg { display: block; width: 100%; height: 100%; }
   .hd.sm { min-height: 0; margin-top: 7.5mm; }
-  .hd.sm svg { width: 10mm; height: 10mm; }
+  .hd.sm .ic { width: 10mm; height: 10mm; padding: 1.7mm; }
   .lead { margin: 3mm 0 2mm; }
   .tips { list-style: none; }
   .tips li { padding: 2.9mm 0; border-bottom: .25mm solid var(--ve-rule); }
@@ -75,22 +77,12 @@
   <div class="screen-label">Aftercare leaflet · A4 roll fold to DL · page 1 outside (flap | back | cover) · page 2 inside</div>
 
   <!-- Icons: white line on Oxford, one yellow stroke -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-van" viewBox="0 0 48 48"><rect width="48" height="48" fill="#00205C"/><path d="M7 31V15h22v16M29 20h7l5 6v5h-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 31h3m8 0h14" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="32" r="3.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="35" cy="32" r="3.2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 20h13" stroke="#E5E521" stroke-width="2.6"/></symbol>
-      <symbol id="i-window" viewBox="0 0 48 48"><rect width="48" height="48" fill="#00205C"/><path d="M8 13h32v24H8z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8 13l4-5h24l4 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 23h22" stroke="#E5E521" stroke-width="2.6"/><path d="M13 28h14" stroke="#fff" stroke-width="2.2"/></symbol>
-      <symbol id="i-door" viewBox="0 0 48 48"><rect width="48" height="48" fill="#00205C"/><path d="M14 7h20v34H14z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14 22h20M14 27h20" stroke="#E5E521" stroke-width="2.4"/><path d="M30 31v5" stroke="#fff" stroke-width="2.2"/></symbol>
-      <symbol id="i-sign" viewBox="0 0 48 48"><rect width="48" height="48" fill="#00205C"/><path d="M8 11h32v18H8z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M17 29v10M31 29v10" stroke="#fff" stroke-width="2.2"/><path d="M13 18h22" stroke="#E5E521" stroke-width="2.6"/><path d="M13 23h14" stroke="#fff" stroke-width="2.2"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 48 48"><rect width="48" height="48" fill="#00205C"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M24 16v8l6 4" fill="none" stroke="#E5E521" stroke-width="2.6" stroke-linecap="square"/></symbol>
-      <symbol id="i-swap" viewBox="0 0 48 48"><rect width="48" height="48" fill="#00205C"/><path d="M11 19h24l-5-5M37 29H13l5 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 19h10" stroke="#E5E521" stroke-width="2.6"/></symbol>
-    </defs>
-  </svg>
 
   <!-- ================= OUTSIDE ================= -->
   <section class="page out bg-paper">
     <!-- inside flap (folds in, read first on opening) -->
     <div class="panel a">
-      <div class="hd"><svg><use href="#i-clock"/></svg><h2 class="k-h2">The first<br>3 days</h2></div>
+      <div class="hd"><span class="ic" data-ic="clock"></span><h2 class="k-h2">The first<br>3 days</h2></div>
       <p class="lead k-txt k-soft">Let it settle in.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Hold off washing</div>No washing, car wash or window cleaning for 3 days. Let the adhesive settle.</li>
@@ -142,7 +134,7 @@
   <!-- ================= INSIDE ================= -->
   <section class="page in bg-paper">
     <div class="panel a">
-      <div class="hd"><svg><use href="#i-van"/></svg><h2 class="k-h2">Vans and<br>vehicles</h2></div>
+      <div class="hd"><span class="ic" data-ic="van"></span><h2 class="k-h2">Vans and<br>vehicles</h2></div>
       <p class="lead k-txt k-soft">Wash by hand, gently.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Mild soapy water</div>Use a soft cloth or brush, then rinse with clean water.</li>
@@ -154,21 +146,21 @@
     </div>
 
     <div class="panel b">
-      <div class="hd"><svg><use href="#i-window"/></svg><h2 class="k-h2">Shop windows,<br>office glass</h2></div>
+      <div class="hd"><span class="ic" data-ic="shop"></span><h2 class="k-h2">Shop windows,<br>office glass</h2></div>
       <p class="lead k-txt k-soft">Soft cloth, no blades.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Gentle clean</div>Soft cloth and soapy water only.</li>
         <li><div class="k-t">No scrapers on the vinyl</div>Window scrapers, blades and scourers will lift or cut the letters. Work around the graphics, not across them.</li>
         <li><div class="k-t">Ice and condensation</div>Let it clear or wipe it with a cloth. Never scrape a graphic.</li>
       </ul>
-      <div class="hd sm"><svg><use href="#i-door"/></svg><h2 class="k-h3">Frosted film<br>and safety bands</h2></div>
+      <div class="hd sm"><span class="ic" data-ic="door"></span><h2 class="k-h3">Frosted film<br>and safety bands</h2></div>
       <ul class="tips k-txt"><li><div class="k-t">Wipe, don’t scrub</div>Frosted film marks if it’s scrubbed. Wipe it gently with a damp cloth and dry it off.</li></ul>
-      <div class="hd sm" style="margin-top:4mm"><svg><use href="#i-sign"/></svg><h2 class="k-h3">Signs<br>and stickers</h2></div>
+      <div class="hd sm" style="margin-top:4mm"><span class="ic" data-ic="sign"></span><h2 class="k-h3">Signs<br>and stickers</h2></div>
       <ul class="tips k-txt"><li><div class="k-t">Damp cloth</div>A wipe with a damp cloth is all they need. No glass cleaner or alcohol on acrylic: it clouds the surface.</li></ul>
     </div>
 
     <div class="panel c last">
-      <div class="hd"><svg><use href="#i-swap"/></svg><h2 class="k-h2">Changes<br>and removal</h2></div>
+      <div class="hd"><span class="ic" data-ic="swap"></span><h2 class="k-h2">Changes<br>and removal</h2></div>
       <p class="lead k-txt k-soft">New van, same design.</p>
       <ul class="tips k-txt">
         <li><div class="k-t">Removes cleanly</div>Our vinyl comes off cleanly when it’s time. Let us take it off so the paint is looked after.</li>
@@ -187,5 +179,6 @@
 
     <div class="fold" style="left:103mm"></div><div class="fold" style="left:203mm"></div>
   </section>
+<script>document.querySelectorAll('[data-ic]').forEach((e) => { e.innerHTML = VE_ICON(e.dataset.ic); });</script>
 </body>
 </html>

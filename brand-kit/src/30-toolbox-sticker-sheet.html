@@ -6,6 +6,7 @@
 <meta name="ve:kind" content="print">
 <meta name="ve:page" content="210mm 297mm">
 <link rel="stylesheet" href="../assets/shared.css">
+<script src="../assets/stock/icons.js"></script>
 <style>
   /* A4 print-and-cut sticker sheet. Page 1 = artwork. Page 2 = cut lines only
      (same positions) for the cutter. Each sticker carries 1.5 mm bleed past its cut line. */
@@ -41,6 +42,7 @@
   /* COMPARTMENT */
   .comp { width: 60mm; height: 17mm; }
   .comp img { position: absolute; left: 5mm; top: 6.7mm; width: 7.6mm; }
+  .comp svg { position: absolute; left: 4.6mm; top: 5.8mm; width: 8.4mm; height: 8.4mm; color: var(--ve-yellow); }
   .comp .k-h3 { position: absolute; left: 15mm; top: 7.2mm; font-size: 14.5pt; line-height: 1; white-space: nowrap; }
   .comp .write { box-shadow: inset 0 0 0 1mm var(--ve-tint); } /* in the bleed only: shows where a white sticker is, cut away */
   .comp .write i { position: absolute; left: 15mm; right: 6mm; bottom: 5.6mm; border-bottom: .3mm solid var(--ve-field); }
@@ -111,8 +113,9 @@
                  'IPA &amp; solvents', 'Application fluid', ''];
   const prop = () => `<div class="st prop"><div class="art bg-oxford"><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><div class="k-h3">Property of Vector Edge</div><div class="k-txt">If found, please call</div><div class="k-lab">07348 580 359</div><div class="k-edge"></div></div></div>`;
   const sharp = () => `<div class="st sharp"><div class="art bg-yellow"><svg viewBox="0 0 100 88" aria-hidden="true"><path d="M50 4 L96 84 L4 84 Z" fill="#00205C"/><path d="M50 20 L83 77 L17 77 Z" fill="#E5E521"/><path d="M45.5 36 L54.5 36 L53 60 L47 60 Z" fill="#00205C"/><circle cx="50" cy="68" r="4.4" fill="#00205C"/></svg><div class="k-h2">Sharp blades<br>inside</div><div class="k-txt">Handle with care. Blades capped.</div></div></div>`;
-  const comp = (n) => n
-    ? `<div class="st comp"><div class="art bg-oxford"><img src="../assets/logo-mark.svg" alt=""><div class="k-h3">${n}</div></div></div>`
+  const pics = ['squeegee', 'knife', 'blade', 'tape', 'maskingtape', 'measure', 'heatgun', 'spray', 'magnet', 'glove', 'marker', 'offcuts', 'solvent', 'fluid', ''];
+  const comp = (n, i) => n
+    ? `<div class="st comp"><div class="art bg-oxford">${VE_ICON(pics[i])}<div class="k-h3">${n}</div></div></div>`
     : `<div class="st comp"><div class="art bg-white write"><img src="../assets/logo-mark.svg" alt=""><i></i></div></div>`;
   const tag = () => `<div class="st tag"><div class="art bg-oxford"><img src="../assets/logo-mark.svg" alt=""><div class="k-t">Vector Edge</div><div class="k-lab">07348 580 359</div><div class="w"></div></div></div>`;
   const ghs = (f) => `<div class="st diamond"><div class="art"><img src="../assets/ghs/${f}.svg" alt=""></div></div>`;
@@ -121,7 +124,7 @@
     pg.appendChild(tpl.content.cloneNode(true));
     pg.querySelector('#prop').innerHTML = prop() + prop();
     pg.querySelector('#sharp').innerHTML = sharp() + sharp();
-    [0, 1, 2, 3, 4].forEach((r) => { pg.querySelector('#comp' + (r + 1)).innerHTML = names.slice(r * 3, r * 3 + 3).map(comp).join(''); });
+    [0, 1, 2, 3, 4].forEach((r) => { pg.querySelector('#comp' + (r + 1)).innerHTML = names.slice(r * 3, r * 3 + 3).map((n, c) => comp(n, r * 3 + c)).join(''); });
     pg.querySelector('#tags1').innerHTML = [1, 2, 3, 4].map(tag).join('');
     pg.querySelector('#tags2').innerHTML = [1, 2, 3, 4].map(tag).join('');
     pg.querySelector('#ghs').innerHTML = [...Array(6)].map(() => ghs('ghs02-flame')).join('') + [...Array(6)].map(() => ghs('ghs07-exclamation')).join('');

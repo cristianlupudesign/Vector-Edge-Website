@@ -25,8 +25,9 @@
   }
   .veg h3 { font-size:2.1rem; line-height:1.25; text-transform:uppercase; margin:0 0 1.2rem; }
   .veg__steps { list-style:none; counter-reset:s; margin:0; padding:0; max-width:72ch; }
-  .veg__steps li { counter-increment:s; position:relative; padding:0 0 1.4rem 3.4rem; font-size:1.65rem; line-height:1.5; }
-  .veg__steps li::before { content:counter(s); position:absolute; left:0; top:0; font:400 2.7rem/1 var(--font-heading-family); color:var(--ve-accent); }
+  .veg__steps li { counter-increment:s; position:relative; min-height:4.8rem; padding:0 0 0 6.4rem; margin:0 0 1.8rem; font-size:1.65rem; line-height:1.5; }
+  .veg__steps li::before { content:''; position:absolute; left:0; top:.2rem; width:4.8rem; height:4.8rem; background:var(--ve-ink) url({{ 've-guide-icons.webp' | asset_url }}) calc(var(--i) * -4.8rem) 0 / auto 4.8rem no-repeat; }
+  .veg__steps b::before { content:counter(s) ' '; font:400 2.4rem/1 var(--font-heading-family); color:var(--ve-accent); }
   .veg__ticks { list-style:none; margin:0; padding:0; }
   .veg__ticks li { position:relative; padding:0 0 1rem 2.6rem; font-size:1.6rem; line-height:1.5; }
   .veg__ticks li::before { content:''; position:absolute; left:0; top:.4em; width:1.2rem; height:.7rem; border:solid var(--ve-accent); border-width:0 0 3px 3px; transform:rotate(-45deg); }
@@ -101,12 +102,12 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Clean and dry.</b> Wash with soapy water, rinse, and dry fully. No polish or wax on the surface.</li>
-            <li><b>Not too cold.</b> Fit above 10°C, out of the rain and wind.</li>
-            <li><b>Tape a hinge.</b> Hold it in place, check it’s level, then run a strip of masking tape across the middle.</li>
-            <li><b>One half at a time.</b> Lift one half, peel the backing away up to the hinge and cut it off. Lay the vinyl down and press it with a squeegee or card, from the hinge outwards, in firm overlapping strokes.</li>
-            <li><b>Then the other half.</b> Remove the hinge tape, lift the other half, peel off the rest of the backing and press it down the same way.</li>
-            <li><b>Peel the top tape.</b> Rub over it once more, then peel the clear tape back on itself at a sharp angle, slowly. If a letter comes up with it, lay the tape back down, press, and try again.</li>
+            <li style="--i:0"><b>Clean and dry.</b> Wash with soapy water, rinse, and dry fully. No polish or wax on the surface.</li>
+            <li style="--i:1"><b>Not too cold.</b> Fit above 10°C, out of the rain and wind.</li>
+            <li style="--i:2"><b>Tape a hinge.</b> Hold it in place, check it’s level, then run a strip of masking tape across the middle.</li>
+            <li style="--i:3"><b>One half at a time.</b> Lift one half, peel the backing away up to the hinge and cut it off. Lay the vinyl down and press it with a squeegee or card, from the hinge outwards, in firm overlapping strokes.</li>
+            <li style="--i:4"><b>Then the other half.</b> Remove the hinge tape, lift the other half, peel off the rest of the backing and press it down the same way.</li>
+            <li style="--i:5"><b>Peel the top tape.</b> Rub over it once more, then peel the clear tape back on itself at a sharp angle, slowly. If a letter comes up with it, lay the tape back down, press, and try again.</li>
           </ol>
         </div>
         <div>
@@ -132,11 +133,11 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Clean and dry.</b> Wipe off grease and dust and let it dry. Stickers won’t hold on dirt.</li>
-            <li><b>Peel a corner.</b> Lift one edge off the backing, line it up and press that edge down.</li>
-            <li><b>Smooth it out.</b> Peel the rest of the backing as you go, pressing from the stuck edge across with a card or your thumb.</li>
-            <li><b>Curved surface?</b> On a hard hat or tool, start in the middle and smooth outwards. A little warmth from a hairdryer helps it settle.</li>
-            <li><b>Press the edges.</b> Go round every edge once more, firmly.</li>
+            <li style="--i:0"><b>Clean and dry.</b> Wipe off grease and dust and let it dry. Stickers won’t hold on dirt.</li>
+            <li style="--i:6"><b>Peel a corner.</b> Lift one edge off the backing, line it up and press that edge down.</li>
+            <li style="--i:4"><b>Smooth it out.</b> Peel the rest of the backing as you go, pressing from the stuck edge across with a card or your thumb.</li>
+            <li style="--i:7"><b>Curved surface?</b> On a hard hat or tool, start in the middle and smooth outwards. A little warmth from a hairdryer helps it settle.</li>
+            <li style="--i:8"><b>Press the edges.</b> Go round every edge once more, firmly.</li>
           </ol>
         </div>
         <div>
@@ -158,11 +159,11 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Spotless glass.</b> Clean with glass cleaner, then a dry lint-free cloth. Any dust shows through.</li>
-            <li><b>Which side?</b> One-way vision goes on the outside, print facing out. Two-sided stickers go on the inside of the glass. Posters can go inside or outside: you pick which when you order.</li>
-            <li><b>Self-adhesive:</b> tape it in place along the top, check it’s straight, then peel the backing down as you press from the top with a squeegee or card.</li>
-            <li><b>Static cling:</b> no glue. Lightly spray the glass with water, lay the cling on and squeegee the water out from the centre. It can be moved and used again.</li>
-            <li><b>Trimming one-way vision:</b> leave a 2–3 mm gap from rubber seals and frames, and use a sharp blade lightly so you don’t score the glass.</li>
+            <li style="--i:9"><b>Spotless glass.</b> Clean with glass cleaner, then a dry lint-free cloth. Any dust shows through.</li>
+            <li style="--i:10"><b>Which side?</b> One-way vision goes on the outside, print facing out. Two-sided stickers go on the inside of the glass. Posters can go inside or outside: you pick which when you order.</li>
+            <li style="--i:11"><b>Self-adhesive:</b> tape it in place along the top, check it’s straight, then peel the backing down as you press from the top with a squeegee or card.</li>
+            <li style="--i:12"><b>Static cling:</b> no glue. Lightly spray the glass with water, lay the cling on and squeegee the water out from the centre. It can be moved and used again.</li>
+            <li style="--i:13"><b>Trimming one-way vision:</b> leave a 2–3 mm gap from rubber seals and frames, and use a sharp blade lightly so you don’t score the glass.</li>
           </ol>
         </div>
         <div>
@@ -183,10 +184,10 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Clean, dry, no polish.</b> Mop the floor, let it dry fully. Freshly polished floors stop it sticking.</li>
-            <li><b>Smooth floors only.</b> Sealed concrete, tiles, vinyl and wood. Not carpet or rough paving, unless we made it for that.</li>
-            <li><b>Peel and press.</b> Peel the backing a little at a time and press from one edge across with a squeegee or card.</li>
-            <li><b>Edges down.</b> Press every edge firmly. Keep heavy traffic off it for a few hours if you can.</li>
+            <li style="--i:14"><b>Clean, dry, no polish.</b> Mop the floor, let it dry fully. Freshly polished floors stop it sticking.</li>
+            <li style="--i:15"><b>Smooth floors only.</b> Sealed concrete, tiles, vinyl and wood. Not carpet or rough paving, unless we made it for that.</li>
+            <li style="--i:16"><b>Peel and press.</b> Peel the backing a little at a time and press from one edge across with a squeegee or card.</li>
+            <li style="--i:8"><b>Edges down.</b> Press every edge firmly. Keep heavy traffic off it for a few hours if you can.</li>
           </ol>
         </div>
         <div>
@@ -207,10 +208,10 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Flat steel panel.</b> Magnets only hold on steel, so not on aluminium, plastic bumpers, creases, trims or handles.</li>
-            <li><b>Clean and dry.</b> Both the panel and the back of the magnet.</li>
-            <li><b>Lay it on whole.</b> Hold it by the top edge and let it touch down in one go. Don’t slide it on, it scratches.</li>
-            <li><b>No gaps.</b> Run your hand over it. Every edge should sit flat with no air under it.</li>
+            <li style="--i:17"><b>Flat steel panel.</b> Magnets only hold on steel, so not on aluminium, plastic bumpers, creases, trims or handles.</li>
+            <li style="--i:0"><b>Clean and dry.</b> Both the panel and the back of the magnet.</li>
+            <li style="--i:18"><b>Lay it on whole.</b> Hold it by the top edge and let it touch down in one go. Don’t slide it on, it scratches.</li>
+            <li style="--i:19"><b>No gaps.</b> Run your hand over it. Every edge should sit flat with no air under it.</li>
           </ol>
         </div>
         <div>
@@ -232,10 +233,10 @@
         <div>
           <h3>Putting it up</h3>
           <ol class="veg__steps">
-            <li><b>Corners first.</b> Tie the four corners with cable ties or bungees, then the eyelets in between.</li>
-            <li><b>Even tension.</b> Pull it tight enough to stop flapping, not so tight it strains the eyelets.</li>
-            <li><b>Windy spot?</b> Bungees let it flex in gusts. Take it down in storms.</li>
-            <li><b>Canvas:</b> hang it on two screws or hooks, away from radiators and damp walls.</li>
+            <li style="--i:20"><b>Corners first.</b> Tie the four corners with cable ties or bungees, then the eyelets in between.</li>
+            <li style="--i:21"><b>Even tension.</b> Pull it tight enough to stop flapping, not so tight it strains the eyelets.</li>
+            <li style="--i:22"><b>Windy spot?</b> Bungees let it flex in gusts. Take it down in storms.</li>
+            <li style="--i:23"><b>Canvas:</b> hang it on two screws or hooks, away from radiators and damp walls.</li>
           </ol>
         </div>
         <div>
@@ -256,11 +257,11 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Keep the film on.</b> Leave the protective film on the face until the sign is up.</li>
-            <li><b>Mark it out.</b> Hold the sign in place, check it’s level and mark the holes through it with a pencil.</li>
-            <li><b>Right fixings.</b> Drill and use the right plugs for the wall: brick, plasterboard and wood all differ.</li>
-            <li><b>Hand tight.</b> Screw the stand-off caps on by hand. Overtightening cracks acrylic.</li>
-            <li><b>Self-adhesive pads?</b> Clean and dry the wall, peel the pads and press the sign firmly for 30 seconds.</li>
+            <li style="--i:24"><b>Keep the film on.</b> Leave the protective film on the face until the sign is up.</li>
+            <li style="--i:25"><b>Mark it out.</b> Hold the sign in place, check it’s level and mark the holes through it with a pencil.</li>
+            <li style="--i:26"><b>Right fixings.</b> Drill and use the right plugs for the wall: brick, plasterboard and wood all differ.</li>
+            <li style="--i:23"><b>Hand tight.</b> Screw the stand-off caps on by hand. Overtightening cracks acrylic.</li>
+            <li style="--i:8"><b>Self-adhesive pads?</b> Clean and dry the wall, peel the pads and press the sign firmly for 30 seconds.</li>
           </ol>
         </div>
         <div>
@@ -281,10 +282,10 @@
         <div>
           <h3>Fitting it</h3>
           <ol class="veg__steps">
-            <li><b>Test it first.</b> Scan or tap one before you stick it, so you know the link opens.</li>
-            <li><b>NFC: not straight onto metal.</b> Metal blocks the signal. Use plastic, wood, glass or the plate it came on.</li>
-            <li><b>Easy to reach.</b> Put it where a phone can get close: counter height, the table, the cab dashboard.</li>
-            <li><b>Stick it as a sticker.</b> Clean, dry, press firmly from the centre out.</li>
+            <li style="--i:27"><b>Test it first.</b> Scan or tap one before you stick it, so you know the link opens.</li>
+            <li style="--i:28"><b>NFC: not straight onto metal.</b> Metal blocks the signal. Use plastic, wood, glass or the plate it came on.</li>
+            <li style="--i:29"><b>Easy to reach.</b> Put it where a phone can get close: counter height, the table, the cab dashboard.</li>
+            <li style="--i:6"><b>Stick it as a sticker.</b> Clean, dry, press firmly from the centre out.</li>
           </ol>
         </div>
         <div>
@@ -305,11 +306,11 @@
         <div>
           <h3>Washing it</h3>
           <ol class="veg__steps">
-            <li><b>Wait a day.</b> Leave it 24 hours before the first wash.</li>
-            <li><b>Inside out, 30°C.</b> Turn it inside out and wash at 30°C.</li>
-            <li><b>No bleach or softener.</b> They weaken the print over time.</li>
-            <li><b>Dry it gently.</b> Line dry, or tumble dry on low.</li>
-            <li><b>Ironing:</b> inside out, and never iron straight onto the print.</li>
+            <li style="--i:30"><b>Wait a day.</b> Leave it 24 hours before the first wash.</li>
+            <li style="--i:31"><b>Inside out, 30°C.</b> Turn it inside out and wash at 30°C.</li>
+            <li style="--i:32"><b>No bleach or softener.</b> They weaken the print over time.</li>
+            <li style="--i:33"><b>Dry it gently.</b> Line dry, or tumble dry on low.</li>
+            <li style="--i:34"><b>Ironing:</b> inside out, and never iron straight onto the print.</li>
           </ol>
         </div>
         <div>
@@ -330,11 +331,11 @@
         <div>
           <h3>Looking after it</h3>
           <ol class="veg__steps">
-            <li><b>First 3 days.</b> No washing, car wash or window cleaning. Let the glue settle.</li>
-            <li><b>Wash gently.</b> Soapy water and a soft cloth or brush. No solvents, polish or wax.</li>
-            <li><b>Jet wash with care.</b> Hand washing is best. Keep the nozzle at least 75 cm away, straight on, never at an edge. No hot water or steam.</li>
-            <li><b>No blades on glass.</b> No scrapers or razor blades over window graphics.</li>
-            <li><b>Edge lifting?</b> Don’t pick at it. Call us and we’ll take a look.</li>
+            <li style="--i:30"><b>First 3 days.</b> No washing, car wash or window cleaning. Let the glue settle.</li>
+            <li style="--i:0"><b>Wash gently.</b> Soapy water and a soft cloth or brush. No solvents, polish or wax.</li>
+            <li style="--i:35"><b>Jet wash with care.</b> Hand washing is best. Keep the nozzle at least 75 cm away, straight on, never at an edge. No hot water or steam.</li>
+            <li style="--i:36"><b>No blades on glass.</b> No scrapers or razor blades over window graphics.</li>
+            <li style="--i:37"><b>Edge lifting?</b> Don’t pick at it. Call us and we’ll take a look.</li>
           </ol>
         </div>
         <div>

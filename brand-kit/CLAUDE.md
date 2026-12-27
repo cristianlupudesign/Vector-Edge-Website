@@ -30,6 +30,13 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - `tools/gen_magnet_spikes.py` → swept-tail ideas A/B/C (`src/47-*`, `src/48-*`, `src/49-*` show them flat, on a van and on two cars).
 - Photo mockups: `tools/export_magnet_png.js` exports the artwork, `tools/composite_magnet.py PHOTO OUT PX_PER_MM CX CY [WIDTH_MM]` places it on a side-on car photo. Source photos (AI-generated) are in `artwork/mockups/source-photos/`.
 
+## Stock pictures (Magnific)
+- `assets/stock/` holds the stock files and is git-ignored: the licence allows them in our own finished pieces, not passing the files on. This repo is public. `assets/STOCK.md` lists every file with its link, so it can be downloaded again.
+- Small pictures: `<script src="../assets/stock/icons.js">`, then `VE_ICON('squeegee')`. One set, one flat colour: yellow on Oxford, Oxford on yellow or white. Used in 30, 35, 38, 39b and on the website's fitting guides. Hazard signs on bottles stay the standard ones in `assets/ghs/`.
+- Shop window photo: `VE_SEASON.shopfront(el, { xmas })` in `src/43-seasonal-art.js`, used in 43a, 43b and 46. Always captioned "Example".
+- Without the stock files `build.js` leaves those pieces as they are and says so.
+- Nothing we sell may have a stock picture as its main part.
+
 ## Still to do (owner)
 - Fill placeholders: YOUR NAME (cards, badge, email signature), bank details (invoice), `[Return address]` (shipping label, packing slip), job photos (flyer, leaflet, social, posters).
 - Pick the door magnet direction; measure the real doors and toolbox before cutting.

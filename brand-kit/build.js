@@ -42,6 +42,8 @@ async function settle(page) {
   for (const f of files) {
     const name = f.replace(/\.html$/, '');
     const html = fs.readFileSync(path.join(SRC, f), 'utf8');
+    const stock = [...new Set((html + (/43-seasonal-art/.test(html) ? "'../assets/stock/shopfront-day.jpg' '../assets/stock/shopfront-evening.jpg'" : '')).match(/assets\/stock\/[\w.-]+/g) || [])].filter((s) => !fs.existsSync(path.join(ROOT, s)));
+    if (stock.length) { console.warn(`! ${f}: not rebuilt, missing ${stock.join(', ')} (see assets/STOCK.md)`); continue; }
     const kind = meta(html, 'kind') || 'print';
     const url = 'file://' + path.join(SRC, f);
 
