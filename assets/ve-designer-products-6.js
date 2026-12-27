@@ -99,7 +99,7 @@
       list.forEach(function (p, i) {
         var a = panel(s, p), r = D.box(a[0], a[1], 82, 70, gx + (i % 2) * cell + 46, 62 + Math.floor(i / 2) * 112), pw = a[0] * 10, ph = a[1] * 10;
         o += '<g transform="matrix(' + [r.w / pw, 0, 0, r.h / ph, r.x, r.y].join(' ') + ')">' + me.face(artFor(s, p, api), pw, ph, '') + '</g><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="rgba(234,240,251,.35)"/>';
-        o += D.word(r.x + r.w / 2, r.y + r.h + 5 + 10 * D.big, p.toUpperCase() + (D.big > 1.2 ? '' : ' ' + a[0] + '×' + a[1]), 10, '#E8F338');   /* a phone has room for the name; the size is on the box beside it */
+        o += D.word(r.x + r.w / 2, r.y + r.h + 5 + 10 * D.big, p.toUpperCase() + (D.big > 1.2 ? '' : ' ' + a[0] + '×' + a[1]), 10, '#E5E521');   /* a phone has room for the name; the size is on the box beside it */
       });
       if (!list.length) o += D.text(458, 200, 'PICK THE PANELS TO COVER', D.fit('PICK THE PANELS TO COVER', 'Barlow', 270, 14 * D.big), 'rgba(234,240,251,.5)', 'Barlow');
       return o + D.note(api.colour(s.bc, 'print').name.toUpperCase() + ' BOX · ' + (own(s) ? 'DECALS ONLY' : 'FOLDABLE PANELS ONLY, NO BRACKET OR FIXINGS') + ' · SEEN FROM BEHIND', 390);

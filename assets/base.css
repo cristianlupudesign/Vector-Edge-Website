@@ -1725,7 +1725,7 @@ details[open] > .share-button__fallback {
 .field__input:-webkit-autofill ~ .field__button,
 .field__input:-webkit-autofill ~ .field__label,
 .customer .field input:-webkit-autofill ~ label {
-  color: var(--ve-ink, #16233d);
+  color: var(--ve-ink, #00205C);
 }
 
 /* Text area */
@@ -2497,7 +2497,7 @@ input[type='checkbox'] {
   width: 100%;
   display: block;
   position: absolute;
-  background: var(--ve-scrim, rgba(22, 35, 61, 0.85));
+  background: var(--ve-scrim, rgba(0, 32, 92, 0.85));
 }
 
 .header__icon--account shop-user-avatar {
@@ -2575,7 +2575,7 @@ details[open] .modal-overlay {
 details[open] .modal-overlay::after {
   position: absolute;
   content: '';
-  background-color: var(--ve-scrim, rgba(22, 35, 61, 0.85));
+  background-color: var(--ve-scrim, rgba(0, 32, 92, 0.85));
   top: 100%;
   left: 0;
   right: 0;
@@ -3308,7 +3308,7 @@ details-disclosure > details {
 
   .animate--hover-3d-lift .card-wrapper:hover .card--shape.card--standard:not(.card--text) .card__inner {
     transition: transform calc(2 * var(--duration-extended)) ease, filter var(--duration-long) ease; /* Slow the card transition speed while hover is active. */
-    filter: drop-shadow(0 1.6rem 2rem var(--ve-shadow, rgba(11, 19, 34, 0.3)));
+    filter: drop-shadow(0 1.6rem 2rem var(--ve-shadow, rgba(0, 16, 46, 0.3)));
   }
 
   .animate--hover-3d-lift .card-wrapper:hover .card--card:after,

@@ -476,8 +476,8 @@
       if (logo) o += D.image(f, { x: cx - R * .6, y: cy - R * (cta ? .66 : .6), w: R * 1.2, h: R * (cta ? .9 : 1.2) }, 'vednfc').replace('slice', 'meet');
       if (cta) { var px = D.fit(cta, 'Barlow', R * 1.5, R * (logo ? .3 : .44)); o += D.text(cx, logo ? cy + R * .58 : cy + px * .34, cta, px, ink, 'Barlow'); }
       /* a phone beside it, opening the link */
-      o += '<g fill="none" stroke="#E8F338" stroke-width="3.4" stroke-linecap="round"><path d="M' + (cx + R + 22) + ' 172a20 20 0 0 1 0 28"/><path d="M' + (cx + R + 32) + ' 162a34 34 0 0 1 0 48"/></g>';
-      o += '<rect x="432" y="84" width="118" height="214" rx="17" fill="#0C1320" stroke="#3A5A90" stroke-width="2"/><rect x="439" y="98" width="104" height="186" rx="6" fill="#F5F7FA"/><rect x="446" y="108" width="90" height="20" rx="10" fill="#E3E8EF"/>' + D.text(491, 118 + 4 * D.big, host, D.fit(host, 'Barlow', 80, 12 * D.big), '#16233D', 'Barlow') + '<rect x="450" y="144" width="82" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="160" width="64" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="192" width="82" height="48" rx="5" fill="#DDE3EB"/>';
+      o += '<g fill="none" stroke="#E5E521" stroke-width="3.4" stroke-linecap="round"><path d="M' + (cx + R + 22) + ' 172a20 20 0 0 1 0 28"/><path d="M' + (cx + R + 32) + ' 162a34 34 0 0 1 0 48"/></g>';
+      o += '<rect x="432" y="84" width="118" height="214" rx="17" fill="#0C1320" stroke="#0A48B8" stroke-width="2"/><rect x="439" y="98" width="104" height="186" rx="6" fill="#F7F7F5"/><rect x="446" y="108" width="90" height="20" rx="10" fill="#E3E8EF"/>' + D.text(491, 118 + 4 * D.big, host, D.fit(host, 'Barlow', 80, 12 * D.big), '#00205C', 'Barlow') + '<rect x="450" y="144" width="82" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="160" width="64" height="9" rx="3" fill="#CBD3DE"/><rect x="450" y="192" width="82" height="48" rx="5" fill="#DDE3EB"/>';
       return o + D.dimH(cx - R, cx + R, cy + R + 16, mm + ' MM') + D.note('ROUND STICKER · SHOWN LARGER THAN LIFE', 386);
     }
   });

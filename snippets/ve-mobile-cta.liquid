@@ -20,13 +20,13 @@
       display: grid; grid-template-columns: 1fr 1fr{% unless page.handle == 'get-a-quote' %} 1.25fr{% endunless %};
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       border-top: 1px solid var(--ve-navy-2);
-      box-shadow: 0 -6px 24px rgba(11, 19, 34, .4);
+      box-shadow: 0 -6px 24px rgba(0, 16, 46, .4);
     }
     .ve-mcta a {
       display: flex; align-items: center; justify-content: center; gap: .6rem;
       padding: 1rem .6rem; text-decoration: none; line-height: 1.1;
-      font-family: var(--font-heading-family); font-weight: 700;
-      font-size: 1.7rem; white-space: nowrap;
+      font: 400 2rem/1.1 var(--font-heading-family); letter-spacing: .03em; text-transform: uppercase;
+      white-space: nowrap;
       min-height: 4.8rem;
     }
     .ve-mcta__call { background: var(--ve-ink); color: var(--ve-paper); }

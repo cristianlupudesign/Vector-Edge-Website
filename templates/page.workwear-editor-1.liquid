@@ -597,7 +597,7 @@
           if (svg.indexOf(sentinel) === -1) continue;
           svg = svg.split(sentinel).join(shadeHex(colourHex, shades[sentinel]));
         }
-        const line = lum < 90 ? 'rgba(255,255,255,0.38)' : 'rgba(22,35,61,0.42)';
+        const line = lum < 90 ? 'rgba(255,255,255,0.38)' : 'rgba(0,32,92,0.42)';
         svg = svg.split('__LINE__').join(line);
       }
       return loadImageFromText(svg).then(img => {
@@ -1044,11 +1044,11 @@
     const isBack = view === 'back';
     c.save();
     c.fillStyle = bodyFill;
-    c.strokeStyle = 'rgba(22,35,61,0.4)';
+    c.strokeStyle = 'rgba(0,32,92,0.4)';
     c.lineWidth = 1.5;
 
     const isLight = isLightHex(bodyFill);
-    const shade = isLight ? 'rgba(22,35,61,0.06)' : 'rgba(255,255,255,0.05)';
+    const shade = isLight ? 'rgba(0,32,92,0.06)' : 'rgba(255,255,255,0.05)';
     const zones = {};
 
     // Common reference points
@@ -1096,7 +1096,7 @@
         c.fill();
         // Zip line if hoodie_zip
         if (shape === 'hoodie_zip') {
-          c.strokeStyle = 'rgba(22,35,61,0.4)';
+          c.strokeStyle = 'rgba(0,32,92,0.4)';
           c.lineWidth = 1;
           c.beginPath();
           c.moveTo(cx, y + h * 0.22);
@@ -1104,7 +1104,7 @@
           c.stroke();
         }
         // Drawstrings
-        c.strokeStyle = isLight ? 'rgba(22,35,61,0.35)' : 'rgba(255,255,255,0.55)';
+        c.strokeStyle = isLight ? 'rgba(0,32,92,0.35)' : 'rgba(255,255,255,0.55)';
         c.lineWidth = 1.5;
         c.beginPath();
         c.moveTo(x + w * 0.43, y + h * 0.22);
@@ -1153,7 +1153,7 @@
       c.fill(); c.stroke();
       // Polo collar visualised
       if (shape === 'polo' && !isBack) {
-        c.strokeStyle = 'rgba(22,35,61,0.4)';
+        c.strokeStyle = 'rgba(0,32,92,0.4)';
         c.lineWidth = 1.5;
         c.beginPath();
         c.moveTo(x + w * 0.38, y + h * 0.21);
@@ -1201,7 +1201,7 @@
       c.fillRect(x + w * 0.65, y + h * 0.22, w * 0.05, h * 0.30);
       // Zip line down centre
       if (!isBack) {
-        c.strokeStyle = 'rgba(22,35,61,0.5)';
+        c.strokeStyle = 'rgba(0,32,92,0.5)';
         c.lineWidth = 1.5;
         c.beginPath();
         c.moveTo(cx, y + h * 0.24);
@@ -1244,7 +1244,7 @@
       c.fillRect(x + w * 0.02, y + h * 0.55, w * 0.20, h * 0.04);
       c.fillRect(x + w * 0.78, y + h * 0.55, w * 0.20, h * 0.04);
       // Collar
-      c.strokeStyle = 'rgba(22,35,61,0.4)';
+      c.strokeStyle = 'rgba(0,32,92,0.4)';
       c.lineWidth = 1.5;
       c.beginPath();
       c.moveTo(x + w * 0.38, y + h * 0.22);
@@ -1331,7 +1331,7 @@
       const py = padT + (availH - ph * ink.h) / 2 - ink.y * ph;
 
       ctx.save();
-      ctx.shadowColor = 'rgba(22,35,61,0.22)';
+      ctx.shadowColor = 'rgba(0,32,92,0.22)';
       ctx.shadowBlur = 28;
       ctx.shadowOffsetY = 12;
       ctx.drawImage(mockupImg, px, py, pw, ph);
@@ -1352,7 +1352,7 @@
 
     // Draw placement zones — outlined yellow boxes, filled with the logo if uploaded.
     // Left and right mean the wearer's, so on the front view they are the other way round.
-    const mark = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.4 ? '#16233D' : '#E8F338';   /* yellow can't be seen on white or hi-vis */
+    const mark = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.4 ? '#00205C' : '#E5E521';   /* yellow can't be seen on white or hi-vis */
     $('#se-box').style.cssText = '--box:' + ground() + ';--line:' + mark;
     const SWAP = { left_chest: 'right_chest', right_chest: 'left_chest', left_sleeve: 'right_sleeve', right_sleeve: 'left_sleeve' };
     state.placements.forEach(key => {
@@ -1376,7 +1376,7 @@
       } else {
         // Placeholder label inside the zone
         ctx.fillStyle = mark;
-        ctx.font = '700 ' + Math.round(13 * u) + 'px "Archivo Narrow", sans-serif';
+        ctx.font = '700 ' + Math.round(13 * u) + 'px "Barlow Condensed", sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         const label = (CONFIG.placements.find(p => p.key === key) || {}).head || key;
         const say = [state.file ? 'Your logo' : label, 'Logo'].find(w => ctx.measureText(w).width < z.w - 4 * u);   // the box alone when neither fits
@@ -1402,9 +1402,9 @@
       const w = Math.min(room, 170 * u), h = w * 0.7, x = W - w - 10 * u, y = H - h - 10 * u, k = Math.min(w * 0.84 / state.image.width, h * 0.8 / state.image.height);
       ctx.save();
       ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = '#E8F338'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
+      ctx.strokeStyle = '#E5E521'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
       ctx.drawImage(state.image, x + (w - state.image.width * k) / 2, y + (h - state.image.height * k) / 2, state.image.width * k, state.image.height * k);
-      ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#E8F338';
+      ctx.font = '700 ' + Math.round(14 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#E5E521';
       if (!nz) ctx.fillText('Close up', x, y - 7 * u);
       ctx.restore();
     }
@@ -1412,11 +1412,11 @@
       const w = Math.min(room, 170 * u), h = w * 0.36, x = W - w - 10 * u, y = H - h - 10 * u - (state.image ? w * 0.7 + 6 * u : 0);
       ctx.save();
       ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = '#E8F338'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
+      ctx.strokeStyle = '#E5E521'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
       letters(sample(), x + w / 2, y + h * 0.52, w * 0.86, h * 0.46);
-      ctx.font = '700 ' + Math.round(14 * u) + 'px "Archivo Narrow", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#16233D'; ctx.fillRect(x - ctx.lineWidth / 2, y - 22 * u, ctx.measureText('Close up').width + 14 * u, 21 * u);   /* it may sit on a sleeve */
-      ctx.fillStyle = '#E8F338'; ctx.fillText('Close up', x + 6 * u, y - 7 * u);
+      ctx.font = '700 ' + Math.round(14 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#00205C'; ctx.fillRect(x - ctx.lineWidth / 2, y - 22 * u, ctx.measureText('Close up').width + 14 * u, 21 * u);   /* it may sit on a sleeve */
+      ctx.fillStyle = '#E5E521'; ctx.fillText('Close up', x + 6 * u, y - 7 * u);
       ctx.restore();
     }
 
@@ -1656,7 +1656,7 @@
   // ---------- Init ----------
   readNames();
   if (state.naming) countNames();
-  try { Promise.all(['700 40px "Barlow Condensed"', '700 14px "Archivo Narrow"'].map(f => document.fonts.load(f))).then(draw); } catch (e) {}   /* the letters of the names, and of the labels */
+  try { Promise.all(['700 40px "Barlow Condensed"', '700 14px "Barlow Condensed"'].map(f => document.fonts.load(f))).then(draw); } catch (e) {}   /* the letters of the names, and of the labels */
   syncViews();
   refreshPricing();
   draw();

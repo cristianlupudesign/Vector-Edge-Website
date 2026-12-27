@@ -203,8 +203,8 @@
       /* heights from the floor, on the wall */
       B.forEach(function (b) {
         var y1 = floor - b[1] * k, y0 = floor - b[0] * k, x = fx - 6;
-        o += '<path d="M' + (x - 8) + ' ' + y1 + 'h8M' + (x - 8) + ' ' + y0 + 'h8M' + (x - 4) + ' ' + y1 + 'V' + y0 + '" stroke="#16233D" stroke-width="' + 1.2 * D.big + '" fill="none"/>' +
-          D.word(x - 12, (y0 + y1) / 2 + 4 * D.big, Math.round(b[0] * 10) + '–' + Math.round(b[1] * 10) + ' MM', 11, '#16233D', 'end');
+        o += '<path d="M' + (x - 8) + ' ' + y1 + 'h8M' + (x - 8) + ' ' + y0 + 'h8M' + (x - 4) + ' ' + y1 + 'V' + y0 + '" stroke="#00205C" stroke-width="' + 1.2 * D.big + '" fill="none"/>' +
+          D.word(x - 12, (y0 + y1) / 2 + 4 * D.big, Math.round(b[0] * 10) + '–' + Math.round(b[1] * 10) + ' MM', 11, '#00205C', 'end');
       });
       return o + D.dimH(gx, gx + gw, floor + 14, s.gl_w + ' CM GLASS', true);
     }

@@ -268,7 +268,7 @@
             var p = st.paint || VCOLOURS.filter(function (c) { return c[0] === (D.paint || 'White'); })[0];
             if (!thumbR) return thumbs();
             drawOn(thumbR, v, imgs, V.vd2Panels(D, S, veh.side, { scale: .16, sideOnly: true }), rgb(p[1]));
-            if (card) { var g = card.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#EAEEF4'; g.fillRect(0, 0, card.width, card.height); g.globalCompositeOperation = 'multiply'; g.drawImage(thumbR.canvas, x0, y0, x1 - x0, y1 - y0, 0, 0, card.width, card.height); card.drawn = true; }
+            if (card) { var g = card.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#E9EDF6'; g.fillRect(0, 0, card.width, card.height); g.globalCompositeOperation = 'multiply'; g.drawImage(thumbR.canvas, x0, y0, x1 - x0, y1 - y0, 0, 0, card.width, card.height); card.drawn = true; }
             setTimeout(next, 0);
           });
         })();

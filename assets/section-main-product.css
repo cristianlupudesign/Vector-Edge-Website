@@ -1509,7 +1509,7 @@ a.product__text {
 }
 
 .product__info-container .price--large {
-  font: 700 3rem/1.1 var(--font-heading-family);
+  font: 400 3.4rem/1.1 var(--font-heading-family);
   letter-spacing: 0;
   color: var(--ve-accent);
 }

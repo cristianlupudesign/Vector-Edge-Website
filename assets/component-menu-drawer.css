@@ -12,7 +12,7 @@
   height: calc(var(--viewport-height, 100svh) - (var(--header-bottom-position, 100%)));
   top: 100%;
   left: 0;
-  background: var(--ve-scrim, rgba(22, 35, 61, 0.85));
+  background: var(--ve-scrim, rgba(0, 32, 92, 0.85));
   opacity: 0;
   visibility: hidden;
   z-index: 2;

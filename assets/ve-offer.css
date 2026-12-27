@@ -31,12 +31,12 @@
 
 /* what is in it: the list on two columns, the price beside it on the third */
 .ve-o-sheet { display: grid; grid-template-columns: var(--ve-two) minmax(0, 1fr); gap: var(--ve-gap); align-items: start; }
-.ve-o-sheet .ve-title { display: block; font-size: 1.9rem; }
+.ve-o-sheet .ve-title { display: block; font-size: 2.1rem; }
 .ve-o-sheet .ve-text { display: block; margin-top: .3rem; }
-.ve-o-sheet b { flex: none; font: 700 2rem/1.2 var(--font-heading-family); color: var(--ve-accent); white-space: nowrap; }
+.ve-o-sheet b { flex: none; font: 400 2.3rem/1.2 var(--font-heading-family); color: var(--ve-accent); white-space: nowrap; }
 .ve-o-sheet s { opacity: .78; }
 .ve-o-stamp { padding: var(--ve-pad); clip-path: var(--ve-cut-shape); }
-.ve-o-stamp__big { font: 700 clamp(2.8rem, 3vw, 4rem)/1.1 var(--font-heading-family); text-transform: uppercase; text-wrap: balance; }
+.ve-o-stamp__big { font: 400 clamp(3.2rem, 3.4vw, 4.5rem)/1.1 var(--font-heading-family); text-transform: uppercase; text-wrap: balance; }
 .ve-o-stamp__small { margin: 1rem 0 0; font-size: 1.6rem; font-weight: 600; line-height: 1.4; }
 
 /* price cards */
@@ -48,7 +48,7 @@
 .ve-o-card__pic--wide { aspect-ratio: 2/1; object-position: 50% 0; }   /* the example photos carry a caption strip along the bottom */
 .ve-o-card.is-pop .ve-o-card__pic--wide { object-position: 50% 45%; }
 .ve-o-card .ve-text { flex: 1; margin: .6rem 0 1.4rem; }
-.ve-o-card__price { font: 700 3.8rem/1 var(--font-heading-family); }
+.ve-o-card__price { font: 400 4.3rem/1 var(--font-heading-family); }
 .ve-o-card__note { margin: .8rem 0 0; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
 .ve-o-card__note a:not(.ve-link) { color: var(--ve-accent); font-weight: 700; text-underline-offset: .3rem; }
 

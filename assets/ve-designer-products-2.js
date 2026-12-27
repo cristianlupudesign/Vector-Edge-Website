@@ -224,7 +224,7 @@
       o += '<rect x="' + (r.x + 6) + '" y="' + (r.y + 6) + '" width="' + r.w + '" height="' + r.h + '" fill="rgba(0,0,0,.45)"/><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#E9E4DA"/>';
       o += f && f.url ? D.image(f, p) : D.text(292, p.y + p.h / 2 + 8, 'YOUR PHOTO', 24, 'rgba(14,24,38,.35)', 'Barlow');
       if (B) o += '<rect x="' + r.x + '" y="' + (p.y + p.h) + '" width="' + r.w + '" height="' + (foot + fold) + '" fill="' + B.bg + '"/>' + bandText(B, s.font, r.x + r.w / 2, p.y + p.h, foot, r.k);
-      if (s.edge === 'Image wrap') o += '<rect x="' + (r.x + wrap) + '" y="' + (r.y + wrap) + '" width="' + (r.w - wrap * 2) + '" height="' + (r.h - wrap * 2) + '" fill="none" stroke="#E8F338" stroke-dasharray="6 4"/>';
+      if (s.edge === 'Image wrap') o += '<rect x="' + (r.x + wrap) + '" y="' + (r.y + wrap) + '" width="' + (r.w - wrap * 2) + '" height="' + (r.h - wrap * 2) + '" fill="none" stroke="#E5E521" stroke-dasharray="6 4"/>';
       return o + D.known(10, r.x - 26, r.y + r.h, r.k / 2.54, ['sheet', 'plug']) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, d[0] + ' IN · ' + Math.round(d[0] * 2.54) + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, d[1] + ' IN');
     },
     /* hung on a wall at an angle, true 18 mm deep: same camera for portrait, landscape and square */

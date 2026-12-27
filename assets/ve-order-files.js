@@ -28,7 +28,7 @@
     try {
       var k = Math.min(1, 1200 / Math.max(canvas.width, canvas.height)), c = document.createElement('canvas'), x = c.getContext('2d'), i, b, a;
       c.width = Math.round(canvas.width * k); c.height = Math.round(canvas.height * k);
-      x.fillStyle = '#16233D'; x.fillRect(0, 0, c.width, c.height);
+      x.fillStyle = '#00205C'; x.fillRect(0, 0, c.width, c.height);
       x.fillStyle = window.getComputedStyle(canvas.parentNode).backgroundColor; x.fillRect(0, 0, c.width, c.height);   /* the ground from the page: white letters on white would be an empty picture */
       x.drawImage(canvas, 0, 0, c.width, c.height);
       b = atob(c.toDataURL('image/jpeg', .85).split(',')[1]); a = new Uint8Array(b.length);
@@ -338,10 +338,10 @@
   /* a small yellow label on a drawing. x is its left end, or its right end when right is set; u = canvas dots per screen dot */
   function badge(c, words, x, y, u, right) {
     var r = 12 * u, w;
-    c.save(); c.font = '700 ' + Math.round(14 * u) + 'px "VE Zero", "Archivo Narrow", sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.save(); c.font = '700 ' + Math.round(14 * u) + 'px "VE Zero Short", "Barlow Condensed", sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
     w = c.measureText(words).width + 2 * r; if (right) x = Math.max(4 * u, x - w);
-    c.fillStyle = '#E8F338'; c.beginPath(); c.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); c.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
-    c.fillStyle = '#16233D'; c.fillText(words, x + r, y + r + u); c.restore();
+    c.fillStyle = '#E5E521'; c.beginPath(); c.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); c.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
+    c.fillStyle = '#00205C'; c.fillText(words, x + r, y + r + u); c.restore();
   }
   window.VEFiles = { badge: badge, whatsapp: whatsapp, post: post, until: until, ready: ready, sorry: sorry, tell: tell, form: form, shot: shot, toQuote: toQuote, lines: lines, snug: snug, keep: keep, start: start, hold: hold, reopen: reopen, swapping: function () { return !!swap; }, toCart: toCart, extra: extra, worth: worth, cutout: cutout, insides: insides, added: added };
 })();

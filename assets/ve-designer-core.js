@@ -231,7 +231,7 @@
      Choices stand in equal columns, one style for all of them. How many go side by side is measured, not guessed: the longest name
      decides, so no name is broken over two lines, and rows come out full where they can (four choices: 4 or 2 to a row, not 3 and 1). */
   var pen = document.createElement('canvas').getContext('2d'), widths = {}, room = 0, one = 1, dear = {};   /* room = the width the tiles have, one = 1 px at the visitor's own text size: both measured by inner() */
-  var CHIP = '700 16px "Archivo Narrow", "Arial Narrow", sans-serif', CARD = 'px "Barlow Condensed", "Arial Narrow", sans-serif';   /* the lettering of ve-editor-brand.css: change both together */
+  var CHIP = '700 16px "VE Short", "Arial Narrow", sans-serif', CARD = 'px "VE Display", "Arial Narrow", sans-serif';   /* the lettering of ve-editor-brand.css: change both together */
   var PRICE = 58;   /* room for "+£12.50" beside a name */
   function wide(t, font) { var k = font + '|' + t; if (!(k in widths)) { pen.font = font; widths[k] = pen.measureText(t).width; } return widths[k]; }
   function perRow(n, need) {
@@ -241,7 +241,7 @@
   }
   /* T = the names (or their widths); more = what else stands on that line; least = the narrowest a tile may be; px = size of a card's title, nothing for plain values */
   function tiles(T, more, least, px) {
-    var w = T.map(function (t) { t = typeof t === 'number' ? t : px ? wide(String(t).toUpperCase(), '700 ' + px + CARD) + String(t).length * px * .02 : wide(String(t), CHIP); return Math.ceil(t); });
+    var w = T.map(function (t) { t = typeof t === 'number' ? t : px ? wide(String(t).toUpperCase(), '400 ' + px + CARD) + String(t).length * px * .02 : wide(String(t), CHIP); return Math.ceil(t); });
     return ' style="--c:' + perRow(T.length, Math.max(least || 0, Math.max.apply(null, w.concat(0)) + (more || 0) + 32)) + '"';
   }
   var PICS = /^(glass|fit|mat|film|face|refl|lam|acr|edge|sit)$/;   /* steps whose choices carry a small picture: ve-editor-brand.css draws it */

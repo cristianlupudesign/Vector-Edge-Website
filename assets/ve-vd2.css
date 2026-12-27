@@ -44,7 +44,7 @@
 .vd2-tiles[data-c] { --least: 0; }
 .vd2-tile { display: grid; align-content: start; min-width: 0; margin: 0; padding: 0; border: 1px solid var(--ve-field-line); background: var(--ve-fill); color: rgb(var(--color-foreground)); font: 600 1.5rem/1.2 var(--font-body-family); letter-spacing: 0; text-align: center; cursor: pointer; transition: border-color .2s var(--ve-ease); }
 .vd2-tile:hover { border-color: rgb(var(--color-foreground)); }
-.vd2-tile .p { display: block; aspect-ratio: 2; background: #EAEEF4 no-repeat 0 0 / 800% 100%; }
+.vd2-tile .p { display: block; aspect-ratio: 2; background: #E9EDF6 no-repeat 0 0 / 800% 100%; }
 .vd2-tile .n { display: block; padding: .9rem .3rem; white-space: nowrap; }
 .vd2-tile[aria-pressed="true"] { border-color: var(--ve-accent); box-shadow: inset 0 0 0 1px var(--ve-accent); }
 
@@ -85,8 +85,8 @@
 
 /* ---------- 04 designs: the customer's own words on the van they chose ---------- */
 .vd2-dcard { --pt: .8rem; --pb: 1.1rem; --ps: 1rem; }
-.vd2-dcard canvas { display: block; width: calc(100% + 2 * var(--ps)); max-width: none; height: auto; aspect-ratio: 260 / 128; margin: calc(-1 * var(--pt)) calc(-1 * var(--ps)) .7rem; background: #EAEEF4; }
-.vd2 .vd2-dcard .h { font-size: 1.6rem; }
+.vd2-dcard canvas { display: block; width: calc(100% + 2 * var(--ps)); max-width: none; height: auto; aspect-ratio: 260 / 128; margin: calc(-1 * var(--pt)) calc(-1 * var(--ps)) .7rem; background: #E9EDF6; }
+.vd2 .vd2-dcard .h { font-size: 1.8rem; }
 .vd2-dcard[aria-pressed="true"] canvas { width: calc(100% + 2 * var(--ps) - 2px); margin: calc(2px - var(--pt)) calc(1px - var(--ps)) .7rem; }
 /* one under the other (very small phones): the picture in front of the name */
 .vd2 .vd2-designs[data-c="1"] > .vd2-dcard { grid-template-columns: 10.4rem minmax(0, 1fr); }

@@ -29,15 +29,15 @@
 /* --cm is the plate, the phone is 15 cm tall like a real one, and the taller of the two fills the stage */
 .rp-tilt { position: relative; height: calc(84% * var(--cm, 12) / max(var(--cm, 12), 15)); aspect-ratio: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s var(--ve-ease); }
 .rp-float { position: relative; width: 100%; height: 100%; animation: rp-float 6s ease-in-out infinite; }
-.rp-plate { position: relative; width: 100%; height: 100%; border-radius: 7%; overflow: hidden; box-shadow: 0 0 0 2px rgba(245, 247, 250, .4), 0 3px 0 2px rgba(245, 247, 250, .16), 0 22px 44px var(--ve-shadow); }
+.rp-plate { position: relative; width: 100%; height: 100%; border-radius: 7%; overflow: hidden; box-shadow: 0 0 0 2px rgba(247, 247, 245, .4), 0 3px 0 2px rgba(247, 247, 245, .16), 0 22px 44px var(--ve-shadow); }
 .rp-plate svg { display: block; width: 100%; height: 100%; }
 /* light on the acrylic: an eased band that slides over it now and then */
 .rp-sheen { position: absolute; inset: 0; border-radius: 7%; overflow: hidden; pointer-events: none; }
-.rp-sheen::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 44%; background: linear-gradient(90deg, transparent, rgba(245, 247, 250, .02) 12%, rgba(245, 247, 250, .08) 26%, rgba(245, 247, 250, .16) 40%, rgba(245, 247, 250, .2) 50%, rgba(245, 247, 250, .16) 60%, rgba(245, 247, 250, .08) 74%, rgba(245, 247, 250, .02) 88%, transparent); transform: translateX(-160%) rotate(18deg); animation: rp-sheen 8s ease-in-out infinite; }
+.rp-sheen::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 44%; background: linear-gradient(90deg, transparent, rgba(247, 247, 245, .02) 12%, rgba(247, 247, 245, .08) 26%, rgba(247, 247, 245, .16) 40%, rgba(247, 247, 245, .2) 50%, rgba(247, 247, 245, .16) 60%, rgba(247, 247, 245, .08) 74%, rgba(247, 247, 245, .02) 88%, transparent); transform: translateX(-160%) rotate(18deg); animation: rp-sheen 8s ease-in-out infinite; }
 .rp-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
 .rp-burst i { position: absolute; left: -.5em; top: -.6em; font-style: normal; font-size: clamp(14px, 2.4vw, 24px); color: var(--ve-yellow); opacity: 0; animation: rp-burst .95s var(--t) cubic-bezier(.15, .7, .3, 1) both; }
 
-.rp-phone { --z: calc(21.7 / max(var(--cm, 12), 15)); position: relative; flex: none; height: calc(58% * var(--z)); aspect-ratio: 1 / 2; padding: 2.2% 1.4%; border-radius: 18% / 9%; background: var(--ve-ink); box-shadow: 0 0 0 2px rgba(245, 247, 250, .3), 0 16px 30px var(--ve-shadow); transform: rotate(6deg); animation: rp-tap 7s ease-in-out infinite; }
+.rp-phone { --z: calc(21.7 / max(var(--cm, 12), 15)); position: relative; flex: none; height: calc(58% * var(--z)); aspect-ratio: 1 / 2; padding: 2.2% 1.4%; border-radius: 18% / 9%; background: var(--ve-ink); box-shadow: 0 0 0 2px rgba(247, 247, 245, .3), 0 16px 30px var(--ve-shadow); transform: rotate(6deg); animation: rp-tap 7s ease-in-out infinite; }
 .rp-ph-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; width: 100%; height: 100%; padding: 8%; border-radius: 14% / 7%; background: var(--ve-paper); color: var(--ve-ink); text-align: center; overflow: hidden; }
 .rp-ph-stars { font-size: calc(clamp(8px, 1.6vw, 16px) * var(--z)); letter-spacing: .02em; white-space: nowrap; opacity: .28; }
 .rp-ph-stars svg { display: block; width: 2.4em; height: 2.4em; }
@@ -90,7 +90,7 @@
 .rp-own input::-moz-color-swatch { border: 0; border-radius: 0; }
 /* the size: what it is, and how big, over the slider */
 .rp-sizehead { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; font: 700 1.6rem/1.3 var(--font-body-family); }
-.rp-sizehead b { font: 700 2.4rem/1.2 var(--font-heading-family); }
+.rp-sizehead b { font: 400 2.7rem/1.2 var(--font-heading-family); }
 .ve-rpe-root .ve-rpe-gate { margin: 1.6rem var(--ve-rail) 2rem; }
 .ve-rpe-filename.is-bad { display: block; }
 .ve-rpe-filename small { grid-column: 1 / -1; font-size: 1.4rem; color: var(--ve-muted); }

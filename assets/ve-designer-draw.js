@@ -130,7 +130,7 @@
        work, yellow in the far corner. Keep in step with ve-stage-ground.svg and -light.svg. */
     ground: function (light) {
       if (D.grounds[light ? 1 : 0]) return D.grounds[light ? 1 : 0];   /* the same picture for every redraw: made once */
-      var id = light ? 'l' : 'd', a = light ? '#FFFFFF' : '#2E4A7A', b = light ? '#EAEEF4' : '#16233D', c = light ? '#CFD9E7' : '#3A5A90', y = light ? '#2563EB' : '#E8F338';
+      var id = light ? 'l' : 'd', a = light ? '#FFFFFF' : '#00338F', b = light ? '#E9EDF6' : '#00205C', c = light ? '#C9D6EE' : '#0A48B8', y = light ? '#0057FF' : '#E5E521';
       var ch = '<path d="M-3 17l10 15l44-30M-63 17l10 15l44-30M57 17l10 15l44-30" fill="none" stroke-width="2.4" stroke="';
       var tile = function (n, col) { return '<pattern id="' + n + id + '" width="60" height="44" patternUnits="userSpaceOnUse" patternTransform="translate(4.5 6)">' + ch + col + '"/></pattern>'; };
       return D.grounds[light ? 1 : 0] = '<defs><linearGradient id="vedb' + id + '" gradientUnits="userSpaceOnUse" gradientTransform="scale(600 400)" x1="0" y1="0" x2="1" y2="1">' + D.fade(a, b, 0, .9) + '</linearGradient>' +
@@ -174,10 +174,10 @@
         '<g mask="url(#vedfm)"><g filter="url(#vedblur)">' + D.SCENE + '</g><rect width="600" height="400" fill="#F2F7FA" opacity=".62"/>' + (sparkle ? '<rect width="600" height="400" fill="url(#vedspk)" opacity=".9"/>' : '') + '</g>';
     },
     /* dimension callouts need a dark plate to stay readable over the scene */
-    plate: function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#16233D" opacity=".78"/>'; },
+    plate: function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#00205C" opacity=".78"/>'; },
     /* stage flips light when the vinyl is too dark to see */
     isLight: function (hex) { return D.lum(hex) < 85; },
-    ink: function (light) { return light ? '#16233D' : '#E8F338'; },
+    ink: function (light) { return light ? '#00205C' : '#E5E521'; },
     /* a size line and its size, both kept inside the picture */
     dimH: function (x1, x2, y, label, light) { var c = D.ink(light), t = 4 + 13 * D.big; y = Math.min(y, 396 - t); return '<path d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + x1 + ' ' + (y - 5) + 'v10M' + x2 + ' ' + (y - 5) + 'v10" stroke="' + c + '" stroke-width="' + 1.2 * D.big + '" fill="none"/>' + D.word((x1 + x2) / 2, y + t, label, 13, c); },
     dimV: function (x, y1, y2, label, light) {
@@ -194,12 +194,12 @@
     /* a line of small print, in the middle or centred on x. One too long for the picture goes in two, the second where it would have stood */
     note: function (s, y, light, x, px) {
       px = px || 12; y = Math.max(y || 388, px * D.big * .95); s = String(s);
-      var L = D.big > 1 && !x && D.wide(s, px * D.big) > 580 ? D.halves(s) : [s], fill = (VED.STAGE || {}).note || (light ? 'rgba(22,35,61,.72)' : 'rgba(245,247,250,.72)');
+      var L = D.big > 1 && !x && D.wide(s, px * D.big) > 580 ? D.halves(s) : [s], fill = (VED.STAGE || {}).note || (light ? 'rgba(0,32,92,.72)' : 'rgba(247,247,245,.72)');
       return L.map(function (t, i) { return D.word(x || 300, y - (L.length - 1 - i) * px * D.big * 1.25, t, px, fill, '', true); }).join('');
     },
     /* the same on a dark strip along the foot of a photo-like picture */
     foot: function (s, y, half) { y = y || 387; half = Math.min(294, (half || 150) * D.big); return D.plate(300 - half, y - 15 * D.big, 2 * half, 22 * D.big) + D.note(s, y); },
-    strip: function (s) { var a = D.said.length, n = D.note(s, 395), h = D.said.length - a > 1 ? 34 * D.big : 7 + 12 * D.big; return '<rect y="' + (400 - h) + '" width="600" height="' + h + '" fill="#16233D" opacity=".82"/>' + n; },
+    strip: function (s) { var a = D.said.length, n = D.note(s, 395), h = D.said.length - a > 1 ? 34 * D.big : 7 + 12 * D.big; return '<rect y="' + (400 - h) + '" width="600" height="' + h + '" fill="#00205C" opacity=".82"/>' + n; },
     /* fit a w x h (real units) rectangle into a box, centred; returns px rect */
     box: function (w, h, bw, bh, cx, cy) { var k = Math.min(bw / w, bh / h); return { x: (cx || 292) - w * k / 2, y: (cy || 188) - h * k / 2, w: w * k, h: h * k, k: k }; },
     /* A thing everyone knows the size of, at the item's own scale (k = px per cm): the biggest of `what` that fits a space

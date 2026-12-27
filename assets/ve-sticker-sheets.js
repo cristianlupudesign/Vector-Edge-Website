@@ -361,7 +361,7 @@
   function sheen(x, X, Y, w, h) {
     var g = x.createLinearGradient(X, Y, X + w, Y + h);
     if (S.lam === 'glossy') { [[0, .12], [.2, .03], [.42, 0], [.47, .12], [.53, .12], [.58, 0], [1, .02]].forEach(function (s) { g.addColorStop(s[0], 'rgba(255,255,255,' + s[1] + ')'); }); x.fillStyle = g; }
-    else x.fillStyle = 'rgba(245,247,250,.16)';
+    else x.fillStyle = 'rgba(247,247,245,.16)';
     x.fillRect(X, Y, w, h);
   }
   /* the stickers of layout l, k px to a cm: film and shadow, print, laminate, blade line. The print multiplies onto the film,
@@ -369,8 +369,8 @@
   function paint(x, l, X, Y, k, line) {
     var stamps = {}, w = l.W * k, h = l.H * k, film = filmFill(x, S.film, X, Y, w, h);
     x.save(); x.shadowColor = 'rgba(6,12,24,.45)'; x.shadowBlur = 26; x.shadowOffsetY = 9; x.fillStyle = '#FFF'; x.fillRect(X, Y, w, h); x.restore();
-    x.fillStyle = film; x.fillRect(X, Y, w, h); x.fillStyle = 'rgba(22,35,61,.07)'; x.fillRect(X, Y, w, h);   /* the film round the stickers a touch darker, so each one stands out */
-    l.it.forEach(function (it) { x.save(); x.shadowColor = 'rgba(22,35,61,.30)'; x.shadowBlur = .16 * k; x.shadowOffsetY = .05 * k; x.fillStyle = film; cutLine(it, x, X + it.x * k, Y + it.y * k, k); x.fill(); x.restore(); });
+    x.fillStyle = film; x.fillRect(X, Y, w, h); x.fillStyle = 'rgba(0,32,92,.07)'; x.fillRect(X, Y, w, h);   /* the film round the stickers a touch darker, so each one stands out */
+    l.it.forEach(function (it) { x.save(); x.shadowColor = 'rgba(0,32,92,.30)'; x.shadowBlur = .16 * k; x.shadowOffsetY = .05 * k; x.fillStyle = film; cutLine(it, x, X + it.x * k, Y + it.y * k, k); x.fill(); x.restore(); });
     x.save(); x.globalCompositeOperation = 'multiply';
     l.it.forEach(function (it) {
       var id = it.o.id + it.w.toFixed(3), c = stamps[id] = stamps[id] || trim(print(it, k, art(know(it.o), it.o.keep), 1, 0, 0));
@@ -383,7 +383,7 @@
   }
   function label(x, text, X, Y, u) {
     x.font = '700 ' + Math.round(16 * u) + 'px "Barlow Condensed", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    var w = x.measureText(text).width + 12 * u; x.fillStyle = '#16233D'; x.fillRect(X - w / 2, Y - 11 * u, w, 22 * u); x.fillStyle = '#E8F338'; x.fillText(text, X, Y + 1);
+    var w = x.measureText(text).width + 12 * u; x.fillStyle = '#00205C'; x.fillRect(X - w / 2, Y - 11 * u, w, 22 * u); x.fillStyle = '#E5E521'; x.fillText(text, X, Y + 1);
   }
   function draw() {
     var x = ctx, W = stage.width, H = stage.height, u = W / (stage.clientWidth || 700), top = 12 * u, foot = 30 * u, side = 66 * u, k, X, Y, w, h;   /* u = canvas px per screen px, so words read the same on a phone */

@@ -102,7 +102,7 @@ cart-items .title-wrapper-with-link > a,
 .cart-item__name {
   display: block;
   color: rgb(var(--color-foreground));
-  font: 700 2rem/1.2 var(--font-heading-family);
+  font: 400 2.3rem/1.2 var(--font-heading-family);
   letter-spacing: 0;
   text-decoration: none;
   text-transform: uppercase;
@@ -666,13 +666,13 @@ cart-remove-button .icon-remove {
 .cart-item cart-remove-button { width: auto; margin: 0 0 0 -.6rem; }
 cart-remove-button .button { gap: .7rem; padding: 0 .6rem; }
 .ve-remove-word { font-size: 1.5rem; letter-spacing: 0; text-decoration: underline; text-underline-offset: .3rem; }
-.ve-undo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1.6rem; margin: 0; padding: .8rem 1.6rem calc(.8rem + env(safe-area-inset-bottom, 0px)); border-top: 3px solid var(--ve-yellow, #E8F338); background: var(--ve-ink, #16233D); color: #F5F7FA; font-size: 1.6rem; font-weight: 500; }
+.ve-undo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1.6rem; margin: 0; padding: .8rem 1.6rem calc(.8rem + env(safe-area-inset-bottom, 0px)); border-top: 3px solid var(--ve-yellow, #E5E521); background: var(--ve-ink, #00205C); color: #F7F7F5; font-size: 1.6rem; font-weight: 500; }
 .ve-undo button { min-height: 4.4rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
 .ve-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding: .7rem 0; font-size: 1.6rem; font-weight: 500; line-height: 1.3; }
 .ve-sum p, .ve-sum h2 { margin: 0; }
 .ve-sum--total { margin-top: .5rem; padding-top: 1.2rem; border-top: 1px solid var(--ve-line, rgba(var(--color-foreground), .16)); }
-.ve-sum--total > h2 { font: 700 2rem/1.1 var(--font-heading-family); letter-spacing: 0; text-transform: uppercase; }
-.ve-sum--total > p { font: 700 2.8rem/1.1 var(--font-heading-family); }
+.ve-sum--total > h2 { font: 400 2.3rem/1.1 var(--font-heading-family); letter-spacing: 0; text-transform: uppercase; }
+.ve-sum--total > p { font: 400 3.2rem/1.1 var(--font-heading-family); }
 .ve-sum-note { margin: .4rem 0 0; font-size: 1.5rem; font-weight: 500; line-height: 1.5; }
 .ve-cart-note > summary { display: inline-flex; align-items: center; min-height: 4.4rem; font-size: 1.5rem; font-weight: 700; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; list-style: none; }
 .ve-cart-note > summary::-webkit-details-marker { display: none; }
@@ -710,8 +710,8 @@ body:has(#holiday-banner) .ve-away { display: inline; }
 /* a phone: what it comes to and Check out stay at the foot of the screen, where the Call bar is on every other page */
 @media screen and (max-width: 749px) and (min-height: 480px) {
   .cart__footer.isolate { position: static; }   /* or the bar would sit under the foot of the page */
-  #main-cart-footer .cart__ctas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; margin: 0; padding: 1rem var(--ve-gutter, 2rem) calc(1rem + env(safe-area-inset-bottom, 0px)) 42%; border-top: 1px solid var(--ve-line, rgba(245, 247, 250, .16)); background: var(--ve-ink, #16233D); box-shadow: 0 -6px 24px var(--ve-shadow, rgba(11, 19, 34, .5)); }
-  #main-cart-footer .ve-paynow { position: fixed; left: var(--ve-gutter, 2rem); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; flex-direction: column; justify-content: center; height: 5.2rem; margin: 0; color: #F5F7FA; font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
+  #main-cart-footer .cart__ctas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; margin: 0; padding: 1rem var(--ve-gutter, 2rem) calc(1rem + env(safe-area-inset-bottom, 0px)) 42%; border-top: 1px solid var(--ve-line, rgba(247, 247, 245, .16)); background: var(--ve-ink, #00205C); box-shadow: 0 -6px 24px var(--ve-shadow, rgba(0, 16, 46, .5)); }
+  #main-cart-footer .ve-paynow { position: fixed; left: var(--ve-gutter, 2rem); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; flex-direction: column; justify-content: center; height: 5.2rem; margin: 0; color: #F7F7F5; font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
   .ve-paynow b { font-size: 2.4rem; line-height: 1.1; }
   #main-cart-footer.is-empty .cart__ctas, #main-cart-footer.is-empty .ve-paynow { display: none; }
   body:has(#main-cart-footer:not(.is-empty)) { padding-bottom: 7rem; }
@@ -727,7 +727,7 @@ body:has(#holiday-banner) .ve-away { display: inline; }
   main > .shopify-section:has(> cart-items:not(.is-empty)) ~ .cart__footer-wrapper :is(#main-cart-footer, #main-cart-footer > .page-width, .cart__footer),
   main > .shopify-section:has(> cart-items:not(.is-empty)) ~ .cart__footer-wrapper { display: contents; }
   main > .shopify-section:has(> cart-items:not(.is-empty)) ~ .cart__footer-wrapper .ve-cart-note { grid-column: 2; grid-row: 2; width: auto; max-width: none; margin: 0 4rem 4rem var(--ve-gutter, 2rem); }
-  main > .shopify-section:has(> cart-items:not(.is-empty)) ~ .cart__footer-wrapper .cart__blocks { grid-column: 3; grid-row: 1 / span 2; position: sticky; top: 2rem; width: auto; margin: 3.6rem var(--ve-gutter, 2rem) 4rem 0; padding: 1.6rem 2.4rem 2.4rem; background: var(--ve-navy, #21365C); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+  main > .shopify-section:has(> cart-items:not(.is-empty)) ~ .cart__footer-wrapper .cart__blocks { grid-column: 3; grid-row: 1 / span 2; position: sticky; top: 2rem; width: auto; margin: 3.6rem var(--ve-gutter, 2rem) 4rem 0; padding: 1.6rem 2.4rem 2.4rem; background: var(--ve-navy, #0040BD); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
   body:has(.shopify-section-header-sticky:not(.shopify-section-header-hidden)) main > .shopify-section ~ .cart__footer-wrapper .cart__blocks { top: 9.8rem; }   /* the menu slides back in when you scroll up */
   main:has(> .cart__footer-wrapper) .cart-item__details { width: auto; }
   main:has(> .cart__footer-wrapper) .cart-items thead th:first-child { width: auto; }

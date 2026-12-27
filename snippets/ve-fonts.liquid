@@ -1,0 +1,46 @@
+{%- comment -%}
+  Brand fonts, served from Shopify's own CDN (Theme settings > Typography).
+    VE Display   the headline font (Bebas Neue). It has one weight, so that one file answers
+                 for every weight and the browser never thickens it by itself.
+    VE Short     the font for the menu, labels and the editors (Barlow Condensed), drawn 6% larger
+                 so that it reads as large as the body font beside it.
+    Body font    Barlow, for reading.
+  Barlow Condensed also stands here under its own name: customers' own designs use it, so it is
+  never resized and never swapped. The last three rules are width-matched fallbacks, so text does
+  not reflow when the real font arrives; arrows (which no brand font has) are left out of them. Rendered inside the style block in layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign s_up = settings.type_short_font | font_modify: 'style', 'normal'
+  assign s_it = settings.type_short_font | font_modify: 'style', 'italic'
+  assign s_n5 = s_up | font_modify: 'weight', '500'
+  assign s_n6 = s_up | font_modify: 'weight', '600'
+  assign s_n7 = s_up | font_modify: 'weight', '700'
+  assign s_n9 = s_up | font_modify: 'weight', '900'
+  assign s_i7 = s_it | font_modify: 'weight', '700'
+  assign s_i9 = s_it | font_modify: 'weight', '900'
+  assign b_up = settings.type_body_font | font_modify: 'style', 'normal'
+  assign b_it = settings.type_body_font | font_modify: 'style', 'italic'
+  assign b_n4 = b_up | font_modify: 'weight', '400'
+  assign b_n5 = b_up | font_modify: 'weight', '500'
+  assign b_n6 = b_up | font_modify: 'weight', '600'
+  assign b_n7 = b_up | font_modify: 'weight', '700'
+  assign b_i4 = b_it | font_modify: 'weight', '400'
+  assign b_i7 = b_it | font_modify: 'weight', '700'
+-%}
+@font-face { font-family: 'VE Display'; font-weight: 100 900; font-style: normal; font-display: swap; src: url("{{ settings.type_header_font | font_url }}") format("woff2"); }
+@font-face { font-family: 'VE Short'; font-weight: 500; font-style: normal; font-display: swap; size-adjust: 106%; src: url("{{ s_n5 | font_url }}") format("woff2"); }
+@font-face { font-family: 'VE Short'; font-weight: 600; font-style: normal; font-display: swap; size-adjust: 106%; src: url("{{ s_n6 | font_url }}") format("woff2"); }
+@font-face { font-family: 'VE Short'; font-weight: 700; font-style: normal; font-display: swap; size-adjust: 106%; src: url("{{ s_n7 | font_url }}") format("woff2"); }
+{{ s_n7 | font_face: font_display: 'swap' }}
+{{ s_n9 | font_face: font_display: 'swap' }}
+{{ s_i7 | font_face: font_display: 'swap' }}
+{{ s_i9 | font_face: font_display: 'swap' }}
+{{ b_n4 | font_face: font_display: 'swap' }}
+{{ b_n5 | font_face: font_display: 'swap' }}
+{{ b_n6 | font_face: font_display: 'swap' }}
+{{ b_n7 | font_face: font_display: 'swap' }}
+{{ b_i4 | font_face: font_display: 'swap' }}
+{{ b_i7 | font_face: font_display: 'swap' }}
+@font-face { font-family: 'VE Display Fallback'; src: local('Arial Bold'), local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 56%; ascent-override: 161%; descent-override: 54%; line-gap-override: 0%; unicode-range: U+0-218F, U+2200-FFFF; }
+@font-face { font-family: 'VE Short Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 85%; ascent-override: 125%; descent-override: 25%; line-gap-override: 0%; unicode-range: U+0-218F, U+2200-FFFF; }
+@font-face { font-family: 'VE Body Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 96%; ascent-override: 104%; descent-override: 21%; line-gap-override: 0%; }

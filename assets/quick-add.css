@@ -19,7 +19,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  background: var(--ve-scrim, rgba(22, 35, 61, 0.85));
+  background: var(--ve-scrim, rgba(0, 32, 92, 0.85));
   height: 100%;
 }
 

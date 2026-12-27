@@ -403,7 +403,7 @@
   /* The stage stays the brand ground; a dark vinyl that would sink into the navy gets its light version. */
   function setGround() {
     state.lightGround = hexLum(state.colourHex) < 110;
-    stage.style.background = state.lightGround ? '#EAEEF4 url("' + CONFIG.groundLight + '") center / cover no-repeat' : '';
+    stage.style.background = state.lightGround ? '#E9EDF6 url("' + CONFIG.groundLight + '") center / cover no-repeat' : '';
   }
 
   CONFIG.oracal651.forEach((c) => {
@@ -651,7 +651,7 @@
   // ---------- Canvas: dimension callout ----------
   function dimLine(c, x1, y1, x2, y2, label) {
     const u = canvas.width / (canvas.clientWidth || canvas.width);   /* canvas dots per screen dot, so labels read the same on a phone */
-    const ink = state.lightGround ? '#16233D' : '#FFFFFF';
+    const ink = state.lightGround ? '#00205C' : '#FFFFFF';
     c.save();
     c.strokeStyle = ink;
     c.fillStyle = ink;
@@ -668,8 +668,8 @@
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
     const tw = c.measureText(label).width + 12 * u, th = 22 * u;
-    c.fillStyle = '#16233D'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
-    c.fillStyle = '#E8F338'; c.fillText(label, cx, cy + 1);
+    c.fillStyle = '#00205C'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
+    c.fillStyle = '#E5E521'; c.fillText(label, cx, cy + 1);
     c.restore();
   }
 
@@ -681,7 +681,7 @@
     Object.assign(kept, { img, w, h, light: state.lightGround });
     kept.c.width = w + 32; kept.c.height = h + 32;
     const x = kept.c.getContext('2d');
-    x.shadowColor = state.lightGround ? 'rgba(22,35,61,0.38)' : 'rgba(11,19,34,0.6)'; x.shadowBlur = 9; x.shadowOffsetY = 3;
+    x.shadowColor = state.lightGround ? 'rgba(0,32,92,0.38)' : 'rgba(0,16,46,0.6)'; x.shadowBlur = 9; x.shadowOffsetY = 3;
     x.imageSmoothingQuality = 'high'; x.drawImage(img, 16, 16, w, h);
     return kept.c;
   }
@@ -1078,7 +1078,7 @@
   }
   /* Until they upload something: our example name in the colour they pick. It has no file, so it can't be ordered. */
   async function example() {
-    try { await Promise.all([document.fonts.load('italic 900 300px "Barlow Condensed"'), document.fonts.load('700 14px "VE Zero"', '0')]); } catch (e) {}
+    try { await Promise.all([document.fonts.load('italic 900 300px "Barlow Condensed"'), document.fonts.load('700 14px "VE Zero Short"', '0'), document.fonts.load('700 16px "Barlow Condensed"')]); } catch (e) {}
     if (state.file) return;
     const c = document.createElement('canvas'), x = c.getContext('2d');
     c.width = 1500; c.height = 500;

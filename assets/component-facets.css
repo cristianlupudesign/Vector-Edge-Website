@@ -726,7 +726,7 @@ a.active-facets__button:is(:focus-visible, .focused) .active-facets__button-inne
   right: 0;
   bottom: 0;
   z-index: 100;
-  background-color: var(--ve-scrim, rgba(22, 35, 61, 0.85));
+  background-color: var(--ve-scrim, rgba(0, 32, 92, 0.85));
   pointer-events: none;
 }
 

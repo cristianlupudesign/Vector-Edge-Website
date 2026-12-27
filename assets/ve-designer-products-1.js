@@ -672,7 +672,7 @@
     props: function (s) { var w = Math.round(s.sz_w * 10), h = Math.round(s.sz_h * 10); return { 'Glass size (mm)': w + ' x ' + h + ', film cut 2 mm smaller all round (' + (w - 4) + ' x ' + (h - 4) + ')', Pattern: s.pat, 'Lines run': isTall(s) && PAT[s.pat] ? s.run.toLowerCase() : '', 'Pattern description': isCustom(s) ? s.cdesc : '', 'Cut-out wording': s.band, Font: s.band ? s.font : '', 'Wording letter height (mm)': s.band ? Math.round(this.wordCap(s) * 10) : '', Position: s.band ? s.pos : '', Fitted: s.band ? VED.fitted(s.glass) : '' }; },
     /* The pane sits between two frames over a lit room: film = blurred + whitened, cut lines and wording = clear glass. */
     draw: function (s) {
-      var r = isTall(s) ? D.box(s.sz_w, s.sz_h, 470, 300, 292, 180) : D.box(s.sz_w, s.sz_h, 470, 250, 292, 170), wall = '#16233D', edge = '#0A121D', right = r.x + r.w, bot = isCustom(s) ? 'CUSTOM PATTERN · WE DRAW IT UP AND SEND A PROOF' : 'SHOWN ON GLASS WITH A LIT ROOM BEHIND';
+      var r = isTall(s) ? D.box(s.sz_w, s.sz_h, 470, 300, 292, 180) : D.box(s.sz_w, s.sz_h, 470, 250, 292, 170), wall = '#00205C', edge = '#001538', right = r.x + r.w, bot = isCustom(s) ? 'CUSTOM PATTERN · WE DRAW IT UP AND SEND A PROOF' : 'SHOWN ON GLASS WITH A LIT ROOM BEHIND';
       var mask = '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff"/><g color="#000">' + patOn(s, r) + '</g>', slim = r.w < 40 ? 0 : 4;
       if (s.band) { var by = r.y + r.h * { Top: .2, Middle: .5, Bottom: .8 }[s.pos], px = this.wording(s, r); mask += '<rect x="' + r.x + '" y="' + (by - px) + '" width="' + r.w + '" height="' + px * 2 + '" fill="#fff"/>' + D.text(r.x + r.w / 2, by + px * .36, s.band, px, '#000', s.font); }
       return D.frost(mask, false) +
@@ -812,7 +812,7 @@
       /* left half: what the street sees. right half: what you see from inside. */
       o += '<g clip-path="url(#vedowl)"><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff"/>' + (f && f.url ? D.image(f, r) : D.text(r.x + r.w / 2, r.y + r.h / 2 + 8, f ? f.name : 'YOUR ARTWORK', 24, 'rgba(14,24,38,.35)', 'Barlow')) + '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="url(#vedperf)" opacity=".28"/></g>';
       if (!out) o += '<g clip-path="url(#vedowr)"><svg x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">' + D.SCENE + '</svg><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#000" opacity=".32"/></g>';
-      if (!out) o += '<path d="M' + (r.x + half) + ' ' + (r.y - 8) + 'v' + (r.h + 16) + '" stroke="#E8F338" stroke-width="2" stroke-dasharray="6 4"/>';
+      if (!out) o += '<path d="M' + (r.x + half) + ' ' + (r.y - 8) + 'v' + (r.h + 16) + '" stroke="#E5E521" stroke-width="2" stroke-dasharray="6 4"/>';
       return o + D.known(10, r.x - 26, r.y + r.h, r.k) + D.note('FROM OUTSIDE', r.y - 12, false, r.x + half / 2) + (out ? '' : D.note('FROM INSIDE', r.y - 12, false, r.x + half * 1.5)) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, s.sz_w + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, s.sz_h + ' CM');
     }
   });

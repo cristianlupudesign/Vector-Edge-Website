@@ -100,7 +100,7 @@
 }
 
 .localization-selector option {
-  color: var(--ve-ink, #16233D);
+  color: var(--ve-ink, #00205C);
 }
 
 .localization-selector + .disclosure__list-wrapper {
@@ -241,7 +241,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--ve-scrim, rgba(22, 35, 61, 0.85));
+    background-color: var(--ve-scrim, rgba(0, 32, 92, 0.85));
     z-index: 3;
     animation: animateLocalization var(--duration-default) ease;
   }

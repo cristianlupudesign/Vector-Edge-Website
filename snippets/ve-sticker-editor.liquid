@@ -767,8 +767,8 @@
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
     const tw = c.measureText(label).width + 12 * u, th = 22 * u;
-    c.fillStyle = '#16233D'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
-    c.fillStyle = '#E8F338'; c.fillText(label, cx, cy + 1);
+    c.fillStyle = '#00205C'; c.fillRect(cx - tw / 2, cy - th / 2, tw, th);
+    c.fillStyle = '#E5E521'; c.fillText(label, cx, cy + 1);
     c.restore();
   }
 
@@ -847,7 +847,7 @@
 
     // Its soft shadow is made at a sixth of the size: nothing in it is sharp
     soft.width = Math.ceil(bw * tiny); soft.height = Math.ceil(bh * tiny);
-    sc.shadowColor = 'rgba(11,19,34,0.45)'; sc.shadowBlur = 28 / 6; sc.shadowOffsetX = soft.width * 2; sc.shadowOffsetY = 10 / 6;
+    sc.shadowColor = 'rgba(0,16,46,0.45)'; sc.shadowBlur = 28 / 6; sc.shadowOffsetX = soft.width * 2; sc.shadowOffsetY = 10 / 6;
     white(sc, M * tiny - soft.width * 2, M * tiny, tiny);
     bc.drawImage(soft, 0, 0, soft.width / tiny, soft.height / tiny);
     bc.globalCompositeOperation = 'source-over';
