@@ -1,0 +1,1 @@
+From https://github.com/mankidev/antialgorithm, version 1.1.0, commit 71e13cd50228f9191d941e969ed5cb4b3f952224. MIT licence. Copied without its pictures and translated readmes.

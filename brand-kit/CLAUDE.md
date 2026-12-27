@@ -24,6 +24,8 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - Review QR codes point at `vectoredge.co.uk/pages/review` (live, forwards to Google). Never filter unhappy customers away from the public review links.
 - Keep facts in step with the website's newest version, the unpublished theme "VE UPGRADE 2026-12-23" (the live site still shows older care figures until it is published): prices from `/pages/prices`, fitting and care wording from `/pages/guides` (cards 35, 38, 39c, 39d, 40, 41a). Agreed with the owner on 27 Dec 2026: no washing for 3 days; jet wash from 75 cm, never at an edge; about 5 years outdoors in black or white, 4 in most colours; "If a letter lifts, we come back and fix it free" (replaces "Fitted right, or we put it right"); cut vinyl decals from £6.50; the workwear print method isn't named on customer pieces.
 
+- New wording, names and ideas: use the `antialgorithm` skill (in `.claude/skills/`, the owner's wish, 27 Dec 2026). The brand rules above and the owner's design rules win over it. A headline says one true thing about this shop or this day; it doesn't repeat what the picture already says.
+
 ## Owner's name and address
 - This repo is public. The name and address live only in `assets/private/owner.js` (git-ignored). Pieces that need them load `assets/owner.js` and mark the spot: `data-owner="name|address|town|line"`, `data-fit="50"` = one line, no wider than 50 mm.
 - `build.js` then builds the piece twice: with [placeholders] into the kit, and filled in into `private/` (git-ignored). Never commit, serve or preview the filled-in version. The owner gets it as a file.

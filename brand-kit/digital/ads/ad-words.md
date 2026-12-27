@@ -37,7 +37,7 @@ Copy and paste. Every Google line fits the length allowed (headline 30, descript
 - We Draw It, You Check It
 - Prices Shown Up Front
 - No VAT to Add
-- Lettering for Small Business
+- For Trades, Shops and Offices
 - Vinyl Decals from £6.50
 - Open Saturdays 9 to 1
 - Send a Photo, Get a Price
@@ -224,7 +224,7 @@ Plain, or with your logo cut out of it. Send a photo and rough sizes, and a free
 
 ### Instagram caption
 
-Meeting room too open? Frosted film goes on the glass you already have.
+From the corridor you can read the whiteboard in the meeting room. Frosted film on the glass you already have stops that.
 
 Privacy film from £60 a square metre. A band with your logo cut out of it from £45 a metre.
 
@@ -332,7 +332,7 @@ Type your words or upload a logo, then choose the size and colour. Delivery is f
 
 ### Instagram caption
 
-Your name, your logo, or a word you like. Draw it on our website and see the price as you go.
+A name for the toolbox, a logo for the shop door. Draw it on our website and see the price as you go.
 
 Cut vinyl decals from £6.50, posted anywhere in the UK.
 
