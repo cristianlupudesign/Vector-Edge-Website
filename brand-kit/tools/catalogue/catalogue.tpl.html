@@ -1,5 +1,5 @@
 <title>Vector Edge Brand Kit</title>
-<meta name="claude:search" content="Vector Edge brand kit: a catalogue of every branded design for a mobile signwriting business, with the brand guidelines, colours, fonts and logo pack. Browse stationery, flyers, social posts, stickers, workwear, van and signage pictures, and find each print file. Blue and yellow page with slanted capital headlines; also called a style guide or design system.">
+<meta name="claude:search" content="Vector Edge brand kit: a catalogue of every branded design for a mobile signwriting business, with the brand guidelines, colours, fonts and logo pack. Browse stationery, flyers, ads, posts for every occasion, phone cards, fill-in forms, stickers, workwear, van and signage pictures, save each file, and copy ready messages. Blue and yellow page with slanted capital headlines; also called a style guide or design system.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
   .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; list-style: none; padding: 0; margin: 22px 0 0; font-weight: 500; font-size: 16px; position: relative; z-index: 1; }
   .facts li:first-child { font-family: var(--display); font-size: 26px; line-height: 1; color: var(--yellow); }
 
-  nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--oxford); }
+  nav.jump { background: var(--oxford); }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--oxford); }
   nav.jump .wrap { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-block: 12px; }
   nav.jump a { font-family: var(--display); font-size: 19px; letter-spacing: 0.02em; color: #fff; text-decoration: none; white-space: nowrap; }
@@ -66,16 +66,22 @@
   .shot.svg.dark img { background: #00205C; }
   .shot.svg.blue img { background: #0057FF; }
   .notes { margin: 14px 18px 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
-  details { margin: auto 18px 16px; } .item { padding-bottom: 2px; }
+  .item > details { margin: 6px 18px 16px; } .item { padding-bottom: 2px; } .item > details.more { margin: 0; background: var(--tray); padding: 0 16px 14px; } .more .shots { padding: 12px 0 0; }
   summary { cursor: pointer; font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 17px; color: var(--link); }
-  .files { list-style: none; padding: 6px 0 0; margin: 0; display: grid; gap: 2px; }
-  .files code { font-size: 14px; overflow-wrap: anywhere; color: var(--fg); }
+  .files { list-style: none; padding: 0; margin: 6px 18px 16px; display: grid; gap: 8px; }
+  details .files { margin: 10px 0 0; }
+  .files li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+  .files span { min-width: 0; overflow-wrap: anywhere; } .files small { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .save { flex: none; min-width: 84px; min-height: 44px; padding: 4px 16px 0; border: 0; border-radius: 99px; background: #E5E521; color: #00205C; font: 400 18px/1 var(--display); letter-spacing: .02em; cursor: pointer; }
+  .save:hover { background: #F0F05A; } .save:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; } .save[disabled] { opacity: .6; cursor: default; }
+  .no-save .files .save { display: none; }
+  .word p { margin: 0 18px 14px; font-size: 16px; } .word .save { align-self: flex-start; margin: auto 18px 16px; }
+  .words + .words { margin-top: 22px; }
 
   footer .wrap { padding-block: 48px 56px; color: var(--muted); font-size: 14px; }
   footer strong { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 19px; color: var(--fg); display: block; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
-  @media (max-width: 1000px) { nav.jump { position: static; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 0; }
   @media (max-width: 700px) { .mast { padding-bottom: 88px; } }
 </style>
 
@@ -83,7 +89,7 @@
   <div class="wrap">
     <img class="logo" src="img/logo-full-on-dark.svg" alt="Vector Edge">
     <h1>Brand kit</h1>
-    <p>{{COUNT}} pieces, all built from the same parts as vectoredge.co.uk: stationery, flyers, social posts, stickers, workwear, van and site signs. Print files carry 3&nbsp;mm bleed. Sticker and transfer artwork is exported at 300&nbsp;dpi with a transparent background.</p>
+    <p>{{COUNT}} pieces, all built from the same parts as vectoredge.co.uk: for the printer, for email and WhatsApp, and for ads. Press Save on any of them to get the file.</p>
     <ul class="facts"><li>07348 580 359</li><li>support@vectoredge.co.uk</li><li>vectoredge.co.uk</li><li>@vectoredge.co.uk</li></ul>
   </div>
 </header>
@@ -105,6 +111,28 @@
 {{SECTIONS}}
 
 <footer><div class="wrap">
-  <strong>Where the files are</strong>
-  Everything sits in the <code>brand-kit/</code> folder of the website repository. Print-ready PDFs are in <code>print/</code>, transparent PNG artwork in <code>artwork/</code>, logos in <code>assets/</code>, and the editable HTML source for every design in <code>src/</code>. Run <code>node build.js</code> to re-export after an edit.
+  <strong>Saving and changing files</strong>
+  Save gives you the print or picture file itself. The PDFs for the printer have 3&nbsp;mm bleed; the ones to send by email have it cut off. The editable source of every piece is in the <code>brand-kit/</code> folder of the website repository.
+  <p id="note" role="status" aria-live="polite"></p>
 </div></footer>
+<script>
+{
+  const wait = (b, text, ms = 1800) => { const was = b.dataset.t ??= b.textContent; b.textContent = text; b.disabled = true; setTimeout(() => { b.textContent = was; b.disabled = false; }, ms); };
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('.save'); if (!b) return;
+    if (b.classList.contains('copy')) {
+      try { await navigator.clipboard.writeText(b.parentElement.querySelector('p').textContent); wait(b, 'Copied'); }
+      catch { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector('p')); getSelection().removeAllRanges(); getSelection().addRange(r); wait(b, 'Selected'); }
+      return;
+    }
+    if (!downloads) { wait(b, 'Not yet'); return; }
+    try {
+      const file = b.dataset.file; const r = await fetch(file); if (!r.ok) throw new Error(r.status);
+      const data = await r.blob();
+      await downloads.save({ filename: file.split('/').pop(), data }); wait(b, 'Saved');
+    } catch (err) { wait(b, err?.code === 'declined' ? 'Not saved' : err?.code === 'rate_limited' ? 'Wait a bit' : 'Try again', 2500); }
+  });
+  let downloads = null;
+  (async () => { try { downloads = await self.claude?.use('downloads') ?? null; } catch {} if (!downloads) document.body.classList.add('no-save'); })();
+}
+</script>

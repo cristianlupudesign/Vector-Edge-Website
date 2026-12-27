@@ -7,10 +7,11 @@ Print-ready designs for running the business, built on the vectoredge.co.uk look
 | `print/` | Print-ready PDFs. Pages include 3 mm bleed where the design runs to the edge. Send these to the printer. |
 | `artwork/` | PNG artwork: transparent 300 dpi files for DTF workwear transfers and stickers, plus social media images at their posting sizes. |
 | `assets/` | Logo SVGs (full logo and mark only, in colour, reverse and single-colour versions), QR codes, brand fonts and `shared.css`. |
-| `artwork/cut/` | Reflective heat-transfer vinyl cut files for the streetwear range (actual size, mirror before cutting). |
+| `artwork/cut/` | Heat-transfer film cut files for the streetwear range, one per film colour (actual size, mirror before cutting). |
+| `digital/` | Versions to send: trimmed PDFs, forms you can type in, ads for Google and Meta, and messages to copy. |
 | `email/` | Paste-ready HTML email signature. |
 | `reviews/` | Review kit: how to set up the review page, messages to send, how to reply. |
-| `tools/` | Generator script for the streetwear reflective cut files. |
+| `tools/` | Scripts: streetwear cut files, digital versions, ads, and the catalogue page. |
 | `src/` | Editable HTML source for every design. |
 | `previews/` | PNG previews of every page. |
 | `manifest/` | Sizes and print notes for each design. |
@@ -31,10 +32,9 @@ The full rules, with the website's sizes and parts, are in `print/09-brand-guide
 
 ## Before you print
 
-- Replace every `YOUR NAME` placeholder and the bank detail placeholders on the invoice.
+- Your name and address go in by themselves: see "Owner's name and address" in `CLAUDE.md`. The bank details on the invoice are still to fill in.
 - Review QR codes go to vectoredge.co.uk/pages/review. That page is live and forwards to Google.
 - Fitting and care wording follows vectoredge.co.uk/pages/guides, and prices follow vectoredge.co.uk/pages/prices (checked 27 December 2026). If the site changes, update these files too.
-- Fill the `[Return address]` placeholder on the shipping label and packing slip.
 - The logo SVGs are traced from the website PNG. If you have the original vector artwork, check them against it before cutting large vinyl.
 - Colours are RGB. Ask your printer for a hard proof if an exact colour match matters, especially the yellow.
 

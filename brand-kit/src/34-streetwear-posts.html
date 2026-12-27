@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Streetwear pictures for the phone · Vector Edge</title>
+<meta name="ve:kind" content="image">
+<meta name="ve:scale" content="1">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* Pictures of the streetwear range to send to friends or post: 1080 x 1350. Drawings, not photos, so each one says so. */
+  .page { width: 1080px; height: 1350px; overflow: hidden; }
+  .page > .logo { position: absolute; left: 72px; top: 64px; width: 250px; }
+  .page > .k-h1 { position: absolute; left: 72px; top: 196px; font-size: 106px; line-height: 1; }
+  .g { position: absolute; } .g svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 60px; display: flex; justify-content: space-between; align-items: baseline; gap: 40px; font: 600 34px/1.25 var(--ve-body); }
+  .foot span:last-child { flex: none; font-size: 28px; font-weight: 500; }
+  .bg-oxford .foot span:last-child { color: var(--ve-muted-dark); } .bg-white .foot span:last-child, .bg-tint .foot span:last-child { color: var(--ve-muted); }
+  .bg-tint { background: var(--ve-tint); color: var(--ve-oxford); }
+  .lab { position: absolute; font: 400 40px/1 var(--ve-display); letter-spacing: .03em; }
+  .grid { position: absolute; left: 48px; right: 48px; top: 330px; bottom: 150px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 18px 14px; }
+  .grid svg { display: block; width: 100%; height: 100%; }
+  .half { position: absolute; left: 0; right: 0; } .night { background: #000A24; }
+</style>
+</head>
+<body>
+<div class="screen-label">Streetwear pictures · 1080 x 1350</div>
+<div id="pages"></div>
+<script src="33-streetwear-data.js"></script>
+<script src="33-streetwear-art.js"></script>
+<script>
+const { SW, wear, byId } = window.VE_ART;
+const NOTE = 'Design, not made yet';
+const g = (id, view, x, y, w, h, m = 'day', vb) => `<div class="g" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${wear(byId(id), view, m, '', vb)}</div>`;
+const page = (name, bg, h1, inner, foot) => `<section class="page ${bg}" data-name="${name}"><img class="logo" src="../assets/${bg === 'bg-oxford' ? 'logo-full-on-dark' : 'logo-full'}.svg" alt="Vector Edge">${inner}<div class="k-h1">${h1}</div><div class="foot"><span>${foot}</span><span>${NOTE}</span></div></section>`;
+const tee = '-75 20 970 770', hood = '-65 -100 950 885', crew = '-65 25 950 760';
+const wall = [['cut-weed-apply', 'back'], ['kiss-cut', 'back'], ['kerning', 'back'], ['nodes', 'back'], ['ha4', 'front'], ['both-halves', 'front'], ['one-taken', 'back'], ['round-the-side', 'front'], ['own-dimensions', 'back'], ['mirror', 'front'], ['test-cut', 'front'], ['swatch-fan', 'back']];
+document.getElementById('pages').outerHTML = [
+  page('range', 'bg-tint', 'Which <span class="hi">would you wear?</span>', `<div class="grid">${wall.map(([i, v]) => wear(byId(i), v)).join('')}</div>`, 'All cut from film, nothing printed.'),
+  page('kiss-cut', 'bg-oxford', 'Day and <span class="hi">night.</span>', g('kiss-cut', 'back', 60, 330, 660, 615, 'day', hood) + g('kiss-cut', 'back', 440, 690, 600, 559, 'night', hood), 'The cut line is reflective film.'),
+  page('cut-weed-apply', 'bg-oxford', 'Three steps, <span class="hi">one tee.</span>', g('cut-weed-apply', 'back', 20, 380, 1040, 826, 'day', tee), 'Cut the line, weed the waste, press.'),
+  page('both-halves', 'bg-tint', 'One sheet, <span class="hi">both halves.</span>', g('both-halves', 'front', 40, 340, 660, 524, 'day', tee) + g('both-halves', 'back', 380, 730, 660, 524, 'day', tee), 'Front: the leftover. Back: the piece.'),
+  page('true-ruler', 'bg-tint', 'It really <span class="hi">measures.</span>', g('true-ruler', 'front', 0, 340, 1080, 880, 'day', '400 20 540 735'), '350 mm, true to size, zero at the cuff.'),
+  page('mirror', 'bg-oxford', 'Made for <span class="hi">mirror selfies.</span>', g('mirror', 'front', 20, 380, 1040, 826, 'day', tee), 'Film is cut back to front. So is this.'),
+].join('\n');
+</script>
+</body>
+</html>

@@ -1,3 +1,8 @@
 catalogue-build/
 # Stock originals stay on the computer: the licence does not let us pass the files on. See assets/STOCK.md
 assets/stock/
+# The owner's name and address, and their customers' vans: this repository is public
+assets/private/
+assets/own/
+private/
+digital/private/

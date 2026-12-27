@@ -26,16 +26,20 @@
   .low h2 { margin-bottom: 2.5mm; }
   .low li { list-style: none; padding-bottom: 1.5mm; }
   .bank dl { display: grid; grid-template-columns: 30mm 1fr; gap: 1mm 3mm; }
+  .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm 10mm; margin-top: 14mm; }
+  .terms .k-t { margin-bottom: 1.6mm; }
+  .terms .k-txt { font-size: 9.6pt; line-height: 1.45; }
+  .rights { margin-top: 11mm; color: var(--ve-muted); }
   </style>
 </head>
 <body>
-  <div class="screen-label">Quote and invoice, A4, no bleed</div>
+  <div class="screen-label">Quote, how the job works (print it on the back of the quote), invoice · A4, no bleed</div>
   <section class="page bg-white">
     <div class="in">
       <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Quote</h1></div>
       <div class="k-grid k-g3 meta"><div class="k-f"><b>Quote number</b><span class="k-ex">VE-Q-0000</span></div><div class="k-f"><b>Date</b><span class="k-ex">DD / MM / YYYY</span></div><div class="k-f"><b>Valid until</b><span class="k-ex">30 days from the date</span></div></div>
       <div class="k-grid k-g2 who">
-        <div class="k-f k-tall"><b>From</b>Vector Edge<br><span class="reg">Ruislip, West London, HA4<br>07348 580 359<br>support@vectoredge.co.uk</span></div>
+        <div class="k-f k-tall"><b>From</b><span data-owner="name" class="k-ex">[Owner’s full name]</span> trading as Vector Edge<br><span class="reg"><span data-owner="line" class="k-ex">[Address for post]</span><br>07348 580 359 · support@vectoredge.co.uk<br>vectoredge.co.uk</span></div>
         <div class="k-f k-tall"><b>For</b><span class="k-ex">Customer name<br>Business name<br>Address and postcode<br>Phone, email</span></div>
       </div>
       <table class="k-tab">
@@ -45,9 +49,18 @@
       </table>
       <div class="sum"><div class="k-txt"><div class="k-row"><span>Subtotal</span><span><span class="k-ex">£0.00</span></span></div><div class="k-row"><span>Deposit to book your slot</span><span><span class="k-ex">£0.00</span></span></div><div class="k-row"><span>Balance on the day it is fitted</span><span><span class="k-ex">£0.00</span></span></div></div><div class="grand k-cut"><span class="k-t">Quote total</span><span class="k-price">£0.00</span></div></div>
       <div class="low">
-        <div><h2 class="k-t">What happens next</h2><ul class="k-txt"><li>Say yes to this quote and your mockup. Nothing is cut before that.</li><li>Pay the deposit to book your slot, and the balance on the day it is fitted. Card or bank transfer.</li><li>If a letter lifts, we come back and fix it free.</li><li>We are not VAT registered, so there is no VAT to add.</li></ul></div>
+        <div><h2 class="k-t">What happens next</h2><ul class="k-txt"><li>Say yes to this quote and your mockup. Two rounds of changes are included, and nothing is cut before you approve it.</li><li>Pay the deposit to book your slot, and the balance on the day it is fitted. Card or bank transfer.</li><li>We are not VAT registered, so there is no VAT to add.</li><li>How the job works is on the next page.</li></ul></div>
         <div class="k-card bank"><h2 class="k-t">Bank transfer</h2><dl class="k-txt"><dt>Account name</dt><dd class="k-ex">[Account name]</dd><dt>Sort code</dt><dd class="k-ex">[00-00-00]</dd><dt>Account number</dt><dd class="k-ex">[00000000]</dd><dt>Reference</dt><dd>Your quote number</dd></dl></div>
       </div>
+    </div>
+    <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
+    <div class="k-edge"></div>
+  </section>
+  <section class="page bg-white">
+    <div class="in">
+      <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">How the job works</h1></div>
+      <div class="terms"><div><h2 class="k-t">Your quote</h2><p class="k-txt">It is valid for 30 days and covers the work listed on it. If you want something added, we price it before we do it.</p></div><div><h2 class="k-t">The design</h2><p class="k-txt">A mockup and two rounds of changes are included. If you need more rounds, we agree the cost with you first.</p></div><div><h2 class="k-t">Before anything is cut</h2><p class="k-txt">Check every word, phone number and web address on the mockup. We cut what you approve. If you approve a mistake, putting it right is charged. If the mistake is ours, we put it right free.</p></div><div><h2 class="k-t">Paying</h2><p class="k-txt">The deposit books your slot. The balance is due on the day it is fitted, by card or bank transfer.</p></div><div><h2 class="k-t">If you change your mind</h2><p class="k-txt">Cancel before you approve the design and there is nothing to pay. After that the work is made for you alone, so it can’t be returned and we may charge for what is already done.</p></div><div><h2 class="k-t">Moving the day</h2><p class="k-txt">Tell us as early as you can and we will find another slot. Vinyl goes on in dry weather above 10°C, so on a wet or cold day we may have to move an outdoor job.</p></div><div><h2 class="k-t">Getting ready</h2><p class="k-txt">Have the van or glass clean and dry, and leave us room to work all the way round. Vinyl does not hold on rust, flaking paint or fresh paint. If we find any, we show you before we start.</p></div><div><h2 class="k-t">Travel</h2><p class="k-txt">No charge in HA1 to HA6, UB8, UB9, UB10 and WD3. £25 or less if you are up to an hour away, £50 up to 90 minutes. It is on your quote if it applies.</p></div><div><h2 class="k-t">After it is fitted</h2><p class="k-txt">Don’t wash it for 3 days. If a letter lifts, we come back and fix it free. Damage from a jet washer, a scraper or an accident is not covered.</p></div><div><h2 class="k-t">Your artwork</h2><p class="k-txt">You keep your own logo, and you confirm you have the right to use what you send us. The design we draw stays ours until the job is paid in full.</p></div></div>
+      <p class="k-txt rights">None of this takes away your rights as a customer under UK law. The full terms are at vectoredge.co.uk/pages/terms-of-service.</p>
     </div>
     <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
     <div class="k-edge"></div>
@@ -57,7 +70,7 @@
       <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Invoice</h1></div>
       <div class="k-grid k-g3 meta"><div class="k-f"><b>Invoice number</b><span class="k-ex">VE-0000</span></div><div class="k-f"><b>Invoice date</b><span class="k-ex">DD / MM / YYYY</span></div><div class="k-f"><b>Due</b><span class="k-ex">On the day of fitting</span></div></div>
       <div class="k-grid k-g2 who">
-        <div class="k-f k-tall"><b>From</b>Vector Edge<br><span class="reg">Ruislip, West London, HA4<br>07348 580 359<br>support@vectoredge.co.uk</span></div>
+        <div class="k-f k-tall"><b>From</b><span data-owner="name" class="k-ex">[Owner’s full name]</span> trading as Vector Edge<br><span class="reg"><span data-owner="line" class="k-ex">[Address for post]</span><br>07348 580 359 · support@vectoredge.co.uk<br>vectoredge.co.uk</span></div>
         <div class="k-f k-tall"><b>Bill to</b><span class="k-ex">Customer name<br>Business name<br>Address and postcode<br>Quote number VE-Q-0000</span></div>
       </div>
       <table class="k-tab">
@@ -74,5 +87,6 @@
     <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
     <div class="k-edge"></div>
   </section>
+<script src="../assets/owner.js"></script>
 </body>
 </html>

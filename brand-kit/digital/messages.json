@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Someone asks for a price",
+  "text": "Hi, thanks for getting in touch. Send me a photo of the van or window, straight on, plus your logo if you have one and the words you want on it. You get a free mockup and a fixed price within 48 hours."
+ },
+ {
+  "title": "Sending the mockup and price",
+  "text": "Here is your mockup and price. Please check every word and number, because we cut what you approve. Two rounds of changes are included. If you are happy with it, the deposit books your slot."
+ },
+ {
+  "title": "No answer after a few days",
+  "text": "Hi, did the mockup reach you? If something about it isn't right, tell me what and I will change it. The price is valid for 30 days from the date on the quote."
+ },
+ {
+  "title": "Booking confirmed",
+  "text": "You are booked in for [day] at [time], at [address]. Please have the van clean and dry, with room to walk all the way round it. If it rains or is under 10°C we may have to move the day, and I will tell you as early as I can."
+ },
+ {
+  "title": "The day before",
+  "text": "Hi, a reminder that I am with you tomorrow at [time]. Please wash the van today so it is dry by the morning. No polish or wax."
+ },
+ {
+  "title": "After fitting",
+  "text": "All done. Don't wash it for 3 days. After that, soapy water and a soft cloth, and keep a jet washer 75 cm away and off the edges. If a letter lifts, send me a photo and I will come back and fix it free."
+ },
+ {
+  "title": "Asking for a review",
+  "text": "Hi, how is the van looking? If you have two minutes, a Google review saying what we did helps the next person decide: https://vectoredge.co.uk/pages/review. If anything isn't right, tell me and I will sort it."
+ },
+ {
+  "title": "Asking to show the job",
+  "text": "Can I put a photo of your van on our website and Instagram? I can cover the number plate. No problem if you would rather not."
+ },
+ {
+  "title": "A long way from Ruislip",
+  "text": "Fitting that far out depends on the travel, so tell me the postcode and I will put the exact cost on your quote. The other way is that I cut it here and post it to you, with the fitting tape on and a guide to putting it up."
+ },
+ {
+  "title": "Away message",
+  "text": "Thanks for your message. I am on a job or closed right now. Hours are Mon to Fri 9 to 5:30, Sat 9 to 1. Send a photo of your van or window and I will look at it as soon as I am back."
+ }
+]

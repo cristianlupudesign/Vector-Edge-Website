@@ -81,8 +81,6 @@
   }
 
   /* ---------- small drawn icons (consistent line style) ---------- */
-  const icoBubbleCross = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round">
-      <circle cx="0" cy="0" r="4.6"/><circle cx="-1.6" cy="-1.6" r="1" fill="${c}" stroke="none"/><path d="M-6.4,6.4 L6.4,-6.4"/></g>`;
   const icoHeat = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round">
       <path d="M-4,4 C-6,1 -2,-1 -4,-4.5"/><path d="M0,4 C-2,1 2,-1 0,-4.5"/><path d="M4,4 C2,1 6,-1 4,-4.5"/></g>`;
 
@@ -118,27 +116,27 @@
   add({ x: 118, y: 76, w: 82, h: 22, d: rect(82, 22, 11), bg: CH,
         body: `${say(41, 10.4, 9.4, WH, 'CUT VINYL.')}${say(41, 18.2, 9.4, YL, 'NOT A WRAP.')}` });
 
-  // 7 · NO BUBBLES. NO EXCUSES. (Oxford circle)
-  add({ x: 10, y: 103, w: 46, h: 46, d: circle(46), bg: CH,
-        body: `<circle cx="23" cy="23" r="20.6" fill="none" stroke="${YL}" stroke-width="0.8"/>
-               ${say(23, 21.4, 8.3, WH, 'NO BUBBLES.')}${say(23, 29.2, 8.3, YL, 'NO EXCUSES.')}` });
-
-  // 8 · BUBBLE-FREE ZONE (yellow hexagon)
-  add({ x: 60, y: 105, w: 48, h: 42, d: hexagon(48, 42, 2.5), bg: YL,
-        body: `${icoBubbleCross(24, 12.2, 0.95, CH)}
-               ${say(24, 27, 8.7, CH, 'BUBBLE-FREE')}${say(24, 34.6, 8.7, CH, 'ZONE')}` });
-
   // 9 · PROFESSIONAL WEEDER (white speech bubble)
-  add({ x: 112, y: 103, w: 62, h: 46, d: bubble(62, 46, 9), bg: WH,
+  add({ x: 10, y: 103, w: 62, h: 46, d: bubble(62, 46, 9), bg: WH,
         body: `<path d="${bubble(62, 46, 9)}" fill="none" stroke="${CH}" stroke-width="0.9" transform="translate(0.45 0.45) scale(0.9855 0.98)"/>
                ${say(31, 11.6, 9, CH, 'PROFESSIONAL')}${say(31, 24, 16.5, BL, 'WEEDER')}
                <text x="31" y="31.2" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="4.2" fill="${CH}">(vinyl only)</text>` });
 
   // 10 · SPRAY. SLIDE. SQUEEGEE. (spray bottle silhouette)
-  add({ x: 178, y: 103, w: 22, h: 46, d: spray(22, 46), bg: CH,
+  add({ x: 77, y: 103, w: 22, h: 46, d: spray(22, 46), bg: CH,
         body: `<rect x="2.4" y="19.6" width="17.2" height="23" rx="1.4" fill="${WH}"/>
                ${say(11, 26.4, 5.2, CH, 'SPRAY.')}${say(11, 32.6, 5.2, CH, 'SLIDE.')}${say(11, 38.8, 4.4, CH, 'SQUEEGEE.')}
                <rect x="4.6" y="1.8" width="13" height="2" rx="0.8" fill="${YL}"/>` });
+
+  // 7 · second West London signwriter badge
+  add({ x: 105, y: 104, w: 44, h: 44, d: circle(44), bg: WH,
+        body: `<circle cx="22" cy="22" r="25" fill="${CH}"/><circle cx="22" cy="22" r="14.2" fill="${WH}"/>
+               <text font-family="${D}" font-size="6" fill="${WH}"><textPath href="#ring" startOffset="0" textLength="107" lengthAdjust="spacing">WEST LONDON SIGNWRITER · RUISLIP · HA4 ·</textPath></text>
+               <image href="../assets/logo-mark.svg" x="12.6" y="14" width="18.8" height="16"/>` });
+
+  // 8 · logo hexagon (yellow)
+  add({ x: 153, y: 105, w: 47, h: 42, d: hexagon(47, 42, 2.5), bg: YL,
+        body: `<image href="../assets/logo-mark-mono-black.svg" x="9" y="8.6" width="29" height="24.7"/>` });
 
   // 11 · LEVEL HEADED (bubble level)
   add({ x: 10, y: 154, w: 104, h: 26, d: rect(104, 26, 4), bg: YL,

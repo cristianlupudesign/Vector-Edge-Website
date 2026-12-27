@@ -84,16 +84,16 @@
       <div class="halves grow">
         <div class="col"><h2 class="k-t">Window / glass / sign sketch <small>5 mm grid</small></h2><div class="sketch grow"></div></div>
         <div class="col">
-          <h2 class="k-t">Surface condition</h2>
+          <h2 class="k-t">Before we start</h2>
           <div class="list"><span class="k-tick">Paint sound, no flaking or rust in the graphic area</span><span class="k-tick">Rivets / swage lines / handles noted on drawing</span><span class="k-tick">Old graphics or adhesive to remove</span><span class="k-tick">Glass clean, no film or tint on the fitting side</span></div>
-          <div class="k-f grow" style="margin-top:2.4mm"><b>Notes</b></div>
+          <div class="k-f grow" style="margin-top:2.4mm"><b>Damage already there: where, and photo taken</b></div>
         </div>
       </div>
       <div class="halves">
         <div class="k-f" style="min-height:17mm"><b>Access, parking, power</b></div>
         <div><h2 class="k-t">Photos taken</h2><div class="ticks" style="gap:2.2mm 4mm"><span class="k-tick">Front</span><span class="k-tick">Rear</span><span class="k-tick">Offside</span><span class="k-tick">Nearside</span><span class="k-tick">Close-ups of problem areas</span></div></div>
       </div>
-      <div class="k-grid sign sign3"><div class="k-f"><b>Customer signature</b></div><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Date</b></div></div>
+      <div><p class="k-txt k-soft" style="font-size:8.2pt; margin-bottom:1.6mm">I have looked at the damage noted above and agree it was there before the work started.</p><div class="k-grid sign sign3"><div class="k-f"><b>Customer signature</b></div><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Date</b></div></div></div>
     </div>
     <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
     <div class="k-edge"></div>
@@ -107,7 +107,7 @@
       <div class="proof grow"><span class="k-lab">Proof · not to scale</span><div class="k-t">Mockup / proof image</div><p class="k-txt k-soft">Place the proof here, or staple it to this sheet</p></div>
       <div>
         <h2 class="k-t">Check every detail</h2>
-        <p class="k-txt" style="margin-bottom:3mm">We cut exactly what you approve, so please check every detail. Revision rounds as agreed in your quote.</p>
+        <p class="k-txt" style="margin-bottom:3mm">We cut exactly what you approve, so please check every detail. Two rounds of changes are included.</p>
         <div class="halves">
           <div class="list"><span class="k-tick">Spelling of every word, names and addresses</span><span class="k-tick">Phone number(s), digit by digit</span><span class="k-tick">Email address</span><span class="k-tick">Web address and social handles</span></div>
           <div class="list"><span class="k-tick">Colours</span><span class="k-tick">Sizes of logo and lettering</span><span class="k-tick">Position on the van, window or sign</span><span class="k-tick">Anything missing that should be there</span></div>
@@ -130,7 +130,7 @@
     <div class="in">
       <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Job handover</h1></div>
       <div class="k-grid k-g4"><div class="k-f"><b>Job no.</b></div><div class="k-f"><b>Date fitted</b></div><div class="k-f s2"><b>Fitted by</b></div><div class="k-f s2"><b>Customer</b></div><div class="k-f s2"><b>Vehicle reg / site</b></div></div>
-      <div class="k-f" style="min-height:22mm"><b>Job summary</b></div>
+      <div class="k-f" style="min-height:15mm"><b>Job summary</b></div>
       <div>
         <h2 class="k-t">Items fitted</h2>
         <table class="k-tab">
@@ -147,6 +147,7 @@
       </div>
       <div class="wash k-cut"><span class="k-t">Don’t wash for 3 days</span><p class="k-txt">Let the adhesive settle. No washing,<br>car wash or window cleaning.</p></div>
       <div class="k-f grow"><b>Customer comments</b></div>
+      <div><h2 class="k-t">Can we show photos of this job?</h2><div class="ticks"><span class="k-tick">Yes, on our website, ads and social media</span><span class="k-tick">Yes, with the number plate covered</span><span class="k-tick">No</span></div></div>
       <div class="inline"><h2 class="k-t">Balance</h2><div class="ticks"><span class="k-tick">Balance paid</span><span class="k-tick">Card</span><span class="k-tick">Bank transfer</span></div><div class="k-f"><b>Amount £</b></div></div>
       <div>
         <div class="k-grid k-g2 sign"><div class="k-f"><b>Customer signature</b></div><div class="k-f"><b>Fitter signature</b></div></div>
@@ -193,7 +194,7 @@
     <rect x="36" y="210" width="188" height="14" rx="3" fill="#fff" stroke="${LN}" stroke-width="1.6"/>
     <rect x="52" y="224" width="30" height="34" rx="5" fill="#fff" stroke="${LN}" stroke-width="1.6"/><rect x="178" y="224" width="30" height="34" rx="5" fill="#fff" stroke="${LN}" stroke-width="1.6"/>
     ${dimH(40, 220, 280, 'W')}`;
-  document.getElementById('items').innerHTML = [1, 2, 3, 4, 5].map((n) => `<tr><td class="k-n ix">${n}</td><td></td><td></td><td></td><td></td></tr>`).join('');
+  document.getElementById('items').innerHTML = [1, 2, 3, 4].map((n) => `<tr><td class="k-n ix">${n}</td><td></td><td></td><td></td><td></td></tr>`).join('');
 </script>
 </body>
 </html>

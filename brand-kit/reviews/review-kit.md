@@ -9,7 +9,6 @@ That page is live and takes people straight to your Google reviews. Because ever
 
 Scan the QR on `print/36-review-plate.pdf` with your phone and check your Google review box opens.
 
-`sections/leave-a-review.liquid` in this repository is a fuller version of the page (writing prompts and a private feedback form). It isn't on the website.
 
 ## The printed pieces
 

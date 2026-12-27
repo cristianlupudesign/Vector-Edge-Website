@@ -1,0 +1,107 @@
+[
+ {
+  "src": "53-phone-cards.html",
+  "title": "Phone cards",
+  "group": "To send by email and WhatsApp",
+  "size": "1080×1350 px · 11 pictures",
+  "outputs": [
+   "artwork/53-phone-cards-what-we-do.png",
+   "artwork/53-phone-cards-prices-vans.png",
+   "artwork/53-phone-cards-prices-windows.png",
+   "artwork/53-phone-cards-prices-stickers-signs-workwear.png",
+   "artwork/53-phone-cards-how-it-works.png",
+   "artwork/53-phone-cards-photos-to-send.png",
+   "artwork/53-phone-cards-travel.png",
+   "artwork/53-phone-cards-before-we-fit.png",
+   "artwork/53-phone-cards-aftercare.png",
+   "artwork/53-phone-cards-review.png",
+   "artwork/53-phone-cards-business-card.png"
+  ],
+  "previews": [
+   "artwork/53-phone-cards-what-we-do.png",
+   "artwork/53-phone-cards-prices-vans.png",
+   "artwork/53-phone-cards-prices-windows.png",
+   "artwork/53-phone-cards-prices-stickers-signs-workwear.png",
+   "artwork/53-phone-cards-how-it-works.png",
+   "artwork/53-phone-cards-photos-to-send.png",
+   "artwork/53-phone-cards-travel.png",
+   "artwork/53-phone-cards-before-we-fit.png",
+   "artwork/53-phone-cards-aftercare.png",
+   "artwork/53-phone-cards-review.png",
+   "artwork/53-phone-cards-business-card.png"
+  ],
+  "notes": "Pictures sized for a phone screen: prices, how it works, the photos you need, travel, before fitting day, aftercare and the review. Send one instead of typing it out. They also work as Instagram posts."
+ },
+ {
+  "src": "54-email-banners.html",
+  "title": "Email banners, WhatsApp picture and cover",
+  "group": "To send by email and WhatsApp",
+  "size": "Email 1200×400 px · WhatsApp 640×640 and 1600×900 px",
+  "outputs": [
+   "artwork/54-email-banners-email-general.png",
+   "artwork/54-email-banners-email-quote.png",
+   "artwork/54-email-banners-email-booked.png",
+   "artwork/54-email-banners-email-aftercare.png",
+   "artwork/54-email-banners-whatsapp-profile.png",
+   "artwork/54-email-banners-whatsapp-cover.png"
+  ],
+  "previews": [
+   "artwork/54-email-banners-email-general.png",
+   "artwork/54-email-banners-email-quote.png",
+   "artwork/54-email-banners-email-booked.png",
+   "artwork/54-email-banners-email-aftercare.png",
+   "artwork/54-email-banners-whatsapp-profile.png",
+   "artwork/54-email-banners-whatsapp-cover.png"
+  ],
+  "notes": "Put the banner at the top of the email at 600 px wide. In WhatsApp Business, use the square for the profile picture and the wide one for the cover photo."
+ },
+ {
+  "src": "digital",
+  "title": "Leaflets and price list to attach",
+  "group": "To send by email and WhatsApp",
+  "size": "PDF · trimmed, no bleed",
+  "outputs": [
+   "digital/send/vector-edge-price-list.pdf",
+   "digital/send/vector-edge-flyer.pdf",
+   "digital/send/vector-edge-leaflet.pdf",
+   "digital/send/vector-edge-aftercare-leaflet.pdf",
+   "digital/send/vector-edge-gift-voucher.pdf",
+   "digital/send/vector-edge-referral-card.pdf"
+  ],
+  "previews": [],
+  "notes": "The same pieces as the printed ones, with the printing edge cut off and light enough to attach."
+ },
+ {
+  "src": "digital",
+  "title": "Fitting and care cards, one per product",
+  "group": "To send by email and WhatsApp",
+  "size": "PDF · 2 pages each",
+  "outputs": [
+   "digital/send/how-to-decals.pdf",
+   "digital/send/how-to-stickers.pdf",
+   "digital/send/how-to-window-graphics.pdf",
+   "digital/send/how-to-frosted-film.pdf",
+   "digital/send/how-to-signs-and-plaques.pdf",
+   "digital/send/how-to-qr-plates-and-nfc-tags.pdf",
+   "digital/send/how-to-floor-graphics.pdf",
+   "digital/send/how-to-magnets.pdf",
+   "digital/send/how-to-banners-and-canvas.pdf",
+   "digital/send/how-to-workwear.pdf"
+  ],
+  "previews": [],
+  "notes": "Send the one that matches the order."
+ },
+ {
+  "src": "digital",
+  "title": "Quote, invoice, job sheets and letter to type in",
+  "group": "Forms to fill in on a phone or computer",
+  "size": "PDF · A4",
+  "outputs": [
+   "digital/fill-in/vector-edge-quote-and-invoice.pdf",
+   "digital/fill-in/vector-edge-job-sheets.pdf",
+   "digital/fill-in/vector-edge-letter.pdf"
+  ],
+  "previews": [],
+  "notes": "Open one in Adobe Reader or your phone’s PDF app, type in the boxes, save it under a new name and send it. The totals do not add up on their own. Your copies with your name and address were sent to you in the chat."
+ }
+]

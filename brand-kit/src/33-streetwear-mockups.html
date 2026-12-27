@@ -7,8 +7,9 @@
 <meta name="ve:page" content="297mm 210mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* Streetwear range tech pack: A4 landscape, no bleed. Page 1 lookbook, pages 2 to 6 one per piece. Workshop sheets.
-     Day views on top (with placement callouts), after-dark view below (reflective parts glowing). */
+  /* Streetwear range and workshop sheets: A4 landscape, no bleed. Heat-transfer vinyl only.
+     Page 1 the range, page 2 the new ideas, page 3 how to make them, then one sheet per design.
+     Shapes, sizes and file names come from 33-streetwear-data.js, so the sheets always match the cut files. */
   .page { width: 297mm; height: 210mm; }
   /* SPEC SHEET: the same block in 20, 22, 26, 33, 44, 47, 48, 49. A4 and A3 differ only in the sizes on .sheet. */
   .sheet { --m: 12mm; --cut: 5mm; --e: 9mm; --s: 8pt; }
@@ -20,387 +21,155 @@
   .view svg { position: absolute; display: block; }
   .view > .k-lab { position: absolute; left: 4mm; top: 4mm; font-size: 10pt; }
   .view > .at { position: absolute; right: 7mm; top: 3.8mm; font-size: 7.5pt; line-height: 1.2; }
-  .side { position: absolute; }
-  .side section + section { margin-top: 5mm; }
-  .side .k-t { font-size: 11pt; margin-bottom: 1.6mm; }
-  .side li { list-style: none; } .side li + li { margin-top: 1.2mm; }
-  .side .k-tab td { padding: 1.5mm 2mm; } .side .k-tab th { padding: 1.8mm 2mm 1.5mm; }
-  .sw { display: flex; flex-wrap: wrap; gap: 1.6mm 4mm; }
-  .sw span { display: inline-flex; align-items: center; gap: 1.6mm; }
-  .sw i { flex: none; width: 4.4mm; height: 4.4mm; border: .25mm solid var(--ve-field); }
-  .day { top: 36mm; width: 83mm; height: 88mm; }
-  .day.v1 { left: 12mm; } .day.v2 { left: 99mm; }
-  .day svg { left: 3mm; top: 9.5mm; width: 77mm; height: 77mm; overflow: visible; }
   .dark { background: var(--ve-oxford); color: var(--ve-white); } .dark > .k-lab { color: var(--ve-yellow); } .dark > .at { color: var(--ve-muted-dark); }
-  .night { left: 12mm; top: 128mm; width: 170mm; height: 62mm; }
-  .night svg { top: 8mm; width: 62mm; height: 52mm; }
-  .night svg.n1 { left: 16mm; } .night svg.n2 { left: 92mm; }
-  .side { left: 190mm; right: 12mm; top: 36mm; }
+  .worn { top: 36mm; width: 83mm; height: 94mm; } .worn.v1 { left: 12mm; } .worn.v2 { left: 99mm; }
+  .worn svg { left: 3mm; top: 10mm; width: 77mm; height: 81mm; }
+  .low { position: absolute; left: 12mm; top: 134mm; width: 170mm; height: 56mm; display: flex; gap: 4mm; }
+  .low .view { position: relative; flex: 1; } .low .view svg { left: 4mm; right: 4mm; top: 10mm; width: calc(100% - 8mm); height: calc(100% - 13mm); }
+  .side { position: absolute; left: 190mm; right: 12mm; top: 36mm; }
   .side section + section { margin-top: 4mm; }
-  .side .k-tab b { font-weight: 700; } .file { color: var(--ve-muted); font-size: 7.5pt; overflow-wrap: anywhere; }
-  .side .k-card { padding: 3mm 7mm 3mm 3mm; }
+  .side .k-t { font-size: 11pt; margin-bottom: 1.4mm; }
+  .side .k-tab td { padding: 1.4mm 2mm; } .side .k-tab th { padding: 1.8mm 2mm 1.5mm; }
+  .side .k-tab b { font-weight: 700; } .side .k-tab td:nth-child(2) { white-space: nowrap; }
+  .side ol { margin-left: 4.2mm; } .side ol li + li { margin-top: .6mm; }
+  .lead { font: 600 10.5pt/1.35 var(--ve-body); }
+  .sw { display: flex; flex-wrap: wrap; gap: 1.4mm 4mm; }
+  .sw span { display: inline-flex; align-items: center; gap: 1.6mm; }
+  .sw i, .k-tab i { flex: none; display: inline-block; width: 4mm; height: 4mm; border: .25mm solid var(--ve-field); vertical-align: -.8mm; }
+  .k-tab i { width: 3.2mm; height: 3.2mm; margin-right: 1.2mm; vertical-align: -.5mm; }
 
-  /* Lookbook cover */
+  /* Page 1 and 2 */
   .intro { position: absolute; left: 12mm; top: 36mm; width: 60mm; }
-  .intro .k-h1 { font-size: 40pt; }
+  .intro .k-h1 { font-size: 36pt; }
   .intro .k-txt { margin-top: 4mm; font-size: 8.5pt; }
-  .intro ol { margin-left: 4mm; }
   .row { left: 80mm; right: 12mm; height: 75mm; } .dayrow { top: 36mm; } .nightrow { top: 115mm; }
-  .cells { position: absolute; left: 3mm; right: 3mm; top: 11mm; bottom: 3.5mm; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+  .cells { position: absolute; left: 3mm; right: 3mm; top: 10mm; bottom: 3.5mm; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5mm; }
   .cell { position: relative; text-align: center; }
   .cell svg { inset: 0 0 6mm 0; width: 100%; height: calc(100% - 6mm); }
   .cell .k-lab { position: absolute; left: 0; right: 0; bottom: 0; }
+  .ideas { position: absolute; left: 12mm; right: 12mm; top: 36mm; height: 155mm; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 3mm; }
+  .idea { position: relative; background: var(--ve-tint); padding: 0 3mm; }
+  .idea svg { display: block; width: 100%; height: 42mm; margin-top: 3mm; }
+  .idea .k-t { font-size: 12pt; margin-top: 1.5mm; }
+  .idea p { font: 500 7.5pt/1.32 var(--ve-body); margin-top: .8mm; }
+
+  /* Page 3 */
+  .how { position: absolute; top: 36mm; } .how .k-t { font-size: 11pt; margin-bottom: 1.6mm; } .how .k-txt, .how .k-tab { font-size: 8.5pt; }
+  .how ol { margin-left: 4.5mm; } .how li + li { margin-top: 1.5mm; } .how b { font-weight: 700; }
+  .how section + section { margin-top: 5mm; } .how .k-tab td { padding: 1.6mm 2mm; }
+  .layers { left: 12mm; top: 115.5mm; width: 273mm; height: 74.5mm; }
+  .layers .grid { position: absolute; left: 4mm; right: 4mm; top: 11mm; bottom: 4mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; text-align: center; }
+  .layers .grid div { position: relative; } .layers .grid svg { inset: 0 0 7mm; width: 100%; height: calc(100% - 7mm); } .layers .grid .k-lab { position: absolute; left: 0; right: 0; bottom: 0; font-size: 9pt; }
 </style>
 </head>
 <body>
-<div class="screen-label">Streetwear range · A4 landscape · lookbook + 5 tech-pack pages</div>
+<div class="screen-label">Streetwear range · A4 landscape · range, ideas, how to make them, one sheet per design</div>
 <div id="pages"></div>
-<script src="33-streetwear-paths.js"></script>
+<script src="33-streetwear-data.js"></script>
 <script src="33-streetwear-art.js"></script>
 <script>
-const { A, C, LR, shade, ink, txt, defs, refl, reflRect, place } = window.VE_ART;
-const P = window.VE_PATHS;
-const N = (m) => m === 'night';
+const { SW, FILM, FILMNAME, COL, COLNAME, NAME, VB, wear, cutSheet, byId, garOf, hero } = window.VE_ART;
+const WARN = 'Reflective film is for style and extra visibility. It doesn’t replace certified hi-vis (EN ISO 20471) for roadside or site work.';
+const LAST = '<div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div><div class="k-edge"></div>';
+const head = (t, s) => `<div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><div><h1 class="k-h2">${t}</h1><p class="k-txt k-soft">${s}</p></div></div>`;
+const N = (v) => String(Math.round(v));
 
-/* Palette per garment colour and mode. st = outline, sm = internal seams/stitching, rib = ribbing, dk = shadow/inside */
-function pal(col, m) {
-  if (N(m)) return { f: '#141416', st: '#3a3a41', sm: '#303036', rib: '#18181b', dk: '#0b0b0d', cord: '#1e1e21', metal: '#2a2a2e' };
-  const n = parseInt(col.slice(1), 16), lum = (0.3 * (n >> 16) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255)) / 255;
-  const light = lum > 0.55;
-  return { f: col, st: shade(col, light ? -0.42 : -0.55), sm: light ? shade(col, -0.32) : shade(col, 0.28), rib: shade(col, light ? -0.07 : 0.07),
-           dk: shade(col, light ? -0.16 : -0.35), cord: light ? '#2B2B2B' : '#CFC8B8', metal: '#9B9EA2' };
-}
-const dash = (d, c, w = 1.6) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 5" opacity=".85"/>`;
-const shadow = (d, m, o = 0.07) => `<path d="${d}" fill="#000" opacity="${N(m) ? o * 0.6 : o}"/>`;
-const mirrorX = (x) => 820 - x;
+/* Where each part goes, the order of pressing, other garment colours that work */
+const HINGE = 'Line up on the crosses and use the hinge (see “How to make them”).';
+const SPEC = {
+  'cut-weed-apply': { where: ['Back, centred, 65 mm below the collar', 'Front, wearer’s left, 135 mm below the shoulder'], press: ['Back: Oxford blue. ' + HINGE, 'Back: blue.', 'Front: the blue mark.'], cols: ['bone', 'stone'] },
+  'kiss-cut': { where: ['Back, centred, 50 mm below the hood'], press: ['Blue. ' + HINGE, 'Yellow.', 'Silver reflective, last, so it gets the fewest presses.'], cols: ['black', 'charcoal', 'oxford'] },
+  'trade-bar': { where: ['Back, centred, 110 mm below the collar', 'Back, centred, 28 mm under the bar', 'Front, wearer’s left, 140 mm below the shoulder'], press: ['Back: the white logo.', 'Back: the silver bar.', 'Front: the white mark. Keep snaps and pockets off the platen.'], cols: ['charcoal', 'black', 'oxford'],
+    note: 'Nylon: use a film made for nylon and the low heat its maker gives. Try it inside the hem first. A poly-cotton jacket takes normal film.' },
+  'hem-bands': { where: ['Wearer’s left shin, reading down, 55 mm below the pocket', 'Both legs, front and back, 40 mm above the hem', 'Wearer’s right pocket flap, centred'], press: ['Front: Oxford blue logo.', 'Front: silver bands and flap strip. Pad the pocket so it presses flat.', 'Turn over. Back: silver bands.'], cols: ['stone', 'bone'] },
+  'mark-headwear': { where: ['Cap, centred on the front panel', 'Beanie, centred on the turned-up cuff'], press: ['Cap: silver, on a cap press or a small press with a shaped pad.', 'Beanie: white stretch film. Don’t pull the knit while pressing.'], cols: ['black', 'charcoal'],
+    note: 'Beanie: use a stretch film, because normal film cracks on rib knit. Acrylic knit marks easily, so test on the inside first.' },
+  nodes: { where: ['Back, centred, 90 mm below the collar'], press: ['White. ' + HINGE, 'Yellow handles.'], cols: ['charcoal', 'black', 'oxford'] },
+  'both-halves': { where: ['Front, centred, 85 mm below the collar', 'Back, centred, 110 mm below the collar'], press: ['Cut once. Lift the shard out and lay it on a spare piece of carrier, same way up.', 'Front: the leftover sheet.', 'Back: the shard.'], cols: ['oxford', 'black', 'charcoal'],
+    note: 'The front is one big piece of film, so it feels warm and stiff. Use the thinnest, softest film you have.' },
+  'true-ruler': { where: ['Outside of the wearer’s left sleeve, zero 25 mm above the cuff'], press: ['White, in one press on a sleeve platen. Don’t stretch the sleeve, or the ruler comes out short.'], cols: ['black', 'charcoal', 'oxford'] },
+  'crop-marks': { where: ['Back, centred, first target 85 mm below the collar', 'Front, wearer’s left, 150 mm below the shoulder'], press: ['Back: silver. It may need two presses, top half then bottom half.', 'Front: the silver target.'], cols: ['charcoal', 'black', 'oxford'] },
+  kerning: { where: ['Back, centred, 110 mm below the collar'], press: ['Oxford blue. ' + HINGE, 'Blue marks and numbers.'], cols: ['stone', 'bone'],
+    note: 'The numbers are the real spacing used here, in thousandths of the letter size.' },
+  'swatch-fan': { where: ['Back, centred, 45 mm below the hood'], press: ['Blue. ' + HINGE, 'Yellow.', 'Silver reflective, last.'], cols: ['stone', 'black', 'charcoal'] },
+  'own-dimensions': { where: ['Back, centred, 50 mm below the hood'], press: ['Blue, in one press.'], cols: ['bone', 'stone'],
+    note: 'Don’t scale this one. If the size changes, the numbers have to change too.' },
+  'round-the-side': { where: ['Front, straight edge 6 mm from the wearer’s left side seam', 'Back, straight edge 6 mm from the same seam'], press: ['Front: blue, then yellow. ' + HINGE, 'Back: blue, then yellow.'], cols: ['bone', 'stone'],
+    note: 'Measure both halves up from the hem, 410 mm to the top edge, so they meet at the seam.' },
+  ha4: { where: ['Front, centred, 25 mm below the drawcords', 'Back, centred, 35 mm below the hood'], press: ['Front: white.', 'Back: white.'], cols: ['oxford', 'black', 'charcoal'] },
+  'one-taken': { where: ['Back, centred, 90 mm below the collar', 'Front, centred, 100 mm below the collar'], press: ['Back: white.', 'Front: the yellow shard.'], cols: ['black', 'oxford', 'charcoal'] },
+  'test-cut': { where: ['Centred on the front panel'], press: ['Oxford blue, on a cap press or a small press with a shaped pad.'], cols: ['stone', 'bone'] },
+  mirror: { where: ['Front, centred, 125 mm below the collar'], press: ['White, in one press.'], cols: ['black', 'charcoal', 'oxford'],
+    note: 'Mirror this file before cutting, the same as the others. Reversed letters are how it should look on the garment.' },
+};
+const BLANK = {
+  tee: 'Boxy fit, dropped shoulder, 220 to 260 gsm cotton jersey.', longsleeve: 'Straight fit, 200 to 240 gsm cotton jersey, ribbed cuffs.',
+  crew: 'Relaxed fit, 320 to 400 gsm brushed fleece, ribbed cuffs and hem.', hoodie: 'Oversized fit, 350 to 400 gsm brushed fleece, double hood.',
+  coach: 'Nylon or poly-cotton coach jacket, snap front.', cargo: 'Straight-leg cargo, 260 to 300 gsm cotton twill.',
+  cap: '5-panel cap, cotton or nylon, flat front panel.', beanie: 'Rib-knit beanie with a turned-up cuff.' };
 
-/* ---------------- Callouts (day views only) ----------------
-   MIN = smallest lettering for the garment being drawn, in garment mm: about 7 pt on the printed sheet.
-   Yellow on dark garments, blue on light ones and off the garment. */
-let MIN = 0;
-function hdim(x1, x2, y, label, c, fs = 24, above = true) {
-  fs = Math.max(fs, MIN);
-  const t = 9, ly = above ? y - 9 : y + fs + 4;
-  return `<g stroke="${c}" stroke-width="2.4" fill="none"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y - t}" x2="${x1}" y2="${y + t}"/><line x1="${x2}" y1="${y - t}" x2="${x2}" y2="${y + t}"/></g>` +
-    `<text x="${(x1 + x2) / 2}" y="${ly}" fill="${c}" font-family="Barlow Condensed" font-weight="700" font-size="${fs}" text-anchor="middle">${label}</text>`;
-}
-function vdim(x, y1, y2, label, c, fs = 24, right = true) {
-  fs = Math.max(fs, MIN);
-  const t = 9;
-  return `<g stroke="${c}" stroke-width="2.4" fill="none"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x - t}" y1="${y1}" x2="${x + t}" y2="${y1}"/><line x1="${x - t}" y1="${y2}" x2="${x + t}" y2="${y2}"/></g>` +
-    `<text x="${right ? x + 10 : x - 10}" y="${(y1 + y2) / 2 + fs * 0.35}" fill="${c}" font-family="Barlow Condensed" font-weight="700" font-size="${fs}" text-anchor="${right ? 'start' : 'end'}">${label}</text>`;
-}
-const box = (x, y, w, h, c) => `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="8 6"/>`;
-const tag = (x, y, label, c, fs = 22, anchor = 'start') => `<text x="${x}" y="${y}" fill="${c}" font-family="Barlow Condensed" font-weight="700" font-size="${Math.max(fs, MIN)}" text-anchor="${anchor}">${label}</text>`;
-const leader = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="4" fill="${c}"/>`;
-
-/* ======================= 1. HEAVYWEIGHT BOXY TEE ======================= */
-const TEE = { col: '#E9E4D9', vb: '-100 -30 1020 830', min: 33 };
-function tee(view, m, call) {
-  const p = pal(TEE.col, m), back = view === 'back';
-  const neckY = back ? 62 : 128;
-  let s = `<path d="M318,40 Q410,${neckY} 502,40 L710,78 L890,196 L832,352 L710,330 L710,770 L110,770 L110,330 L-12,352 L-70,196 L110,78 Z" fill="${p.f}" stroke="${p.st}" stroke-width="3" stroke-linejoin="round"/>`;
-  // soft drape
-  s += shadow('M110,330 Q150,430 136,560 L110,560 Z', m) + shadow('M710,330 Q670,430 684,560 L710,560 Z', m);
-  s += `<path d="M300,430 Q286,600 306,750 M548,470 Q566,610 532,752" fill="none" stroke="${p.st}" stroke-width="1.6" opacity=".22"/>`;
-  // collar rib
-  if (!back) s += `<path d="M330,42 Q410,66 490,42 Q410,118 330,42 Z" fill="${p.dk}"/>`;
-  s += `<path d="M318,40 Q410,${neckY} 502,40" fill="none" stroke="${p.rib}" stroke-width="20"/><path d="M318,40 Q410,${neckY} 502,40" fill="none" stroke="${p.st}" stroke-width="2"/>`;
-  s += `<path d="M331,50 Q410,${neckY + (back ? 9 : 2)} 489,50" fill="none" stroke="${p.st}" stroke-width="1.4" opacity=".6"/>`;
-  // seams: dropped shoulder armholes, hems
-  s += dash('M110,78 L110,330', p.sm) + dash('M710,78 L710,330', p.sm) + dash('M110,748 L710,748', p.sm) + dash('M110,742 L710,742', p.sm);
-  s += dash('M-53,185 L5,341', p.sm) + dash(`M${mirrorX(-53)},185 L${mirrorX(5)},341`, p.sm);
-  // decoration
-  const cb = N(m) ? '' : '#0057FF';
-  if (!back) {
-    s += place('teeChest', 470, 180, m);
-    s += refl('teeSleeveStripes', 'translate(0.8,246.6) rotate(69.6) translate(-60,-13)', m, { small: true });
-    if (call) s += box(470, 180, 70, A.teeChest.h, cb) + hdim(470, 540, 164, '70 mm', cb) + vdim(600, 40, 180, '140 mm', cb, 22) +
-      leader(-62, 424, -20, 300, cb) + tag(-92, 452, 'REFLECTIVE ×2', cb, 21);
-  } else {
-    s += place('teeNeck', 375, 70, m);
-    s += place('teeBack', 260, 140, m);
-    s += refl('teeBackLine', `translate(${260 + A.teeBack.reflGap.x},${140 + A.teeBack.reflGap.y})`, m);
-    s += refl('teeSleeveStripes', `translate(${mirrorX(0.8)},246.6) rotate(-69.6) translate(-60,-13)`, m, { small: true });
-    if (call) s += box(260, 140, 300, 262, cb) + hdim(260, 560, 420, '300 mm', cb, 24, false) + vdim(600, 52, 140, '90 mm', cb, 22) +
-      leader(640, 474, 560, 366, cb) + tag(552, 508, 'REFLECTIVE', cb, 21);
-  }
-  return s;
-}
-
-/* ======================= 2. OVERSIZED HOODIE ======================= */
-const HOOD = { col: '#19191B', vb: '-90 -110 1000 905', min: 32.5 };
-function sleeveBandL(a, b) { // stripe polygon across the left sleeve, parallel to the cuff, a..b mm above it
-  const ox = (y) => 85 - 133 * (y - 108) / 524, ix = (y) => 85 - 41 * (y - 392) / 252;
-  const y1 = 632 - a, y2 = 632 - b, y3 = 644 - b, y4 = 644 - a;
-  return [[ox(y1), y1], [ox(y2), y2], [ix(y3), y3], [ix(y4), y4]];
-}
-function poly(pts, mirror = false) { return pts.map(([x, y]) => `${(mirror ? mirrorX(x) : x).toFixed(1)},${y.toFixed(1)}`).join(' '); }
-function reflPoly(pts, m, mirror) {
-  const pp = poly(pts, mirror);
-  return N(m) ? `<polygon points="${pp}" fill="#fff" filter="url(#veGlowSm)"/><polygon points="${pp}" fill="#fff"/>` :
-    `<polygon points="${pp}" fill="${C.refl}"/><polygon points="${pp}" fill="url(#veSheen)"/>`;
-}
-function hoodie(view, m, call) {
-  const p = pal(HOOD.col, m), back = view === 'back';
-  let s = '';
-  if (!back) s += `<path d="M300,62 Q286,-78 410,-90 Q534,-78 520,62 Z" fill="${p.f}" stroke="${p.st}" stroke-width="3"/>`;
-  s += `<path d="M322,52 Q410,${back ? 70 : 118} 498,52 L735,108 L868,632 L776,644 L735,392 L735,700 L85,700 L85,392 L44,644 L-48,632 L85,108 Z" fill="${p.f}" stroke="${p.st}" stroke-width="3" stroke-linejoin="round"/>`;
-  // cuffs + hem rib
-  const rib = (d) => `<path d="${d}" fill="${p.rib}" stroke="${p.st}" stroke-width="3" stroke-linejoin="round"/>`;
-  s += rib('M-48,632 L44,644 L42,724 L-58,712 Z') + rib(`M${mirrorX(-48)},632 L${mirrorX(44)},644 L${mirrorX(42)},724 L${mirrorX(-58)},712 Z`);
-  s += rib('M95,700 L725,700 L725,772 Q725,778 719,778 L101,778 Q95,778 95,772 Z');
-  let ribl = ''; for (let x = 110; x < 720; x += 13) ribl += `M${x},706 L${x},772 `;
-  for (let i = 1; i < 7; i++) { const t = i / 7; const x1 = -48 + 92 * t, y1 = 632 + 12 * t, x2 = -58 + 100 * t, y2 = 712 + 12 * t; ribl += `M${x1},${y1} L${x2},${y2} M${mirrorX(x1)},${y1} L${mirrorX(x2)},${y2} `; }
-  s += `<path d="${ribl}" stroke="${p.st}" stroke-width="1.2" opacity=".35" fill="none"/>`;
-  // drape + seams
-  s += shadow('M85,392 Q120,500 112,690 L85,690 Z', m, 0.12) + shadow('M735,392 Q700,500 708,690 L735,690 Z', m, 0.12);
-  s += `<path d="M10,330 Q30,420 26,560 M810,330 Q790,420 794,560" fill="none" stroke="${p.sm}" stroke-width="1.4" opacity=".25"/>`;
-  s += dash('M85,108 L85,392', p.sm) + dash('M735,108 L735,392', p.sm);
-  if (!back) {
-    s += `<path d="M322,56 Q330,-44 410,-50 Q490,-44 498,56 Q460,82 410,124 Q360,82 322,56 Z" fill="${p.dk}"/>`;
-    s += `<path d="M322,56 Q330,-44 410,-50 Q490,-44 498,56" fill="none" stroke="${p.rib}" stroke-width="12"/>`;
-    s += `<path d="M300,62 Q286,-78 410,-90 Q534,-78 520,62" fill="none" stroke="${p.st}" stroke-width="3"/>`;
-    // kangaroo pocket
-    s += `<path d="M250,468 L570,468 L606,690 L214,690 Z" fill="${p.f}" stroke="${p.st}" stroke-width="2.6" stroke-linejoin="round"/>`;
-    s += `<path d="M250,468 L264,468 L232,690 L214,690 Z M570,468 L556,468 L588,690 L606,690 Z" fill="${p.dk}" opacity=".8"/>`;
-    s += dash('M262,478 L558,478', p.sm, 1.3);
-    // drawcords + eyelets
-    s += `<g fill="none" stroke="${p.cord}" stroke-width="6" stroke-linecap="round"><path d="M388,112 Q382,170 378,222"/><path d="M432,112 Q438,170 442,222"/></g>`;
-    s += `<rect x="373" y="216" width="10" height="22" rx="3" fill="${p.metal}"/><rect x="437" y="216" width="10" height="22" rx="3" fill="${p.metal}"/>`;
-    s += `<circle cx="388" cy="110" r="6" fill="${p.dk}" stroke="${p.metal}" stroke-width="2"/><circle cx="432" cy="110" r="6" fill="${p.dk}" stroke="${p.metal}" stroke-width="2"/>`;
-    // prints
-    s += place('hoodieChest', 360, 262, m);
-    const t0 = 26, ax = 735 + 87 * 0.0, sx = 735 + 0.219 * t0, sy = 250 + 0.976 * t0; // wearer's left sleeve axis
-    s += place('hoodieSleeve', sx + 10, sy, m, ' rotate(77.4) translate(0,-9.5)');
-    s += reflPoly(sleeveBandL(26, 44), m) + reflPoly(sleeveBandL(54, 72), m);
-    if (call) { const c = N(m) ? '' : C.yellow;
-      s += box(360, 262, 100, A.hoodieChest.h, c) + hdim(360, 460, 314, '100 mm', c, 22, false) + vdim(560, 52, 262, '210 mm', c, 22) +
-        tag(905, 58, 'SLEEVE TEXT 340 mm', C.blue, 21, 'end') + leader(-40, 750, -14, 604, C.blue) + tag(-104, 784, 'REFLECTIVE ×2', C.blue, 21); }
-  } else {
-    s += `<path d="M292,64 Q262,-72 410,-86 Q558,-72 528,64 Q524,252 410,272 Q296,252 292,64 Z" fill="${p.f}" stroke="${p.st}" stroke-width="3"/>`;
-    s += shadow('M300,200 Q410,300 520,200 Q524,252 410,280 Q296,252 300,200 Z', m, 0.18);
-    s += dash('M410,-86 L410,272', p.sm);
-    const mx = 410 - A.hoodieBackBlue.w / 2, my = 312;
-    s += place('hoodieBackBlue', mx, my, m);
-    s += refl('hoodieBackShard', `translate(${mx + P.hoodieBackShard.offset[0]},${my + P.hoodieBackShard.offset[1]})`, m);
-    s += reflPoly(sleeveBandL(26, 44), m, true) + reflPoly(sleeveBandL(54, 72), m, true);
-    if (call) { const c = C.yellow;
-      s += box(mx, my, A.hoodieBackBlue.w, A.hoodieBackBlue.h, c) + hdim(mx, mx + A.hoodieBackBlue.w, 662, '376 mm', c, 24, false) + vdim(640, 272, my, '40 mm', c, 22) +
-        leader(720, 70, 500, 424, C.blue) + tag(905, 58, 'REFLECTIVE SHARD', C.blue, 21, 'end'); }
-  }
-  return s;
-}
-
-/* ======================= 3. COACH JACKET ======================= */
-const COACH = { col: '#303134', vb: '-60 -20 940 815', min: 30.5 };
-function coach(view, m, call) {
-  const p = pal(COACH.col, m), back = view === 'back';
-  let s = `<path d="M330,40 Q410,${back ? 56 : 66} 490,40 L705,92 L850,640 L760,650 L705,360 L705,760 L115,760 L115,360 L60,650 L-30,640 L115,92 Z" fill="${p.f}" stroke="${p.st}" stroke-width="3" stroke-linejoin="round"/>`;
-  const cuff = (d) => `<path d="${d}" fill="${p.rib}" stroke="${p.st}" stroke-width="3" stroke-linejoin="round"/>`;
-  s += cuff('M-30,640 L60,650 L58,706 L-36,698 Z') + cuff(`M${mirrorX(-30)},640 L${mirrorX(60)},650 L${mirrorX(58)},706 L${mirrorX(-36)},698 Z`);
-  let gl = ''; for (let i = 1; i < 8; i++) { const t = i / 8; gl += `M${-30 + 90 * t},${640 + 10 * t} L${-36 + 94 * t},${698 + 8 * t} M${mirrorX(-30 + 90 * t)},${640 + 10 * t} L${mirrorX(-36 + 94 * t)},${698 + 8 * t} `; }
-  s += `<path d="${gl}" stroke="${p.st}" stroke-width="1.3" opacity=".4" fill="none"/>`;
-  s += shadow('M115,360 Q150,480 140,700 L115,700 Z', m, 0.1) + shadow('M705,360 Q670,480 680,700 L705,700 Z', m, 0.1);
-  s += `<path d="M30,320 Q48,420 40,560 M790,320 Q772,420 780,560" fill="none" stroke="${p.sm}" stroke-width="1.4" opacity=".25"/>`;
-  s += dash('M115,92 L115,360', p.sm) + dash('M705,92 L705,360', p.sm) + dash('M115,730 L705,730', p.sm) + dash('M115,754 L705,754', p.sm, 1.2);
-  if (!back) {
-    s += `<path d="M334,42 Q410,62 486,42 L486,52 Q410,84 334,52 Z" fill="${p.dk}"/>`;
-    s += `<path d="M330,40 Q312,52 296,72 L358,156 L406,96 Z" fill="${p.rib}" stroke="${p.st}" stroke-width="2.6" stroke-linejoin="round"/>`;
-    s += `<path d="M490,40 Q508,52 524,72 L462,156 L414,96 Z" fill="${p.rib}" stroke="${p.st}" stroke-width="2.6" stroke-linejoin="round"/>`;
-    s += `<rect x="396" y="100" width="28" height="660" fill="${p.f}" stroke="${p.st}" stroke-width="2"/>`;
-    s += [150, 290, 430, 570, 700].map((y) => `<circle cx="410" cy="${y}" r="7.5" fill="${p.metal}" stroke="${p.st}" stroke-width="1.5"/>`).join('');
-    s += `<polygon points="198,466 212,464 260,602 246,604" fill="${p.dk}"/><polygon points="${mirrorX(198)},466 ${mirrorX(212)},464 ${mirrorX(260)},602 ${mirrorX(246)},604" fill="${p.dk}"/>`;
-    // drawcord toggles at hem + reflective hem tab
-    s += `<path d="M150,752 q-6,22 4,34" fill="none" stroke="${p.cord}" stroke-width="4"/><rect x="146" y="782" width="16" height="22" rx="5" fill="${p.metal}"/>`;
-    s += `<path d="M670,752 q6,22 -4,34" fill="none" stroke="${p.cord}" stroke-width="4"/><rect x="658" y="782" width="16" height="22" rx="5" fill="${p.metal}"/>`;
-    s += reflRect(705, 678, 20, 40, m);
-    s += place('coachChest', 468, 176, m);
-    if (call) { const c = C.yellow;
-      s += box(468, 176, 90, A.coachChest.h, c) + hdim(468, 558, 162, '90 mm', c) + vdim(600, 40, 176, '135 mm', c, 22) +
-        leader(772, 736, 722, 702, C.blue) + tag(800, 762, 'REFLECTIVE', C.blue, 21, 'middle') + tag(800, 792, 'HEM TAB', C.blue, 21, 'middle'); }
-  } else {
-    s += `<path d="M330,40 Q410,58 490,40 L496,10 Q410,30 324,10 Z" fill="${p.rib}" stroke="${p.st}" stroke-width="2.6"/>`;
-    s += dash('M115,150 Q410,176 705,150', p.sm);
-    s += refl('coachYokeBar', 'translate(260,164)', m);
-    s += place('coachBack', 290, 240, m);
-    s += reflRect(95, 678, 20, 40, m);
-    if (call) { const c = C.yellow;
-      s += box(260, 164, 300, 34, c) + hdim(260, 560, 156, '300 mm REFLECTIVE', c, 22) + box(290, 240, 240, 122, c) +
-        hdim(290, 530, 382, '240 mm', c, 24, false) + vdim(600, 52, 164, '110 mm', c, 22); }
-  }
-  return s;
-}
-
-/* ======================= 4. CARGO TROUSERS ======================= */
-const CARGO = { col: '#B7AE9C', vb: '100 -30 660 1140', vbDay: '-140 -30 1140 1140', min: 37 };
-function cargo(view, m, call) {
-  const p = pal(CARGO.col, m), back = view === 'back';
-  let s = `<path d="M195,46 L625,46 L645,280 L632,1050 L424,1050 L412,330 L408,330 L396,1050 L188,1050 L175,280 Z" fill="${p.f}" stroke="${p.st}" stroke-width="3" stroke-linejoin="round"/>`;
-  s += `<rect x="195" y="0" width="430" height="46" fill="${p.rib}" stroke="${p.st}" stroke-width="3"/>`;
-  s += [228, 318, 502, 592].map((x) => `<rect x="${x - 6}" y="-6" width="12" height="58" rx="2" fill="${p.f}" stroke="${p.st}" stroke-width="2"/>`).join('');
-  s += shadow('M408,330 L396,1050 L370,1050 Q392,700 380,360 Z', m, 0.1) + shadow('M412,330 L424,1050 L450,1050 Q428,700 440,360 Z', m, 0.1);
-  s += `<path d="M260,760 Q250,860 268,1000 M560,760 Q572,860 552,1000 M300,360 Q290,420 304,470" fill="none" stroke="${p.st}" stroke-width="1.6" opacity=".25"/>`;
-  s += dash('M188,1030 L396,1030', p.sm) + dash('M424,1030 L632,1030', p.sm);
-  s += dash('M182,690 Q290,708 398,690', p.sm) + dash('M422,690 Q530,708 638,690', p.sm);
-  const pocket = (x, mirror) => { // side cargo pocket with bellows + flap
-    const X = (v) => (mirror ? mirrorX(v) : v);
-    return `<polygon points="${X(x)},468 ${X(x + 120)},468 ${X(x + 120)},652 ${X(x)},652" fill="${p.f}" stroke="${p.st}" stroke-width="2.4"/>` +
-      `<polygon points="${X(x)},468 ${X(x + 8)},468 ${X(x + 8)},652 ${X(x)},652" fill="${p.dk}" opacity=".5"/>` +
-      dash(`M${X(x + 6)},636 L${X(x + 114)},636`, p.sm, 1.2) +
-      `<polygon points="${X(x - 4)},446 ${X(x + 124)},446 ${X(x + 124)},504 ${X(x - 4)},504" fill="${p.f}" stroke="${p.st}" stroke-width="2.4"/>` +
-      `<circle cx="${X(x + 60)}" cy="492" r="5" fill="${p.metal}"/>`;
-  };
-  if (!back) {
-    s += `<circle cx="410" cy="23" r="8" fill="${p.metal}" stroke="${p.st}" stroke-width="1.5"/>`;
-    s += `<path d="M410,46 L410,330" fill="none" stroke="${p.st}" stroke-width="2"/>` + dash('M440,52 L440,232 Q440,262 412,274', p.sm);
-    s += `<path d="M244,46 Q226,140 178,206" fill="none" stroke="${p.st}" stroke-width="2.6"/><path d="M576,46 Q594,140 642,206" fill="none" stroke="${p.st}" stroke-width="2.6"/>`;
-    s += `<path d="M244,46 Q226,140 178,206 L176,190 Q214,130 230,46 Z M576,46 Q594,140 642,206 L644,190 Q606,130 590,46 Z" fill="${p.dk}" opacity=".7"/>`;
-    s += pocket(182, false) + pocket(182, true);
-    s += refl('cargoFlapStrip', 'translate(192,468)', m, { small: true });
-    s += place('cargoLeg', 539, 696, m, ' rotate(90)');
-    s += refl('cargoHemBands', 'translate(197,958)', m, { small: true }) + refl('cargoHemBands', 'translate(433,958)', m, { small: true });
-    if (call) { const c = C.blue;
-      s += box(517, 696, 22, 250, c) + vdim(660, 696, 946, '250 mm', c, 28) + hdim(197, 387, 1066, '190 mm × 2 bands', c, 28, false) +
-        leader(150, 436, 230, 474, c) + tag(146, 446, 'REFLECTIVE', c, 28, 'end'); }
-  } else {
-    s += dash('M195,70 Q410,140 625,70', p.sm);
-    s += `<path d="M410,46 L410,330" fill="none" stroke="${p.st}" stroke-width="2"/>`;
-    [[236, 0], [454, 0]].forEach(([x]) => {
-      s += `<polygon points="${x},150 ${x + 130},150 ${x + 130},286 ${x + 65},300 ${x},286" fill="${p.f}" stroke="${p.st}" stroke-width="2.4"/>`;
-      s += `<polygon points="${x - 4},134 ${x + 134},134 ${x + 134},176 ${x - 4},176" fill="${p.f}" stroke="${p.st}" stroke-width="2.4"/>`;
-    });
-    s += pocket(182, false) + pocket(182, true);
-    s += place('cargoTab', 584, 140, m);
-    s += refl('cargoHemBands', 'translate(197,958)', m, { small: true }) + refl('cargoHemBands', 'translate(433,958)', m, { small: true });
-    if (call) { const c = C.blue;
-      s += box(584, 140, 50, 18, c) + leader(676, 192, 632, 152, c) + tag(682, 214, 'TAB 50 mm', c, 28) +
-        hdim(433, 623, 1066, 'cut 4 sets (front + back)', c, 28, false); }
-  }
-  return s;
-}
-
-/* ======================= 5. 5-PANEL CAP + BEANIE ======================= */
-const CAP = { col: '#151517', vb: '-14 -20 328 280' };
-const BEANIE = { col: '#34353A', vb: '0 -30 300 270' };
-function cap(view, m, call) {
-  const p = pal(CAP.col, m);
-  let s = `<path d="M28,186 C26,62 84,22 150,20 C216,22 274,62 272,186 Z" fill="${p.f}" stroke="${p.st}" stroke-width="2.6" stroke-linejoin="round"/>`;
-  s += shadow('M28,186 C26,120 40,80 70,52 C52,90 48,140 52,186 Z', m, 0.14) + shadow('M272,186 C274,120 260,80 230,52 C248,90 252,140 248,186 Z', m, 0.14);
-  s += dash('M98,30 C78,80 68,130 66,186', p.sm, 1.3) + dash('M202,30 C222,80 232,130 234,186', p.sm, 1.3);
-  s += `<circle cx="150" cy="21" r="7" fill="${p.rib}" stroke="${p.st}" stroke-width="1.6"/>`;
-  s += `<circle cx="46" cy="120" r="3.5" fill="${p.dk}"/><circle cx="254" cy="120" r="3.5" fill="${p.dk}"/>`;
-  // flat peak seen from slightly above: its top surface shows below the crown
-  s += `<path d="M14,184 Q150,170 286,184 Q306,224 150,242 Q-6,224 14,184 Z" fill="${p.rib}" stroke="${p.st}" stroke-width="2.6" stroke-linejoin="round"/>`;
-  s += `<path d="M14,184 Q150,170 286,184" fill="none" stroke="${p.st}" stroke-width="3"/>`;
-  for (const k of [12, 22, 32]) s += dash(`M${14 + k * 0.6},${190 + k * 0.3} Q150,${176 + k * 1.75} ${286 - k * 0.6},${190 + k * 0.3}`, p.sm, 1.1);
-  s += refl('capMark', 'translate(122.5,90)', m, { small: true });
-  if (call) { const c = C.yellow; s += box(122.5, 90, 55, P.capMark.h, c) + hdim(122.5, 177.5, 74, '55 mm', c, 11) + leader(256, 58, 182, 104, C.blue) + tag(306, 54, 'REFLECTIVE', C.blue, 11, 'end'); }
-  return s;
-}
-function beanie(view, m, call) {
-  const p = pal(BEANIE.col, m);
-  let rib = ''; for (let x = 36; x < 266; x += 9) rib += `M${x},152 L${x},226 `;
-  let knit = ''; for (let x = 52; x < 250; x += 12) knit += `M${x},146 Q${x + (x - 150) * 0.15},70 150,24 `;
-  let s = `<path d="M38,150 C36,48 96,16 150,16 C204,16 264,48 262,150 Z" fill="${p.f}" stroke="${p.st}" stroke-width="2.6"/>`;
-  s += `<path d="${knit}" fill="none" stroke="${p.st}" stroke-width="1" opacity=".25"/>`;
-  s += `<rect x="28" y="144" width="244" height="88" rx="10" fill="${p.rib}" stroke="${p.st}" stroke-width="2.6"/>`;
-  s += `<path d="${rib}" stroke="${p.st}" stroke-width="1.2" opacity=".35" fill="none"/>`;
-  s += place('beaniePatch', 119, 177, m);
-  if (call) { const c = C.yellow; s += box(119, 177, 62, 22, c) + hdim(119, 181, 164, '62 mm patch', c, 11); }
-  return s;
-}
-
-/* ---------------- SVG wrapper ---------------- */
-const svgOf = (vb, inner, cls = '') => `<svg ${cls ? `class="${cls}"` : ''} xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${defs}${inner}</svg>`;
-
-/* ---------------- Pages ---------------- */
-const RANGE = [
-  { key: 'tee', g: TEE, fn: tee, title: 'Heavyweight boxy tee', kicker: 'Big back, small chest hit', labels: ['Front', 'Back'],
-    sw: [['Bone', '#E9E4D9'], ['Stone', '#B7AE9C'], ['Black', '#19191B']],
-    els: [
-      ['Chest hit', 'DTF', '70 mm wide · wearer’s left · 140 mm below HPS', 'artwork/34-…-tee-chest-hit.png'],
-      ['Back graphic', 'DTF', '300 mm wide · 90 mm below collar · “MAKE THEM SELL.”', 'artwork/34-…-tee-back-graphic.png'],
-      ['Back line', 'REFL', '“CUT · WEED · APPLY” 178 mm · press into the gap under the slab', 'artwork/cut/tee-back-line.svg'],
-      ['Back neck', 'DTF', '70 mm wide · 18 mm below back collar', 'artwork/34-…-tee-back-neck.png'],
-      ['Sleeve stripes', 'REFL', '2 × 120 × 10 mm · wearer’s right sleeve, 30 mm above hem', 'artwork/cut/tee-sleeve-stripes.svg']],
-    blank: 'Boxy / oversized fit, dropped shoulder, heavyweight 220–260 gsm cotton jersey, ribbed crew neck.' },
-  { key: 'hoodie', g: HOOD, fn: hoodie, title: 'Oversized hoodie', kicker: 'The logo shard, oversized', labels: ['Front', 'Back'],
-    sw: [['Black', '#19191B'], ['Charcoal', '#303134'], ['Bone', '#E9E4D9']],
-    els: [
-      ['Back mark', 'DTF', 'Blue arrowhead of the mark · 376 mm wide · 40 mm below hood', 'artwork/34-…-hoodie-back-mark-blue.png'],
-      ['Back shard', 'REFL', 'The mark’s shard · 278 × 306 mm · registers with the blue print', 'artwork/cut/hoodie-back-shard.svg'],
-      ['Centre chest', 'DTF', '100 mm wide · 210 mm below HPS, under the drawcords', 'artwork/34-…-hoodie-chest.png'],
-      ['Sleeve text', 'DTF', '340 mm · wearer’s left sleeve, reading down from the shoulder', 'artwork/34-…-hoodie-sleeve-text.png'],
-      ['Forearm stripes', 'REFL', '2 × 18 mm bands · wearer’s right forearm, 26 mm above cuff', 'artwork/cut/hoodie-sleeve-stripes.svg']],
-    blank: 'Oversized fit, dropped shoulder, 350–400 gsm brushed-back fleece, double-layer hood, ribbed cuffs and hem.' },
-  { key: 'coach', g: COACH, fn: coach, title: 'Coach jacket', kicker: 'Reflective yoke bar', labels: ['Front', 'Back'],
-    sw: [['Charcoal', '#303134'], ['Black', '#19191B'], ['Stone', '#B7AE9C']],
-    els: [
-      ['Yoke bar', 'REFL', '300 × 34 mm · “MAKE THEM SELL.” knocked out · 110 mm below collar', 'artwork/cut/coach-yoke-bar.svg'],
-      ['Back block', 'DTF', '240 mm wide · logo, strapline, “Designed, cut and fitted in-house.”', 'artwork/34-…-coach-back.png'],
-      ['Left chest', 'DTF', '90 mm wide · 135 mm below HPS, clear of the snap placket', 'artwork/34-…-coach-chest.png'],
-      ['Hem tabs', 'TAPE', '20 × 40 mm loop of reflective tape sewn into each side seam (sewn, not pressed)', 'Sew-on reflective tape, 20 mm wide']],
-    blank: 'Nylon or poly-cotton coach jacket, snap front, turn-down collar, drawcord hem. Low-temp press for nylon: test first.' },
-  { key: 'cargo', g: CARGO, fn: cargo, title: 'Cargo trousers', kicker: 'Down-the-leg type, reflective hems', labels: ['Front', 'Back'],
-    sw: [['Stone', '#B7AE9C'], ['Black', '#19191B'], ['Charcoal', '#303134']],
-    els: [
-      ['Leg text', 'DTF', '250 mm · wearer’s left shin, reading down from the knee', 'artwork/34-…-cargo-leg-text.png'],
-      ['Hem bands', 'REFL', '2 × 190 × 20 mm per leg, front and back (cut 4 sets)', 'artwork/cut/cargo-hem-bands.svg'],
-      ['Flap strip', 'REFL', '100 × 12 mm · wearer’s right cargo flap', 'artwork/cut/cargo-flap-strip.svg'],
-      ['Pocket tab', 'DTF', '50 × 18 mm woven-style tab · wearer’s right back pocket', 'artwork/34-…-cargo-hem-tab.png']],
-    blank: 'Relaxed straight-leg cargo or work trouser, 260–300 gsm cotton twill, side cargo pockets with flaps.' },
-  { key: 'head', g: CAP, fn: cap, fn2: beanie, g2: BEANIE, title: '5-panel cap & beanie', kicker: 'Headwear', labels: ['Cap front', 'Beanie'],
-    sw: [['Black', '#151517'], ['Charcoal', '#34353A'], ['Stone', '#B7AE9C']],
-    els: [
-      ['Cap mark', 'REFL', 'Full logo mark, 55 mm wide · centred on the front panel', 'artwork/cut/cap-mark.svg'],
-      ['Beanie patch', 'DTF', '62 × 22 mm woven-style patch on the cuff (or order as a woven label)', 'artwork/34-…-beanie-patch.png']],
-    blank: 'Unstructured 5-panel cap with a flat peak, nylon or cotton. Fisherman-style rib beanie.' },
-];
-const WARN = 'Reflective details are for style and extra visibility. They don’t replace certified hi-vis (EN ISO 20471) for roadside or site work.';
-
-function nightPair(r) {
-  if (r.fn2) return svgOf(r.g.vb, r.fn('front', 'night'), 'n1') + svgOf(r.g2.vb, r.fn2('front', 'night'), 'n2');
-  return svgOf(r.g.vb, r.fn('front', 'night'), 'n1') + svgOf(r.g.vb, r.fn('back', 'night'), 'n2');
+/* width of each big part, drawn on the garment */
+function dims(d, view) {
+  if (['own-dimensions', 'crop-marks'].includes(d.id)) return '';
+  const [g, col] = garOf(d, view), dark = ['black', 'charcoal', 'oxford'].includes(col), c = dark ? '#FFFFFF' : '#00205C', small = g === 'cap' || g === 'beanie', k = small ? 0.3 : g === 'cargo' ? 1.15 : 1;
+  return d.place.filter((q) => q.view === view && !q.rot && d.parts[q.part].w > (small ? 0 : g === 'cargo' ? 150 : 60)).filter((q, i, a) => a.findIndex((r) => r.part === q.part) === i).filter((q) => !(d.id === 'trade-bar' && q.part === 0)).map((q) => {
+    const p = d.parts[q.part], y = g === 'cargo' ? 1072 : q.y + p.h + 15 * k, x1 = q.x, x2 = q.x + p.w, t = 7 * k;
+    return `<g stroke="${c}" stroke-width="${2.2 * k}"><path d="M${x1},${y} L${x2},${y} M${x1},${y - t} L${x1},${y + t} M${x2},${y - t} L${x2},${y + t}"/></g><text x="${(x1 + x2) / 2}" y="${y + 34 * k}" fill="${c}" font-family="Barlow Condensed" font-weight="700" font-size="${32 * k}" text-anchor="middle">${N(p.w)} mm</text>`;
+  }).join('');
 }
 
 const pages = [];
-// Cover / lookbook
-const look = [['Boxy tee', TEE.vb, (m) => tee('back', m)], ['Oversized hoodie', HOOD.vb, (m) => hoodie('back', m)], ['Coach jacket', COACH.vb, (m) => coach('back', m)],
-              ['Cargo trousers', CARGO.vb, (m) => cargo('front', m)], ['5-panel cap', CAP.vb, (m) => cap('front', m)]];
-pages.push(`<section class="page sheet bg-white">
-  <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><div><h1 class="k-h2">Streetwear, with reflective cut vinyl</h1><p class="k-txt k-soft">Streetwear range, lookbook · ${RANGE.length} pieces</p></div></div>
-  <div class="intro">
-    <div class="k-h1">Cut ·<br>Weed ·<br><span class="hi">Apply.</span></div>
-    <p class="k-txt">Clothes to wear outside work, with our own artwork on them. Colour is printed by DTF. The reflective parts are cut on our own vinyl cutter from reflective heat-transfer vinyl, then pressed.</p>
-    <ol class="k-txt">${RANGE.map((r) => `<li>${r.title}</li>`).join('')}</ol>
-    <p class="k-txt k-soft">${WARN}</p>
-  </div>
-  <div class="view row dayrow k-cut"><div class="k-lab">Day</div><div class="cells">${look.map(([n, vb, f]) => `<div class="cell">${svgOf(vb, f('day'))}<div class="k-lab">${n}</div></div>`).join('')}</div></div>
-  <div class="view row nightrow dark k-cut"><div class="k-lab">After dark, in headlights</div><div class="cells">${look.map(([n, vb, f]) => `<div class="cell">${svgOf(vb, f('night'))}<div class="k-lab">${n}</div></div>`).join('')}</div></div>
-  <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
-  <div class="k-edge"></div>
-</section>`);
+const ideas = SW.filter((d) => d.new), night = SW.filter((d) => d.films.includes('silver'));
+const cell = (d, view, m, name) => `<div class="cell">${wear(d, view, m)}<div class="k-lab">${name}</div></div>`;
+pages.push(`<section class="page sheet bg-white">${head('Streetwear, cut from film', `The range · ${SW.length} designs · heat-transfer vinyl only`)}
+  <div class="intro"><div class="k-h1">All of it cut<br>on <span class="hi">our own cutter.</span></div>
+    <p class="k-txt">Clothes to wear outside work, with our own artwork on them. Every design is plain film: cut, weeded and pressed. Nothing is printed and nothing is sewn on.</p>
+    <p class="k-txt">Five films cover the whole range: blue, yellow, white, Oxford blue and silver reflective. No design uses more than three.</p>
+    <p class="k-txt k-soft">${WARN}</p></div>
+  <div class="view row dayrow k-cut"><div class="k-lab">The first five sets, by day</div><div class="cells">${cell('cut-weed-apply', 'back', 'day', 'Cut, weed, apply')}${cell('kiss-cut', 'back', 'day', 'Kiss cut')}${cell('trade-bar', 'back', 'day', 'Trade bar')}${cell('hem-bands', 'front', 'day', 'Hem bands')}${cell('mark-headwear', 'front', 'day', 'Mark, cap')}${cell('mark-headwear', 'back', 'day', 'Mark, beanie')}</div></div>
+  <div class="view row nightrow dark k-cut"><div class="k-lab">What a driver sees at night</div><div class="at k-txt">Only the silver reflective film lights up</div><div class="cells">${cell('kiss-cut', 'back', 'night', 'Kiss cut')}${cell('trade-bar', 'back', 'night', 'Trade bar')}${cell('hem-bands', 'front', 'night', 'Hem bands')}${cell('mark-headwear', 'front', 'night', 'Mark, cap')}${cell('crop-marks', 'back', 'night', 'Crop marks')}${cell('swatch-fan', 'back', 'night', 'Swatch fan')}</div></div>
+  ${LAST}</section>`);
 
-const MADE = { REFL: 'Reflective HTV', TAPE: 'Reflective tape', DTF: 'DTF colour' };
-RANGE.forEach((r, i) => {
-  const day = (g, fn, view) => { MIN = g.min || 0; return svgOf(g.vbDay || g.vb, fn(view, 'day', true)); };
-  const dayA = day(r.g, r.fn, 'front');
-  const dayB = r.fn2 ? day(r.g2, r.fn2, 'front') : day(r.g, r.fn, 'back');
-  pages.push(`<section class="page sheet bg-white">
-  <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><div><h1 class="k-h2">${r.title}</h1><p class="k-txt k-soft">Streetwear sheet ${i + 1} of ${RANGE.length} · ${r.kicker}</p></div></div>
-  <div class="view day v1 k-cut"><div class="k-lab">${r.labels[0]}, day</div><div class="at k-txt k-soft">Size L, mm</div>${dayA}</div>
-  <div class="view day v2 k-cut"><div class="k-lab">${r.labels[1]}, day</div><div class="at k-txt k-soft">Callouts in mm</div>${dayB}</div>
-  <div class="view night dark k-cut"><div class="k-lab">After dark, reflective parts in headlights</div><div class="at k-txt">Printed colour drops back; reflective vinyl lights up</div>${nightPair(r)}</div>
+pages.push(`<section class="page sheet bg-white">${head('Twelve more ideas', 'Each one comes from something a sign maker does every day')}
+  <div class="ideas">${ideas.map((d) => `<div class="idea k-cut">${wear(d, hero(d))}<h2 class="k-t">${d.title}</h2><p>${d.idea}</p></div>`).join('')}</div>${LAST}</section>`);
+
+const use = (f) => SW.filter((d) => d.films.includes(f)).length;
+const kc = byId('kiss-cut');
+pages.push(`<section class="page sheet bg-white">${head('How to make them', 'Read this before the first cut')}
+  <div class="how" style="left:12mm;width:127mm"><section><h2 class="k-t">Order of work</h2><ol class="k-txt">
+    <li><b>Mirror the file.</b> The files are drawn as they look on the garment, so flip them before cutting.</li>
+    <li><b>Do a test cut</b> on each film, then cut. Every file is under 480 mm wide, to fit a 500 mm roll.</li>
+    <li><b>Weed.</b> On designs with more than one film, leave the two small crosses on.</li>
+    <li><b>Line up.</b> Lay all the sheets on the garment, cross over cross. Tape each one along its top edge as a hinge.</li>
+    <li><b>Pull the crosses off</b> each sheet. They are only there to line up.</li>
+    <li><b>Press one film at a time.</b> Fold the other sheets back, press, peel as the film maker says, then fold the next one down.</li>
+    <li><b>Cover what is already pressed</b> with a cover sheet for the next press.</li></ol></section></div>
+  <div class="how" style="left:147mm;width:138mm"><section><h2 class="k-t">Film</h2><table class="k-tab"><tr><th>Colour</th><th>Used on</th><th>Thinnest line drawn for it</th></tr>
+    ${['blue', 'yellow', 'white', 'oxford', 'silver'].map((f) => `<tr><td><i style="background:${FILM[f]}"></i>${FILMNAME[f]}</td><td>${use(f)} designs</td><td>${f === 'silver' ? '2 mm' : '1.5 mm'}</td></tr>`).join('')}</table></section>
+    <section><h2 class="k-t">Heat, garments and washing</h2><p class="k-txt">Use the time, temperature and pressure on the film maker’s own sheet, and test on a spare garment first. Nylon needs a film made for nylon and low heat. Rib knit needs a stretch film. Wash inside out after the wait the film maker gives.</p></section></div>
+  <div class="view layers k-cut"><div class="k-lab">Example: Kiss cut, three films that sit apart and never overlap</div><div class="grid">${kc.films.map((f) => `<div>${cutSheet(kc, f)}<div class="k-lab">${FILMNAME[f]}</div></div>`).join('')}<div>${wear(kc, 'back')}<div class="k-lab">Pressed</div></div></div></div>
+  ${LAST}</section>`);
+
+SW.forEach((d) => {
+  const S = SPEC[d.id], pair = d.garment2, name = pair ? `${NAME[d.garment]} and ${NAME[pair].toLowerCase()}` : NAME[d.garment], sides = [...new Set(d.place.map((q) => q.view))], solo = !pair && sides.length === 1;
+  const lab = pair ? [NAME[d.garment], NAME[pair]] : ['Front', 'Back'];
+  const silver = d.films.includes('silver');
+  const darkView = pair || d.garment === 'cargo' ? 'front' : d.place.some((q) => q.view === 'back' && d.parts[q.part].films.silver) ? 'back' : 'front';
+  const wv = solo
+    ? `<div class="view worn v1 k-cut" style="width:170mm"><div class="k-lab">${d.garment === 'cap' ? 'Front' : sides[0] === 'back' ? 'Back, the front stays plain' : 'Front, the back stays plain'}</div><div class="at k-txt k-soft">Size L, sizes in mm</div>${wear(d, sides[0], 'day', dims(d, sides[0])).replace('<svg ', '<svg style="width:164mm" ')}</div>`
+    : `<div class="view worn v1 k-cut"><div class="k-lab">${lab[0]}</div><div class="at k-txt k-soft">${pair ? 'Sizes in mm' : 'Size L'}</div>${wear(d, 'front', 'day', dims(d, 'front'))}</div>
+       <div class="view worn v2 k-cut"><div class="k-lab">${lab[1]}</div><div class="at k-txt k-soft">Sizes in mm</div>${wear(d, 'back', 'day', dims(d, 'back'))}</div>`;
+  pages.push(`<section class="page sheet bg-white">${head(d.title, `Streetwear sheet ${d.no} of ${SW.length} · ${name}`)}
+  ${wv}
+  <div class="low">${d.films.map((f) => `<div class="view k-cut" ${f === 'white' ? 'style="background:var(--ve-oxford)"' : ''}><div class="k-lab" ${f === 'white' ? 'style="color:#fff"' : ''}>${FILMNAME[f]} film</div>${cutSheet(d, f)}</div>`).join('')}${silver ? `<div class="view dark k-cut"><div class="k-lab">In headlights</div>${wear(d, darkView, 'night')}</div>` : ''}</div>
   <div class="side">
-    <section><h2 class="k-t">Garment colour</h2><div class="sw k-txt">${r.sw.map(([n, h]) => `<span><i style="background:${h}"></i>${n}</span>`).join('')}</div></section>
-    <section><h2 class="k-t">Decoration</h2><table class="k-tab"><tr><th>Part, size and file</th><th class="k-n">Made with</th></tr>${r.els.map(([n, k, d, f]) => `<tr><td><b>${n}</b><br>${d}<div class="file">${f}</div></td><td class="k-n">${MADE[k]}</td></tr>`).join('')}</table></section>
-    <section><h2 class="k-t">Blank</h2><p class="k-txt">${r.blank}</p></section>
-    <section class="k-card k-txt">${WARN}</section>
-  </div>
-  <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
-  <div class="k-edge"></div>
-</section>`);
+    <section><p class="lead">${d.idea}</p></section>
+    <section><h2 class="k-t">Garment</h2><p class="k-txt">${BLANK[d.garment]}${pair ? ' ' + BLANK[pair] : ''}</p><div class="sw k-txt" style="margin-top:1.5mm">${S.cols.map((c) => `<span><i style="background:${COL[c]}"></i>${COLNAME[c]}</span>`).join('')}</div></section>
+    <section><table class="k-tab"><tr><th>Part and place</th><th>Film</th><th class="k-n">Size, mm</th></tr>${d.parts.map((p, i) => `<tr><td><b>${p.name}</b>${d.qty[i] > 1 ? `, cut ${d.qty[i]}` : ''}<br>${S.where[i]}</td><td>${Object.keys(p.films).map((f) => `<i style="background:${FILM[f]}"></i>${FILMNAME[f].replace(' reflective', '')}`).join('<br>')}</td><td class="k-n">${N(p.w)} × ${N(p.h)}</td></tr>`).join('')}</table></section>
+    <section><h2 class="k-t">Press order</h2><ol class="k-txt">${S.press.map((x) => `<li>${x}</li>`).join('')}</ol></section>
+    <section><h2 class="k-t">Files, mirror before cutting</h2><p class="k-txt">In artwork/cut, each ${N(d.sheet[0])} × ${N(d.sheet[1])} mm:<br>${d.files.map((f) => f.name).join('<br>')}</p></section>
+    ${S.note || silver ? `<section class="k-card k-txt">${[S.note, silver ? WARN : ''].filter(Boolean).join(' ')}</section>` : ''}
+  </div>${LAST}</section>`);
 });
 document.getElementById('pages').outerHTML = pages.join('\n');
 </script>

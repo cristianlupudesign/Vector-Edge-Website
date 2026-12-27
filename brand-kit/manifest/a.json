@@ -11,7 +11,7 @@
    "previews/02-letterhead-1.png",
    "previews/02-letterhead-2.png"
   ],
-  "notes": "Page 1 = first-page letterhead, page 2 = continuation sheet. Print litho/digital on 100–120 gsm uncoated with bleed. Grey placeholder text in the preview is not printed. For office-printer use, a printer that can't bleed will leave a thin white edge at the bottom right corner."
+  "notes": "Page 1 = first-page letterhead, page 2 = continuation sheet. Print litho/digital on 100–120 gsm uncoated with bleed. Grey placeholder text in the preview is not printed. For office-printer use, a printer that can't bleed will leave a thin white edge at the bottom right corner. The bottom line has room for your name and address, which a business run by one person has to show on its letters. Your own copy with them in was sent to you in the chat."
  },
  {
   "src": "03-compliments-slip.html",
@@ -41,17 +41,18 @@
  },
  {
   "src": "05-quote-invoice.html",
-  "title": "Quote & invoice templates",
+  "title": "Quote and invoice",
   "group": "Stationery",
-  "size": "A4 · 210×297 mm (no bleed) · 2 pages",
+  "size": "A4 · 210×297 mm (no bleed) · quote, how the job works, invoice",
   "outputs": [
    "print/05-quote-invoice.pdf"
   ],
   "previews": [
    "previews/05-quote-invoice-1.png",
-   "previews/05-quote-invoice-2.png"
+   "previews/05-quote-invoice-2.png",
+   "previews/05-quote-invoice-3.png"
   ],
-  "notes": "Page 1 = quote, page 2 = invoice. Grey text = fill in (numbers, dates, customer, prices). Bank details are placeholders: Account name / Sort code / Account no. Edit the source HTML or rebuild the layout in your accounting app using these styles."
+  "notes": "Page 1 is the quote. Page 2 goes on the back of it: changes, paying, cancelling, travel and what happens if a letter lifts. Page 3 is the invoice. The preview shows [placeholders]. Your own copies, with your name and address, were sent to you in the chat, not put here. Bank details are still to fill in."
  },
  {
   "src": "06-email-signature.html",
@@ -82,24 +83,10 @@
   "notes": "Replace YOUR NAME and role; drop a 26×32 mm head-and-shoulders photo into the photo box. Print on PVC card; top 7 mm of the trim kept clear for a slot punch."
  },
  {
-  "src": "08-aftercare-card.html",
-  "title": "Vinyl aftercare card",
-  "group": "Stationery",
-  "size": "A6 · 105×148 mm + 3 mm bleed · double-sided",
-  "outputs": [
-   "print/08-aftercare-card.pdf"
-  ],
-  "previews": [
-   "previews/08-aftercare-card-1.png",
-   "previews/08-aftercare-card-2.png"
-  ],
-  "notes": "Leave one with every fitted job. General cut-vinyl care advice: check it matches the manufacturer guidance for the vinyl you use. 350–400 gsm silk recommended. The van on the front is an example: swap it for a photo of your own. The QR on the back goes to vectoredge.co.uk/pages/review."
- },
- {
   "src": "09-brand-guidelines.html",
   "title": "Brand guidelines",
   "group": "Brand core",
-  "size": "A4 landscape · 297×210 mm + 3 mm bleed · 15 pages",
+  "size": "A4 landscape · 297×210 mm + 3 mm bleed · 16 pages",
   "outputs": [
    "print/09-brand-guidelines.pdf"
   ],
@@ -118,7 +105,8 @@
    "previews/09-brand-guidelines-12.png",
    "previews/09-brand-guidelines-13.png",
    "previews/09-brand-guidelines-14.png",
-   "previews/09-brand-guidelines-15.png"
+   "previews/09-brand-guidelines-15.png",
+   "previews/09-brand-guidelines-16.png"
   ],
   "notes": "Start here. One page shows how a front, a reading side, a form and the website are built from the same parts. Then the logo, colours, fonts, the website and its parts, the measured parts for print, what people need to know before they order, how we sound (with a list of lines not to use), pictures, offer and facts, and the seventeen design rules. CMYK and Pantone values are starting points: check them against a printed swatch before a large run."
  }

@@ -1,0 +1,96 @@
+[
+ {
+  "src": "33-streetwear-mockups.html",
+  "title": "Streetwear range and workshop sheets",
+  "group": "Streetwear range",
+  "size": "A4 landscape · 20 pages",
+  "outputs": [
+   "print/33-streetwear-mockups.pdf"
+  ],
+  "previews": [
+   "previews/33-streetwear-mockups-1.png",
+   "previews/33-streetwear-mockups-2.png",
+   "previews/33-streetwear-mockups-3.png",
+   "previews/33-streetwear-mockups-4.png",
+   "previews/33-streetwear-mockups-5.png",
+   "previews/33-streetwear-mockups-6.png",
+   "previews/33-streetwear-mockups-7.png",
+   "previews/33-streetwear-mockups-8.png",
+   "previews/33-streetwear-mockups-9.png",
+   "previews/33-streetwear-mockups-10.png",
+   "previews/33-streetwear-mockups-11.png",
+   "previews/33-streetwear-mockups-12.png",
+   "previews/33-streetwear-mockups-13.png",
+   "previews/33-streetwear-mockups-14.png",
+   "previews/33-streetwear-mockups-15.png",
+   "previews/33-streetwear-mockups-16.png",
+   "previews/33-streetwear-mockups-17.png",
+   "previews/33-streetwear-mockups-18.png",
+   "previews/33-streetwear-mockups-19.png",
+   "previews/33-streetwear-mockups-20.png"
+  ],
+  "notes": "Heat-transfer vinyl only: nothing printed, nothing sewn. Page 1 is the range by day and in headlights, page 2 shows twelve new ideas, page 3 is how to cut, line up and press. Then one sheet for each of the 17 designs, with the garment, place and size of every part in mm, film colours, press order and file names. No design uses more than three films. Reflective film is for style and extra visibility and doesn’t replace certified hi-vis (EN ISO 20471)."
+ },
+ {
+  "src": "artwork/cut/",
+  "title": "Streetwear cut files",
+  "group": "Streetwear range",
+  "size": "Vector SVG · true size in mm · 29 files",
+  "outputs": [
+   "artwork/cut/01-cut-weed-apply-blue.svg",
+   "artwork/cut/01-cut-weed-apply-oxford.svg",
+   "artwork/cut/02-kiss-cut-blue.svg",
+   "artwork/cut/02-kiss-cut-silver.svg",
+   "artwork/cut/02-kiss-cut-yellow.svg",
+   "artwork/cut/03-trade-bar-silver.svg",
+   "artwork/cut/03-trade-bar-white.svg",
+   "artwork/cut/04-hem-bands-oxford.svg",
+   "artwork/cut/04-hem-bands-silver.svg",
+   "artwork/cut/05-mark-headwear-silver.svg",
+   "artwork/cut/05-mark-headwear-white.svg",
+   "artwork/cut/06-nodes-white.svg",
+   "artwork/cut/06-nodes-yellow.svg",
+   "artwork/cut/07-both-halves-yellow.svg",
+   "artwork/cut/08-true-ruler-white.svg",
+   "artwork/cut/09-crop-marks-silver.svg",
+   "artwork/cut/10-kerning-blue.svg",
+   "artwork/cut/10-kerning-oxford.svg",
+   "artwork/cut/11-swatch-fan-blue.svg",
+   "artwork/cut/11-swatch-fan-silver.svg",
+   "artwork/cut/11-swatch-fan-yellow.svg",
+   "artwork/cut/12-own-dimensions-blue.svg",
+   "artwork/cut/13-round-the-side-blue.svg",
+   "artwork/cut/13-round-the-side-yellow.svg",
+   "artwork/cut/14-ha4-white.svg",
+   "artwork/cut/15-one-taken-white.svg",
+   "artwork/cut/15-one-taken-yellow.svg",
+   "artwork/cut/16-test-cut-oxford.svg",
+   "artwork/cut/17-mirror-white.svg"
+  ],
+  "previews": [],
+  "notes": "One file for each film colour of each design, true size, all lettering as outlines and every path closed. They are not mirrored: MIRROR before cutting. None is wider than 480 mm, to fit a 500 mm roll. Films that must line up share the same sheet size and two small crosses, which come off before pressing. Use the film maker’s own time, temperature and pressure and test first, with a nylon film on nylon and a stretch film on rib knit. Made by tools/gen_streetwear.py, which also checks sizes and thin lines."
+ },
+ {
+  "src": "34-streetwear-posts.html",
+  "title": "Streetwear pictures for the phone",
+  "group": "Streetwear range",
+  "size": "1080 × 1350 px · 6 pictures",
+  "outputs": [
+   "artwork/34-streetwear-posts-range.png",
+   "artwork/34-streetwear-posts-kiss-cut.png",
+   "artwork/34-streetwear-posts-cut-weed-apply.png",
+   "artwork/34-streetwear-posts-both-halves.png",
+   "artwork/34-streetwear-posts-true-ruler.png",
+   "artwork/34-streetwear-posts-mirror.png"
+  ],
+  "previews": [
+   "previews/34-streetwear-posts-1.png",
+   "previews/34-streetwear-posts-2.png",
+   "previews/34-streetwear-posts-3.png",
+   "previews/34-streetwear-posts-4.png",
+   "previews/34-streetwear-posts-5.png",
+   "previews/34-streetwear-posts-6.png"
+  ],
+  "notes": "To send to friends or post: the range, Kiss cut by day and night, Cut weed apply, Both halves, True ruler and Mirror. They are drawings, so each says “Design, not made yet”. Swap them for photos once the clothes are made."
+ }
+]

@@ -1,9 +1,16 @@
 [
-  {"src":"../sections/leave-a-review.liquid","title":"Review page idea (not on the website)","group":"Reviews","size":"Shopify page design",
-   "outputs":["sections/leave-a-review.liquid","templates/page.leave-a-review.json","brand-kit/reviews/review-kit.md"],
-   "previews":["previews/37-review-page-1.png","previews/37-review-page-2.png"],
-   "notes":"A fuller review page with writing prompts and a private feedback form. It is not on the website. The live page, vectoredge.co.uk/pages/review, goes straight to Google, and that is where every review QR in this kit points."},
-  {"src":"36-review-plate.html","title":"Review plate","group":"Reviews","size":"100×100 mm + 3 mm bleed · 2 versions",
-   "outputs":["print/36-review-plate.pdf"],"previews":["previews/36-review-plate-1.png","previews/36-review-plate-2.png"],
-   "notes":"Page 1 is a scan-only plate. Page 2 is tap-or-scan: put an NFC tag behind it programmed with vectoredge.co.uk/pages/review. Print on acrylic or Dibond for the counter, workshop or van dashboard, or as a sticker. Since you sell review plates, this doubles as a sample to show customers."}
+  {
+    "src": "36-review-plate.html",
+    "title": "Review plate",
+    "group": "Reviews",
+    "size": "100×100 mm + 3 mm bleed · 2 versions",
+    "outputs": [
+      "print/36-review-plate.pdf"
+    ],
+    "previews": [
+      "previews/36-review-plate-1.png",
+      "previews/36-review-plate-2.png"
+    ],
+    "notes": "Page 1 is a scan-only plate. Page 2 is tap-or-scan: put an NFC tag behind it programmed with vectoredge.co.uk/pages/review. Print on acrylic or Dibond for the counter, workshop or van dashboard, or as a sticker. Since you sell review plates, this doubles as a sample to show customers."
+  }
 ]

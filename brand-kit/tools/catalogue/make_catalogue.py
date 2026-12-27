@@ -1,6 +1,6 @@
 """Build the brand kit catalogue page (catalogue-build/vector-edge-brand-kit.html) from manifest/*.json.
 Run from anywhere: python3 brand-kit/tools/catalogue/make_catalogue.py  (needs Pillow)."""
-import json, glob, os, html, shutil
+import json, glob, os, html, re, shutil
 from PIL import Image
 KIT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 OUT=os.path.join(KIT,'catalogue-build')   # the browsable catalogue page + images (not committed)
@@ -8,7 +8,7 @@ os.makedirs(OUT+'/img',exist_ok=True)
 items=[]
 for f in sorted(glob.glob(KIT+'/manifest/*.json')):
     items+=json.load(open(f))
-ORDER=['Brand core','Stationery','Marketing','Social & digital','Stickers & labels','Reviews','Product instructions','Packaging & orders','Job paperwork','On-site notices','Promotional','Toolbox & kit labels','Workshop & van','Uniforms & workwear','Streetwear range','Vehicles','Signage']
+ORDER=['Brand core','To send by email and WhatsApp','Forms to fill in on a phone or computer','Ads','Occasions','Stationery','Marketing','Social & digital','Stickers & labels','Reviews','Product instructions','Packaging & orders','Job paperwork','On-site notices','Promotional','Toolbox & kit labels','Workshop & van','Uniforms & workwear','Streetwear range','Vehicles','Signage']
 def gkey(g):
     return ORDER.index(g) if g in ORDER else len(ORDER)
 groups={}
@@ -24,6 +24,27 @@ def thumb(p):
     dst='img/'+name.rsplit('.',1)[0]+'.webp'
     im.save(OUT+'/'+dst,'WEBP',quality=84,method=6); files[dst]=OUT+'/'+dst; return dst
 def esc(s): return html.escape(s or '')
+KINDS=('.pdf','.png','.jpg','.svg','.html','.gif')
+def nice(o,it):
+    # 'artwork/53-phone-cards-prices-vans.png' -> 'Prices vans'
+    n=os.path.basename(o).rsplit('.',1)[0]; n=re.sub(r'^vector-edge-','',n)
+    stem=os.path.basename(it['src']).rsplit('.',1)[0]
+    if n==stem or n==re.sub(r'^\d+[a-z]?-','',stem): n='Print file' if o.endswith('.pdf') else it['title']
+    elif n.startswith(stem+'-'): n=n[len(stem)+1:]
+    n=re.sub(r'^\d+[a-z]?-','',n)
+    n=n.replace('-',' ').strip(); return n[:1].upper()+n[1:]
+def save_list(it):
+    rows=[]
+    for o in it.get('outputs',[]):
+        src=os.path.join(KIT,o)
+        for f in (sorted(glob.glob(src+'*')) if o.endswith('/') else [src]):
+            if not os.path.exists(f) or not f.lower().endswith(KINDS): print('left out',o); continue
+            rel='files/'+os.path.relpath(f,KIT); files[rel]=f
+            rows.append(f'<li><button type="button" class="save" data-file="{esc(rel)}">Save</button><span>{esc(nice(f,it))} <small>{f.rsplit(".",1)[1].upper()}, {size(os.path.getsize(f))}</small></span></li>')
+    if not rows: return ''
+    ul='<ul class="files">'+''.join(rows)+'</ul>'
+    return ul if len(rows)<=3 else f'<details><summary>{len(rows)} files to save</summary>{ul}</details>'
+def size(b): return f'{b/1048576:.1f} MB' if b>=1048576 else f'{max(1,round(b/1024))} KB'
 secs=[]; nav=[]; count=0
 for g in sorted(groups,key=gkey):
     gid=g.lower().replace(' & ','-').replace(' ','-')
@@ -31,15 +52,23 @@ for g in sorted(groups,key=gkey):
     cards=[]
     for it in groups[g]:
         count+=1
-        imgs=''.join(f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{thumb(p)}" alt="{esc(it["title"])} preview {i+1}" loading="lazy"></figure>' for i,p in enumerate(it.get('previews',[])) if os.path.exists(os.path.join(KIT,p)))
-        outs=''.join(f'<li><code>brand-kit/{esc(o)}</code></li>' for o in it.get('outputs',[]))
+        figs=[f'<figure class="shot{" svg" if p.endswith(".svg") else ""}{" dark" if ("on-dark" in p or "white" in p) else ""}{" blue" if "on-blue" in p else ""}"><img src="{thumb(p)}" alt="{esc(it["title"])} preview {i+1}" loading="lazy"></figure>' for i,p in enumerate(it.get('previews',[])) if os.path.exists(os.path.join(KIT,p))]
+        imgs=f'<div class="shots n{min(len(figs),4)}">{"".join(figs[:4])}</div>' if figs else ''
+        if len(figs)>4: imgs+=f'<details class="more"><summary>See the other {len(figs)-4}</summary><div class="shots">{"".join(figs[4:])}</div></details>'
         cards.append(f'''<article class="item">
   <header><h3>{esc(it["title"])}</h3><p class="size">{esc(it.get("size",""))}</p></header>
-  <div class="shots n{min(len(it.get("previews",[])),4)}">{imgs}</div>
+  {imgs}
   <p class="notes">{esc(it.get("notes",""))}</p>
-  <details><summary>Files</summary><ul class="files">{outs}</ul></details>
+  {save_list(it)}
 </article>''')
     secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{esc(g)}</span><em>{len(groups[g])}</em></h2><div class="grid">{"".join(cards)}</div></div></section>')
+def copy_cards(rows):
+    return '<div class="grid words">'+''.join(f'<article class="item word"><header><h3>{esc(t)}</h3></header><p>{esc(x)}</p><button type="button" class="save copy">Copy</button></article>' for t,x in rows)+'</div>'
+extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{title}</span><em>{len(rows)}</em></h2>{copy_cards(rows)}</div></section>', f'<a href="#{gid}">{title}</a>')
+def put_after(after,part):
+    i=next((k for k,s in enumerate(secs) if s.startswith(f'<section id="{after}"')),len(secs)-1); secs.insert(i+1,part[0]); nav.insert(i+1,part[1])
+msgs=KIT+'/digital/messages.json'
+if os.path.exists(msgs): put_after('forms-to-fill-in-on-a-phone-or-computer',extra('messages','Messages to copy',[(m['title'],m['text']) for m in json.load(open(msgs))]))
 shutil.copy(KIT+'/assets/logo-full-on-dark.svg',OUT+'/img/logo-full-on-dark.svg'); files['img/logo-full-on-dark.svg']=OUT+'/img/logo-full-on-dark.svg'
 tpl=open(os.path.join(os.path.dirname(__file__),'catalogue.tpl.html')).read()
 page=tpl.replace('{{NAV}}',''.join(nav)).replace('{{SECTIONS}}',''.join(secs)).replace('{{COUNT}}',str(count))

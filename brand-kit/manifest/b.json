@@ -42,16 +42,17 @@
  },
  {
   "src": "13-price-list-a5.html",
-  "title": "A5 price list",
+  "title": "A5 price list (double-sided)",
   "group": "Marketing",
-  "size": "A5 · 148×210 mm + 3 mm bleed",
+  "size": "A5 · 148×210 mm + 3 mm bleed · 2 pages",
   "outputs": [
    "print/13-price-list-a5.pdf"
   ],
   "previews": [
-   "previews/13-price-list-a5-1.png"
+   "previews/13-price-list-a5-1.png",
+   "previews/13-price-list-a5-2.png"
   ],
-  "notes": "Uses only the published 'from' prices. Update the source file whenever website prices change. Good on 350 gsm for the van/counter, or laminate."
+  "notes": "Side 1 is fitted work and travel. Side 2 is stickers, banners, door magnets, signs and workwear. All prices are the ones on the website: change both together."
  },
  {
   "src": "14-referral-card.html",

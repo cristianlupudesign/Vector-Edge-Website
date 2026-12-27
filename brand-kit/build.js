@@ -18,8 +18,12 @@ const { chromium } = require('playwright');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
-const OUT = { print: path.join(ROOT, 'print'), image: path.join(ROOT, 'artwork'), preview: path.join(ROOT, 'previews') };
-Object.values(OUT).forEach((d) => fs.mkdirSync(d, { recursive: true }));
+const outs = (base) => ({ print: path.join(base, 'print'), image: path.join(base, 'artwork'), preview: path.join(base, 'previews') });
+// Pieces that load assets/owner.js are built twice: with [placeholders] into the kit, and with the owner's name and
+// address (assets/private/owner.js, git-ignored) into private/ (git-ignored).
+const HAS_OWNER = fs.existsSync(path.join(ROOT, 'assets/private/owner.js'));
+const PASSES = [{ out: outs(ROOT), query: '' }, ...(HAS_OWNER ? [{ out: outs(path.join(ROOT, 'private')), query: '?owner' }] : [])];
+PASSES.forEach((s) => Object.values(s.out).forEach((d) => fs.mkdirSync(d, { recursive: true })));
 
 const terms = process.argv.slice(2);
 const files = fs.readdirSync(SRC).filter((f) => f.endsWith('.html'))
@@ -39,13 +43,14 @@ async function settle(page) {
 
 (async () => {
   const browser = await chromium.launch();
-  for (const f of files) {
+  for (const f of files) for (const { out: OUT, query } of PASSES) {
     const name = f.replace(/\.html$/, '');
     const html = fs.readFileSync(path.join(SRC, f), 'utf8');
     const stock = [...new Set((html + (/43-seasonal-art/.test(html) ? "'../assets/stock/shopfront-day.jpg' '../assets/stock/shopfront-evening.jpg'" : '')).match(/assets\/stock\/[\w.-]+/g) || [])].filter((s) => !fs.existsSync(path.join(ROOT, s)));
     if (stock.length) { console.warn(`! ${f}: not rebuilt, missing ${stock.join(', ')} (see assets/STOCK.md)`); continue; }
     const kind = meta(html, 'kind') || 'print';
-    const url = 'file://' + path.join(SRC, f);
+    if (query && !/assets\/owner\.js/.test(html)) continue;
+    const url = 'file://' + path.join(SRC, f) + query;
 
     // Measure pages at 1x
     const probeCtx = await browser.newContext({ viewport: { width: 1600, height: 1200 } });
@@ -72,6 +77,8 @@ async function settle(page) {
       const ctx = await browser.newContext({ deviceScaleFactor: scale, viewport: { width: 1600, height: 1200 } });
       const p = await ctx.newPage();
       await p.goto(url); await settle(p);
+      // whole pixels: the screen padding is in mm and put every picture 1 px over its size
+      await p.addStyleTag({ content: 'html,body{padding:0!important;gap:0!important;margin:0!important;display:block!important} .screen-label{display:none!important}' });
       if (transparent) await p.addStyleTag({ content: 'html,body{background:transparent!important}' });
       const els = await p.$$('.page');
       for (let i = 0; i < els.length; i++) {

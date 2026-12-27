@@ -31,15 +31,16 @@
   "src": "39c-thank-you-card.html",
   "title": "Thank-you insert card",
   "group": "Packaging & orders",
-  "size": "A6 · 105×148 mm + 3 mm bleed · double-sided",
+  "size": "A6 · 105×148 mm + 3 mm bleed · front and two backs",
   "outputs": [
    "print/39c-thank-you-card.pdf"
   ],
   "previews": [
    "previews/39c-thank-you-card-1.png",
-   "previews/39c-thank-you-card-2.png"
+   "previews/39c-thank-you-card-2.png",
+   "previews/39c-thank-you-card-3.png"
   ],
-  "notes": "Goes in every posted order. The back has short fitting and care steps (it points to the instruction card in the pack), the Instagram tag ask, and the review QR. Print on 350–400 gsm silk card."
+  "notes": "Goes in every posted order. The back has short fitting and care steps (it points to the instruction card in the pack), the Instagram tag ask, and the review QR. Print on 350–400 gsm silk card. Page 2 is the back for decals and stickers. Page 3 is the back for workwear, signs, banners and magnets."
  },
  {
   "src": "39d-bag-topper.html",

@@ -20,15 +20,25 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - Not used any more: tracked labels above headings, offset shadows, coloured bars down the left of a box, the edge in any corner but bottom right, "01 02 03" on things without an order. Prices are Oxford on paper, yellow on Oxford. Smallest text 7.5 pt for customers, 7 pt on labels and sheets.
 - Type: Barlow Condensed (headlines in 900 italic capitals: use `var(--ve-head)`; small titles 700, short lines), Bebas Neue (prices, phone numbers, buttons, small labels: `var(--ve-display)`), Barlow (reading text). Only these three, on everything. Yellow highlight behind a word: class `hi`. Fonts are local in `assets/fonts/`.
 - Motif: the edge (`.k-edge`), blue slab with a half-height yellow shard, bottom right, or as a picture caption (`.k-cap`). Logos: `assets/logo-*.svg` (traced from the website PNG).
-- Voice: short, direct, UK English. No slogans or stock sales phrases: say the plain thing about this van or window. "Your van, your window, your door. Make them sell." only as a front headline. Lines to use and not to use are on the "How we sound" page of `src/09-brand-guidelines.html`; what customers need to know before they order is on the page before it. Real facts only: 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk · @vectoredge.co.uk · Ruislip, West London · HA4 · Mon–Fri 9–5:30, Sat 9–1. Not VAT registered. No wraps (cut vinyl only). Don't invent prices, offers, awards, staff names or years.
-- Review QR codes point at `vectoredge.co.uk/pages/review` (live, forwards to Google). `../sections/leave-a-review.liquid` is an unused fuller version; `/pages/leave-a-review` does not exist. Never filter unhappy customers away from the public review links.
-- Keep facts in step with the website's newest version, the unpublished theme "VE UPGRADE 2026-12-23" (the live site still shows older care figures until it is published): prices from `/pages/prices`, fitting and care wording from `/pages/guides` (cards 08, 35, 38, 39c, 39d, 40, 41a). Agreed with the owner on 27 Dec 2026: no washing for 3 days; jet wash from 75 cm, never at an edge; about 5 years outdoors in black or white, 4 in most colours; "If a letter lifts, we come back and fix it free" (replaces "Fitted right, or we put it right"); cut vinyl decals from £6.50; the workwear print method isn't named on customer pieces.
+- Voice: short, direct, UK English. No slogans or stock sales phrases: say the plain thing about this van or window. "Your van, your window, your door. Make them sell." only as a front headline. Lines to use and not to use are on the "How we sound" page of `src/09-brand-guidelines.html`; what customers need to know before they order is on the page before it. Real facts only: 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk · @vectoredge.co.uk · Ruislip, West London · HA4 · Mon–Fri 9–5:30, Sat 9–1. Not VAT registered, so nothing says "+ VAT". Fitting is paid work: never "free fitting". No wraps (cut vinyl only). Don't invent prices, offers, awards, staff names or years.
+- Review QR codes point at `vectoredge.co.uk/pages/review` (live, forwards to Google). Never filter unhappy customers away from the public review links.
+- Keep facts in step with the website's newest version, the unpublished theme "VE UPGRADE 2026-12-23" (the live site still shows older care figures until it is published): prices from `/pages/prices`, fitting and care wording from `/pages/guides` (cards 35, 38, 39c, 39d, 40, 41a). Agreed with the owner on 27 Dec 2026: no washing for 3 days; jet wash from 75 cm, never at an edge; about 5 years outdoors in black or white, 4 in most colours; "If a letter lifts, we come back and fix it free" (replaces "Fitted right, or we put it right"); cut vinyl decals from £6.50; the workwear print method isn't named on customer pieces.
 
-## Door magnets (current thread)
-- `src/50-magnet-flat.html` — latest direction: flat colours, sharp corners, no tail, 600 × 300 mm, hand-cut. Pages: offside, nearside, cut lines.
-- `src/23-magnetic-door-sign.html` — rounded-corner arrowhead version for die-cutting.
-- `tools/gen_magnet_spikes.py` → swept-tail ideas A/B/C (`src/47-*`, `src/48-*`, `src/49-*` show them flat, on a van and on two cars).
-- Photo mockups: `tools/export_magnet_png.js` exports the artwork, `tools/composite_magnet.py PHOTO OUT PX_PER_MM CX CY [WIDTH_MM]` places it on a side-on car photo. Source photos (AI-generated) are in `artwork/mockups/source-photos/`.
+## Owner's name and address
+- This repo is public. The name and address live only in `assets/private/owner.js` (git-ignored). Pieces that need them load `assets/owner.js` and mark the spot: `data-owner="name|address|town|line"`, `data-fit="50"` = one line, no wider than 50 mm.
+- `build.js` then builds the piece twice: with [placeholders] into the kit, and filled in into `private/` (git-ignored). Never commit, serve or preview the filled-in version. The owner gets it as a file.
+- Same rule for photos of customers' vans: `assets/own/`, `digital/private/`.
+
+## Digital versions
+- `src/53-phone-cards.html` (pictures for WhatsApp, email, Instagram), `src/54-email-banners.html`, `src/51-*` and `src/52-*` (ads for Meta and Google), `src/43*` (a set for every occasion).
+- `python3 tools/make_digital.py` after a build: trimmed PDFs in `digital/send/`, PDFs to type in in `digital/fill-in/`. `digital/messages.json` holds messages to copy, `digital/ads/ad-words.json` the words for the ads.
+- A new customer piece gets a digital version too (owner's wish, 27 Dec 2026).
+
+## Streetwear
+- Heat-transfer vinyl film only (owner's choice, 27 Dec 2026): flat colours, no more than three films, one cut file per film in `artwork/cut/`. All made by `tools/gen_streetwear.py`.
+
+## Door magnets
+- `src/23-magnetic-door-sign.html` is the one that stays. The other ideas were removed on 27 Dec 2026 and are in the git history.
 
 ## Stock pictures (Magnific)
 - `assets/stock/` holds the stock files and is git-ignored: the licence allows them in our own finished pieces, not passing the files on. This repo is public. `assets/STOCK.md` lists every file with its link, so it can be downloaded again.
@@ -38,5 +48,5 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - Nothing we sell may have a stock picture as its main part.
 
 ## Still to do (owner)
-- Fill placeholders: YOUR NAME (cards, badge, email signature), bank details (invoice), `[Return address]` (shipping label, packing slip), job photos (flyer, leaflet, social, posters).
-- Pick the door magnet direction; measure the real doors and toolbox before cutting.
+- Bank details on the invoice, a photo for the badge, job photos (flyer, leaflet, social, posters).
+- Measure the real doors and toolbox before cutting.
