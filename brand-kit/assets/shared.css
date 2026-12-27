@@ -109,3 +109,104 @@ img.logo, img.mark, img.qr { display: block; }
 /* Label shown on screen only (not printed) */
 .screen-label { font: 600 11px/1.2 'Barlow', sans-serif; color: #fff; width: 100%; letter-spacing: 0.04em; text-transform: uppercase; }
 @media print { .screen-label { display: none; } }
+
+
+/* ==========================================================================
+   ONE LOOK (27 Dec 2026). The website's parts, for paper. Use these, don't redraw them.
+   Front of anything a customer sees:  .page.bg-oxford  logo top left, .k-h1 with one .hi, picture, .k-foot
+   Sides people read:                  .page.bg-paper   .k-h2, .k-card / .k-row, .k-foot
+   Forms, letters, workshop sheets:    .page.bg-white   .k-top (logo left, title right), .k-f boxes, .k-edge bottom right
+   Not used any more: large vector-blue grounds, wide-tracked little labels above headings,
+   offset shadows, coloured bars down the left of a box, slabs in random corners.
+   ========================================================================== */
+:root { --ve-panel: #00338F; --ve-tint: #E7ECF5; --ve-field: #8A97B5; --cut: 4mm; --e: 9mm; }
+
+.k-h1, .k-h2, .k-h3 { font-family: var(--ve-head); font-weight: 400; text-transform: uppercase; line-height: .92; text-wrap: balance; }
+.k-h1 { font-size: 44pt; }
+.k-h2 { font-size: 24pt; }
+.k-h3 { font-size: 15pt; }
+/* small title: card names, form sections */
+.k-t { font-family: var(--ve-cond); font-weight: 700; text-transform: uppercase; font-size: 12pt; line-height: 1.05; letter-spacing: 0; }
+.k-txt { font-family: var(--ve-body); font-weight: 500; font-size: 8.5pt; line-height: 1.4; }
+.k-lab { font-family: var(--ve-display); font-size: 9pt; line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
+.k-price { font-family: var(--ve-display); font-size: 17pt; line-height: 1; white-space: nowrap; color: var(--ve-blue); }
+.k-price small { font-size: .62em; margin-right: .2em; color: var(--ve-muted); }
+.k-code { font-family: var(--ve-body); font-weight: 600; font-feature-settings: "zero" 1; }
+.bg-oxford .k-price, .bg-panel .k-price { color: var(--ve-yellow); }
+.bg-oxford .k-price small, .bg-panel .k-price small, .bg-oxford .k-soft, .bg-panel .k-soft { color: var(--ve-muted-dark); }
+.k-soft { color: var(--ve-muted); }
+.bg-panel { background: var(--ve-panel); color: var(--ve-white); }
+.bg-deep { background: var(--ve-blue-deep); color: var(--ve-white); }
+.bg-tint { background: var(--ve-tint); }
+
+/* the cut corner: top right, at the logo's angle. One size per layout: set --cut on the page. */
+.k-cut { clip-path: polygon(0 0, calc(100% - var(--cut) * .7536) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.k-card { clip-path: polygon(0 0, calc(100% - var(--cut) * .7536) 0, 100% var(--cut), 100% 100%, 0 100%); background: var(--ve-tint); padding: 4mm; }
+.bg-oxford .k-card { background: var(--ve-panel); }
+/* step card: a blue line on top, a number, a title, a sentence */
+.k-step { border-top: .7mm solid var(--ve-blue); }
+.k-step .k-no { font-family: var(--ve-display); font-size: 24pt; line-height: 1; color: var(--ve-blue); }
+.bg-oxford .k-step { border-top-color: var(--ve-yellow); }
+.bg-oxford .k-step .k-no { color: var(--ve-yellow); }
+
+/* price or list row */
+.k-row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; padding: 2.2mm 0; border-bottom: .25mm solid var(--ve-rule); }
+.bg-oxford .k-row, .bg-panel .k-row { border-bottom-color: rgba(185,199,228,.35); }
+
+/* button: only where the reader can do that thing (web, social) or as the one call to action on paper */
+.k-btn { display: inline-block; border-radius: 99mm; padding: .62em 1.3em .5em; background: var(--ve-yellow); color: var(--ve-oxford); font-family: var(--ve-display); font-size: 14pt; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.k-btn.dark { background: var(--ve-oxford); color: var(--ve-white); }
+
+/* THE EDGE: the one brand shape. Bottom right corner, blue slab with a half-height yellow shard. --e = its height. */
+.k-edge { position: absolute; right: 0; bottom: 0; height: var(--e); width: calc(var(--e) * 4.6); }
+.k-edge::before { content: ""; position: absolute; left: 0; bottom: 0; height: 50%; width: calc(var(--e) * 1.45); background: var(--ve-yellow);
+  clip-path: polygon(calc(var(--e) * .3768) 0, 100% 0, calc(100% - var(--e) * .3768) 100%, 0 100%); }
+.k-edge::after { content: ""; position: absolute; right: 0; bottom: 0; height: 100%; width: calc(var(--e) * 3.53); background: var(--ve-blue);
+  clip-path: polygon(calc(var(--e) * .7536) 0, 100% 0, 100% 100%, 0 100%); }
+
+/* the picture, with a cut corner; .k-ph is the empty place for a photo the owner still has to add */
+.k-pic { position: relative; overflow: hidden; background: var(--ve-panel) center / cover no-repeat; clip-path: polygon(0 0, calc(100% - var(--cut) * .7536) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.k-ph { display: grid; place-content: center; text-align: center; color: var(--ve-muted-dark); font: 600 9pt/1.35 var(--ve-body); }
+
+/* closing strip: logo, phone, web and one QR. The same on every piece. Set --m to the page's side margin (from the bleed edge). */
+.k-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6mm; padding: 6mm var(--m, 11mm) calc(6mm + var(--bleed)); background: var(--ve-oxford); color: var(--ve-white); }
+.k-foot .logo { width: 36mm; flex: none; }
+.k-foot .k-say { flex: 1; font: 500 9pt/1.4 var(--ve-body); }
+.k-foot .k-phone { display: block; font: 400 21pt/1 var(--ve-display); color: var(--ve-yellow); letter-spacing: .01em; margin-bottom: 1mm; }
+.k-foot .k-scan { flex: none; width: 22mm; text-align: center; }
+.k-foot .k-scan .k-q { background: #fff; padding: 1.8mm; }
+.k-foot .k-scan .k-q img { display: block; width: 100%; }
+.k-foot .k-scan span { display: block; margin-top: 1.4mm; font: 400 8pt/1 var(--ve-display); letter-spacing: .02em; color: var(--ve-white); }
+.k-foot.yellow { background: var(--ve-yellow); color: var(--ve-oxford); }
+.k-foot.yellow .k-phone, .k-foot.yellow .k-scan span { color: var(--ve-oxford); }
+.bg-oxford > .k-foot:not(.yellow) { background: var(--ve-blue-deep); }
+
+/* head of every letter, form and workshop sheet */
+.k-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+.k-top .logo { width: 48mm; flex: none; }
+.k-top .k-h2 { text-align: right; margin-top: 1mm; }
+.k-top .k-txt { text-align: right; margin-top: 1.5mm; }
+/* last line of a letter, form or sheet. It stops before the edge. */
+.k-last { position: absolute; left: var(--m, 15mm); bottom: 8mm; font: 500 7.5pt/1.35 var(--ve-body); color: var(--ve-muted); }
+
+/* form box: label inside, room to write. .k-tall for an address or notes */
+.k-f { border: .25mm solid var(--ve-field); background: #fff; min-height: 10.5mm; padding: 1.3mm 2mm; font: 600 9.5pt/1.3 var(--ve-body); color: var(--ve-oxford); }
+.k-f > b { display: block; font: 400 7.5pt/1 var(--ve-display); letter-spacing: .03em; text-transform: uppercase; color: var(--ve-muted); margin-bottom: 1mm; }
+.k-f.tall { min-height: 24mm; }
+.k-ex { color: #5D6B8E; font-weight: 500; }
+.k-grid { display: grid; gap: 2.5mm; }
+.k-g2 { grid-template-columns: 1fr 1fr; } .k-g3 { grid-template-columns: repeat(3, 1fr); } .k-g4 { grid-template-columns: repeat(4, 1fr); }
+/* tick box */
+.k-tick { display: flex; align-items: center; gap: 2mm; font: 500 9pt/1.25 var(--ve-body); }
+.k-tick::before { content: ""; flex: none; width: 4mm; height: 4mm; border: .3mm solid var(--ve-oxford); background: #fff; }
+/* table: Oxford words on a tint head, hairlines, numbers right */
+.k-tab { width: 100%; border-collapse: collapse; font: 500 9pt/1.35 var(--ve-body); }
+.k-tab th { text-align: left; padding: 2mm 2.5mm 1.7mm; background: var(--ve-oxford); color: #fff; font: 400 9pt/1 var(--ve-display); letter-spacing: .03em; }
+.k-tab td { padding: 2.3mm 2.5mm; border-bottom: .25mm solid var(--ve-rule); vertical-align: top; }
+.k-tab .k-n { text-align: right; white-space: nowrap; }
+.one-ink .k-tab th { background: var(--ve-oxford); }
+
+/* caption on a picture: the edge with words in it, bottom right (the website's photo caption) */
+.k-cap { position: absolute; right: 0; bottom: 0; isolation: isolate; padding: 3.4mm 4mm 1.6mm 8.5mm; font: 400 10pt/1 var(--ve-display); letter-spacing: .02em; color: #fff; }
+.k-cap::before { content: ""; position: absolute; z-index: -1; inset: 1.8mm 0 0 0; background: var(--ve-blue); clip-path: polygon(4mm 0, 100% 0, 100% 100%, 0 100%); }
+.k-cap::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; width: 56%; height: 1.8mm; background: var(--ve-yellow); clip-path: polygon(1.35mm 0, 100% 0, 100% 100%, 0 100%); }
