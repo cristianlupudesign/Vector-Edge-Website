@@ -153,9 +153,11 @@ img.logo, img.mark, img.qr { display: block; }
 .k-row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; padding: 2.2mm 0; border-bottom: .25mm solid var(--ve-rule); }
 .bg-oxford .k-row, .bg-panel .k-row { border-bottom-color: rgba(185,199,228,.35); }
 
-/* button: only where the reader can do that thing (web, social) or as the one call to action on paper */
-.k-btn { display: inline-block; border-radius: 99mm; padding: .62em 1.3em .5em; background: var(--ve-yellow); color: var(--ve-oxford); font-family: var(--ve-display); font-size: 14pt; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+/* button: only where the reader can do that thing (web, social) or as the one call to action on paper.
+   Straight corners and a solid fill, always (owner's choice, 27 Dec 2026): no pills, no button that is only an outline */
+.k-btn { display: inline-block; border-radius: 0; padding: .62em 1.3em .5em; background: var(--ve-yellow); color: var(--ve-oxford); font-family: var(--ve-display); font-size: 14pt; line-height: 1; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
 .k-btn.dark { background: var(--ve-oxford); color: var(--ve-white); }
+.k-btn.second { background: var(--ve-blue-deep); color: var(--ve-white); }   /* the second button on Oxford; Oxford on deep blue; #D1DBEE with Oxford words on paper */
 
 /* THE EDGE: the one brand shape. Bottom right corner, blue slab with a half-height yellow shard. --e = its height. */
 .k-edge { position: absolute; right: 0; bottom: 0; height: var(--e); width: calc(var(--e) * 4.6); }
