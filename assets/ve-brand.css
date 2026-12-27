@@ -20,7 +20,8 @@
             same 20px gap in every section, so they line up down the page.
    FADES    Always eased: linear-gradient(to right, var(--ve-fade)).
    SHAPE    Square, with one 16px cut in the top-right corner. Buttons,
-            badges and chips are the only pills.
+            nothing is a pill. No button is only an outline and words: the
+            second button has a fill of its own, --ve-btn2.
    MOTION   .2s on --ve-ease: buttons lift 1px, cards 3px. Off for people
             who ask for less motion.
    FOCUS    2px ring in the section's action colour, 3px away. Never remove it.
@@ -51,7 +52,7 @@
   --ve-radius-card: 0;
   --ve-radius-panel: 0;
   --ve-radius-input: 0;
-  --ve-radius-pill: 999px;
+  --ve-radius-button: 0;   /* straight, like the cards and the boxes (owner's choice, 27 Dec 2026): no pills */
   --ve-cut: 16px;
   --ve-two: calc((200% - var(--ve-gap)) / 3);   /* two of three columns and the gap between them */
   --ve-cut-shape: polygon(0 0, calc(100% - var(--ve-cut)) 0, 100% var(--ve-cut), 100% 100%, 0 100%);
@@ -86,6 +87,19 @@ body,
   --ve-danger: #FFB4A8;
   --ve-success: #7BE3A5;
 }
+
+/* The second button, the choices and the small links in boxes: a solid fill that suits the ground, never only an outline */
+body,
+.color-scheme-1 { --color-secondary-button: 0, 64, 189; --color-secondary-button-text: 255, 255, 255; --ve-btn2-over: #004CDB; }
+.color-scheme-2,
+.color-scheme-5 { --color-secondary-button: 0, 32, 92; --color-secondary-button-text: 255, 255, 255; --ve-btn2-over: #00338F; }
+.color-scheme-3 { --color-secondary-button: 209, 219, 238; --color-secondary-button-text: 0, 32, 92; --ve-btn2-over: #BCCAE6; }
+.color-scheme-4 { --color-secondary-button: 247, 247, 245; --color-secondary-button-text: 0, 32, 92; --ve-btn2-over: #FFFFFF; }
+body,
+[class*='color-scheme-'] { --ve-btn2: rgb(var(--color-secondary-button)); --ve-on-btn2: rgb(var(--color-secondary-button-text)); }
+.button--secondary::after { --border-opacity: 0; }
+.quantity__button { background: var(--ve-btn2); color: var(--ve-on-btn2); }
+.quantity__button:hover { background: var(--ve-btn2-over); }
 
 .color-scheme-3,
 .color-scheme-4 {
@@ -207,7 +221,7 @@ p, li, dd { text-wrap: pretty; }
   min-height: 4.8rem;
   padding: .8rem 2.6rem;
   border: 2px solid rgb(var(--color-button));
-  border-radius: var(--ve-radius-pill);
+  border-radius: var(--ve-radius-button);
   background: rgb(var(--color-button));
   color: rgb(var(--color-button-text));
   font: 400 2rem/1.2 var(--font-heading-family);
@@ -220,7 +234,7 @@ p, li, dd { text-wrap: pretty; }
 .blocker > .jmodal .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 #pf_content_div .pf-cards { padding: 0; }
 #pf_content_div .pf-button-reject,
-.blocker > .jmodal .pf-btn-modal-cancel { border-color: currentColor; background: transparent; color: rgb(var(--color-secondary-button-text)); }
+.blocker > .jmodal .pf-btn-modal-cancel { border-color: transparent; background: rgb(var(--color-secondary-button)); color: rgb(var(--color-secondary-button-text)); }
 /* its message boxes and its white cards kept a white ground but took the page's white words, so nobody could read them */
 .blocker { background-color: rgb(0 16 46 / .8); }
 .blocker > .jmodal,
@@ -229,6 +243,7 @@ p, li, dd { text-wrap: pretty; }
   --color-background: 247, 247, 245;
   --color-button: 0, 87, 255;
   --color-button-text: 255, 255, 255;
+  --color-secondary-button: 209, 219, 238;
   --color-secondary-button-text: 0, 32, 92;
   border-radius: 0;
   background: rgb(var(--color-background));
@@ -542,7 +557,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-form :is(input:not([type='checkbox'], [type='radio']), select, textarea):hover { border-color: rgb(var(--color-foreground)); }
 .ve-form :is(input:not([type='checkbox'], [type='radio']), select, textarea):focus-visible { outline: .2rem solid var(--ve-focus); outline-offset: 0; box-shadow: none; border-color: var(--ve-focus); }
 
-/* The file picker: a dashed box with a pill button, the same box as the designers' upload */
+/* The file picker: a dashed box with a small button, the same box as the designers' upload */
 .ve-form input[type='file'] {
   width: 100%;
   padding: 1.2rem;
@@ -558,10 +573,10 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   min-height: 4rem;
   margin-right: 1.2rem;
   padding: .6rem 1.8rem;
-  border: 1px solid currentColor;
-  border-radius: var(--ve-radius-pill);
-  background: none;
-  color: rgb(var(--color-foreground));
+  border: 0;
+  border-radius: var(--ve-radius-button);
+  background: var(--ve-btn2);
+  color: var(--ve-on-btn2);
   font: 700 1.6rem/1.2 var(--ve-short-family);
   cursor: pointer;
 }
@@ -597,7 +612,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   gap: .8rem;
   min-height: 4.8rem;
   padding: 1rem 2.4rem;
-  border-radius: var(--ve-radius-pill);
+  border-radius: var(--ve-radius-button);
   background: var(--ve-whatsapp);
   color: var(--ve-whatsapp-ink);
   font: 400 2rem/1.2 var(--font-heading-family);
@@ -610,14 +625,6 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 :is(.ve-c__wa, .ve-q__wa, .ve-wa):hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--ve-shadow); }
 :is(.ve-c__wa, .ve-q__wa, .ve-wa) svg { width: 2rem; height: 2rem; flex: none; }
 @media (prefers-reduced-motion: reduce) { :is(.ve-c__wa, .ve-q__wa, .ve-wa), :is(.ve-c__wa, .ve-q__wa, .ve-wa):hover { transform: none; transition: none; } }
-
-/* Chips and badges: pills, like Dawn's sale badges */
-.ve-ti__badge,
-.ve-cov__codes span {
-  border-radius: var(--ve-radius-pill);
-}
-
-/* One-off buttons match the pill buttons everywhere else */
 
 /* ------------------------------------------------------------
    Long header dropdowns. Design Online carries 24 designers, which
@@ -660,7 +667,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-pagecopy [style^="color:#e3fc02" i] { color: var(--ve-yellow) !important; }
 .ve-pagecopy [style*="color:#ccc" i],
 .ve-pagecopy [style*="color:#bbb" i] { color: rgba(247, 247, 245, .85) !important; }
-.ve-pagecopy a[style*="display:inline-block"][style*="background"] { border-radius: var(--ve-radius-pill); text-transform: none !important; white-space: nowrap; }
+.ve-pagecopy a[style*="display:inline-block"][style*="background"] { border-radius: var(--ve-radius-button); text-transform: none !important; white-space: nowrap; }
 .ve-pagecopy div[style*="background:#E8F338" i] { clip-path: var(--ve-cut-shape); }
 .ve-pagecopy [style*="background:#E8F338" i] :is(h2, h3) { color: inherit; }   /* a heading in a yellow box: dark, like the text beside it */
 /* the yellow, navy and blue of the look before this one, typed into pages and news posts in admin: shown in today's colours */

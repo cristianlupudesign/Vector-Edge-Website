@@ -63,14 +63,14 @@
 /* stage */
 .v4d--sa .v4-side { position: sticky; top: 12px; }
 .v4d--sa .v4-views { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.v4d--sa .v4-vw { flex: 1 1 auto; white-space: nowrap; border: 1px solid var(--v4-line); background: transparent; color: var(--v4-muted); padding: 7px 12px; font: 700 11px var(--v4-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border-radius: 999px; }
+.v4d--sa .v4-vw { flex: 1 1 auto; white-space: nowrap; border: 1px solid transparent; background: rgba(31, 31, 33, .1); color: var(--v4-ink); padding: 7px 12px; font: 700 11px var(--v4-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
 .v4d--sa .v4-vw.on { background: var(--v4-accent); border-color: var(--v4-accent); color: var(--v4-on-accent); }
 .v4d--sa .v4-preview { background: var(--v4-panel); border: 1px solid var(--v4-line); padding: 10px; }
 .v4d--sa .v4-stage { background: #F3F4F6; }
 .v4d--sa .v4-stage::after { font-size: 12px; color: #556; }
 .v4d--sa .v4-ind { font-size: 11px; color: var(--v4-muted); text-transform: uppercase; letter-spacing: .06em; padding: 8px 2px 2px; }
-.v4d--sa .v4-cta { display: flex; width: 100%; justify-content: center; align-items: center; margin-top: 12px; background: var(--v4-go); color: var(--v4-on-go); font: 700 15px var(--v4-body); border: 0; border-radius: 999px; padding: 15px 24px; cursor: pointer; }
-.v4d--sa .v4-cta.ghost { background: none; color: var(--v4-ink); border: 1px solid var(--v4-line); }
+.v4d--sa .v4-cta { display: flex; width: 100%; justify-content: center; align-items: center; margin-top: 12px; background: var(--v4-go); color: var(--v4-on-go); font: 700 15px var(--v4-body); border: 0; border-radius: 0; padding: 15px 24px; cursor: pointer; }
+.v4d--sa .v4-cta.ghost { background: rgba(31, 31, 33, .12); color: var(--v4-ink); border: 0; }
 .v4d--sa .v4-msg { font-size: 13px; margin-top: 10px; text-align: center; color: var(--v4-accent); min-height: 18px; }
 
 .v4d--sa .v4-back { color: var(--v4-muted); font-size: 13px; text-decoration: none; }
@@ -100,7 +100,7 @@
 .v4d--sa .v4-card.on .d { opacity: .9; }
 .v4d--sa .v4-chip { border-radius: 50%; }
 .v4d--sa .v4-cta:hover { background: #a91a10; }
-.v4d--sa .v4-cta.ghost:hover { background: rgba(31, 31, 33, .05); }
+.v4d--sa .v4-cta.ghost:hover { background: rgba(31, 31, 33, .2); }
 .v4d--sa .v4-preview { border-color: rgba(31, 31, 33, .13); }
 
 /* ---------- 3. Vector Edge ---------- */

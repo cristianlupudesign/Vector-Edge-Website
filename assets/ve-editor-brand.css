@@ -10,7 +10,7 @@
    or the pay bar looks, change it here and it changes everywhere.
 
    It follows the design system's "Forms and editors": every control is square
-   with a field line round it, buttons that lead somewhere are the only pills,
+   with a field line round it, buttons and choices with a solid fill and straight corners,
    yellow means "this is chosen" or "this is the price". Under 16px nothing is
    thinner than 500. A message says how urgent it is in words, not in colour.
    Colours, fonts, gutter and motion come from ve-brand.css. 1rem = 10px.
@@ -96,15 +96,15 @@
 :is(.ved-chips, .se-size-chips, .se-tiers, .rp-chips, .smt-styles, .smt-plats, .smt-ways, .smt-fonts, .ve-rpe-styles):not([style*="--c"]) { --least: 12rem; }
 :is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-plat, .smt-way, .smt-font) {
   --pt: .8rem; --pb: .8rem; --ps: 1.4rem;   /* inner edges: kept in names because a chosen tile takes its 2px line out of them, so the words never move */
-  position: relative; min-width: 0; margin: 0; padding: var(--pt) var(--ps) var(--pb); border: 1px solid var(--ve-field-line); border-radius: 0; background: var(--ve-fill); color: rgb(var(--color-foreground)); text-align: left; letter-spacing: 0; cursor: pointer;
+  position: relative; min-width: 0; margin: 0; padding: var(--pt) var(--ps) var(--pb); border: 1px solid transparent; border-radius: 0; background: var(--ve-btn2); color: var(--ve-on-btn2); text-align: left; letter-spacing: 0; cursor: pointer;
   transition: border-color .2s var(--ve-ease), background-color .2s var(--ve-ease);
 }
 :is(.ved-chip, .se-preset) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 :is(.rp-chip, .smt-plat) { display: flex; gap: .8rem; }
 :is(.ved-chip, .se-preset, .rp-chip, .smt-plat, .smt-font) { align-items: center; min-height: 4.8rem; font: 700 1.6rem/1.25 var(--font-body-family); text-transform: none; }
-:is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-plat, .smt-way, .smt-font):hover { border-color: rgb(var(--color-foreground)); background: var(--ve-fill); }
+:is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-plat, .smt-way, .smt-font):hover { background: var(--ve-btn2-over); }
 /* chosen: a 2px yellow line. A card also gets the rule along its top */
-:is(.ved-chip, .ved-tier)[aria-pressed="true"], :is(.se-preset, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-way, .smt-font).is-active, .smt-plat:is(.is-on, [aria-pressed="true"]) { border: 2px solid var(--ve-accent); padding: calc(var(--pt) - 1px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); background: rgba(var(--color-foreground), .1); }
+:is(.ved-chip, .ved-tier)[aria-pressed="true"], :is(.se-preset, .se-tier, .rp-chip, .ve-rpe-styletile, .smt-tile, .smt-way, .smt-font).is-active, .smt-plat:is(.is-on, [aria-pressed="true"]) { border: 2px solid var(--ve-accent); padding: calc(var(--pt) - 1px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); }
 :is(.ved-chip, .se-preset) small, :is(.ved-card .x, .se-fcard .pct) { font: 700 1.4rem/1.25 var(--font-body-family); letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--ve-accent); }
 :is(.ved-chip, .se-preset) small { margin-left: .8rem; }
 .ved-chip > i { width: 2.6rem; height: 2.6rem; margin-right: .8rem; border: 1px solid var(--ve-field-line); }
@@ -113,17 +113,17 @@
 
 /* a card: name, one line of explanation, what it adds. The cut corner is clipped, so its slanted edge is drawn: --edge, --w */
 :is(.ved-card, .se-fcard) {
-  --edge: var(--ve-field-line); --w: 1px; --pt: 1.4rem; --pb: 1.4rem;
+  --edge: transparent; --w: 1px; --pt: 1.4rem; --pb: 1.4rem;
   display: flex; flex-direction: column; gap: .4rem; clip-path: var(--ve-cut-shape);
-  background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-fill);
+  background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-btn2);
 }
-:is(.ved-card, .se-fcard):hover { --edge: rgb(var(--color-foreground)); background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-fill); }
+:is(.ved-card, .se-fcard):hover { background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-btn2-over); }
 :is(.ved-card .h, .se-fcard .head) { font: 700 1.9rem/1.2 var(--ve-head-family); letter-spacing: .02em; text-transform: uppercase; color: inherit; }
 :is(.ved-card .s, .se-fcard .sub) { font: 500 1.4rem/1.45 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); text-wrap: pretty; }
 :is(.ved-card .x, .se-fcard .pct) { position: static; margin-top: auto; padding-top: .2rem; font-size: 1.6rem; }
 :is(.se-fcard .pct:empty, .se-fcard .meta) { display: none; }
 .ved-card[aria-pressed="true"], .se-fcard.is-active { --edge: var(--ve-accent); --w: 2px; border: solid var(--ve-accent); border-width: 3px 2px 2px; padding: calc(var(--pt) - 2px) calc(var(--ps) - 1px) calc(var(--pb) - 1px); }
-.ved-card[aria-pressed="true"], .se-fcard.is-active { background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, rgba(var(--color-foreground), .1); }
+.ved-card[aria-pressed="true"], .se-fcard.is-active { background: linear-gradient(225deg, var(--edge) calc(11.3px + var(--w)), transparent calc(11.8px + var(--w))) border-box, var(--ve-btn2); }
 :is(.ved-card, .se-fcard):focus-visible { outline-offset: -.6rem; }   /* inside: the cut corner would clip a ring outside */
 /* cards with a small drawing */
 .ved-card > svg { display: block; width: 100%; height: 5.6rem; margin-bottom: .4rem; }
@@ -143,7 +143,7 @@
 :is(.se-fcard.is-multi.is-active .head::before, .smt-plat:is(.is-on, [aria-pressed="true"]) .smt-box) { border-color: var(--ve-accent); background: var(--ve-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%2300205C' stroke-width='3'/%3E%3C/svg%3E") center / 1.6rem no-repeat; }
 :is(.smt-plat, .rp-chip) svg { flex: none; width: 2rem; height: 2rem; }
 /* can't be had now: the whole tile fades as one, and the reason stands under the question */
-:is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard):is([disabled], [aria-disabled="true"]) { opacity: .45; border-color: var(--ve-line); cursor: not-allowed; }
+:is(.ved-chip, .ved-card, .ved-tier, .se-preset, .se-fcard):is([disabled], [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
 
 /* what the usual quantities cost: press one to take it */
 .ved-tiers:empty { display: none; }
@@ -275,9 +275,9 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
 }
 
 /* how many: minus, number, plus, joined */
-:is(.ved-qty, .se-qty-row, .rp-qty) { display: grid; grid-template-columns: 4.8rem 8rem 4.8rem; width: max-content; border: 1px solid var(--ve-field-line); background: var(--ve-fill); }
-:is(.ved-qty, .se-qty-row, .rp-qty) > button { width: auto; min-width: 0; min-height: 4.6rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: rgb(var(--color-foreground)); font: 400 2.7rem/1 var(--font-heading-family); cursor: pointer; }
-:is(.ved-qty, .se-qty-row, .rp-qty) > button:hover { color: var(--ve-accent); }
+:is(.ved-qty, .se-qty-row, .rp-qty) { display: grid; grid-template-columns: 4.8rem 8rem 4.8rem; width: max-content; border: 0; background: var(--ve-fill); }
+:is(.ved-qty, .se-qty-row, .rp-qty) > button { width: auto; min-width: 0; min-height: 4.6rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--ve-btn2); color: var(--ve-on-btn2); font: 400 2.7rem/1 var(--font-heading-family); cursor: pointer; }
+:is(.ved-qty, .se-qty-row, .rp-qty) > button:hover { background: var(--ve-btn2-over); }
 :is(.ved-qty, .se-qty-row, .rp-qty) > input { width: 100%; min-width: 0; min-height: 4.6rem; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--ve-line); border-right: 1px solid var(--ve-line); border-radius: 0; background: none; box-shadow: none; color: rgb(var(--color-foreground)); font: 400 2.3rem/1.2 var(--font-heading-family); text-align: center; -webkit-appearance: textfield; -moz-appearance: textfield; appearance: textfield; }
 
 /* tick boxes: the whole line is the button */
@@ -287,8 +287,8 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
 :is(.ved-check, .ve-tick, .smt-same) input:checked::after { content: ""; width: 10px; height: 6px; border-left: 3px solid var(--ve-on-accent); border-bottom: 3px solid var(--ve-on-accent); transform: translateY(-2px) rotate(-45deg); }
 
 /* artwork */
-:is(.ved-upload, .se-upload-btn, .ve-rpe-uploadbtn) { position: relative; box-sizing: border-box; display: grid; justify-items: start; gap: .4rem; width: 100%; margin: 0; padding: 1.8rem 1.6rem; border: 2px dashed var(--ve-field-line); border-radius: 0; background: var(--ve-fill); color: rgb(var(--color-foreground)); font: 400 2.1rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-align: left; text-transform: uppercase; cursor: pointer; transition: border-color .2s var(--ve-ease); }
-:is(.ved-upload, .se-upload-btn, .ve-rpe-uploadbtn):hover { border-color: var(--ve-accent); background: var(--ve-fill); }
+:is(.ved-upload, .se-upload-btn, .ve-rpe-uploadbtn) { position: relative; box-sizing: border-box; display: grid; justify-items: start; gap: .4rem; width: 100%; margin: 0; padding: 1.8rem 1.6rem; border: 0; border-radius: 0; background: var(--ve-btn2); color: var(--ve-on-btn2); font: 400 2.1rem/1.2 var(--font-heading-family); letter-spacing: .02em; text-align: left; text-transform: uppercase; cursor: pointer; transition: background-color .2s var(--ve-ease); }
+:is(.ved-upload, .se-upload-btn, .ve-rpe-uploadbtn):hover { background: var(--ve-btn2-over); }
 :is(.ved-upload small, .se-upload-btn .hint, .ve-rpe-uploadbtn .hint) { font: 500 1.4rem/1.45 var(--font-body-family); letter-spacing: 0; text-transform: none; color: var(--ve-muted); }
 :is(.ved-upload input, .se-file, .ve-rpe-file) { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 :is(.ved-upload:focus-within, :is(.se-file, .ve-rpe-file):focus-visible + label) { outline: 2px solid var(--ve-focus); outline-offset: 3px; }
@@ -336,11 +336,11 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
 .se-cart-wrap { display: grid; }
 /* "Total" is read out, not shown: the biggest number on the page says it by itself */
 :is(.ved-pricerow .ved-eyebrow, .se-summary-row > :first-child, .ve-rpe-price .lab) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:is(.ved-btn, .se-cart, .ve-rpe-addbtn) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .8rem; width: 100%; min-height: 4.8rem; margin: 0; padding: 1rem 2.4rem; border: 0; border-radius: var(--ve-radius-pill); background: var(--ve-accent); color: var(--ve-on-accent); font: 400 2rem/1.2 var(--font-heading-family); letter-spacing: .04em; text-align: center; text-decoration: none; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease); }
+:is(.ved-btn, .se-cart, .ve-rpe-addbtn) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .8rem; width: 100%; min-height: 4.8rem; margin: 0; padding: 1rem 2.4rem; border: 0; border-radius: var(--ve-radius-button); background: var(--ve-accent); color: var(--ve-on-accent); font: 400 2rem/1.2 var(--font-heading-family); letter-spacing: .04em; text-align: center; text-decoration: none; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: transform .2s var(--ve-ease), box-shadow .2s var(--ve-ease); }
 :is(.ved-btn, .se-cart, .ve-rpe-addbtn):is(:hover, :focus-visible) { background: var(--ve-accent); transform: translateY(-1px); box-shadow: 0 8px 24px var(--ve-shadow); }
-/* something is still missing: an outline, not a faded button. Pressing it goes to what is missing and says it */
-:is(.ved-btn, .se-cart, .ve-rpe-addbtn):is([aria-disabled="true"], :disabled), .ved-btn:is(.is-quote, .ghost) { background: transparent; color: rgb(var(--color-foreground)); box-shadow: inset 0 0 0 2px var(--ve-field-line); }
-:is(.ved-btn, .se-cart, .ve-rpe-addbtn):is([aria-disabled="true"], :disabled):hover, .ved-btn:is(.is-quote, .ghost):hover { background: transparent; box-shadow: inset 0 0 0 2px rgb(var(--color-foreground)); }
+/* something is still missing: the second button's fill, not a faded button. Pressing it goes to what is missing and says it */
+:is(.ved-btn, .se-cart, .ve-rpe-addbtn):is([aria-disabled="true"], :disabled), .ved-btn:is(.is-quote, .ghost) { background: var(--ve-btn2); color: var(--ve-on-btn2); box-shadow: none; }
+:is(.ved-btn, .se-cart, .ve-rpe-addbtn):is([aria-disabled="true"], :disabled):hover, .ved-btn:is(.is-quote, .ghost):hover { background: var(--ve-btn2-over); box-shadow: none; }
 .ved-btn:disabled { cursor: progress; }
 .ved-pricebar .ved-add[hidden] + .ved-quote { grid-column: 2; }
 .ved-pricebar .ved-pricerow[hidden] ~ .ved-btn { grid-column: 1 / -1; justify-self: stretch; max-width: none; }
