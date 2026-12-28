@@ -58,8 +58,8 @@
   // 3. banners
   const SETS = [
     { n: 'general', pic: 'scene-sign', pos: '50% 50%', tpic: 'scene-sign-square', h: ['Lettering for', 'vans and shops'], tall: ['Lettering', 'for vans', 'and shops'], p: 'Signs, stickers and workwear too. Ruislip, West London.' },
-    { n: 'vans', pic: 'scene-van', pos: '70% 70%', h: ['Van lettering', 'from £149'], tall: ['Your name', 'on the van', 'from £149'], p: 'Fitted where you park, in an hour or two.' },
-    { n: 'windows', pic: 'scene-shop', pos: '50% 38%', h: ['Shop windows', 'from £180'], tall: ['Your name', 'on the shop', 'from £180'], p: 'Window lettering, made and fitted in West London.' }
+    { n: 'vans', pic: 'scene-van', pos: '70% 70%', h: ['Van lettering', 'where you park'], tall: ['Your name', 'on', 'the van'], p: 'Fitted in an hour or two, across West London.' },
+    { n: 'windows', pic: 'scene-shop', pos: '50% 38%', h: ['Lettering for', 'shop windows'], tall: ['Your name', 'on', 'the shop'], p: 'Window lettering, made and fitted in West London.' }
   ];
   const hd = (l) => l.map((t, i) => i === l.length - 1 ? `<span class="hi">${t}</span>` : t).join('<br>');
   SETS.forEach((s) => [[300, 250], [336, 280], [728, 90], [970, 250], [300, 600], [160, 600], [320, 50], [320, 100]].forEach(([w, h]) =>

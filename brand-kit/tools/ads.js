@@ -63,7 +63,7 @@ async function exportAll(b) {
 
 function words() {
   const w = require('../src/ads/words.js'), bad = [], len = (s) => [...s].length;
-  const max = (t, n, where) => { if (len(t) > n) bad.push(`${where}: ${len(t)} of ${n}: ${t}`); if (/!|—|–|wrap|cheapest|\+ ?VAT|starting at|free fitting|24 hours/i.test(t)) bad.push(`${where}: word not allowed: ${t}`); };
+  const max = (t, n, where) => { if (len(t) > n) bad.push(`${where}: ${len(t)} of ${n}: ${t}`); if (/!|—|–|wrap|cheapest|\+ ?VAT|starting at|free fitting|24 hours|no travel charge/i.test(t) || /fitted[^.]*£|£[^.]*fitted/i.test(t)) bad.push(`${where}: word not allowed: ${t}`); };
   for (const s of w.subjects) {
     const g = s.google; if (g.headlines.length !== 15 || new Set(g.headlines).size !== 15) bad.push(s.key + ': needs 15 different headlines'); if (g.descriptions.length !== 4) bad.push(s.key + ': needs 4 descriptions');
     g.headlines.forEach((t) => max(t, 30, s.key + ' headline')); g.descriptions.forEach((t) => max(t, 90, s.key + ' description')); s.paths.forEach((t) => max(t, 15, s.key + ' path'));
@@ -77,11 +77,11 @@ function words() {
     ...w.subjects.flatMap((s) => [['Google headlines', s.google.headlines.join('\n')], ['Google descriptions', s.google.descriptions.join('\n')], ['Google searches to show for', s.keywords.join('\n')], ['Page to link to', w.site + s.page], ['Facebook and Instagram ad', s.meta.text], ['Facebook and Instagram headline', s.meta.headline], ['Instagram caption', s.caption], ['WhatsApp message', s.whatsapp]].map(([t, text]) => ({ group: s.name, title: `${s.name}: ${t}`, text }))),
     { group: 'All Google ads', title: 'Callouts', text: w.callouts.join('\n') },
     ...w.sitelinks.map((l) => ({ group: 'All Google ads', title: 'Sitelink: ' + l.text + (l.later ? later : ''), text: link(l) })),
-    { group: 'All Google ads', title: 'Searches to block', text: w.negatives.join('\n') }, { group: 'All Google ads', title: 'Postcodes with no travel charge', text: w.areas.near.join('\n') }, { group: 'All Google ads', title: 'Towns', text: w.areas.towns.join('\n') }
+    { group: 'All Google ads', title: 'Searches to block', text: w.negatives.join('\n') }, { group: 'All Google ads', title: 'Postcodes close to us', text: w.areas.near.join('\n') }, { group: 'All Google ads', title: 'Towns', text: w.areas.towns.join('\n') }
   ];
   mk(P('digital/ads/ad-words.json')); fs.writeFileSync(P('digital/ads/ad-words.json'), JSON.stringify(items, null, 2) + '\n');
   const li = (a) => a.map((t) => '- ' + t).join('\n');
-  const md = ['# Ad words', 'Copy and paste. Every Google line fits the length allowed (headline 30, description 90).', '## Before you start', li(w.notes), '## Areas', '**No travel charge:** ' + w.areas.near.join(', '), '**Towns:** ' + w.areas.towns.join(', '),
+  const md = ['# Ad words', 'Copy and paste. Every Google line fits the length allowed (headline 30, description 90).', '## Before you start', li(w.notes), '## Areas', '**Postcodes close to us:** ' + w.areas.near.join(', '), '**Towns:** ' + w.areas.towns.join(', '),
     ...w.subjects.flatMap((s) => ['## ' + s.name, '**Page to link to:** ' + w.site + s.page, '**Address shown:** vectoredge.co.uk/' + s.paths.join('/'), '**Searches to show for:** ' + s.keywords.join(', '), '### Google headlines', li(s.google.headlines), '### Google descriptions', li(s.google.descriptions), '### Facebook and Instagram ad', s.meta.text, '**Headline:** ' + s.meta.headline + '  \n**Button:** ' + s.meta.button, '### Instagram caption', s.caption, '### WhatsApp message', s.whatsapp]),
     '## Google callouts', li(w.callouts), '## Google sitelinks', li(w.sitelinks.map((l) => `**${l.text}**: ${l.d1}. ${l.d2}. ${w.site}${l.url}${l.later ? later : ''}`)), '## Searches to block (negative keywords)', w.negatives.join(', ')].join('\n\n') + '\n';
   fs.writeFileSync(P('digital/ads/ad-words.md'), md); console.log('words ok', items.length, 'entries');

@@ -38,7 +38,7 @@
     <div class="art" data-key="${o.key}"><div class="k-cap">Example design</div></div>
     <div class="m rows">
       <div class="k-row"><div class="k-t">${o.t}</div></div>
-      <div class="k-row"><div class="k-t">${o.p[0]}</div><div class="k-price"><small>From</small>${o.p[1]}</div></div>
+      <div class="k-row"><div class="k-t">${o.p[0]}</div><div class="k-price">${o.p[1][0] === '£' ? '<small>From</small>' : ''}${o.p[1]}</div></div>
     </div>
     <div class="k-foot yellow">
       <div class="k-say"><span class="k-phone">07348 580 359</span>Free mockup and price in 48 hours.<br>vectoredge.co.uk</div>

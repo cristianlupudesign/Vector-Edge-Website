@@ -48,7 +48,7 @@
 <script>
   // to use a photo of a window you have done, put <img> into .art instead: 1080 x 616 px
   const art = (o) => `<div class="art" data-key="${o.key}"><div class="k-cap">Example design</div></div>`;
-  const price = (o) => `<div class="k-row"><div class="k-t">${o.p[0]}</div><div class="k-price"><small>From</small>${o.p[1]}</div></div>`;
+  const price = (o) => `<div class="k-row"><div class="k-t">${o.p[0]}</div><div class="k-price">${o.p[1][0] === '£' ? '<small>From</small>' : ''}${o.p[1]}</div></div>`;
   const head = (o) => `<img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><h1 class="m k-h1">${VE_OCC_H(o.h)}</h1>`;
   VE_OCCASIONS.forEach((o) => document.write(`
     <section class="page post bg-oxford" data-name="${o.name}-post">${head(o)}${art(o)}

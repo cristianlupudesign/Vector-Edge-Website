@@ -8,11 +8,11 @@ Copy and paste. Every Google line fits the length allowed (headline 30, descript
 - Stickers and workwear are posted, so those ads can run across the UK.
 - Leave the phone number out of the Google texts. Add 07348 580 359 as the call asset instead.
 - “free” in the blocked list stops searches such as “free stickers”. It also stops “free quote”. Take it out if you want those.
-- Start with one subject. Vans is the clearest: one price, one photo to send.
+- Start with one subject. Vans is the clearest: one photo to send, one price back.
 
 ## Areas
 
-**No travel charge:** HA1, HA2, HA3, HA4, HA5, HA6, UB8, UB9, UB10, WD3
+**Postcodes close to us:** HA1, HA2, HA3, HA4, HA5, HA6, UB8, UB9, UB10, WD3
 
 **Towns:** Ruislip, Uxbridge, Hillingdon, Harrow, Ealing, Wembley, Watford, Slough, Heathrow, Hayes, Northolt
 
@@ -28,14 +28,14 @@ Copy and paste. Every Google line fits the length allowed (headline 30, descript
 
 - Signwriter in Ruislip
 - Vans, Windows and Signs
-- Van Lettering from £149
-- Window Lettering from £180
-- Wall Signs Fitted from £120
+- Van Lettering, Fitted
+- Shop Window Lettering
+- Wall Signs, Made and Fitted
 - Free Mockup in 48 Hours
 - See It Before We Cut It
 - Signs in West London
 - We Draw It, You Check It
-- Prices Shown Up Front
+- One Fixed Price, No Extras
 - No VAT to Add
 - Lettering for Small Business
 - Vinyl Decals from £6.50
@@ -47,11 +47,11 @@ Copy and paste. Every Google line fits the length allowed (headline 30, descript
 - Van lettering, shop windows, wall signs, office glass, stickers and workwear in Ruislip.
 - Send a photo and your logo. You get a free mockup and a price within 48 hours.
 - Two rounds of changes are included. Nothing is cut until you say yes.
-- No travel charge in HA1 to HA6, UB8 to UB10 and WD3. If a letter lifts, we fix it free.
+- We fit across West London. If a letter lifts, we come back and fix it free.
 
 ### Facebook and Instagram ad
 
-Van lettering from £149. Shop windows from £180. Wall signs from £120. Send a photo, get a free mockup and price in 48 hours.
+Lettering for vans and shop windows, and signs for walls. Send a photo, get a free mockup and price in 48 hours.
 
 We are in Ruislip and fit across West London. You see the drawing first, and nothing is cut until you say yes.
 
@@ -74,47 +74,47 @@ Hi, it’s Vector Edge in Ruislip. We letter vans and shop windows, and make sig
 
 **Page to link to:** https://vectoredge.co.uk/collections/vehicle-signwriting
 
-**Address shown:** vectoredge.co.uk/van-lettering/from-149
+**Address shown:** vectoredge.co.uk/van-lettering/free-mockup
 
 **Searches to show for:** van signwriting near me, van lettering price, van signage uxbridge, van graphics harrow, signwritten van cost
 
 ### Google headlines
 
-- Van Lettering from £149
+- Van Lettering, Fitted
 - Van Signwriting Ruislip
 - Fitted Where You Park
 - Done in an Hour or Two
 - Free Van Mockup in 48 Hours
-- Small Van Package £995
-- Medium Van Package £1,295
-- Large Van Package £1,595
+- Lettering or a Full Package
+- Small Vans to Lutons
+- Fitting Is in the Price
 - Name and Number on Your Van
 - Van Signs in West London
 - See Your Van Before We Cut
 - 10% Off 3 or More Same Vans
-- Cars and Pickups from £795
+- Cars and Pickups Too
 - Van Signs in Uxbridge
 - Van Signs in Harrow
 
 ### Google descriptions
 
-- Name, trade and number on your van from £149, fitted at your home, yard or site.
+- Name, trade and number on your van, fitted at your home, yard or site.
 - Send one photo of the van. A free mockup and a price come back within 48 hours.
-- Full package: small van £995, medium £1,295, large £1,595. No VAT to add.
+- One fixed price with fitting and travel in it. No VAT to add.
 - If a letter lifts, we come back and fix it free. Black and white last about 5 years.
 
 ### Facebook and Instagram ad
 
-Your name and number on the van from £149. We come to you, and it takes an hour or two.
+Your name and number on the van. We come to you, and it takes an hour or two.
 
 Send one photo of the side of your van. You get a free mockup with the price in 48 hours, and nothing is cut until you say yes.
 
-**Headline:** Van lettering from £149, fitted  
+**Headline:** Van lettering, fitted where you park  
 **Button:** Send message
 
 ### Instagram caption
 
-Name, trade, number. That is all most vans need, and it starts at £149 fitted.
+Name, trade, number. That is all most vans need.
 
 Send us a photo of the side of your van. We draw the lettering on it and send it back with the price, free, within 48 hours.
 
@@ -124,22 +124,22 @@ WhatsApp 07348 580 359
 
 ### WhatsApp message
 
-Send me a photo of the side of your van and the name you want on it. I’ll draw it on your van and send it back with a price within 48 hours. The mockup is free. Lettering is from £149 fitted.
+Send me a photo of the side of your van and the name you want on it. I’ll draw it on your van and send it back with a price within 48 hours. The mockup is free, and the price has the fitting in it.
 
 ## Shop windows
 
 **Page to link to:** https://vectoredge.co.uk/pages/window-lettering
 
-**Address shown:** vectoredge.co.uk/shop-windows/from-180
+**Address shown:** vectoredge.co.uk/shop-windows/free-mockup
 
 **Searches to show for:** shop window lettering, window signs for shops, shop window vinyl near me, opening hours sticker door, shop window graphics london
 
 ### Google headlines
 
 - Shop Window Lettering
-- Window Lettering from £180
+- Made and Fitted for You
 - Fitted to Your Glass
-- Opening Hours from £75
+- Opening Hours on the Door
 - Name, Hours, Phone Number
 - Free Mockup of Your Window
 - Shop Signs in West London
@@ -154,31 +154,31 @@ Send me a photo of the side of your van and the name you want on it. I’ll draw
 
 ### Google descriptions
 
-- Your name, hours and phone number in cut vinyl on the glass, from £180 fitted.
+- Your name, hours and phone number in cut vinyl on the glass, fitted for you.
 - Send a photo of the shop front. A free mockup and price come back within 48 hours.
-- Opening hours decal for the door from £75. Your times, your colours, cut to size.
+- Opening hours for your door, posted from £25. Your times, your colours, cut to size.
 - Cut to your glass and fitted in Ruislip, Harrow, Uxbridge, Ealing and Wembley.
 
 ### Facebook and Instagram ad
 
-Can people read your shop from over the road? Window lettering is from £180, fitted.
+Can people read your shop from over the road? We letter shop windows across West London.
 
 Send a photo of your shop front. We draw your name, hours and number on it and send it back with a price, free, in 48 hours.
 
-**Headline:** Window lettering from £180, fitted  
+**Headline:** Window lettering, made and fitted  
 **Button:** Send message
 
 ### Instagram caption
 
 Stand over the road and look at your shop. Can you read what it sells?
 
-Window lettering from £180, made and fitted. Send a photo of the front and we draw it on for you, free, within 48 hours.
+We make the lettering and fit it. Send a photo of the front and we draw it on for you, free, within 48 hours.
 
 WhatsApp 07348 580 359
 
 ### WhatsApp message
 
-Send me a photo of your shop front and tell me what should be on the glass: name, hours, phone number. I’ll draw it on your photo, free, and send it with a price within 48 hours. Window lettering is from £180 fitted.
+Send me a photo of your shop front and tell me what should be on the glass: name, hours, phone number. I’ll draw it on your photo, free, and send it with a price within 48 hours. The price has the fitting in it.
 
 ## Office glass
 
@@ -191,14 +191,14 @@ Send me a photo of your shop front and tell me what should be on the glass: name
 ### Google headlines
 
 - Frosted Film for Offices
-- Privacy Film from £60 a m²
+- Privacy Film for Offices
 - Frosted Logo on Glass
-- Branded Frost from £45 a m
+- Your Name in the Frosting
 - Meeting Room Privacy Film
 - Frost Your Existing Glass
 - Safety Bands on Glass Doors
-- Safety Bands from £60 a Door
-- One-Way Vision from £65 a m²
+- Glass Door Safety Bands
+- One-Way Vision Film
 - Your Logo Cut Into Frost
 - Office Glass in West London
 - Free Drawing in 48 Hours
@@ -208,43 +208,43 @@ Send me a photo of your shop front and tell me what should be on the glass: name
 
 ### Google descriptions
 
-- Frosted film on the glass you already have, from £60 a square metre.
-- Your logo cut out of a frosted band, from £45 a metre. You see the drawing first.
-- Bands that make glass doors easy to see, from £60 a door, plain or with your logo.
+- Frosted film on the glass you already have. No new glass to buy.
+- Your logo cut out of a frosted band. You see the drawing first.
+- Bands that make glass doors easy to see, plain or with your logo.
 - Send photos and rough sizes. A free drawing and a price come back within 48 hours.
 
 ### Facebook and Instagram ad
 
-Frosted glass without buying new glass. Privacy film for meeting rooms from £60 a square metre.
+Frosted glass without buying new glass. Privacy film for meeting rooms, fitted.
 
 Plain, or with your logo cut out of it. Send a photo and rough sizes, and a free drawing with a price comes back in 48 hours.
 
-**Headline:** Frosted film from £60/m²  
+**Headline:** Frosted film for office glass  
 **Button:** Get quote
 
 ### Instagram caption
 
 Meeting room too open? Frosted film goes on the glass you already have.
 
-Privacy film from £60 a square metre. A band with your logo cut out of it from £45 a metre.
+Plain privacy film, or a band with your logo cut out of it.
 
 Send a photo and rough sizes: 07348 580 359
 
 ### WhatsApp message
 
-Send me a photo of the glass and the rough width and height. I’ll draw the frosting on it, plain or with your logo, and send it back with a price within 48 hours. Privacy film is from £60 a square metre.
+Send me a photo of the glass and the rough width and height. I’ll draw the frosting on it, plain or with your logo, and send it back with a price within 48 hours. The price has the fitting in it.
 
 ## Signs
 
 **Page to link to:** https://vectoredge.co.uk/pages/rigid-sign
 
-**Address shown:** vectoredge.co.uk/wall-signs/from-120
+**Address shown:** vectoredge.co.uk/wall-signs/free-mockup
 
 **Searches to show for:** sign maker near me, dibond sign, foamex sign, shop sign ruislip, business signs west london
 
 ### Google headlines
 
-- Wall Signs from £120, Fitted
+- Wall Signs, Made and Fitted
 - Sign Maker in Ruislip
 - Dibond and Foamex Signs
 - Signs for Shops and Yards
@@ -253,7 +253,7 @@ Send me a photo of the glass and the rough width and height. I’ll draw the fro
 - Free Sign Mockup
 - Price Within 48 Hours
 - Business Signs West London
-- Signs Made and Fitted
+- Small Signs Posted from £9
 - See It Before We Make It
 - Signs in Uxbridge
 - Signs in Harrow
@@ -262,23 +262,23 @@ Send me a photo of the glass and the rough width and height. I’ll draw the fro
 
 ### Google descriptions
 
-- Panel signs in foamex or Dibond, made and fitted from £120.
+- Panel signs in foamex or Dibond, made and fitted for you.
 - Send a photo of the wall. You get a free mockup and a price within 48 hours.
 - Draw it yourself online or send us your logo. You check it before it is made.
 - Two rounds of changes are included. Fitted in Ruislip, Uxbridge, Harrow and around.
 
 ### Facebook and Instagram ad
 
-A sign on your wall from £120, made and fitted. Send a photo of the wall and we draw the sign on it, free.
+A sign on your wall, made and fitted. Send a photo of the wall and we draw the sign on it, free.
 
 Foamex or Dibond. You check the drawing and the price first. Both come back within 48 hours.
 
-**Headline:** Wall signs from £120, fitted  
+**Headline:** Wall signs, made and fitted  
 **Button:** Send message
 
 ### Instagram caption
 
-A flat panel sign from £120, made and fitted.
+A flat panel sign, made and fitted.
 
 Send a photo of the wall. We draw the sign on it so you can see the size before anything is made.
 
@@ -286,7 +286,7 @@ WhatsApp 07348 580 359
 
 ### WhatsApp message
 
-Send me a photo of the wall and what the sign should say. I’ll draw it on your photo, free, and send a price within 48 hours. Panel signs are from £120 fitted.
+Send me a photo of the wall and what the sign should say. I’ll draw it on your photo, free, and send a price within 48 hours. The price has the fitting in it.
 
 ## Stickers and labels
 
@@ -410,12 +410,12 @@ Send me your logo and tell me what you need: tees, hoodies, jackets or hi-vis, h
 
 - **See Your Name on a Van**: Type your business name. Try it on the van before you ask. https://vectoredge.co.uk/pages/van-designer
 - **Get a Free Mockup**: Send a photo and your logo. Reply within 48 hours. https://vectoredge.co.uk/pages/request-a-quote
-- **Shop Window Lettering**: Name, hours, phone number. From £180, fitted. https://vectoredge.co.uk/pages/window-lettering
+- **Shop Window Lettering**: Name, hours, phone number. Free mockup in 48 hours. https://vectoredge.co.uk/pages/window-lettering
 - **Our Work**: Photos of jobs we have done. See before you ask. https://vectoredge.co.uk/pages/our-work
 - **Draw a Sticker**: Type words or add a logo. See the price as you draw. https://vectoredge.co.uk/pages/sticker-editor
-- **Opening Hours Decal**: Your times on the door. From £75. https://vectoredge.co.uk/pages/opening-hours
-- **All Prices**: Vans, windows, signs, film. No VAT to add. https://vectoredge.co.uk/pages/prices (page exists only after the new website is published)
-- **Office Glass**: Frosted film and logos. From £45 a metre. https://vectoredge.co.uk/pages/office-glass (page exists only after the new website is published)
+- **Opening Hours Decal**: Your times on the door. Posted from £25. https://vectoredge.co.uk/pages/opening-hours
+- **All Prices**: Kits, stickers, signs, workwear. No VAT to add. https://vectoredge.co.uk/pages/prices (page exists only after the new website is published)
+- **Office Glass**: Frosted film and logos. Free drawing in 48 hours. https://vectoredge.co.uk/pages/office-glass (page exists only after the new website is published)
 
 ## Searches to block (negative keywords)
 
