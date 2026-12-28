@@ -148,7 +148,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>We are based in Ruislip and fit across West London. Further away? Ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
+            "answer": "<p>We are based in Ruislip and fit across West London: HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "faq-7": {
@@ -156,6 +156,13 @@
           "settings": {
             "question": "Can I fit it myself?",
             "answer": "<p>Yes. Design <a href=\"/pages/window-lettering\">window lettering</a>, <a href=\"/pages/opening-hours\">opening hours</a> or <a href=\"/pages/window-posters\">posters</a> online, see the price before you pay, and we post them UK-wide.</p>"
+          }
+        },
+        "faq_pay": {
+          "type": "faq",
+          "settings": {
+            "question": "How does payment work?",
+            "answer": "<p>To book a fitted job, pay 30% or £150, whichever is higher, once you approve the mockup. Jobs of £150 or less are paid in full. Nothing is cut before that. Cancel before we cut and you get it back. After that, we keep it to cover the work done. The balance is due on the day it is fitted, by card or bank transfer.</p>"
           }
         }
       },
@@ -178,30 +185,31 @@
         "faq-4",
         "faq-5",
         "faq-6",
+        "faq_pay",
         "faq-7"
       ],
       "settings": {
         "hero_eyebrow": "",
         "hero_h1": "LETTERING FOR YOUR SHOP WINDOW",
-        "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Free mockup and price within 48 hours.",
+        "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Free mockup and price within 2 working days.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
         "hero_more": "Not in West London, or fitting it yourself? <a href=\"/pages/design-online#windows\">Design your window online</a> and we post it, UK-wide.",
         "trust_1": "Fitted at your shop",
         "trust_2": "Outdoor-rated vinyl",
-        "trust_3": "Free mockup in 48 hours",
+        "trust_3": "Free mockup in 2 working days",
         "maths_h2": "WHAT PEOPLE READ FROM THE PAVEMENT",
         "maths_body": "<p>Your name, what you sell, your opening hours and your phone number. We lay them out to be read from across the road, and usually fit them inside the glass, where the weather and the window cleaner can’t get at them.</p>",
         "stack_h2": "WHAT’S INCLUDED",
         "stack_subtotal": "",
-        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 48 HOURS",
+        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 2 WORKING DAYS",
         "stack_stamp_small": "",
         "bands_h2": "WHAT WE FIT",
         "bands_footnote": "Your free quote is one fixed price, with fitting and travel already in it. No VAT to add.",
-        "guarantee_h2": "IF A LETTER LIFTS, WE COME BACK AND FIX IT FREE",
-        "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your shop.",
+        "guarantee_h2": "IF A LETTER LIFTS IN THE FIRST 6 MONTHS, WE FIX IT FREE",
+        "guarantee_body": "It covers anything we fitted that lifts, peels or bubbles. Send us a photo and we come back to your shop.",
         "how_h2": "HOW IT WORKS",
-        "step_1": "Send a photo of your shopfront, or just your address. Free mockup back within 48 hours.",
+        "step_1": "Send a photo of your shopfront and your postcode. Free mockup back within 2 working days.",
         "step_2": "Tweak it until it’s right. Two revision rounds included.",
         "step_3": "We cut it in Ruislip and fit it at your shop.",
         "step_4": "Want a Christmas or sale window next? Book it any time.",
@@ -210,14 +218,15 @@
         "addons_h2": "WORTH ADDING WHILE WE’RE THERE",
         "faq_h2": "FREQUENTLY ASKED",
         "form_h2": "GET YOUR FREE WINDOW MOCKUP",
-        "form_sub": "The mockup is free. If you don’t like it, that’s the end of it. We’ll reply and ask for a photo of your window.",
+        "form_sub": "The mockup is free. If you don’t like it, that’s the end of it.",
         "form_submit_label": "Send Me My Mockup",
         "form_subject": "Shop window: mockup request",
-        "form_detail_label": "Shop name & postcode",
-        "form_success": "Thanks. Your window mockup request is in. We’ll be in touch within 48 hours.",
+        "form_detail_label": "Shop name",
+        "form_success": "Thanks. Your window mockup request is in. We’ll be in touch within 2 working days.",
         "tracking_page": "shop-window-graphics",
         "hero_image": "shopify://shop_images/ve-photo-shop-window.jpg",
-        "hero_image_caption": "Example design"
+        "hero_image_caption": "Example design",
+        "form_photo_label": "Photo of your shop front, or your logo"
       }
     }
   },

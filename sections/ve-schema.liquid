@@ -1,0 +1,67 @@
+{%- comment -%} Vector Edge LocalBusiness schema {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": {{ shop.url | append: "/#business" | json }},
+  "name": {{ section.settings.name | default: shop.name | json }},
+  "description": {{ section.settings.description | json }},
+  "url": {{ shop.url | json }},
+  "image": {{ section.settings.image_url | json }},
+  "email": {{ section.settings.email | json }},
+  {% if section.settings.phone_e164 != blank %}"telephone": {{ section.settings.phone_e164 | json }},{% endif %}
+  "priceRange": "££",
+  {%- if section.settings.hours != blank -%}
+  {%- liquid
+    assign d_codes = 'Mo,Tu,We,Th,Fr,Sa,Su' | split: ','
+    assign d_names = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday' | split: ','
+    assign ranges = section.settings.hours | split: ','
+  -%}
+  "openingHoursSpecification": [
+    {%- for r in ranges -%}
+      {%- liquid
+        assign bits = r | strip | split: ' '
+        assign span = bits[0] | split: '-'
+        assign first_day = span | first
+        assign last_day = span | last
+        assign times = bits[1] | split: '-'
+        assign on = false
+      -%}
+      {%- capture days -%}{%- for c in d_codes -%}{%- if c == first_day -%}{%- assign on = true -%}{%- endif -%}{%- if on -%}{{ d_names[forloop.index0] }},{%- endif -%}{%- if c == last_day -%}{%- assign on = false -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": {{ days | split: ',' | json }}, "opens": {{ times | first | json }}, "closes": {{ times | last | json }} }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ],
+  {%- endif -%}
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ section.settings.locality | json }},
+    "addressRegion": {{ section.settings.region | json }},
+    "postalCode": {{ section.settings.postcode | json }},
+    "addressCountry": "GB"
+  },
+  "areaServed": [
+    {%- assign areas = section.settings.areas | split: ',' -%}
+    {%- for a in areas -%}{{ a | strip | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+  ],
+  "sameAs": [ {{ section.settings.instagram_url | json }} ]
+}
+</script>
+{% schema %}
+{
+  "name": "VE SEO schema",
+  "settings": [
+    { "type":"text","id":"name","label":"Business name","default":"Vector Edge" },
+    { "type":"textarea","id":"description","label":"Description","default":"Mobile vinyl signwriting in West London. Professional vehicle and window signwriting, custom workwear, signs and smart tags. Free mockup and price within 2 working days." },
+    { "type":"text","id":"email","label":"Email","default":"support@vectoredge.co.uk" },
+    { "type":"text","id":"phone_e164","label":"Phone (international)" },
+    { "type":"text","id":"hours","label":"Opening hours","info":"Schema format, comma separated","default":"Mo-Fr 09:00-17:30, Sa 09:00-13:00" },
+    { "type":"text","id":"locality","label":"Locality","default":"Ruislip" },
+    { "type":"text","id":"region","label":"Region","default":"London" },
+    { "type":"text","id":"postcode","label":"Postcode","default":"HA4" },
+    { "type":"text","id":"areas","label":"Areas served (comma separated)","default":"West London, Ruislip, Uxbridge, Hillingdon, Harrow, Ealing, Wembley, Watford, Slough, Hayes, Northwood" },
+    { "type":"text","id":"instagram_url","label":"Instagram URL","default":"https://www.instagram.com/vectoredge.co.uk" },
+    { "type":"text","id":"image_url","label":"Image URL","default":"https://cdn.shopify.com/s/files/1/0791/4894/1629/files/vectoredge-vehicle-graphics-banner.png?v=1772396220" }
+  ],
+  "presets": [ { "name":"VE SEO schema" } ]
+}
+{% endschema %}

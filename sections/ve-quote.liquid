@@ -21,8 +21,6 @@
   /* the extra questions stand on the same two columns as the rest of the form */
   .ve-q__svc { grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem var(--ve-gap); }
   .ve-q__svc-title { grid-column:1 / -1; font:700 2rem/1.2 var(--ve-head-family); text-transform:uppercase; }
-  .ve-q__send { display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem 2rem; font-size:1.6rem; }
-  .ve-q__send span { flex:1 1 30rem; }
   .ve-q__nav { display:flex; gap:2rem; align-items:center; }
   .ve-q__nav .button { margin:0; min-width:16rem; }
   .ve-q__back { min-height:4.8rem; padding:0; background:none; border:0; color:rgb(var(--color-foreground)); font:700 1.6rem var(--font-body-family); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
@@ -65,7 +63,7 @@
         {%- if section.settings.show_form -%}
         {%- form 'contact', id: 've-quote-form' -%}
           {%- if form.posted_successfully? -%}
-            <div class="ve-q__success" data-posted role="status"><strong>Thanks, your request is in.</strong> What happens next:<ol class="ve-q__next"><li>We draw it and email you the mockup with a fixed price, within 48 hours.</li><li>You check it and tell us what to change. Two rounds of changes are included.</li><li>Nothing is cut until you say yes.</li></ol>A photo of the van, window or glass helps us draw it to the right size. WhatsApp one to {{ section.settings.phone_display }} if you can.</div>
+            <div class="ve-q__success" data-posted role="status"><strong>Thanks, your request is in.</strong> What happens next:<ol class="ve-q__next"><li>We draw it and email you the mockup with a fixed price, within 2 working days, once we have your photo and wording.</li><li>You check it and tell us what to change. Two rounds of changes are included.</li><li>Nothing is cut until you say yes.</li></ol>No photo sent yet? WhatsApp one to {{ section.settings.phone_display }}, so we can draw it to the right size.</div>
           {%- endif -%}
           {%- if form.errors -%}
             <div class="ve-q__success ve-q__success--bad" data-errors role="alert">Sorry, that did not send. Check your email address is right, then press Send again. Or call {{ section.settings.phone_display }}.</div>
@@ -140,23 +138,15 @@
             </div>
 
             <div class="ve-q__full" data-step="2"><p class="ve-q__success" id="q-brief" hidden>We have your design: it is in the box below. Add anything else, then press Next.</p><label for="q-body">Anything else we should know?</label><textarea id="q-body" name="contact[body]" placeholder="Wording, colours, deadline, anything unusual…"></textarea></div>
-            <div class="ve-q__full" data-step="2"><label for="q-logo">Logo / artwork link (optional)</label><input type="text" inputmode="url" id="q-logo" name="contact[Artwork link]" placeholder="e.g. yourbusiness.co.uk or a Dropbox link" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+            {% render 've-photo-upload', id: 'q-photos', class: 've-q__full', step: 2, label: 'Photos and logo', hint: 'A photo of the van, window or glass, and your logo if you have one. Up to 4 files, 20 MB each.' %}
+            <div class="ve-q__full" data-step="2"><label for="q-logo">Website or artwork link (optional)</label><input type="text" inputmode="url" id="q-logo" name="contact[Artwork link]" placeholder="e.g. yourbusiness.co.uk or a Dropbox link" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
             <div data-step="3"><label for="q-name">Name</label><input type="text" id="q-name" name="contact[name]" autocomplete="name" required></div>
             <div data-step="3"><label for="q-phone">Mobile</label><input type="tel" id="q-phone" name="contact[phone]" autocomplete="tel"></div>
             <div data-step="3"><label for="q-email">Email, for your mockup</label><input type="email" id="q-email" name="contact[email]" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Check the ending, for example .co.uk or .com" required></div>
-            <div data-step="3"><label for="q-postcode">Postcode</label><input type="text" id="q-postcode" name="contact[Postcode]" autocomplete="postal-code" placeholder="e.g. HA4"></div>
+            <div data-step="3"><label for="q-postcode">Postcode, where it goes</label><input type="text" id="q-postcode" name="contact[Postcode]" autocomplete="postal-code" placeholder="e.g. HA4"></div>
             {%- comment -%} Marketing attribution (2026-11-05): which channel brought this enquiry. {%- endcomment -%}
-            <div class="ve-q__full" data-step="3"><label for="q-heard">How did you hear about us? (optional)</label><select id="q-heard" name="contact[Heard about us]"><option value="">Choose one</option><option>Google search</option><option>Google Maps</option><option>Instagram</option><option>Facebook</option><option>Saw one of your vans</option><option>Recommended by someone</option><option>eBay</option><option>ChatGPT or another AI</option><option>Other</option></select></div>
+            <div class="ve-q__full" data-step="3"><label for="q-heard">How did you hear about us? (optional)</label><select id="q-heard" name="contact[Heard about us]"><option value="">Choose one</option><option>Google search</option><option>Google Maps</option><option>Instagram</option><option>Facebook</option><option>Flyer or leaflet</option><option>Saw one of your vans</option><option>Recommended by someone</option><option>eBay</option><option>ChatGPT or another AI</option><option>Other</option></select></div>
             <input type="hidden" id="q-came-from" name="contact[Came from]" value="">
-            {%- comment -%} Shopify's contact form cannot carry an attachment, and most people have the
-              logo in their phone rather than as a link, so send them straight to WhatsApp instead. {%- endcomment -%}
-            {%- if section.settings.phone_e164 != blank -%}
-              <div class="ve-q__full ve-q__send" data-step="2">
-                <span>Got your logo or a photo of the van, window or glass on your phone? Send it straight over.</span>
-                <a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ 'Hi Vector Edge, here is my logo and a photo for my free mockup.' | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} Send it on WhatsApp</a>
-              </div>
-            {%- endif -%}
-            <p class="ve-q__full ve-hint" data-step="2" style="margin:0">Got them as files? Email them to {{ section.settings.email }} and we&rsquo;ll match them to your request.</p>
             <p class="ve-q__success ve-q__full" data-step="3" data-slow role="alert" hidden>This is taking longer than it should. Your answers are safe. Press Send again, call {{ section.settings.phone_display }}, or use the WhatsApp link below.</p>
             <p class="ve-q__full ve-q__check" data-step="3">We draw it, you check it. Nothing is cut until you say yes.</p>
             <button type="submit" class="button button--primary" data-step="3">{{ section.settings.button_label }}</button>
@@ -195,6 +185,7 @@
             var groups = root.querySelectorAll('.ve-q__svc');
             if (!sel || !groups.length) return;
             function upd(){
+              var pc = root.querySelector('#q-postcode'); if (pc) pc.required = ['Van or vehicle', 'Shop window', 'Office glass'].indexOf(sel.value) > -1;   /* travel is in the fitted price */
               groups.forEach(function(g){
                 var tmp = document.createElement('div');
                 tmp.innerHTML = g.getAttribute('data-svc');
@@ -220,8 +211,8 @@
         </div>
         {%- if section.settings.phone_e164 != blank -%}<a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ section.settings.wa_text | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
         <h2>We come to you</h2>
-        <p>We fit across West London, from Ruislip. Further away? Ask us too. Your quote is one fixed price, with fitting and travel already in it.</p>
-        <p class="ve-hint" style="margin-top:1.4rem">West London based, UK-wide on request. Supply-only items ship nationwide.</p>
+        <p>We fit across West London, from Ruislip: HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. Your price is one fixed price, with fitting and travel already in it.</p>
+        <p class="ve-hint" style="margin-top:1.4rem">Fitting it yourself? We post kits, signs and stickers UK-wide.</p>
       </aside>
     </div>
   </div>
@@ -237,7 +228,7 @@
     { "type":"checkbox","id":"show_form","label":"Show form","default":true },
     { "type":"text","id":"eyebrow","label":"Small label above the title (leave empty for none)" },
     { "type":"text","id":"title","label":"Title","default":"Get a free mockup & price" },
-    { "type":"textarea","id":"intro","label":"Intro","default":"Tell us what you need and we will send you a free mockup and a fixed price within 48 hours. No call centres: you deal straight with the fitter." },
+    { "type":"textarea","id":"intro","label":"Intro","default":"Tell us what you need and we will send you a free mockup and a fixed price within 2 working days. No call centres: you deal straight with the fitter." },
     { "type":"text","id":"button_label","label":"Submit label","default":"Send My Request" },
     { "type":"text","id":"phone_display","label":"Phone (display)","info":"Leave blank to hide" },
     { "type":"text","id":"phone_e164","label":"Phone / WhatsApp number (international, e.g. +447123456789)","info":"Enables call + WhatsApp buttons" },

@@ -17,12 +17,12 @@
         "fallback_image_url": "https://cdn.shopify.com/s/files/1/0791/4894/1629/files/ve-voltorb-side.jpg?v=1782201105",
         "eyebrow": "",
         "heading": "Your van, your window, your door. <em>Make them sell.</em>",
-        "subheading": "Cut-vinyl signwriting for vans, shop windows and office glass. Designed and cut in our Ruislip workshop, then fitted at your address across West London.",
+        "subheading": "Cut-vinyl signwriting for vans, shop windows and office glass. Designed, made and fitted by us, at your address across West London.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote",
         "button_label_2": "See Prices",
         "button_link_2": "#prices",
-        "usp_1": "Free mockup & price in 48 hours",
+        "usp_1": "Free mockup & price in 2 working days",
         "usp_2": "We fit at your van, shop or office",
         "usp_3": "No VAT to add",
         "min_height": 640,
@@ -40,7 +40,8 @@
         "door_link_3": "/pages/office-glass",
         "door_label_4": "Stickers, labels, posters",
         "door_link_4": "/pages/design-online",
-        "image_caption": "Vertex Roofing Group"
+        "image_caption": "Vertex Roofing Group",
+        "heading_phone": "Van and window signwriting, <em>fitted at your address</em>"
       }
     },
     "marquee": {
@@ -59,7 +60,7 @@
         "b1": {
           "type": "item",
           "settings": {
-            "title": "Mockup & price in 48 hrs",
+            "title": "Mockup & price in 2 working days",
             "subtitle": "With a fixed price"
           }
         },
@@ -186,8 +187,8 @@
         "x1": {
           "type": "stat",
           "settings": {
-            "number": "48h",
-            "label": "Free mockup & price"
+            "number": "2",
+            "label": "Working days to your free mockup & price"
           }
         },
         "x2": {
@@ -235,7 +236,7 @@
             "name": "Vans & Vehicles",
             "price_from": "From £49",
             "price_note": "lettering kits, delivered",
-            "description": "Or the full van package, designed, printed and fitted at your address: free mockup and price within 48 hours. Three or more matching vans: 10% off.",
+            "description": "Or the full van package, designed, made and fitted at your address: free mockup and price within 2 working days. Three or more matching vans: 10% off.",
             "features": "Name, phone & services\nFitted at your address\nFree mockup first",
             "cta_label": "Van prices",
             "cta_url": "/pages/van-that-sells"
@@ -248,7 +249,7 @@
             "name": "Shop Windows",
             "price_from": "From £12",
             "price_note": "window lettering, posted",
-            "description": "Or we fit it at your shop: free mockup and price within 48 hours.",
+            "description": "Or we fit it at your shop: free mockup and price within 2 working days.",
             "features": "Fitted around your opening hours\nOutdoor-rated vinyl\nFree mockup first",
             "cta_label": "Window prices",
             "cta_url": "/pages/shop-window-graphics",
@@ -292,7 +293,7 @@
         "color_scheme": "scheme-3",
         "eyebrow": "",
         "title": "What it costs",
-        "intro": "Kits and stickers have their price here. Anything we fit gets a free mockup and price within 48 hours.",
+        "intro": "Kits and stickers have their price here. Anything we fit gets a free mockup and price within 2 working days.",
         "footnote": "We’re not VAT registered, so there’s no VAT to add. Every price is on the Prices page.",
         "padding_top": 64,
         "padding_bottom": 64
@@ -306,7 +307,7 @@
           "type": "step",
           "settings": {
             "title": "Get a free mockup & price",
-            "text": "Send your vehicle, wording and logo. We reply with a free mockup and a fixed price within 48 hours."
+            "text": "Send a photo, your wording and your logo. We reply with a free mockup and a fixed price within 2 working days."
           }
         },
         "p2": {
@@ -320,7 +321,7 @@
           "type": "step",
           "settings": {
             "title": "Fitted or shipped",
-            "text": "We fit on-site across West London, or ship supply-only anywhere in the UK."
+            "text": "We fit it at your address across West London, or post it anywhere in the UK for you to fit yourself."
           }
         }
       },
@@ -389,87 +390,9 @@
         "points": "Vans fitted on your driveway, yard or depot\nShop windows fitted around your opening hours\nOffice glass fitted around your working day\nWeekend and evening slots available",
         "panel_label": "",
         "panel_title": "We come to you",
-        "postcodes": "HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3",
+        "postcodes": "HA, UB, TW, WD, W3 to W14, SL0 to SL3",
         "places": "Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip",
-        "note": "<p>Further away? Ask us for a quote. Fitting and travel are already in the price we send you.</p>",
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
-    },
-    "reviews": {
-      "type": "ve-reviews",
-      "disabled": true,
-      "blocks": {
-        "r1": {
-          "type": "review",
-          "settings": {
-            "quote": "Sent me a digital proof the next morning. Two small tweaks, fitted on the Friday. Sharp work and proper trade pricing.",
-            "name": "Dave H.",
-            "trade": "Landscaper, Uxbridge",
-            "source": "Google"
-          }
-        },
-        "r2": {
-          "type": "review",
-          "settings": {
-            "quote": "Came to my driveway and did both my Vivaros in one morning. Vans look smart, customers commented within a week.",
-            "name": "Trevor M.",
-            "trade": "Plumber, Northwood",
-            "source": "Google"
-          }
-        },
-        "r3": {
-          "type": "review",
-          "settings": {
-            "quote": "Used a sign shop in town last time, was a faff dropping off the van. This was easier: fitted on site, fixed quote, no surprises.",
-            "name": "Adam C.",
-            "trade": "Builder, Pinner",
-            "source": "Google"
-          }
-        },
-        "r4": {
-          "type": "review",
-          "settings": {
-            "quote": "Premium livery with NICEIC and Gas Safe badges, all properly aligned and matched. Looks better than I imagined.",
-            "name": "Sam K.",
-            "trade": "Electrician, Eastcote",
-            "source": "Google"
-          }
-        },
-        "r5": {
-          "type": "review",
-          "settings": {
-            "quote": "Three vans done across two weeks at our depot. Consistent across the fleet, lads did not have to swap vehicles in.",
-            "name": "Jess R.",
-            "trade": "Fleet manager, Hayes",
-            "source": "Google"
-          }
-        },
-        "r6": {
-          "type": "review",
-          "settings": {
-            "quote": "Reasonable price, did not try to upsell me on a wrap I did not need. Lettering and a small logo was all I wanted.",
-            "name": "Ben P.",
-            "trade": "Carpenter, Rickmansworth",
-            "source": "Google"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6"
-      ],
-      "settings": {
-        "color_scheme": "scheme-3",
-        "eyebrow": "",
-        "heading": "Trusted by trades across West London",
-        "featured_quote": "Turned up at the yard on a Tuesday, van was branded by lunchtime. Looks ten times more professional than my old lettering, and I did not lose a day’s work.",
-        "featured_name": "Marcus",
-        "featured_trade": "Electrician, Ruislip",
+        "note": "<p>Anywhere else? Ask us for a quote. Fitting and travel are already in the price we send you.</p>",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -502,7 +425,7 @@
           "type": "qa",
           "settings": {
             "question": "What areas do you cover?",
-            "answer": "<p>We fit across West London, including Ruislip, Eastcote, Northwood, Pinner, Harrow, Uxbridge, Hillingdon, Ickenham and Rickmansworth. Further away? Ask us for a quote. Fitting and travel are already in the price we send you.</p>"
+            "answer": "<p>We are based in Ruislip and fit across West London: HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "q5": {
@@ -516,7 +439,7 @@
           "type": "qa",
           "settings": {
             "question": "How soon can you fit me in?",
-            "answer": "<p>Free mockup and price within 48 hours, fitting usually booked within 5–7 working days. Urgent work this week is often possible. Just flag it on your request.</p>"
+            "answer": "<p>Free mockup and price within 2 working days, once we have your photo and wording. Fitting usually booked within 5–7 working days. Urgent work this week is often possible. Just flag it on your request.</p>"
           }
         },
         "q7": {
@@ -553,6 +476,13 @@
             "question": "Can I order stickers and labels online?",
             "answer": "<p>Yes. <a href=\"/pages/design-online\">Design them online</a>, see them to scale and see the price before you pay. Made in our Ruislip workshop and posted anywhere in the UK.</p>"
           }
+        },
+        "qa_pay": {
+          "type": "qa",
+          "settings": {
+            "question": "How do I pay for a fitted job?",
+            "answer": "<p>To book a fitted job, pay 30% or £150, whichever is higher, once you approve the mockup. Jobs of £150 or less are paid in full. Nothing is cut before that. Cancel before we cut and you get it back. After that, we keep it to cover the work done. The balance is due on the day it is fitted, by card or bank transfer.</p>"
+          }
         }
       },
       "block_order": [
@@ -566,7 +496,8 @@
         "q7",
         "q8",
         "qa_plan",
-        "qa_online"
+        "qa_online",
+        "qa_pay"
       ],
       "settings": {
         "color_scheme": "scheme-3",
@@ -608,7 +539,7 @@
       "settings": {
         "color_scheme": "scheme-4",
         "title": "Send us a photo of your van or window",
-        "text": "Tell us about your van, shop window, office glass or stickers. Free mockup and fixed price back within 48 hours. No VAT to add.",
+        "text": "Tell us about your van, shop window, office glass or stickers. Free mockup and fixed price back within 2 working days. No VAT to add.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote",
         "button_label_2": "Design Stickers Online",
@@ -624,7 +555,7 @@
         "title": "See your name on a van",
         "intro": "Type it in, then change the van, the colours and the wording in the designer.",
         "button_label": "Open It in the Designer",
-        "price": "Posted to you as a kit from £169, or we fit it: free quote.",
+        "price": "We fit it: free quote. Or posted from £169, and you fit it yourself.",
         "note": "The phone number and web address are examples. We draw your design for your own van.",
         "padding_top": 64,
         "padding_bottom": 64
@@ -728,8 +659,8 @@
       "type": "ve-estimator",
       "settings": {
         "color_scheme": "scheme-3",
-        "title": "See your price now",
-        "intro": "What we post has its price here. What we fit gets a free mockup and price within 48 hours.",
+        "title": "Fitted by us, or posted to you",
+        "intro": "Anything we fit gets a free mockup and price within 2 working days. What we post has its price here, and you fit it yourself.",
         "quote_link": "/pages/get-a-quote",
         "button_label": "Get a Free Mockup",
         "after": "The mockup is free. If you don’t like it, that’s the end of it.",
@@ -743,10 +674,10 @@
           "settings": {
             "group": "van",
             "name": "Lettering kit",
-            "detail": "Name, phone and services, all vans and cars",
+            "detail": "Name, phone and services. You fit it yourself",
             "amount": 49,
             "prefix": "from",
-            "unit": "delivered to your door",
+            "unit": "delivered, you fit it yourself",
             "link": "shopify://collections/vehicle-graphics-kits",
             "link_label": "See the kits",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
@@ -760,7 +691,7 @@
             "detail": "Name, logo, services and stripes, both sides and the back",
             "amount": 169,
             "prefix": "",
-            "unit": "delivered to your door",
+            "unit": "delivered, you fit it yourself",
             "link": "/pages/van-designer",
             "link_label": "Design yours",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
@@ -774,7 +705,7 @@
             "detail": "Transit Custom, Transporter, Vito, Vivaro, Trafic",
             "amount": 189,
             "prefix": "",
-            "unit": "delivered to your door",
+            "unit": "delivered, you fit it yourself",
             "link": "/pages/van-designer",
             "link_label": "Design yours",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
@@ -788,7 +719,7 @@
             "detail": "Transit, Sprinter, Crafter, Master",
             "amount": 219,
             "prefix": "",
-            "unit": "delivered to your door",
+            "unit": "delivered, you fit it yourself",
             "link": "/pages/van-designer",
             "link_label": "Design yours",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
@@ -801,7 +732,7 @@
             "name": "Fitted by us",
             "detail": "Lettering or the full printed package, at your address",
             "prefix": "",
-            "unit": "mockup and price within 48 hours"
+            "unit": "mockup and price within 2 working days"
           }
         },
         "s1": {
@@ -853,7 +784,7 @@
             "name": "Fitted by us",
             "detail": "Lettering, printed graphics and seasonal displays, at your shop",
             "prefix": "",
-            "unit": "mockup and price within 48 hours"
+            "unit": "mockup and price within 2 working days"
           }
         },
         "f1": {
@@ -905,7 +836,7 @@
             "name": "Fitted by us",
             "detail": "Bands, frosting and logos, at your office",
             "prefix": "",
-            "unit": "mockup and price within 48 hours"
+            "unit": "mockup and price within 2 working days"
           }
         },
         "g1": {
@@ -957,7 +888,7 @@
             "name": "Fitted by us",
             "detail": "Panel signs, wall lettering, wall graphics and site boards",
             "prefix": "",
-            "unit": "mockup and price within 48 hours"
+            "unit": "mockup and price within 2 working days"
           }
         },
         "o1": {
@@ -1060,23 +991,23 @@
         }
       },
       "block_order": [
+        "v5",
         "v1",
         "v2",
         "v3",
         "v4",
-        "v5",
+        "s4",
         "s1",
         "s2",
         "s3",
-        "s4",
+        "f4",
         "f1",
         "f2",
         "f3",
-        "f4",
+        "g4",
         "g1",
         "g2",
         "g3",
-        "g4",
         "o1",
         "o2",
         "o3",
@@ -1089,12 +1020,12 @@
   },
   "order": [
     "hero",
-    "van_name",
-    "stickers",
     "work",
+    "services",
+    "van_name",
     "prices",
     "steps",
-    "services",
+    "stickers",
     "coverage",
     "faq",
     "cta",
@@ -1102,7 +1033,6 @@
     "trust",
     "stats",
     "tiers",
-    "reviews",
     "shop_teaser"
   ]
 }

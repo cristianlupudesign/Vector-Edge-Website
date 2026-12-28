@@ -1,6 +1,10 @@
 /* Vector Edge postcode check: do we come to you? No prices here: fitted work is quoted. */
 (function () {
-  var NEAR = ['UB', 'HA', 'W', 'NW', 'WD', 'TW', 'SL'];
+  /* West London = HA, UB, TW, WD, W3 to W14, SL0 to SL3. Anywhere else: ask for a quote. */
+  function near(area, code) {
+    var n = parseInt(code.slice(area.length), 10);
+    return ['HA', 'UB', 'TW', 'WD'].indexOf(area) > -1 || (area === 'W' && n >= 3 && n <= 14) || (area === 'SL' && n <= 3);
+  }
   document.querySelectorAll('[data-ve-postcode]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -11,7 +15,7 @@
       var code = m[1], area = code.replace(/\d.*$/, '');
       if ((area === 'HA' || area === 'UB') && parseInt(code.slice(2), 10) > 11) code = code.slice(0, 3);
       a.href = '/pages/get-a-quote?postcode=' + code; a.textContent = 'Get a free mockup';
-      msg = NEAR.indexOf(area) > -1 ? 'Yes, we come to ' + code + '. ' : code + ' is further out, so ask us for a quote. Stickers, labels and lettering kits are posted anywhere in the UK. ';
+      msg = near(area, code) ? 'Yes, we come to ' + code + '. ' : code + ' is outside our usual area, so ask us for a quote. Stickers, labels and lettering kits are posted anywhere in the UK. ';
       out.textContent = msg; out.appendChild(a);
     });
   });

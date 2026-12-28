@@ -9,6 +9,8 @@
   .hb-bar .hb-text{font-size:18px;line-height:1.45;font-weight:600;}
   /* the date: a yellow mark that sticks out on both sides of the words */
   .hb-bar .hb-date{padding:0 .3em;margin:0 -.05em;background:linear-gradient(var(--ve-yellow) 0 0) 0 55% / 100% 88% no-repeat;color:var(--ve-ink);font-weight:700;white-space:nowrap;}
+  /* phones: one banner at a time, the closing dates come first */
+  @media (max-width:749px){body:has(#holiday-banner) .announcement-bar-section{display:none}}
   @media (max-width:749px){.hb-bar .hb-title{font-size:20px}.hb-bar .hb-text{font-size:16px}}
 </style>
 <div id="holiday-banner" class="hb-bar" role="status">

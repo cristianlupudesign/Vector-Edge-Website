@@ -117,7 +117,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>We are based in Ruislip and fit across West London. Further away? Ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
+            "answer": "<p>We are based in Ruislip and fit across West London: HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "faq-5": {
@@ -138,7 +138,7 @@
           "type": "faq",
           "settings": {
             "question": "How does payment work?",
-            "answer": "<p>Deposit to book your print slot, balance on the day it’s fitted. Card or bank transfer.</p>"
+            "answer": "<p>To book a fitted job, pay 30% or £150, whichever is higher, once you approve the mockup. Jobs of £150 or less are paid in full. Nothing is cut before that. Cancel before we cut and you get it back. After that, we keep it to cover the work done. The balance is due on the day it is fitted, by card or bank transfer.</p>"
           }
         },
         "faq-8": {
@@ -192,18 +192,18 @@
         "way1_image": "shopify://shop_images/ve-prod-cutvinyl.jpg",
         "way2_image": "shopify://shop_images/ve-prod-vandesigner.jpg",
         "way3_image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",
-        "hero_sub": "Your name, phone and services, or the full package: designed, printed and fitted at your address. Free mockup and price within 48 hours.",
+        "hero_sub": "Your name, phone and services, or the full package: designed, made and fitted at your address. Free mockup and price within 2 working days.",
         "trust_1": "We come to you",
-        "trust_3": "Free mockup in 48 hours",
+        "trust_3": "Free mockup in 2 working days",
         "maths_body": "Wait a week before the first wash, then wash by hand. If you use a jet wash, stay about 50 cm away and never point it at an edge.",
         "stack_h2": "WHAT’S IN THE FULL PACKAGE",
         "stack_subtotal": "",
-        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 48 HOURS",
+        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 2 WORKING DAYS",
         "stack_stamp_note": "",
-        "guarantee_h2": "IF A LETTER LIFTS, WE COME BACK AND FIX IT FREE",
-        "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your address.",
+        "guarantee_h2": "IF A LETTER LIFTS IN THE FIRST 6 MONTHS, WE FIX IT FREE",
+        "guarantee_body": "It covers anything we fitted that lifts, peels or bubbles. Send us a photo and we come back to your address.",
         "step_3": "We fit it at your address. Lettering takes an hour or two, a full package half a day to a day.",
-        "step_4": "If a letter lifts later, tell us and we come back.",
+        "step_4": "If a letter lifts in the first 6 months, tell us and we come back.",
         "form_sub": "The mockup is free. If you don’t like it, that’s the end of it.",
         "proof_h2": "VANS AND CARS WE HAVE LETTERED",
         "way3_text": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes. Three or more matching vans: 10% off."

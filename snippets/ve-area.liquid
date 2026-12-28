@@ -41,11 +41,11 @@
   assign q1 = 'Do you come to us in ' | append: town | append: '?'
   assign a1 = 'Yes. We fit on your driveway, at your yard or at your premises in ' | append: town | append: ', and around ' | append: near | append: '. ' | append: travel
   assign q2 = 'How much does van signwriting cost in ' | append: town | append: '?'
-  assign a2 = 'Every fitted job is priced from your photo. You get a free mockup and a fixed price within 48 hours, with fitting and travel already in it. If you fit it yourself, van lettering kits are posted from £49. We are not VAT registered, so there is no VAT to add.'
+  assign a2 = 'Every fitted job is priced from your photo. You get a free mockup and a fixed price within 2 working days, with fitting and travel already in it. If you fit it yourself, van lettering kits are posted from £49. We are not VAT registered, so there is no VAT to add.'
   assign q3 = 'Do you do van wraps?'
   assign a3 = 'No. We do cut-vinyl signwriting: lettering, logos and stripes. It costs far less than a wrap and comes off with a little heat when you sell or hand back the van.'
   assign q4 = 'How soon can you fit it?'
-  assign a4 = 'Your free mockup and price arrive within 48 hours. Fitting is usually booked within 5 to 7 working days.'
+  assign a4 = 'Your free mockup and price arrive within 2 working days. Fitting is usually booked within 5 to 7 working days.'
   assign wa = 'Hi Vector Edge, I am in ' | append: town | append: ' and would like a free mockup for my van.' | url_encode
   assign hero = images['ve-voltorb-rear.jpg']
   assign shots = 've-hero-vertex-roofing.jpg|Vertex Roofing Group~ve-bb-services-van.jpg|B&B Services, painting and decorating~ve-hero-gr8-guard.jpg|GR8 Guard, security patrol car' | split: '~'
@@ -102,7 +102,7 @@
     <h2 class="ve-headline">What we do to vans</h2>
     <ul class="ve-rows">
       <li><span><strong>Lettering</strong><span class="ve-area__what">Your name, phone and services, fitted</span></span><b>free quote</b></li>
-      <li><span><strong>The full package</strong><span class="ve-area__what">Designed for your van, printed and fitted</span></span><b>free quote</b></li>
+      <li><span><strong>The full package</strong><span class="ve-area__what">Designed for your van, made and fitted</span></span><b>free quote</b></li>
       <li><span><strong>Three or more matching vans</strong><span class="ve-area__what">On one invoice</span></span><b>10% off</b></li>
       <li><a href="/pages/van-designer"><strong>Design your own kit</strong><span class="ve-area__what">Small vans £169, medium £189, large £219, delivered</span></a><b>from £169</b></li>
     </ul>
@@ -112,7 +112,7 @@
     <h2 class="ve-headline">How it works</h2>
     <ol class="ve-area__steps">
       <li>Send a photo of the van and your logo. WhatsApp is fine.</li>
-      <li>We send a free mockup and a fixed price within 48 hours.</li>
+      <li>We send a free mockup and a fixed price within 2 working days.</li>
       <li>You approve the design. Nothing is cut before that.</li>
       <li>We come to you in {{ town }} and fit it.</li>
     </ol>

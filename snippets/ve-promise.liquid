@@ -1,2 +1,15 @@
-{%- comment -%} The free-fix promise: home page (How it works), prices page and beside the quote form. One wording everywhere. {%- endcomment -%}
-<div class="ve-promise ve-cut"><p class="ve-promise__t">If a letter lifts, we come back and fix it free</p><p class="ve-promise__x">The same goes for a bubble or a line that isn’t straight. It covers everything we fit.</p></div>
+{%- comment -%} The free-fix promise and its rules: home page (How it works), prices page, offer pages and beside the quote form. One wording everywhere (agreed 28 Dec 2026). glass: true words it for frosting. bare: true prints the rules only. {%- endcomment -%}
+{%- capture ve_rules -%}
+<details class="ve-promise__d"><summary>What it covers</summary><ul>
+<li>It covers letters or film we fitted that lift, peel or bubble.</li>
+<li>Send us a photo within 7 days of noticing it. We come back and fix or replace that part free.</li>
+<li>It doesn’t cover washing in the first week, jet washing closer than 50 cm, scraping, strong chemicals, accidents, or changes made by someone else.</li>
+<li>It doesn’t cover rust, flaking or fresh paint that we warned you about before fitting.</li>
+<li>It doesn’t cover normal fading, or kits you fitted yourself.</li>
+<li>After 6 months, we quote for the repair.</li>
+<li>Your legal rights stay the same.</li>
+</ul></details>
+{%- endcapture -%}
+{%- if bare -%}{{ ve_rules }}{%- else -%}
+<div class="ve-promise ve-cut"><p class="ve-promise__t">If {% if glass %}the frosting{% else %}a letter{% endif %} lifts in the first 6 months, we come back and fix it free</p>{{ ve_rules }}</div>
+{%- endif -%}

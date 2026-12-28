@@ -605,7 +605,7 @@
       if (st.E[e.k].on) l.push(e.k === 'list' ? V.listItems({ E: st.E }).length + ' services' : e.k === 'name' || e.k === 'logo' ? 'your ' + e.k : e.k === 'qr' ? 'QR code' : e.n.toLowerCase());
     });
     if (D.stripe || D.livery) l.push('the stripes');
-    $('vd2-tline').textContent = 'On the ' + v.n.toLowerCase() + ' now: ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. ' + (!v.price ? 'Free mockup first, then a price.' : fitMode === 'fitted' ? 'We fit it: free quote within 48 hours.' : st.many > 1 ? (byHand() ? 'We price ' + st.many + ' together.' : '£' + deal().each + ' each for all of it on ' + where + ', ' + st.many + ' kits in the post.') : '£' + v.price + ' for all of it on ' + where + ', as a kit in the post.') + ' The services are examples: change them in step 03.';
+    $('vd2-tline').textContent = 'On the ' + v.n.toLowerCase() + ' now: ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. ' + (!v.price ? 'Free mockup first, then a price.' : fitMode === 'fitted' ? 'We fit it: free quote within 2 working days.' : st.many > 1 ? (byHand() ? 'We price ' + st.many + ' together.' : '£' + deal().each + ' each for all of it on ' + where + ', ' + st.many + ' kits in the post.') : '£' + v.price + ' for all of it on ' + where + ', as a kit in the post.') + ' The services are examples: change them in step 03.';
   }
   $('vd2-tmine').addEventListener('click', function () { Object.keys(st.own || {}).forEach(function (k) { st.E[k].v = st.own[k]; st.E[k].on = true; }); st.own = null; syncRows(); changed(true); });
 

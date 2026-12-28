@@ -27,7 +27,7 @@
         {%- if section.settings.instagram != blank -%}<div class="ve-c__row">{% render 've-icon-ig' %}<a href="https://instagram.com/{{ section.settings.instagram | remove: '@' }}" target="_blank" rel="noopener">{{ section.settings.instagram }}</a></div>{%- endif -%}
         {%- if section.settings.phone_e164 != blank -%}<a class="ve-c__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ 'Hi Vector Edge, I would like a free mockup and price for' | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
         <p class="ve-c__areas"><strong>Service area:</strong> {{ section.settings.areas }}</p>
-        <p class="ve-c__areas"><strong>Response:</strong> Free mockup and price within 48 hours.</p>
+        <p class="ve-c__areas"><strong>Response:</strong> Free mockup and price within 2 working days.</p>
       </div>
       <div>
         <iframe class="ve-c__map" src="{{ section.settings.map_src }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Service area map"></iframe>

@@ -67,13 +67,13 @@
     {%- when 'car-canvas' -%}{%- assign seo_key = 'car-canvas' -%}
     {%- when 'services' -%}
       {%- assign seo_title = "Signwriting & Vehicle Graphics Services, West London" -%}
-      {%- assign seo_desc = "Van and fleet graphics, shop signs, window graphics, hoardings and workwear, made in Ruislip and fitted across West London. Free mockup in 48 hours." -%}
+      {%- assign seo_desc = "Van and fleet graphics, shop signs, window graphics, hoardings and workwear, made in Ruislip and fitted across West London. Free mockup in 2 working days." -%}
     {%- when 'our-work' -%}
       {%- assign seo_title = "Our Work: Vans Lettered by Vector Edge, West London" -%}
       {%- assign seo_desc = "Photos of real vans lettered by Vector Edge, including Voltorb Electrical, Vertex Roofing Group and B&B Services. Fitted at the customer’s address." -%}
     {%- when 'get-a-quote', 'quote', 'request-a-quote' -%}
-      {%- assign seo_title = "Get a Free Mockup & Price in 48 Hours" -%}
-      {%- assign seo_desc = "Tell us what you need on your van, shop window, office glass or sign. You get a free mockup and a firm price within 48 hours. Fitted across West London." -%}
+      {%- assign seo_title = "Get a Free Mockup & Price in 2 Working Days" -%}
+      {%- assign seo_desc = "Tell us what you need on your van, shop window, office glass or sign. You get a free mockup and a firm price within 2 working days. Fitted across West London." -%}
     {%- when 'contact' -%}
       {%- assign seo_title = "Contact Vector Edge, Signwriters in Ruislip, West London" -%}
       {%- assign seo_desc = "Call 07348 580 359 or email support@vectoredge.co.uk. Mobile signwriting and vehicle graphics from Ruislip, HA4, covering West London and Middlesex." -%}
@@ -88,16 +88,16 @@
       {%- assign seo_desc = "Ruislip, Harrow, Uxbridge, Hayes, Northwood, Pinner, Ealing, Wembley, Watford and the rest of West London. We come to you to fit vans, signs and windows." -%}
     {%- when 'van-that-sells' -%}
       {%- assign seo_title = "Van Lettering and Graphics, Fitted Where You Park" -%}
-      {%- assign seo_desc = "Van signwriting built to bring in calls. A free mockup before anything is cut, fitted at your address in West London. Price within 48 hours." -%}
+      {%- assign seo_desc = "Van signwriting built to bring in calls. A free mockup before anything is cut, fitted at your address in West London. Price within 2 working days." -%}
     {%- when 'shop-window-graphics' -%}
       {%- assign seo_title = "Shop Window Graphics & Lettering, West London" -%}
-      {%- assign seo_desc = "Window lettering, opening hours, one-way vision and seasonal displays, fitted at your shop in West London. Free mockup and price in 48 hours." -%}
+      {%- assign seo_desc = "Window lettering, opening hours, one-way vision and seasonal displays, fitted at your shop in West London. Free mockup and price in 2 working days." -%}
     {%- when 'office-glass' -%}
       {%- assign seo_title = "Office Glass Manifestation & Frosting, West London" -%}
-      {%- assign seo_desc = "Glass safety bands at Approved Document K heights, branded frost and privacy film. Fitted in West London. Free mockup and price in 48 hours." -%}
+      {%- assign seo_desc = "Glass safety bands at Approved Document K heights, branded frost and privacy film. Fitted in West London. Free mockup and price in 2 working days." -%}
     {%- when 'prices' -%}
       {%- assign seo_title = "Prices: Van Kits, Stickers, Window Lettering & Signs" -%}
-      {%- assign seo_desc = "Prices for van kits, stickers, labels, window lettering and signs, posted UK-wide. Anything we fit in West London gets a free mockup and price in 48 hours." -%}
+      {%- assign seo_desc = "Prices for van kits, stickers, labels, window lettering and signs, posted UK-wide. Anything we fit in West London gets a free mockup and price in 2 working days." -%}
     {%- when 'shipping-delivery' -%}
       {%- assign seo_title = "Shipping, Delivery & Fitting" -%}
       {%- assign seo_desc = "Royal Mail Tracked 48 on decals and stickers, courier on boards and banners, collection from Ruislip, and mobile fitting across West London." -%}
@@ -105,7 +105,7 @@
       {%- assign seo_desc = "Had a job done by Vector Edge? Leave a quick Google review, or tell us if something is not right and we will sort it." -%}
     {%- when 'rigid-sign' -%}
       {%- assign seo_title = "Rigid Signs: Foamex & Dibond Panels, West London" -%}
-      {%- assign seo_desc = "Foamex and Dibond panel signs made in Ruislip and fitted across West London. Every sign is quoted individually, with a free mockup and price in 48 hours." -%}
+      {%- assign seo_desc = "Foamex and Dibond panel signs made in Ruislip and fitted across West London. Every sign is quoted individually, with a free mockup and price in 2 working days." -%}
     {%- when 'privacy-policy' -%}
       {%- assign seo_desc = "What personal information Vector Edge collects when you visit the site, ask for a quote or place an order, what we use it for and how to reach us about it." -%}
     {%- when 'terms-of-service' -%}
@@ -119,7 +119,7 @@
   {%- if page.handle contains 'vehicle-graphics-' -%}
     {%- assign seo_town = page.handle | remove: 'vehicle-graphics-' | replace: '-', ' ' | capitalize -%}
     {%- assign seo_title = 'Van Signwriting in ' | append: seo_town | append: ', Fitted at Your Address' -%}
-    {%- assign seo_desc = 'Van signwriting in ' | append: seo_town | append: '. Lettering, logos and full printed vans, fitted at your address. Free mockup and fixed price in 48 hours. No VAT to add.' -%}
+    {%- assign seo_desc = 'Van signwriting in ' | append: seo_town | append: '. Lettering, logos and full printed vans, fitted at your address. Free mockup and fixed price in 2 working days. No VAT to add.' -%}
   {%- endif -%}
   {%- if seo_key != blank -%}
     {%- assign key = seo_key -%}
@@ -128,7 +128,7 @@
 
 {%- elsif request.page_type == 'index' -%}
   {%- assign seo_title = "Van, Shop & Office Signwriting, West London" -%}
-  {%- assign seo_desc = "Cut-vinyl signwriting for vans, shop windows and office glass, plus signs and stickers. Free mockup and price in 48 hours, fitted across West London." -%}
+  {%- assign seo_desc = "Cut-vinyl signwriting for vans, shop windows and office glass, plus signs and stickers. Free mockup and price in 2 working days, fitted across West London." -%}
 
 {%- elsif request.page_type == 'product' -%}
   {%- assign seo_title = page_title | default: product.title -%}
@@ -154,7 +154,7 @@
         {%- assign seo_desc = "Window lettering, frosted film, one-way vision and opening hours for shops and offices. Made to order, posted UK-wide or fitted across West London." -%}
       {%- when 'workwear' -%}
         {%- assign seo_title = "Printed Workwear with Your Logo" -%}
-        {%- assign seo_desc = "T-shirts, hoodies and hi-vis printed with your logo on the front, the back or both. You see a proof before we print. Posted UK-wide." -%}
+        {%- assign seo_desc = "T-shirts, hoodies and hi-vis printed with your logo on the front, the back or both. You see a proof before we make it. Posted UK-wide." -%}
       {%- when 'stickers-labels' -%}
         {%- assign seo_title = "Custom Stickers, Decals & Labels" -%}
         {%- assign seo_desc = "Printed stickers cut to shape, cut vinyl decals, hard hat stickers, tool decals and numbered labels. Made in West London, posted UK-wide." -%}

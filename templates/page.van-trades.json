@@ -149,7 +149,7 @@
         "way1_label": "Open the van designer",
         "way1_link": "/pages/van-designer",
         "way2_title": "Printed, designed and fitted at your address",
-        "way2_text": "We design it for your exact van, print it in full colour and fit it where you park. Free mockup and price within 48 hours.",
+        "way2_text": "We design it for your exact van, print it in full colour and fit it where you park. Free mockup and price within 2 working days.",
         "way2_label": "See what is in the full package",
         "way2_link": "/pages/van-that-sells",
         "padding_top": 40,
@@ -184,7 +184,7 @@
           "type": "qa",
           "settings": {
             "question": "Can you fit it for me?",
-            "answer": "<p>Yes, at your address. Choose We fit it in the designer and send us the design, and you get a free quote within 48 hours. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
+            "answer": "<p>Yes, at your address. Choose We fit it in the designer and send us the design, and you get a free quote within 2 working days. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "self": {

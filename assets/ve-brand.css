@@ -582,6 +582,18 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   font: 700 1.6rem/1.2 var(--ve-short-family);
   cursor: pointer;
 }
+/* photos on the quote forms (snippets/ve-photo-upload.liquid) */
+.ve-up p { margin: .8rem 0 0; }
+.ve-up__list { margin: 0; padding: 0; list-style: none; font-size: 1.6rem; }
+.ve-up__list li { display: flex; align-items: center; gap: 1.2rem; min-height: 4.8rem; border-bottom: 1px solid var(--ve-line); }
+.ve-up__list span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ve-up__list b { flex: none; }
+.ve-up__list button { flex: none; min-height: 4.4rem; padding: 0 .4rem; border: 0; background: none; color: inherit; font: 700 1.5rem var(--font-body-family); text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
+.ve-form .ve-up:has(li) input[type='file'] { color: transparent; }   /* the list says what was added; "No file chosen" would not */
+.ve-up__say { font-size: 1.6rem; font-weight: 700; }
+.ve-up__say:empty { display: none; }
+.ve-up a { color: inherit; font-weight: 700; }
+
 
 /* A tick box and its words: <label class="ve-check"><input type="checkbox"><span>…</span></label> */
 .ve-check { display: flex; align-items: center; gap: 1.2rem; min-height: 4.8rem; font: 500 1.6rem/1.4 var(--font-body-family); cursor: pointer; }
@@ -769,5 +781,10 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-promise { padding: 2rem var(--ve-pad); background: var(--ve-navy); color: #fff; }
 .ve-promise p { margin: 0; color: inherit; }
 .ve-promise__t { font: 700 2.2rem/1.15 var(--ve-head-family); text-transform: uppercase; }
+.ve-promise__d { max-width: var(--ve-measure); margin-top: 1rem; font-size: 1.6rem; font-weight: 500; line-height: 1.5; }
+.ve-promise__d summary { display: inline-flex; align-items: center; min-height: 4.4rem; font-weight: 700; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; list-style: none; }
+.ve-promise__d summary::-webkit-details-marker { display: none; }
+.ve-promise__d ul { margin: .4rem 0 0; padding-left: 2rem; }
+.ve-promise__d li { padding: .3rem 0; }
 .ve-promise__x { margin-top: .6rem !important; max-width: var(--ve-measure); font-size: 1.6rem; font-weight: 500; line-height: 1.45; }
 .ve-o__check { margin: 0 0 1.6rem; font-size: 1.7rem; font-weight: 700; }

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Photo upload for a quote form. Render inside a {% form 'contact' %}.
+  Shopify's contact form cannot carry an attachment, so assets/ve-photo-upload.js sends each photo up on a throwaway cart line,
+  takes the line out again and puts the link to the photo in the form. The request email then holds the links.
+  id: unique on the page. label, hint, class, step: optional. No script or no signal: the WhatsApp link does the same job.
+{%- endcomment -%}
+{%- comment -%} the 1p "Made to order" product carries the photo up and is taken out of the basket straight away {%- endcomment -%}
+{%- assign up_v = all_products['ve-made-to-order'].variants.first.id | default: 67879121158461 -%}
+<div class="ve-up {{ class }}" data-ve-up data-variant="{{ up_v }}"{% if step %} data-step="{{ step }}"{% endif %}>
+  <label for="{{ id }}">{{ label | default: 'Photos or logo' }}</label>
+  <input type="file" id="{{ id }}" multiple accept="image/*,.pdf,.svg,.ai,.eps" aria-describedby="{{ id }}-hint">
+  <ul class="ve-up__list" data-up-list></ul>
+  <p class="ve-up__say" data-up-say role="status"></p>
+  <p class="ve-hint" id="{{ id }}-hint">{{ hint | default: 'Up to 4 files, 20 MB each.' }} Or <a href="https://wa.me/447348580359?text={{ 'Hi Vector Edge, here are my photos for a free mockup.' | url_encode }}" target="_blank" rel="noopener">send them on WhatsApp</a>.</p>
+</div>
+<script src="{{ 've-photo-upload.js' | asset_url }}" defer="defer"></script>

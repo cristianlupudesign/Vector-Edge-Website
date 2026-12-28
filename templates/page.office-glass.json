@@ -144,7 +144,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>We are based in Ruislip and fit across West London. Further away? Ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
+            "answer": "<p>We are based in Ruislip and fit across West London: HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "faq-7": {
@@ -152,6 +152,13 @@
           "settings": {
             "question": "Can I fit it myself?",
             "answer": "<p>Yes. Design <a href=\"/pages/frosted-window-film\">frosted film</a> or <a href=\"/pages/glass-door-safety-bands\">door safety bands</a> online, see the price before you pay, and we post them UK-wide.</p>"
+          }
+        },
+        "faq_pay": {
+          "type": "faq",
+          "settings": {
+            "question": "How does payment work?",
+            "answer": "<p>To book a fitted job, pay 30% or £150, whichever is higher, once you approve the mockup. Jobs of £150 or less are paid in full. Nothing is cut before that. Cancel before we cut and you get it back. After that, we keep it to cover the work done. The balance is due on the day it is fitted, by card or bank transfer.</p>"
           }
         }
       },
@@ -174,29 +181,30 @@
         "faq-4",
         "faq-5",
         "faq-6",
+        "faq_pay",
         "faq-7"
       ],
       "settings": {
         "hero_eyebrow": "",
         "hero_h1": "FROSTING AND SAFETY BANDS FOR OFFICE GLASS",
-        "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school. Free mockup and price within 48 hours.",
+        "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school. Free mockup and price within 2 working days.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
         "trust_1": "Fitted at the Approved Document K heights",
         "trust_2": "Frosted vinyl cut to your logo",
-        "trust_3": "Free mockup in 48 hours",
+        "trust_3": "Free mockup in 2 working days",
         "maths_h2": "WHY CLEAR GLASS NEEDS MARKING",
         "maths_body": "<p>People walk into clear glass doors and screens. In workplaces, transparent doors and partitions have to be marked (the trade calls it glass manifestation) where it’s needed for safety. For building work, Approved Document K sets two bands for the marking: 850–1000mm and 1400–1600mm above the floor.</p><p>You have to mark the glass anyway. We make it look like your brand, with frosted bands, your logo cut out and privacy where you need it.</p>",
         "stack_h2": "WHAT’S INCLUDED",
         "stack_subtotal": "",
-        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 48 HOURS",
+        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 2 WORKING DAYS",
         "stack_stamp_small": "",
         "bands_h2": "WHAT WE FIT",
         "bands_footnote": "Your free quote is one fixed price, with fitting and travel already in it. No VAT to add.",
-        "guarantee_h2": "IF THE FROSTING LIFTS, WE COME BACK AND FIX IT FREE",
-        "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your office.",
+        "guarantee_h2": "IF THE FROSTING LIFTS IN THE FIRST 6 MONTHS, WE FIX IT FREE",
+        "guarantee_body": "It covers anything we fitted that lifts, peels or bubbles. Send us a photo and we come back to your office.",
         "how_h2": "HOW IT WORKS",
-        "step_1": "Send photos of the glass, or ask for a quick visit. Free mockup within 48 hours.",
+        "step_1": "Send photos of the glass, or ask for a quick visit. Free mockup within 2 working days.",
         "step_2": "Choose your design. Two revision rounds included.",
         "step_3": "We cut it in Ruislip and fit it in a few hours.",
         "step_4": "Moving office later? It comes off with a little heat.",
@@ -205,14 +213,15 @@
         "addons_h2": "WORTH ADDING WHILE WE’RE THERE",
         "faq_h2": "FREQUENTLY ASKED",
         "form_h2": "GET YOUR FREE GLASS MOCKUP",
-        "form_sub": "The mockup is free. If you don’t like it, that’s the end of it. Tell us roughly how many doors and screens you have, and we’ll reply to arrange photos or a visit.",
+        "form_sub": "The mockup is free. If you don’t like it, that’s the end of it. Tell us roughly how many doors and screens you have, and add a photo if you can.",
         "form_submit_label": "Send Me My Mockup",
         "form_subject": "Office glass: mockup request",
-        "form_detail_label": "Company & postcode",
-        "form_success": "Thanks. Your glass mockup request is in. We’ll be in touch within 48 hours.",
+        "form_detail_label": "Company",
+        "form_success": "Thanks. Your glass mockup request is in. We’ll be in touch within 2 working days.",
         "tracking_page": "office-glass",
         "hero_image": "shopify://shop_images/ve-photo-office-glass.jpg",
-        "hero_image_caption": "Example design"
+        "hero_image_caption": "Example design",
+        "form_photo_label": "Photos of the glass, or your logo"
       }
     }
   },
