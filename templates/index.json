@@ -193,8 +193,8 @@
         "x2": {
           "type": "stat",
           "settings": {
-            "number": "5–7yr",
-            "label": "Cast vinyl durability"
+            "number": "4–5yr",
+            "label": "Cast vinyl life outdoors"
           }
         },
         "x3": {
