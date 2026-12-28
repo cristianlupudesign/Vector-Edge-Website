@@ -106,7 +106,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-voltorb-side.jpg",
             "title": "Vans & Vehicles",
-            "text": "Lettering from £149, the full van package from £995 fitted. Fleet numbers, chevrons and cab height notices too.",
+            "text": "Lettering, logos or the full printed package, fitted at your address or posted as a kit. Fleet numbers and cab height notices too.",
             "link": "/pages/van-that-sells",
             "link_label": "See vans"
           }
@@ -116,7 +116,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-job-rear-window.jpg",
             "title": "Shop Windows",
-            "text": "Window lettering from £180 fitted, opening hours from £75, one-way vision and seasonal displays.",
+            "text": "Window lettering, opening hours, one-way vision and seasonal displays, fitted at your shop or posted to you.",
             "link": "/pages/shop-window-graphics",
             "link_label": "See windows"
           }
@@ -126,7 +126,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-job-side-window.jpg",
             "title": "Office Glass",
-            "text": "Safety bands fitted at the Approved Document K heights from £60 a door, branded frost and privacy film.",
+            "text": "Safety bands at the Approved Document K heights, branded frost and privacy film, fitted at your office or posted to you.",
             "link": "/pages/office-glass",
             "link_label": "See glass"
           }
@@ -146,7 +146,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-photo-signs.jpg",
             "title": "Signs",
-            "text": "Panel signs from £120, building numbers, acrylic plaques, site boards and wall lettering.",
+            "text": "Panel signs, building numbers, acrylic plaques, site boards and wall lettering.",
             "link": "/collections/signs-displays",
             "link_label": "See signs"
           }
@@ -233,9 +233,9 @@
           "settings": {
             "number": "01",
             "name": "Vans & Vehicles",
-            "price_from": "£149",
-            "price_note": "lettering, fitted",
-            "description": "The full van package (design, print and fitting) from £995. Fleets of 3+ get 10% off.",
+            "price_from": "From £49",
+            "price_note": "lettering kits, delivered",
+            "description": "Or the full van package, designed, printed and fitted at your address: free mockup and price within 48 hours. Three or more matching vans: 10% off.",
             "features": "Name, phone & services\nFitted at your address\nFree mockup first",
             "cta_label": "Van prices",
             "cta_url": "/pages/van-that-sells"
@@ -246,10 +246,10 @@
           "settings": {
             "number": "02",
             "name": "Shop Windows",
-            "price_from": "£180",
-            "price_note": "from, fitted",
-            "description": "Window lettering with your name, services and phone. Opening hours door decal from £75.",
-            "features": "Fitted around your opening hours\nOutdoor-rated vinyl\nMinimum fitted job £120",
+            "price_from": "From £12",
+            "price_note": "window lettering, posted",
+            "description": "Or we fit it at your shop: free mockup and price within 48 hours.",
+            "features": "Fitted around your opening hours\nOutdoor-rated vinyl\nFree mockup first",
             "cta_label": "Window prices",
             "cta_url": "/pages/shop-window-graphics",
             "featured": true
@@ -260,9 +260,9 @@
           "settings": {
             "number": "03",
             "name": "Office Glass",
-            "price_from": "£60",
-            "price_note": "a door, fitted",
-            "description": "Two frosted safety bands per door at the Approved Document K heights. Branded frost from £45 a metre.",
+            "price_from": "From £15",
+            "price_note": "safety bands, posted",
+            "description": "Or we fit it at your office: safety bands at the Approved Document K heights, branded frost and privacy film.",
             "features": "Your logo cut into the frost\nPrivacy frosting for rooms\nComes off again when you move",
             "cta_label": "Glass prices",
             "cta_url": "/pages/office-glass"
@@ -292,8 +292,8 @@
         "color_scheme": "scheme-3",
         "eyebrow": "",
         "title": "What it costs",
-        "intro": "Starting prices for our most common jobs, with no VAT to add. Every job starts with a free mockup and a fixed price, so you know the cost before you commit.",
-        "footnote": "Fitted prices include fitting in HA1 to HA6, UB8 to UB10 and WD3. We’re not VAT registered, so there’s no VAT to add. Every price is on the Prices page.",
+        "intro": "Kits and stickers have their price here. Anything we fit gets a free mockup and price within 48 hours.",
+        "footnote": "We’re not VAT registered, so there’s no VAT to add. Every price is on the Prices page.",
         "padding_top": 64,
         "padding_bottom": 64
       },
@@ -391,7 +391,7 @@
         "panel_title": "We come to you",
         "postcodes": "HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3",
         "places": "Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip",
-        "note": "<p>Outside these postcodes, travel is £25 or less up to an hour away, and £50 up to 90 minutes. It is shown in your fixed price.</p>",
+        "note": "<p>Further away? Ask us for a quote. Fitting and travel are already in the price we send you.</p>",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -502,7 +502,7 @@
           "type": "qa",
           "settings": {
             "question": "What areas do you cover?",
-            "answer": "<p>There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3: Ruislip, Eastcote, Northwood, Pinner, Harrow, Uxbridge, Hillingdon, Ickenham and Rickmansworth. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. Your fixed price shows it before you book.</p>"
+            "answer": "<p>We fit across West London, including Ruislip, Eastcote, Northwood, Pinner, Harrow, Uxbridge, Hillingdon, Ickenham and Rickmansworth. Further away? Ask us for a quote. Fitting and travel are already in the price we send you.</p>"
           }
         },
         "q5": {
@@ -624,7 +624,7 @@
         "title": "See your name on a van",
         "intro": "Type it in, then change the van, the colours and the wording in the designer.",
         "button_label": "Open It in the Designer",
-        "price": "Name, phone and services on a van from £149, fitted.",
+        "price": "Posted to you as a kit from £169, or we fit it: free quote.",
         "note": "The phone number and web address are examples. We draw your design for your own van.",
         "padding_top": 64,
         "padding_bottom": 64
@@ -729,11 +729,11 @@
       "settings": {
         "color_scheme": "scheme-3",
         "title": "See your price now",
-        "intro": "Pick the job and see what it costs. There is no VAT to add.",
+        "intro": "What we post has its price here. What we fit gets a free mockup and price within 48 hours.",
         "quote_link": "/pages/get-a-quote",
         "button_label": "Get a Free Mockup",
         "after": "The mockup is free. If you don’t like it, that’s the end of it.",
-        "footnote": "<p>There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. The smallest fitted shop window job is £120. <a href=\"/pages/prices\">See every price</a>.</p>",
+        "footnote": "<p>There is no VAT to add. <a href=\"/pages/prices\">See every price</a>.</p>",
         "padding_top": 72,
         "padding_bottom": 72
       },
@@ -742,68 +742,66 @@
           "type": "option",
           "settings": {
             "group": "van",
-            "name": "Lettering",
-            "detail": "Name, phone and services",
-            "amount": 149,
+            "name": "Lettering kit",
+            "detail": "Name, phone and services, all vans and cars",
+            "amount": 49,
             "prefix": "from",
-            "unit": "fitted"
+            "unit": "delivered to your door",
+            "link": "shopify://collections/vehicle-graphics-kits",
+            "link_label": "See the kits",
+            "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
         },
         "v2": {
           "type": "option",
           "settings": {
             "group": "van",
-            "name": "Small van package",
-            "detail": "Caddy, Connect, Combo, Berlingo, Partner",
-            "amount": 995,
-            "unit": "designed, printed and fitted",
-            "qty_label": "How many vans?"
+            "name": "Your own design, small van",
+            "detail": "Name, logo, services and stripes, both sides and the back",
+            "amount": 169,
+            "prefix": "",
+            "unit": "delivered to your door",
+            "link": "/pages/van-designer",
+            "link_label": "Design yours",
+            "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
         },
         "v3": {
           "type": "option",
           "settings": {
             "group": "van",
-            "name": "Medium van package",
+            "name": "Your own design, medium van",
             "detail": "Transit Custom, Transporter, Vito, Vivaro, Trafic",
-            "amount": 1295,
-            "unit": "designed, printed and fitted",
-            "qty_label": "How many vans?"
+            "amount": 189,
+            "prefix": "",
+            "unit": "delivered to your door",
+            "link": "/pages/van-designer",
+            "link_label": "Design yours",
+            "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
         },
         "v4": {
           "type": "option",
           "settings": {
             "group": "van",
-            "name": "Large van package",
-            "detail": "Transit LWB, Sprinter, Crafter, Master",
-            "amount": 1595,
-            "unit": "designed, printed and fitted",
-            "qty_label": "How many vans?",
-            "extra_label": "High roof (+£150 each)",
-            "extra_amount": 150
+            "name": "Your own design, large van",
+            "detail": "Transit, Sprinter, Crafter, Master",
+            "amount": 219,
+            "prefix": "",
+            "unit": "delivered to your door",
+            "link": "/pages/van-designer",
+            "link_label": "Design yours",
+            "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
         },
         "v5": {
           "type": "option",
           "settings": {
             "group": "van",
-            "name": "Luton or box van",
-            "detail": "Full package",
-            "amount": 1895,
-            "unit": "designed, printed and fitted",
-            "qty_label": "How many vans?"
-          }
-        },
-        "v6": {
-          "type": "option",
-          "settings": {
-            "group": "van",
-            "name": "Car or pickup",
-            "detail": "Priced from your photo",
-            "amount": 795,
-            "prefix": "from",
-            "unit": "fitted"
+            "name": "Fitted by us",
+            "detail": "Lettering or the full printed package, at your address",
+            "prefix": "",
+            "unit": "mockup and price within 48 hours"
           }
         },
         "s1": {
@@ -811,45 +809,51 @@
           "settings": {
             "group": "shop",
             "name": "Window lettering",
-            "detail": "Name, services and phone",
-            "amount": 180,
+            "detail": "Your words, font, colour and size",
+            "amount": 12,
             "prefix": "from",
-            "unit": "fitted"
+            "unit": "plus delivery",
+            "link": "/pages/window-lettering",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "s2": {
           "type": "option",
           "settings": {
             "group": "shop",
-            "name": "Opening hours decal",
-            "detail": "Added to another job. £120 minimum on its own",
-            "amount": 75,
+            "name": "Opening hours",
+            "detail": "Hours, phone, website and socials",
+            "amount": 25,
             "prefix": "from",
-            "unit": "added to another job. The minimum shop visit is £120"
+            "unit": "plus delivery",
+            "link": "/pages/opening-hours",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "s3": {
           "type": "option",
           "settings": {
             "group": "shop",
-            "name": "Printed window graphics",
-            "detail": "Promotions, photos and seasonal displays",
-            "amount": 55,
+            "name": "One-way vision",
+            "detail": "Privacy inside, advertising outside",
+            "amount": 20,
             "prefix": "from",
-            "suffix": "/m²",
-            "unit": "per square metre, fitted. The smallest job is £120"
+            "unit": "plus delivery",
+            "link": "/pages/one-way-vision",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "s4": {
           "type": "option",
           "settings": {
             "group": "shop",
-            "name": "One-way vision",
-            "detail": "Privacy inside, advertising outside",
-            "amount": 65,
-            "prefix": "from",
-            "suffix": "/m²",
-            "unit": "per square metre, fitted. The smallest job is £120"
+            "name": "Fitted by us",
+            "detail": "Lettering, printed graphics and seasonal displays, at your shop",
+            "prefix": "",
+            "unit": "mockup and price within 48 hours"
           }
         },
         "f1": {
@@ -857,94 +861,103 @@
           "settings": {
             "group": "office",
             "name": "Safety bands",
-            "detail": "Two frosted bands on a glass door",
-            "amount": 60,
+            "detail": "Frosted or coloured, made to your glass width",
+            "amount": 15,
             "prefix": "from",
-            "suffix": " a door",
-            "unit": "a door, fitted",
-            "qty_label": "How many doors?"
+            "unit": "plus delivery",
+            "link": "/pages/glass-door-safety-bands",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "f2": {
           "type": "option",
           "settings": {
             "group": "office",
-            "name": "Branded frost band",
-            "detail": "Your logo or name cut out",
-            "amount": 45,
+            "name": "Frosted lettering or logo",
+            "detail": "Cut from frosted window film",
+            "amount": 14,
             "prefix": "from",
-            "suffix": " a metre",
-            "unit": "a metre, fitted"
+            "unit": "plus delivery",
+            "link": "/pages/frosted-decals",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "f3": {
           "type": "option",
           "settings": {
             "group": "office",
-            "name": "Privacy frosting",
-            "detail": "Meeting and treatment rooms",
-            "amount": 60,
+            "name": "Frosted window film",
+            "detail": "Plain or with a pattern, made to size",
+            "amount": 18,
             "prefix": "from",
-            "suffix": "/m²",
-            "unit": "per square metre, fitted"
+            "unit": "plus delivery",
+            "link": "/pages/frosted-window-film",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "f4": {
           "type": "option",
           "settings": {
             "group": "office",
-            "name": "Small office",
-            "detail": "Entrance, reception logo and up to three rooms",
-            "amount": 600,
-            "prefix": "from",
-            "unit": "fitted"
+            "name": "Fitted by us",
+            "detail": "Bands, frosting and logos, at your office",
+            "prefix": "",
+            "unit": "mockup and price within 48 hours"
           }
         },
         "g1": {
           "type": "option",
           "settings": {
             "group": "signs",
-            "name": "Panel sign",
-            "detail": "Foamex or Dibond",
-            "amount": 120,
+            "name": "Small signs",
+            "detail": "Notices and door signs",
+            "amount": 9,
             "prefix": "from",
-            "unit": "fitted"
+            "unit": "plus delivery",
+            "link": "/pages/small-signs",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "g2": {
           "type": "option",
           "settings": {
             "group": "signs",
-            "name": "Logo or values wall",
-            "detail": "Cut vinyl",
-            "amount": 150,
+            "name": "Building numbers and names",
+            "detail": "Doors, bays, seats and racking",
+            "amount": 15,
             "prefix": "from",
-            "unit": "fitted"
+            "unit": "plus delivery",
+            "link": "/pages/building-signs",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "g3": {
           "type": "option",
           "settings": {
             "group": "signs",
-            "name": "Printed wall graphics",
-            "detail": "Full-colour print",
-            "amount": 75,
+            "name": "Banners",
+            "detail": "Made to your size",
+            "amount": 18,
             "prefix": "from",
-            "suffix": "/m²",
-            "unit": "per square metre, fitted"
+            "unit": "plus delivery",
+            "link": "/pages/banner-editor",
+            "link_label": "Design yours",
+            "after": "Set it up online, see it to scale, then order. Delivery is £5.99, free from £50."
           }
         },
         "g4": {
           "type": "option",
           "settings": {
             "group": "signs",
-            "name": "Site board",
-            "detail": "Fitted to your hoarding",
-            "amount": 120,
-            "prefix": "from",
-            "suffix": " each",
-            "unit": "each, fitted",
-            "qty_label": "How many boards?"
+            "name": "Fitted by us",
+            "detail": "Panel signs, wall lettering, wall graphics and site boards",
+            "prefix": "",
+            "unit": "mockup and price within 48 hours"
           }
         },
         "o1": {
@@ -1052,7 +1065,6 @@
         "v3",
         "v4",
         "v5",
-        "v6",
         "s1",
         "s2",
         "s3",

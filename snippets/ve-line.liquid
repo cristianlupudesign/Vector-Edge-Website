@@ -25,8 +25,6 @@
         assign tile = 'building-signs'
       when 'table-qr', 'fault-qr'
         assign tile = 'venue-qr'
-      when 'chevron-kits'
-        assign tile = ''
     endcase
   elsif item.product.handle == 'custom-van-design' or ed == 'van'
     assign url = '/pages/van-designer'

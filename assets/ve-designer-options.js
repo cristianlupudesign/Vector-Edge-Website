@@ -59,13 +59,11 @@
     'drive-stickers': { self: true, air: .2, note: 'Where it goes on the vehicle, your reporting line rules…' },
     'vehicle-check-qr': { self: true, note: 'Your check form link, where it goes in the cab, how you number vehicles…' },
     'cab-height': { self: true, air: .2, note: 'Vehicle type, height evidence, where the notice sits in the cab…' },
-    'chevron-kits': { fit: true, note: 'Any roof or door fittings, the date you need it on the road…' },
     'canvas': { self: true, note: 'A crop you want, a colour to match, the wall it hangs on…' }
   };
 
-  /* Drafts: kept working (open with ?p=key on the All designers page) but off the list.
-     Chevron kits: on hold 2026-11-04, its page is hidden in admin and it is out of the menu. */
-  VED.DRAFT = ['chevron-kits'];
+  /* Drafts: kept working (open with ?p=key on the All designers page) but off the list. */
+  VED.DRAFT = [];
 
   /* Price line on each tile. Same figures as price_from in snippets/ve-seo-copy.liquid: change both together.
      Hard hat stickers start at 10, so the line gives the price of 10, not of one. */

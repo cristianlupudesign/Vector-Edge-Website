@@ -40,10 +40,6 @@
   .ve-q__contact a { display:flex; align-items:center; gap:.9rem; min-height:4.4rem; color:rgb(var(--color-foreground)); font-size:1.7rem; font-weight:700; text-decoration:none; }
   .ve-q__contact a:hover { text-decoration:underline; text-underline-offset:.3rem; }
   .ve-q__contact svg { width:2rem; height:2rem; color:var(--ve-accent); flex:none; }
-  .ve-q__zones { width:100%; border-collapse:collapse; font-size:1.55rem; font-weight:500; line-height:1.4; }
-  .ve-q__zones td { padding:.9rem 0; border-bottom:1px solid var(--ve-line); }
-  .ve-q__zones td:first-child { padding-right:1.4rem; }
-  .ve-q__zones td:last-child { text-align:right; font-weight:700; color:var(--ve-accent); white-space:nowrap; }
   @media (max-width:989px){ .ve-q__grid { grid-template-columns:minmax(0,1fr); gap:3.2rem; } }
   @media (max-width:749px){
     .ve-q__form, .ve-q__svc { grid-template-columns:minmax(0,1fr); }
@@ -223,13 +219,8 @@
           <a href="mailto:{{ section.settings.email }}">{% render 've-icon-mail' %}{{ section.settings.email }}</a>
         </div>
         {%- if section.settings.phone_e164 != blank -%}<a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ section.settings.wa_text | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
-        <h2>Travel to your van, shop or office</h2>
-        <table class="ve-q__zones">
-          <tr><td class="ve-code">HA1 to HA6, UB8 to UB10, WD3</td><td>Free</td></tr>
-          <tr><td>Up to an hour away (Watford, Slough, Heathrow)</td><td>£25 or less</td></tr>
-          <tr><td>Up to 90 minutes away (Reading, Luton, Guildford)</td><td>£50</td></tr>
-          <tr><td>Further afield</td><td>Just ask</td></tr>
-        </table>
+        <h2>We come to you</h2>
+        <p>We fit across West London, from Ruislip. Further away? Ask us too. Your quote is one fixed price, with fitting and travel already in it.</p>
         <p class="ve-hint" style="margin-top:1.4rem">West London based, UK-wide on request. Supply-only items ship nationwide.</p>
       </aside>
     </div>

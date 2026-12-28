@@ -18,7 +18,7 @@
             "name": "Electrician",
             "van": "Large van: Sprinter, Transit, Ducato",
             "price": "£219",
-            "price_note": "posted, or from £299 fitted",
+            "price_note": "delivered",
             "in_price": "Stripes and slashes in yellow and white",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImVsZWN0cmljaWFuIiwidmVoIjoibGFyZ2UtdmFuIiwiZGVzaWduIjoidGFpbC1zbGFzaGVzIiwicGlja3MiOnt9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6IkVsZWN0cmljYWwgY29udHJhY3RvcnMifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IlJld2lyZXNcbkZ1c2UgYm9hcmRzXG5MaWdodGluZ1xuRVYgY2hhcmdlcnNcblRlc3RpbmdcblJlcGFpcnMifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with This Van",
@@ -32,7 +32,7 @@
             "name": "Plumber",
             "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
-            "price_note": "posted, or from £269 fitted",
+            "price_note": "delivered",
             "in_price": "Box round the phone number and a stripe, in blue",
             "link": "/pages/van-designer#v=eyJzdGFydCI6InBsdW1iZXIiLCJ2ZWgiOiJtZWRpdW0tcGFuZWwiLCJkZXNpZ24iOiJjYWxsLWJveCIsInBpY2tzIjp7ImxldHRlciI6IkRhcmsgQmx1ZSIsImFjY2VudCI6IkJsdWUiLCJncmFwaGljIjoiQmx1ZSJ9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6IlBsdW1iaW5nICYgaGVhdGluZyJ9LCJsaXN0Ijp7Im9uIjp0cnVlLCJ2IjoiTGVha3NcbkJhdGhyb29tc1xuUmFkaWF0b3JzXG5EcmFpbnMifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with This Van",
@@ -46,7 +46,7 @@
             "name": "Gardener",
             "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
-            "price_note": "posted, or from £269 fitted",
+            "price_note": "delivered",
             "in_price": "Upright bar and stripe in lime green",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImdhcmRlbmVyIiwidmVoIjoibWVkaXVtLXBhbmVsIiwiZGVzaWduIjoiYWNjZW50LWJhciIsInBpY2tzIjp7ImxldHRlciI6IkRhcmsgR3JlZW4iLCJhY2NlbnQiOiJMaW1lIEdyZWVuIiwiZ3JhcGhpYyI6IkxpbWUgR3JlZW4ifSwiRSI6eyJsb2dvIjp7Im9uIjp0cnVlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJHYXJkZW4gY2FyZSAmIGxhbmRzY2FwaW5nIn0sImxpc3QiOnsib24iOnRydWUsInYiOiJMYXduc1xuSGVkZ2VzXG5GZW5jaW5nXG5QYXRpb3MifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with This Van",
@@ -60,7 +60,7 @@
             "name": "Cleaner",
             "van": "Small van: Caddy, Berlingo, Citan",
             "price": "£169",
-            "price_note": "posted, or from £249 fitted",
+            "price_note": "delivered",
             "in_price": "Stripe that starts as dots, in light blue",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImNsZWFuZXIiLCJ2ZWgiOiJzbWFsbC12YW4iLCJkZXNpZ24iOiJkb3QtZmFkZSIsInBpY2tzIjp7fSwiRSI6eyJsb2dvIjp7Im9uIjp0cnVlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJIb21lICYgb2ZmaWNlIGNsZWFuaW5nIn0sImxpc3QiOnsib24iOnRydWUsInYiOiJSZWd1bGFyIGNsZWFuc1xuRGVlcCBjbGVhbnNcbkVuZCBvZiB0ZW5hbmN5XG5DYXJwZXRzXG5PdmVuc1xuV2luZG93cyJ9LCJwaG9uZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwid2ViIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9fX0=",
             "link_label": "Start with This Van",
@@ -74,7 +74,7 @@
             "name": "Dog walker",
             "van": "Small van: Caddy, Berlingo, Citan",
             "price": "£169",
-            "price_note": "posted, or from £249 fitted",
+            "price_note": "delivered",
             "in_price": "Name on a violet label, stripe in violet",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImRvZy13YWxrZXIiLCJ2ZWgiOiJzbWFsbC12YW4iLCJkZXNpZ24iOiJtYXNjb3QtYmFkZ2UiLCJwaWNrcyI6eyJhY2NlbnQiOiJWaW9sZXQiLCJncmFwaGljIjoiVmlvbGV0In0sIkUiOnsibG9nbyI6eyJvbiI6dHJ1ZX0sIm5hbWUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sInNlcnZpY2VzIjp7Im9uIjp0cnVlLCJ2IjoiRG9nIHdhbGtpbmcgJiBncm9vbWluZyJ9LCJsaXN0Ijp7Im9uIjp0cnVlLCJ2IjoiRG9nIHdhbGtpbmdcbkdyb29taW5nXG5QdXBweSB2aXNpdHNcblBldCBzaXR0aW5nIn0sInBob25lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJ3ZWIiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX19fQ==",
             "link_label": "Start with This Van",
@@ -88,7 +88,7 @@
             "name": "Mobile mechanic",
             "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
-            "price_note": "posted, or from £269 fitted",
+            "price_note": "delivered",
             "in_price": "Red bar with your trade, stripe in red",
             "link": "/pages/van-designer#v=eyJzdGFydCI6Im1lY2hhbmljIiwidmVoIjoibWVkaXVtLXBhbmVsIiwiZGVzaWduIjoiaGVhZGxpbmUtYmFyIiwicGlja3MiOnt9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6Ik1vYmlsZSBtZWNoYW5pYyJ9LCJsaXN0Ijp7Im9uIjp0cnVlLCJ2IjoiU2VydmljaW5nXG5EaWFnbm9zdGljc1xuQnJha2VzXG5CcmVha2Rvd25zIn0sInBob25lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJ3ZWIiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX19fQ==",
             "link_label": "Start with This Van",
@@ -102,7 +102,7 @@
             "name": "Valeter",
             "van": "Medium van without side windows: Transit Custom, Vito",
             "price": "£189",
-            "price_note": "posted, or from £269 fitted",
+            "price_note": "delivered",
             "in_price": "Bar and three thin lines in light blue",
             "link": "/pages/van-designer#v=eyJzdGFydCI6InZhbGV0ZXIiLCJ2ZWgiOiJtZWRpdW0tcGFuZWwiLCJkZXNpZ24iOiJuZW9uIiwicGlja3MiOnt9LCJFIjp7ImxvZ28iOnsib24iOmZhbHNlfSwibmFtZSI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfSwic2VydmljZXMiOnsib24iOnRydWUsInYiOiJNb2JpbGUgdmFsZXRpbmcgJiBkZXRhaWxpbmcifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IkZ1bGwgdmFsZXRcbk1hY2hpbmUgcG9saXNoXG5DZXJhbWljIGNvYXRpbmdcbkludGVyaW9yIGRlZXAgY2xlYW4ifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with This Van",
@@ -116,7 +116,7 @@
             "name": "Kitchen sprayer",
             "van": "Large van: Sprinter, Transit, Ducato",
             "price": "£219",
-            "price_note": "posted, or from £299 fitted",
+            "price_note": "delivered",
             "in_price": "Name in a flowing script, two thin stripes in gold and black",
             "link": "/pages/van-designer#v=eyJzdGFydCI6ImtpdGNoZW4tc3ByYXllciIsInZlaCI6ImxhcmdlLXZhbiIsImRlc2lnbiI6InNjcmlwdCIsInBpY2tzIjp7ImxldHRlciI6IkJsYWNrIiwiYWNjZW50IjoiR29sZCIsImdyYXBoaWMiOiJHb2xkIiwiZ3JhcGhpYzIiOiJCbGFjayJ9LCJFIjp7ImxvZ28iOnsib24iOnRydWV9LCJuYW1lIjp7Im9uIjp0cnVlLCJ2IjoiIiwiYXNrZWQiOnRydWV9LCJzZXJ2aWNlcyI6eyJvbiI6dHJ1ZSwidiI6IktpdGNoZW4gJiBmdXJuaXR1cmUgc3ByYXlpbmcifSwibGlzdCI6eyJvbiI6dHJ1ZSwidiI6IktpdGNoZW4gZG9vcnNcbldhcmRyb2Jlc1xuRnJvbnQgZG9vcnNcbnVQVkMgd2luZG93c1xuU2hvcCBmcm9udHMifSwicGhvbmUiOnsib24iOnRydWUsInYiOiIiLCJhc2tlZCI6dHJ1ZX0sIndlYiI6eyJvbiI6dHJ1ZSwidiI6IiIsImFza2VkIjp0cnVlfX19",
             "link_label": "Start with This Van",
@@ -145,11 +145,11 @@
         "note": "<p>Kervo is our example name: yours goes there. The services are examples too: change them to yours. Every design fits every van: small van £169, medium van £189, large van £219, pickup £189, car or estate £169, posted. On a <a href=\"/pages/van-designer#v=eyJzdGFydCI6InRyYWlsZXIiLCJ2ZWgiOiJ0cmFpbGVyIn0=\">trailer</a> or a <a href=\"/pages/van-designer#v=eyJzdGFydCI6ImJveC12YW4iLCJ2ZWgiOiJib3gtdmFuIn0=\">Luton or box van</a> too: type the size of the flat side if you know it.</p>",
         "ways_title": "Two ways to do it",
         "way1_title": "Cut-vinyl kit, posted from £169, or we fit it",
-        "way1_text": "Your name, services and stripes cut from coloured vinyl, ready to stick on. Posted to you, or fitted at your address for £80, £110 or £140 more, by postcode.",
+        "way1_text": "Your name, services and stripes cut from coloured vinyl, ready to stick on. Posted to you, or fitted at your address: ask for a free quote.",
         "way1_label": "Open the van designer",
         "way1_link": "/pages/van-designer",
-        "way2_title": "Printed, designed and fitted at your address: most vans £1,295",
-        "way2_text": "We design it for your exact van, print it in full colour and fit it where you park. Small vans £995, medium vans £1,295, large vans £1,595.",
+        "way2_title": "Printed, designed and fitted at your address",
+        "way2_text": "We design it for your exact van, print it in full colour and fit it where you park. Free mockup and price within 48 hours.",
         "way2_label": "See what is in the full package",
         "way2_link": "/pages/van-that-sells",
         "padding_top": 40,
@@ -184,7 +184,7 @@
           "type": "qa",
           "settings": {
             "question": "Can you fit it for me?",
-            "answer": "<p>Yes, at your address. It is £80 more within about 30 minutes of Ruislip, £110 within about an hour and £140 within about two hours. Type your postcode in the designer to see the price.</p>"
+            "answer": "<p>Yes, at your address. Choose We fit it in the designer and send us the design, and you get a free quote within 48 hours. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "self": {
@@ -198,7 +198,7 @@
           "type": "qa",
           "settings": {
             "question": "How long does it last, and how do I wash it?",
-            "answer": "<p>About 5 years in black or white and about 4 in colours, on upright panels. Wait 3 days before the first wash. Hand wash is best. Keep a jet wash at least 75 cm away and never point it at an edge.</p>"
+            "answer": "<p>About 5 years in black or white and about 4 in colours, on upright panels. Wait a week before the first wash. Hand wash is best. Keep a jet wash about 50 cm away and never point it at an edge.</p>"
           }
         },
         "badge": {

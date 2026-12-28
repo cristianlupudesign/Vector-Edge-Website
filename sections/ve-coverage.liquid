@@ -39,7 +39,7 @@
     <div class="ve-cov__panel color-scheme-2">
       {%- if section.settings.panel_label != blank -%}<div class="ve-cov__panel-lab">{{ section.settings.panel_label }}</div>{%- endif -%}
       <div class="ve-cov__panel-title">{{ section.settings.panel_title }}</div>
-      <form class="ve-cov__check" data-ve-postcode data-free="{{ section.settings.postcodes | escape }}" id="postcode-check" action="/pages/get-a-quote">
+      <form class="ve-cov__check" data-ve-postcode id="postcode-check" action="/pages/get-a-quote">
         <label for="pc-{{ section.id }}">Check your postcode</label>
         <div><input id="pc-{{ section.id }}" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="HA4" maxlength="8" required><button type="submit">Check</button></div>
         <p aria-live="polite" data-pc-out></p>
@@ -60,10 +60,10 @@
     {"type":"textarea","id":"copy","label":"Copy","default":"Every job is fitted at your yard, depot or driveway, wherever the van lives. No garage drop-offs, no overnight stays. We fit it where you park."},
     {"type":"textarea","id":"points","label":"Points (one per line)","default":"Fitted on your driveway, yard or depot\nNo vehicle downtime: back to work same day\nWeekend and evening slots available\nFleet rolling installs scheduled around your workload"},
     {"type":"text","id":"panel_label","label":"Small label above the panel title (leave empty for none)"},
-    {"type":"text","id":"panel_title","label":"Panel title","default":"No travel charge in"},
+    {"type":"text","id":"panel_title","label":"Panel title","default":"We come to you"},
     {"type":"text","id":"postcodes","label":"Postcodes (comma separated)","default":"HA4, HA5, HA6, UB8, UB9, UB10, HA1, HA2, HA3, WD3"},
     {"type":"textarea","id":"places","label":"Places","default":"Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip · Hayes · Yeading"},
-    {"type":"richtext","id":"note","label":"Note","default":"<p>Outside these postcodes, travel is £25 or less up to an hour away, and £50 up to 90 minutes. It is shown in your fixed price.</p>"},
+    {"type":"richtext","id":"note","label":"Note","default":"<p>Further away? Ask us for a quote. Fitting and travel are already in the price we send you.</p>"},
     {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64},
     {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64}
   ], "presets":[{"name":"VE Coverage"}] }

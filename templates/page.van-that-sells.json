@@ -48,40 +48,6 @@
             "included": true
           }
         },
-        "band-1": {
-          "type": "band",
-          "settings": {
-            "name": "SMALL VAN",
-            "examples": "Caddy · Connect · Combo · Berlingo · Partner",
-            "price": "£995"
-          }
-        },
-        "band-2": {
-          "type": "band",
-          "settings": {
-            "name": "MEDIUM VAN",
-            "examples": "Transit Custom · Transporter · Vito · Vivaro · Trafic",
-            "price": "£1,295",
-            "badge": "MOST POPULAR"
-          }
-        },
-        "band-3": {
-          "type": "band",
-          "settings": {
-            "name": "LARGE VAN",
-            "examples": "Transit LWB · Sprinter · Crafter · Master · Ducato",
-            "price": "£1,595",
-            "note": "High roof +£150"
-          }
-        },
-        "band-4": {
-          "type": "band",
-          "settings": {
-            "name": "LUTON / BOX",
-            "examples": "Two flat sides and the back doors",
-            "price": "£1,895"
-          }
-        },
         "proof-1": {
           "type": "proof",
           "settings": {
@@ -101,8 +67,8 @@
         "addon-1": {
           "type": "addon",
           "settings": {
-            "name": "Chapter 8 chevron pack",
-            "price": "from £249"
+            "name": "Chapter 8 chevrons",
+            "price": "quoted with your mockup"
           }
         },
         "addon-2": {
@@ -151,7 +117,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>We are based in Ruislip and come to you. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
+            "answer": "<p>We are based in Ruislip and fit across West London. Further away? Ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "faq-5": {
@@ -165,7 +131,7 @@
           "type": "faq",
           "settings": {
             "question": "How long does it last?",
-            "answer": "<p>It’s outdoor vinyl, with a clear laminate over the print. For the cut lettering, the maker gives about five years outdoors in black and white, four in most colours. Hand wash is best. With a jet wash, stay at least 75 cm away and never aim at an edge. Wipe spilt fuel off straight away.</p>"
+            "answer": "<p>It’s outdoor vinyl, with a clear laminate over the print. For the cut lettering, the maker gives about five years outdoors in black and white, four in most colours. Leave it a week before the first wash. Hand wash is best. With a jet wash, stay about 50 cm away and never aim at an edge. Wipe spilt fuel off straight away.</p>"
           }
         },
         "faq-7": {
@@ -203,10 +169,6 @@
         "stack-2",
         "stack-3",
         "stack-5",
-        "band-1",
-        "band-2",
-        "band-3",
-        "band-4",
         "proof-1",
         "proof-2",
         "proof-3",
@@ -230,13 +192,13 @@
         "way1_image": "shopify://shop_images/ve-prod-cutvinyl.jpg",
         "way2_image": "shopify://shop_images/ve-prod-vandesigner.jpg",
         "way3_image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",
-        "hero_sub": "Your name, phone and services from £149. The full van package, designed, printed and fitted at your address, from £995. No VAT to add.",
+        "hero_sub": "Your name, phone and services, or the full package: designed, printed and fitted at your address. Free mockup and price within 48 hours.",
         "trust_1": "We come to you",
         "trust_3": "Free mockup in 48 hours",
-        "maths_body": "Wait three days before the first wash, then wash by hand. If you use a jet wash, keep it at least 75 cm away and never point it at an edge.",
+        "maths_body": "Wait a week before the first wash, then wash by hand. If you use a jet wash, stay about 50 cm away and never point it at an edge.",
         "stack_h2": "WHAT’S IN THE FULL PACKAGE",
         "stack_subtotal": "",
-        "stack_stamp": "THE FULL PACKAGE FROM £995, FITTED",
+        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 48 HOURS",
         "stack_stamp_note": "",
         "guarantee_h2": "IF A LETTER LIFTS, WE COME BACK AND FIX IT FREE",
         "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your address.",
@@ -244,9 +206,7 @@
         "step_4": "If a letter lifts later, tell us and we come back.",
         "form_sub": "The mockup is free. If you don’t like it, that’s the end of it.",
         "proof_h2": "VANS AND CARS WE HAVE LETTERED",
-        "bands_h2": "THE FULL PACKAGE, BY SIZE OF VAN",
-        "bands_footnote": "Cars and pickups from £795, priced from your photo. Three or more matching vans: 10% off. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes.",
-        "way3_text": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes."
+        "way3_text": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes. Three or more matching vans: 10% off."
       }
     }
   },

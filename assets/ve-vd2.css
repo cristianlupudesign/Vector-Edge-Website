@@ -62,8 +62,6 @@
 
 /* ---------- 02 who fits it ---------- */
 .vd2-fitpc { display: grid; gap: 1rem; }
-.vd2-pcrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; }
-.vd2 .vd2-pcrow .ved-btn { width: auto; }
 /* postcodes, numbers and registrations: a zero with a slash is never read as an O */
 .vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs, [data-k="number"] .ved-field) { font-family: var(--ve-code-family); }
 .vd2 :is(#vd2-postcode, #vd2-run-from, #vd2-regs) { text-transform: uppercase; }

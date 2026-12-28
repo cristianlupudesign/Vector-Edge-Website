@@ -6,24 +6,19 @@
 {%- liquid
   assign slug = page.handle | remove_first: 'vehicle-graphics-'
   assign town = slug | replace: '-', ' ' | capitalize
-  assign free = false
   case slug
     when 'ruislip'
       assign codes = 'HA4, HA5, HA6'
       assign near = 'Northwood, Pinner, Ickenham and Eastcote'
-      assign free = true
     when 'harrow'
       assign codes = 'HA1, HA2, HA3'
       assign near = 'Wealdstone, Kenton and Pinner'
-      assign free = true
     when 'uxbridge'
       assign codes = 'UB8, UB9, UB10'
       assign near = 'Cowley, Hillingdon and Ickenham'
-      assign free = true
     when 'hillingdon'
       assign codes = 'UB8, UB10'
       assign near = 'Uxbridge, Ickenham and Hayes'
-      assign free = true
     when 'hayes'
       assign codes = 'UB3, UB4'
       assign near = 'Southall, Yeading and Hillingdon'
@@ -42,15 +37,11 @@
   endcase
   assign h1 = 'Van signwriting in ' | append: town
   assign intro = page.content | split: '</h1>' | last | split: '</p>' | first | strip_html | strip
-  if free
-    assign travel = 'There is no travel charge in ' | append: codes | append: '.'
-  else
-    assign travel = 'We fit in ' | append: codes | append: '. Travel is usually £25 or less, and it is shown in your fixed price before you book.'
-  endif
+  assign travel = 'We fit in ' | append: codes | append: '. Your free quote is one fixed price, with fitting and travel already in it.'
   assign q1 = 'Do you come to us in ' | append: town | append: '?'
   assign a1 = 'Yes. We fit on your driveway, at your yard or at your premises in ' | append: town | append: ', and around ' | append: near | append: '. ' | append: travel
   assign q2 = 'How much does van signwriting cost in ' | append: town | append: '?'
-  assign a2 = 'Lettering starts at £149 fitted. The full van package is £995 for a small van, £1,295 for a medium van and £1,595 for a large van. We are not VAT registered, so there is no VAT to add.'
+  assign a2 = 'Every fitted job is priced from your photo. You get a free mockup and a fixed price within 48 hours, with fitting and travel already in it. If you fit it yourself, van lettering kits are posted from £49. We are not VAT registered, so there is no VAT to add.'
   assign q3 = 'Do you do van wraps?'
   assign a3 = 'No. We do cut-vinyl signwriting: lettering, logos and stripes. It costs far less than a wrap and comes off with a little heat when you sell or hand back the van.'
   assign q4 = 'How soon can you fit it?'
@@ -108,15 +99,14 @@
 
 <div class="ve-area color-scheme-3 gradient"><div class="ve-area__w ve-area__two">
   <div>
-    <h2 class="ve-headline">Van prices, fitted</h2>
+    <h2 class="ve-headline">What we do to vans</h2>
     <ul class="ve-rows">
-      <li><span><strong>Lettering</strong><span class="ve-area__what">Your name, phone and services</span></span><b>from £149</b></li>
-      <li><span><strong>Small van package</strong><span class="ve-area__what">Caddy, Connect, Combo, Berlingo</span></span><b>£995</b></li>
-      <li><span><strong>Medium van package</strong><span class="ve-area__what">Transit Custom, Transporter, Vito, Vivaro</span></span><b>£1,295</b></li>
-      <li><span><strong>Large van package</strong><span class="ve-area__what">Transit LWB, Sprinter, Crafter. High roof +£150</span></span><b>£1,595</b></li>
+      <li><span><strong>Lettering</strong><span class="ve-area__what">Your name, phone and services, fitted</span></span><b>free quote</b></li>
+      <li><span><strong>The full package</strong><span class="ve-area__what">Designed for your van, printed and fitted</span></span><b>free quote</b></li>
       <li><span><strong>Three or more matching vans</strong><span class="ve-area__what">On one invoice</span></span><b>10% off</b></li>
+      <li><a href="/pages/van-designer"><strong>Design your own kit</strong><span class="ve-area__what">Small vans £169, medium £189, large £219, delivered</span></a><b>from £169</b></li>
     </ul>
-    <p class="ve-area__more">Fitting it yourself? <a href="/collections/vehicle-graphics-kits">Van lettering kits</a> are posted from £49. <a href="/pages/prices">See all prices</a>, including shop windows and office glass.</p>
+    <p class="ve-area__more">Fitting it yourself? <a href="/collections/vehicle-graphics-kits">Van lettering kits</a> are posted from £49. <a href="/pages/prices">See every posted price</a>.</p>
   </div>
   <div>
     <h2 class="ve-headline">How it works</h2>
@@ -133,10 +123,10 @@
   <div>
     <h2 class="ve-headline">We also fit in {{ town }}</h2>
     <ul class="ve-rows ve-area__also">
-      <li><a href="/pages/shop-window-graphics">Shop window lettering</a><b>from £180 fitted</b></li>
-      <li><a href="/pages/office-glass">Office glass and safety bands</a><b>from £60 a door</b></li>
+      <li><a href="/pages/shop-window-graphics">Shop window lettering</a><b>free quote</b></li>
+      <li><a href="/pages/office-glass">Office glass and safety bands</a><b>free quote</b></li>
       <li><a href="/pages/fleet-numbers">Fleet numbers</a><b>design online</b></li>
-      <li><a href="/collections/signs-displays">Signs</a><b>panel signs from £120 fitted</b></li>
+      <li><a href="/collections/signs-displays">Signs</a><b>free quote</b></li>
       <li><a href="/collections/workwear">Printed workwear</a><b>to match the van</b></li>
     </ul>
   </div>

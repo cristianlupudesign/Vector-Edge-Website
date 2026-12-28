@@ -52,9 +52,7 @@
           "type": "price_band",
           "settings": {
             "name": "SAFETY BANDS",
-            "examples": "Two frosted bands on one glass door, at the Approved Document K heights",
-            "price": "£60",
-            "note": "From, per door"
+            "examples": "Two frosted bands on one glass door, at the Approved Document K heights"
           }
         },
         "band-2": {
@@ -62,8 +60,6 @@
           "settings": {
             "name": "BRANDED FROST BAND",
             "examples": "Frosted band with your logo or name cut out",
-            "price": "£45",
-            "note": "From, per metre",
             "badge": "MOST POPULAR"
           }
         },
@@ -71,18 +67,14 @@
           "type": "price_band",
           "settings": {
             "name": "PRIVACY FROSTING",
-            "examples": "Full or part-height frost for meeting and treatment rooms",
-            "price": "£60/m²",
-            "note": "From, fitted"
+            "examples": "Full or part-height frost for meeting and treatment rooms"
           }
         },
         "band-4": {
           "type": "price_band",
           "settings": {
             "name": "SMALL OFFICE",
-            "examples": "Entrance door, reception logo and up to three rooms",
-            "price": "£600",
-            "note": "From, fitted"
+            "examples": "Entrance door, reception logo and up to three rooms"
           }
         },
         "addon-1": {
@@ -96,21 +88,21 @@
           "type": "addon",
           "settings": {
             "text": "Opening hours and door lettering",
-            "price": "from £75"
+            "price": "quoted with your mockup"
           }
         },
         "addon-3": {
           "type": "addon",
           "settings": {
             "text": "Logo wall or values wall in cut vinyl",
-            "price": "from £150"
+            "price": "quoted with your mockup"
           }
         },
         "addon-4": {
           "type": "addon",
           "settings": {
             "text": "Office Move-In pack: safety bands, branded frost, privacy and a reception logo",
-            "price": "from £695"
+            "price": "quoted with your mockup"
           }
         },
         "faq-1": {
@@ -152,7 +144,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>Yes, across West London. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes.</p>"
+            "answer": "<p>We are based in Ruislip and fit across West London. Further away? Ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "faq-7": {
@@ -187,7 +179,7 @@
       "settings": {
         "hero_eyebrow": "",
         "hero_h1": "FROSTING AND SAFETY BANDS FOR OFFICE GLASS",
-        "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school. From £60 a door, fitted. No VAT to add.",
+        "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school. Free mockup and price within 48 hours.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
         "trust_1": "Fitted at the Approved Document K heights",
@@ -197,10 +189,10 @@
         "maths_body": "<p>People walk into clear glass doors and screens. In workplaces, transparent doors and partitions have to be marked (the trade calls it glass manifestation) where it’s needed for safety. For building work, Approved Document K sets two bands for the marking: 850–1000mm and 1400–1600mm above the floor.</p><p>You have to mark the glass anyway. We make it look like your brand, with frosted bands, your logo cut out and privacy where you need it.</p>",
         "stack_h2": "WHAT’S INCLUDED",
         "stack_subtotal": "",
-        "stack_stamp": "SAFETY BANDS FROM £60 A DOOR, FITTED",
+        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 48 HOURS",
         "stack_stamp_small": "",
-        "bands_h2": "PRICES",
-        "bands_footnote": "All prices are from, and include fitting in HA1 to HA6, UB8 to UB10 and WD3. Printed and gradient frost quoted with your mockup. No VAT to add.",
+        "bands_h2": "WHAT WE FIT",
+        "bands_footnote": "Your free quote is one fixed price, with fitting and travel already in it. No VAT to add.",
         "guarantee_h2": "IF THE FROSTING LIFTS, WE COME BACK AND FIX IT FREE",
         "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your office.",
         "how_h2": "HOW IT WORKS",

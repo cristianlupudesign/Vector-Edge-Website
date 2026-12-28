@@ -337,7 +337,7 @@
         { t: 'colour', id: 'ink', label: 'Vinyl colour', v: 'Traffic Blue', only: function (s) { return s.film === SHINE ? SHINES : null; } },
         { t: 'cards', id: 'sets', label: 'How many sets', v: BOTH, when: function (s) { return !onWall(s); }, opts: function (s) { return [[ONE, 'One set'], [BOTH, 'Two sets, the same'], [ALL, plainBack(Object.assign({}, s, { sets: ALL })) ? 'Three sets, the back one in ordinary vinyl' : 'Three sets, the same']]; } },
         { t: 'qty', v: 1, help: function (s) { return onWall(s) ? 'How many sets, all the same.' : 'How many vehicles'.replace('vehicles', s.where === BOAT ? 'boats' : s.where === TRAILER ? 'trailers' : 'vehicles') + '. Each gets the sets above.'; } },
-        { t: 'info', html: '<b>Putting it on</b><br>It comes on transfer tape, spaced and ready, with fitting steps. Put it on a clean, dry surface at 10 °C or warmer; new paint needs 3 weeks first. Wait 3 days before the first wash. Hand wash is best: jet wash no closer than 75 cm, never at an edge.' },
+        { t: 'info', html: '<b>Putting it on</b><br>It comes on transfer tape, spaced and ready, with fitting steps. Put it on a clean, dry surface at 10 °C or warmer; new paint needs 3 weeks first. Wait a week before the first wash. Hand wash is best: jet wash from about 50 cm, never at an edge.' },
         { t: 'confirm', id: 'ok', text: SPELL.text, when: function (s) { return !logoMode(s); } },
         { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling, and I own this logo or have permission to use it.', when: logoMode }
       ]),

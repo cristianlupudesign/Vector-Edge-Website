@@ -1,7 +1,6 @@
 /* ============================================================
-   VECTOR EDGE - DESIGNER PRODUCTS 14: CHEVRONS AND GLOW
-   Rear chevron kits made for each vehicle, and glow-in-the-dark
-   markers cut in-house.
+   VECTOR EDGE - DESIGNER PRODUCTS 14: GLOW
+   Glow-in-the-dark markers cut in-house.
    PRICING: see the comment at the top of sections/ve-designer.liquid.
    This file reaches every visitor's browser, so nothing about cost
    goes in it.
@@ -11,127 +10,7 @@
   var D = VED.D, SPELL = VED.steps.SPELL;
 
   /* ================================================================
-     1. REAR CHEVRON KITS
-     Made for each vehicle, so no custom sizes. "My vehicle isn't listed"
-     goes to a quote (quoteOnly).
-     ================================================================ */
-  var GF = 'Delivery and fleet';
-  var NOT = 'My vehicle isn’t listed';
-  /* make: model|years|band|code|yy|fits;... Part number = CH8 or CHV-code-fit+kit-yy+P or E+A.
-     fit = roof (1, 2, 3, N none) + rear doors (B barn, T tailgate, N none). */
-  var KITS = {
-    'Citroën': 'Berlingo|2003-2012|c|CT1|03|1B;Berlingo|2008+|c|CT1|08|1B;Dispatch|2007-2016|b|CT2|07|1B;Dispatch|2016+|b|CT2|16|1B 1T;Nemo|2008-2017|c|CT3|08|1B;Relay|2006+|a|CT4|06|3B 2B 1B',
-    'Dacia': 'Duster|2010-2017|d|DC1|10|NN;Duster|2018+|d|DC1|18|NN;Duster|2023+|d|DC1|23|NN',
-    'Fiat': 'Doblo|2010-2022|c|FT1|10|1B;Doblo|2023+|c|FT1|23|1B;Ducato|2006+|a|FT2|06|3B 2B 1B;Fiorino|2008+|c|FT3|08|1B;Scudo|2023+|b|FT4|23|1B 1T;Talento|2001-2014|b|FT5|01|1B;Talento|2015-2022|b|FT5|15|1B',
-    'Ford': 'Fiesta|2008-2018|d|FD3|08|NN;Fiesta|2018-2023|d|FD3|18|NN;Focus Estate|2011-2018|d|FD4|11|NN;Focus Estate|2018-2023|d|FD4|18|NN;Kuga|2017-2020|d|FD5|17|NN;Kuga|2020+|d|FD5|20|NN;Ranger|2005-2011|d|FD6|05|NN;Ranger|2012-2022|d|FD6|12|NN;Ranger|2023+|d|FD6|23|NN;Transit|2006-2014|a|FD7|06|3B 2B 1B;Transit|2014+|a|FD7|14|3B 2B;Transit Connect|2013-2023|c|FD0|13|1B;Transit Courier|2014+|c|FD1|14|1B;Transit Custom|2012-2023|b|FD2|12|2B 1B 1T;Transit Custom|2023+|b|FD2|23|1B',
-    'Hyundai': 'i30|2018+|d|HY1|18|NN;i40 Tourer|2014+|d|HY2|14|NN',
-    'Isuzu': 'D-Max|2012-2017|d|SZ1|12|NN;D-Max|2017-2020|d|SZ1|17|NN;D-Max|2020-2024|d|SZ1|20|NN',
-    'Iveco': 'Daily|2014+|a|VE1|14|3B 2B 1B',
-    'Jaguar': 'I-Pace|2018+|d|JG1|18|NN',
-    'Kia': 'Niro|2023+|d|KA1|23|NN;Soul|2014-2019|d|KA2|14|NN;Sportage|2022+|d|KA3|22|NN',
-    'Land Rover': 'Discovery|2009-2016|d|LR1|09|NN;Discovery 5|2017-2023|d|LR2|17|NN',
-    'LEVC': 'VN5|2020-2023|b|LE1|20|1B',
-    'MAN': 'TGE|2017+|a|MN1|17|3B 2B 1B',
-    'Maxus': 'Deliver 9|2020+|a|MX2|20|2B;E-Deliver 3|2020+|c|MX1|20|1B',
-    'Mercedes': 'Citan|2012-2022|c|ME1|12|1B;Citan|2023+|c|ME1|23|1B;Sprinter|2006-2018|a|ME2|06|3B 2B 1B;Sprinter FWD|2018+|a|ME3|18|3B 2B 1B;Sprinter RWD|2018+|a|ME4|18|3B 2B 1B;Vito|2004-2014|b|ME5|04|1B 1T;Vito|2015+|b|ME5|15|1B 1T;X-Class|2018+|d|ME6|18|NN',
-    'Mitsubishi': 'L200|2015-2019|d|MT1|15|NN;L200|2019+|d|MT1|19|NN;Outlander|2012-2023|d|MT2|12|NN',
-    'Nissan': 'Leaf|2018-2022|d|NS1|18|NN;Navara|2005-2015|d|NS2|05|NN;Navara|2015+|d|NS2|15|NN;NV200|2009+|c|NS3|09|1B;NV250|2019-2022|c|NS4|19|1B;NV300 / Primastar|2001-2014|b|NS5|01|1B 1T;NV300 / Primastar|2014+|b|NS5|14|1B 1T;NV400 / Interstar|2012-2024|a|NS7|12|3B 2B 1B;Qashqai|2018-2021|d|NS8|18|NN;Townstar|2023+|c|NS9|23|1B',
-    'Peugeot': '508|2019+|d|PG1|19|NN;Bipper|2008-2018|c|PG2|08|1B;Boxer|2006+|a|PG3|06|3B 2B 1B;Expert|2007-2016|b|PG4|07|1B;Expert|2016+|b|PG4|16|1B 1T;Partner|2008+|c|PG5|08|1B',
-    'Renault': 'Kangoo|2009-2022|c|RN1|09|1B;Kangoo|2023+|c|RN1|23|1B;Master|2010-2024|a|RN2|10|3B 2B 1B;Trafic|2001-2014|b|RN3|01|1B 1T;Trafic|2014+|b|RN3|14|1B 1T;Zoe|2018-2023|d|RN4|18|NN',
-    'SEAT': 'Ibiza|2017-2023|d|ST1|17|NN',
-    'Škoda': 'Karoq|2018-2023|d|SK1|18|NN;Octavia Estate|2013-2019|d|SK2|13|NN;Octavia Estate|2020-2024|d|SK2|20|NN;Octavia Saloon|2013-2019|d|SK3|13|NN;Superb Estate|2015-2024|d|SK4|15|NN;Superb Saloon|2015-2023|d|SK5|15|NN',
-    'Toyota': 'Auris|2016-2020|d|TY1|16|NN;Corolla|2019+|d|TY2|19|NN;Hilux|2005-2012|d|TY3|05|NN;Hilux|2012-2015|d|TY3|12|NN;Hilux|2015+|d|TY3|15|NN;Proace|2013-2016|b|TY4|13|1B;Proace|2016+|b|TY4|16|1B 1T;Proace City|2020+|c|TY5|20|1B;RAV4|2019+|d|TY6|19|NN',
-    'Vauxhall': 'Astra Sport Tourer|2016-2022|d|VX2|16|NN;Combo|2012-2019|c|VX3|12|1B;Combo|2019+|c|VX3|19|1B;Corsa|2020+|d|VX4|20|NN;Corsavan|2015-2019|d|VX5|15|NN;Grandland X|2018+|d|VX6|18|NN;Mokka|2012-2018|d|VX7|12|NN;Movano|2010-2021|a|VX8|10|3B 2B 1B;Movano|2022+|a|VX8|22|3B 2B 1B;Vivaro|2001-2014|b|VX9|01|1B 1T;Vivaro|2015-2019|b|VX9|15|1B 1T;Vivaro|2019+|b|VX9|19|1B 1T',
-    'Volkswagen': 'Amarok|2010-2023|d|VW1|10|NN;Amarok|2023+|d|VW1|23|NT;Caddy|2004-2020|c|VW2|04|1B;Caddy|2021+|c|VW2|21|1B;Crafter|2006-2017|a|VW3|06|3B 2B 1B;Crafter|2017+|a|VW3|17|3B 2B 1B;T-Roc|2017+|d|VW6|17|NN;Tiguan|2018+|d|VW4|18|NN;Transporter|2003-2015|b|VW5|03|1B 1T;Transporter|2015+|b|VW5|15|1T'
-  };
-  /* price per band and kit: prismatic, prismatic + air, engineering, engineering + air */
-  var BAND = {
-    a: { Full: [236.25, 248.75, 196.25, 210], 'Three quarter': [196.25, 210, 157.5, 170], Half: [143.75, 157.5, 117.5, 131.25], 'Window panels': [117.5, 131.25, 105, 117.5] },
-    b: { Full: [196.25, 210, 170, 183.75], 'Three quarter': [163.75, 176.25, 125, 137.5], Half: [131.25, 143.75, 111.25, 125], 'Window panels': [105, 117.5, 91.25, 105] },
-    c: { Full: [157.5, 170, 131.25, 143.75], 'Three quarter': [125, 137.5, 98.75, 111.25], Half: [111.25, 125, 91.25, 105], 'Window panels': [98.75, 111.25, 85, 98.75] },
-    d: { Full: [105, 117.5, 91.25, 105] }
-  };
-  var KIT = { Full: ['F', 1, 'The most cover'], 'Three quarter': ['Q', .75, 'The lower three quarters'], Half: ['H', .5, 'The lower half'], 'Window panels': ['P', .35, 'The smallest kit'] };
-  var GRADE = { 'Prismatic (Chapter 8)': ['#D7191C', 'CH8', 'P', 'Brightest red, for roads over 40 mph. Comes with 12 red lozenges'], 'Engineering grade': ['#C8102E', 'CHV', 'E', 'For roads up to 40 mph'] };
-  var ROOF = { 1: 'standard roof (H1)', 2: 'medium roof (H2)', 3: 'high roof (H3)' }, DOOR = { B: 'barn doors', T: 'tailgate' };
-  var GAPS = { 'ME4-3B': 'FQ', 'ME4-1B': 'FQ' };   /* code-fit: kit sizes the catalogue doesn't sell (Sprinter RWD H1 and H3) */
-  var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
-  var cars = function (m) { return KITS[m].split(';').map(function (r) { var p = r.split('|'); return { model: p[0], yrs: p[1], band: p[2], code: p[3], yy: p[4], fits: p[5].split(' ') }; }); };
-  var listed = function (s) { return s.make !== NOT; };
-  var pick = function (s) { return listed(s) ? cars(s.make).filter(function (v) { return v.model === s.model && v.yrs === s.yrs; })[0] || null : null; };
-  var models = function (s) { return cars(s.make).map(function (v) { return v.model; }).filter(function (m, i, a) { return a.indexOf(m) === i; }); };
-  var ranges = function (s) { return cars(s.make).filter(function (v) { return v.model === s.model; }).map(function (v) { return v.yrs; }); };
-  /* what a fit code says, worded by what differs between this vehicle's kits */
-  var fitName = function (f, c) {
-    if (f === 'NN') return '';
-    var roofs = c.fits.some(function (x) { return x[0] !== c.fits[0][0]; }), doors = c.fits.some(function (x) { return x[1] !== c.fits[0][1]; });
-    return cap(roofs && !doors ? ROOF[f[0]] : doors && !roofs ? DOOR[f[1]] : DOOR[f[1]] + ', ' + ROOF[f[0]]);
-  };
-  /* fitc is the card they pressed, and all that a design opened again still knows; fit carries the same roof and doors over to another vehicle */
-  var fitOf = function (s, c) { return c.fits.filter(function (f) { return fitName(f, c) === s.fitc; })[0] || (c.fits.indexOf(s.fit) > -1 ? s.fit : c.fits[0]); };
-  var bandOf = function (s) { var c = pick(s); return BAND[c ? c.band : 'b']; };   /* not listed: a mid-size van, as a guide */
-  var kits = function (s) { var c = pick(s), gap = c ? GAPS[c.code + '-' + fitOf(s, c)] || '' : ''; return Object.keys(bandOf(s)).filter(function (k) { return gap.indexOf(KIT[k][0]) < 0; }); };
-  var priceOf = function (s, k) { var P = bandOf(s)[k || s.kit] || bandOf(s).Full; return P[(s.grade === 'Engineering grade' ? 2 : 0) + (s.air === 'Yes' ? 1 : 0)]; };
-  /* the customer's card label follows the kit that is really selected */
-  var fitLabel = function (s) { var c = pick(s); return c ? fitName(fitOf(s, c), c) : ''; };
-  VED.register('chevron-kits', {
-    name: 'Rear chevron kits', group: GF, anchor: 'print', tiers: 'none',
-    facts: 'Red reflective and fluorescent yellow chevrons · made for your exact vehicle · red stripes numbered, with a fitting guide',
-    tile: 'Chevron kits made for your vehicle, for road-working fleets',
-    steps: [
-      { t: 'info', html: 'For vehicles allowed to carry rear chevrons, such as highway maintenance, recovery, emergency and Chapter 8 work.' },
-      { t: 'chips', id: 'make', label: 'Make', v: 'Ford', opts: function () { return Object.keys(KITS).concat(NOT); } },
-      { t: 'chips', id: 'model', label: 'Model', v: 'Transit', opts: models, when: listed },
-      { t: 'chips', id: 'yrs', label: 'Years', v: '2014+', opts: ranges, when: listed },
-      { t: 'cards', id: 'fitc', label: 'Your version', v: 'High roof (H3)', opts: function (s) { var c = pick(s); return c.fits.map(function (f) { return [fitName(f, c)]; }); }, when: function (s) { var c = pick(s); return !!c && c.fits.length > 1; } },
-      { t: 'info', html: function (s) { return 'This kit is for ' + fitLabel(s).toLowerCase() + '.'; }, when: function (s) { var c = pick(s); return !!c && c.fits.length === 1 && c.fits[0] !== 'NN'; } },
-      { t: 'text', id: 'veh', label: 'Your vehicle', v: '', max: 60, ph: 'Make, model, year, roof, barn doors or tailgate', req: true, reqName: 'your vehicle', when: function (s) { return !listed(s); } },
-      { t: 'cards', id: 'kit', label: 'Kit size', v: 'Full', opts: function (s) { return kits(s).map(function (k) { return [k, KIT[k][2], listed(s) ? '£' + priceOf(s, k).toFixed(2).replace(/\.00$/, '') : '']; }); } },
-      { t: 'cards', id: 'grade', label: 'Reflective grade', v: 'Prismatic (Chapter 8)', opts: function () { return Object.keys(GRADE).map(function (k) { return [k, GRADE[k][3]]; }); } },
-      { t: 'chips', id: 'air', label: 'Air release vinyl', v: 'Yes', opts: ['Yes', 'No'], help: 'Tiny channels in the glue let trapped air out, so bubbles are easier to press flat. Costs a little more.' },
-      { t: 'info', html: 'Made for this vehicle, so there are no custom sizes. The yellow panels come with the red stripes separate and numbered, plus a fitting guide. If your work has a set standard (highways, utilities, a client’s rules), check it before you order.' },
-      { t: 'qty', v: 1, presets: [1, 2, 5, 10], help: 'One kit per vehicle.' },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the make, model, years and rear doors match my vehicle.', when: listed },
-      { t: 'confirm', id: 'road', text: 'I confirm this vehicle is allowed to carry rear chevrons on the road.' }
-    ],
-    /* every choice resets whatever it made impossible further down */
-    onSet: function (k, s) {
-      this.quoteOnly = !listed(s);   /* not listed: no price, the only way on is the quote button */
-      if (!listed(s)) { s.fit = ''; s.fitc = ''; return; }
-      if (k === 'make') s.model = models(s)[0];
-      if (k === 'make' || k === 'model') { var R = ranges(s); s.yrs = R[R.length - 1]; }
-      var v = pick(s);
-      if (k === 'fitc') v.fits.forEach(function (f) { if (fitName(f, v) === s.fitc) s.fit = f; });
-      s.fit = fitOf(s, v); s.fitc = fitName(s.fit, v);
-      if (kits(s).indexOf(s.kit) < 0) s.kit = kits(s)[0];
-    },
-    unit: function (s) { return priceOf(s); },   /* tiers 'none': no volume discount on these */
-    check: function (s) { this.quoteOnly = !listed(s); return listed(s) ? [] : [{ level: 'info', msg: 'We need to check your vehicle first. Send us the details and we’ll confirm the kit and the price.' }]; },
-    sku: function (s) { var c = pick(s), g = GRADE[s.grade]; return c ? g[1] + '-' + c.code + '-' + fitOf(s, c) + KIT[s.kit][0] + '-' + c.yy + g[2] + (s.air === 'Yes' ? 'A' : '') : ''; },
-    title: function (s) { return listed(s) ? s.make + ' ' + s.model + ' ' + s.yrs : String(s.veh || '').trim() || 'Vehicle to confirm'; },
-    meta: function (s) { var f = fitLabel(s); return this.title(s) + (f ? ' · ' + f.toLowerCase() : '') + ' · ' + s.kit.toLowerCase() + ' kit · ' + s.grade.toLowerCase() + (s.air === 'Yes' ? ' · air release' : ''); },
-    props: function (s) { return { Vehicle: this.title(s), Version: fitLabel(s), 'Kit size': s.kit, Grade: s.grade, 'Air release vinyl': s.air, 'Allowed rear chevrons': s.road ? 'Customer confirmed' : '', _Part: this.sku(s) }; },
-    /* a guide only: the band stands in for the vehicle's size, the doors follow the kit */
-    draw: function (s) {
-      var c = pick(s), d = { a: [156, 112], b: [135, 85], c: [118, 75], d: [120, 60] }[c ? c.band : 'b'], split = !c || fitOf(s, c)[1] === 'B', g = GRADE[s.grade], Y = '#DFFF11', k = Math.min(380 / (d[0] + 30), 250 / (d[1] / .55)), bw = (d[0] + 30) * k, x0 = 300 - bw / 2;
-      var dw = d[0] * k, dx = 300 - dw / 2, bump = 330, dh = d[1] * k, top = bump - dh, wh = dh * .8, roof = top - wh - 18, ch = dh * KIT[s.kit][1], cy = bump - ch;
-      var o = D.frame(false) + '<rect x="0" y="' + (bump + 32) + '" width="600" height="' + (400 - bump - 32) + '" fill="#141c26"/>';
-      /* body, windows, lights */
-      o += '<path d="M' + x0 + ' ' + (bump + 10) + 'V' + (roof + 22) + 'Q' + x0 + ' ' + roof + ' ' + (x0 + 22) + ' ' + roof + 'H' + (x0 + bw - 22) + 'Q' + (x0 + bw) + ' ' + roof + ' ' + (x0 + bw) + ' ' + (roof + 22) + 'V' + (bump + 10) + 'Z" fill="#E9ECF0" stroke="#5B6573" stroke-width="2"/>';
-      o += split ? '<rect x="' + (dx + 8) + '" y="' + (top - wh + 8) + '" width="' + (dw / 2 - 16) + '" height="' + (wh - 22) + '" rx="6" fill="#2B3644"/><rect x="' + (300 + 8) + '" y="' + (top - wh + 8) + '" width="' + (dw / 2 - 16) + '" height="' + (wh - 22) + '" rx="6" fill="#2B3644"/>' : '<rect x="' + (dx + 8) + '" y="' + (top - wh + 8) + '" width="' + (dw - 16) + '" height="' + (wh - 22) + '" rx="6" fill="#2B3644"/>';
-      o += '<rect x="' + (x0 + 4) + '" y="' + (top - wh * .55) + '" width="' + (dx - x0 - 8) + '" height="' + wh * .75 + '" rx="3" fill="#B0201F"/><rect x="' + (dx + dw + 4) + '" y="' + (top - wh * .55) + '" width="' + (dx - x0 - 8) + '" height="' + wh * .75 + '" rx="3" fill="#B0201F"/>';
-      /* the chevrons, stripes mirrored about the centre so they point up */
-      var sw = 15 * k, P = '<pattern id="vedchL" width="' + sw * 2 + '" height="' + sw * 2 + '" patternUnits="userSpaceOnUse" patternTransform="translate(300 ' + cy + ') rotate(45)"><rect width="' + sw + '" height="' + sw * 2 + '" fill="' + g[0] + '"/><rect x="' + sw + '" width="' + sw + '" height="' + sw * 2 + '" fill="' + Y + '"/></pattern>' +
-        '<pattern id="vedchR" width="' + sw * 2 + '" height="' + sw * 2 + '" patternUnits="userSpaceOnUse" patternTransform="translate(300 ' + cy + ') rotate(-45)"><rect width="' + sw + '" height="' + sw * 2 + '" fill="' + Y + '"/><rect x="' + sw + '" width="' + sw + '" height="' + sw * 2 + '" fill="' + g[0] + '"/></pattern>';
-      o += '<defs>' + P + '</defs><rect x="' + dx + '" y="' + cy + '" width="' + dw / 2 + '" height="' + ch + '" fill="url(#vedchL)"/><rect x="300" y="' + cy + '" width="' + dw / 2 + '" height="' + ch + '" fill="url(#vedchR)"/>';
-      if (split) o += '<path d="M300 ' + (top - wh) + 'V' + bump + '" stroke="#5B6573" stroke-width="2"/>';
-      o += '<rect x="' + (x0 - 6) + '" y="' + bump + '" width="' + (bw + 12) + '" height="20" rx="6" fill="#2A2F36"/><circle cx="' + (x0 + bw * .2) + '" cy="' + (bump + 34) + '" r="16" fill="#111"/><circle cx="' + (x0 + bw * .8) + '" cy="' + (bump + 34) + '" r="16" fill="#111"/>';
-      return o + D.note('DRAWN AS A GUIDE · YOUR KIT IS MADE FOR THIS VEHICLE', 392);
-    }
-  });
-
-  /* ================================================================
-     2. GLOW-IN-THE-DARK MARKERS
+     GLOW-IN-THE-DARK MARKERS
      Cut in-house from luminescent vinyl, sold in packs.
      ================================================================ */
   var GB = 'Buildings and sites';

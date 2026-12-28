@@ -12,247 +12,72 @@
     "main": {
       "type": "ve-price-guide",
       "blocks": {
-        "group-1": {
+        "group-vans": {
           "type": "group",
           "settings": {
-            "title": "Vans & vehicles",
-            "intro": "Lettering, or the full package: designed, printed and fitted at your address.",
-            "link_label": "See van lettering and packages",
-            "link_url": "/pages/van-that-sells"
+            "title": "Van kits",
+            "intro": "Cut vinyl, ready to stick on. Delivery is included.",
+            "link_label": "See all van kits",
+            "link_url": "shopify://collections/vehicle-graphics-kits"
           }
         },
-        "row-1": {
+        "van-1": {
           "type": "row",
           "settings": {
-            "item": "Small van, full package",
-            "detail": "Caddy, Connect, Combo, Berlingo, Partner",
-            "price": "£995"
+            "item": "Lettering kit",
+            "detail": "Name, phone and services, all vans and cars",
+            "price": "from £49"
           }
         },
-        "row-2": {
+        "van-2": {
           "type": "row",
           "settings": {
-            "item": "Medium van, full package",
+            "item": "Your own design, small van or car",
+            "detail": "Name, logo, services and stripes, both sides and the back",
+            "price": "£169",
+            "url": "/pages/van-designer"
+          }
+        },
+        "van-3": {
+          "type": "row",
+          "settings": {
+            "item": "Your own design, medium van or pickup",
             "detail": "Transit Custom, Transporter, Vito, Vivaro, Trafic",
-            "price": "£1,295"
+            "price": "£189",
+            "url": "/pages/van-designer"
           }
         },
-        "row-3": {
+        "van-4": {
           "type": "row",
           "settings": {
-            "item": "Large van, full package",
-            "detail": "Transit LWB, Sprinter, Crafter, Master, Ducato. High roof +£150",
-            "price": "£1,595"
+            "item": "Your own design, large van",
+            "detail": "Transit, Sprinter, Crafter, Master, Ducato",
+            "price": "£219",
+            "url": "/pages/van-designer"
           }
         },
-        "row-4": {
+        "van-5": {
           "type": "row",
           "settings": {
-            "item": "Luton or box van, full package",
-            "detail": "",
-            "price": "£1,895"
+            "item": "Your own design, Luton or box van",
+            "detail": "You type the size of the flat sides",
+            "price": "£259",
+            "url": "/pages/van-designer"
           }
         },
-        "row-5": {
+        "van-6": {
           "type": "row",
           "settings": {
-            "item": "Cars and pickups",
-            "detail": "Quoted from your photo",
-            "price": "from £795"
-          }
-        },
-        "row-6": {
-          "type": "row",
-          "settings": {
-            "item": "Fleets of 3+ identical vans",
-            "detail": "One invoice",
+            "item": "Three or more matching vans",
+            "detail": "Each one",
             "price": "10% off"
-          }
-        },
-        "row-7": {
-          "type": "row",
-          "settings": {
-            "item": "Chapter 8 chevron pack",
-            "detail": "Fitted",
-            "price": "from £249"
-          }
-        },
-        "row-8": {
-          "type": "row",
-          "settings": {
-            "item": "Cab height notice",
-            "detail": "Free with high-roof van jobs",
-            "price": "£15"
-          }
-        },
-        "group-2": {
-          "type": "group",
-          "settings": {
-            "title": "Shop windows",
-            "intro": "Fitted at your shop. Minimum fitted job £120.",
-            "link_label": "See shop window lettering",
-            "link_url": "/pages/shop-window-graphics"
-          }
-        },
-        "row-9": {
-          "type": "row",
-          "settings": {
-            "item": "Opening hours door decal",
-            "detail": "Hours, phone, website, socials. With another job, or £120 on its own",
-            "price": "from £75"
-          }
-        },
-        "row-10": {
-          "type": "row",
-          "settings": {
-            "item": "Window lettering",
-            "detail": "Name, services and phone",
-            "price": "from £180"
-          }
-        },
-        "row-11": {
-          "type": "row",
-          "settings": {
-            "item": "Printed window graphics",
-            "detail": "Promotions, photos, seasonal displays",
-            "price": "from £55/m²"
-          }
-        },
-        "row-12": {
-          "type": "row",
-          "settings": {
-            "item": "One-way vision",
-            "detail": "Privacy inside, advertising outside",
-            "price": "from £65/m²"
-          }
-        },
-        "row-13": {
-          "type": "row",
-          "settings": {
-            "item": "Blockout or “To let” vinyl",
-            "detail": "Empty units and refits",
-            "price": "from £45/m²"
-          }
-        },
-        "row-14": {
-          "type": "row",
-          "settings": {
-            "item": "Window Season Pass",
-            "detail": "Four window changes a year",
-            "price": "from £59/month"
-          }
-        },
-        "row-15": {
-          "type": "row",
-          "settings": {
-            "item": "Removal of old vinyl",
-            "detail": "With a glass clean",
-            "price": "from £40 a window"
-          }
-        },
-        "group-3": {
-          "type": "group",
-          "settings": {
-            "title": "Office glass",
-            "intro": "Safety marking, frosting and logos, fitted on your glass.",
-            "link_label": "See Office Glass",
-            "link_url": "/pages/office-glass"
-          }
-        },
-        "row-16": {
-          "type": "row",
-          "settings": {
-            "item": "Safety bands",
-            "detail": "Two frosted bands on one glass door",
-            "price": "from £60 a door"
-          }
-        },
-        "row-17": {
-          "type": "row",
-          "settings": {
-            "item": "Branded frost band",
-            "detail": "Your logo or name cut out",
-            "price": "from £45 a metre"
-          }
-        },
-        "row-18": {
-          "type": "row",
-          "settings": {
-            "item": "Privacy frosting",
-            "detail": "Meeting and treatment rooms",
-            "price": "from £60/m²"
-          }
-        },
-        "row-19": {
-          "type": "row",
-          "settings": {
-            "item": "Small office",
-            "detail": "Entrance, reception logo and up to three rooms",
-            "price": "from £600"
-          }
-        },
-        "row-20": {
-          "type": "row",
-          "settings": {
-            "item": "Office Move-In pack",
-            "detail": "Safety bands, branded frost, privacy and reception logo",
-            "price": "from £695"
-          }
-        },
-        "group-4": {
-          "type": "group",
-          "settings": {
-            "title": "Walls & signs",
-            "intro": "Fitted locally.",
-            "link_label": "Get a price for a sign",
-            "link_url": "/pages/get-a-quote?service=signs"
-          }
-        },
-        "row-21": {
-          "type": "row",
-          "settings": {
-            "item": "Logo wall or values wall",
-            "detail": "Cut vinyl",
-            "price": "from £150"
-          }
-        },
-        "row-22": {
-          "type": "row",
-          "settings": {
-            "item": "Printed wall graphics",
-            "detail": "Fitted",
-            "price": "from £75/m²"
-          }
-        },
-        "row-23": {
-          "type": "row",
-          "settings": {
-            "item": "Panel signs",
-            "detail": "Foamex or Dibond, fitted",
-            "price": "from £120"
-          }
-        },
-        "row-24": {
-          "type": "row",
-          "settings": {
-            "item": "Builders’ site boards",
-            "detail": "Fitted to your hoarding",
-            "price": "from £120 each"
-          }
-        },
-        "row-0": {
-          "type": "row",
-          "settings": {
-            "item": "Lettering only",
-            "detail": "Your name, phone and services in cut vinyl",
-            "price": "from £149"
           }
         },
         "group-5": {
           "type": "group",
           "settings": {
             "title": "Order online",
-            "intro": "Design it yourself, see it to scale and see the price before you pay. Posted UK-wide: £5.99, free from £50.",
+            "intro": "Set it up yourself, see it to scale and see the price before you pay.",
             "link_label": "See all designers",
             "link_url": "/pages/design-online"
           }
@@ -264,24 +89,6 @@
             "url": "/pages/id-labels",
             "detail": "Numbered, barcode or QR",
             "price": "from £15"
-          }
-        },
-        "row-o2": {
-          "type": "row",
-          "settings": {
-            "item": "Window posters",
-            "url": "/pages/window-posters",
-            "detail": "A4 to A0",
-            "price": "from £8"
-          }
-        },
-        "row-o3": {
-          "type": "row",
-          "settings": {
-            "item": "Window lettering",
-            "detail": "Posted to you, ready to stick on",
-            "url": "/pages/window-lettering",
-            "price": "from £12"
           }
         },
         "row-o4": {
@@ -311,13 +118,67 @@
             "price": "10 from £17"
           }
         },
-        "row-o7": {
+        "row-o3": {
           "type": "row",
           "settings": {
-            "item": "Canvas prints",
-            "url": "/pages/canvas-prints",
-            "detail": "Your photo, ready to hang",
-            "price": "from £16"
+            "item": "Window lettering",
+            "detail": "Posted to you, ready to stick on",
+            "url": "/pages/window-lettering",
+            "price": "from £12"
+          }
+        },
+        "row-o10": {
+          "type": "row",
+          "settings": {
+            "item": "Opening hours",
+            "detail": "Hours, phone, website and socials",
+            "price": "from £25",
+            "url": "/pages/opening-hours"
+          }
+        },
+        "row-o2": {
+          "type": "row",
+          "settings": {
+            "item": "Window posters",
+            "url": "/pages/window-posters",
+            "detail": "A4 to A0",
+            "price": "from £8"
+          }
+        },
+        "row-o11": {
+          "type": "row",
+          "settings": {
+            "item": "One-way vision",
+            "detail": "Privacy inside, advertising outside",
+            "price": "from £20",
+            "url": "/pages/one-way-vision"
+          }
+        },
+        "row-o12": {
+          "type": "row",
+          "settings": {
+            "item": "Glass door safety bands",
+            "detail": "Frosted or coloured, made to your glass width",
+            "price": "from £15",
+            "url": "/pages/glass-door-safety-bands"
+          }
+        },
+        "row-o13": {
+          "type": "row",
+          "settings": {
+            "item": "Frosted window film",
+            "detail": "Plain or with a pattern",
+            "price": "from £18",
+            "url": "/pages/frosted-window-film"
+          }
+        },
+        "row-o14": {
+          "type": "row",
+          "settings": {
+            "item": "Small signs",
+            "detail": "Notices and door signs",
+            "price": "from £9",
+            "url": "/pages/small-signs"
           }
         },
         "row-o8": {
@@ -329,6 +190,15 @@
             "price": "from £18"
           }
         },
+        "row-o7": {
+          "type": "row",
+          "settings": {
+            "item": "Canvas prints",
+            "url": "/pages/canvas-prints",
+            "detail": "Your photo, ready to hang",
+            "price": "from £16"
+          }
+        },
         "row-o9": {
           "type": "row",
           "settings": {
@@ -337,54 +207,87 @@
             "detail": "Tees, hoodies, polos and hi-vis",
             "price": "from £35"
           }
+        },
+        "group-fit": {
+          "type": "group",
+          "settings": {
+            "title": "Fitted by us",
+            "intro": "At your address, across West London. Your free quote is one fixed price, with fitting and travel already in it.",
+            "link_label": "Get a free mockup and price",
+            "link_url": "/pages/get-a-quote"
+          }
+        },
+        "fit-1": {
+          "type": "row",
+          "settings": {
+            "item": "Vans and cars",
+            "detail": "Lettering, or the full printed package. Three or more matching vans: 10% off",
+            "price": "Free quote",
+            "url": "/pages/van-that-sells"
+          }
+        },
+        "fit-2": {
+          "type": "row",
+          "settings": {
+            "item": "Shop windows",
+            "detail": "Lettering, opening hours, printed graphics, one-way vision and seasonal displays",
+            "price": "Free quote",
+            "url": "/pages/shop-window-graphics"
+          }
+        },
+        "fit-3": {
+          "type": "row",
+          "settings": {
+            "item": "Office glass",
+            "detail": "Safety bands, branded frost, privacy frosting and reception logos",
+            "price": "Free quote",
+            "url": "/pages/office-glass"
+          }
+        },
+        "fit-4": {
+          "type": "row",
+          "settings": {
+            "item": "Walls and signs",
+            "detail": "Logo walls, wall graphics, panel signs and site boards",
+            "price": "Free quote",
+            "url": "/pages/get-a-quote?service=signs"
+          }
         }
       },
       "block_order": [
-        "group-1",
-        "row-0",
-        "row-1",
-        "row-2",
-        "row-3",
-        "row-4",
-        "row-5",
-        "row-6",
-        "row-7",
-        "row-8",
-        "group-2",
-        "row-9",
-        "row-10",
-        "row-11",
-        "row-12",
-        "row-13",
-        "row-14",
-        "row-15",
-        "group-3",
-        "row-16",
-        "row-17",
-        "row-18",
-        "row-19",
-        "row-20",
-        "group-4",
-        "row-21",
-        "row-22",
-        "row-23",
-        "row-24",
+        "group-vans",
+        "van-1",
+        "van-2",
+        "van-3",
+        "van-4",
+        "van-5",
+        "van-6",
         "group-5",
         "row-o1",
-        "row-o2",
-        "row-o3",
         "row-o4",
         "row-o5",
         "row-o6",
-        "row-o7",
+        "row-o3",
+        "row-o10",
+        "row-o2",
+        "row-o11",
+        "row-o12",
+        "row-o13",
+        "row-o14",
         "row-o8",
-        "row-o9"
+        "row-o7",
+        "row-o9",
+        "group-fit",
+        "fit-1",
+        "fit-2",
+        "fit-3",
+        "fit-4"
       ],
       "settings": {
         "eyebrow": "",
         "title": "WHAT IT COSTS",
-        "lead": "Starting prices for our most common jobs, fitted in HA1 to HA6, UB8 to UB10 and WD3, with no VAT to add. Every fitted job starts with a free mockup and a fixed price, so you know the exact cost before you commit.",
-        "footnote": "There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes. Further than that, ask us. We are not VAT registered, so there is no VAT to add.",
+        "lead": "Everything here is posted UK-wide. Anything we fit gets a free mockup and price within 48 hours.",
+        "footnote": "Delivery is £5.99, free from £50, and already included on van kits. We are not VAT registered, so there is no VAT to add.",
         "cta_label": "Get a Free Mockup",
         "cta_url": "/pages/get-a-quote"
       }

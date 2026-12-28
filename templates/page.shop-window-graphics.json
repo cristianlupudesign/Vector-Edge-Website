@@ -53,8 +53,6 @@
           "settings": {
             "name": "OPENING HOURS",
             "examples": "Door decal with your hours, phone, website and socials",
-            "price": "£75",
-            "note": "From, with another job. The smallest job is £120",
             "pic": "opening-hours"
           }
         },
@@ -63,8 +61,6 @@
           "settings": {
             "name": "WINDOW LETTERING",
             "examples": "Name, services and phone across your main window",
-            "price": "£180",
-            "note": "From, fitted",
             "badge": "MOST POPULAR",
             "pic": "shop-lettering"
           }
@@ -74,8 +70,6 @@
           "settings": {
             "name": "PRINTED GRAPHICS",
             "examples": "Full-colour promotions, photos and seasonal displays",
-            "price": "£55/m²",
-            "note": "Minimum job £120",
             "pic": "window-posters"
           }
         },
@@ -84,9 +78,7 @@
           "settings": {
             "name": "ONE-WAY VISION",
             "examples": "Privacy inside, advertising outside. Gyms, clinics, salons",
-            "price": "£65/m²",
-            "pic": "one-way-vision",
-            "note": "From, fitted"
+            "pic": "one-way-vision"
           }
         },
         "addon-1": {
@@ -100,14 +92,14 @@
           "type": "addon",
           "settings": {
             "text": "Window Season Pass: four window changes a year",
-            "price": "from £59 a month"
+            "price": "quoted with your mockup"
           }
         },
         "addon-3": {
           "type": "addon",
           "settings": {
             "text": "Removal of old vinyl and a glass clean",
-            "price": "from £40 a window"
+            "price": "quoted with your mockup"
           }
         },
         "addon-4": {
@@ -142,7 +134,7 @@
           "type": "faq",
           "settings": {
             "question": "Can you take my old graphics off?",
-            "answer": "<p>Yes. Removal and a glass clean from £40 a window, done on the same visit.</p>"
+            "answer": "<p>Yes. We take it off and clean the glass on the same visit. Tell us about it when you ask for your mockup and it goes in your quote.</p>"
           }
         },
         "faq-5": {
@@ -156,7 +148,7 @@
           "type": "faq",
           "settings": {
             "question": "Do you cover my area?",
-            "answer": "<p>Yes, across West London. There is no travel charge in HA1 to HA6, UB8 to UB10 and WD3. Elsewhere, travel is £25 or less up to an hour away, and £50 up to 90 minutes.</p>"
+            "answer": "<p>We are based in Ruislip and fit across West London. Further away? Ask us for a quote. Fitting and travel are already in the price we send you. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
           }
         },
         "faq-7": {
@@ -191,7 +183,7 @@
       "settings": {
         "hero_eyebrow": "",
         "hero_h1": "LETTERING FOR YOUR SHOP WINDOW",
-        "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Most shopfronts from £180, fitted. No VAT to add.",
+        "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Free mockup and price within 48 hours.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
         "hero_more": "Not in West London, or fitting it yourself? <a href=\"/pages/design-online#windows\">Design your window online</a> and we post it, UK-wide.",
@@ -202,10 +194,10 @@
         "maths_body": "<p>Your name, what you sell, your opening hours and your phone number. We lay them out to be read from across the road, and usually fit them inside the glass, where the weather and the window cleaner can’t get at them.</p>",
         "stack_h2": "WHAT’S INCLUDED",
         "stack_subtotal": "",
-        "stack_stamp": "SHOPFRONT LETTERING FROM £180, FITTED",
+        "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 48 HOURS",
         "stack_stamp_small": "",
-        "bands_h2": "PRICED BY THE JOB",
-        "bands_footnote": "All prices are from, and include fitting in HA1 to HA6, UB8 to UB10 and WD3. Minimum fitted job £120. No VAT to add.",
+        "bands_h2": "WHAT WE FIT",
+        "bands_footnote": "Your free quote is one fixed price, with fitting and travel already in it. No VAT to add.",
         "guarantee_h2": "IF A LETTER LIFTS, WE COME BACK AND FIX IT FREE",
         "guarantee_body": "The same goes for a bubble or a line that isn’t straight. Tell us and we come back to your shop.",
         "how_h2": "HOW IT WORKS",

@@ -48,8 +48,6 @@
       assign kind = 'windscreen'
     when 'customizable-mascot-van-graphics-kit-universal-fit-for-cars-vans'
       assign kind = 'mascot'
-    when 'chapter-8-rear-chevron-kit'
-      assign kind = 'chevron'
     when 'schedule-rota-signs'
       assign kind = 'rota'
     when 'table-counter-signs'
@@ -111,11 +109,6 @@ Wording|What should it say?|text|yes|e.g. Bright Build, or www.brightbuild.co.uk
 Colours|Colours|text|yes|e.g. white letters, or yellow on black|Tell us the colours, or put “advise me”.||80
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no||||500
-{%- when 'chevron' -%}
-{{ vehicle_line }}
-Back of vehicle|What is on the back?|Two doors;Tailgate;Roller shutter;Tail lift;Not sure, I’ll send a photo|yes||Pick what’s on the back, so we cut round it.
-Back size|Size of the back in cm (optional)|text|no|e.g. 156 wide × 186 high|||60
-Notes|Anything else we should know? (optional)|area|no|e.g. logo or number to leave clear, more than one vehicle|||500
 {%- when 'numbers' -%}
 First number|First number|num|run|e.g. 101|Add your first number, or list them below.||8
 Last number|Last number|num|run|e.g. 112|Add your last number. Just one? Use the same number twice.||8
@@ -201,8 +194,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
 -%}
 {%- if product.options contains 'Installation' -%}
   <div class="ve-pf__zones">
-    <p><b>Supply only</b>: posted to you, ready to put on yourself (<a href="/pages/guides" target="_blank">see how</a>). <b>Fitted</b>: we come to you and put it on.</p>
-    <p>Zone 1 is within about 30 minutes of Ruislip, Zone 2 within about an hour, Zone 3 within about 2 hours. Further away? Choose Supply only, or <a href="/pages/get-a-quote">ask us for a fitting price</a>.</p>
+    <p>Posted to you, ready to put on yourself (<a href="/pages/guides" target="_blank">see how</a>). Want us to fit it? <a href="/pages/get-a-quote">Ask for a free quote</a>.</p>
   </div>
 {%- endif -%}
 <div id="ve-personaliser-{{ section.id }}" class="ve-personaliser ve-form" data-kind="{{ kind }}">
@@ -214,15 +206,6 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     {%- endif -%}
     {% render 've-personaliser-live', kind: kind %}
   </div>
-
-  {%- if product.options contains 'Installation' -%}
-    <div class="ve-pf__row" data-need="fitted" hidden>
-      <label for="ve-pf-pc-{{ section.id }}">Postcode for fitting</label>
-      <p class="ve-pf__hint" id="ve-pf-pc-h-{{ section.id }}" role="status">We check it’s in the zone you picked.</p>
-      <input id="ve-pf-pc-{{ section.id }}" type="text" name="properties[Fitting postcode]" form="{{ pf }}" maxlength="10" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. HA4 8NQ" aria-describedby="ve-pf-pc-h-{{ section.id }} ve-pf-pc-e-{{ section.id }}" disabled data-label="Postcode for fitting" data-msg="Add the postcode where the vehicle will be. It sets the fitting price.">
-      <p class="ve-pf__err" id="ve-pf-pc-e-{{ section.id }}" hidden></p>
-    </div>
-  {%- endif -%}
 
   {%- for row in rows -%}
     {%- liquid
@@ -265,7 +248,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     <p class="ve-pf__ok" data-run role="status" hidden></p>
   {%- endif -%}
 
-  {%- unless kind == 'numbers' or kind == 'tag' or kind == 'fleettag' or kind == 'chevron' -%}
+  {%- unless kind == 'numbers' or kind == 'tag' or kind == 'fleettag' -%}
     <div class="ve-pf__row ve-pf__file" data-need="{{ logo_need }}" data-logo>
       <label for="ve-pf-up-{{ section.id }}">{% if kind == 'mascot' %}Your logo or mascot{% elsif kind == 'printed' %}Your logo{% else %}Logo or artwork (optional){% endif %}</label>
       <p class="ve-pf__hint" id="ve-pf-up-h-{{ section.id }}">PNG, JPG, PDF, AI, EPS or SVG, up to 20 MB. A photo of it is fine.</p>
@@ -325,13 +308,10 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   box.veReady = true;
   var sec = box.closest('.shopify-section') || document;
   var FROM = 'properties[';
-  /* fitting zones: the same place and distances as FIT in assets/ve-vd2.js. Change both together. */
-  var FIT = { lat: 51.566309, lng: -0.415905, road: 1.35, max: [11, 28, 72] };
   var PRICES = {{ product.variants | map: 'price' | json }};
   var UNIT = {{ product.selected_or_first_available_variant.price | json }};
   var TITLES = {{ product.variants | map: 'title' | json }};
   var WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-  var pc = { key: '', zone: null }, TIP = 'We check it’s in the zone you picked.';
 
   function all(q, el) { return Array.prototype.slice.call((el || box).querySelectorAll(q)); }
   function form() { return document.getElementById(FORM); }
@@ -340,9 +320,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   function filled(e) { return !!e && (e.type === 'file' ? e.files.length > 0 : e.value.trim() !== ''); }
   function hasLogo() { return filled(byName('Artwork upload')) || filled(byName('Artwork link')); }
   function later() { return box.querySelector('.ve-pf__later input'); }
-  function radios() { return all('variant-selects input[type=radio]', sec); }
   function picked() { return all('variant-selects input:checked, variant-selects select', sec).map(function (e) { return e.value; }); }
-  function isFitted() { return picked().some(function (v) { return /^fitted/i.test(v); }); }
   function isOther() { return picked().some(function (v) { return /^other/i.test(v); }); }
   function gbp(p) { return '£' + (p / 100).toFixed(2).replace(/\.00$/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function qty() { return sec.querySelector('.quantity__input'); }
@@ -379,15 +357,13 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     return p;
   }
 
-  /* show the postcode only for a fitted choice, and "which colour" only for Other Colour */
+  /* "which colour" only for Other Colour */
   function sync() {
-    var on = { fitted: isFitted(), other: isOther() };
-    all('[data-need="fitted"],[data-need="other"]').forEach(function (r) {
-      var show = on[r.getAttribute('data-need')], e = field(r);
+    all('[data-need="other"]').forEach(function (r) {
+      var show = isOther(), e = field(r);
       r.hidden = !show; e.disabled = !show;
       if (!show) say(e, '');
     });
-    if (on.fitted && pc.zone !== null) zoneResult();
   }
 
   /* "say which below" and "say where below" only work with the note filled in */
@@ -397,7 +373,6 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     return all('.ve-pf__row').filter(function (r) {
       var need = r.getAttribute('data-need'), e = field(r);
       if (r.hidden || (need === 'no' && !(/Notes/.test(e.name) && owed()))) return false;
-      if (need === 'fitted') return !filled(e);           /* sets the price, so always asked */
       if (skip) return false;
       if (r.hasAttribute('data-logo')) return !hasLogo();
       if (need === 'logo' && hasLogo()) return false;
@@ -420,8 +395,8 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
       li.appendChild(a); ul.appendChild(li);
     });
     s.appendChild(p); s.appendChild(ul);
-    var t = document.createElement('span'), onlyPostcode = list.length === 1 && /postcode/i.test(list[0].name);
-    t.textContent = onlyPostcode ? 'We need this one now, because it sets your fitting price.' : later().checked ? '' : 'Not to hand? Tick “I’ll send my details after I order”.';
+    var t = document.createElement('span');
+    t.textContent = later().checked ? '' : 'Not to hand? Tick “I’ll send my details after I order”.';
     s.appendChild(t);
   }
 
@@ -432,7 +407,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     summary(m);
     if (!m.length) { s.textContent = 'That’s everything, thanks. You can add it to your cart now.'; s.hidden = false; }
     s.style.minHeight = h + 'px';
-    all('[aria-invalid]').forEach(function (x) { if (m.indexOf(x) < 0 && !/postcode|last number/i.test(x.name) && (x.type !== 'file' || hasLogo())) say(x, ''); });
+    all('[aria-invalid]').forEach(function (x) { if (m.indexOf(x) < 0 && !/last number/i.test(x.name) && (x.type !== 'file' || hasLogo())) say(x, ''); });
   }
 
   /* fleet numbers: the run sets the quantity, so 12 vehicles are charged as 12 */
@@ -459,51 +434,10 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     out.textContent = r.text + ' is ' + r.n + (r.n === 1 ? ' vehicle' : ' vehicles') + '. We’ve set the quantity to ' + r.n + ': ' + gbp(UNIT * r.n) + '.';
   }
 
-  /* fitting postcode */
-  function pcKey() { var e = byName('Fitting postcode'); return e ? e.value.replace(/\s+/g, '').toUpperCase() : ''; }
-  function fittedChoices() { return radios().filter(function (r) { return /^fitted/i.test(r.value); }); }
-  function miles(la, ln) {
-    var t = Math.PI / 180, a = (la - FIT.lat) * t, o = (ln - FIT.lng) * t;
-    var h = Math.pow(Math.sin(a / 2), 2) + Math.cos(FIT.lat * t) * Math.cos(la * t) * Math.pow(Math.sin(o / 2), 2);
-    return 2 * 3958.8 * Math.asin(Math.sqrt(h)) * FIT.road;
-  }
-  function lookup() {
-    var key = pcKey(), full = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(key);
-    pc = { key: key, zone: null };
-    if (!full) { pc.zone = 'bad'; return Promise.resolve(); }
-    return fetch('https://api.postcodes.io/postcodes/' + key).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.status !== 200 || !d.result || d.result.latitude == null) { pc.zone = 'none'; return; }
-      var m = miles(d.result.latitude, d.result.longitude);
-      pc.show = d.result.postcode;
-      pc.zone = m <= FIT.max[0] ? 1 : m <= FIT.max[1] ? 2 : m <= FIT.max[2] ? 3 : 'far';
-    }).catch(function () { pc.zone = 'later'; });       /* lookup is down: don't block the order */
-  }
-  function zoneResult() {
-    var e = byName('Fitting postcode'), tip = e.closest('.ve-pf__row').querySelector('.ve-pf__hint'), c = fittedChoices();
-    tip.textContent = TIP;
-    if (pc.zone === 'bad') { say(e, 'Check the postcode: it doesn’t look like a full UK one. Type all of it, for example HA4 8NQ.'); return false; }
-    if (pc.zone === 'none') { say(e, 'Check the postcode: we couldn’t find it. Type it again.'); return false; }
-    if (pc.zone === 'far') {
-      var p = say(e, 'Too far to fit: ' + pc.show + ' is outside our online fitting prices. Choose Supply only, or ');
-      var a = document.createElement('a'); a.href = '/pages/get-a-quote'; a.textContent = 'ask us for a fitting price'; p.appendChild(a); p.appendChild(document.createTextNode('.'));
-      return false;
-    }
-    if (pc.zone === 'later') { say(e, ''); tip.textContent = 'We’ll check your zone when your order comes in.'; return true; }
-    var want = c[pc.zone - 1];
-    if (!want || want.checked) { say(e, ''); tip.textContent = pc.show + ' is in Zone ' + pc.zone + ', the one you picked.'; return true; }
-    var err = say(e, 'Check this: ' + pc.show + ' is in Zone ' + pc.zone + '.'), b = document.createElement('button');
-    b.type = 'button'; b.textContent = 'Change to Zone ' + pc.zone + ', ' + gbp(PRICES[radios().indexOf(want)]);
-    b.addEventListener('click', function () { fittedChoices()[pc.zone - 1].click(); });
-    err.appendChild(b);
-    return false;
-  }
-  function checkPostcode() { return lookup().then(zoneResult); }
-
   box.addEventListener('input', function (ev) {
     var e = ev.target;
     if (e.getAttribute('aria-invalid')) say(e, '');
     if (/First number|Last number|Number list/.test(e.name || '')) runShow(false);
-    if (/postcode/i.test(e.name || '')) { pc.zone = null; e.closest('.ve-pf__row').querySelector('.ve-pf__hint').textContent = TIP; }
   });
   sec.addEventListener('change', function (ev) {
     var e = ev.target;
@@ -515,7 +449,6 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     var up = e.type === 'file' && e.files[0], no = !up ? '' : up.size > 20 * 1024 * 1024 ? 'Not added: that file is over 20 MB. Paste a link to it below, or email it to support@vectoredge.co.uk after you order.' : !up.size ? 'Not added: that file is empty. Choose it again, or save a new copy of it first.' : /\.(png|jpe?g|jfif|webp|heic|pdf|ai|eps|svg)$/i.test(up.name) ? '' : 'Not added: we can’t use that kind of file. Choose a PNG, JPG, PDF, AI, EPS or SVG.';
     if (no) { e.value = ''; say(e, no); } else if (box.contains(e) && filled(e)) say(e, '');
     if (/First number|Last number|Number list/.test(e.name || '')) runShow(true);
-    if (/postcode/i.test(e.name || '') && filled(e)) { checkPostcode(); return; }
     if (e.closest && e.closest('variant-selects')) setTimeout(sync, 0);
     refresh();
   });
@@ -542,14 +475,6 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
       stop();
       say(byName('Last number'), 'Check this: ' + r.text + ' is ' + r.n + ' vehicles, but the quantity below says ' + q.value + '. Change one so they match.');
       byName('Last number').focus(); return;
-    }
-    if (isFitted() && byName('Fitting postcode')) {
-      if (pc.key !== pcKey() || pc.zone === null) {
-        stop();
-        checkPostcode().then(function (ok) { if (ok) form().querySelector('[type="submit"]').click(); else byName('Fitting postcode').focus(); });
-        return;
-      }
-      if (!zoneResult()) { stop(); byName('Fitting postcode').focus(); }
     }
   }, true);
 

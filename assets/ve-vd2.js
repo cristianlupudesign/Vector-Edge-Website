@@ -32,8 +32,6 @@
   ];
   var ROLES = ['letter', 'accent', 'graphic', 'graphic2'];
   var LOGO_AT = [['', 'As the design has it'], ['lockup', 'Beside the name'], ['above', 'Above the name'], ['mark', 'In its own spot']];
-  var FIT = { lat: 51.566309, lng: -0.415905, roadFactor: 1.35, r1: 11, r2: 28, r3: 72,
-    bands: [{ name: 'Zone 1 · within ~30 min', price: 80 }, { name: 'Zone 2 · within ~1 hr', price: 110 }, { name: 'Zone 3 · within ~2 hrs', price: 140 }] };
 
   function $(id) { return document.getElementById(id); }
   function hexOf(n) { for (var i = 0; i < ORACAL.length; i++) if (ORACAL[i][0] === n) return ORACAL[i][1]; return '#000000'; }
@@ -607,7 +605,7 @@
       if (st.E[e.k].on) l.push(e.k === 'list' ? V.listItems({ E: st.E }).length + ' services' : e.k === 'name' || e.k === 'logo' ? 'your ' + e.k : e.k === 'qr' ? 'QR code' : e.n.toLowerCase());
     });
     if (D.stripe || D.livery) l.push('the stripes');
-    $('vd2-tline').textContent = 'On the ' + v.n.toLowerCase() + ' now: ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. ' + (!v.price ? 'Free mockup first, then a price.' : fitMode === 'fitted' && fitPriced && st.many < 2 ? '£' + price() + ' for all of it on ' + where + ', fitted.' : st.many > 1 ? (byHand() ? 'We price ' + st.many + ' together.' : '£' + deal().each + ' each for all of it on ' + where + ', ' + st.many + ' kits in the post.') : '£' + v.price + ' for all of it on ' + where + ', as a kit in the post.') + ' The services are examples: change them in step 03.';
+    $('vd2-tline').textContent = 'On the ' + v.n.toLowerCase() + ' now: ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. ' + (!v.price ? 'Free mockup first, then a price.' : fitMode === 'fitted' ? 'We fit it: free quote within 48 hours.' : st.many > 1 ? (byHand() ? 'We price ' + st.many + ' together.' : '£' + deal().each + ' each for all of it on ' + where + ', ' + st.many + ' kits in the post.') : '£' + v.price + ' for all of it on ' + where + ', as a kit in the post.') + ' The services are examples: change them in step 03.';
   }
   $('vd2-tmine').addEventListener('click', function () { Object.keys(st.own || {}).forEach(function (k) { st.E[k].v = st.own[k]; st.E[k].on = true; }); st.own = null; syncRows(); changed(true); });
 
@@ -641,32 +639,21 @@
   fsel.addEventListener('change', function () { st.font = fsel.value; changed(true); });
 
   /* ---------- 05 fitting + price + cart ---------- */
-  var fitMode = 'supply', fitCharge = 0, fitBand = '', fitPostcode = '', fitPriced = false, picked = false, fitFar = false, fitDrive = '', asked = false;
-  function price() { return (vehicle().price || 0) + (fitMode === 'fitted' && fitPriced ? fitCharge : 0); }
+  /* the kit in the post has a price here. Fitting never does: it goes to the quote form */
+  var fitMode = 'supply', picked = false;
   function updPrice() {
-    var v = vehicle(), can = !!v.price, q = deal(), hand = byHand(), n = st.many;
-    var wait = can && !hand && fitMode === 'fitted' && !fitPriced;   /* no postcode yet: the nearest zone's price, never the kit's under "fitted" */
-    $('vd2-add').classList.toggle('v4-hide', !can || hand || wait && fitFar);
-    $('vd2-kitnote').classList.toggle('v4-hide', !(can && picked && fitMode === 'supply'));
-    if (fitMode === 'fitted' && fitPriced) setFit('ok', '<strong>' + esc(fitPostcode) + '</strong>: ' + fitDrive + (n > 1 ? '. We price fitting ' + n + ' ' + unit(n) + ' as one job.' : '. Graphics £' + v.price + ' + fitting £' + fitCharge + ' = <strong>£' + price() + ' fitted</strong>. You approve the proof first, then we agree a day.'));
-    /* the yellow button follows what they chose: nothing yet or no price -> ask us; a choice with a price -> buy */
-    var buy = can && !hand && picked && (fitMode === 'supply' || fitPriced);
-    $('vd2-add').textContent = VEFiles.swapping() ? (slim.matches ? 'Save Change' : 'Save the Change') : fitMode === 'fitted' ? 'Buy It Fitted' : q ? 'Buy ' + n + ' Kits' : 'Buy the Kit';
-    $('vd2-quote').textContent = !can ? 'Get a Free Mockup' : hand ? (fitMode === 'fitted' ? 'Ask for a Price' : 'Get a Fleet Price') : buy ? 'Ask Us First' : wait && fitFar ? 'Ask for a Price' : slim.matches ? 'Fitted Price' : 'Get a Fitted Price';
+    var v = vehicle(), can = !!v.price, q = deal(), hand = byHand(), n = st.many, fit = fitMode === 'fitted';
+    $('vd2-add').classList.toggle('v4-hide', !can || hand || fit);
+    $('vd2-kitnote').classList.toggle('v4-hide', !(can && picked && !fit));
+    /* the yellow button follows what they chose: nothing yet, no price or fitting -> ask us; the kit -> buy */
+    var buy = can && !hand && picked && !fit;
+    $('vd2-add').textContent = VEFiles.swapping() ? (slim.matches ? 'Save Change' : 'Save the Change') : q ? 'Buy ' + n + ' Kits' : 'Buy the Kit';
+    $('vd2-quote').textContent = !can ? 'Get a Free Mockup' : hand && !fit ? 'Get a Fleet Price' : buy ? 'Ask Us First' : slim.matches ? 'Free Quote' : 'Get a Free Quote';
     $('vd2-add').classList.toggle('ghost', !buy); $('vd2-quote').classList.toggle('ghost', buy);
-    $('vd2-pp').textContent = !can ? 'Free mockup' : hand ? (fitMode === 'fitted' ? 'Ask us' : 'Fleet price') : wait && fitFar ? 'Ask us' : '£' + ((q ? q.total : price()) + (wait ? FIT.bands[0].price : 0));
-    $('vd2-pt').textContent = !can ? 'Quoted for your vehicle' : hand ? n + ' ' + unit(n) + (fitMode === 'fitted' ? ', fitted' : ' the same') : q ? n + ' kits, posted' : fitMode === 'fitted' ? (wait && !fitFar ? 'Fitted, from' : 'Fitted') : 'Kit, posted';
+    $('vd2-pp').textContent = !can ? 'Free mockup' : fit ? 'Free quote' : hand ? 'Fleet price' : '£' + (q ? q.total : v.price);
+    $('vd2-pt').textContent = !can ? 'Quoted for your vehicle' : fit ? (n > 1 ? n + ' ' + unit(n) + ', fitted by us' : 'Fitted by us') : hand ? n + ' ' + unit(n) + ' the same' : q ? n + ' kits, posted' : 'Kit, posted';
     tradeLine(); syncMany();
   }
-  var fitRes = $('vd2-fitresult');
-  function setFit(cls, html) { fitRes.className = 'vd2-fitresult ' + (cls ? cls + ' ved-note' + ({ err: ' is-error', warn: ' is-warn' }[cls] || '') : 'ved-sub'); fitRes.innerHTML = html; }
-  function miles(aLat, aLng, bLat, bLng) {
-    var tr = Math.PI / 180, dLat = (bLat - aLat) * tr, dLng = (bLng - aLng) * tr;
-    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(aLat * tr) * Math.cos(bLat * tr) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-    return 2 * 3958.8 * Math.asin(Math.sqrt(h));
-  }
-  function mins(mi) { return mi <= FIT.r1 ? Math.max(10, Math.round(30 * mi / FIT.r1)) : mi <= FIT.r2 ? Math.round(30 + 30 * (mi - FIT.r1) / (FIT.r2 - FIT.r1)) : Math.round(60 + 60 * (mi - FIT.r2) / (FIT.r3 - FIT.r2)); }
-  function drive(m) { if (m < 60) return 'about ' + Math.round(m / 5) * 5 + ' min away'; var h = Math.floor(m / 60), q = Math.round((m % 60) / 15) * 15; if (q === 60) { h++; q = 0; } return 'about ' + h + (q ? '¼½¾'.charAt(q / 15 - 1) : '') + ' hr' + (h > 1 || q ? 's' : '') + ' away'; }
   root.querySelectorAll('.vd2-fitopt').forEach(function (b) {
     b.addEventListener('click', function () {
       fitMode = b.getAttribute('data-fit'); picked = true; keepFit();
@@ -675,30 +662,13 @@
       updPrice();
     });
   });
-  function keepFit() { st.fit = { by: fitMode, at: fitPriced ? fitPostcode : '', band: fitBand, far: fitDrive }; save(); }
+  function postcode() { return $('vd2-postcode').value.trim().toUpperCase(); }
+  function keepFit() { st.fit = { by: fitMode, at: postcode() }; save(); }
+  $('vd2-postcode').addEventListener('input', function () { this.value = this.value.toUpperCase(); keepFit(); });
   if (st.fit) {
-    var was = st.fit, band = FIT.bands.filter(function (b) { return b.name === was.band; })[0];
-    if (was.at && band) { fitPostcode = $('vd2-postcode').value = was.at; fitBand = band.name; fitCharge = band.price; fitDrive = was.far; fitPriced = true; }
-    root.querySelector('.vd2-fitopt[data-fit="' + (was.by === 'fitted' ? 'fitted' : 'supply') + '"]').click();
+    $('vd2-postcode').value = st.fit.at || '';
+    root.querySelector('.vd2-fitopt[data-fit="' + (st.fit.by === 'fitted' ? 'fitted' : 'supply') + '"]').click();
   }
-  function checkPostcode() {
-    var raw = ($('vd2-postcode').value || '').replace(/\s+/g, '').toUpperCase();
-    var full = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(raw), out = /^[A-Z]{1,2}\d[A-Z\d]?$/.test(raw);
-    fitFar = false;
-    if (!full && !out) { fitPriced = false; setFit('err', '<b>Check the postcode:</b> it doesn’t look like a UK one. Type all of it, for example <span class="ve-code">HA4 8NQ</span>.'); updPrice(); return; }
-    setFit('', 'Checking…');
-    fetch((full ? 'https://api.postcodes.io/postcodes/' : 'https://api.postcodes.io/outcodes/') + raw).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.status !== 200 || !d.result || d.result.latitude == null) { fitPriced = false; setFit('err', '<b>Check the postcode:</b> we couldn’t find it. Type it again.'); updPrice(); return; }
-      fitPostcode = d.result.postcode || d.result.outcode + ' area';
-      var mi = miles(FIT.lat, FIT.lng, d.result.latitude, d.result.longitude) * FIT.roadFactor, m = mins(mi), idx = mi <= FIT.r1 ? 0 : mi <= FIT.r2 ? 1 : mi <= FIT.r3 ? 2 : 3;
-      if (idx === 3) { fitPriced = false; fitFar = true; setFit('warn', '<b>Too far to fit:</b> ' + esc(fitPostcode) + ' is further than we normally travel. Choose <strong>I fit it myself</strong>, or press the button below and we will tell you what we can do.'); updPrice(); return; }
-      var b = FIT.bands[idx]; fitBand = b.name; fitCharge = b.price; fitPriced = true; fitDrive = drive(m); keepFit();
-      updPrice();
-    }).catch(function () { fitPriced = false; setFit('err', '<b>Not checked:</b> the postcode search is not answering. Message us your postcode and we’ll confirm the price.'); updPrice(); });
-  }
-  $('vd2-pccheck').addEventListener('click', checkPostcode);
-  $('vd2-postcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkPostcode(); } });
-  $('vd2-postcode').addEventListener('input', function () { this.value = this.value.toUpperCase(); if (fitPriced || fitFar) { fitPriced = fitFar = false; setFit('', '<b>Still to do:</b> press Check for the new fitting price.'); updPrice(); } });
 
   /* the logo restored from a previous visit only exists as a data URL */
   function dataBlob(d) {
@@ -719,7 +689,7 @@
   function byHand() { var q = deal(); return st.many > 1 && !!vehicle().price && (fitMode === 'fitted' || !q || !q.variant); }
   function priceSaid() {
     var q = deal();
-    return q ? pounds(q.total) + ' for ' + st.many + ' kits, posted' + (q.variant ? '' : ' (over £1,000, so we price it)') : '£' + price() + (fitPriced && fitMode === 'fitted' ? ' fitted' : ' for the kit, posted');
+    return q ? pounds(q.total) + ' for ' + st.many + ' kits, posted' + (q.variant ? '' : ' (over £1,000, so we price it)') : '£' + vehicle().price + ' for the kit, posted';
   }
   /* a number on each van: the race / fleet number of step 03 is the first one, the others count up from it (7, 8, 9 or 007, 008, 009 or
      KV-1042, KV-1043, KV-1044) */
@@ -739,7 +709,7 @@
     $('vd2-many-q').textContent = 'How many ' + unit(2) + ' like this?';
     $('vd2-many').querySelectorAll('button').forEach(function (x, i) { pick(x, i + 1 === n); });
     $('vd2-many-line').textContent = n < 2 ? 'Three or more the same, posted: 10% off each.' : !b ? 'We price the ' + n + ' together, with your free mockup.' :
-      fitMode === 'fitted' ? 'Fitting ' + n + ' ' + unit(n) + ' is one job, so we price it by hand: press Ask us for a price.' + (q && q.variant ? ' Or take the kits by post: ' + pounds(q.total) + ' for ' + n + '.' : '') :
+      fitMode === 'fitted' ? 'Fitting ' + n + ' ' + unit(n) + ' is one job: press Get a Free Quote.' + (q && q.variant ? ' Or take the kits by post: ' + pounds(q.total) + ' for ' + n + '.' : '') :
       !q || !q.variant ? n + ' kits at £' + (q ? q.each : b) + ' come to ' + pounds(q ? q.total : b * n) + '. Over £1,000 we price it with you: press Get a fleet price.' :
       n + ' kits at £' + q.each + ', posted: ' + pounds(q.total) + '.' + (n > 2 ? ' One alone is £' + b + '.' : ' From three the same, 10% off each.');
     $('vd2-many-more').classList.toggle('v4-hide', n < 2);
@@ -856,7 +826,6 @@
     if (!logoFile && !logoData && !badges.length && !V.ELEMENTS.some(function (e) { return e.k !== 'logo' && st.E[e.k].on && st.E[e.k].v; })) return ['Still to do: there is nothing on it yet. Add your phone number or website, or upload your logo.', null, true];
     if (st.many > 1 && regs().length > st.many) return [$('vd2-regs-note').textContent, $('vd2-regs')];
     if (!st.make && !st.reg && !vehicle().size && !(st.many > 1 && regs().length)) return ['Still to do: add your make and model, or just your registration, so we cut it to fit.', $('vd2-make')];
-    if (fitMode === 'fitted' && !fitPriced) return ['Still to do: type your postcode and press Check for the fitted price, or choose I fit it myself.', $('vd2-postcode')];
   }
   function goTo(no) { say(no[0]); if (no[1]) { no[1].focus({ preventScroll: true }); no[1].scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
   VEFiles.ready(missing, $('vd2-add'));
@@ -874,10 +843,10 @@
     }
     if (sizeWrong()) return;
     if (no) return goTo(no);
-    var q = deal(), total = q ? q.total : price(), id = byHand() ? null : q ? q.variant : (CFG.variants || {})[total];
+    var q = deal(), total = q ? q.total : vehicle().price, id = byHand() ? null : q ? q.variant : (CFG.variants || {})[total];
     if (!id) { say('Not on sale online yet: send us this design and we’ll price it.'); return; }
-    /* first on the list, so the cart shows it without "See all the details": a visit or a parcel */
-    var p = Object.assign({ Fitting: fitMode === 'fitted' ? 'Fitted by us at ' + fitPostcode + ' (' + fitBand + ', +£' + fitCharge + ')' : 'Kit posted to you, you fit it' }, brief());
+    /* first on the list, so the cart shows it without "See all the details" */
+    var p = Object.assign({ Fitting: 'Kit posted to you, you fit it' }, brief());
     p['Designer price'] = '£' + total;
     if (q) p = Object.assign({ Product: (st.veh === 'trailer' ? 'Trailer' : 'Van') + ' graphics kit' }, p, { 'Unit price': '£' + q.each.toFixed(2), 'Price': '£' + total.toFixed(2), _editor: 'van' });   /* what the cart and the workshop read on a price-each line */
     var up = uploads(), mine = {};
@@ -895,17 +864,11 @@
   });
   $('vd2-quote').addEventListener('click', function (e) {
     e.preventDefault();
-    /* most postcodes are priced on this page: show where, once. The next press sends us the design */
-    if (vehicle().price && !asked && !fitPriced && !(byHand() && fitMode !== 'fitted') && !(picked && fitMode === 'supply') && !$('vd2-postcode').value.trim()) {
-      asked = true; root.querySelector('.vd2-fitopt[data-fit="fitted"]').click();
-      $('vd2-postcode').scrollIntoView({ block: 'center' }); $('vd2-postcode').focus({ preventScroll: true });
-      say(st.many > 1 ? 'Still to do: type your postcode, so we can price fitting ' + st.many + ' ' + unit(2) + '. Then press again to send us the design.' : 'Still to do: type your postcode and press Check, and the fitted price shows here. Or press again to send us the design.'); return;
-    }
     if (sizeWrong()) return;
     if (st.E.name.v || logoImg) dropEmpty(emptyLines());
     var up = uploads(), vars = CFG.variants || {};
     say('Saving your design…');
-    var pc = fitPostcode || $('vd2-postcode').value.trim().toUpperCase();
+    var pc = postcode();
     var url = this.getAttribute('href'), p = brief(), pic = canvas.toDataURL('image/jpeg', .7);
     p.Fitting = byHand() && !picked ? 'Please price it posted and fitted' + (pc ? ' at ' + pc : '') : fitMode === 'fitted' || !picked ? 'Please price it fitted' + (pc ? ' at ' + pc : '') : 'I will fit it myself';
     if (vehicle().price) p['Price shown online'] = priceSaid();
