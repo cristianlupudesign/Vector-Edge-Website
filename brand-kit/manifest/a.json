@@ -45,14 +45,16 @@
   "group": "Stationery",
   "size": "A4 · 210×297 mm (no bleed) · quote, how the job works, invoice",
   "outputs": [
-   "print/05-quote-invoice.pdf"
+   "print/05-quote-invoice.pdf|To print",
+   "digital/fill-in/vector-edge-quote-and-invoice.pdf|To type in"
   ],
   "previews": [
    "previews/05-quote-invoice-1.png",
    "previews/05-quote-invoice-2.png",
    "previews/05-quote-invoice-3.png"
   ],
-  "notes": "Page 1 is the quote. Page 2 goes on the back of it: changes, paying, cancelling, and what happens if a letter lifts. Page 3 is the invoice. The preview shows [placeholders]. Your own copies, with your name and address, were sent to you in the chat, not put here. Bank details are still to fill in."
+  "notes": "Page 1 is the quote. Page 2 goes on the back of it: changes, the deposit (30% or £150, whichever is higher), cancelling, and the rules of the 6-month free fix. Page 3 is the invoice. The preview shows [placeholders]. Your own copies, with your name and address, were sent to you in the chat, not put here. Bank details are still to fill in.",
+  "now": 7
  },
  {
   "src": "07-id-badge.html",
@@ -95,5 +97,19 @@
    "previews/09-brand-guidelines-16.png"
   ],
   "notes": "Start here. One page shows how a front, a reading side, a form and the website are built from the same parts. Then the logo, colours, fonts, the website and its parts, the measured parts for print, what people need to know before they order, how we sound (with a list of lines not to use), pictures, offer and facts, and the seventeen design rules. CMYK and Pantone values are starting points: check them against a printed swatch before a large run."
+ },
+ {
+  "src": "09b-daily-guide.html",
+  "title": "Daily guide, one page",
+  "group": "Logos and guidelines",
+  "size": "A4 · 210×297 mm, no bleed",
+  "outputs": [
+   "print/09b-daily-guide.pdf"
+  ],
+  "previews": [
+   "previews/09b-daily-guide-1.png"
+  ],
+  "notes": "For the wall. Colours, fonts, logo do and don’t, the facts word for word, and what to send when. If a fact changes, change it here, in the guidelines and on the website the same day.",
+  "now": 1
  }
 ]

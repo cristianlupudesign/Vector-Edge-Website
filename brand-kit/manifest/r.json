@@ -132,7 +132,7 @@
     "artwork/55b-round-pictures-4-for-sites.png|Labels, signs, wayfinding"
    ],
    "From the workshop": [
-    "artwork/55b-round-pictures-5-mockup-48-hours.png|Free mockup & price in 48 hours",
+    "artwork/55b-round-pictures-5-mockup-2-working-days.png|Free mockup & price in 2 working days",
     "artwork/55b-round-pictures-5-make-it-fit-it.png|We make it. We fit it",
     "artwork/55b-round-pictures-5-the-numbers.png|Three facts about us",
     "artwork/55b-round-pictures-5-send-your-logo.png|Got a logo? Send it on WhatsApp",
@@ -218,7 +218,21 @@
    "assets/qr/guide-signs.svg|Guide: Signs and plaques",
    "assets/qr/guide-tags.svg|Guide: NFC and QR tags",
    "assets/qr/guide-workwear.svg|Guide: Workwear and kit",
-   "assets/qr/guide-fitted.svg|Guide: Fitted by us"
+   "assets/qr/guide-fitted.svg|Guide: Fitted by us",
+   "assets/qr/whatsapp-flyer.svg|WhatsApp: flyer",
+   "assets/qr/whatsapp-van-leaflet.svg|WhatsApp: van leaflet",
+   "assets/qr/whatsapp-window-leaflet.svg|WhatsApp: window leaflet",
+   "assets/qr/whatsapp-business-card.svg|WhatsApp: business card",
+   "assets/qr/whatsapp-price-list.svg|WhatsApp: price list",
+   "assets/qr/whatsapp-review-card.svg|WhatsApp: review card",
+   "assets/qr/whatsapp-aftercare.svg|WhatsApp: aftercare leaflet",
+   "assets/qr/whatsapp-swatches.svg|WhatsApp: swatch card",
+   "assets/qr/whatsapp-poster.svg|WhatsApp: window poster",
+   "assets/qr/whatsapp-banner.svg|WhatsApp: roller banner",
+   "assets/qr/whatsapp-a-board.svg|WhatsApp: A-board",
+   "assets/qr/whatsapp-a-board-vans.svg|WhatsApp: A-board, vans",
+   "assets/qr/whatsapp-a-board-windows.svg|WhatsApp: A-board, windows",
+   "assets/qr/whatsapp-notice.svg|WhatsApp: signwriter at work board"
   ],
   "previews": [
    "assets/qr/website.svg",
@@ -232,6 +246,6 @@
    "Review page",
    "Every fitting guide"
   ],
-  "notes": "Keep the white margin round the code, four of its small squares wide. Dark code on a light ground only, because many phones can’t read a light code on a dark ground."
+  "notes": "Keep the white margin round the code, four of its small squares wide. Dark code on a light ground only, because many phones can’t read a light code on a dark ground. The “WhatsApp:” codes open a chat with a message that names the piece it came from."
  }
 ]

@@ -1,16 +1,29 @@
 [
  {
   "src": "53-phone-cards.html",
+  "title": "“Photos to send” card",
+  "group": "To send by email and WhatsApp",
+  "size": "1080×1350 px",
+  "outputs": [
+   "artwork/53-phone-cards-photos-to-send.png|Photos to send"
+  ],
+  "previews": [
+   "artwork/53-phone-cards-photos-to-send.png"
+  ],
+  "notes": "Send it with the first message when someone asks for a price. It shows which photos, sizes and files we need for the mockup.",
+  "now": 11
+ },
+ {
+  "src": "53-phone-cards.html",
   "title": "Phone cards",
   "group": "To send by email and WhatsApp",
-  "size": "1080×1350 px · 11 pictures",
+  "size": "1080×1350 px · 10 pictures",
   "outputs": [
    "artwork/53-phone-cards-what-we-do.png",
    "artwork/53-phone-cards-prices-vans.png",
    "artwork/53-phone-cards-prices-windows.png",
    "artwork/53-phone-cards-prices-stickers-signs-workwear.png",
    "artwork/53-phone-cards-how-it-works.png",
-   "artwork/53-phone-cards-photos-to-send.png",
    "artwork/53-phone-cards-where-we-fit.png",
    "artwork/53-phone-cards-before-we-fit.png",
    "artwork/53-phone-cards-aftercare.png",
@@ -23,14 +36,13 @@
    "artwork/53-phone-cards-prices-windows.png",
    "artwork/53-phone-cards-prices-stickers-signs-workwear.png",
    "artwork/53-phone-cards-how-it-works.png",
-   "artwork/53-phone-cards-photos-to-send.png",
    "artwork/53-phone-cards-where-we-fit.png",
    "artwork/53-phone-cards-before-we-fit.png",
    "artwork/53-phone-cards-aftercare.png",
    "artwork/53-phone-cards-review.png",
    "artwork/53-phone-cards-business-card.png"
   ],
-  "notes": "Pictures sized for a phone screen: prices, how it works, the photos you need, where we fit, before fitting day, aftercare and the review. Send one instead of typing it out. They also work as Instagram posts."
+  "notes": "Pictures sized for a phone screen: prices, how it works, where we fit, before fitting day, aftercare and the review. Send one instead of typing it out. They also work as Instagram posts."
  },
  {
   "src": "54-email-banners.html",
@@ -63,7 +75,8 @@
   "outputs": [
    "digital/send/vector-edge-price-list.pdf",
    "digital/send/vector-edge-flyer.pdf",
-   "digital/send/vector-edge-leaflet.pdf",
+   "digital/send/vector-edge-van-leaflet.pdf",
+   "digital/send/vector-edge-window-leaflet.pdf",
    "digital/send/vector-edge-aftercare-leaflet.pdf",
    "digital/send/vector-edge-gift-voucher.pdf",
    "digital/send/vector-edge-referral-card.pdf"

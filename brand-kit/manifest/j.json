@@ -5,14 +5,16 @@
   "group": "On the job",
   "size": "A4 · 3 pages · no bleed",
   "outputs": [
-   "print/40-job-paperwork.pdf"
+   "print/40-job-paperwork.pdf|To print",
+   "digital/fill-in/vector-edge-job-sheets.pdf|To type in"
   ],
   "previews": [
    "previews/40-job-paperwork-1.png",
    "previews/40-job-paperwork-2.png",
    "previews/40-job-paperwork-3.png"
   ],
-  "notes": "Page 1 is a site survey and measure sheet, with van outlines for offside, nearside and rear to write sizes on, a 5 mm grid for windows and signs, a checklist, and a box for damage that is already there, which the customer signs before you start. Page 2 is design proof approval: staple or print the mockup in the box and get it signed before you cut. Page 3 is the job handover and sign-off on the day, including balance paid and whether you can show photos of the job. Print single pages on any office printer, or keep a clipboard pad in the van. On a tablet, you can write on the PDF with any annotation app."
+  "notes": "Page 1 is a site survey and measure sheet, with van outlines for offside, nearside and rear to write sizes on, a 5 mm grid for windows and signs, a checklist, and a box for damage that is already there, which the customer signs before you start. Page 2 is design proof approval: staple or print the mockup in the box and get it signed before you cut. It has the deposit rules on it. Page 3 is the job handover and sign-off on the day, including balance paid and whether you can show photos of the job. It has the free fix rules on it. Print single pages on any office printer, or keep a clipboard pad in the van. On a tablet, you can write on the PDF with any annotation app.",
+  "now": 8
  },
  {
   "src": "41a-windscreen-hang-tag.html",

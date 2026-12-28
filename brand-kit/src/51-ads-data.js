@@ -15,7 +15,7 @@ window.VE_PIC = (n) => n.includes('/') ? n : (n.startsWith('scene') || n.startsW
 (function () {
   const H = (h) => h.replace('<b>', '<span class="hi">').replace('</b>', '</span>');
   const logo = () => `<img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">`;
-  const foot = (c) => `<div class="k-foot ${c}"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup & price in 48 hours<br>vectoredge.co.uk</div></div>`;
+  const foot = (c) => `<div class="k-foot ${c}"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup & price<br>in 2 working days</div></div>`;
   const pic = (src, pos, cap) => `<img class="pic" src="${VE_PIC(src)}" alt="" style="object-position:${pos}"><div class="pw"><div class="k-cap">${cap || 'Example design'}</div></div>`;
   const price = (p) => p[0] === '£' ? `<small>From</small>${p}` : p;
   const build = {

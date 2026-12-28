@@ -41,7 +41,7 @@
  },
  {
   "src": "22-van-livery.html",
-  "title": "Van livery",
+  "title": "Our own van",
   "group": "Van and signs",
   "size": "A3 landscape · 3 pages",
   "outputs": [
@@ -52,7 +52,8 @@
    "previews/22-van-livery-2.png",
    "previews/22-van-livery-3.png"
   ],
-  "notes": "Cut-vinyl livery for Vector Edge's own van (not a wrap): both sides (nearside laid out separately so nothing reads mirrored), rear doors with QR panel, front sunstrip and bonnet mark, plus a vinyl cutting spec with sizes. Drawn on a generic MWB high-roof van (≈ 5.4 × 2.5 m). Measure the real van and scale before cutting; keep the sunstrip out of the wiper-swept area."
+  "notes": "Cut-vinyl livery for Vector Edge's own van (not a wrap): both sides (nearside laid out separately so nothing reads mirrored), rear doors with QR panel, front sunstrip and bonnet mark, plus a vinyl cutting spec with sizes. Drawn on a generic MWB high-roof van (≈ 5.4 × 2.5 m). Measure the real van and scale before cutting; keep the sunstrip out of the wiper-swept area.",
+  "now": 2
  },
  {
   "src": "23-magnetic-door-sign.html",
@@ -80,7 +81,7 @@
   "previews": [
    "previews/24-a-board-1.png"
   ],
-  "notes": "Pavement A-frame insert: headline, services, phone and QR (links to vectoredge.co.uk). Content is kept 25 mm in from the trim because A-board frames cover the edge. Print on 1 mm PVC or poster paper behind a clear cover."
+  "notes": "Pavement A-frame insert: headline, services, phone and QR that opens WhatsApp. Content is kept 25 mm in from the trim because A-board frames cover the edge. Print on 1 mm PVC or poster paper behind a clear cover."
  },
  {
   "src": "25-site-board.html",

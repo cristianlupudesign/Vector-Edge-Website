@@ -11,21 +11,39 @@
    "previews/10-flyer-a5-1.png",
    "previews/10-flyer-a5-2.png"
   ],
-  "notes": "The van on the front is an example. Swap it for one of your own photos (300 dpi at 154×76 mm). Print on 350 gsm silk, double-sided; PDF page 1 = front, page 2 = back."
+  "notes": "The van on the front is an example. Swap it for one of your own photos (300 dpi at 154×76 mm). Print on 350 gsm silk, double-sided; PDF page 1 = front, page 2 = back. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py)."
  },
  {
   "src": "11-leaflet-dl.html",
-  "title": "DL leaflet: van lettering and packages",
+  "title": "Van leaflet",
   "group": "Leaflets, posters and cards",
   "size": "DL · 99×210 mm + 3 mm bleed",
   "outputs": [
-   "print/11-leaflet-dl.pdf"
+   "print/11-leaflet-dl.pdf|For the printer",
+   "digital/send/vector-edge-van-leaflet.pdf|To send by email or WhatsApp"
   ],
   "previews": [
    "previews/11-leaflet-dl-1.png",
    "previews/11-leaflet-dl-2.png"
   ],
-  "notes": "The van on the front is an example: swap it for a van you fitted. The package list and the free-fix promise come from the van page on the website, so keep them in step. The QR goes to /pages/van-that-sells. 170–350 gsm silk."
+  "notes": "The van on the front is an example: swap it for a van you fitted. The package list and the free-fix promise come from the van page on the website, so keep them in step. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py). 170–350 gsm silk.",
+  "now": 4
+ },
+ {
+  "src": "11b-leaflet-windows.html",
+  "title": "Window leaflet",
+  "group": "Leaflets, posters and cards",
+  "size": "DL · 99×210 mm + 3 mm bleed",
+  "outputs": [
+   "print/11b-leaflet-windows.pdf|For the printer",
+   "digital/send/vector-edge-window-leaflet.pdf|To send by email or WhatsApp"
+  ],
+  "previews": [
+   "previews/11b-leaflet-windows-1.png",
+   "previews/11b-leaflet-windows-2.png"
+  ],
+  "notes": "For shops, in the same style as the van leaflet. The shop front is an example and says so: swap it for a window you have done (105×62 mm at 300 dpi). The prices are for what we post, the same as on the website. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py). 170–350 gsm silk.",
+  "now": 5
  },
  {
   "src": "12-window-poster-a3.html",
@@ -38,7 +56,7 @@
   "previews": [
    "previews/12-window-poster-a3-1.png"
   ],
-  "notes": "Single-sided. For a shop window, print on 200 gsm silk or as a self-adhesive poster; QR links to vectoredge.co.uk."
+  "notes": "Single-sided. For a shop window, print on 200 gsm silk or as a self-adhesive poster; The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py)."
  },
  {
   "src": "13-price-list-a5.html",
@@ -52,7 +70,7 @@
    "previews/13-price-list-a5-1.png",
    "previews/13-price-list-a5-2.png"
   ],
-  "notes": "Side 1 is van kits and window film. Side 2 is stickers, banners, door magnets, signs and workwear. Every price is for something we post, and is the one on the website: change both together. Fitted work has no price on it, only the free quote."
+  "notes": "Side 1 is van kits and window film. Side 2 is stickers, banners, door magnets, signs and workwear. Every price is for something we post, and is the one on the website: change both together. Fitted work has no price on it, only the free quote. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py)."
  },
  {
   "src": "14-referral-card.html",
@@ -66,7 +84,7 @@
    "previews/14-referral-card-1.png",
    "previews/14-referral-card-2.png"
   ],
-  "notes": "The back has write-in boxes for 'Recommended by' and 'For', so use an uncoated or matt stock so it takes a pen. No reward amount is stated; decide your referral thank-you before handing out."
+  "notes": "The back has write-in boxes for 'Recommended by' and 'For', so use an uncoated or matt stock so it takes a pen. The front tells the person who passes it on what they get: a £25 voucher when their friend books and pays for a fitted job, valid 12 months. The back is for the friend."
  },
  {
   "src": "15-review-card.html",
@@ -80,7 +98,8 @@
    "previews/15-review-card-1.png",
    "previews/15-review-card-2.png"
   ],
-  "notes": "The QR goes to vectoredge.co.uk/pages/review, your review page, which sends people to Google. You can change where that page leads at any time without reprinting."
+  "notes": "The QR goes to vectoredge.co.uk/pages/review, your review page, which sends people to Google. You can change where that page leads at any time without reprinting. The code on the back opens WhatsApp for the next job. Give the card to everyone, and never offer anything for a review.",
+  "now": 10
  },
  {
   "src": "16-roller-banner.html",
@@ -93,7 +112,7 @@
   "previews": [
    "previews/16-roller-banner-1.png"
   ],
-  "notes": "Vector PDF at full size. Bottom 200 mm sits in the cassette: only background colour there. Check your banner supplier's exact base allowance and bleed before ordering."
+  "notes": "Vector PDF at full size. Bottom 200 mm sits in the cassette: only background colour there. Check your banner supplier's exact base allowance and bleed before ordering. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py)."
  },
  {
   "src": "17-stickers.html",
@@ -126,6 +145,6 @@
    "previews/19-gift-voucher-1.png",
    "previews/19-gift-voucher-2.png"
   ],
-  "notes": "Write-in value, To/From, code, expiry and signature. Redemption terms on the back ('Not exchangeable for cash', etc.) are suggested wording: confirm they match how you want vouchers to work. Number codes sequentially and keep a log."
+  "notes": "£25, valid 12 months. Write in To, From, the code and the last day, then sign it. It is the thank-you for someone who recommended us, once the job they sent is fitted and paid. The rules are on the back: £25 off the price, one voucher for each job, not for cash. Number the codes in order and keep a list."
  }
 ]

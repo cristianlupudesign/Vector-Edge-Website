@@ -59,12 +59,13 @@
   .touch .ph { font: 400 17pt/1 var(--ve-display); }
   .back .k-f { min-height: 18mm; }
   .back .k-foot { padding-left: 6mm; padding-right: 6mm; }
-  .back .k-foot .logo { width: 34mm; }
+  .back .k-foot .k-scan { width: 22mm; } .back .k-foot .k-scan .k-q { width: 20.5mm; margin: 0 auto; padding: 2mm; }
   .back .k-foot .k-t { margin-bottom: .8mm; }
 
   /* inside */
   .last .k-card { margin-top: 4mm; }
-  .last .photo { position: absolute; left: 0; right: 0; bottom: 34mm; height: 61mm; border-top: .25mm solid var(--ve-rule); background: url(../assets/web/example-van-valeter.svg) 50% 52% / 112mm auto; }
+  .rules ul { list-style: none; margin-top: 2mm; }
+  .rules li { padding-bottom: 1.6mm; }
   .strip { padding: 0; gap: 0; display: grid; grid-template-columns: 103mm 100mm 100mm; align-items: center; padding-bottom: 3mm; }
   .strip > div:nth-child(1) { padding: 0 6mm 0 9mm; display: flex; gap: 5mm; align-items: center; }
   .strip > div:nth-child(2) { padding: 0 6mm; }
@@ -87,19 +88,19 @@
       <ul class="tips k-txt">
         <li><div class="k-t">Hold off washing</div>No washing, car wash or window cleaning for a week. Let the adhesive settle.</li>
         <li><div class="k-t">Tiny water bubbles</div>Graphics fitted wet can show tiny water bubbles at first. They usually clear on their own within a few days, especially on glass.</li>
-        <li><div class="k-t">Don’t pick at edges</div>If an edge lifts or a bubble stays put, leave it alone. Call us and we’ll sort it.</li>
+        <li><div class="k-t">Don’t pick at edges</div>If an edge lifts or a bubble stays put, leave it alone and send us a photo.</li>
       </ul>
       <h2 class="k-h3 normal">What’s normal</h2>
       <ul class="tips k-txt">
         <li><div class="k-t">Slow fading over years</div>All outdoor vinyl softens in colour over its life. That’s normal wear.</li>
-        <li><div class="k-t">Call us early</div>If an edge lifts, the vinyl cracks or it starts to peel well before its time, send us a photo and we’ll take a look.</li>
+        <li><div class="k-t">Call us early</div>If an edge lifts, the vinyl cracks or it starts to peel, send us a photo within 7 days of noticing it.</li>
       </ul>
       <div class="k-card k-txt" style="margin-top:3mm"><div class="k-t">About 5 years outdoors in black or white</div>About 4 in most colours. Printed parts are laminated.</div>
     </div>
 
     <!-- back panel -->
     <div class="panel b back">
-      <div class="hd"><h2 class="k-h2">Happy with<br>the job?</h2></div>
+      <div class="hd"><h2 class="k-h2">How did<br>we do?</h2></div>
       <div class="k-card review">
         <div class="q"><img src="../assets/qr/review.svg" alt="Review QR"></div>
         <p class="k-txt">Scan to leave us a quick review. It helps a small local business more than you’d think.</p>
@@ -114,7 +115,7 @@
       <div class="k-f"><b>Job / date fitted</b></div>
       <div class="k-foot">
         <div class="k-say"><div class="k-t">vectoredge.co.uk</div>Vans, shop windows, office glass, signs and stickers.</div>
-        <div class="k-scan"><div class="k-q"><img src="../assets/qr/website.svg" alt="Website QR"></div></div>
+        <div class="k-scan"><div class="k-q"><img src="../assets/qr/whatsapp-aftercare.svg" alt="QR code that opens WhatsApp"></div><span>Scan to WhatsApp us</span></div>
       </div>
     </div>
 
@@ -166,14 +167,21 @@
         <li><div class="k-t">Removes cleanly</div>Our vinyl comes off cleanly when it’s time. Let us take it off so the paint is looked after.</li>
         <li><div class="k-t">Your design stays on file</div>We’ll re-fit it to your next van. You only pay for print and fitting.</li>
       </ul>
-      <div class="k-card k-txt">Not sure about a product or a cleaning method? Ask us first. It’s quicker than fixing it.</div>
-      <!-- swap for one of your own photos: 100 × 61 mm, a van being washed by hand, or a finished van -->
-      <div class="photo"><div class="k-cap">Example design</div></div>
+      <div class="k-card k-txt rules"><h2 class="k-h3">Free fix for 6 months</h2><ul>
+        <li>It covers letters or film we fitted that lift, peel or bubble.</li>
+        <li>Send us a photo within 7 days of noticing it. We come back and fix or replace that part free.</li>
+        <li>It doesn’t cover washing in the first week, jet washing closer than 50 cm, scraping, strong chemicals, accidents, or changes made by someone else.</li>
+        <li>It doesn’t cover rust, flaking or fresh paint that we warned you about before fitting.</li>
+        <li>It doesn’t cover normal fading, or kits you fitted yourself.</li>
+        <li>After 6 months, we quote for the repair.</li>
+        <li>Your legal rights stay the same.</li>
+      </ul></div>
+      <p class="k-txt k-soft" style="margin-top:4mm">Not sure about a cleaning product? Ask us first.</p>
     </div>
 
     <div class="k-foot strip">
-      <div><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><p class="k-say">Designed, cut and<br>fitted in-house.</p></div>
-      <div><div class="k-t">Something not right?</div><p class="k-say">Send a photo of it on WhatsApp, or email<br>support@vectoredge.co.uk.</p></div>
+      <div><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><p class="k-say">Designed, made<br>and fitted by us.</p></div>
+      <div><div class="k-t">Something not right?</div><p class="k-say">Send us a photo on WhatsApp,<br>or call.</p></div>
       <div><span class="k-phone">07348 580 359</span><p class="k-say">Call or WhatsApp</p></div>
     </div>
 

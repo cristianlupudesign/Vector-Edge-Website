@@ -1,5 +1,6 @@
 """Build the brand kit catalogue page (catalogue-build/vector-edge-brand-kit.html) from manifest/*.json.
 Run from anywhere: python3 brand-kit/tools/catalogue/make_catalogue.py  (needs Pillow).
+"now": 1, 2, 3 ... in the manifest puts a piece in "Use now" at the top, in that order. Everything else is below "Later", on its shelf ("group").
 In the manifest a file can have the name to show after a bar: "print/56-labels.pdf|A6 labels". "sets" is for many pictures in
 groups: {"Vans and cars": ["artwork/a.png|Van lettering", ...]}, one fold per group with a Save button under every picture and
 one for all of them. "save_as" is how their saved names begin. The page on claude.ai can hold 512 files, so each group is one file."""
@@ -11,11 +12,13 @@ os.makedirs(OUT+'/img',exist_ok=True)
 items=[]
 for f in sorted(glob.glob(KIT+'/manifest/*.json')):
     items+=json.load(open(f))
-ORDER=['Logos and guidelines','To send by email and WhatsApp','Ads and posts','Stationery','Leaflets, posters and cards','Stickers and labels','Packaging and orders','On the job','Workwear and streetwear','Van and signs']
+NOW='Use now'
+ORDER=[NOW,'Logos and guidelines','To send by email and WhatsApp','Ads and posts','Stationery','Leaflets, posters and cards','Stickers and labels','Packaging and orders','On the job','Workwear and streetwear','Van and signs']
 def gkey(g):
     return ORDER.index(g) if g in ORDER else len(ORDER)
 groups={}
-for it in items: groups.setdefault(it['group'],[]).append(it)
+for it in items: groups.setdefault(NOW if 'now' in it else it['group'],[]).append(it)
+groups[NOW].sort(key=lambda it: it['now'])
 files={}
 def thumb(p):
     src=os.path.join(KIT,p); name=os.path.basename(p)
@@ -79,6 +82,7 @@ def set_folds(it):
         out+=f'<details class="more set" data-pack="{rel}" data-zip="{own}{slug or "pictures"}.zip"><summary>{esc(name)+": " if name else "All "}{len(ps)} pictures</summary><ul class="files"><li><button type="button" class="save">Save</button><span>All {len(ps)} in one file <small>ZIP, {size(total)}</small></span></li></ul><p class="state" role="status"></p><div class="shots"></div></details>'
     return out
 def size(b): return f'{b/1048576:.1f} MB' if b>=1048576 else f'{max(1,round(b/1024))} KB'
+LEAD='<p class="lead">What you need to win a van or window job and finish it. The rest is under Later.</p>'
 secs=[]; nav=[]; count=0
 for g in sorted(groups,key=gkey):
     gid=re.sub(r'[^a-z0-9]+','-',g.lower())
@@ -97,14 +101,15 @@ for g in sorted(groups,key=gkey):
   {save_list(it)}
   {notes}
 </article>''')
-    secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{esc(g)}</span><em>{len(groups[g])}</em></h2><div class="grid">{"".join(cards)}</div></div></section>')
+    secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{esc(g)}</span><em>{len(groups[g])}</em></h2>{LEAD if g==NOW else ""}<div class="grid">{"".join(cards)}</div></div></section>')
 def copy_cards(rows):
     return '<div class="grid words">'+''.join(f'<article class="item word"><header><h3>{esc(t)}</h3></header><p>{esc(x)}</p><button type="button" class="save copy">Copy</button></article>' for t,x in rows)+'</div>'
 extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{title}</span><em>{len(rows)}</em></h2>{copy_cards(rows)}</div></section>', f'<a href="#{gid}">{title}</a>')
 def put_after(after,part):
     i=next((k for k,s in enumerate(secs) if s.startswith(f'<section id="{after}"')),len(secs)-1); secs.insert(i+1,part[0]); nav.insert(i+1,part[1])
 msgs=KIT+'/digital/messages.json'
-if os.path.exists(msgs): put_after('to-send-by-email-and-whatsapp',extra('messages','Messages to copy',[(m['title'],m['text']) for m in json.load(open(msgs))]))
+if os.path.exists(msgs): put_after('use-now',extra('messages','WhatsApp messages',[(m['title'],m['text']) for m in json.load(open(msgs))]))
+put_after('messages',('<section id="later" class="group later"><div class="wrap"><h2><span>Later</span></h2><p class="lead">All of this is ready, but you can start without it.</p></div></section>','<a href="#later">Later</a>'))
 ads=KIT+'/digital/ads/ad-words.json'
 def short(t,g):   # the subject is already on the fold
     t=t[len(g)+2:] if t.startswith(g+': ') else t; return t[:1].upper()+t[1:]

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Window leaflet, DL · Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="105mm 216mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* DL: 99 x 210 mm trim, 3 mm bleed = 105 x 216 mm. Margin 10 mm from the bleed edge (7 mm from trim). */
+  .page { width: 105mm; height: 216mm; --m: 10mm; --cut: 4mm; }
+  .m { position: absolute; left: 10mm; right: 10mm; }
+
+  .front .logo { position: absolute; left: 10mm; top: 12mm; width: 42mm; }
+  .front h1 { top: 32mm; font-size: 40pt; }
+  .front .sub { top: 75mm; font-size: 9.5pt; color: var(--ve-muted-dark); }
+  .front .photo { position: absolute; left: 0; right: 0; top: 92mm; height: 62mm; }
+  .front .rows { top: 155mm; }
+  .front .rows .k-txt { margin-top: 2mm; }
+  .front .k-cap { zoom: .85; }
+  .front .rows .k-t { font-size: 13pt; }
+  .front .rows .k-row:nth-child(2) { border-bottom: 0; padding-bottom: 0; }
+
+  .back h2 { top: 13mm; font-size: 21pt; }
+  .back .list { top: 32mm; }
+  .back .list .k-row { padding: 2mm 0; }
+  .back .list .fine { margin-top: 2.4mm; font-size: 8pt; line-height: 1.35; }
+  .back .k-row .k-t { font-size: 11pt; }
+  .back .k-row .k-txt { font-size: 8pt; line-height: 1.3; margin-top: .4mm; }
+  .back .how { top: 110mm; font-size: 15pt; }
+  .back .steps { top: 118mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .back .k-step { height: 32mm; padding: 2.5mm 2.5mm 0; }
+  .back .k-step .k-no { margin-bottom: 1mm; }
+  .back .k-step .k-txt { font-size: 8pt; line-height: 1.3; }
+  .back .area { top: 155mm; font-size: 8pt; }
+  .back .k-foot .logo { margin-bottom: 4mm; }
+  .back .k-foot .k-scan { width: 27mm; }
+</style>
+</head>
+<body>
+  <div class="screen-label">DL window leaflet, front and back · 99 × 210 mm + 3 mm bleed</div>
+
+  <section class="page front bg-oxford">
+    <img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge">
+    <h1 class="m k-h1">Lettering<br>for your<br><span class="hi">shop window</span></h1>
+    <p class="m sub k-txt">Your name, what you do and when you open, on the glass. Made and fitted by us, at your shop.</p>
+    <!-- swap for a photo of a window you have done: 105 × 64 mm -->
+    <div class="photo"><div class="k-cap">Example shop front</div></div>
+    <div class="m rows">
+      <div class="k-row"><div class="k-t">Window lettering, fitted</div><div class="k-price">Free quote</div></div>
+      <div class="k-row"><div class="k-t">Opening hours, posted</div><div class="k-price"><small>From</small>£25</div></div>
+      <p class="k-txt k-soft">The mockup is free. No VAT to add.</p>
+    </div>
+    <div class="k-foot yellow">
+      <div class="k-say"><span class="k-phone">07348 580 359</span>Call us, or WhatsApp a photo of your shop front.</div>
+    </div>
+  </section>
+
+  <section class="page back bg-paper">
+    <h2 class="m k-h2">What we put<br>on the glass</h2>
+    <div class="m list">
+      <div class="k-row"><div><div class="k-t">Lettering</div><div class="k-txt k-soft">Your name, services and phone number</div></div><div class="k-price"><small>From</small>£12</div></div>
+      <div class="k-row"><div><div class="k-t">Opening hours</div><div class="k-txt k-soft">Your days and times, for the door</div></div><div class="k-price"><small>From</small>£25</div></div>
+      <div class="k-row"><div><div class="k-t">Frosted film</div><div class="k-txt k-soft">Plain, or with your logo cut out of it</div></div><div class="k-price"><small>From</small>£18</div></div>
+      <div class="k-row"><div><div class="k-t">Window posters</div><div class="k-txt k-soft">For a sale, a season or a new menu</div></div><div class="k-price"><small>From</small>£8</div></div>
+      <p class="k-txt k-soft fine">These are the prices for what we post, and you fit it yourself. Want us to fit it? The quote is free. If a letter lifts in the first 6 months, we come back and fix it free.</p>
+    </div>
+    <h2 class="m how k-h3">How it works</h2>
+    <div class="m steps">
+      <div class="k-card k-step"><div class="k-no">1</div><p class="k-txt">Send a photo of your shop front.</p></div>
+      <div class="k-card k-step"><div class="k-no">2</div><p class="k-txt">Free mockup and price in 2&nbsp;working days.</p></div>
+      <div class="k-card k-step"><div class="k-no">3</div><p class="k-txt">We fit it at your shop.</p></div>
+    </div>
+    <p class="m area k-txt k-soft">Ruislip, Uxbridge, Hillingdon, Harrow, Ealing, Wembley, Watford, Slough, Heathrow and across West London. Anywhere else: ask us for a quote.</p>
+    <div class="k-foot">
+      <div class="k-say"><img class="logo" src="../assets/logo-full-on-dark.svg" alt="Vector Edge"><span class="k-phone">07348 580 359</span>vectoredge.co.uk</div>
+      <div class="k-scan"><div class="k-q"><img src="../assets/qr/whatsapp-window-leaflet.svg" alt="QR code that opens WhatsApp"></div><span>Scan to WhatsApp us</span></div>
+    </div>
+  </section>
+<script src="43-seasonal-art.js"></script>
+<script>VE_SEASON.shopfront(document.querySelector('.front .photo'), { xmas: false });</script>
+</body>
+</html>

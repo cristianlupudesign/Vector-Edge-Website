@@ -21,7 +21,7 @@ Scan the QR on `print/36-review-plate.pdf` with your phone and check your Google
 
 ## When to ask
 
-- **Same day as the fit**, once the customer has seen the finished job and is happy with it. That's when they're most likely to do it.
+- **Same day as the fit**, once the customer has seen the finished job. That's when they're most likely to do it.
 - **Ask everyone**, not just the customers you think are happy.
 - **One reminder** after about five days if they haven't left one. Then leave it.
 
@@ -29,8 +29,8 @@ Scan the QR on `print/36-review-plate.pdf` with your phone and check your Google
 
 ### Text or WhatsApp: same day
 
-> Hi [name], thanks for having us out today. Hope the [van / window / sign] is already turning heads. If you've got a minute, a quick review really helps a small local business like ours: vectoredge.co.uk/pages/review
-> Any problems at all, just reply here. [your name], Vector Edge
+> Hi [name], thanks for having us out today. If you've got a minute, a quick review really helps a small local business like ours: vectoredge.co.uk/pages/review
+> [your name], Vector Edge
 
 ### Text or WhatsApp: one reminder, about five days later
 
@@ -44,10 +44,10 @@ Scan the QR on `print/36-review-plate.pdf` with your phone and check your Google
 >
 > Thanks for choosing Vector Edge for your [job]. It was good to get it fitted at [place] on [day].
 >
-> If you're happy with how it's turned out, a short review helps other people in [area] find us:
+> A short review helps other people in [area] find us:
 > **vectoredge.co.uk/pages/review**
 >
-> It takes about a minute. If anything isn't right, reply to this email or call 07348 580 359 and we'll sort it.
+> It takes about a minute.
 >
 > Your aftercare guide is attached, and your design stays on file if you ever change the van.
 >

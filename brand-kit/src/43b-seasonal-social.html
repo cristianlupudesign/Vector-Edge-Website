@@ -53,11 +53,11 @@
   VE_OCCASIONS.forEach((o) => document.write(`
     <section class="page post bg-oxford" data-name="${o.name}-post">${head(o)}${art(o)}
       <div class="m rows">${price(o)}</div>
-      <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup in 48 hours<br>vectoredge.co.uk</div></div>
+      <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup<br>in 2 working days</div></div>
     </section>
     <section class="page story bg-oxford" data-name="${o.name}-story">${head(o)}${art(o)}
       <div class="m rows"><div class="k-row"><div class="k-t">${o.t}</div></div>${price(o)}</div>
-      <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup in 48 hours<br>vectoredge.co.uk</div></div>
+      <div class="k-foot yellow"><div class="k-say"><span class="k-phone">07348 580 359</span></div><div class="k-say">Free mockup<br>in 2 working days</div></div>
     </section>`));
   document.querySelectorAll('.art').forEach((el) => VE_SEASON.shopfront(el, { occasion: el.dataset.key }));
 </script>

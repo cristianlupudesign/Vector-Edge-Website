@@ -35,6 +35,7 @@
    "previews/01-business-card-1.png",
    "previews/01-business-card-2.png"
   ],
-  "notes": "Replace YOUR NAME and the role. Print on 400–450 gsm silk or uncoated board; matt lamination keeps the Oxford blue front clean. The QR goes to vectoredge.co.uk."
+  "notes": "Replace YOUR NAME and the role. Print on 400–450 gsm silk or uncoated board; matt lamination keeps the Oxford blue front clean. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py).",
+  "now": 3
  }
 ]

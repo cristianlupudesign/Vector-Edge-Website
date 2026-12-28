@@ -1,19 +1,35 @@
 [
  {
   "title": "Someone asks for a price",
-  "text": "Hi, thanks for getting in touch. Send me a photo of the van or window, straight on, plus your logo if you have one and the words you want on it. You get a free mockup and a fixed price within 48 hours."
+  "text": "Hi, thanks for getting in touch. Send me a photo of the van or window, straight on, plus your logo if you have one and the words you want on it. You get a free mockup and a fixed price within 2 working days, once I have your photo and wording."
+ },
+ {
+  "title": "Photo or sizes missing",
+  "text": "Hi, to draw your mockup I still need [a photo of the van, straight on / the width and height of the glass in cm / your logo / the words you want]. Once I have that, you get the mockup and price within 2 working days."
  },
  {
   "title": "Sending the mockup and price",
-  "text": "Here is your mockup and price. Please check every word and number, because we cut what you approve. Two rounds of changes are included. If you are happy with it, the deposit books your slot."
+  "text": "Here is your mockup and price. Please check every word and number, because we cut what you approve. Two rounds of changes are included. If you are happy with it, the deposit books the job: 30% or £150, whichever is higher."
  },
  {
   "title": "No answer after a few days",
-  "text": "Hi, did the mockup reach you? If something about it isn't right, tell me what and I will change it. The price is valid for 30 days from the date on the quote."
+  "text": "Hi, did the mockup reach you? If something about it isn’t right, tell me what and I will change it. The price is valid for 30 days from the date on the quote."
+ },
+ {
+  "title": "How to pay the deposit",
+  "text": "To book the job, please pay the deposit of £[amount]. That is 30% or £150, whichever is higher; a job of £150 or less is paid in full. Bank transfer to [account name], sort code [00-00-00], account number [00000000], reference [quote number]. Nothing is cut before that. If you cancel before I cut, you get it back. The balance is due on the day it is fitted."
+ },
+ {
+  "title": "Deposit received",
+  "text": "Thanks, your deposit of £[amount] has arrived. Next we pick the fitting day: I can do [day] or [day]. The balance of £[amount] is due on the day it is fitted, by card or bank transfer."
  },
  {
   "title": "Booking confirmed",
   "text": "You are booked in for [day] at [time], at [address]. Please have the van clean and dry, with room to walk all the way round it. If it rains or is under 10°C we may have to move the day, and I will tell you as early as I can."
+ },
+ {
+  "title": "Moving the fitting day",
+  "text": "Hi, I have to move your fitting day because [rain or cold / reason]. Vinyl needs to go on dry and above 10°C. I can do [day] at [time] or [day] at [time]. Which suits you? Your deposit stays on the job."
  },
  {
   "title": "The day before",
@@ -21,7 +37,11 @@
  },
  {
   "title": "After fitting",
-  "text": "All done. Don't wash it for a week. After that, soapy water and a soft cloth, and keep a jet washer about 50 cm away and off the edges. If a letter lifts, send me a photo and I will come back and fix it free."
+  "text": "All done. Don’t wash it for a week. After that, soapy water and a soft cloth, and keep a jet washer about 50 cm away and off the edges. If a letter lifts in the first 6 months, I come back and fix it free. Just send me a photo within 7 days of noticing it."
+ },
+ {
+  "title": "Balance not paid",
+  "text": "Hi, the balance of £[amount] on invoice [number] was due on [date] and I can’t see it yet. Please pay it by [date], by card or bank transfer, with the invoice number as the reference. If you have already sent it, tell me and I will check."
  },
  {
   "title": "The order is in the post",
@@ -29,15 +49,23 @@
  },
  {
   "title": "Asking for a review",
-  "text": "Hi, how is the van looking? If you have two minutes, a Google review saying what we did helps the next person decide: https://vectoredge.co.uk/pages/review. If anything isn't right, tell me and I will sort it."
+  "text": "Hi, how is the van looking? If you have two minutes, a Google review saying what we did helps the next person decide: https://vectoredge.co.uk/pages/review."
  },
  {
   "title": "Asking to show the job",
   "text": "Can I put a photo of your van on our website and Instagram? I can cover the number plate. No problem if you would rather not."
  },
  {
+  "title": "Thank you for recommending us",
+  "text": "Hi, someone you sent to us has had their job fitted. Thank you for passing our name on. Here is your £25 voucher: code [code], valid until [date, 12 months from today]. Send me a photo when you have something in mind."
+ },
+ {
+  "title": "Check-in at 5 months",
+  "text": "Hi, your [van / window] was fitted five months ago. Please have a look at the edges. If a letter lifts in the first 6 months, I come back and fix it free, so send me a photo now if you see one. If all is well, there is nothing to do."
+ },
+ {
   "title": "A long way from Ruislip",
-  "text": "That is further than I usually go, so send me the postcode and I will give you one price with the fitting and the travel in it. The other way is that I cut it here and post it to you, with the fitting tape on and a guide to putting it up."
+  "text": "That is further than I usually go, so send me the postcode and I will give you one price with the fitting and the travel in it. The other way is that I cut it here and post it to you, with the fitting tape on and a guide, and you fit it yourself."
  },
  {
   "title": "Away message",

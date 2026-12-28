@@ -52,6 +52,16 @@
   .k-tab .ix { width: 9mm; font: 400 10.5pt/1.2 var(--ve-display); color: var(--ve-blue); }
   .wash { background: var(--ve-yellow); display: flex; justify-content: space-between; align-items: center; padding: 3.6mm 8mm 3.6mm 3.5mm; }
   .wash .k-t { font-size: 16pt; margin: 0; }
+  .handover { gap: 3.6mm; }
+  .handover .k-tab td { height: 7.4mm; padding-top: 1.8mm; }
+  .handover .wash { padding-top: 2.4mm; padding-bottom: 2.4mm; }
+
+  /* deposit and free fix rules */
+  .rules { padding: 3.4mm 4mm; }
+  .rules .k-t { margin-bottom: 1.2mm; }
+  .rules .k-txt { font-size: 8.2pt; line-height: 1.36; }
+  .rules ul { columns: 2; column-gap: 7mm; list-style: none; }
+  .rules li { break-inside: avoid; padding-bottom: 1mm; }
 </style>
 </head>
 <body class="one-ink">
@@ -118,19 +128,20 @@
         <div class="k-f"><div><div class="k-t">Approved with changes</div><p class="k-txt">Make the changes below, no new proof needed.</p></div></div>
         <div class="k-f"><div><div class="k-t">Changes needed</div><p class="k-txt">Make the changes below and send a new proof.</p></div></div>
       </div>
-      <div class="k-f" style="min-height:32mm"><b>Changes</b></div>
+      <div class="k-f" style="min-height:22mm"><b>Changes</b></div>
+      <div class="k-card rules"><h2 class="k-t">Booking the job</h2><p class="k-txt">To book a fitted job, pay 30% or £150, whichever is higher, once you approve the mockup. Jobs of £150 or less are paid in full. Nothing is cut before that. Cancel before we cut and you get it back. After that, we keep it to cover the work done. The balance is due on the day it is fitted, by card or bank transfer.</p></div>
       <div class="k-grid sign sign3"><div class="k-f"><b>Signature</b></div><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Date</b></div></div>
     </div>
-    <div class="k-last">Return by email to support@vectoredge.co.uk or a photo on WhatsApp: 07348 580 359<br>Vector Edge · Designed, cut and fitted in-house</div>
+    <div class="k-last">Return by email to support@vectoredge.co.uk or a photo on WhatsApp: 07348 580 359<br>Vector Edge · Designed, made and fitted by us</div>
     <div class="k-edge"></div>
   </section>
 
   <!-- ============ 3. HANDOVER ============ -->
   <section class="page bg-white">
-    <div class="in">
+    <div class="in handover">
       <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Job handover</h1></div>
       <div class="k-grid k-g4"><div class="k-f"><b>Job no.</b></div><div class="k-f"><b>Date fitted</b></div><div class="k-f s2"><b>Fitted by</b></div><div class="k-f s2"><b>Customer</b></div><div class="k-f s2"><b>Vehicle reg / site</b></div></div>
-      <div class="k-f" style="min-height:15mm"><b>Job summary</b></div>
+      <div class="k-f"><b>Job summary</b></div>
       <div>
         <h2 class="k-t">Items fitted</h2>
         <table class="k-tab">
@@ -146,12 +157,12 @@
         </div>
       </div>
       <div class="wash k-cut"><span class="k-t">Don’t wash for a week</span><p class="k-txt">Let the adhesive settle. No washing,<br>car wash or window cleaning.</p></div>
+      <div class="k-card rules"><h2 class="k-t">Free fix for 6 months</h2><ul class="k-txt"><li>It covers letters or film we fitted that lift, peel or bubble.</li><li>Send us a photo within 7 days of noticing it. We come back and fix or replace that part free.</li><li>After 6 months, we quote for the repair.</li><li>Your legal rights stay the same.</li><li>It doesn’t cover washing in the first week, jet washing closer than 50 cm, scraping, strong chemicals, accidents, or changes made by someone else.</li><li>It doesn’t cover rust, flaking or fresh paint that we warned you about before fitting.</li><li>It doesn’t cover normal fading, or kits you fitted yourself.</li></ul></div>
       <div class="k-f grow"><b>Customer comments</b></div>
       <div><h2 class="k-t">Can we show photos of this job?</h2><div class="ticks"><span class="k-tick">Yes, on our website, ads and social media</span><span class="k-tick">Yes, with the number plate covered</span><span class="k-tick">No</span></div></div>
       <div class="inline"><h2 class="k-t">Balance</h2><div class="ticks"><span class="k-tick">Balance paid</span><span class="k-tick">Card</span><span class="k-tick">Bank transfer</span></div><div class="k-f"><b>Amount £</b></div></div>
       <div>
-        <div class="k-grid k-g2 sign"><div class="k-f"><b>Customer signature</b></div><div class="k-f"><b>Fitter signature</b></div></div>
-        <div class="k-grid k-g2" style="margin-top:2mm"><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Date</b></div></div>
+        <div class="k-grid sign" style="grid-template-columns:1.4fr 1.1fr 1.4fr .8fr"><div class="k-f"><b>Customer signature</b></div><div class="k-f"><b>Print name</b></div><div class="k-f"><b>Fitter signature</b></div><div class="k-f"><b>Date</b></div></div>
         <p class="k-txt k-soft" style="margin-top:2.6mm; font-size:8.2pt">By signing, the customer confirms the work has been fitted as approved. Anything not right? Tell us now or call 07348 580 359.</p>
       </div>
     </div>

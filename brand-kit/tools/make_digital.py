@@ -11,7 +11,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.colors import Color
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MM = 72 / 25.4
-SEND = [('13-price-list-a5', 'price-list'), ('10-flyer-a5', 'flyer'), ('11-leaflet-dl', 'leaflet'), ('35-aftercare-leaflet', 'aftercare-leaflet'),
+SEND = [('13-price-list-a5', 'price-list'), ('10-flyer-a5', 'flyer'), ('11-leaflet-dl', 'van-leaflet'), ('11b-leaflet-windows', 'window-leaflet'), ('35-aftercare-leaflet', 'aftercare-leaflet'),
         ('19-gift-voucher', 'gift-voucher'), ('14-referral-card', 'referral-card')]
 FORMS = [('05-quote-invoice', 'quote-and-invoice'), ('40-job-paperwork', 'job-sheets'), ('02-letterhead', 'letter')]
 CARDS = ['decals', 'stickers', 'window-graphics', 'frosted-film', 'signs-and-plaques', 'qr-plates-and-nfc-tags', 'floor-graphics', 'magnets', 'banners-and-canvas', 'workwear']
