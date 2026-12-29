@@ -81,20 +81,17 @@ Notes|Anything else we should know? (optional)|area|no|e.g. phone number large o
 {%- when 'contact' -%}
 Phone number|The number to cut|tel|yes|07…|Add the phone number you want cut.||40
 Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can’t decide, choose “Not sure, advise me”.
-Apply to|Where will it go?|Both sides;Both sides and the back;The back;One side;Somewhere else (say where below)|yes||Tell us where it’s going, so we size it to fit.
-Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we’ll size it to your panel.|20
+Apply to|Where will it go?|The sides;The back;Somewhere else (say where below)|yes||Tell us where it’s going.
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
 {%- when 'webdecal' -%}
 Website|The web address to cut|web|yes|www…|Add the web address you want cut.||120
 Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can’t decide, choose “Not sure, advise me”.
-Apply to|Where will it go?|The back;Both sides;Both sides and the back;One side;Somewhere else (say where below)|yes||Tell us where it’s going, so we size it to fit.
-Width (cm)|Width in cm (optional)|text|no|e.g. 100||Not sure? Leave it blank and we’ll size it to your panel.|20
+Apply to|Where will it go?|The back;The sides;Somewhere else (say where below)|yes||Tell us where it’s going.
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
 {%- when 'printed' -%}
-Going on|What is it going on?|text|yes|e.g. driver’s door of a white Ford Transit 2020|Tell us what it’s going on, so we size it to fit.|A vehicle, a machine, a toolbox. Say which part.|120
-Width|How wide should it be?|text|yes|e.g. 60 cm|Add a width in cm, or put “advise me”.|Not sure? Put “advise me” and we’ll show a size on your proof.|40
+Going on|What is it going on?|text|yes|e.g. driver’s door of a white Ford Transit 2020|Tell us what it’s going on.|A vehicle, a machine, a toolbox. Say which part.|120
 Notes|Anything else we should know? (optional)|area|no|e.g. two copies, one for each door|||500
 {%- when 'magnet' -%}
 Business name|Business name|text|logo|e.g. Bright Build Cleaning|Add your business name, or upload your logo.||80
@@ -115,7 +112,7 @@ Last number|Last number|num|run|e.g. 112|Add your last number. Just one? Use the
 Number list|Not in a run? List them (optional)|area|no|e.g. 4, 9, 15, 22|||500
 Prefix|Letters in front (optional)|text|no|e.g. VAN|||12
 Colour|Colour|{% if product.handle contains 'reflective' or product.title contains 'Reflective' %}White;Yellow;Orange;Red;Green;Blue;Not sure, advise me{% else %}{{ vinyl }}{% endif %}|yes||Pick a colour. If you can’t decide, choose “Not sure, advise me”.
-Number height (cm)|Number height in cm (optional)|text|no|e.g. 15||Not sure? Leave it blank and we’ll show a size on your proof.|20
+{% unless product.options contains 'Number height' %}Number height (cm)|Number height in cm (optional)|text|no|e.g. 15||Not sure? Leave it blank and we’ll show a size on your proof.|20{% endunless %}
 Notes|Anything else we should know? (optional)|area|no|e.g. which vehicles, and where the numbers go|||500
 {%- when 'rota' -%}
 Sign for|What is it for?|Opening hours;Weekly rota;Job schedule;Something else|yes||Pick what the sign is for.
@@ -144,7 +141,6 @@ Label text|Words on the tag (optional)|text|no|e.g. Tap to review us|||60
 {%- when 'qr' -%}
 Destination link|Where should it open?|web|yes|e.g. www.yoursite.co.uk or your Google reviews link|Add the link people should land on when they scan.||250
 Side of glass|Which side of the glass?|Outside;Inside, facing out;Not sure, advise me|yes||Pick which side of the glass it’s going on.
-Width|How wide should it be?|text|yes|e.g. 20 cm|Add a width in cm, or put “advise me”.||40
 Label text|Words under the code (optional)|text|no|e.g. Scan to book|||60
 Colours|Colours (optional)|text|no|e.g. dark blue on white|||80
 {%- when 'sticker' -%}
@@ -192,7 +188,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   endif
   assign rows = list | strip | newline_to_br | split: '<br />'
 -%}
-{%- if product.options contains 'Installation' -%}
+{%- if product.options contains 'Installation' or kind == 'contact' or kind == 'webdecal' or kind == 'printed' or kind == 'qr' -%}
   <div class="ve-pf__zones">
     <p>Posted to you, ready to put on yourself (<a href="/pages/guides" target="_blank">see how</a>). Want us to fit it? <a href="/pages/get-a-quote">Ask for a free quote</a>.</p>
   </div>

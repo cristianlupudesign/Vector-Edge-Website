@@ -502,8 +502,8 @@
   document.head.insertAdjacentHTML('beforeend', '<style>#ved-price-lists-rows,#ved-show-boards-facts{min-height:300px;line-height:1.5}.ved-steps .ved-step[data-step="space"]{display:none}</style>');
 
   var ONWALL = 'Board', INSIDE = 'On the window, inside', OUTSIDE = 'On the window, outside', PAL = 'boards';
-  /* wide, high, how many rows it takes, and the price of the board: the same as the shop's Schedule & Rota Signs */
-  var SHEET = { 'A4': [21, 29.7, 14, 35, 300], 'A3': [29.7, 42, 20, 45, 250], 'A2': [42, 59.4, 28, 60, 200] };   /* and the dots to the inch of its print file */
+  /* wide, high, how many rows it takes, and the price of the board: the same as a small sign without holes and the shop's Schedule & Rota Signs */
+  var SHEET = { 'A4': [21, 29.7, 14, 21.85, 300], 'A3': [29.7, 42, 20, 43.75, 250], 'A2': [42, 59.4, 28, 87.5, 200] };   /* and the dots to the inch of its print file */
   var MENU = { head: 'KERVO Barbers', foot: 'Walk-ins welcome, closed Mondays', rows: 'Cuts\nDry cut: £18\nSkin fade: £22\nScissor cut: £24\nKids under 12: £14\nBeards\nBeard trim: £12\nHot towel shave: £20\nTogether\nCut and beard trim: £28\nWash, cut and style: £30' };
   /* the example words end in spaces nobody sees: so a customer who types the very same words doesn't get EXAMPLE ONLY across their own design */
   var EG = '\n  ';
@@ -546,7 +546,7 @@
 
   VED.register('price-lists', {
     name: 'Price lists', group: G, anchor: 'board', tiers: 'sign',
-    facts: 'Type your rows and prices, we set them out · four looks · a board for the wall, or a print for inside or outside the glass · A4 to A2 · an A3 board for £45', tile: 'Your own rows and prices on a board or in the window',
+    facts: 'Type your rows and prices, we set them out · four looks · a board for the wall, or a print for inside or outside the glass · A4 to A2 · an A3 board for £43.75', tile: 'Your own rows and prices on a board or in the window',
     steps: [
       { t: 'picker', id: 'look', label: 'Look', ask: 'Pick a look', v: looks[0], help: 'Change it any time: your words stay.', opts: function () {
         return looks.map(function (L) { return [L, '', '', '', once('mini' + L + document.fonts.status, function () { var T = { look: L, a: VED.colour(STYLE[L].a, PAL).hex, b: VED.colour(STYLE[L].b, PAL).hex, head: 'KERVO' }, p = paper(T, 24, 14.4, 4.4, 0); return svg(p.L.concat(crown(T, p).L, listed(rowsOf('Cuts\nDry cut: £18\nBeard trim: £12'), p.body, T, 1.5).L), 2, 1, 4); })]; });

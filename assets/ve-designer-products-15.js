@@ -132,10 +132,10 @@
   /* ================= Magnetic signs =================
      Priced as the shop's own Magnetic Vehicle Signs page: a pair of 40 x 30 £75, 60 x 40 £99, 75 x 50 £129, 90 x 60 £165.
      In between a straight line by area; smaller and bigger carry on along the nearest one. One sign is a pair / 1.9, the
-     second one of the `sign` steps being .9 of the first. Driving school signs keep their own, lower price. */
+     second one of the `sign` steps being .9 of the first. A pair of door magnets on the driving school page costs the same. */
   var OWN = 'My own artwork', WORDS = 'My words', INLOGO = 'My logo has the name in it', PAIR = 'A pair', CAR = 'Car door', VAN = 'Van door';
   var PAID = [[1200, 75], [2400, 99], [3750, 129], [5400, 165]];
-  var pairPrice = function (a) { var i = a < 2400 ? 0 : a < 3750 ? 1 : 2, p = PAID[i], q = PAID[i + 1]; return p[1] + (a - p[0]) * (q[1] - p[1]) / (q[0] - p[0]); };
+  var pairPrice = VED.magnetPair = function (a) { var i = a < 2400 ? 0 : a < 3750 ? 1 : 2, p = PAID[i], q = PAID[i + 1]; return p[1] + (a - p[0]) * (q[1] - p[1]) / (q[0] - p[0]); };
   /* Until a word is typed the whole example shows; after that only what they typed, or an example line would look like part of the
      order. The space at the end of the name is not one a keyboard makes, so a customer who types our example is not taken for it */
   var EG = { name: 'KERVO\u00A0', line: 'Plumbing & Heating', phone: '07123 456 789', web: 'www.kervo.co.uk' };

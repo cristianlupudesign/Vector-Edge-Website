@@ -82,7 +82,8 @@
       return out;
     },
     face: dsFace,
-    unit: function (s) { return this.pieces(s).reduce(function (t, p) { return t + Math.max(p[4] === .010 ? 6 : 10, p[1] * p[2] * p[4]) * p[3]; }, 0); },
+    /* a pair of door magnets costs the same as on the magnetic signs page (VED.magnetPair, ve-designer-products-15.js) */
+    unit: function (s) { return this.pieces(s).reduce(function (t, p) { return t + (p[0] === 'Door magnet' ? VED.magnetPair(p[1] * p[2]) / 2 : Math.max(p[4] === .010 ? 6 : 10, p[1] * p[2] * p[4])) * p[3]; }, 0); },
     check: function (s) { return s.parts.length ? [] : [{ level: 'error', msg: 'Pick at least one sign.' }]; },
     meta: function (s) { return this.pieces(s).map(function (p) { return p[3] + ' × ' + p[0].toLowerCase() + ' ' + p[1] + '×' + p[2]; }).join(' · '); },
     props: function (s, api) { return { 'Signs in each set': this.pieces(s).map(function (p) { return p[3] + ' x ' + p[0] + ' ' + p[1] * 10 + 'x' + p[2] * 10 + ' mm'; }).join(', '), School: s.name, Phone: s.phone, Website: s.web, Lessons: s.trans, 'Main colour': api.colour(s.col, 'print').name, Accent: api.colour(s.acc, 'print').name, 'Red L on roof panels': has(s, PARTS[2]) ? s.L : '', Magnets: has(s, PARTS[0]) || has(s, PARTS[1]) ? 'Printed, laminated, on 0.85 mm magnetic sheet' : '' }; },
