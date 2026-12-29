@@ -56,8 +56,9 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - A module of a printed code is 0.75 mm (six dots at 203 dpi), so the label is printed at 100%.
 
 ## Van proofs (57a, 57b)
-- 57a is the A4 dash proof, 57b the fitting proof, one 1980 × 300 mm strip at 1:10, printed on vinyl (the owner asked for this shape, not a flat sheet). Page 1 example, page 2 blank. The van and our lettering come from `src/22-van-drawing.js` (shared with 22), the numbered pieces from `src/57-proof.js`, which measures sizes and places from the drawing: change the drawing, not the numbers.
+- 57a is the A4 dash proof, 57b the fitting proof, one 2206 × 325 mm strip at 1:10, printed on vinyl (the owner asked for this shape, not a flat sheet). Page 1 example, page 2 blank. The van is photo-real: four pictures of one large van, made from the Magnific PSDs in `assets/STOCK.md` with `tools/proof_vans.py` (git-ignored). Our lettering and the numbered pieces are in `src/57-proof.js`, which measures sizes and places from the drawing: change the drawing, not the numbers. Lettering stays off creases, handles, rails and door gaps.
 - They are prints of an approved design. The customer's approval stays on page 2 of 40.
+- The two PDFs hold the stock van pictures at full size, so they are git-ignored. To get them back: build again with the pictures, or save `f/57a-dash-proof.pdf` and `f/57b-fitting-proof.pdf` from the Brand Kit page into `print/` before making the catalogue.
 - A filled-in proof for a customer shows their business, so keep it out of this public repo.
 
 ## Streetwear

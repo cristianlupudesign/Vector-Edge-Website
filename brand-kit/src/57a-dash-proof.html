@@ -47,17 +47,18 @@
 </template>
 <section class="page bg-white" data-filled></section>
 <section class="page bg-white"></section>
-<script src="22-van-drawing.js"></script>
+<!-- pictures: assets/stock/van-offside.jpg assets/stock/van-rear.jpg assets/stock/van-nearside.jpg assets/stock/van-front.jpg -->
 <script src="57-proof.js"></script>
 <script>
-const JOB = { customer: 'Vector Edge', van: 'MWB, high roof, white', reg: 'Example', job: 'Example', date: 'Example', note: ' · Example: our own van, on a general van drawing' };
-document.querySelectorAll('.page').forEach((pg) => {
+const JOB = { customer: 'Vector Edge', van: 'Large, high roof, white', reg: 'Example', job: 'Example', date: 'Example', note: ' · Example: our own design on a picture of a large van' };
+window.VE_READY = Promise.all([...document.querySelectorAll('.page')].map((pg) => {
   const filled = 'filled' in pg.dataset;
   pg.append(document.getElementById('t').content.cloneNode(true));
-  drawViews(pg, filled);
+  const done = drawViews(pg, filled);
   if (filled) pg.querySelectorAll('[data-k]').forEach((e) => { e.textContent = JOB[e.dataset.k]; });
   pg.querySelector('.sw').innerHTML = filled ? [BL, YL, CH, '#FFFFFF'].map((c) => `<span><i style="background:${c}"></i>${NAMES[c]}</span>`).join('') : '<span><i></i><u class="w"></u></span>'.repeat(4);
-});
+  return done;
+}));
 </script>
 </body>
 </html>

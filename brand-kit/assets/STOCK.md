@@ -20,6 +20,15 @@ For the ads (51, 52), with example lettering drawn on them by `node tools/ads.js
 | `ad-brick` | 991881 | awesomecontent |
 | `ad-hands` (not used yet) | 31639712 | magnific |
 
+For the proofs (57), the same large van from four sides, from layered PSDs (`python3 -I tools/proof_vans.py <folder>`, see the top of that file). The nearside one is also the large van in the website's designer:
+
+| Used as | Number | By |
+|---|---|---|
+| `van-offside.jpg` | 427084100 | halalgraphicstudio |
+| `van-rear.jpg` | 427084103 | halalgraphicstudio |
+| `van-nearside.jpg` | 427084105 | halalgraphicstudio |
+| `van-front.jpg` | 427084102 | halalgraphicstudio |
+
 The shop front: the wall and windows are repeated left and right so it fits wide pieces. The evening one has the display lights off.
 
 ## Small pictures
