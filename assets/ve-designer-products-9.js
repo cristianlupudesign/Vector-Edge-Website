@@ -4,7 +4,7 @@
    short spec: the customer gives a numbered run or pastes a list,
    and every piece is drawn from its own entry. Products 10-12 use
    it too. Fleet and vehicle products are registered here.
-   Rules: docs/ve-product-rules.md - cut <= 58 cm, print <= 132 cm,
+   Rules: docs/ve-product-rules.md - cut <= 58 cm, print <= 130 cm,
    no white ink on vinyl. PRICING is a first pass - review.
    ============================================================ */
 (function (VED) {

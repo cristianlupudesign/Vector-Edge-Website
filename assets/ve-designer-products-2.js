@@ -1,6 +1,6 @@
 /* ============================================================
    VECTOR EDGE - DESIGNER PRODUCTS 2/4: SIGNS, FLOOR, CANVAS
-   Rules: docs/ve-product-rules.md. Print <= 132 cm, shaped cuts <= 58 cm.
+   Rules: docs/ve-product-rules.md. Print <= 130 cm, shaped cuts <= 58 cm.
    Floor graphics and canvas are UPLOAD ONLY: the customer brings finished artwork. Signs take artwork or typed words.
    PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
@@ -10,7 +10,7 @@
   var NOART = 'No artwork yet? Get a free mockup and price from the quote page and we’ll design it for you.';
 
   /* ---------- Street, parking and basic signs: artwork, or typed words ----------
-     All on 3 mm aluminium composite. Standard sizes, or any size up to 120 cm (a board comes
+     All on 3 mm aluminium composite. Standard sizes, or any size up to 120 × 74 cm (74 = the widest we laminate; a board comes
      from a 122 cm sheet). .035/cm2. PRICE IS A FIRST PASS. */
   var SIGN = {
     'Street nameplate': { sizes: { '600 × 150': [60, 15], '750 × 150': [75, 15], '900 × 150': [90, 15], '900 × 225': [90, 22.5], '1200 × 225': [120, 22.5] }, fixed: true, sample: 'name' },
@@ -46,14 +46,14 @@
       { t: 'colour', id: 'bg', label: 'Colour of the sign', palette: 'print', v: 'Traffic Blue', when: typed },
       { t: 'colour', id: 'ink', label: 'Colour of the words', palette: 'print', v: 'White', when: typed },
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', pages: 'sign', when: function (s) { return !typed(s); }, help: 'A picture or a PDF, set to the size you pick below. We email a proof. ' + NOART },
-      { t: 'cards', id: 'size', label: 'Size', unit: 'mm', v: '400 × 300', opts: function (s) { return Object.keys(SIGN[s.fam].sizes).map(function (k) { return [k]; }).concat([[OWN, 'Up to 120 cm']]); } },
-      { t: 'size', id: 'cz', label: 'Your size', fields: [{ k: 'w', l: 'Width', v: 50, min: 15, max: 120, why: 'the widest board we make online' }, { k: 'h', l: 'Height', v: 30, min: 10, max: 120, why: 'the tallest board we make online' }], when: function (s) { return s.size === OWN; } },
+      { t: 'cards', id: 'size', label: 'Size', unit: 'mm', v: '400 × 300', opts: function (s) { return Object.keys(SIGN[s.fam].sizes).map(function (k) { return [k]; }).concat([[OWN, 'Up to 120 × 74 cm']]); } },
+      { t: 'size', id: 'cz', label: 'Your size', pairMax: VED.LIMITS.laminate, pairVerb: 'make online', fields: [{ k: 'w', l: 'Width', v: 50, min: 15, max: 120, why: 'the widest board we make online' }, { k: 'h', l: 'Height', v: 30, min: 10, max: 120, why: 'the tallest board we make online' }], when: function (s) { return s.size === OWN; } },
       { t: 'chips', id: 'ori', label: 'Orientation', v: 'Landscape', opts: ['Landscape', 'Portrait'], when: function (s) { return !SIGN[s.fam].fixed && s.size !== OWN; } },
       { t: 'chips', id: 'face', label: 'Standard or reflective', v: 'Standard', opts: ['Standard', 'Reflective'], help: 'Reflective lights up in headlights, the usual choice for driveways and car parks.' },
       { t: 'chips', id: 'corner', label: 'Corners', v: 'Rounded', opts: ['Rounded', 'Square'] },
       { t: 'cards', id: 'fix', label: 'Fixing', v: 'Drilled holes', opts: Object.keys(SFIX).map(function (k) { return [k, SFIX[k][1]]; }) },
       { t: 'qty', v: 1, presets: [1, 5, 10, 25, 50] },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling. What I see in the preview is what gets made.', when: typed },
+      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling.', when: typed },
       { t: 'confirm', id: 'ok', text: ARTOK.text, when: function (s) { return !typed(s); } }
     ],
     onSet: function (k, s) { if (k === 'fam') { s.size = Object.keys(SIGN[s.fam].sizes)[1]; s.ori = 'Landscape'; s.ink = WORDS[s.fam][1]; s.bg = WORDS[s.fam][2]; } },

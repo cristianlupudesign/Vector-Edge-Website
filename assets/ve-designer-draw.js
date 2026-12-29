@@ -13,7 +13,7 @@
   VED.families = {}; VED.memberOf = {};
   VED.family = function (key, o) { o.key = key; VED.families[key] = o; VED.order.push(key); o.members.forEach(function (m) { VED.memberOf[m[1]] = key; }); };
   /* Hard production limits, cm, short side. Never raise without asking the workshop. */
-  VED.LIMITS = { cut: 58, print: 132 };
+  VED.LIMITS = { cut: 58, print: 130, laminate: 74 };
 
   /* Oracal 651 - same list the Cut Vinyl Designer uses */
   var O = '010 White #FFFFFF|020 Golden Yellow #F5C501|021 Yellow #FFD500|022 Light Yellow #F4DA00|023 Cream #EEDC91|025 Brimstone Yellow #C8A02C|026 Apricot #F89E64|034 Orange #F58220|047 Orange Red #DC371B|030 Dark Red #B71017|031 Red #C8102E|032 Light Red #E83D2C|086 Burgundy #6E1F23|045 Soft Pink #F4A1AF|041 Pink #DA0F71|040 Violet #6F2C91|043 Lavender #B19BC7|049 King Blue #142E5C|050 Dark Blue #0F2A4E|051 Gentian Blue #14366F|052 Azure Blue #007FAE|053 Light Blue #4DA9DD|054 Turquoise Blue #00608F|056 Ice Blue #84C0DD|057 Traffic Blue #005CB9|067 Sky Blue #6CACE4|055 Mint #00A99D|060 Dark Green #006634|061 Green #008752|062 Light Green #00A14B|063 Lime-Tree Green #ABC72A|064 Yellow Green #C6CE2C|066 Turquoise Green #007368|080 Brown #5B3F2B|081 Light Brown #8E5B2E|082 Beige #D6BBA0|070 Black #000000|073 Dark Grey #4A4F54|074 Middle Grey #75787B|072 Light Grey #A7A8AA|090 Silver Metallic #C7C7C7 P|091 Gold Metallic #B89D5C P|092 Copper Metallic #A66E2C P';
@@ -56,7 +56,7 @@
     { group: 'Stickers and labels', name: 'Cut vinyl decals', url: '/pages/cut-vinyl-editor', s: 'Upload a logo, pick a vinyl colour, up to 58 cm' },
     { group: 'Stickers and labels', name: 'Printed stickers', url: '/pages/sticker-editor', s: 'Full colour, contour cut to your artwork, up to 58 cm' },
     { group: 'Stickers and labels', name: 'Social media tags', url: '/pages/social-media-tag', s: 'Platform logos and a username for each' },
-    { group: 'Signs and boards', name: 'Banners', url: '/pages/banner-editor', s: 'Made to size, up to 132 × 300 cm' },
+    { group: 'Signs and boards', name: 'Banners', url: '/pages/banner-editor', s: 'Made to size, up to 130 × 300 cm' },
     { group: 'Signs and boards', name: 'Review plates', url: '/pages/review-plate-designer', s: 'Reviews, menu, booking or Wi-Fi: tap or scan' },
     { group: 'Workwear and print', name: 'Workwear', url: '/pages/workwear', s: 'Printed hoodies, tees, polos and hi-vis' }
   ];

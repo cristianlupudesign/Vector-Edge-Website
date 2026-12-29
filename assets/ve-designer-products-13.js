@@ -228,7 +228,7 @@
         return '<b>' + R.length + (R.length === 1 ? ' plaque.</b> Letters ' : ' plaques, one for each line.</b> Press one to see it large. Letters the same on all: ') + letters(layout(s, R)) + '.<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:10px' + (R.length > 24 ? ';max-height:460px;overflow:auto' : '') + '">' +
           R.map(function (r, i) { return '<button type="button" class="ved-tier" data-set="show" data-v="' + (i + 1) + '" aria-pressed="' + (i === now) + '" style="overflow-wrap:anywhere"><b>' + (i + 1) + '. ' + api.esc(r.a) + '</b>' + (r.b ? '<span>' + api.esc(r.b) + '</span>' : '') + '</button>'; }).join('') + '</div>'; } },
       Object.assign({}, SPELL, { when: function (s) { return !isSet(s); } }),
-      { t: 'confirm', id: 'okset', text: 'I’ve checked every name and number, plaque by plaque. That is what gets made, and a plaque can’t be changed once it is.', when: isSet }
+      { t: 'confirm', id: 'okset', text: 'I’ve checked every name and number, plaque by plaque. A plaque can’t be changed once it is made.', when: isSet }
     ],
     qty: function (s, api) { return isSet(s) ? rows(s, api).length || 1 : s.qty || 1; },
     onSet: function (k, s, api, notes) { if (k === 'show') s._view = 'flat'; if (k !== 'fit') return; var v = s.fit.split(','); s.size = 'Custom size'; s.ps_w = +v[0]; s.ps_h = +v[1]; notes.ps = ''; delete s.fit; },

@@ -160,44 +160,24 @@
                 assign ve_tel = ve_phone | remove: ' '
               -%}
               {%- comment -%}
-                What a careful person still wants to know before they pay. Only answers the shop gives elsewhere, and only the ones
-                this cart needs: a proof is promised for a line with their own file on it, a kit from the shop or a fitting, and for
-                clothing, van kits and social tags, whose pages promise one. ve_ours: files our designers add to an order themselves,
-                for the workshop. They are not the customer's, so they promise nothing.
+                What a careful person still wants to know before they pay. Only answers the shop gives elsewhere. Every order gets a
+                proof before anything is made (29 December 2026).
               {%- endcomment -%}
               {%- liquid
-                assign ve_ours = '|Print file|Print file, one set|Print file, without the numbers|Cut file|Arch drawing|Design picture|'
-                assign ve_proof = false
                 assign ve_fitted = false
                 assign ve_posted = false
                 for item in cart.items
                   if item.properties['Fitting'] contains 'Fitted by us'
                     assign ve_fitted = true
-                    assign ve_proof = true
                   else
                     assign ve_posted = true
-                    if item.properties['_design'] == blank and item.properties['_pic'] == blank
-                      assign ve_proof = true
-                    elsif item.properties['Garment'] != blank or item.product.handle == 'custom-van-design' or item.properties['_editor'] == 'van' or item.properties['_editor'] contains 'social-tag'
-                      assign ve_proof = true
-                    endif
-                    for property in item.properties
-                      assign ve_row = '|' | append: property.first | append: '|'
-                      if property.last contains '/uploads/'
-                        unless ve_ours contains ve_row or property.first contains ' (file)'
-                          assign ve_proof = true
-                        endunless
-                      endif
-                    endfor
                   endif
                 endfor
               -%}
               <div class="ve-pay" role="group" aria-label="{{ 'sections.footer.payment' | t }}"></div>
               <div class="ve-next">
-                {%- if ve_proof -%}
-                  <h3>{{ 'sections.cart.ve_q_proof' | t }}</h3>
-                  <p>{{ 'sections.cart.ve_a_proof' | t }}</p>
-                {%- endif -%}
+                <h3>{{ 'sections.cart.ve_q_proof' | t }}</h3>
+                <p>{{ 'sections.cart.ve_a_proof' | t }}</p>
                 {%- if ve_fitted -%}
                   <h3>{{ 'sections.cart.ve_q_fit' | t }}</h3>
                   <p>{{ 'sections.cart.ve_a_fit' | t }}</p>
@@ -206,7 +186,7 @@
                   <h3>{{ 'sections.cart.ve_arrive' | t }}</h3>
                   <p>
                     {{ 'sections.cart.ve_a_arrive' | t }}
-                    {% if ve_proof %}{{ 'sections.cart.ve_a_arrive_proof' | t }}{% endif %}
+                    {{ 'sections.cart.ve_a_arrive_proof' | t }}
                     <span class="ve-away">{{ 'sections.cart.ve_away' | t }}</span>
                     <a href="{{ section.settings.arrive_link | default: '/pages/shipping-delivery' }}">{{ 'sections.cart.ve_arrive_more' | t }}</a>
                   </p>

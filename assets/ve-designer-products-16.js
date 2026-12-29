@@ -305,13 +305,13 @@
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', pages: 'board', when: function (s) { return !ready(s); }, help: 'A picture or a PDF, set to the size you pick below. We email a proof.' },
       Object.assign({ id: 'col', label: 'Main colour', v: LOOK[L6[0]].a }, MAIN),
       Object.assign({ id: 'acc', label: 'Second colour', v: LOOK[L6[0]].b }, MAIN),
-      { t: 'cards', id: 'size', label: 'Size', v: '60 × 40 cm', opts: function (s) { return [['60 × 40 cm', 'The usual size'], ['80 × 60 cm', 'Easier to spot'], ['A2', '59.4 × 42 cm'], ['A3', '42 × 29.7 cm'], [OWNSIZE, s.mat === CORREX ? 'Up to 120 × 80 cm' : 'Up to 120 × 120 cm']]; } },
-      { t: 'size', id: 'cz', label: 'Your size', slider: false, fields: [{ k: 'w', l: 'Wide', v: 100, min: 20, max: 120, why: 'the widest board we make online' }, { k: 'h', l: 'High', v: 50, min: 20, max: 120, why: 'the tallest board we make online' }], when: function (s) { return s.size === OWNSIZE; } },
+      { t: 'cards', id: 'size', label: 'Size', v: '60 × 40 cm', opts: function (s) { return [['60 × 40 cm', 'The usual size'], ['80 × 60 cm', 'Easier to spot'], ['A2', '59.4 × 42 cm'], ['A3', '42 × 29.7 cm'], [OWNSIZE, 'Up to 120 × 74 cm']]; } },
+      { t: 'size', id: 'cz', label: 'Your size', slider: false, pairMax: VED.LIMITS.laminate, pairVerb: 'make online', fields: [{ k: 'w', l: 'Width', v: 100, min: 20, max: 120, why: 'the widest board we make online' }, { k: 'h', l: 'Height', v: 50, min: 20, max: 120, why: 'the tallest board we make online' }], when: function (s) { return s.size === OWNSIZE; } },
       { t: 'chips', id: 'way', label: 'Which way round', v: 'Wide', opts: ['Wide', 'Tall'], when: function (s) { return s.size !== OWNSIZE; } },
       { t: 'cards', id: 'mat', label: 'Board', v: CORREX, opts: [[CORREX, 'Light fluted plastic for the length of a job: months, not years. 4 holes for cable ties'], [ALU, 'Rigid and made for outdoors, for a board that stays up. 4 holes for screws']], help: 'Cable ties and screws are not included.' },
       { t: 'qty', v: 5, presets: [1, 2, 5, 10, 25] },
       { t: 'info', html: 'For private land, with the owner’s permission.' },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling and the number, and any logo is ours to use. What I see is what gets made.', when: ready },
+      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling and the number, and any logo is ours to use.', when: ready },
       { t: 'confirm', id: 'ok', text: VED.steps.ARTOK.text, when: function (s) { return !ready(s); } }
     ]),
     /* another look brings its own colours, unless they picked theirs */
@@ -325,8 +325,7 @@
     behind: function (s, api) { var u = ready(s) && !/Landscaper|Sold/.test(s.look) ? api.colour(s.col, 'print').hex : WHITE; return ready(s) && card(api.file('logo'), u) || u; },
     check: function (s, api) {
       var d = this.dims(s), lo = Math.min(d[0], d[1]), hi = Math.max(d[0], d[1]), out = [], small;
-      if (hi > 120 || lo < 20 || hi < 30) out.push({ id: 'cz', near: true, level: 'error', msg: 'We make these from 30 × 20 to 120 × 80 cm, and to 120 × 120 cm in aluminium. Change your size to fit.' });
-      else if (s.mat === CORREX && lo > 80) out.push({ id: 'cz', near: true, level: 'error', msg: 'Correx goes up to 120 × 80 cm. Make one side 80 cm or less, or <button type="button" class="ved-link" data-set="mat" data-v="' + ALU + '">change to aluminium</button>.' });
+      if (hi > 120 || lo > VED.LIMITS.laminate || lo < 20 || hi < 30) out.push({ id: 'cz', near: true, level: 'error', msg: 'We make these from 30 × 20 to 120 × 74 cm. Change your size to fit, or ask us for a price.' });
       if (!ready(s)) { if (VED.soft(this, 'art', s, 60)) out.push(VED.SOFT); }
       else {
         if (tidy(s.phone) && !VED.ruleOk('phone', s.phone.replace('(0)', ''))) out.push({ id: 'phone', near: true, level: 'error', msg: 'That isn’t a full UK phone number. It should look like 020 7946 0000 or 07700 900123.' });   /* +44 (0)20 is how many firms write theirs */
@@ -572,7 +571,7 @@
         return '<b>Check every price: we print what you type.</b> Allergens, and anything else you have to show, are yours to check.<br><button type="button" class="ved-chip" style="margin-top:10px" data-set="near" data-v="' + (on ? 'n' : 'y') + '" aria-expanded="' + on + '">' + (on ? 'Close it' : 'Read it up close') + '</button>' +
           (on ? '<svg viewBox="0 0 ' + d[0] * 20 + ' ' + d[1] * 20 + '" role="img" aria-label="Your price list, up close" style="display:block;width:100%;height:auto;margin-top:12px">' + svg(priceList(s, VED.api).L, 0, 0, 20) + '</svg>' : '');
       } },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling and every price. What I see is what gets made.' }
+      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling and every price.' }
     ]),
     onSet: function (k, s) { if (k === 'look' && looks.some(function (L) { return STYLE[L].a === s.col && STYLE[L].b === s.acc; })) { s.col = STYLE[s.look].a; s.acc = STYLE[s.look].b; } },
     /* what the logo stands on: the band of colour, the board itself, or its own card */
@@ -815,7 +814,7 @@
         return '<b>In the windscreen? Take it out before you drive.</b> Don’t lean it on the paint: an aluminium edge can scratch.<br><button type="button" class="ved-chip" style="margin-top:10px" data-set="near" data-v="' + (on ? 'n' : 'y') + '" aria-expanded="' + on + '">' + (on ? 'Close it' : 'Read it up close') + '</button>' +
           (on ? '<svg viewBox="0 0 ' + d[0] * 20 + ' ' + d[1] * 20 + '" role="img" aria-label="Your board, up close" style="display:block;width:100%;height:auto;margin-top:12px">' + svg(shown(s, VED.api).L, 0, 0, 20) + '</svg>' : '');
       } },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling, and the photo and any badge in it are mine to use. What I see is what gets made.' }
+      { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling, and the photo and any badge in it are mine to use.' }
     ]),
     onSet: function (k, s) { if (k === 'look' && looks.some(function (L) { return TWO(L)[0] === s.col && TWO(L)[1] === s.acc; })) { s.col = TWO(s.look)[0]; s.acc = TWO(s.look)[1]; } },
     /* the photo's place on the board, not the board: the engine works out from this what is trimmed off, and whether the photo is big enough */

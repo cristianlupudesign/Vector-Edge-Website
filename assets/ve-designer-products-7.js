@@ -2,7 +2,7 @@
    VECTOR EDGE - DESIGNER PRODUCTS 7: GLASS DOOR SAFETY BANDS
    Glass door safety bands, plus the shared input rules every later
    designer uses. Rules: docs/ve-product-rules.md.
-   Cut work <= 58 cm on the short side, print <= 132 cm, no white ink.
+   Cut work <= 58 cm on the short side, print <= 130 cm, no white ink.
    PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {

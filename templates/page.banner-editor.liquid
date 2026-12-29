@@ -9,7 +9,7 @@
   "variantId": {{ sticker_variant_id | default: 0 | json }},
   "currency": "£",
   "minCm": 50,
-  "maxShortCm": 132,
+  "maxShortCm": 130,
   "maxLongCm": 300,
   "rollCm": 137,
   "foldCm": 2.5,
@@ -75,7 +75,7 @@
 
   <section class="se-hero">
     <h1 class="se-headline"><em>Banners</em></h1>
-    <p class="se-sub">Upload your artwork or type your words. Up to 300&nbsp;×&nbsp;132&nbsp;cm, with or without eyelets.</p>
+    <p class="se-sub">Upload your artwork or type your words. Up to 300&nbsp;×&nbsp;130&nbsp;cm, with or without eyelets.</p>
   </section>
 
   <div class="se-body">
@@ -144,7 +144,7 @@
         </div>
         <div class="se-size-chips" id="se-presets"></div>
         <p class="se-subnote">For scale: a house door is about 200&nbsp;cm tall and 76&nbsp;cm wide.</p>
-        <p class="se-subnote">Finished size, after the fold. Minimum 50&nbsp;×&nbsp;50&nbsp;cm. One side up to 300&nbsp;cm, the other up to <span id="se-short-max">132</span>&nbsp;cm, either way round.</p>
+        <p class="se-subnote">Finished size, after the fold. Minimum 50&nbsp;×&nbsp;50&nbsp;cm. One side up to 300&nbsp;cm, the other up to <span id="se-short-max">130</span>&nbsp;cm, either way round.</p>
         <div class="se-limit" id="se-limit" role="status" aria-live="polite" hidden></div>
       </div>
 
@@ -197,7 +197,7 @@
 
       <div class="se-flash" id="se-flash" role="status"></div>
 
-      <div class="se-disclaimer">Preview is to scale and indicative: print colours and eyelet spacing may vary slightly.</div>
+      <div class="se-disclaimer">We email you a proof before we make anything. Colours on a screen can look a little different in print.</div>
     </aside>
   </div>
   </div>
@@ -285,13 +285,13 @@
 
   // ---------- Build UI bits ----------
   // Preset chips for common W×H combinations
-  // Every preset sits inside the size rule (one side <= 132, other <= 300)
+  // Every preset sits inside the size rule (one side <= 130, other <= 300)
   const sizePresets = [
     { w: 100, h: 50  },
     { w: 200, h: 100 },
     { w: 300, h: 100 },
     { w: 250, h: 125 },
-    { w: 300, h: 132 },
+    { w: 300, h: 130 },
     { w: 85,  h: 200 },
     { w: 240, h: 75, name: 'pitchside', label: 'Pitchside' },
     { w: 300, h: 75, name: 'pitchside-long', label: 'Pitchside long' }
@@ -878,7 +878,7 @@
   });
 
   // ---------- Size (cm in the UI, metres in state) ----------
-  /* Production rule: each side 50-300 cm AND at least one side <= 132 cm
+  /* Production rule: each side 50-300 cm AND at least one side <= 130 cm
      (the print width). Either side may be the long one. A size outside the
      rule is never accepted: it is pulled back and the customer is told why,
      with a link to a quote for anything bigger. */
@@ -910,7 +910,7 @@
     w = Math.max(min, Math.min(long, w));
     h = Math.max(min, Math.min(long, h));
     if (w > short && h > short) {
-      /* the shorter side gives way: 200 x 135 becomes 200 x 132, not 132 x 135. A square keeps the side being edited */
+      /* the shorter side gives way: 200 x 135 becomes 200 x 130, not 130 x 135. A square keeps the side being edited */
       const editingH = opts.from === 'hInput' || opts.from === 'hSlider', tall = h > w || (h === w && editingH);
       if (tall) w = short; else h = short;
       if (!hit) hit = tall ? 'shortW' : 'shortH';

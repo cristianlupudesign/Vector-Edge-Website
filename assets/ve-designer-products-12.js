@@ -14,7 +14,7 @@
   var col = function (api, s, k, pal) { return api.colour(s[k], pal || 'print').hex; };
   VED.RULES.shirt = [function (v) { return /^\d{1,2}$/.test(v); }, 'a shirt number from 0 to 99'];
 
-  var PRINTS = { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling. What I see in the preview is what gets printed.' };
+  var PRINTS = { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling.' };
 
   /* ---------- Kit names and numbers ----------
      The stage shows the back, the front and, when picked, the shorts, drawn as stand-ins until real

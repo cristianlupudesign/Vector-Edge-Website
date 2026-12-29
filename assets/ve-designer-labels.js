@@ -14,7 +14,7 @@
 (function (VED) {
   'use strict';
   var D = VED.D, L = VED.LABELS;
-  var SPELL = (VED.steps && VED.steps.SPELL) || { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling. What I see in the preview is what gets printed.' };
+  var SPELL = (VED.steps && VED.steps.SPELL) || { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling.' };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var INK = '#111318', GREY = '#5B6068';
   var W = 50, STD = 90, TALL = 180, PAD = 2.5, TOP = 20.5, FOOT = 6.5;

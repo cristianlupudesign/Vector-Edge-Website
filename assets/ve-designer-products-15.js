@@ -9,7 +9,7 @@
   'use strict';
   var D = VED.D, SPELL = VED.steps.SPELL, ARTOK = VED.steps.ARTOK;
   var GF = 'Delivery and fleet', WHITE = '#FFFFFF', DARK = '#111418';
-  var MADE = 'I’ve checked the spelling. What I see in the preview is what gets made.';
+  var MADE = 'I’ve checked the spelling.';
 
   /* ================= Words on a printed sign =================
      Shared by the door magnets and the fridge magnets. Everything is worked out in the sign's own units, 10 to a cm. */

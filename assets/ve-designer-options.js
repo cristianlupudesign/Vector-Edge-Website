@@ -136,7 +136,7 @@
       'venue-qr',
       'glow-markers'], 'signs'],
     ['Print, clubs and workwear', [
-      { key: 'banner', name: 'Banners', url: '/pages/banner-editor', s: 'Made to size, up to 132 × 300 cm' },
+      { key: 'banner', name: 'Banners', url: '/pages/banner-editor', s: 'Made to size, up to 130 × 300 cm' },
       'canvas',
       { key: 'car-canvas', name: 'Your car or van on canvas', url: '/pages/car-canvas', q: 'p=canvas', s: 'Your best photo of it, stretched and ready to hang' },
       { key: 'workwear', name: 'Printed workwear', url: '/pages/workwear', s: 'Printed hoodies, tees, polos and hi-vis' },
