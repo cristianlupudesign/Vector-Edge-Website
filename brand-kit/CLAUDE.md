@@ -55,6 +55,11 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - One customer's own guide is only for people with its exact link (owner's rule). Its labels: `python3 tools/guide_codes.py own <link> "Name=part" ...`, which writes only to `private/`. Never put the link or the customer's name in the kit, on the Brand Kit page or in this repo.
 - A module of a printed code is 0.75 mm (six dots at 203 dpi), so the label is printed at 100%.
 
+## Van proofs (57a, 57b)
+- 57a is the A4 dash proof, 57b the 1000 × 707 mm fitting proof at 1:10. Page 1 example, page 2 blank. The van and our lettering come from `src/22-van-drawing.js` (shared with 22), the numbered pieces from `src/57-proof.js`, which measures sizes and places from the drawing: change the drawing, not the numbers.
+- They are prints of an approved design. The customer's approval stays on page 2 of 40.
+- A filled-in proof for a customer shows their business, so keep it out of this public repo.
+
 ## Streetwear
 - Heat-transfer vinyl film only (owner's choice, 27 Dec 2026): flat colours, no more than three films, one cut file per film in `artwork/cut/`. All made by `tools/gen_streetwear.py`.
 

@@ -17,6 +17,24 @@
   "now": 8
  },
  {
+  "src": "57b-fitting-proof.html",
+  "title": "Van proofs: dashboard and fitting",
+  "group": "On the job",
+  "size": "Dash proof A4 landscape · fitting proof 1000×707 mm, van at 1:10 · example and blank",
+  "outputs": [
+   "print/57a-dash-proof.pdf|Dash proof",
+   "print/57b-fitting-proof.pdf|Fitting proof"
+  ],
+  "previews": [
+   "previews/57b-fitting-proof-1.png",
+   "previews/57a-dash-proof-1.png",
+   "previews/57b-fitting-proof-2.png",
+   "previews/57a-dash-proof-2.png"
+  ],
+  "notes": "Two prints of the same approved design. The A4 one lies on the dashboard, so anyone at the van can see what goes on it. The large one is for fitting: every piece has a number, a size and where it sits. Page 1 of each is an example, our own van on a general van drawing; page 2 is blank. Open page 2 in Illustrator to put a customer's design on it. Print the large one at 100% with the 707 mm side across the roll, so it also goes through the laminator. A small copy fits A3, but then it is not at 1:10. The customer still signs page 2 of the job paperwork before you cut.",
+  "now": 8.5
+ },
+ {
   "src": "41a-windscreen-hang-tag.html",
   "title": "Windscreen hang tag",
   "group": "On the job",
