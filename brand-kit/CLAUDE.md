@@ -33,6 +33,8 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
   - Deposit: "Deposit to book (30% or £150, whichever is higher)", once the mockup is approved. £150 or less is paid in full. Back if they cancel before we cut. The balance is due on the day of fitting.
   - West London is HA, UB, TW, WD, W3 to W14, SL0 to SL3. Anywhere else: "Ask us for a quote".
   - Fitted work: "Designed, made and fitted by us". Posted things and workwear: "Designed and made by us". Kits: "you fit it yourself". Say nothing about insurance.
+  - Every order gets a proof before anything is made. The balance: by card (a Shopify invoice link) or bank transfer.
+  - Say "outdoor vinyl", never "cast vinyl". Machine widths for every size we offer: print 130 cm, laminate 74 cm, cut 58 cm (one side has to fit).
   - Recommending us: a £25 voucher when someone they send us books and pays for a fitted job, valid 12 months. Never offer anything for a review, and never put a "call us first" line next to a review link.
   - A picture that isn't our own finished job has "Example" on it. The window and office glass ads wait for a real photo.
 

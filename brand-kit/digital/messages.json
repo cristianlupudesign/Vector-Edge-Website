@@ -17,7 +17,7 @@
  },
  {
   "title": "How to pay the deposit",
-  "text": "To book the job, please pay the deposit of £[amount]. That is 30% or £150, whichever is higher; a job of £150 or less is paid in full. Bank transfer to [account name], sort code [00-00-00], account number [00000000], reference [quote number]. Nothing is cut before that. If you cancel before I cut, you get it back. The balance is due on the day it is fitted."
+  "text": "To book the job, please pay the deposit of £[amount]. That is 30% or £150, whichever is higher; a job of £150 or less is paid in full. By card, Apple Pay or Google Pay, on your phone: [link]. Or by bank transfer to [account name], sort code [00-00-00], account number [00000000], reference [quote number]. Nothing is cut before that. If you cancel before I cut, you get it back. The balance is due on the day it is fitted."
  },
  {
   "title": "Deposit received",
@@ -36,12 +36,16 @@
   "text": "Hi, a reminder that I am with you tomorrow at [time]. Please wash the van today so it is dry by the morning. No polish or wax."
  },
  {
+  "title": "Pay the balance by card",
+  "text": "Here is the link to pay the balance of £[amount] on invoice [number]: [link]. You can use a card, Apple Pay or Google Pay on your phone. Shopify sends the receipt to your email. If you would rather pay by bank transfer, tell me and I will send you the details."
+ },
+ {
   "title": "After fitting",
   "text": "All done. Don’t wash it for a week. After that, soapy water and a soft cloth, and keep a jet washer about 50 cm away and off the edges. If a letter lifts in the first 6 months, I come back and fix it free. Just send me a photo within 7 days of noticing it."
  },
  {
   "title": "Balance not paid",
-  "text": "Hi, the balance of £[amount] on invoice [number] was due on [date] and I can’t see it yet. Please pay it by [date], by card or bank transfer, with the invoice number as the reference. If you have already sent it, tell me and I will check."
+  "text": "Hi, the balance of £[amount] on invoice [number] was due on [date] and I can’t see it yet. Please pay it by [date]. By card: [link]. Or by bank transfer, with the invoice number as the reference. If you have already sent it, tell me and I will check."
  },
  {
   "title": "The order is in the post",

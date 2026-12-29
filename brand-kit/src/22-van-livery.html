@@ -105,7 +105,7 @@
   <div class="cards">
     <div class="k-card"><h2 class="k-t">Measure first</h2><p class="k-txt">Sizes are drawn on a generic medium-wheelbase high-roof panel van (≈&nbsp;5.4&nbsp;m long, 2.5 m high). Measure the real panels, rivets, handles and swage lines and scale each element before cutting.</p></div>
     <div class="k-card"><h2 class="k-t">Fitting</h2><p class="k-txt">Apply wet or dry on clean, degreased panels at 10 °C or above. Cut at door shut lines and around handles and fuel flap. Post-heat edges on curves and over swage lines.</p></div>
-    <div class="k-card"><h2 class="k-t">Life and care</h2><p class="k-txt">Cast vinyl lasts about 5 years outdoors in black or white, 4 in most colours. No washing for a week, then jet wash from about 50 cm away, never at an edge. Removes cleanly when the van is changed, and the artwork stays on file.</p></div>
+    <div class="k-card"><h2 class="k-t">Life and care</h2><p class="k-txt">Outdoor vinyl lasts about 5 years in black or white, 4 in most colours. No washing for a week, then jet wash from about 50 cm away, never at an edge. Removes cleanly when the van is changed, and the artwork stays on file.</p></div>
   </div>
   <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk</div>
   <div class="k-edge"></div>
@@ -231,21 +231,21 @@ document.getElementById('front').innerHTML = vanFront() + frontLivery();
 
 /* ---------- Spec table: sizes measured from the drawings (cm -> mm) ---------- */
 const rows = [
-  ['Logo (full colour)', 'Both sides, load area', [BL, YL], 'os-logo', 'Cast cut vinyl, 4–5 yr'],
-  ['Services line', 'Both sides', [CH, BL], 'os-strap', 'Cast cut vinyl, 4–5 yr'],
-  ['Phone number', 'Both sides', [CH], 'os-phone', 'Cast cut vinyl, 4–5 yr'],
-  ['Web address', 'Both sides', [BL], 'os-web', 'Cast cut vinyl, 4–5 yr'],
-  ['Blue slab', 'Both sides, lower rear quarter', [BL], 'os-slab', 'Cast cut vinyl, 4–5 yr'],
-  ['Yellow shard', 'Both sides, under the slab', [YL], 'os-shard', 'Cast cut vinyl, 4–5 yr'],
-  ['Mark + web + “Mobile signwriting”', 'Both cab doors', [BL, YL, CH], 'os-cabmark', 'Cast cut vinyl, 4–5 yr'],
-  ['Logo (full colour)', 'Across rear doors (cut at split)', [BL, YL], 'rear-logo', 'Cast cut vinyl, 4–5 yr'],
-  ['“Signwriting, fitted at your address”', 'Rear doors, word gap on the split', [CH], 'rear-tag', 'Cast cut vinyl, 4–5 yr'],
-  ['Phone number', 'Rear doors (cut at split)', [CH], 'rear-phone', 'Cast cut vinyl, 4–5 yr'],
-  ['QR panel + “Scan · free mockup”', 'Right-hand rear door', ['#FFFFFF', CH], 'rear-qr', 'Printed cast vinyl + gloss laminate'],
-  ['Web address + slab', 'Left-hand rear door', [BL, YL], 'rear-web', 'Cast cut vinyl, 4–5 yr'],
+  ['Logo (full colour)', 'Both sides, load area', [BL, YL], 'os-logo', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Services line', 'Both sides', [CH, BL], 'os-strap', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Phone number', 'Both sides', [CH], 'os-phone', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Web address', 'Both sides', [BL], 'os-web', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Blue slab', 'Both sides, lower rear quarter', [BL], 'os-slab', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Yellow shard', 'Both sides, under the slab', [YL], 'os-shard', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Mark + web + “Mobile signwriting”', 'Both cab doors', [BL, YL, CH], 'os-cabmark', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Logo (full colour)', 'Across rear doors (cut at split)', [BL, YL], 'rear-logo', 'Cut outdoor vinyl, 4–5 yr'],
+  ['“Signwriting, fitted at your address”', 'Rear doors, word gap on the split', [CH], 'rear-tag', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Phone number', 'Rear doors (cut at split)', [CH], 'rear-phone', 'Cut outdoor vinyl, 4–5 yr'],
+  ['QR panel + “Scan · free mockup”', 'Right-hand rear door', ['#FFFFFF', CH], 'rear-qr', 'Printed outdoor vinyl + gloss laminate'],
+  ['Web address + slab', 'Left-hand rear door', [BL, YL], 'rear-web', 'Cut outdoor vinyl, 4–5 yr'],
   ['Sunstrip', 'Top of windscreen', [CH, '#FFFFFF', YL], 'front-sun', 'Cut vinyl band, lettering inlaid'],
-  ['Web address', 'High-roof front cap', [BL], 'front-web', 'Cast cut vinyl, 4–5 yr'],
-  ['Mark', 'Bonnet, centred', [BL, YL], 'front-mark', 'Cast cut vinyl, 4–5 yr'],
+  ['Web address', 'High-roof front cap', [BL], 'front-web', 'Cut outdoor vinyl, 4–5 yr'],
+  ['Mark', 'Bonnet, centred', [BL, YL], 'front-mark', 'Cut outdoor vinyl, 4–5 yr'],
 ];
 // width of a line of lettering, measured 100 times larger so screen rounding can't change the given size
 function textWidth(n) {

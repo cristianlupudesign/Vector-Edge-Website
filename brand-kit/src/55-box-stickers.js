@@ -33,7 +33,7 @@ window.VE_BOX = (function () {
       ['delivery-box', 'light', 'D:delivery-box', 'Delivery box decals', 'THE BOX|IS AN ADVERT.'],
       ['van-designer', 'ring', 'D:laptop', 'Van designer', 'DESIGN YOUR VAN|ONLINE.'],
       ['see-your-van', 'ring', 'I:van', 'Van signwriting', 'SEE YOUR VAN|BEFORE WE START.'],
-      ['cast-vinyl', 'ox', 'D:roll', 'Cast vinyl, about 4 to 5 years outdoors', 'BUILT FOR|THE ROAD.'],
+      ['outdoor-vinyl', 'ox', 'D:roll', 'Outdoor vinyl, lasts about 4 to 5 years', 'BUILT FOR|THE ROAD.'],
     ]],
     ['Fleets and windows', [
       ['fleet-numbers', 'light', 'S:fleet-numbers', 'Fleet numbers', 'NUMBER|EVERY VAN.'],
