@@ -2,55 +2,47 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Fitting proof · Vector Edge</title>
+<title>Fitting strip · Vector Edge</title>
 <meta name="ve:kind" content="print">
-<meta name="ve:page" content="1000mm 707mm">
+<meta name="ve:page" content="1980mm 300mm">
 <link rel="stylesheet" href="../assets/shared.css">
 <style>
-  /* 1000 x 707 mm, no bleed: fits the 130 cm printer and the 74 cm laminator. Van at 1:10, so 1 mm here is 10 mm on the van.
-     Same shape as A3, for a small copy (then it is not 1:10). p1 example, p2 blank. */
-  .page { width: 1000mm; height: 707mm; --m: 20mm; --cut: 9mm; --e: 24mm; --bleed: 0mm; }
-  .k-top { position: absolute; left: 20mm; right: 20mm; top: 17mm; }
-  .k-top .logo { width: 112mm; } .k-top .k-h2 { font-size: 74pt; } .k-top .k-txt { font-size: 17pt; margin-top: 3mm; }
-  .facts { position: absolute; left: 20mm; right: 20mm; top: 61mm; display: grid; grid-template-columns: 1.6fr 1.6fr 1fr 1fr 1fr 1fr; gap: 4mm; }
-  .facts .k-f { min-height: 21mm; padding: 2.6mm 4mm; font: 700 25pt/1.1 var(--ve-cond); white-space: nowrap; } .facts .k-f > b { font-size: 14pt; margin-bottom: 1.6mm; }
-  .view { position: absolute; height: 250mm; background: var(--ve-tint); }
-  .view svg { position: absolute; left: 0; top: 0; height: 250mm; display: block; }
-  .side { left: 20mm; width: 550mm; } .side svg { width: 550mm; }
-  .end { left: 576mm; width: 220mm; } .end svg { width: 220mm; }
-  .r1 { top: 90mm; } .r2 { top: 346mm; }
-  .view .k-lab { position: absolute; left: 5mm; top: 5mm; font-size: 19pt; }
-  .list { position: absolute; left: 806mm; right: 20mm; top: 90mm; height: 570mm; display: flex; flex-direction: column; justify-content: space-between; }
-  .list h2 { font-size: 18pt; margin-bottom: 1.6mm; }
-  .it { display: grid; grid-template-columns: 10mm 1fr auto; column-gap: 2.4mm; align-items: center; padding: 1.55mm 0; border-top: .3mm solid var(--ve-rule); font: 500 15pt/1.22 var(--ve-body); }
-  .it .no { grid-row: span 2; width: 9mm; height: 9mm; border-radius: 50%; background: var(--ve-yellow); display: grid; place-content: center; font: 400 15pt/1 var(--ve-display); padding-top: .6mm; }
-  .it b { font: 700 17pt/1.1 var(--ve-cond); } .it .wh { grid-column: 2 / 4; }
-  .chip { display: inline-block; width: 4.6mm; height: 4.6mm; margin-left: 1mm; border: .25mm solid var(--ve-field); vertical-align: middle; }
-  .blank .it { height: 17.8mm; } .blank .it .no { background: var(--ve-tint); }
-  .low { position: absolute; left: 20mm; width: 776mm; top: 608mm; display: grid; grid-template-columns: 201mm 1fr 220mm; gap: 14mm; }
-  .low .k-t { font-size: 18pt; margin-bottom: 3mm; } .low .k-txt { font-size: 15pt; }
-  .bar { width: 200mm; height: 7mm; border: .5mm solid var(--ve-oxford); background: repeating-linear-gradient(90deg, var(--ve-oxford) 0 10mm, #fff 10mm 20mm); margin-bottom: 2.6mm; }
-  .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; } .ticks .k-tick { font-size: 15pt; gap: 3.4mm; } .ticks .k-tick::before { width: 6.5mm; height: 6.5mm; border-width: .5mm; }
-  .low .k-f { min-height: 56mm; padding: 3mm 4mm; } .low .k-f > b { font-size: 14pt; }
-  .k-last { bottom: 13mm; font-size: 13pt; }
+  /* One long strip, 1980 x 300 mm, printed on vinyl and rolled up with it. Job details and the list of pieces
+     first, then the van in a row at 1:10 (1 mm here is 10 mm on the van). p1 example, p2 blank. */
+  .page { width: 1980mm; height: 300mm; --m: 404mm; --cut: 8mm; --e: 16mm; --bleed: 0mm; }
+  .job { position: absolute; left: 18mm; top: 13mm; width: 372mm; bottom: 10mm; }
+  .job .k-top .logo { width: 72mm; } .job .k-top .k-h2 { font-size: 50pt; }
+  .facts { display: grid; grid-template-columns: 1.35fr 1.35fr 1fr 1fr; gap: 2mm; margin-top: 5mm; }
+  .facts .k-f { min-height: 15mm; padding: 1.8mm 3mm; font: 700 17pt/1.1 var(--ve-cond); white-space: nowrap; } .facts .k-f > b { font-size: 11pt; margin-bottom: 1.2mm; }
+  .list { columns: 2; column-gap: 9mm; margin-top: 4.5mm; }
+  .list h2 { font-size: 15pt; padding: 1.5mm 0 1mm; break-after: avoid; } .list h2.next { break-before: column; }
+  .it { display: grid; grid-template-columns: 6.5mm 8.5mm 1fr auto; column-gap: 2.4mm; align-items: center; height: 13.7mm; border-top: .3mm solid var(--ve-rule); break-inside: avoid; font: 500 12.5pt/1.2 var(--ve-body); }
+  .it u { width: 6.5mm; height: 6.5mm; border: .45mm solid var(--ve-oxford); }
+  .it .no { width: 8.4mm; height: 8.4mm; border-radius: 50%; background: var(--ve-yellow); display: grid; place-content: center; font: 400 14pt/1 var(--ve-display); padding-top: .5mm; }
+  .it b { font: 700 14pt/1.1 var(--ve-cond); } .it em { font-style: normal; margin-left: 2.4mm; } .it p { white-space: nowrap; }
+  .chip { display: inline-block; width: 4.4mm; height: 4.4mm; margin-left: .8mm; border: .25mm solid var(--ve-field); vertical-align: middle; }
+  .blank .list { margin-top: 7mm; } .blank .it { height: 16.4mm; } .blank .it .no { background: var(--ve-tint); }
+  .view { position: absolute; top: 13mm; height: 250mm; background: var(--ve-tint); }
+  .view svg { display: block; width: 100%; height: 250mm; }
+  .view .k-lab { position: absolute; left: 5mm; top: 5mm; font-size: 18pt; }
+  .scale { position: absolute; left: 404mm; bottom: 13mm; display: flex; align-items: center; gap: 6mm; font: 500 13pt/1.3 var(--ve-body); }
+  .bar { width: 200mm; height: 6mm; border: .5mm solid var(--ve-oxford); background: repeating-linear-gradient(90deg, var(--ve-oxford) 0 10mm, #fff 10mm 20mm); }
 </style>
 </head>
 <body>
-<div class="screen-label">Fitting proof · 1000 × 707 mm, van at 1:10 · 1 example, 2 blank</div>
+<div class="screen-label">Fitting strip · 1980 × 300 mm, van at 1:10 · 1 example, 2 blank</div>
 <template id="t">
-  <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><div><h1 class="k-h2">Fitting proof</h1><p class="k-txt k-soft">Van at 1:10. 1 mm on this sheet is 10 mm on the van.</p></div></div>
-  <div class="facts"><div class="k-f"><b>Customer</b><span data-k="customer"></span></div><div class="k-f"><b>Van</b><span data-k="van"></span></div><div class="k-f"><b>Reg</b><span data-k="reg"></span></div><div class="k-f"><b>Job no.</b><span data-k="job"></span></div><div class="k-f"><b>Proof approved on</b><span data-k="date"></span></div><div class="k-f"><b>Fitting day</b><span data-k="day"></span></div></div>
-  <div class="view side r1 k-cut"><svg data-view="offside"></svg><span class="k-lab">Offside, driver side</span></div>
-  <div class="view end r1 k-cut"><svg data-view="rear"></svg><span class="k-lab">Rear doors</span></div>
-  <div class="view side r2 k-cut"><svg data-view="nearside"></svg><span class="k-lab">Nearside, kerb side</span></div>
-  <div class="view end r2 k-cut"><svg data-view="front"></svg><span class="k-lab">Front</span></div>
-  <div class="list"></div>
-  <div class="low">
-    <div><h2 class="k-t">Check the print</h2><div class="bar"></div><p class="k-txt">This bar is 200 mm long. If yours isn’t, the sheet is not at 1:10: go by the written sizes.</p></div>
-    <div><h2 class="k-t">Before the backing comes off</h2><div class="ticks"><span class="k-tick">Reg matches this sheet</span><span class="k-tick">Every numbered piece is here</span><span class="k-tick">Real panels measured</span><span class="k-tick">All pieces taped up in place</span><span class="k-tick">Level checked from a few steps back</span><span class="k-tick">Handles and door gaps clear</span></div></div>
-    <div class="k-f"><b>Changes on the day</b></div>
+  <div class="job">
+    <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">Fitting proof</h1></div>
+    <div class="facts"><div class="k-f"><b>Customer</b><span data-k="customer"></span></div><div class="k-f"><b>Van and paint</b><span data-k="van"></span></div><div class="k-f"><b>Reg</b><span data-k="reg"></span></div><div class="k-f"><b>Job no.</b><span data-k="job"></span></div>
+      <div class="k-f"><b>Fitted at</b><span data-k="at"></span></div><div class="k-f"><b>Vinyl</b><span data-k="vinyl"></span></div><div class="k-f"><b>Fitting day</b><span data-k="day"></span></div><div class="k-f"><b>Approved on</b><span data-k="date"></span></div></div>
+    <div class="list"></div>
   </div>
-  <div class="k-last">Sizes in mm · Vector Edge · 07348 580 359<span data-k="note"></span></div>
+  <div class="view k-cut" style="left:404mm;width:550mm"><svg data-view="offside"></svg><span class="k-lab">Offside, driver side</span></div>
+  <div class="view k-cut" style="left:960mm;width:220mm"><svg data-view="rear"></svg><span class="k-lab">Rear doors</span></div>
+  <div class="view k-cut" style="left:1186mm;width:550mm"><svg data-view="nearside"></svg><span class="k-lab">Nearside, kerb side</span></div>
+  <div class="view k-cut" style="left:1742mm;width:220mm"><svg data-view="front"></svg><span class="k-lab">Front</span></div>
+  <div class="scale"><div class="bar"></div><p>Van at 1:10, so 1 mm here is 10 mm on the van. This bar is 200 mm: if yours isn’t, go by the written sizes. All sizes in mm.<span data-k="note"></span></p></div>
   <div class="k-edge"></div>
 </template>
 <section class="page bg-white" data-filled></section>
@@ -58,16 +50,19 @@
 <script src="22-van-drawing.js"></script>
 <script src="57-proof.js"></script>
 <script>
-const JOB = { customer: 'Vector Edge', van: 'MWB, high roof, white', reg: 'Example', job: 'Example', date: 'Example', day: 'Example', note: ' · Example: our own van, on a general van drawing. Measure the real van before cutting.' };
+const JOB = { customer: 'Vector Edge', van: 'MWB, high roof, white', reg: 'Example', job: 'Example', at: 'Example', vinyl: 'Outdoor vinyl', day: 'Example', date: 'Example', note: '<br>Example: our own van, on a general van drawing. Measure the real van before cutting.' };
 const SHORT = { offside: 'Offside', rear: 'Rear doors', nearside: 'Nearside', front: 'Front' };
+const row = (n, text = '', cols = '') => `<div class="it"><u></u><span class="no">${n}</span><p>${text}</p><span>${cols}</span></div>`;
 window.VE_READY = document.fonts.load('10px "Bebas Neue"').then(() => document.fonts.load('600 10px "Barlow Condensed"')).then(() => {
   document.querySelectorAll('.page').forEach((pg) => {
-    const filled = 'filled' in pg.dataset, list = pg.appendChild(document.getElementById('t').content.cloneNode(true)) && pg.querySelector('.list');
+    const filled = 'filled' in pg.dataset;
+    pg.append(document.getElementById('t').content.cloneNode(true));
+    const list = pg.querySelector('.list');
     drawViews(pg, filled);
-    if (!filled) { list.innerHTML = `<section><h2 class="k-t">Pieces</h2>${Array.from({ length: 31 }, (_, i) => `<div class="it"><span class="no">${i + 1}</span></div>`).join('')}</section>`; return; }
-    pg.querySelectorAll('[data-k]').forEach((e) => { e.textContent = JOB[e.dataset.k]; });
+    if (!filled) { list.innerHTML = Array.from({ length: 24 }, (_, i) => row(i + 1)).join(''); return; }
+    pg.querySelectorAll('[data-k]').forEach((e) => { e.innerHTML = JOB[e.dataset.k]; });
     const all = measure(pg);
-    list.innerHTML = ORDER.map((v) => `<section><h2 class="k-t">${SHORT[v]}</h2>${all.filter((p) => p.view === v).map((p) => `<div class="it"><span class="no">${p.n}</span><b>${p.name}</b><span>${chips(p.colours)}</span><span class="wh">${p.size}<br>${p.where}</span></div>`).join('')}</section>`).join('');
+    list.innerHTML = ORDER.map((v) => `<h2 class="k-t${v === 'nearside' ? ' next' : ''}">${SHORT[v]}</h2>` + all.filter((p) => p.view === v).map((p) => row(p.n, `<b>${p.name}</b><em>${p.size}</em><br>${p.where}`, chips(p.colours))).join('')).join('');
     all.forEach((p) => { pg.querySelector(`svg[data-view="${p.view}"]`).insertAdjacentHTML('beforeend', `<circle cx="${p.mark[0]}" cy="${p.mark[1]}" r="4.4" fill="${YL}" stroke="${CH}" stroke-width=".5"/><text x="${p.mark[0]}" y="${p.mark[1] + 2}" text-anchor="middle" font-family="Bebas Neue" font-size="5.6" fill="${CH}">${p.n}</text>`); });
     window.PIECES = all;
   });

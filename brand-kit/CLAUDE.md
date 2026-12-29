@@ -56,7 +56,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
 - A module of a printed code is 0.75 mm (six dots at 203 dpi), so the label is printed at 100%.
 
 ## Van proofs (57a, 57b)
-- 57a is the A4 dash proof, 57b the 1000 × 707 mm fitting proof at 1:10. Page 1 example, page 2 blank. The van and our lettering come from `src/22-van-drawing.js` (shared with 22), the numbered pieces from `src/57-proof.js`, which measures sizes and places from the drawing: change the drawing, not the numbers.
+- 57a is the A4 dash proof, 57b the fitting proof, one 1980 × 300 mm strip at 1:10, printed on vinyl (the owner asked for this shape, not a flat sheet). Page 1 example, page 2 blank. The van and our lettering come from `src/22-van-drawing.js` (shared with 22), the numbered pieces from `src/57-proof.js`, which measures sizes and places from the drawing: change the drawing, not the numbers.
 - They are prints of an approved design. The customer's approval stays on page 2 of 40.
 - A filled-in proof for a customer shows their business, so keep it out of this public repo.
 
