@@ -1,7 +1,7 @@
 /* What moves: vinyl on the Brand Kit's own photos. Each picture is 1080 x 1204 and is drawn from numbers between 0 and 1, so the same code makes a still or a reel. */
 window.PICS = (() => {
   const W = 1080, H = 1204, INK = '#14233C', TEAL = '#0E9F8D', TEAL2 = '#0E8576', AMBER = '#F4A21F', YE = '#E5E521', OX = '#00205C';
-  const cv = (w = W, h = H) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, layer = (f, w, h) => { const c = cv(w, h); f(c.getContext('2d')); return c; };
+  const cv = (w = W, h = H) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, layer = (f, w, h) => { const c = cv(w, h), g = c.getContext('2d'); g.save(); f(g); g.restore(); return c; };
   const img = {}, load = async () => { const get = (n, s) => new Promise((r, x) => { const i = new Image(); i.onload = () => r(img[n] = i); i.onerror = () => x(new Error('missing ' + s + ', see stock/STOCK.md')); i.src = s; });
     await Promise.all([get('van', 'stock/van.jpg'), get('shop', 'stock/shop.jpg'), get('brick', 'stock/brick.jpg'), ...['700 40px Barlow', '700 40px "Barlow Condensed"', '400 40px "VE Headline"', '400 40px "Bebas Neue"', '500 40px Barlow'].map(f => document.fonts.load(f, 'KERVO 0123'))]); };
   const T = (g, s, x, y, font, fill, al = 'left', sp = 0) => { g.font = font; g.fillStyle = fill; g.textAlign = al; g.letterSpacing = sp + 'px'; g.fillText(s, x, y); g.letterSpacing = '0px'; return g.measureText(s).width; };

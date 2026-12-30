@@ -1,0 +1,25 @@
+<!doctype html><html lang=en-GB><meta charset=utf8><title>Vector Edge reel character</title><link rel=stylesheet href=brand/shared.css><link rel=stylesheet href=reel.css>
+<style>body{padding:0;gap:60px;background:#D3DAE8;display:block;width:3500px}.row{display:flex;gap:60px;padding:60px}.opt{width:1080px}.opt h2{font:400 84px/1 'VE Headline';text-transform:uppercase;margin:40px 0 6px}.opt p{font:500 40px/1.35 Barlow}.opt canvas.p{display:block;background:#F7F7F5;width:1080px;height:520px;margin-top:36px}.six{display:grid;grid-template-columns:repeat(3,1080px);gap:60px;padding:60px}</style>
+<body><script src=style.js></script><script src=pictures.js></script><script src=reel.js></script><script src=character.js></script><script>
+window.ready=PICS.load().then(async()=>{
+ const on=(c,f)=>(f(c.getContext('2d')),c),W=1080,PH='07123 456 78',van=o=>PICS.van(o),q=document.createElement('canvas').getContext('2d');q.font='700 98px "Barlow Condensed"';const sx=848+q.measureText(PH).width+9+31-560;
+ const H='The number is|one digit short',fr=(pic)=>REEL({h:H,t:'We draw it, you check it',pic});
+ const opts=[['1. The offcut','The bit of yellow left over from a job. It bends, curls, sticks to things and gets stuck.',fr(on(van({phone:PH}),g=>CAST.offcut(g,{x:sx+30,y:540,s:1.36,brow:-1,curl:.3,look:[-.4,-.1]}))),
+   g=>{CAST.offcut(g,{x:200,y:400,s:2.2});CAST.offcut(g,{x:530,y:400,s:2.2,bend:.55,look:[.9,0],curl:.5});CAST.offcut(g,{x:870,y:400,s:2.2,squash:.7,lid:1,curl:.12})}],
+  ['2. The roll','A roll of our blue vinyl. It rolls into the picture and unrolls the letters.',fr(on(van({phone:PH,slot:1}),g=>CAST.roll(g,{x:sx+125,y:545,s:1.2,look:[-1,.1],out:55}))),
+   g=>{CAST.roll(g,{x:230,y:400,s:2,out:70});CAST.roll(g,{x:560,y:400,s:2,open:1,look:[1,0],out:80});CAST.roll(g,{x:880,y:400,s:2,open:0,lid:1,out:60})}],
+  ['3. The signwriter','A person cut as a sticker, with a white edge, a cap and a squeegee.',fr(on(van({phone:PH,slot:1}),g=>CAST.person(g,{x:sx+125,y:548,s:1.25,arm:-1.2,look:-1}))),
+   g=>{CAST.person(g,{x:200,y:480,s:2.1});CAST.person(g,{x:540,y:480,s:2.1,arm:.7,look:1});CAST.person(g,{x:860,y:480,s:2.1,arm:-1.4,lid:1})}]];
+ const row=document.createElement('div');row.className='row';row.id='options';opts.forEach(([h,p,f,d])=>{const o=document.createElement('div');o.className='opt';o.append(f);const c=document.createElement('canvas');c.className='p';c.width=1080;c.height=520;d(c.getContext('2d'));o.append(c);o.insertAdjacentHTML('beforeend',`<h2>${h}</h2><p>${p}</p>`);row.append(o)});document.body.append(row);
+ // the offcut at work
+ const open=PICS.layer(g=>{const b=g.createLinearGradient(0,0,1080,1204);b.addColorStop(0,'#F3F5F9');b.addColorStop(1,'#DDE4EF');g.fillStyle=b;g.fillRect(0,0,1080,1204);g.font='700 640px Barlow';g.fillStyle='#14233C';g.textBaseline='alphabetic';g.fillText('OP',60,560);g.fillText('EN',74,1090);});
+ const box=PICS.layer(g=>{});
+ const six=document.createElement('div');six.className='six';six.id='six';six.append(
+  REEL({h:H,t:'We draw it, you check it',pic:on(van({phone:PH}),g=>CAST.offcut(g,{x:sx+30,y:540,s:1.36,brow:-1,curl:.3,look:[-.4,-.1]}))}),
+  REEL({h:'One piece|<b>won’t come out</b>',pic:on(open,g=>CAST.offcut(g,{x:262,y:470,s:1.75,brow:1,look:[.5,-.5],curl:.35}))}),
+  REEL({h:'Peel the tape|<b>back on itself</b>',pic:on(PICS.shop({tape:.5}),g=>CAST.offcut(g,{x:150,y:900,s:2,bend:-.55,look:[.9,-.8],curl:.2,brow:.6}))}),
+  REEL({kind:'ask',h:'“How long|will you have|my van?”',say:['Lettering on a van','An hour or two'],pic:on(van({y0:330}),g=>CAST.offcut(g,{x:140,y:470,s:1.5,squash:.55,lid:1,curl:.1}))}),
+  (()=>{const e=REEL({h:'Which toolbox|<b>is yours?</b>',shot:'brand/toolbox.jpg',at:'50% 60%',pic:on(box,g=>CAST.offcut(g,{x:545,y:640,s:1.8,look:[0,1],curl:.4}))});return e})(),
+  REEL({kind:'last',h:'Send a photo|<b>of your van</b>',t:'vectoredge.co.uk',pic:on(van({y0:330}),g=>CAST.offcut(g,{x:140,y:478,s:1.75,curl:.5,bend:.14,look:[.6,-.3]}))}));document.body.append(six);
+ await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});
+</script></body></html>
