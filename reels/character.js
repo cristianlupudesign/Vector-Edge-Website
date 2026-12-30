@@ -19,9 +19,10 @@ window.CAST = (() => {
   const HT = 112, R = y => 88 + (HT - y) * LEAN, NX = 38 + 18 * LEAN;
   const BODY = outline([[HT * LEAN, 0], [R(27) - 27 * CUT, 0], [R(27), 27], [88, HT], [NX + 18 * CUT, HT], [NX, HT - 18], [38, HT], [0, HT]], 1.2);
   function offcut(g, { x, y, s = 2, turn = 0, bend = 0, curl = .32, squash = 0, look = [0, 0], lid = 0, brow = null, lift = 0, flip = 1, eyes = 1 }) {
-    const H = 112, sy = 1 - squash * .4, sx = 1 + squash * .28, B = ([px, py]) => { const t = (H - py) * sy, k = bend / H, w = (px - 50) * sx, a = k * t, cx = Math.abs(k) < 1e-5 ? 0 : (1 - Math.cos(a)) / k, cy = Math.abs(k) < 1e-5 ? t : Math.sin(a) / k; return [cx + w * Math.cos(a), -cy + w * Math.sin(a)]; };
+    const H = 112, sy = 1 - squash * .4, sx = 1 + squash * .28, B = ([px, py]) => { const t = (H - py) * sy, k = bend / H, w = (px - 50) * (squash < 0 ? 1 + squash * .1 * Math.min(1, t / 60) : sx), a = k * t, cx = Math.abs(k) < 1e-5 ? 0 : (1 - Math.cos(a)) / k, cy = Math.abs(k) < 1e-5 ? t : Math.sin(a) / k; return [cx + w * Math.cos(a), -cy + w * Math.sin(a)]; };
     // the corner folds along a line across the top left
-    const d = 30 + curl * 56, nx = Math.SQRT1_2, side = p => (p[0] + p[1]) * nx - d * nx, keep = [], fold = [];
+    curl = Math.min(curl, .42); squash = Math.max(squash, -1.4); // the top always stays flat and wide, never a point
+    const d = 28 + curl * 50, nx = Math.SQRT1_2, side = p => (p[0] + p[1]) * nx - d * nx, keep = [], fold = [];
     const pts = BODY; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], u = side(a), v = side(b); (u >= 0 ? keep : fold).push(a); if ((u >= 0) !== (v >= 0)) { const t = u / (u - v), m = [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; keep.push(m); fold.push(m); } }
     // `fold` starts and ends in two runs when the corner is the first point, so put it in order round its own middle
     const mid = fold.reduce((a, p) => [a[0] + p[0] / fold.length, a[1] + p[1] / fold.length], [0, 0]); fold.sort((a, b) => Math.atan2(a[1] - mid[1], a[0] - mid[0]) - Math.atan2(b[1] - mid[1], b[0] - mid[0]));

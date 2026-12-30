@@ -12,14 +12,14 @@ window.PICS = (() => {
   // a photo, seen through a window that starts at x0,y0 in its own units (units = its width) at scale s
   const photo = (g, i, units, x0, y0, s) => g.drawImage(i, -x0 * s, -y0 * s, units * s, units * s * i.height / i.width);
   // roll a layer back. ang = the side that is off, at = a point on the line where it still holds, r = how tight it curls
-  function peel(g, src, { ang, at, r, back, flat = 1 }) {
-    const D = Math.ceil(Math.hypot(W, H) * 1.12), mk = () => { const c = cv(D, D); return [c, c.getContext('2d')]; };
+  function peel(g, src, { ang, at, r, back, flat = 1, k = 1 }) {
+    const W = src.width, H = src.height, D = Math.ceil(Math.hypot(W, H) * 1.12), mk = () => { const c = cv(D, D); return [c, c.getContext('2d')]; };
     const [rot, ro] = mk(); ro.translate(D / 2, D / 2); ro.rotate(-ang); ro.translate(-W / 2, -H / 2); ro.drawImage(src, 0, 0);
     const fx = Math.round(D / 2 + (at[0] - W / 2) * Math.cos(ang) + (at[1] - H / 2) * Math.sin(ang)), q = Math.PI * r;
     const [fr, f] = mk(); f.drawImage(rot, 0, 0); f.globalCompositeOperation = 'source-atop'; let gr = f.createLinearGradient(fx - r * .3, 0, fx + q / 2, 0); gr.addColorStop(0, 'rgba(0,20,70,0)'); gr.addColorStop(.55, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(0,20,70,.35)'); f.fillStyle = gr; f.fillRect(fx - r * .3, 0, D, D);
     const [bk, b] = mk(); b.drawImage(rot, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = back; b.fillRect(0, 0, D, D); b.globalCompositeOperation = 'source-atop'; gr = b.createLinearGradient(fx + q / 2, 0, fx + q * 1.25, 0); gr.addColorStop(0, 'rgba(0,20,70,.42)'); gr.addColorStop(.3, 'rgba(0,20,70,.12)'); gr.addColorStop(.52, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); b.fillStyle = gr; b.fillRect(fx, 0, D, D);
     const [tp, t] = mk(); for (let s = 0; s < D - fx; s++) { const th = s / r, x = th <= Math.PI ? fx + r * Math.sin(th) : fx - (s - q); t.drawImage(th < Math.PI / 2 ? fr : bk, fx + s, 0, 1, D, x - .6, 0, 1.9, D); }
-    g.save(); g.translate(W / 2, H / 2); g.rotate(ang); g.globalAlpha = flat; g.drawImage(rot, 0, 0, fx, D, -D / 2, -D / 2, fx, D); g.globalAlpha = 1; g.shadowColor = 'rgba(0,16,46,.5)'; g.shadowBlur = Math.max(18, r * .7); g.shadowOffsetY = r * .4; g.drawImage(tp, -D / 2, -D / 2); g.restore();
+    g.save(); g.translate(W / 2, H / 2); g.rotate(ang); g.globalAlpha = flat; g.drawImage(rot, 0, 0, fx, D, -D / 2, -D / 2, fx, D); g.globalAlpha = 1; g.shadowColor = 'rgba(0,16,46,.5)'; g.shadowBlur = Math.max(18, r * .7) * k; g.shadowOffsetY = r * .4 * k; g.drawImage(tp, -D / 2, -D / 2); g.restore();
   }
   // the blade: a yellow shard, its sharp end at x,y, the body behind it
   function blade(g, x, y, len = 230, turn = 0) { const k = len / 230; g.save(); g.translate(x, y); g.rotate(turn); g.scale(k, k); g.shadowColor = 'rgba(0,16,46,.45)'; g.shadowBlur = 16; g.shadowOffsetY = 10; poly(g, [[0, 0], [84, 214], [18, 230]], YE); g.restore(); }
@@ -39,8 +39,8 @@ window.PICS = (() => {
   // lettering on the glass, 1000 units wide
   const glass = (g, [trade, ...say]) => { T(g, 'KERVO', 500, 146, '400 108px "VE Headline"', INK, 'center'); T(g, trade, 500, 183, C(30), TEAL2, 'center'); g.fillStyle = INK; g.fillRect(370, 199, 260, 2.6); say.forEach((l, i) => T(g, l, 500, 231 + i * 29, C(25), INK, 'center')); T(g, '07123 456 789', 500, 304, C(30), INK, 'center'); };
   // the shop window. tape = how much of the fitting tape is still on (0 to 1), say = trade and two lines
-  function shop({ tape = 0, say = ['BAKERY AND COFFEE', 'Monday to Saturday', '7 to 4'] } = {}) {
-    const s = 2.139, x0 = 247.5; return layer(g => { photo(g, img.shop, 1000, x0, 0, s); g.save(); g.scale(s, s); g.translate(-x0, 0); glass(g, say); g.restore();
+  function shop({ tape = 0, say = ['BAKERY AND COFFEE', 'Monday to Saturday', '7 to 4'], onGlass } = {}) {
+    const s = 2.139, x0 = 247.5; return layer(g => { photo(g, img.shop, 1000, x0, 0, s); g.save(); g.scale(s, s); g.translate(-x0, 0); if (!onGlass) glass(g, say); g.restore(); if (onGlass) onGlass(g);
       if (tape) { const [x, y, w, h] = [170, 88, 740, 600], l = layer(q => { q.fillStyle = '#E4E9F1'; q.fillRect(x, y, w, h); }), a = .66, d = (w * Math.cos(a) + h * Math.sin(a)) * tape; peel(g, l, { ang: Math.PI + a, at: [x + w - d * Math.cos(a), y + h - d * Math.sin(a)], r: 56, back: '#F4F6FA', flat: .62 }); } });
   }
   // the sign on the wall, 1500 units wide
@@ -61,5 +61,5 @@ window.PICS = (() => {
     return layer(g => { backing(g); g.fillStyle = INK; g.fillRect(0, 100, W, 900); g.strokeStyle = '#8FA6D2'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); g.roundRect(ox, oy, 24 * k, 100 * k, 8 * k); g.stroke();
       const L = P.map((a, i) => Math.hypot(P[(i + 1) % 4][0] - a[0], P[(i + 1) % 4][1] - a[1])); let left = L.reduce((a, b) => a + b) * done, e = P[0]; g.beginPath(); g.moveTo(...P[0]); for (let i = 0; i < 4 && left > 0; i++) { const a = P[i], b = P[(i + 1) % 4], u = Math.min(1, left / L[i]); e = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; g.lineTo(...e); left -= L[i]; } g.stroke(); blade(g, e[0], e[1], 330, -.25); });
   }
-  return { load, van, shop, sign, weed, cut, blade, layer };
+  return { load, peel, backing, van, shop, sign, weed, cut, blade, layer };
 })();

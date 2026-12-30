@@ -6,7 +6,7 @@ window.RULES = (S => {
       ['A Brand Kit ad that moves', 'Logo, headline, label, strip, fonts and colours are the kit’s own files, copied and not redrawn.'],
       ['The vinyl does the moving', 'It is cut, weeded, laid on or peeled off. The logo and the headline stand still.'],
       ['One of each', 'One headline, one highlight, one picture, one thing to learn.'],
-      ['New here, not in the kit', 'The movement, the sound, the characters and the yellow blade.']] },
+      ['New here, not in the kit', 'The movement, the sound, the offcut and the yellow blade.']] },
     { id: 'frame', title: 'The frame', rules: [
       ['Size', `${f.w} × ${f.h} px, ${f.fps} frames a second.`],
       ['Logo', `Top left on every frame. ${f.side} px in, ${S.logo.y} px down, ${S.logo.w} px wide.`],
@@ -34,13 +34,13 @@ window.RULES = (S => {
       ['Our own jobs', 'Real photos come first when there is one. Whole van or window, daylight, and the customer’s yes. No example label, and nothing drawn on top.'],
       ['Light', 'Lettering lies under the photo’s own light, so the panel and its shadows still show.'],
       ['Small pictures', 'The kit’s solid one-colour set, yellow on Oxford or Oxford on yellow.']] },
-    { id: 'cast', title: 'Characters', rules: [
+    { id: 'cast', title: 'The offcut', rules: [
+      ['Who it is', 'The bit of yellow left over from a job. It sticks to the van, the glass or the wall, and doesn’t walk about in the photo.'],
       ['Only in videos', 'And on the cover, because that is a frame of the video. Never on the website, in the Brand Kit, in ads that stand still, or on anything printed, posted or worn.'],
-      ['Cut from the Brand Kit', 'Only the kit’s own colours, flat, with a lighter yellow where a corner curls. Straight cuts at the logo’s 37° and the 7° lean of the headline letters. Only a roll is round. The eyes are leaning bars on all of them.'],
-      ['Made of vinyl', 'They stick to the van, the glass or the wall. They don’t walk about in the photo like a cartoon.'],
-      ['They act, they don’t talk', 'Eyes, a bend, a curl. Calm and useful, like the kit’s wording. No voice, no speech bubbles.'],
+      ['Cut from the Brand Kit', 'Only the kit’s own colours, flat, with a lighter yellow where a corner curls. Straight cuts at the logo’s 37° and the 7° lean of the headline letters. Its eyes are two leaning bars. Its top stays flat and wide, however far it is pulled.'],
+      ['It acts, it doesn’t talk', 'Eyes, a bend, a curl. Calm and useful, like the kit’s wording. No voice, no speech bubbles.'],
       ['Out of the way', 'Never over the headline, a phone number or a price, and never touching our logo.'],
-      ['Not a customer’s logo', 'Kervo’s jobs keep Kervo’s own lettering. The character is a visitor.']] },
+      ['Not a customer’s logo', 'Kervo’s jobs keep Kervo’s own lettering. The offcut is a visitor.']] },
     { id: 'moves', title: 'How vinyl moves', rules: [
       ['Cut', `The blade goes round the shape and the cut line stays. ${s(t.cut)} a letter.`],
       ['Weed', `The waste rolls back over itself and the letters stay. ${s(t.weed)}, or slower in a weeding reel.`],
@@ -81,6 +81,6 @@ window.RULES = (S => {
       ['Hashtags', 'Three at most: the job, the trade, the place.'],
       ['Description', 'What happens in the picture, for people who can’t see it.'],
       ['Facts', 'Prices, days and care advice match the website that day.']],
-      checks: ['Does it make sense on mute?', 'Is there one highlight, and is it on the point?', 'Can you read it at arm’s length?', 'Does every Kervo picture say “Example design”?', 'Is every price for something we post?', 'Is the character only in the video?', 'Would it sit next to the kit’s ads and look like one of them?'] }
+      checks: ['Does it make sense on mute?', 'Is there one highlight, and is it on the point?', 'Can you read it at arm’s length?', 'Does every Kervo picture say “Example design”?', 'Is every price for something we post?', 'Is the offcut only in the video?', 'Would it sit next to the kit’s ads and look like one of them?'] }
   ];
 })(window.STYLE);
