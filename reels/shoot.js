@@ -1,0 +1,5 @@
+// node shoot.js  -> out/<frame>.jpg and out/look.jpg (all frames side by side)
+const { chromium } = require('playwright'), path = require('path');
+module.exports = async b => { const p = await b.newPage({ viewport: { width: 6700, height: 3900 } }), out = f => path.join(__dirname, 'out', f); require('fs').mkdirSync(out(''), { recursive: true }); p.on('pageerror', e => console.log('ERROR', e.message)); p.on('requestfailed', r => console.log('MISSING', r.url()));
+  await p.goto('file://' + path.join(__dirname, 'frames.html')); const n = await p.evaluate(() => window.ready); for (const k of n) await p.locator('#' + k).screenshot({ path: out(k + '.jpg'), quality: 90 }); const m = await p.$$eval('body > canvas', c => c.map(e => e.id)); for (const k of m) await p.locator('#' + k).screenshot({ path: out(k + '.jpg'), quality: 88 }); await p.screenshot({ path: out('look.jpg'), quality: 88 }); console.log(n.length, 'frames'); await p.close(); };
+if (require.main === module) chromium.launch().then(b => module.exports(b).finally(() => b.close()));
