@@ -12,18 +12,18 @@ window.PICS = (() => {
   // a photo, seen through a window that starts at x0,y0 in its own units (units = its width) at scale s
   const photo = (g, i, units, x0, y0, s) => g.drawImage(i, -x0 * s, -y0 * s, units * s, units * s * i.height / i.width);
   // roll a layer back. ang = the side that is off, at = a point on the line where it still holds, r = how tight it curls
-  function peel(g, src, { ang, at, r, back, flat = 1, k = 1 }) {
+  function peel(g, src, { ang, at, r, back, flat = 1, k = 1, under }) {
     const W = src.width, H = src.height, D = Math.ceil(Math.hypot(W, H) * 1.12), mk = () => { const c = cv(D, D); return [c, c.getContext('2d')]; };
     const [rot, ro] = mk(); ro.translate(D / 2, D / 2); ro.rotate(-ang); ro.translate(-W / 2, -H / 2); ro.drawImage(src, 0, 0);
     const fx = Math.round(D / 2 + (at[0] - W / 2) * Math.cos(ang) + (at[1] - H / 2) * Math.sin(ang)), q = Math.PI * r;
     const [fr, f] = mk(); f.drawImage(rot, 0, 0); f.globalCompositeOperation = 'source-atop'; let gr = f.createLinearGradient(fx - r * .3, 0, fx + q / 2, 0); gr.addColorStop(0, 'rgba(0,20,70,0)'); gr.addColorStop(.55, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(0,20,70,.35)'); f.fillStyle = gr; f.fillRect(fx - r * .3, 0, D, D);
-    const [bk, b] = mk(); b.drawImage(rot, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = back; b.fillRect(0, 0, D, D); b.globalCompositeOperation = 'source-atop'; gr = b.createLinearGradient(fx + q / 2, 0, fx + q * 1.25, 0); gr.addColorStop(0, 'rgba(0,20,70,.42)'); gr.addColorStop(.3, 'rgba(0,20,70,.12)'); gr.addColorStop(.52, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); b.fillStyle = gr; b.fillRect(fx, 0, D, D);
+    const [bk, b] = mk(); b.drawImage(rot, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = back; b.fillRect(0, 0, D, D); b.globalCompositeOperation = 'source-atop'; let un; if (under) { const [c, u] = mk(); u.translate(D / 2, D / 2); u.rotate(-ang); u.translate(-W / 2, -H / 2); u.drawImage(under, 0, 0); un = c; b.drawImage(un, 0, 0); } gr = b.createLinearGradient(fx + q / 2, 0, fx + q * 1.25, 0); gr.addColorStop(0, 'rgba(0,20,70,.42)'); gr.addColorStop(.3, 'rgba(0,20,70,.12)'); gr.addColorStop(.52, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); b.fillStyle = gr; b.fillRect(fx, 0, D, D);
     const [tp, t] = mk(); for (let s = 0; s < D - fx; s++) { const th = s / r, x = th <= Math.PI ? fx + r * Math.sin(th) : fx - (s - q); t.drawImage(th < Math.PI / 2 ? fr : bk, fx + s, 0, 1, D, x - .6, 0, 1.9, D); }
-    g.save(); g.translate(W / 2, H / 2); g.rotate(ang); g.globalAlpha = flat; g.drawImage(rot, 0, 0, fx, D, -D / 2, -D / 2, fx, D); g.globalAlpha = 1; g.shadowColor = 'rgba(0,16,46,.5)'; g.shadowBlur = Math.max(18, r * .7) * k; g.shadowOffsetY = r * .4 * k; g.drawImage(tp, -D / 2, -D / 2); g.restore();
+    g.save(); g.translate(W / 2, H / 2); g.rotate(ang); if (un) g.drawImage(un, 0, 0, fx, D, -D / 2, -D / 2, fx, D); g.globalAlpha = flat; g.drawImage(rot, 0, 0, fx, D, -D / 2, -D / 2, fx, D); g.globalAlpha = 1; g.shadowColor = 'rgba(0,16,46,.5)'; g.shadowBlur = Math.max(18, r * .7) * k; g.shadowOffsetY = r * .4 * k; g.drawImage(tp, -D / 2, -D / 2); g.restore();
   }
   // the blade: a yellow shard, its sharp end at x,y, the body behind it
   function blade(g, x, y, len = 230, turn = 0) { const k = len / 230; g.save(); g.translate(x, y); g.rotate(turn); g.scale(k, k); g.shadowColor = 'rgba(0,16,46,.45)'; g.shadowBlur = 16; g.shadowOffsetY = 10; poly(g, [[0, 0], [84, 214], [18, 230]], YE); g.restore(); }
-  const bare = (g, x0, y0, s) => { photo(g, img.van, 1800, x0, y0, s); const y = (1260 - y0) * s, h = 230 * s; g.save(); g.translate(0, 2 * y); g.scale(1, -1); g.beginPath(); g.rect(0, y - h, W, h); g.clip(); photo(g, img.van, 1800, x0, y0, s); g.restore(); };
+  const bare = (g, x0, y0, s) => { photo(g, img.van, 1800, x0, y0, s); const y = (1260 - y0) * s, h = 150 * s; for (let i = 0; y + i * h < H && i < 12; i++) { g.save(); if (i % 2) g.translate(0, (i + 1) * h); else { g.translate(0, 2 * y + i * h); g.scale(1, -1); } g.beginPath(); g.rect(0, y - h, W, h); g.clip(); photo(g, img.van, 1800, x0, y0, s); g.restore(); } };
   // Kervo's lettering on the van. slot = the empty yellow place of a missing digit, lines = too many small lines instead
   function lettering(g, { phone = '07123 456 789', trade = 'Plumbing and heating', lines } = {}) {
     if (lines) { K(g, 850, 440, .62); T(g, 'KERVO', 930, 502, B(86), INK, 'left', -1); lines.forEach((l, i) => T(g, l, i % 2 ? 1130 : 850, 548 + (i >> 1) * 47, C(33), i % 3 == 1 ? TEAL2 : INK)); return 0; }
@@ -61,5 +61,5 @@ window.PICS = (() => {
     return layer(g => { backing(g); g.fillStyle = INK; g.fillRect(0, 100, W, 900); g.strokeStyle = '#8FA6D2'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); g.roundRect(ox, oy, 24 * k, 100 * k, 8 * k); g.stroke();
       const L = P.map((a, i) => Math.hypot(P[(i + 1) % 4][0] - a[0], P[(i + 1) % 4][1] - a[1])); let left = L.reduce((a, b) => a + b) * done, e = P[0]; g.beginPath(); g.moveTo(...P[0]); for (let i = 0; i < 4 && left > 0; i++) { const a = P[i], b = P[(i + 1) % 4], u = Math.min(1, left / L[i]); e = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; g.lineTo(...e); left -= L[i]; } g.stroke(); blade(g, e[0], e[1], 330, -.25); });
   }
-  return { load, peel, backing, van, shop, sign, weed, cut, blade, layer };
+  return { load, lettering, peel, backing, van, shop, sign, weed, cut, blade, layer };
 })();
