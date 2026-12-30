@@ -1,0 +1,30 @@
+/* One more thing: the offcut pushes on line after line, and the number shrinks to make room. From over the road nobody can read it. */
+window.VIDEO = (() => {
+  const { io, mix, key, spring, blink, pull, tape, arrive, strip, film } = LIB, INK = '#14233C', TEAL = '#0E8576', FAR = .62, B = 4.1, C = 7.4, END = 11.8, MORE = ['Bathrooms and wet rooms', 'Boiler servicing', 'Landlord checks', 'Leaks and repairs'], PUSH = [[.95, 1.35], [1.62, 1.97], [2.2, 2.5], [2.7, 3]], OUT = 1790, REST = [1492, 800];
+  const units = (g, c, f) => { g.save(); g.scale(c.s, c.s); g.translate(-c.x0, -c.y0); f(g); g.restore(); }, C40 = '700 41px "Barlow Condensed"', LEFT = 850; let W, plain, near, lines, scrap, bare, three;
+  const cam = v => ({ s: 1 / mix(1, 1 / FAR, v), x0: mix(560, 29, v), y0: mix(275, 20, v) }), far = cam(1), box = [(826 - far.x0) * FAR, (432 - far.y0) * FAR, 620 * FAR, 376 * FAR];
+  // the van's lettering with r more lines on it. Everything else gets smaller to fit. dx = how far each line still has to go
+  const base = (r, i) => { const a = 1 - .13 * r; return 462 + 170 * a + 47 * (i + 1); };
+  function sign(g, r, dx = []) { const a = 1 - .13 * r, y = 462 + 170 * a; PICS.K(g, LEFT, 462, a); PICS.T(g, 'KERVO', LEFT + 128 * a, 462 + 100 * a, `700 ${140 * a}px Barlow`, INK, 'left', -2 * a); PICS.T(g, 'Plumbing and heating', LEFT, y, `700 ${51 * a}px "Barlow Condensed"`, TEAL);
+    MORE.forEach((l, i) => { if (i < Math.ceil(r - 1e-6)) PICS.T(g, l, LEFT + (dx[i] || 0), base(r, i), C40, INK); }); PICS.T(g, '07123 456 789', LEFT - 2 * a, y + 47 * r + 150 * a, `700 ${98 * a}px "Barlow Condensed"`, INK); }
+  const him = (g, c, o) => units(g, c, g => CAST.offcut(g, { x: REST[0], y: REST[1], s: 1.5, ...o }));
+  const scenes = [
+    { at: 0, reel: { kind: 'ask', h: '“Can you add|one more thing?”' }, draw(g, t) {
+      const r = PUSH.reduce((s, [a, b]) => s + io((t - a) / (b - a)), 0), end = i => LEFT + W[i] + 92, dx = PUSH.map(([a, b], i) => (OUT - end(i)) * (1 - io((t - a) / (b - a)))); let x = REST[0], y = REST[1], busy = 0;
+      if (t > .6) { const i = PUSH.findIndex(([a, b], k) => t < (k < 3 ? PUSH[k + 1][0] : 99)), [a, b] = PUSH[Math.max(0, i)]; if (t < PUSH[0][0]) x = mix(REST[0], OUT, io((t - .6) / .33)); else if (t < b) { x = end(i) + dx[i]; y = base(r, i) + 52; busy = 1; } else if (i < 3) { const u = io((t - b - .04) / (PUSH[i + 1][0] - b - .04)); x = mix(end(i), OUT, u); y = base(r, i) + 52; } else { const u = io((t - b - .1) / .3); x = mix(end(3), REST[0], u); y = mix(base(r, 3) + 52, REST[1], u); } }
+      g.drawImage(plain, 0, 0); units(g, cam(0), g => { g.globalCompositeOperation = 'multiply'; sign(g, r, dx); });
+      him(g, cam(0), { x, y, bend: busy ? -.42 : key(t, [[.3, 0], [.5, -.12], [.65, .15], [.95, 0]]) * (t < 1), squash: busy ? .16 : key(t, [[.45, 0], [.6, .35], [.75, 0]]) + spring(t, 3.42, .3, 3, 7), look: t < .6 ? [key(t, [[.12, 0], [.25, -1]]), -.2] : t < 3.4 ? [-1, .1] : [key(t, [[3.4, -1], [3.5, -1], [3.65, 0]]), 0], brow: busy ? 1 : null, lid: Math.max(blink(t, .3, 3.44), key(t, [[3.65, 0], [3.8, .32]])) }); } },
+    { at: B, reel: { h: 'Now try it from|<b>over the road</b>' }, draw(g, t) {
+      const c = cam(key(t, [[.15, 0], [1.75, 1]])); g.drawImage(PICS.van({ ...c, show: 0 }), 0, 0); units(g, c, g => { g.globalCompositeOperation = 'multiply'; sign(g, 4); });
+      him(g, c, { lid: Math.max(key(t, [[0, .32], [.9, 0], [1.8, 0], [2.05, .5]]), blink(t, 1, 2.75)), look: [key(t, [[.9, 0], [1.05, -1]]), key(t, [[1.8, 0], [2, .3], [2.4, -.4]])], bend: key(t, [[1.7, 0], [2.1, -.4]]), brow: t < 1.2 ? null : -1 }); } },
+    { at: C, reel: { h: 'They can ask the rest|<b>when they ring</b>' }, draw(g, t) {
+      const off = pull(t, .3, 1.15), inn = io((t - 1.65) / .48); g.drawImage(inn < 1 ? bare : three, 0, 0);
+      if (off <= 0) { g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(lines, 0, 0); g.restore(); him(g, far, { lid: key(t, [[0, .5], [.12, 0]]), look: [key(t, [[0, -1], [.15, .9]]), -.5], brow: -1, bend: key(t, [[0, -.4], [.25, .1]]) }); } else if (t < 1.8) strip(g, scrap[0], [box[0], box[1], box[2] + 110, box[3]], off, { under: scrap[1] });
+      if (t > 1.65 && inn < 1) arrive(g, box, (inn - 1) * 640, g => units(g, far, g => PICS.lettering(g))); if (inn >= 1) tape(g, box, pull(t, 2.35, 3.15), { r: 26 }); } },
+    { at: END, reel: { kind: 'last', h: 'Send a photo|<b>of your van</b>', t: 'vectoredge.co.uk' }, draw(g, t) {
+      g.drawImage(near, 0, 0); const d = key(t, [[.75, 260], [1.15, 0], [2.15, 0], [2.65, 260]]); if (d < 259) units(g, { s: 1, x0: 560, y0: 330 }, g => { PICS.T(g, 'Gutters', 1392 + d, 676, C40, INK); CAST.offcut(g, { x: 1586 + d, y: 728, s: 1.4, bend: t < 1.15 ? -.42 : key(t, [[1.15, -.42], [1.35, 0], [2.1, 0], [2.3, .12]]), brow: t < 1.2 ? 1 : -1, look: [key(t, [[1.15, -1], [1.35, 0]]), 0], lid: blink(t, 1.45, 1.8), squash: t < 1.15 ? .16 : key(t, [[1.15, .16], [1.35, -.1]]) }); }); } }
+  ];
+  const sounds = [{ kind: 'squeak', t: .6 }, ...PUSH.flatMap(([a, b]) => [{ kind: 'slide', t: a, dur: b - a, size: 1.2 }, { kind: 'pat', t: b - .02 }]), { kind: 'slide', t: B + .2, dur: 1.5, size: .6 }, { kind: 'squeak', t: B + 2, up: -1, size: .7 }, { kind: 'tear', t: C + .3, dur: 1.05, size: .9 }, { kind: 'slide', t: C + 1.65, dur: .48 }, { kind: 'pat', t: C + 2.13 }, { kind: 'tape', t: C + 2.35, dur: .9 }, { kind: 'slide', t: END + .75, dur: .4 }, { kind: 'squeak', t: END + 1.2, up: -1 }, { kind: 'slide', t: END + 2.15, dur: .5, size: .7 }];
+  return film({ dur: 14.9, scenes, sounds, drive: 1.2, ready: async () => { const m = LIB.cv().getContext('2d'); m.font = C40; W = MORE.map(l => m.measureText(l).width); plain = PICS.van({ show: 0 }); near = PICS.van({ y0: 330 }); bare = PICS.van({ ...far, show: 0 }); three = PICS.van(far); lines = PICS.layer(g => units(g, far, g => sign(g, 4)));
+    const one = PICS.layer(g => him(g, far, { look: [.9, -.5], brow: -1, bend: .1 })); scrap = [PICS.layer(g => { g.drawImage(lines, 0, 0); g.drawImage(one, 0, 0); }), one]; } });
+})();

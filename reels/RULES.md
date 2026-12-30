@@ -44,14 +44,23 @@ Made by build-guide.js from rules.js and style.js. Change those, not this file. 
 - **Light:** Lettering lies under the photo’s own light, so the panel and its shadows still show.
 - **Small pictures:** The kit’s solid one-colour set, yellow on Oxford or Oxford on yellow.
 
+## The script
+
+- **Written first:** Words on screen, what happens, and how the offcut gets into trouble. No drawing until that reads well on its own.
+- **It wants to be on the job:** The offcut is the bit left over. It says nothing, so it never gets to stay.
+- **It causes the trouble:** It stands in for a missing digit, asks for one more line, or pulls the tape too soon.
+- **We put it right:** The way the real job is done. That is the thing people learn, and it takes the offcut off again.
+- **It tries again:** On the last frame it is back, next to the job and not on it.
+- **The test:** Take the offcut out. If the reel still works, it needs a new script, or no offcut.
+
 ## The offcut
 
-- **Who it is:** The bit of yellow left over from a job. It sticks to the van, the glass or the wall, and doesn’t walk about in the photo.
+- **Who it is:** The bit of yellow left over from a job. It hops, sticks, stretches and falls off. The lettering never does.
 - **Only in videos:** And on the cover, because that is a frame of the video. Never on the website, in the Brand Kit, in ads that stand still, or on anything printed, posted or worn.
-- **Cut from the Brand Kit:** Only the kit’s own colours, flat, with a lighter yellow where a corner curls. Straight cuts at the logo’s 37° and the 7° lean of the headline letters. Its eyes are two leaning bars. Its top stays flat and wide, however far it is pulled.
-- **It acts, it doesn’t talk:** Eyes, a bend, a curl. Calm and useful, like the kit’s wording. No voice, no speech bubbles.
-- **Out of the way:** Never over the headline, a phone number or a price, and never touching our logo.
-- **Not a customer’s logo:** Kervo’s jobs keep Kervo’s own lettering. The offcut is a visitor.
+- **Cut from the Brand Kit:** The kit’s own yellow and navy, with straight cuts at the logo’s 37° and the 7° lean of the headline. Its eyes are two leaning bars. Its top stays flat and wide, however far it is pulled.
+- **It acts, it doesn’t talk:** Eyes, a bend, a curl. No voice, no speech bubbles.
+- **Out of the way:** Never over the headline, a phone number or a price, and never touching our logo. It can stand where something is missing.
+- **Not a customer’s logo:** Kervo’s jobs keep Kervo’s own lettering.
 
 ## How vinyl moves
 
@@ -88,9 +97,9 @@ Made by build-guide.js from rules.js and style.js. Change those, not this file. 
 
 | Frame | Series | What moves | Length |
 |---|---|---|---|
-| mistake | Spot the mistake | The yellow goes to the mistake | 10 to 12 s |
+| mistake | Spot the mistake | The yellow goes to the mistake | 10 to 14 s |
 | trade | Kervo changes trade | Old letters peel, new ones go on | 12 to 15 s |
-| read | Read it from there | The van gets further away | 8 to 11 s |
+| read | Read it from there | The van gets further away | 8 to 15 s |
 | line | One line | The blade never lifts | 10 to 12 s |
 | weed | Weeding | The waste comes off | 6 to 8 s |
 | ask | Ask a signwriter | The answer strip slides in | 8 to 12 s |
@@ -101,7 +110,7 @@ Made by build-guide.js from rules.js and style.js. Change those, not this file. 
 
 ## Posting
 
-- **Cover:** The first frame. No separate design.
+- **Cover:** A frame of the video, the first one unless the offcut comes in later. No separate design.
 - **Caption:** One plain line about the reel. Then “Send a photo, get a free mockup and price within 2 working days.” Then WhatsApp 07348 580 359.
 - **Hashtags:** Three at most: the job, the trade, the place.
 - **Description:** What happens in the picture, for people who can’t see it.
@@ -114,4 +123,5 @@ Before it goes out:
 - [ ] Does every Kervo picture say “Example design”?
 - [ ] Is every price for something we post?
 - [ ] Is the offcut only in the video?
+- [ ] Would the reel fall apart without the offcut?
 - [ ] Would it sit next to the kit’s ads and look like one of them?

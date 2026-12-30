@@ -61,5 +61,5 @@ window.PICS = (() => {
     return layer(g => { backing(g); g.fillStyle = INK; g.fillRect(0, 100, W, 900); g.strokeStyle = '#8FA6D2'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); g.roundRect(ox, oy, 24 * k, 100 * k, 8 * k); g.stroke();
       const L = P.map((a, i) => Math.hypot(P[(i + 1) % 4][0] - a[0], P[(i + 1) % 4][1] - a[1])); let left = L.reduce((a, b) => a + b) * done, e = P[0]; g.beginPath(); g.moveTo(...P[0]); for (let i = 0; i < 4 && left > 0; i++) { const a = P[i], b = P[(i + 1) % 4], u = Math.min(1, left / L[i]); e = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; g.lineTo(...e); left -= L[i]; } g.stroke(); blade(g, e[0], e[1], 330, -.25); });
   }
-  return { load, lettering, peel, backing, van, shop, sign, weed, cut, blade, layer };
+  return { load, K, T, lettering, peel, backing, van, shop, sign, weed, cut, blade, layer };
 })();

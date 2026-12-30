@@ -19,6 +19,12 @@ module.exports = (list, dur, drive = 0) => { // drive = brings the quiet sounds 
   make.pat = ({ t, size = 1 }) => { const f = band(), g = band(); add(t, .16, s => size * (f(rnd(), 420, .9) * .7 * Math.exp(-s * 38) + g(rnd(), 1700, .8) * .35 * Math.exp(-s * 90))); };
   // paper or a box sliding past
   make.slide = ({ t, dur, size = 1 }) => { const f = band(); add(t, dur, (s, u) => size * Math.sin(Math.PI * u) ** 2 * f(rnd(), 500 + 900 * Math.sin(Math.PI * u), .8) * .2); };
+  // the phone: a key, and the dead tone of a number that does not exist
+  const HZ = { 1: [697, 1209], 2: [697, 1336], 3: [697, 1477], 4: [770, 1209], 5: [770, 1336], 6: [770, 1477], 7: [852, 1209], 8: [852, 1336], 9: [852, 1477], 0: [941, 1336] };
+  make.key = ({ t, key }) => add(t, .1, (s, u) => edge(u, .08, .15) * .045 * (Math.sin(2 * Math.PI * HZ[key][0] * s) + Math.sin(2 * Math.PI * HZ[key][1] * s)));
+  make.dead = ({ t, dur }) => add(t, dur, (s, u) => edge(u, .02, .06) * .028 * Math.sin(2 * Math.PI * 400 * s));
+  // vinyl rubbing on paint: the offcut moving
+  make.squeak = ({ t, size = 1, up = 1 }) => { let ph = 0; add(t, .1, (s, u) => { ph += (up > 0 ? 620 + 520 * u : 1100 - 480 * u) / SR; return size * Math.sin(Math.PI * u) ** 2 * .13 * (Math.sin(2 * Math.PI * ph) + .35 * Math.sin(6 * Math.PI * ph)); }); };
   make.tick = ({ t, size = 1 }) => { const f = band(); add(t, .03, s => size * f(rnd(), 2600, 3) * .35 * Math.exp(-s * 220)); };
   list.forEach(e => make[e.kind](e)); let top = 0; for (const v of mix) top = Math.max(top, Math.abs(v)); const k = top ? .7 / top : 0, out = Buffer.alloc(44 + N * 4);
   out.write('RIFF', 0); out.writeUInt32LE(36 + N * 4, 4); out.write('WAVEfmt ', 8); out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(2, 22); out.writeUInt32LE(SR, 24); out.writeUInt32LE(SR * 4, 28); out.writeUInt16LE(4, 32); out.writeUInt16LE(16, 34); out.write('data', 36); out.writeUInt32LE(N * 4, 40);
