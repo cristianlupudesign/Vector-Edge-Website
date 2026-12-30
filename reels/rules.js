@@ -67,7 +67,7 @@ window.RULES = (S => {
     { id: 'series', title: 'The ten series', table: { head: ['Frame', 'Series', 'What moves', 'Length'], rows: [
       ['mistake', 'Spot the mistake', 'The yellow goes to the mistake', '10 to 12 s'],
       ['trade', 'Kervo changes trade', 'Old letters peel, new ones go on', '12 to 15 s'],
-      ['read', 'Read it from there', 'The van gets further away', '8 to 10 s'],
+      ['read', 'Read it from there', 'The van gets further away', '8 to 11 s'],
       ['line', 'One line', 'The blade never lifts', '10 to 12 s'],
       ['weed', 'Weeding', 'The waste comes off', '6 to 8 s'],
       ['ask', 'Ask a signwriter', 'The answer strip slides in', '8 to 12 s'],
