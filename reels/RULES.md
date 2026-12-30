@@ -7,7 +7,7 @@ Made by build-guide.js from rules.js and style.js. Change those, not this file. 
 - **A Brand Kit ad that moves:** Logo, headline, label, strip, fonts and colours are the kit’s own files, copied and not redrawn.
 - **The vinyl does the moving:** It is cut, weeded, laid on or peeled off. The logo and the headline stand still.
 - **One of each:** One headline, one highlight, one picture, one thing to learn.
-- **New here, not in the kit:** The movement, the sound and the yellow blade.
+- **New here, not in the kit:** The movement, the sound, the characters and the yellow blade.
 
 ## The frame
 
@@ -43,6 +43,15 @@ Made by build-guide.js from rules.js and style.js. Change those, not this file. 
 - **Our own jobs:** Real photos come first when there is one. Whole van or window, daylight, and the customer’s yes. No example label, and nothing drawn on top.
 - **Light:** Lettering lies under the photo’s own light, so the panel and its shadows still show.
 - **Small pictures:** The kit’s solid one-colour set, yellow on Oxford or Oxford on yellow.
+
+## Characters
+
+- **Only in videos:** And on the cover, because that is a frame of the video. Never on the website, in the Brand Kit, in ads that stand still, or on anything printed, posted or worn.
+- **Cut from the Brand Kit:** Only the kit’s own colours, flat, with a lighter yellow where a corner curls. Straight cuts at the logo’s 37° and the 7° lean of the headline letters. Only a roll is round. The eyes are leaning bars on all of them.
+- **Made of vinyl:** They stick to the van, the glass or the wall. They don’t walk about in the photo like a cartoon.
+- **They act, they don’t talk:** Eyes, a bend, a curl. Calm and useful, like the kit’s wording. No voice, no speech bubbles.
+- **Out of the way:** Never over the headline, a phone number or a price, and never touching our logo.
+- **Not a customer’s logo:** Kervo’s jobs keep Kervo’s own lettering. The character is a visitor.
 
 ## How vinyl moves
 
@@ -104,4 +113,5 @@ Before it goes out:
 - [ ] Can you read it at arm’s length?
 - [ ] Does every Kervo picture say “Example design”?
 - [ ] Is every price for something we post?
+- [ ] Is the character only in the video?
 - [ ] Would it sit next to the kit’s ads and look like one of them?
