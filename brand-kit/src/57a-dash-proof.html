@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Dash proof · Vector Edge</title>
+<meta name="ve:kind" content="print">
+<meta name="ve:page" content="297mm 210mm">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  /* A4 landscape, no bleed. Lies on the dashboard while the van is with us. p1 example, p2 blank. */
+  .page { width: 297mm; height: 210mm; --m: 12mm; --cut: 4mm; --e: 9mm; --bleed: 0mm; }
+  .k-top { position: absolute; left: 12mm; right: 12mm; top: 10mm; }
+  .k-top .logo { width: 44mm; } .k-top .k-h2 { font-size: 27pt; }
+  .facts { position: absolute; left: 12mm; right: 12mm; top: 29mm; display: grid; grid-template-columns: 1.6fr 1.5fr 1fr 1fr 1fr; gap: 2mm; }
+  .facts .k-f { min-height: 11.5mm; font: 700 13pt/1.1 var(--ve-cond); white-space: nowrap; }
+  .view { position: absolute; background: var(--ve-tint); }
+  .view svg { position: absolute; left: 3mm; right: 3mm; top: 5mm; width: calc(100% - 6mm); height: calc(100% - 6mm); }
+  .view .k-lab { position: absolute; left: 3mm; top: 2.6mm; }
+  .side { left: 12mm; width: 153mm; height: 72mm; } .end { left: 168mm; width: 65mm; height: 72mm; }
+  .r1 { top: 44.5mm; } .r2 { top: 119.5mm; }
+  .col { position: absolute; left: 238mm; right: 12mm; top: 44.5mm; height: 147mm; display: flex; flex-direction: column; gap: 6mm; }
+  .col .k-t { margin-bottom: 2mm; }
+  .sw { display: grid; gap: 2mm; } .sw span { display: flex; align-items: center; gap: 2mm; min-height: 6mm; font: 500 9.5pt/1.2 var(--ve-body); }
+  .sw i { flex: none; width: 6mm; height: 6mm; border: .25mm solid var(--ve-field); }
+  .sw .w { flex: 1; align-self: end; border-bottom: .25mm solid var(--ve-field); }
+  .list { display: grid; gap: 2.2mm; }
+  .say { margin-top: auto; background: var(--ve-yellow); padding: 4mm; }
+  .say .k-t { margin-bottom: 1mm; } .say .k-txt { font-size: 9pt; }
+</style>
+</head>
+<body>
+<div class="screen-label">Dash proof · A4 landscape · 1 example, 2 blank</div>
+<template id="t">
+  <div class="k-top"><img class="logo" src="../assets/logo-full.svg" alt="Vector Edge"><h1 class="k-h2">What goes on this van</h1></div>
+  <div class="facts"><div class="k-f"><b>Customer</b><span data-k="customer"></span></div><div class="k-f"><b>Van</b><span data-k="van"></span></div><div class="k-f"><b>Reg</b><span data-k="reg"></span></div><div class="k-f"><b>Job no.</b><span data-k="job"></span></div><div class="k-f"><b>Proof approved on</b><span data-k="date"></span></div></div>
+  <div class="view side r1 k-cut"><svg data-view="offside"></svg><span class="k-lab">Offside, driver side</span></div>
+  <div class="view end r1 k-cut"><svg data-view="rear"></svg><span class="k-lab">Rear doors</span></div>
+  <div class="view side r2 k-cut"><svg data-view="nearside"></svg><span class="k-lab">Nearside, kerb side</span></div>
+  <div class="view end r2 k-cut"><svg data-view="front"></svg><span class="k-lab">Front</span></div>
+  <div class="col">
+    <section><h2 class="k-t">Vinyl colours</h2><div class="sw"></div></section>
+    <section><h2 class="k-t">Before the first piece</h2><div class="list"><span class="k-tick">Right van: reg checked</span><span class="k-tick">Words and number match the vinyl</span><span class="k-tick">Panels clean and dry</span></div></section>
+    <div class="say k-cut"><h2 class="k-t">Is this your van?</h2><p class="k-txt">If something here isn’t what you approved, tell us before we start.</p></div>
+  </div>
+  <div class="k-last">Vector Edge · 07348 580 359 · support@vectoredge.co.uk · vectoredge.co.uk<span data-k="note"></span></div>
+  <div class="k-edge"></div>
+</template>
+<section class="page bg-white" data-filled></section>
+<section class="page bg-white"></section>
+<!-- pictures: assets/stock/van-offside.jpg assets/stock/van-rear.jpg assets/stock/van-nearside.jpg assets/stock/van-front.jpg -->
+<script src="57-proof.js"></script>
+<script>
+const JOB = { customer: 'Vector Edge', van: 'Large, high roof, white', reg: 'Example', job: 'Example', date: 'Example', note: ' · Example: our own design on a picture of a large van' };
+window.VE_READY = Promise.all([...document.querySelectorAll('.page')].map((pg) => {
+  const filled = 'filled' in pg.dataset;
+  pg.append(document.getElementById('t').content.cloneNode(true));
+  const done = drawViews(pg, filled);
+  if (filled) pg.querySelectorAll('[data-k]').forEach((e) => { e.textContent = JOB[e.dataset.k]; });
+  pg.querySelector('.sw').innerHTML = filled ? [BL, YL, CH, '#FFFFFF'].map((c) => `<span><i style="background:${c}"></i>${NAMES[c]}</span>`).join('') : '<span><i></i><u class="w"></u></span>'.repeat(4);
+  return done;
+}));
+</script>
+</body>
+</html>
