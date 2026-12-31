@@ -19,7 +19,7 @@ Print, clubs and workwear::print::banner,canvas,car-canvas,workwear,kit-numbers,
 <div class="ved-hublist">
   {%- comment -%} ?p= opens one designer on this page: the list stays out of sight until the script has drawn it {%- endcomment -%}
   <script>if (/[?&]p=/.test(location.search)) document.currentScript.parentNode.style.visibility = 'hidden';</script>
-  <div class="ved-hubhead"><h1>{%- for w in words -%}{%- if forloop.index0 == cut -%}<em>{%- endif -%}{{ w }}{%- unless forloop.last %} {% endunless -%}{%- endfor -%}</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery £5.99, free from £50.</p></div>
+  <div class="ved-hubhead"><h1>{%- for w in words -%}{%- if forloop.index0 == cut -%}<em>{%- endif -%}{{ w }}{%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}{%- endfor -%}</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery £5.99, free from £50.</p></div>
   <nav class="ved-jump" aria-label="Kinds of designer">{%- for l in lines -%}{%- assign g = l | strip | split: '::' -%}<a href="#{{ g[1] }}">{{ g[0] }}</a>{%- endfor -%}</nav>
   {%- for l in lines -%}{%- assign row = forloop.index -%}{%- assign g = l | strip | split: '::' -%}{%- assign keys = g[2] | split: ',' %}
   <h2 class="ved-group" id="{{ g[1] }}">{{ g[0] }}</h2>
