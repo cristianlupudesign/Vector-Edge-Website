@@ -72,7 +72,7 @@ Hi, it’s Vector Edge in Ruislip. We letter vans and shop windows, and make sig
 
 ## Vans
 
-**Page to link to:** https://vectoredge.co.uk/collections/vehicle-signwriting
+**Page to link to:** https://vectoredge.co.uk/pages/van-that-sells
 
 **Address shown:** vectoredge.co.uk/van-lettering/free-mockup
 
@@ -128,7 +128,7 @@ Send me a photo of the side of your van and the name you want on it. I’ll draw
 
 ## Shop windows
 
-**Page to link to:** https://vectoredge.co.uk/pages/window-lettering
+**Page to link to:** https://vectoredge.co.uk/pages/shop-window-graphics
 
 **Address shown:** vectoredge.co.uk/shop-windows/free-mockup
 
@@ -182,7 +182,7 @@ Send me a photo of your shop front and tell me what should be on the glass: name
 
 ## Office glass
 
-**Page to link to:** https://vectoredge.co.uk/pages/frosted-window-film
+**Page to link to:** https://vectoredge.co.uk/pages/office-glass
 
 **Address shown:** vectoredge.co.uk/frosted-glass/offices
 
@@ -240,13 +240,13 @@ Send me a photo of the glass and the rough width and height. I’ll draw the fro
 
 **Address shown:** vectoredge.co.uk/wall-signs/free-mockup
 
-**Searches to show for:** sign maker near me, dibond sign, foamex sign, shop sign ruislip, business signs west london
+**Searches to show for:** sign maker near me, dibond sign, aluminium sign, shop sign ruislip, business signs west london
 
 ### Google headlines
 
 - Wall Signs, Made and Fitted
 - Sign Maker in Ruislip
-- Dibond and Foamex Signs
+- Aluminium and Correx Signs
 - Signs for Shops and Yards
 - Your Size, Your Colours
 - Draw Your Sign Online
@@ -262,7 +262,7 @@ Send me a photo of the glass and the rough width and height. I’ll draw the fro
 
 ### Google descriptions
 
-- Panel signs in foamex or Dibond, made and fitted for you.
+- Panel signs in aluminium composite or Correx, made and fitted for you.
 - Send a photo of the wall. You get a free mockup and a price within 2 working days.
 - Draw it yourself online or send us your logo. You check it before it is made.
 - Two rounds of changes are included. Fitted in Ruislip, Uxbridge, Harrow and around.
@@ -271,7 +271,7 @@ Send me a photo of the glass and the rough width and height. I’ll draw the fro
 
 A sign on your wall, made and fitted. Send a photo of the wall and we draw the sign on it, free.
 
-Foamex or Dibond. You check the drawing and the price first. Both come back within 2 working days.
+Aluminium composite or Correx. You check the drawing and the price first. Both come back within 2 working days.
 
 **Headline:** Wall signs, made and fitted  
 **Button:** Send message
@@ -409,13 +409,13 @@ Send me your logo and tell me what you need: tees, hoodies, jackets or hi-vis, h
 ## Google sitelinks
 
 - **See Your Name on a Van**: Type your business name. Try it on the van before you ask. https://vectoredge.co.uk/pages/van-designer
-- **Get a Free Mockup**: Send a photo and your logo. Reply within 2 working days. https://vectoredge.co.uk/pages/request-a-quote
-- **Shop Window Lettering**: Name, hours, phone number. Free mockup in 2 working days. https://vectoredge.co.uk/pages/window-lettering
+- **Get a Free Mockup**: Send a photo and your logo. Reply within 2 working days. https://vectoredge.co.uk/pages/get-a-quote
+- **Shop Window Lettering**: Name, hours, phone number. Free mockup in 2 working days. https://vectoredge.co.uk/pages/shop-window-graphics
 - **Our Work**: Photos of jobs we have done. See before you ask. https://vectoredge.co.uk/pages/our-work
 - **Draw a Sticker**: Type words or add a logo. See the price as you draw. https://vectoredge.co.uk/pages/sticker-editor
 - **Opening Hours Decal**: Your times on the door. Posted from £25. https://vectoredge.co.uk/pages/opening-hours
-- **All Prices**: Kits, stickers, signs, workwear. No VAT to add. https://vectoredge.co.uk/pages/prices (page exists only after the new website is published)
-- **Office Glass**: Frosted film and logos. Free drawing in 2 working days. https://vectoredge.co.uk/pages/office-glass (page exists only after the new website is published)
+- **All Prices**: Kits, stickers, signs, workwear. No VAT to add. https://vectoredge.co.uk/pages/prices (use it once the new website is published)
+- **Office Glass**: Frosted film and logos. Free drawing in 2 working days. https://vectoredge.co.uk/pages/office-glass (use it once the new website is published)
 
 ## Searches to block (negative keywords)
 

@@ -71,7 +71,7 @@ function words() {
   }
   w.callouts.forEach((t) => max(t, 25, 'callout')); w.sitelinks.forEach((l) => { max(l.text, 25, 'sitelink'); max(l.d1, 35, 'sitelink line'); max(l.d2, 35, 'sitelink line'); });
   if (bad.length) { console.error(bad.join('\n')); process.exitCode = 1; return; }
-  const link = (l) => `${l.text}\n${l.d1}\n${l.d2}\n${w.site}${l.url}`, later = ' (page exists only after the new website is published)';
+  const link = (l) => `${l.text}\n${l.d1}\n${l.d2}\n${w.site}${l.url}`, later = ' (use it once the new website is published)';
   // one flat list for copy buttons
   const items = [
     ...w.subjects.flatMap((s) => [['Google headlines', s.google.headlines.join('\n')], ['Google descriptions', s.google.descriptions.join('\n')], ['Google searches to show for', s.keywords.join('\n')], ['Page to link to', w.site + s.page], ['Facebook and Instagram ad', s.meta.text], ['Facebook and Instagram headline', s.meta.headline], ['Instagram caption', s.caption], ['WhatsApp message', s.whatsapp]].map(([t, text]) => ({ group: s.name, title: `${s.name}: ${t}`, text }))),

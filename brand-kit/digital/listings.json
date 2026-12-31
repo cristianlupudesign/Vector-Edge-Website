@@ -1,0 +1,155 @@
+{
+ "steps": [
+  {
+   "name": "Google Business Profile",
+   "link": "https://business.google.com/add",
+   "line": "Now. Google asks for the real address: switch off “Show business address to customers” straight after. It refuses mailboxes and virtual offices. The check is often a video, so have the cutter, some vinyl and an invoice ready."
+  },
+  {
+   "name": "Shopify, for AI assistants",
+   "link": "https://admin.shopify.com/store/712b9e",
+   "line": "Now. Sales channels, Agentic, Sources, Knowledge Base: unpublish the address if it stands there."
+  },
+  {
+   "name": "Google Merchant Center",
+   "link": "https://merchants.google.com",
+   "line": "Now. The shop is already connected, so what we post can show in Google Shopping for free. Look which address stands under Business info: customers can see it."
+  },
+  {
+   "name": "Google Search Console",
+   "link": "https://search.google.com/search-console",
+   "line": "Now: Settings, Search generative AI, leave it on Include. Once the new website is live: paste the home, van, shop window, questions and town pages in the bar at the top, one by one, and press “Request indexing”."
+  },
+  {
+   "name": "Bing Webmaster Tools",
+   "link": "https://www.bing.com/webmasters",
+   "line": "Now. Import the website from Search Console. It also shows how often Microsoft’s Copilot uses the website in its answers."
+  },
+  {
+   "name": "FreeIndex",
+   "link": "https://www.freeindex.co.uk/signup.htm",
+   "line": "From 4 January. Straight after you sign up: Account Settings, Advertising Preferences, Address off."
+  },
+  {
+   "name": "Hillingdon Council directory",
+   "link": "https://www.hillingdon.gov.uk/businessdirectory",
+   "line": "Opens again in January. Ask them to show “Ruislip” only."
+  },
+  {
+   "name": "020.co.uk",
+   "link": "https://www.020.co.uk/020add.html",
+   "line": "Leave the address and postcode empty."
+  },
+  {
+   "name": "Facebook page",
+   "link": "https://www.facebook.com/pages/create",
+   "line": "Leave the address empty. On Instagram, check that public posts may show in search."
+  },
+  {
+   "name": "Nextdoor",
+   "link": "https://business.nextdoor.com/en-gb/getting-started/business-page",
+   "line": "Untick “Display address on page”."
+  },
+  {
+   "name": "Bing Places",
+   "link": "https://www.bing.com/forbusiness",
+   "line": "After Google has checked the profile, import it. Look at the preview first and stop if the full postcode shows."
+  },
+  {
+   "name": "Yelp UK",
+   "link": "https://biz.yelp.com",
+   "line": "ChatGPT often looks here. Describe the fitting work, not the online shop. Never ask anyone for a review on Yelp: they forbid it."
+  },
+  {
+   "name": "ChatGPT Business Hub",
+   "link": "https://chatgpt.com/business-hub",
+   "line": "Last. Choose “online business”, switch “Publish automatically” off and check every line: a published page can’t be deleted."
+  }
+ ],
+ "skip": "Leave out Yell and Thomson Local, because they print the address, and Bark, MyBuilder and Rated People, because you pay for each enquiry.",
+ "texts": [
+  {
+   "group": "Google Business Profile",
+   "title": "Business name",
+   "text": "Vector Edge",
+   "note": "Nothing else in this box: no town, trade or phone number."
+  },
+  {
+   "group": "Google Business Profile",
+   "title": "Categories",
+   "text": "Sign shop\nVinyl sign shop",
+   "note": "The first one is the main one. If Google’s UK list words them differently, take the nearest."
+  },
+  {
+   "group": "Google Business Profile",
+   "title": "Opening hours",
+   "text": "Monday to Friday 9:00 to 17:30\nSaturday 9:00 to 13:00\nSunday closed"
+  },
+  {
+   "group": "Google Business Profile",
+   "title": "Description",
+   "text": "Vector Edge is a signwriter in Ruislip, West London. We design, make and fit lettering and graphics for vans, cars and pickups, shop windows and office glass. We come to you: your home, yard, shop or office. Lettering a van takes an hour or two.\n\nSend a photo of your van or window and we draw your design on it, so you see it before anything is made.\n\nWe also make signs, stickers, labels, banners and printed workwear to order and post them across the UK.\n\nWe fit in Ruislip, Harrow, Uxbridge, Hillingdon, Hayes, Northolt, Ealing, Wembley, Pinner, Northwood, Watford, Slough and the rest of West London. The workshop is not open to visitors.",
+   "note": "Google allows 750 characters, and no prices, offers or web addresses."
+  },
+  {
+   "group": "Google Business Profile",
+   "title": "Areas, as postcodes",
+   "text": "HA\nUB\nTW\nWD\nW3\nW4\nW5\nW6\nW7\nW8\nW9\nW10\nW11\nW12\nW13\nW14\nSL0\nSL1\nSL2\nSL3",
+   "note": "Google allows 20, and these are 20."
+  },
+  {
+   "group": "Google Business Profile",
+   "title": "Areas, if it only takes towns",
+   "text": "Ruislip\nHarrow\nPinner\nNorthwood\nStanmore\nUxbridge\nHillingdon\nHayes\nNortholt\nGreenford\nSouthall\nEaling\nActon\nWembley\nHounslow\nTwickenham\nWatford\nRickmansworth\nSlough\nIver",
+   "note": "Also 20."
+  },
+  {
+   "group": "Google Business Profile",
+   "title": "Services",
+   "text": "Van signwriting\nCar and pickup lettering\nFleet graphics and fleet numbers\nShop window lettering\nOpening hours on shop doors\nOffice glass frosting\nGlass door safety bands\nOne-way vision film\nSigns made to size\nStickers and labels\nPrinted banners\nPrinted workwear",
+   "note": "Leave the price empty on all of them."
+  },
+  {
+   "group": "Google Business Profile",
+   "title": "First post",
+   "text": "We letter vans where they are parked, across West London. Send a photo of your van and the words you want on it. You see the design on your own van before anything is made.",
+   "note": "Add a photo of a real job, no drawings or AI pictures. Use the Call button instead of typing the number."
+  },
+  {
+   "group": "Other places",
+   "title": "One line",
+   "text": "Signwriter in Ruislip, West London. Lettering for vans, shop windows and office glass, fitted at your address. Signs, stickers and workwear posted UK-wide.",
+   "note": "For a box that takes about 160 characters."
+  },
+  {
+   "group": "Other places",
+   "title": "Short description",
+   "text": "Vector Edge letters vans, shop windows and office glass across West London, fitted where you park or at your premises. You see the design on a photo of your own van or window before anything is made. Signs, stickers, labels and printed workwear are made to order and posted across the UK.",
+   "note": "Under 300 characters."
+  },
+  {
+   "group": "Other places",
+   "title": "For a shop or product page",
+   "text": "Signs, stickers, labels, van graphics kits, window film, banners and printed workwear, made to order in Ruislip, West London and posted across the UK. Type your words or add your artwork online, choose the size and see the price before you pay.",
+   "note": "For ChatGPT, Pinterest and other places that ask about the online shop."
+  },
+  {
+   "group": "Other places",
+   "title": "Three search words",
+   "text": "van signwriting\nshop window lettering\nsignwriter",
+   "note": "For FreeIndex and other directories."
+  },
+  {
+   "group": "Other places",
+   "title": "Instagram and Facebook line",
+   "text": "Signwriter in Ruislip, West London\nVans, shop windows and office glass, fitted at your address\nSend a photo for a free mockup",
+   "note": "Instagram allows 150 characters."
+  },
+  {
+   "group": "Other places",
+   "title": "Contact details",
+   "text": "Vector Edge\nRuislip, West London, HA4\n07348 580 359\nsupport@vectoredge.co.uk\nhttps://vectoredge.co.uk",
+   "note": "The same everywhere, letter for letter. Never the full postcode."
+  }
+ ]
+}

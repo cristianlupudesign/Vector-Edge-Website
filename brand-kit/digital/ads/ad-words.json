@@ -57,7 +57,7 @@
   {
     "group": "Vans",
     "title": "Vans: Page to link to",
-    "text": "https://vectoredge.co.uk/collections/vehicle-signwriting"
+    "text": "https://vectoredge.co.uk/pages/van-that-sells"
   },
   {
     "group": "Vans",
@@ -97,7 +97,7 @@
   {
     "group": "Shop windows",
     "title": "Shop windows: Page to link to",
-    "text": "https://vectoredge.co.uk/pages/window-lettering"
+    "text": "https://vectoredge.co.uk/pages/shop-window-graphics"
   },
   {
     "group": "Shop windows",
@@ -137,7 +137,7 @@
   {
     "group": "Office glass",
     "title": "Office glass: Page to link to",
-    "text": "https://vectoredge.co.uk/pages/frosted-window-film"
+    "text": "https://vectoredge.co.uk/pages/office-glass"
   },
   {
     "group": "Office glass",
@@ -162,17 +162,17 @@
   {
     "group": "Signs",
     "title": "Signs: Google headlines",
-    "text": "Wall Signs, Made and Fitted\nSign Maker in Ruislip\nDibond and Foamex Signs\nSigns for Shops and Yards\nYour Size, Your Colours\nDraw Your Sign Online\nFree Sign Mockup\nPrice in 2 Working Days\nBusiness Signs West London\nSmall Signs Posted from £9\nSee It Before We Make It\nSigns in Uxbridge\nSigns in Harrow\nSigns in Watford\nNo VAT to Add"
+    "text": "Wall Signs, Made and Fitted\nSign Maker in Ruislip\nAluminium and Correx Signs\nSigns for Shops and Yards\nYour Size, Your Colours\nDraw Your Sign Online\nFree Sign Mockup\nPrice in 2 Working Days\nBusiness Signs West London\nSmall Signs Posted from £9\nSee It Before We Make It\nSigns in Uxbridge\nSigns in Harrow\nSigns in Watford\nNo VAT to Add"
   },
   {
     "group": "Signs",
     "title": "Signs: Google descriptions",
-    "text": "Panel signs in foamex or Dibond, made and fitted for you.\nSend a photo of the wall. You get a free mockup and a price within 2 working days.\nDraw it yourself online or send us your logo. You check it before it is made.\nTwo rounds of changes are included. Fitted in Ruislip, Uxbridge, Harrow and around."
+    "text": "Panel signs in aluminium composite or Correx, made and fitted for you.\nSend a photo of the wall. You get a free mockup and a price within 2 working days.\nDraw it yourself online or send us your logo. You check it before it is made.\nTwo rounds of changes are included. Fitted in Ruislip, Uxbridge, Harrow and around."
   },
   {
     "group": "Signs",
     "title": "Signs: Google searches to show for",
-    "text": "sign maker near me\ndibond sign\nfoamex sign\nshop sign ruislip\nbusiness signs west london"
+    "text": "sign maker near me\ndibond sign\naluminium sign\nshop sign ruislip\nbusiness signs west london"
   },
   {
     "group": "Signs",
@@ -182,7 +182,7 @@
   {
     "group": "Signs",
     "title": "Signs: Facebook and Instagram ad",
-    "text": "A sign on your wall, made and fitted. Send a photo of the wall and we draw the sign on it, free.\n\nFoamex or Dibond. You check the drawing and the price first. Both come back within 2 working days."
+    "text": "A sign on your wall, made and fitted. Send a photo of the wall and we draw the sign on it, free.\n\nAluminium composite or Correx. You check the drawing and the price first. Both come back within 2 working days."
   },
   {
     "group": "Signs",
@@ -292,12 +292,12 @@
   {
     "group": "All Google ads",
     "title": "Sitelink: Get a Free Mockup",
-    "text": "Get a Free Mockup\nSend a photo and your logo\nReply within 2 working days\nhttps://vectoredge.co.uk/pages/request-a-quote"
+    "text": "Get a Free Mockup\nSend a photo and your logo\nReply within 2 working days\nhttps://vectoredge.co.uk/pages/get-a-quote"
   },
   {
     "group": "All Google ads",
     "title": "Sitelink: Shop Window Lettering",
-    "text": "Shop Window Lettering\nName, hours, phone number\nFree mockup in 2 working days\nhttps://vectoredge.co.uk/pages/window-lettering"
+    "text": "Shop Window Lettering\nName, hours, phone number\nFree mockup in 2 working days\nhttps://vectoredge.co.uk/pages/shop-window-graphics"
   },
   {
     "group": "All Google ads",
@@ -316,12 +316,12 @@
   },
   {
     "group": "All Google ads",
-    "title": "Sitelink: All Prices (page exists only after the new website is published)",
+    "title": "Sitelink: All Prices (use it once the new website is published)",
     "text": "All Prices\nKits, stickers, signs, workwear\nNo VAT to add\nhttps://vectoredge.co.uk/pages/prices"
   },
   {
     "group": "All Google ads",
-    "title": "Sitelink: Office Glass (page exists only after the new website is published)",
+    "title": "Sitelink: Office Glass (use it once the new website is published)",
     "text": "Office Glass\nFrosted film and logos\nFree drawing in 2 working days\nhttps://vectoredge.co.uk/pages/office-glass"
   },
   {

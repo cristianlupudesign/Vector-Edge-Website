@@ -74,7 +74,7 @@
   "src": "09-brand-guidelines.html",
   "title": "Brand guidelines",
   "group": "Logos and guidelines",
-  "size": "A4 landscape · 297×210 mm + 3 mm bleed · 16 pages",
+  "size": "A4 landscape · 297×210 mm + 3 mm bleed · 17 pages",
   "outputs": [
    "print/09-brand-guidelines.pdf"
   ],
@@ -94,9 +94,10 @@
    "previews/09-brand-guidelines-13.png",
    "previews/09-brand-guidelines-14.png",
    "previews/09-brand-guidelines-15.png",
-   "previews/09-brand-guidelines-16.png"
+   "previews/09-brand-guidelines-16.png",
+   "previews/09-brand-guidelines-17.png"
   ],
-  "notes": "Start here. One page shows how a front, a reading side, a form and the website are built from the same parts. Then the logo, colours, fonts, the website and its parts, the measured parts for print, what people need to know before they order, how we sound (with a list of lines not to use), pictures, offer and facts, and the seventeen design rules. CMYK and Pantone values are starting points: check them against a printed swatch before a large run."
+  "notes": "Start here. One page shows how a front, a reading side, a form and the website are built from the same parts. Then the logo, colours, fonts, the website and its parts, the measured parts for print, what people need to know before they order, how we sound (with a list of lines not to use), getting found on Google and by AI assistants, pictures, offer and facts, and the seventeen design rules. CMYK and Pantone values are starting points: check them against a printed swatch before a large run."
  },
  {
   "src": "09b-daily-guide.html",

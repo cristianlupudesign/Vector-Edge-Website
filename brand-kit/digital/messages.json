@@ -53,7 +53,7 @@
  },
  {
   "title": "Asking for a review",
-  "text": "Hi, how is the van looking? If you have two minutes, a Google review saying what we did helps the next person decide: https://vectoredge.co.uk/pages/review."
+  "text": "Thank you for choosing Vector Edge. If you have a minute, I would be glad of an honest review on Google: https://vectoredge.co.uk/pages/review"
  },
  {
   "title": "Asking to show the job",
@@ -70,6 +70,14 @@
  {
   "title": "A long way from Ruislip",
   "text": "That is further than I usually go, so send me the postcode and I will give you one price with the fitting and the travel in it. The other way is that I cut it here and post it to you, with the fitting tape on and a guide, and you fit it yourself."
+ },
+ {
+  "title": "Insurer, DVLA or a leased van",
+  "text": "Tell your insurer before we fit it. Some count lettering as a change to the van, so keep the reply. Lettering is not on DVLA’s list of changes to report. If the van is leased, ask the lease company first and keep their answer in writing. The vinyl comes off with a little heat before the van goes back."
+ },
+ {
+  "title": "Permission for a shop window",
+  "text": "Plain, unlit lettering about your own business, on your own shop window, usually needs no planning application in England. If you rent, ask your landlord. If the building is listed, it needs consent first. Send me a photo and I will keep the sizes inside the limits."
  },
  {
   "title": "Away message",

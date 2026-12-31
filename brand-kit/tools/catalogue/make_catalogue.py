@@ -102,14 +102,21 @@ for g in sorted(groups,key=gkey):
   {notes}
 </article>''')
     secs.append(f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{esc(g)}</span><em>{len(groups[g])}</em></h2>{LEAD if g==NOW else ""}<div class="grid">{"".join(cards)}</div></div></section>')
-def copy_cards(rows):
-    return '<div class="grid words">'+''.join(f'<article class="item word"><header><h3>{esc(t)}</h3></header><p>{esc(x)}</p><button type="button" class="save copy">Copy</button></article>' for t,x in rows)+'</div>'
+def copy_cards(rows):   # (title, text to copy) or (title, text, a hint that isn't copied)
+    return '<div class="grid words">'+''.join(f'<article class="item word"><header><h3>{esc(t)}</h3></header><p>{esc(x)}</p>{"".join(f"<small>{esc(h)}</small>" for h in n if h)}<button type="button" class="save copy">Copy</button></article>' for t,x,*n in rows)+'</div>'
 extra=lambda gid,title,rows: (f'<section id="{gid}" class="group"><div class="wrap"><h2><span>{title}</span><em>{len(rows)}</em></h2>{copy_cards(rows)}</div></section>', f'<a href="#{gid}">{title}</a>')
 def put_after(after,part):
     i=next((k for k,s in enumerate(secs) if s.startswith(f'<section id="{after}"')),len(secs)-1); secs.insert(i+1,part[0]); nav.insert(i+1,part[1])
 msgs=KIT+'/digital/messages.json'
 if os.path.exists(msgs): put_after('use-now',extra('messages','WhatsApp messages',[(m['title'],m['text']) for m in json.load(open(msgs))]))
-put_after('messages',('<section id="later" class="group later"><div class="wrap"><h2><span>Later</span></h2><p class="lead">All of this is ready, but you can start without it.</p></div></section>','<a href="#later">Later</a>'))
+lst=KIT+'/digital/listings.json'   # free listings: where to sign up, in order, and the texts to paste there
+if os.path.exists(lst):
+    L=json.load(open(lst)); G=list(dict.fromkeys(w['group'] for w in L['texts']))
+    where=''.join(f'<li><div><a href="{esc(x["link"])}" target="_blank" rel="noopener">{esc(x["name"])}</a><span>{esc(x["line"])}</span></div></li>' for x in L['steps'])
+    body=f'<details class="wg"><summary>Where to sign up, in this order</summary><ol class="where">{where}</ol><p class="lead skip">{esc(L["skip"])}</p></details>'
+    body+=''.join(f'<details class="wg"><summary>{esc(g)}: texts to paste</summary>{copy_cards([(w["title"],w["text"],w.get("note")) for w in L["texts"] if w["group"]==g])}</details>' for g in G)
+    put_after('messages',(f'<section id="listings" class="group"><div class="wrap"><h2><span>Free listings</span><em>{len(L["steps"])}</em></h2><p class="lead">Places that show Vector Edge without paying for ads. Google Business Profile comes first.</p>{body}</div></section>','<a href="#listings">Free listings</a>'))
+put_after('listings' if os.path.exists(lst) else 'messages',('<section id="later" class="group later"><div class="wrap"><h2><span>Later</span></h2><p class="lead">All of this is ready, but you can start without it.</p></div></section>','<a href="#later">Later</a>'))
 ads=KIT+'/digital/ads/ad-words.json'
 def short(t,g):   # the subject is already on the fold
     t=t[len(g)+2:] if t.startswith(g+': ') else t; return t[:1].upper()+t[1:]
