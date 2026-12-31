@@ -131,6 +131,7 @@ img.logo, img.mark, img.qr { display: block; }
 .k-lab { font-family: var(--ve-display); font-size: 9pt; line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
 .k-price { font-family: var(--ve-display); font-size: 17pt; line-height: 1; white-space: nowrap; color: var(--ve-oxford); }
 .k-price small { font-size: .62em; margin-right: .2em; color: var(--ve-muted); }
+.k-price small.e { margin: 0; } /* after the price: "£14.90 each" */
 .k-code { font-family: var(--ve-body); font-weight: 600; font-feature-settings: "zero" 1; }
 .bg-oxford .k-price, .bg-panel .k-price { color: var(--ve-yellow); }
 .bg-oxford .k-price small, .bg-panel .k-price small, .bg-oxford .k-soft, .bg-panel .k-soft { color: var(--ve-muted-dark); }

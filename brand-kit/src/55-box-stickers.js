@@ -28,7 +28,7 @@ window.VE_BOX = (function () {
       ['4x4', 'ox', 'S:4x4', '', '4X4 GRAPHICS.|MADE FOR YOURS.'],
       ['racing-stripes', 'yellow', 'S:racing-stripes', 'Racing stripes', 'STRIPES,|DEAD STRAIGHT.'],
       ['sun-strips', 'bottom', 'S:sun-strips', 'Custom sun strips', 'BLOCKS THE GLARE.|GRABS THE STARE.'],
-      ['driving-school', 'top', 'S:driving-school', 'Driving school signs', 'EVERY LESSON,|AN ADVERT.'],
+      ['driving-school', 'top', 'S:driving-school', 'Driving school roof sign panels', 'EVERY LESSON,|AN ADVERT.'],
       ['moped', 'ox', 'S:moped', 'Moped graphics', 'YOUR NAME|ON EVERY DELIVERY.'],
       ['delivery-box', 'light', 'D:delivery-box', 'Delivery box decals', 'THE BOX|IS AN ADVERT.'],
       ['van-designer', 'ring', 'D:laptop', 'Van designer', 'DESIGN YOUR VAN|ONLINE.'],

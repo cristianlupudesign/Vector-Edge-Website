@@ -37,6 +37,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
   - Every order gets a proof before anything is made. The balance: by card (a Shopify invoice link) or bank transfer.
   - Say "outdoor vinyl", never "cast vinyl". Machine widths for every size we offer: print 130 cm, laminate 74 cm, cut 58 cm (one side has to fit).
   - Recommending us: a £25 voucher when someone they send us books and pays for a fitted job, valid 12 months. Never offer anything for a review, and never put a "call us first" line next to a review link.
+  - Prices of posted things (owner, 31 Dec 2026: "Don't use the pack prices just singles with discounted prices when bought in more pieces"): the price for one piece, then what each costs when more are bought ("£35, 10 at £14.90 each"), as on the website. Never "pack of 10" and never only the total for ten. No magnets for driving schools: their page sells roof sign panels.
   - A picture that isn't our own finished job has "Example" on it. The window and office glass ads wait for a real photo.
 
 ## Owner's name and address

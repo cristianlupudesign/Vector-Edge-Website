@@ -2,7 +2,7 @@
    lay: grid | pic | price | ask      pos: where to hold the picture for [4:5, 1:1, 9:16] */
 window.VE_ADS = [
   { name: 'all-services', lay: 'grid', h: 'One signwriter for<br>the van, the shop<br><b>and the shirt</b>',
-    grid: [['scene-van', 'Van kits, posted', '£49', '62% 50%'], ['scene-shop', 'Shop windows', 'Free quote', '50% 45%'], ['scene-sign', 'Signs, posted', '£15', '50% 50%'], ['tees', '10 T-shirts', '£149', '90% 40%', 1]] },
+    grid: [['scene-van', 'Van kits, posted', '£49', '62% 50%'], ['scene-shop', 'Shop windows', 'Free quote', '50% 45%'], ['scene-sign', 'Signs, posted', '£15', '50% 50%'], ['tees', '10 T-shirts', '£14.90 <small class="e">each</small>', '90% 40%', 1]] },
   { name: 'vans', lay: 'pic', pic: 'scene-van', h: 'Your name on the van<br><b>in an hour or two</b>', t: 'We fit it where you park', pos: ['60% 70%', '60% 74%', '71% 72%'] },
   { name: 'shop-windows', lay: 'ask', pic: 'scene-shop', tall: 'scene-shop-tall', h: 'Can people read<br>your shop from<br>over the road?', t: 'Window lettering, fitted', p: 'Free quote', pos: ['50% 42%', '50% 42%', '50% 40%'] },
   { name: 'office-glass', lay: 'pic', pic: 'scene-office', h: 'Frosted glass<br><b>without new glass</b>', t: 'Privacy film for meeting rooms', pos: ['50% 90%', '50% 78%', '50% 50%'] },
