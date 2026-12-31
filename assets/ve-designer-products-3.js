@@ -10,7 +10,7 @@
 
   /* ---------- Two-sided stickers ---------- */
   VED.register('two-sided-stickers', {
-    name: 'Two-sided stickers', group: G, anchor: 'print', tiers: 'decal', minTotal: 10,
+    name: 'Double-sided window stickers', group: G, anchor: 'print', tiers: 'decal', minTotal: 10,
     facts: 'Goes inside the glass and reads from both sides · two prints mounted back to back', tile: 'Inside the window, readable from both sides',
     steps: [
       { t: 'upload', id: 'front', label: 'Front artwork', req: true, reqName: 'the front artwork', cap: 'Upload front', prop: 'Front artwork' },
@@ -385,7 +385,7 @@
     'BIN-A14,,,,,,,,,'
   ].join('\n') + '\n';
   VED.register('id-labels', {
-    name: 'ID and sequential labels', group: G, anchor: 'print', tiers: 'decal', minTotal: 15,
+    name: 'Asset and ID labels', group: G, anchor: 'print', tiers: 'decal', minTotal: 15,
     facts: 'Asset tags and serial numbers · numbered in order, or from your own list · with a QR code or barcode if you want one', tile: 'Asset tags and serial numbers from your own list',
     steps: [
       { t: 'chips', id: 'src', free: true, label: 'Your IDs', v: 'Generate', opts: ['Generate', 'Paste a list', 'Upload a CSV'], help: 'Make a numbered run here, paste your own list, or upload a CSV exported from your spreadsheet or stock system.' },
@@ -445,7 +445,7 @@
   var nfcPrinted = function (s) { return s.look === 'Printed'; };
   var nfcLinkOk = function (u) { return /^https:\/\//i.test(u) && (!VED.ruleOk || VED.ruleOk('url', u)); };
   VED.register('nfc-tags', {
-    name: 'Smart NFC stickers', group: G, anchor: 'print', tiers: 'nfc', minTotal: 12,
+    name: 'NFC tags and stickers', group: G, anchor: 'print', tiers: 'nfc', minTotal: 12,
     facts: 'A small round sticker with an NFC chip inside · tap it with a phone and your link opens, no app needed · programmed and tested before it leaves', tile: 'Small round stickers that open your link with a tap',
     steps: [
       { t: 'text', id: 'url', label: 'Link a tap opens', v: '', max: NFC_MAX, ph: 'https://yourbusiness.co.uk/page', req: true, reqName: 'the link a tap should open', help: 'A website, booking page, review page or form. It must start with https://' },

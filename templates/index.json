@@ -22,7 +22,7 @@
         "button_link": "/pages/get-a-quote",
         "button_label_2": "See Prices",
         "button_link_2": "#prices",
-        "usp_1": "Free mockup & price in 2 working days",
+        "usp_1": "Free mockup & price within 2 working days",
         "usp_2": "We fit at your van, shop or office",
         "usp_3": "No VAT to add",
         "min_height": 640,
@@ -60,7 +60,7 @@
         "b1": {
           "type": "item",
           "settings": {
-            "title": "Mockup & price in 2 working days",
+            "title": "Mockup & price within 2 working days",
             "subtitle": "With a fixed price"
           }
         },
@@ -107,7 +107,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-voltorb-side.jpg",
             "title": "Vans & Vehicles",
-            "text": "Lettering, logos or the full printed package, fitted at your address or posted as a kit. Fleet numbers and cab height notices too.",
+            "text": "Van signwriting: lettering, logos or the full printed package, fitted at your address or posted as a kit. Fleet number and vehicle height stickers too.",
             "link": "/pages/van-that-sells",
             "link_label": "See vans"
           }
@@ -275,7 +275,7 @@
             "number": "04",
             "name": "Stickers & Labels",
             "price_from": "From £5",
-            "price_note": "printed stickers, plus £5.99 delivery",
+            "price_note": "custom printed stickers, plus £5.99 delivery",
             "description": "Design online, see it to scale and see the price before you pay. Made in Ruislip, posted UK-wide.",
             "features": "Stickers, decals and labels\nQR codes and review plates\nNo minimum design fee",
             "cta_label": "Design online",
@@ -391,7 +391,7 @@
         "panel_label": "",
         "panel_title": "We come to you",
         "postcodes": "HA, UB, TW, WD, W3 to W14, SL0 to SL3",
-        "places": "Ruislip · Eastcote · Northwood · Pinner · Harrow · Uxbridge · Hillingdon · Ickenham · Rickmansworth · South Ruislip",
+        "places": "Ruislip · Eastcote · Ickenham · Northwood · Pinner · Harrow · Stanmore · Wembley · Uxbridge · Hillingdon · Hayes · Southall · Northolt · Greenford · Ealing · Acton · Hounslow · Watford · Rickmansworth · Slough",
         "note": "<p>Anywhere else? Ask us for a quote. Fitting and travel are already in the price we send you.</p>",
         "padding_top": 64,
         "padding_bottom": 64
@@ -467,7 +467,7 @@
           "type": "qa",
           "settings": {
             "question": "Do I need planning permission for window graphics?",
-            "answer": "<p>Graphics on the inside of a shop window usually have deemed consent, so no application is needed. Some councils discourage covering the whole window, so we design to keep your shop visible. Illuminated signs and fascias are different, so ask us if you’re unsure.</p>"
+            "answer": "<p>Usually not, for plain, unlit lettering about your own business. A listed building needs consent first, and if you rent, your landlord has to agree. Outside the glass there are size limits: they are on the <a href=\"/pages/shop-window-graphics\">shop windows</a> page.</p>"
           }
         },
         "qa_online": {
@@ -567,7 +567,7 @@
         "id-labels": {
           "type": "tile",
           "settings": {
-            "title": "ID and asset labels",
+            "title": "Asset and ID labels",
             "price": "From £15",
             "text": "Numbered, barcode or QR, from your own list.",
             "url": "/pages/id-labels",
@@ -678,7 +678,7 @@
             "amount": 49,
             "prefix": "from",
             "unit": "delivered, you fit it yourself",
-            "link": "shopify://collections/vehicle-graphics-kits",
+            "link": "shopify://collections/vehicle-signwriting",
             "link_label": "See the kits",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
@@ -753,7 +753,7 @@
           "type": "option",
           "settings": {
             "group": "shop",
-            "name": "Opening hours",
+            "name": "Opening hours stickers",
             "detail": "Hours, phone, website and socials",
             "amount": 25,
             "prefix": "from",
@@ -767,7 +767,7 @@
           "type": "option",
           "settings": {
             "group": "shop",
-            "name": "One-way vision",
+            "name": "One-way vision film",
             "detail": "Privacy inside, advertising outside",
             "amount": 20,
             "prefix": "from",
@@ -895,7 +895,7 @@
           "type": "option",
           "settings": {
             "group": "stickers",
-            "name": "ID and asset labels",
+            "name": "Asset and ID labels",
             "detail": "Numbered, barcode or QR, from your own list",
             "amount": 15,
             "prefix": "from",
@@ -937,7 +937,7 @@
           "type": "option",
           "settings": {
             "group": "stickers",
-            "name": "Printed stickers",
+            "name": "Custom printed stickers",
             "detail": "Full colour, cut round your artwork",
             "amount": 5,
             "prefix": "from",

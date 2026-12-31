@@ -18,7 +18,7 @@
             "title": "Van kits",
             "intro": "Cut vinyl, ready to stick on. Delivery is included.",
             "link_label": "See all van kits",
-            "link_url": "shopify://collections/vehicle-graphics-kits"
+            "link_url": "shopify://collections/vehicle-signwriting"
           }
         },
         "van-1": {
@@ -85,7 +85,7 @@
         "row-o1": {
           "type": "row",
           "settings": {
-            "item": "ID and asset labels",
+            "item": "Asset and ID labels",
             "url": "/pages/id-labels",
             "detail": "Numbered, barcode or QR",
             "price": "from £15"
@@ -94,7 +94,7 @@
         "row-o4": {
           "type": "row",
           "settings": {
-            "item": "Printed stickers",
+            "item": "Custom printed stickers",
             "url": "/pages/sticker-editor",
             "detail": "Full colour, cut round your artwork",
             "price": "from £5"
@@ -130,7 +130,7 @@
         "row-o10": {
           "type": "row",
           "settings": {
-            "item": "Opening hours",
+            "item": "Opening hours stickers",
             "detail": "Hours, phone, website and socials",
             "price": "from £25",
             "url": "/pages/opening-hours"
@@ -148,7 +148,7 @@
         "row-o11": {
           "type": "row",
           "settings": {
-            "item": "One-way vision",
+            "item": "One-way vision film",
             "detail": "Privacy inside, advertising outside",
             "price": "from £20",
             "url": "/pages/one-way-vision"

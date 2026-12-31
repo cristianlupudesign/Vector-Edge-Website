@@ -1,0 +1,34 @@
+{%- comment -%}
+  Server-rendered SEO copy, FAQ and schema under a designer page.
+  Picks the copy from the page handle (same map as the head) unless a key is set.
+{%- endcomment -%}
+{%- assign key = section.settings.key -%}
+{%- if key == blank or key == 'auto' -%}{%- if product and product.metafields.custom.designer_key != blank -%}{%- assign key = product.metafields.custom.designer_key | strip -%}{%- endif -%}{%- endif -%}
+{%- if key == blank or key == 'auto' -%}
+  {%- case page.handle -%}
+    {%- when 'frosted-window-film' -%}{%- assign key = 'frosted-graphics' -%}
+    {%- when 'small-signs' -%}{%- assign key = 'small-signage' -%}
+    {%- when 'canvas-prints' -%}{%- assign key = 'canvas' -%}
+    {%- when 'glass-door-safety-bands' -%}{%- assign key = 'glass-door-bands' -%}
+    {%- when 'qr-code-stickers' -%}{%- assign key = 'qr-codes' -%}
+    {%- when 'flat-door-numbers', 'bay-numbers', 'postbox-labels', 'hot-desk-numbers', 'seat-numbers', 'door-name-signs', 'wayfinding-signs', 'fire-door-tags', 'warehouse-locations' -%}{%- assign key = 'building-signs' -%}
+    {%- when 'table-qr', 'fault-qr' -%}{%- assign key = 'venue-qr' -%}
+    {%- when 'club-member-stickers' -%}{%- assign key = 'club-stickers' -%}
+    {%- when 'delivery-box-decals' -%}{%- assign key = 'delivery-box' -%}
+    {%- when 'driving-school-signs' -%}{%- assign key = 'driving-school' -%}
+    {%- when 'van-lettering' -%}{%- assign key = 'vehicle-lettering' -%}
+    {%- else -%}{%- assign key = page.handle -%}
+  {%- endcase -%}
+{%- endif -%}
+{%- include 've-seo-block' -%}
+
+{% schema %}
+{
+  "name": "VE Designer SEO copy",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "key", "label": "Designer key", "default": "auto", "info": "Leave as auto to pick the copy from the page handle." }
+  ],
+  "presets": [{ "name": "VE Designer SEO copy" }]
+}
+{% endschema %}

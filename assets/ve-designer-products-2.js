@@ -121,7 +121,7 @@
       '<image href="' + D.esc(cut) + '" ' + box + ' filter="url(#' + id + 'b)"/><image href="' + D.esc(f.url) + '" ' + box + ' mask="url(#' + id + 'm)"/>';
   };
   VED.register('floor-graphics', {
-    name: 'Floor graphics', group: G, anchor: 'print', tiers: 'sign', minTotal: 15,
+    name: 'Floor stickers and graphics', group: G, anchor: 'print', tiers: 'sign', minTotal: 15,
     facts: 'Your artwork or your words, printed and cut to shape, or die-cut round the outline of your artwork · anti-slip laminate, R10 to DIN 51130, for clean, dry, smooth floors · up to 58 cm', tile: 'Your artwork or your words for the floor, cut to shape, with anti-slip laminate',
     steps: VED.wordSteps(FSTART, { it: 'floor graphic', looks: ['Plain', 'Frame'], sym: true, art: floorArt, mini: function (k, api) { return VED.wordMini(FSTART[k], api, 40, 40, 'Circle'); } }).concat([
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', when: function (s) { return !typedF(s); }, help: 'A picture or a PDF. Keep wording 2 cm in from the edge.' },

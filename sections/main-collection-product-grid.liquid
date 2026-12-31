@@ -36,9 +36,6 @@
   }
 {%- endstyle -%}
 
-{%- if collection.all_products_count == 0 -%}
-  <style>.facets, .facets-wrapper, .product-count-vertical, .mobile-facets__wrapper { display: none; }</style>
-{%- endif -%}
 <collection-component
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
@@ -46,7 +43,8 @@
   <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
     {%- paginate collection.products by section.settings.products_per_page -%}
       {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
-      {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+      {%- comment -%} VE: a category whose things are all made in the designers has nothing to sort or count {%- endcomment -%}
+      {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' and collection.all_products_count > 0 -%}
         <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
           <form class="facets-vertical-form" id="FacetSortForm">
             <div class="facet-filters sorting caption">
@@ -107,7 +105,9 @@
       <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
         {{ 'component-facets.css' | asset_url | stylesheet_tag }}
         <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
-        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        {%- assign ve_facets = false -%}
+        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}{%- assign ve_facets = true -%}{%- endif -%}
+        {%- if ve_facets and collection.all_products_count > 0 -%}
           <aside
             aria-labelledby="verticalTitle"
             class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"

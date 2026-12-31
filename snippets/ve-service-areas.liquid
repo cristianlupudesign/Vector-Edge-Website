@@ -1,5 +1,7 @@
 {%- comment -%} Vector Edge - service areas page. Used by sections/main-page.liquid for /pages/service-areas. {%- endcomment -%}
-{%- assign rows = 'ruislip|HA4, HA5, HA6~harrow|HA1, HA2, HA3~uxbridge|UB8, UB9, UB10~hillingdon|UB8, UB10~hayes|UB3, UB4~northolt|UB5~ealing|W5, W7, W13, UB6~wembley|HA0, HA9' | split: '~' -%}
+{%- assign rows = 'ruislip,harrow,uxbridge,hillingdon,hayes,northolt,ealing,wembley' | split: ',' -%}
+{%- comment -%} the rest of our area: towns without a page of their own {%- endcomment -%}
+{%- assign more = 'Pinner|HA5~Northwood|HA6~Stanmore|HA7~Edgware|HA8~Southall|UB1, UB2~Greenford|UB6~West Drayton|UB7~Denham and Harefield|UB9~Stockley Park|UB11~Acton|W3~Chiswick|W4~Hammersmith|W6~Kensington|W8~Maida Vale|W9~North Kensington|W10~Notting Hill|W11~Shepherd’s Bush|W12~West Kensington|W14~Twickenham|TW1, TW2~Hounslow|TW3, TW4, TW5~Heathrow|TW6~Isleworth|TW7~Brentford|TW8~Richmond|TW9, TW10~Teddington|TW11~Hampton|TW12~Feltham|TW13, TW14~Ashford|TW15~Sunbury|TW16~Shepperton|TW17~Staines|TW18, TW19~Egham|TW20~Rickmansworth|WD3~Kings Langley|WD4~Abbots Langley|WD5~Borehamwood|WD6~Radlett|WD7~Watford|WD17, WD18, WD19, WD24, WD25~Bushey|WD23~Iver|SL0~Slough|SL1, SL2, SL3' | split: '~' -%}
 <style>
   .ve-sa { padding-top:5.6rem; padding-bottom:6.4rem; }
   .ve-sa p { max-width:var(--ve-measure); margin:0 0 2.4rem; }
@@ -9,21 +11,33 @@
   .ve-sa__t thead th { padding-top:0; font-size:1.45rem; letter-spacing:.05em; text-transform:uppercase; }
   .ve-sa__t :is(th, td):last-child { padding-right:0; text-align:right; white-space:nowrap; }
   .ve-sa__t a { color:var(--ve-accent); text-underline-offset:.3rem; }
+  .ve-sa__more { max-width:98rem; margin:0 0 3.2rem; }
+  .ve-sa__more .ve-sa__t { margin:0; }
   .ve-sa__ctas { display:flex; flex-wrap:wrap; gap:1.2rem; }
   .ve-sa__ctas .button { margin:0; }
-  @media (max-width:749px){ .ve-sa { padding-top:4rem; padding-bottom:4.8rem; } .ve-sa__t { font-size:1.6rem; } .ve-sa__t th, .ve-sa__t td { padding-right:1.2rem; } .ve-sa__ctas .button { flex:1 1 100%; } }
+  @media (max-width:749px){ .ve-sa { padding-top:4rem; padding-bottom:4.8rem; } .ve-sa__t { font-size:1.6rem; } .ve-sa__t th, .ve-sa__t td { padding-right:1.2rem; } .ve-sa__t td:last-child { white-space:normal; } .ve-sa__ctas .button { flex:1 1 100%; } }
 </style>
 <div class="ve-sa color-scheme-3 gradient"><div class="ve-sa__w">
-  <h1 class="ve-headline--page">Where we fit</h1>
-  <p>We work from Ruislip and come to you, across West London. Pick your town, or send your postcode with your request.</p>
+  <h1 class="ve-headline--page">Mobile signwriting in West London</h1>
+  <p>We work from Ruislip and come to you, to letter vans, shop windows and office glass. Pick your town, or send your postcode with your request.</p>
   <table class="ve-sa__t">
     <thead><tr><th scope="col">Town</th><th scope="col">Postcodes</th></tr></thead>
     <tbody>
-      {%- for r in rows -%}{%- assign c = r | split: '|' -%}
-      <tr><th scope="row"><a href="/pages/vehicle-graphics-{{ c[0] }}">{{ c[0] | capitalize }}</a></th><td class="ve-code">{{ c[1] }}</td></tr>
+      {%- for r in rows -%}{%- capture c -%}{%- render 've-town', slug: r -%}{%- endcapture -%}
+      <tr><th scope="row"><a href="/pages/vehicle-graphics-{{ r }}">{{ r | capitalize }}</a></th><td class="ve-code">{{ c | strip | split: '|' | first }}</td></tr>
       {%- endfor -%}
     </tbody>
   </table>
-  <p>Our West London area is HA, UB, TW, WD, W3 to W14 and SL0 to SL3, so Rickmansworth, Watford, Slough and Heathrow are in it too. Anywhere else, ask us for a quote. Your free quote is one fixed price, with fitting and travel already in it.</p>
+  <details class="ve-fold ve-sa__more"><summary>The other towns we come to</summary><div>
+    <table class="ve-sa__t">
+      <thead><tr><th scope="col">Town</th><th scope="col">Postcodes</th></tr></thead>
+      <tbody>
+        {%- for r in more -%}{%- assign c = r | split: '|' -%}
+        <tr><th scope="row">{{ c[0] }}</th><td class="ve-code">{{ c[1] }}</td></tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div></details>
+  <p>Our West London area is HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. Your free quote is one fixed price, with fitting and travel already in it.</p>
   <div class="ve-sa__ctas"><a class="button button--primary" href="/pages/get-a-quote">Get a Free Mockup</a><a class="button button--secondary" href="tel:+447348580359">Call 07348 580 359</a></div>
 </div></div>

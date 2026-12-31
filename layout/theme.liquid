@@ -5,7 +5,6 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#00205C">
-    <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
@@ -15,8 +14,9 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
-    {%- comment -%} SEO titles and descriptions for every page type: snippets/ve-seo-head.liquid {%- endcomment -%}
+    {%- comment -%} titles, descriptions and the main address of every page: snippets/ve-seo-head.liquid {%- endcomment -%}
     {%- include 've-seo-head' -%}
+    <link rel="canonical" href="{{ seo_canonical }}">
     <title>
       {{ seo_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}

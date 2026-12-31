@@ -489,7 +489,7 @@
   /* the added lines as they are cut, top to bottom. One that is still empty shows its example */
   var added = function (s) { return Object.keys(ADD).filter(function (k) { return adds(s, k); }).map(function (k) { var a = ADD[k], v = String(s[a[0]] || '').trim(); return { k: k, id: a[0], typed: !!v, icon: a[3], t: a[3] ? handle(v || a[1], a[2]) : web(v || a[1]) }; }); };
   VED.register('opening-hours', {
-    name: 'Opening hours', group: G, anchor: 'cut', tiers: 'decal',
+    name: 'Opening hours stickers', group: G, anchor: 'cut', tiers: 'decal',
     facts: 'Your times in vinyl lettering, for a door or window · add your phone, website, social names or logo', tile: 'Your times, phone and logo, cut to fit the door',
     steps: [
       { t: 'text', id: 'name', label: 'Business name', opt: true, v: '', max: 30, ph: 'Ivy & Fern' },
@@ -583,7 +583,7 @@
     };
   };
   VED.register('frosted-decals', {
-    name: 'Frosted decals', group: G, anchor: 'cut', tiers: 'decal', minTotal: 14,
+    name: 'Frosted window stickers', group: G, anchor: 'cut', tiers: 'decal', minTotal: 14,
     facts: 'Cut from etched-glass film · looks sandblasted · one film, one frosted look · up to 58 cm', tile: 'Up to 3 lines, or 2 and a logo, in etched-glass film',
     steps: [{ t: 'chips', id: 'mode', label: 'What are we cutting', v: MODES[0], opts: MODES }].concat(
       logoSteps('Vector if you have it. We take the background away and flatten it to one shape, so it’s all one frosted look, with no colours or shading. Nothing finer than 1.5 mm. We send a proof before cutting.'),
@@ -781,7 +781,7 @@
   var lamFits = function (s) { return Math.min(s.sz_w, s.sz_h) + 4 <= LAM_MAX; };
   var lamOn = function (s) { return lamFits(s) && s.lam === 'Yes'; };
   VED.register('one-way-vision', {
-    name: 'One-way vision', group: G, anchor: 'print', tiers: 'sign', minTotal: 20,
+    name: 'One-way vision film', group: G, anchor: 'print', tiers: 'sign', minTotal: 20,
     facts: 'Perforated window film · your print from outside, a clear view out from inside · fits on the outside of the glass', tile: 'Printed window film you can still see out through',
     steps: [
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', help: 'Bold shapes and big type work best: half the surface is holes, so fine detail is lost. We email a proof.' },

@@ -85,6 +85,90 @@
     },
     "banner": {
       "type": "main-collection-banner",
+      "blocks": {
+        "vehicle_signwriting": {
+          "type": "category",
+          "settings": {
+            "collection": "vehicle-signwriting",
+            "heading": "Van and vehicle signwriting",
+            "text": "<p>Graphics kits, cut vinyl lettering, magnetic signs and windscreen banners for vans, cars and pickups. We post them UK-wide and you fit them yourself. In West London <a href=\"/pages/van-that-sells\">we can fit your van at your address</a>.</p>"
+          }
+        },
+        "window_glass_graphics": {
+          "type": "category",
+          "settings": {
+            "collection": "window-glass-graphics",
+            "heading": "Shop window stickers, lettering and film",
+            "text": "<p>Vinyl lettering, opening hours, posters, frosted film and one-way vision, made to the size of your glass and posted UK-wide. In West London we can fit your <a href=\"/pages/shop-window-graphics\">shop window</a> or <a href=\"/pages/office-glass\">office glass</a> for you.</p>"
+          }
+        },
+        "workwear": {
+          "type": "category",
+          "settings": {
+            "collection": "workwear",
+            "heading": "Printed workwear with your logo",
+            "text": "<p>T-shirts, hoodies, polos and hi-vis with your logo on the front, the back or both. Order one piece or the whole team. Designed and made by us, posted UK-wide.</p>"
+          }
+        },
+        "stickers_labels": {
+          "type": "category",
+          "settings": {
+            "collection": "stickers-labels",
+            "heading": "Custom stickers, decals and labels",
+            "text": "<p>Printed stickers cut to shape, cut vinyl decals, hard hat stickers, tool decals and numbered labels. We email you a proof before we make anything, then post them UK-wide.</p>"
+          }
+        },
+        "signs_displays": {
+          "type": "category",
+          "settings": {
+            "collection": "signs-displays",
+            "heading": "Custom signs, banners and displays",
+            "text": "<p>Door and wall signs, parking signs, site boards, acrylic plaques, price boards and banners, made to your size and posted UK-wide.</p>"
+          }
+        },
+        "fleet_id_compliance": {
+          "type": "category",
+          "settings": {
+            "collection": "fleet-id-compliance",
+            "heading": "Fleet number stickers and vehicle ID",
+            "text": "<p>Fleet numbers, height stickers, how’s my driving stickers and daily check QR codes, made from your own list. Need Chapter 8 chevrons? We fit them as part of a fitting job.</p>"
+          }
+        },
+        "smart_tags": {
+          "type": "category",
+          "settings": {
+            "collection": "smart-tags",
+            "heading": "QR code stickers and NFC tags",
+            "text": "<p>Stickers, tags and plates that open your website, Google reviews, menu, Wi-Fi or contact details. We program the NFC tags with your link and test them before we post them.</p>"
+          }
+        },
+        "design_services": {
+          "type": "category",
+          "settings": {
+            "collection": "design-services",
+            "heading": "Logo design and vectorising",
+            "text": "<p>A new logo, or your old one redrawn as a clean vector file for vinyl, print and workwear. Send us what you have and we’ll tell you the price.</p>"
+          }
+        },
+        "all_products": {
+          "type": "category",
+          "settings": {
+            "heading": "Signs, stickers, van graphics and workwear",
+            "text": "<p>Ready to order, posted UK-wide. To set your own words, size and colours, <a href=\"/pages/design-online\">use the online designers</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vehicle_signwriting",
+        "window_glass_graphics",
+        "workwear",
+        "stickers_labels",
+        "signs_displays",
+        "fleet_id_compliance",
+        "smart_tags",
+        "design_services",
+        "all_products"
+      ],
       "settings": {
         "show_collection_description": true,
         "show_collection_image": false,

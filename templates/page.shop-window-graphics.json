@@ -85,7 +85,7 @@
           "type": "addon",
           "settings": {
             "text": "QR “Review us on Google” window sticker",
-            "price": "from £12"
+            "price": "from £8"
           }
         },
         "addon-2": {
@@ -109,11 +109,18 @@
             "price": "see the van page"
           }
         },
+        "faq_cost": {
+          "type": "faq",
+          "settings": {
+            "question": "What does shop window lettering cost?",
+            "answer": "<p>It depends on the size of the glass, how much goes on it, whether it is cut or printed, and whether old vinyl has to come off first. Send a photo and your postcode: the mockup and the price are free, within 2 working days, with fitting and travel already in the price. Fitting it yourself? <a href=\"/pages/window-lettering\">Window lettering</a> starts at £12 plus delivery.</p>"
+          }
+        },
         "faq-1": {
           "type": "faq",
           "settings": {
-            "question": "Do I need planning permission?",
-            "answer": "<p>Graphics on the inside of a shop window usually have deemed consent, so no application is needed. Some councils discourage covering the whole window, so we design to keep your shop visible. Illuminated signs and fascias are different, so ask us if you’re unsure.</p>"
+            "question": "Do I need planning permission for window lettering?",
+            "answer": "<p>Usually not. Plain, unlit lettering about your own business, on your own shop window, normally needs no application in England. Outside the glass, letters can be up to 75 cm tall and have to stay below 4.6 metres and below any first-floor window; some protected areas have lower limits. Inside the glass there is no national size limit. A listed building needs consent first, and if you rent, your landlord has to agree. Some councils ask shops not to cover the whole window, so we design to keep yours visible. Lit signs and fascias are different.</p>"
           }
         },
         "faq-2": {
@@ -179,6 +186,7 @@
         "addon-2",
         "addon-3",
         "addon-4",
+        "faq_cost",
         "faq-1",
         "faq-2",
         "faq-3",
@@ -190,14 +198,14 @@
       ],
       "settings": {
         "hero_eyebrow": "",
-        "hero_h1": "LETTERING FOR YOUR SHOP WINDOW",
-        "hero_sub": "Lettering, opening hours and window graphics, designed and fitted at your shop. Free mockup and price within 2 working days.",
+        "hero_h1": "SHOP WINDOW LETTERING, FITTED AT YOUR SHOP",
+        "hero_sub": "Your name, opening hours and window graphics, designed, made and fitted by us across West London. Free mockup and price within 2 working days.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
         "hero_more": "Not in West London, or fitting it yourself? <a href=\"/pages/design-online#windows\">Design your window online</a> and we post it, UK-wide.",
         "trust_1": "Fitted at your shop",
         "trust_2": "Outdoor-rated vinyl",
-        "trust_3": "Free mockup in 2 working days",
+        "trust_3": "Free mockup within 2 working days",
         "maths_h2": "WHAT PEOPLE READ FROM THE PAVEMENT",
         "maths_body": "<p>Your name, what you sell, your opening hours and your phone number. We lay them out to be read from across the road, and usually fit them inside the glass, where the weather and the window cleaner can’t get at them.</p>",
         "stack_h2": "WHAT’S INCLUDED",

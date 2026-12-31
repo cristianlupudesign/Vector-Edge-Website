@@ -191,3 +191,35 @@
 .article-template__back:last-child {
   margin-bottom: 4.8rem;
 }
+
+/* the pages an article is about, in the same solid boxes as "Also made here" under the designers */
+.article-template__next {
+  margin-top: 3.2rem;
+}
+
+.article-template__next h2 {
+  margin: 0 0 1.2rem;
+  font-size: 2.1rem;
+}
+
+.article-template__next ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-template__next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 0.6rem 1.6rem;
+  border-radius: var(--ve-radius-button);
+  background: var(--ve-btn2);
+  color: var(--ve-on-btn2);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}

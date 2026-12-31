@@ -902,6 +902,9 @@
       '<div class="ved-next"><button class="ved-btn is-quote ved-again" type="button">Add This and Do Another</button><span class="ved-sub ved-made"></span><span class="ved-fitted">We email you a proof before we make anything.</span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span>' + fitline() + '<span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
   }
   function hub() {
+    var go = function () { if (location.hash.length > 1) { var at = document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); } };
+    /* the All designers page is printed by the server (snippets/ve-hub-list.liquid), so it can be read without scripts: leave it as it is */
+    var printed = root.querySelector('.ved-hublist'); if (printed) { printed.style.visibility = ''; return go(); }
     var groups = {}, html = '<div class="ved-hubhead"><h1>Design it here. <em>We make it.</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery ' + money(POST) + ', free from ' + money(POST_FREE) + '.</p></div>';
     /* On a real designer page (its handle is mapped, or it is the hub) link to each designer's own
        page; anywhere else (?view=designer previews, the harness) fall back to ?p= on this page.
@@ -925,7 +928,7 @@
       });
       root.innerHTML = html;
       /* the page is drawn after it loads, so a link such as /pages/design-online#windows needs a nudge */
-      if (location.hash.length > 1) { var at = document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); }
+      go();
       return;
     }
     VED.order.forEach(function (k) { var c = VED.families[k] || VED.products[k]; if (VED.memberOf[k] || draft.indexOf(k) > -1) return; (groups[c.group] = groups[c.group] || []).push(tile(link(k), c.name, c.tile || c.facts)); });

@@ -1,0 +1,30 @@
+{%- comment -%}
+  VECTOR EDGE - THE ALL DESIGNERS PAGE, printed by the server.
+  Search engines and AI readers mostly don't run scripts, so every designer stands here with its name, price and link.
+  ve-designer-core.js finds these tiles and leaves them alone; the same groups stand in VED.HUB (ve-designer-options.js)
+  for the places where this list isn't printed. A new designer goes into both, in the same order.
+  One line = group name :: address of the group :: designers (keys of ve-designer-tile.liquid).
+  Usage, inside .ved in ve-designer.liquid: {% render 've-hub-list', heading: h1 %}
+{%- endcomment -%}
+{%- capture groups -%}
+Stickers and labels::stickers::sticker,sticker-sheets,cut-vinyl,id-labels,service-labels,hard-hat-stickers,qr-codes,nfc-tags,two-sided-stickers,weight-stack-labels,review-plate,social-tag
+Windows and glass::windows::window-lettering,window-posters,opening-hours,price-lists,frosted-graphics,frosted-decals,one-way-vision,glass-door-bands
+Vans and vehicles::vehicles::van,van-trades,vehicle-lettering,magnetic-signs,fleet-numbers,drive-stickers,vehicle-check-qr,cab-height,driving-school,delivery-box,moped-graphics,4x4
+Signs and buildings::signs::small-signage,site-boards,building-signs,acrylic-plaques,price-lists,show-boards,floor-graphics,parking-permits,venue-qr,glow-markers
+Print, clubs and workwear::print::banner,canvas,car-canvas,workwear,kit-numbers,marshal-vests,club-stickers,fridge-magnets
+{%- endcapture -%}
+{%- assign lines = groups | strip | newline_to_br | split: '<br />' -%}
+{%- assign words = heading | split: ' ' -%}
+{%- assign cut = words.size | minus: 2 -%}
+<div class="ved-hublist">
+  {%- comment -%} ?p= opens one designer on this page: the list stays out of sight until the script has drawn it {%- endcomment -%}
+  <script>if (/[?&]p=/.test(location.search)) document.currentScript.parentNode.style.visibility = 'hidden';</script>
+  <div class="ved-hubhead"><h1>{%- for w in words -%}{%- if forloop.index0 == cut -%}<em>{%- endif -%}{{ w }}{%- unless forloop.last %} {% endunless -%}{%- endfor -%}</em></h1><p>Pick a product, set it up to size and see it before you pay. If it’s bigger than the page allows, we’ll quote it. UK delivery £5.99, free from £50.</p></div>
+  <nav class="ved-jump" aria-label="Kinds of designer">{%- for l in lines -%}{%- assign g = l | strip | split: '::' -%}<a href="#{{ g[1] }}">{{ g[0] }}</a>{%- endfor -%}</nav>
+  {%- for l in lines -%}{%- assign row = forloop.index -%}{%- assign g = l | strip | split: '::' -%}{%- assign keys = g[2] | split: ',' %}
+  <h2 class="ved-group" id="{{ g[1] }}">{{ g[0] }}</h2>
+  <div class="ved-hub">
+    {%- for k in keys -%}{%- assign first_row = false -%}{%- if row == 1 and forloop.index < 5 -%}{%- assign first_row = true -%}{%- endif -%}{%- render 've-designer-tile', key: k, as: 'hub', eager: first_row -%}{%- endfor -%}
+  </div>
+  {%- endfor %}
+</div>

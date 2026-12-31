@@ -195,7 +195,7 @@
       (typed(s) ? face(said(s), api, W, H) : '<rect ' + box + ' fill="' + WHITE + '"/>' + (f && f.url ? D.image(f, { x: 0, y: 0, w: W, h: H }) : D.text(W / 2, H / 2 + 14, f ? f.name : 'YOUR ARTWORK HERE', Math.min(60, D.fit(f ? f.name : 'YOUR ARTWORK HERE', 'Barlow', W * .8, 60)), '#6B7480', 'Barlow'))) + '</g></g>';
   }
   VED.register('magnetic-signs', {
-    name: 'Magnetic signs', group: GF, anchor: 'print', tiers: 'sign', fills: 'art',
+    name: 'Magnetic van and car signs', group: GF, anchor: 'print', tiers: 'sign', fills: 'art',
     facts: 'For car and van doors · printed and laminated on 0.85 mm magnetic sheet · on for work, off for the weekend · needs a flat steel door',
     tile: 'Signs for your doors: on for work, off for the weekend',
     steps: [

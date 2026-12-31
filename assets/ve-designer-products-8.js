@@ -55,7 +55,7 @@
     return o + D.text(w / 2, top + bar * .74, line, Math.min(bar * .58, D.fit(line, 'Archivo Black', w * .9, 200)), inkOn(main), 'Archivo Black');
   }
   VED.register('driving-school', {
-    name: 'Driving school signs', group: GF, anchor: 'print', tiers: 'sign', minTotal: 15,
+    name: 'Driving school car signs', group: GF, anchor: 'print', tiers: 'sign', minTotal: 15,
     facts: 'Door magnets, a rear magnet and printed panels for your roof sign · your school name, phone and colours · on and off in seconds',
     tile: 'Magnets and roof sign panels for driving instructors',
     steps: [
@@ -204,7 +204,7 @@
     return (D.lum(bg) < 250 && VED.onWhite(f) ? '<rect x="' + (x + (z - w) / 2 - p) + '" y="' + (y + (z - h) / 2 - p) + '" width="' + (w + 2 * p) + '" height="' + (h + 2 * p) + '" rx="' + p * 1.4 + '" fill="#FFFFFF"/>' : '') + D.image(f, { x: x, y: y, w: z, h: z }).replace('slice', 'meet');
   };
   VED.register('club-stickers', {
-    name: 'Club and event stickers', group: GC, anchor: 'print', minTotal: 15,
+    name: 'Car club and event stickers', group: GC, anchor: 'print', minTotal: 15,
     tiers: function (s) { return vinyl(s) ? 'decal' : 'sign'; },
     facts: 'Numbered stickers for car, bike and owners’ clubs, and plates for rallies, ride-outs and shows · a numbered run, your own list, or no numbers · vinyl, magnetic, Correx or aluminium',
     tile: 'Numbered stickers and plates for clubs, rallies and shows',

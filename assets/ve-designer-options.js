@@ -90,10 +90,10 @@
      assets/ve-hub-<key>.jpg, captured from the live editor (a photo mockup where it has one). */
   VED.HUB = [
     ['Stickers and labels', [
-      { key: 'sticker', name: 'Printed stickers', url: '/pages/sticker-editor', s: 'Full colour, cut round your artwork, up to 58 cm' },
-      { key: 'sticker-sheets', name: 'Sticker sheets', url: '/pages/sticker-sheets', q: 'view=sticker-sheets', s: 'Up to 12 of your pictures on a sheet, each cut to shape' },
+      { key: 'sticker', name: 'Custom printed stickers', url: '/pages/sticker-editor', s: 'Full colour, cut round your artwork, up to 58 cm' },
+      { key: 'sticker-sheets', name: 'Custom sticker sheets', url: '/pages/sticker-sheets', q: 'view=sticker-sheets', s: 'Up to 12 of your pictures on a sheet, each cut to shape' },
       { key: 'cut-vinyl', name: 'Cut vinyl decals', url: '/pages/cut-vinyl-editor', s: 'Your logo in one vinyl colour, up to 58 cm' },
-      { key: 'id-labels', name: 'ID and asset labels', url: '/pages/id-labels', s: 'Numbered, barcode or QR, from your own list' },
+      { key: 'id-labels', name: 'Asset and ID labels', url: '/pages/id-labels', s: 'Numbered, barcode or QR, from your own list' },
       'service-labels',
       'hard-hat-stickers',
       'qr-codes',
@@ -101,7 +101,7 @@
       'two-sided-stickers',
       'weight-stack-labels',
       { key: 'review-plate', name: 'Review plates', url: '/pages/review-plate-designer', s: 'Reviews, menu, booking or Wi-Fi: tap or scan' },
-      { key: 'social-tag', name: 'Social media tags', url: '/pages/social-media-tag', s: 'Platform logos and a username for each' }], 'stickers'],
+      { key: 'social-tag', name: 'Social media stickers', url: '/pages/social-media-tag', s: 'Platform logos and a username for each' }], 'stickers'],
     ['Windows and glass', [
       'window-lettering',
       'window-posters',
@@ -136,7 +136,7 @@
       'venue-qr',
       'glow-markers'], 'signs'],
     ['Print, clubs and workwear', [
-      { key: 'banner', name: 'Banners', url: '/pages/banner-editor', s: 'Made to size, up to 130 × 300 cm' },
+      { key: 'banner', name: 'Printed banners', url: '/pages/banner-editor', s: 'Made to size, up to 130 × 300 cm' },
       'canvas',
       { key: 'car-canvas', name: 'Your car or van on canvas', url: '/pages/car-canvas', q: 'p=canvas', s: 'Your best photo of it, stretched and ready to hang' },
       { key: 'workwear', name: 'Printed workwear', url: '/pages/workwear', s: 'Printed hoodies, tees, polos and hi-vis' },

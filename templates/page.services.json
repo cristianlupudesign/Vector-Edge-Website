@@ -14,9 +14,9 @@
       "settings": {
         "color_scheme": "scheme-1",
         "eyebrow": "",
-        "title": "What we do",
+        "title": "Signwriting, signs and stickers",
         "note": "Pictures with the KERVO name show example designs.",
-        "intro": "Cut-vinyl signwriting for vans, shop windows and office glass, plus signs, stickers and workwear. Designed and cut in Ruislip, fitted across West London.",
+        "intro": "We letter vans, shop windows and office glass in cut vinyl, and make signs, stickers and workwear. Designed and cut in Ruislip, fitted across West London or posted UK-wide.",
         "padding_top": 64,
         "padding_bottom": 40,
         "title_h1": true
@@ -27,7 +27,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-voltorb-side.jpg",
             "title": "Vans & Vehicles",
-            "text": "Lettering, logos or the full printed package, fitted at your address or posted as a kit. Fleet numbers and cab height notices too.",
+            "text": "Van signwriting: lettering, logos or the full printed package, fitted at your address or posted as a kit. Fleet number and vehicle height stickers too.",
             "link": "/pages/van-that-sells",
             "link_label": "See vans"
           }
@@ -68,7 +68,7 @@
             "image": "shopify://shop_images/ve-photo-signs.jpg",
             "title": "Signs",
             "text": "Panel signs, building numbers, acrylic plaques, site boards and wall lettering.",
-            "link": "/collections/signs-displays",
+            "link": "/pages/rigid-sign",
             "link_label": "See signs"
           }
         },

@@ -1,0 +1,104 @@
+{%- comment -%}
+  VECTOR EDGE - search title, description and next pages for each news article
+  Used with {% include %} from ve-seo-head (title, description) and main-article (links under the text).
+  art_title under 60 letters, art_desc under 155: what the reader finds in the article, nothing it does not say.
+  art_links: name::address, separated by |. An address without a slash is a designer page that may still be hidden:
+  it opens on the All designers page until the page is visible (name::page::parameter).
+  A new article without an entry here gets its own title and the first lines of its text.
+{%- endcomment -%}
+{%- assign art_title = '' -%}{%- assign art_desc = '' -%}{%- assign art_links = '' -%}
+{%- assign art_handle = article.handle | split: '/' | last -%}
+{%- case art_handle -%}
+  {%- when 'how-to-apply-wheel-rim-decals-a-step-by-step-guide' -%}
+    {%- assign art_title = "How to Apply Wheel Rim Decals, Step by Step" -%}
+    {%- assign art_desc = "Clean the rim, line the decal up, smooth it down and warm out the bubbles. What you need, how to do it, and when you can wash the wheel." -%}
+    {%- assign art_links = "Cut vinyl decals::/pages/cut-vinyl-editor|Fitting guides::/pages/guides|Car club and event stickers::/pages/club-member-stickers" -%}
+  {%- when 'vehicle-signwriting-for-businesses-why-vinyl-graphics-are-a-smart-investment' -%}
+    {%- assign art_title = "Vehicle Signwriting for Business: What You Get" -%}
+    {%- assign art_desc = "From a name and phone number on the doors to lettering and logos on every side: what vehicle signwriting covers and how a job starts." -%}
+    {%- assign art_links = "Van signwriting::/pages/van-that-sells|Design your van online::/pages/van-designer|Van kits to fit yourself::/collections/vehicle-signwriting|Our work::/pages/our-work" -%}
+  {%- when 'custom-stickers-labels-for-your-business-the-complete-guide' -%}
+    {%- assign art_title = "Custom Stickers and Labels for Business: The Types" -%}
+    {%- assign art_desc = "Die-cut, sheet, vinyl and floor stickers, and cut vinyl decals: what each one is, where businesses use them and how to order yours." -%}
+    {%- assign art_links = "Custom printed stickers::/pages/sticker-editor|Cut vinyl decals::/pages/cut-vinyl-editor|Asset and ID labels::/pages/id-labels|Floor stickers and graphics::/pages/floor-graphics" -%}
+  {%- when 'fleet-vehicle-branding-how-to-create-a-consistent-look-across-your-entire-fleet' -%}
+    {%- assign art_title = "Fleet Branding: Keeping Every Vehicle the Same" -%}
+    {%- assign art_desc = "How to make a whole fleet look like one company: settle the logo and colours first, use one layout, then fit it to each size of van." -%}
+    {%- assign art_links = "Van and fleet signwriting::/pages/van-that-sells|Fleet number stickers::/pages/fleet-numbers|Vehicle check QR stickers::/pages/vehicle-check-qr" -%}
+  {%- when 'how-long-do-vehicle-graphics-last-tips-for-getting-the-most-out-of-your-investment' -%}
+    {%- assign art_title = "How Long Do Vehicle Graphics Last?" -%}
+    {%- assign art_desc = "About five years in black and white and four in most colours, by the vinyl maker’s figures. What shortens that, and how to wash the van." -%}
+    {%- assign art_links = "Van signwriting::/pages/van-that-sells|Fitting and care guides::/pages/guides|Questions and answers::/pages/faq" -%}
+  {%- when 'why-vehicle-graphics-are-the-most-cost-effective-advertising-for-your-business' -%}
+    {%- assign art_title = "Van Graphics as Advertising for a Local Business" -%}
+    {%- assign art_desc = "You pay for van graphics once, and they are seen in the streets where you work. Why that suits a business whose customers live nearby." -%}
+    {%- assign art_links = "Van signwriting::/pages/van-that-sells|Design your van online::/pages/van-designer|Our work::/pages/our-work" -%}
+  {%- when 'chapter-8-chevron-kits-what-they-are-and-why-your-fleet-needs-them' -%}
+    {%- assign art_title = "Chapter 8 Chevrons: What They Are, Who Needs Them" -%}
+    {%- assign art_desc = "Red and yellow reflective chevrons for vehicles that work on the road: where Chapter 8 comes from, what they look like and how to get them fitted." -%}
+    {%- assign art_links = "Ask for a quote::/pages/get-a-quote?service=van|Fleet number stickers::/pages/fleet-numbers|Vehicle height stickers::/pages/cab-height" -%}
+  {%- when 'how-to-design-van-graphics-that-get-your-business-noticed' -%}
+    {%- assign art_title = "How to Design Van Graphics People Can Read" -%}
+    {%- assign art_desc = "What to put on a van and what to leave off: your trade, a big phone number, plain letters, strong contrast, and a layout that works round the doors." -%}
+    {%- assign art_links = "Van signwriting::/pages/van-that-sells|Design your van online::/pages/van-designer|Van graphics by trade::van-trades::view=van-trades" -%}
+  {%- when 'the-power-of-a-custom-logo-why-your-business-identity-starts-here' -%}
+    {%- assign art_title = "What Makes a Good Logo for a Small Business?" -%}
+    {%- assign art_desc = "It has to work in full colour on a van, in one colour on a polo shirt and in black and white on paper. What to look for in a logo, and why it comes first." -%}
+    {%- assign art_links = "Logo and design services::/collections/design-services|Van signwriting::/pages/van-that-sells|Printed workwear::/pages/workwear" -%}
+  {%- when 'building-a-strong-brand-identity-for-your-trade-or-service-business' -%}
+    {%- assign art_title = "Brand Identity for Trades: Logo, Colours, Lettering" -%}
+    {%- assign art_desc = "For builders, electricians, plumbers and landscapers: what a brand is made of, and how to use the same logo and colours on van, clothing and signs." -%}
+    {%- assign art_links = "Logo and design services::/collections/design-services|Van signwriting::/pages/van-that-sells|Printed workwear::/pages/workwear|Business signs::/collections/signs-displays" -%}
+  {%- when 'construction-site-signage-what-you-need-and-why-it-matters' -%}
+    {%- assign art_title = "Construction Site Signs: What You Need" -%}
+    {%- assign art_desc = "Safety signs, site boards and hoarding: what a building site has to show, where your own name goes, and which board suits a short job or a permanent sign." -%}
+    {%- assign art_links = "Builders’ site boards::site-boards::p=site-boards|Street, parking and basic signs::/pages/small-signs|Hard hat stickers::/pages/hard-hat-stickers|Printed banners::/pages/banner-editor" -%}
+  {%- when 'how-window-graphics-drive-foot-traffic-and-boost-sales-for-your-business' -%}
+    {%- assign art_title = "Shop Window Graphics: The Types and Their Uses" -%}
+    {%- assign art_desc = "Cut vinyl lettering, frosted film, printed graphics and one-way vision for shop windows: what each one is good for, and changing it with the season." -%}
+    {%- assign art_links = "Shop window graphics::/pages/shop-window-graphics|Window lettering::/pages/window-lettering|One-way vision film::/pages/one-way-vision|Window posters::/pages/window-posters" -%}
+  {%- when 'from-hi-vis-to-hoodies-branded-workwear-solutions-for-every-industry' -%}
+    {%- assign art_title = "Branded Workwear by Trade: Hi-Vis, Polos, Hoodies" -%}
+    {%- assign art_desc = "What to put your logo on for building sites, service work, cafés, shops and offices, from hi-vis vests to polo shirts and hoodies." -%}
+    {%- assign art_links = "Design your workwear::/pages/workwear|Workwear and prices::/collections/workwear|Marshal and steward vests::/pages/marshal-vests" -%}
+  {%- when 'what-to-expect-from-a-professional-vehicle-graphics-installation' -%}
+    {%- assign art_title = "Van Graphics Fitting: What Happens on the Day" -%}
+    {%- assign art_desc = "The proof, cleaning the van, putting the vinyl on and the last check. How long each kind of job takes and how to have your van ready." -%}
+    {%- assign art_links = "Van signwriting::/pages/van-that-sells|Our work::/pages/our-work|Fitting and care guides::/pages/guides" -%}
+  {%- when 'die-cut-stickers-vs-printed-labels-which-is-right-for-your-business' -%}
+    {%- assign art_title = "Die-Cut Stickers or Printed Labels? How to Choose" -%}
+    {%- assign art_desc = "Die-cut stickers follow the shape of your design. Labels are square or rectangular and suit big numbers. Which one fits your product or stock room." -%}
+    {%- assign art_links = "Custom printed stickers::/pages/sticker-editor|Asset and ID labels::/pages/id-labels|Custom sticker sheets::sticker-sheets::view=sticker-sheets|Stickers and labels::/collections/stickers-labels" -%}
+  {%- when 'how-to-brand-your-work-van-a-guide-for-uk-tradespeople' -%}
+    {%- assign art_title = "How to Brand Your Work Van: A Guide for Trades" -%}
+    {%- assign art_desc = "What to put on your van and in what order: name, trade, phone number, website, logo. The kinds of sign writing, and how a job runs from photo to fitting." -%}
+    {%- assign art_links = "Van signwriting::/pages/van-that-sells|Design your van online::/pages/van-designer|Van kits to fit yourself::/collections/vehicle-signwriting" -%}
+  {%- when 'business-signage-for-small-businesses-what-you-need-and-why-it-matters' -%}
+    {%- assign art_title = "Business Signs for Small Businesses: Which to Choose" -%}
+    {%- assign art_desc = "Aluminium, foam board, raised logos, pavement signs, banners and site boards: what each one is for and how to lay it out so people can read it." -%}
+    {%- assign art_links = "Business signs::/collections/signs-displays|Building numbers and signs::/pages/building-signs|Acrylic plaques::/pages/acrylic-plaques|Printed banners::/pages/banner-editor" -%}
+  {%- when 'does-my-glass-door-need-safety-markings' -%}
+    {%- assign art_title = "Does My Glass Door Need Safety Markings? UK Rules" -%}
+    {%- assign art_desc = "Regulation 14 and Approved Document K in plain English: which glass needs marking, the two heights (85 to 100 cm and 140 to 160 cm) and what to put on it." -%}
+    {%- assign art_links = "Glass door safety bands::/pages/glass-door-safety-bands|Office glass::/pages/office-glass|Frosted window film::/pages/frosted-window-film" -%}
+  {%- when 'can-i-put-signwriting-on-a-leased-van' -%}
+    {%- assign art_title = "Can I Put Signwriting on a Leased Van?" -%}
+    {%- assign art_desc = "Usually yes, as long as it comes off cleanly before the van goes back. What to check in the lease, which vinyl to use and how to hand the van back." -%}
+    {%- assign art_links = "Van signwriting::/pages/van-that-sells|Magnetic van and car signs::magnetic-signs::p=magnetic-signs|Design your van online::/pages/van-designer" -%}
+  {%- when 'do-i-need-permission-for-shop-window-graphics' -%}
+    {%- assign art_title = "Shop Window Graphics: Do You Need Permission?" -%}
+    {%- assign art_desc = "Most simple, unlit window lettering on your own shop needs no planning application. When to ask the council first, and why to check your lease." -%}
+    {%- assign art_links = "Shop window graphics::/pages/shop-window-graphics|Window lettering::/pages/window-lettering|Opening hours stickers::/pages/opening-hours" -%}
+  {%- when 'window-vinyl-vs-printed-window-graphics' -%}
+    {%- assign art_title = "Window Vinyl or Printed Graphics? How to Choose" -%}
+    {%- assign art_desc = "Cut vinyl, printed film, frosted film or one-way vision: what each one looks like on glass, how long it lasts and when to use it." -%}
+    {%- assign art_links = "Shop window graphics::/pages/shop-window-graphics|Window lettering::/pages/window-lettering|Frosted window film::/pages/frosted-window-film|One-way vision film::/pages/one-way-vision" -%}
+  {%- when 'vehicles-over-3-metres-cab-height-notice' -%}
+    {%- assign art_title = "Vehicles Over 3 Metres: The Cab Height Notice Rule" -%}
+    {%- assign art_desc = "A vehicle more than 3 metres high needs its height shown in the cab, in feet and inches at least 4 cm tall. Who the rule covers and how to measure." -%}
+    {%- assign art_links = "Vehicle height stickers::/pages/cab-height|Fleet number stickers::/pages/fleet-numbers|Van signwriting::/pages/van-that-sells" -%}
+  {%- when 'chapter-8-chevrons-who-needs-them' -%}
+    {%- assign art_title = "Chapter 8 Chevrons: Who Needs Them, What to Check" -%}
+    {%- assign art_desc = "Where the name comes from, which vans carry red and yellow chevrons, and what to check about the material and the fit before you have them put on." -%}
+    {%- assign art_links = "Ask for a quote::/pages/get-a-quote?service=van|Fleet number stickers::/pages/fleet-numbers|Vehicle height stickers::/pages/cab-height" -%}
+{%- endcase -%}

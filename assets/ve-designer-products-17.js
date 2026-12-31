@@ -156,7 +156,7 @@
   var bigger = function (s, api) { return NAMES.slice(NAMES.indexOf(s.size) + 1).filter(function (z) { return !tooSmall(s, api, z); })[0]; };
   var matt = function (s) { return s.mat === MATT; };
   VED.register('service-labels', {
-    name: 'Service labels', group: G, anchor: 'print', tiers: 'decal',
+    name: 'Boiler and service stickers', group: G, anchor: 'print', tiers: 'decal',
     /* read straight after unit(): what is missing to the least order rides on the first label, so each extra one still adds its own price */
     get minTotal() { return unit + Math.max(0, LEAST - unit * FEWSUM); },
     facts: 'Serviced by, tested by, next due · your name and number printed, the dates left for your pen · from 25', tile: 'Serviced by, next due: your number, your pen',

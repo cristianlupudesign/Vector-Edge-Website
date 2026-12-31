@@ -55,7 +55,7 @@
       <div class="ve-o-cards" style="--cols:3">
         <div class="ve-o-card">
           {%- if section.settings.way1_image != blank -%}{%- render 've-pic', image: section.settings.way1_image, class: 've-o-card__pic ve-o-card__pic--wide', sizes: way_sizes -%}{%- endif -%}
-          <h3 class="ve-title">Lettering</h3>
+          <h3 class="ve-title">Van lettering</h3>
           <p class="ve-text">{{ section.settings.way1_text }}</p>
           <div class="ve-o-card__price">{{ section.settings.way1_price }}</div>
           <p class="ve-o-card__note"><a class="ve-link" href="/pages/get-a-quote?service=van&pick={{ ways_pick | url_encode }}">Get a free mockup and price</a></p>
@@ -311,6 +311,8 @@
   })();
 </script>
 
+{% render 've-service-schema', blocks: section.blocks, about: section.settings.hero_sub %}
+
 {% schema %}
 {
   "name": "VE Van page",
@@ -321,13 +323,13 @@
     { "type": "image_picker", "id": "hero_image", "label": "Photo of a finished van" },
     { "type": "text", "id": "hero_image_caption", "label": "Photo caption (optional)" },
     { "type":"text","id":"hero_eyebrow","label":"Small label above the title (leave empty for none)" },
-    { "type": "text", "id": "hero_h1", "label": "H1", "default": "YOUR NAME ON THE VAN, FITTED WHERE YOU PARK" },
+    { "type": "text", "id": "hero_h1", "label": "H1", "default": "VAN SIGNWRITING, FITTED WHERE YOU PARK" },
     { "type": "textarea", "id": "hero_sub", "label": "Subheading", "default": "Designed, made and fitted at your address, with a tracked number so you can see every enquiry it pulls. Free mockup and price within 2 working days." },
     { "type": "text", "id": "hero_cta", "label": "Primary CTA label", "default": "Get a Free Mockup" },
     { "type": "text", "id": "hero_secondary", "label": "Secondary line", "default": "or text VAN to 07348 580 359" },
     { "type": "text", "id": "trust_1", "label": "Trust item 1", "default": "We come to you, so your van stays on the road" },
     { "type": "text", "id": "trust_2", "label": "Trust item 2", "default": "Laminated outdoor vinyl" },
-    { "type": "text", "id": "trust_3", "label": "Trust item 3", "default": "Free mockup in 2 working days" },
+    { "type": "text", "id": "trust_3", "label": "Trust item 3", "default": "Free mockup within 2 working days" },
 
     { "type": "header", "content": "1b · Which one (empty heading hides it)" },
     { "type": "text", "id": "ways_h2", "label": "Heading", "default": "WHICH ONE DO YOU NEED?" },

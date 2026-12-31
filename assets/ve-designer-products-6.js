@@ -40,7 +40,7 @@
   var tone = function (hex, k) { var n = parseInt(hex.slice(1), 16), f = function (v) { return Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k))); }; return 'rgb(' + f(n >> 16) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; };
 
   VED.register('delivery-box', {
-    name: 'Delivery box decals', group: G, anchor: 'print', tiers: 'sign', minTotal: 15,
+    name: 'Delivery box stickers', group: G, anchor: 'print', tiers: 'sign', minTotal: 15,
     facts: 'Your artwork printed on white vinyl and laminated, cut to fit each panel · one box size, 53 × 53 × 38 cm · decals only, or with the corrugated foldable box panels', tile: 'Branded box panels and decals for takeaways and couriers',
     steps: [
       { t: 'cards', id: 'need', label: 'What you need', v: 'Box panels and decals', opts: [['Box panels and decals', 'The corrugated foldable panels for a ' + BOX_TEXT + ' box, with your decals'], ['Decals only', 'For a ' + BOX_TEXT + ' box you already have']] },
@@ -119,7 +119,7 @@
   var MTYPE = [['Scooter', '50 to 125 cc, the usual delivery bike'], ['Maxi-scooter', 'Bigger bodywork, more panel to use'], ['Electric moped', 'Battery mopeds and e-scooters'], ['Motorbike', 'Training school, courier or blood bike'], ['Not sure', 'Tell us the model below']];
   var isBike = function (s) { return s.type === 'Motorbike'; }, noBike = function (s) { return !isBike(s); };
   VED.register('moped-graphics', {
-    name: 'Moped graphics', group: G, anchor: 'print', tiers: 'none', quoteOnly: true,
+    name: 'Moped and scooter graphics', group: G, anchor: 'print', tiers: 'none', quoteOnly: true,
     facts: 'Logos, contact details and fleet numbers for delivery and hire mopeds, and for business motorbikes · every model is shaped differently, so we draw yours and send a free mockup and a fixed price', tile: 'Fleet graphics for mopeds and motorbikes, with a free mockup',
     steps: [
       { t: 'info', html: '<b>How it works:</b> tell us about the bike and the look you’re after. We send you a free mockup and a fixed price, drawn on your own model. Nothing is printed until you approve it.' },

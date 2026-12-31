@@ -92,25 +92,46 @@
             "price": "ask for the bundle"
           }
         },
+        "faq_cost": {
+          "type": "faq",
+          "settings": {
+            "question": "What does van signwriting cost?",
+            "answer": "<p>It depends on the size of the van, how much of it we letter, whether that is cut or printed, and whether old lettering has to come off first. Send a photo and your postcode: the mockup and the price are free, within 2 working days, with fitting and travel already in the price. Fitting it yourself? <a href=\"/collections/vehicle-signwriting\">Van lettering kits</a> start at £49, delivered.</p>"
+          }
+        },
+        "faq_prep": {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to do before you come?",
+            "answer": "<p>Wash the van the day before and let it dry. No polish or wax. Leave room to open every door and walk all the way round it. If it rains or is under 10°C we may have to move the day, and we tell you as early as we can.</p>"
+          }
+        },
+        "faq_paint": {
+          "type": "faq",
+          "settings": {
+            "question": "Will it damage the paint?",
+            "answer": "<p>Not on sound paint. The vinyl comes off with a little heat, and adhesive remover lifts any glue left behind. It does not hold on rust or flaking paint, and new paint needs at least three weeks first, so tell us if the van has just been sprayed. On an older van you may see a faint outline afterwards, because the paint around the letters has faded.</p>"
+          }
+        },
+        "faq_wrap": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you do van wraps?",
+            "answer": "<p>No. We do cut lettering and printed graphics that go straight onto the van’s own paint. For most businesses that does the same job as a wrap for far less, and it comes off with a little heat when you sell the van or hand it back.</p>"
+          }
+        },
         "faq-1": {
           "type": "faq",
           "settings": {
-            "question": "My van’s leased.",
-            "answer": "<p>No problem. The vinyl is fully removable and we design around your return conditions.</p>"
+            "question": "Can you letter a leased van?",
+            "answer": "<p>Usually, yes. Ask the lease company first and keep their answer in writing. The vinyl comes off with a little heat, and any glue is cleaned off before the van goes back.</p>"
           }
         },
         "faq-2": {
           "type": "faq",
           "settings": {
             "question": "How long does fitting take?",
-            "answer": "<p>Lettering takes an hour or two. A full package takes half a day to a day. We fit at your address, so there is no drop-off.</p>"
-          }
-        },
-        "faq-3": {
-          "type": "faq",
-          "settings": {
-            "question": "Do I lose the van?",
-            "answer": "<p>No. That’s the point of mobile fitting. It’s often done while you’re on the tools.</p>"
+            "answer": "<p>Lettering takes an hour or two. A full package takes half a day to a day. We fit at your address, often while you’re on the tools, so there is no drop-off.</p>"
           }
         },
         "faq-4": {
@@ -123,8 +144,8 @@
         "faq-5": {
           "type": "faq",
           "settings": {
-            "question": "I don’t have a logo.",
-            "answer": "<p>We’ll set your name in lettering that suits it, as part of the design. Full logo design available if you want to go further.</p>"
+            "question": "I don’t have a logo. Can you still do it?",
+            "answer": "<p>Yes. We set your name in lettering that suits it, as part of the design. If you want a full logo, ask for it with your mockup.</p>"
           }
         },
         "faq-6": {
@@ -162,6 +183,13 @@
             "result": "GR8 Guard",
             "caption": "Security patrol car"
           }
+        },
+        "faq-10": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need to tell my insurer or DVLA?",
+            "answer": "<p>Tell your insurer before we fit it. Some count lettering as a change to the van, so keep the reply. Lettering is not on <a href=\"https://www.gov.uk/change-vehicle-details-registration-certificate\">DVLA’s list of changes to report</a>. A change of colour is.</p>"
+          }
         }
       },
       "block_order": [
@@ -176,13 +204,17 @@
         "addon-2",
         "addon-3",
         "addon-4",
-        "faq-1",
-        "faq-2",
-        "faq-3",
+        "faq_cost",
         "faq-4",
-        "faq-5",
+        "faq-2",
+        "faq_prep",
+        "faq-10",
+        "faq-1",
+        "faq_paint",
+        "faq_wrap",
         "faq-6",
         "faq-7",
+        "faq-5",
         "faq-8",
         "faq-9"
       ],
@@ -192,9 +224,10 @@
         "way1_image": "shopify://shop_images/ve-prod-cutvinyl.jpg",
         "way2_image": "shopify://shop_images/ve-prod-vandesigner.jpg",
         "way3_image": "shopify://shop_images/ve-hero-vertex-roofing.jpg",
-        "hero_sub": "Your name, phone and services, or the full package: designed, made and fitted at your address. Free mockup and price within 2 working days.",
+        "hero_h1": "VAN SIGNWRITING, FITTED WHERE YOU PARK",
+        "hero_sub": "Your name, phone and services, or the full printed package. Designed, made and fitted at your address across West London. Free mockup and price within 2 working days.",
         "trust_1": "We come to you",
-        "trust_3": "Free mockup in 2 working days",
+        "trust_3": "Free mockup within 2 working days",
         "maths_body": "Wait a week before the first wash, then wash by hand. If you use a jet wash, stay about 50 cm away and never point it at an edge.",
         "stack_h2": "WHAT’S IN THE FULL PACKAGE",
         "stack_subtotal": "",
@@ -206,7 +239,7 @@
         "step_4": "If a letter lifts in the first 6 months, tell us and we come back.",
         "form_sub": "The mockup is free. If you don’t like it, that’s the end of it.",
         "proof_h2": "VANS AND CARS WE HAVE LETTERED",
-        "way3_text": "Printed graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes. Three or more matching vans: 10% off."
+        "way3_text": "Printed vehicle graphics drawn for your exact van. Design, print and fitting at your address, with two rounds of changes. Three or more matching vans: 10% off."
       }
     }
   },

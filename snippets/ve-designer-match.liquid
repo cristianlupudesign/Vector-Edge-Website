@@ -13,6 +13,7 @@
 {%- endcomment -%}
 {%- capture rules -%}
 number plate,reg plate,registration plate >
+phone+stick,phone+decal,phone+letter,website+stick,website+decal,web address > vehicle-lettering,cut-vinyl,window-lettering
 phone number,telephone,your number,contact.,contact us,contact details,whatsapp,speak to,call you > svc-contact,window-lettering
 refund,return,cancel > svc-returns,svc-contact
 permit,parking+disc,parking+sticker,residents+park,staff+park > parking-permits,small-signage
@@ -21,13 +22,13 @@ permit,park+stick,park+label,park+badge,park+pass,windscreen pass > parking-perm
 club+stick > club-stickers,sticker
 park+number,bay+number,bay+mark,car park,carpark,parkin. > building-signs,small-signage,parking-permits
 street+name,road+name > small-signage,building-signs
-chevron,chapter 8 >
+chevron,chapter 8 > svc-quote,svc-van
 magnet+driving,l plate,learner,driving school,driving instructor > driving-school
 magnet+fridge,fridge,magnet+logo,magnet+small > fridge-magnets,magnetic-signs
 magnet > magnetic-signs,fridge-magnets,driving-school
 hard hat,hardhat,helmet,site hat > hard-hat-stickers,id-labels
 driving+my,hows my,how s my,blind spot,no tools,dash cam,dashcam,tail lift,frequent stop,speed limit > drive-stickers,fleet-numbers
-cab height,height notice,height sticker > cab-height
+cab height,height notice,height+stick,height+sign,height+label,height+board,vehicle+height,van+height,truck+height,lorry+height,low bridge > cab-height
 vehicle check,van check,walkaround,defect > vehicle-check-qr,fleet-numbers
 van+letter,vehicle+letter,car+letter,truck+letter,lorry+letter,trailer+letter,boat,horsebox,horse box,caravan,camper,motorhome,trailer. > vehicle-lettering,van,svc-van
 fleet+number,van+number,vehicle+number,truck+number,trailer+number,unit number > fleet-numbers,drive-stickers,vehicle-check-qr
@@ -52,15 +53,30 @@ weight stack,weight+label,weight+sticker,gym,dumbbell > weight-stack-labels,floo
 asset,barcode,bar code,serial,id label,id tag,equipment label,equipment tag,inventory,numbered,sequential > id-labels,qr-codes
 name+number,squad,football,shirt number,kit number,sponsor+shirt,sponsor+kit,club badge,team badge,team kit,team+shirt,team+top,team+name > kit-numbers,workwear
 marshal,steward > marshal-vests,workwear
-hi vis,hivis,hiviz,high vis,vest > workwear,marshal-vests
+hi vis,hivis,hiviz,high vis,vest,embroid > workwear,marshal-vests
 staff names,name+shirt,name+uniform > workwear,kit-numbers
 hoodie,hoody,t shirt,tshirt,tee,polo,workwear,uniform,clothing,jacket,fleece,sweatshirt,work wear > workwear,kit-numbers
+distancing > floor-graphics,small-signage
 instagram,facebook,tiktok,social > social-tag,qr-codes
 sheet,kiss cut,kisscut,sticker+pack,sticker+set,sticker+mixed,different+stick,several+stick > sticker-sheets,sticker
 holograph,hologram,chrome,mirror,glitter,rainbow > sticker
 taxi,minicab,private hire > magnetic-signs,vehicle-lettering,fleet-numbers
 reflect > fleet-numbers,vehicle-lettering,small-signage
 wedding,birthday,party > banner,sticker-sheets,sticker
+market stall,craft fair,trade show,exhibition > banner,price-lists,venue-qr
+allergen,allergy > price-lists,small-signage
+first aid > hard-hat-stickers,small-signage,sticker
+pat test,pat label,appliance test > service-labels,id-labels
+property of > id-labels,sticker
+jar,candle,bottle,soap,honey,cosmetic,product+label,address+label > sticker,sticker-sheets
+wheelie,bin number,bin numbers,bin stick,bins. > cut-vinyl,sticker,building-signs
+junk mail,letterbox+stick > sticker,cut-vinyl
+wall+stick,wall+decal,wall+vinyl,wall+letter > cut-vinyl,window-lettering,sticker
+race+number,racing+number,track day > cut-vinyl,club-stickers
+stripe,pinstrip > svc-van,van,cut-vinyl
+recycl > sticker,small-signage
+ev charg,charging point,charge point > small-signage,id-labels
+removal,remove,take off > svc-contact,svc-quote
 land rover,defender,4x4,offroad,off road,jeep > 4x4,van
 canvas+car,canvas+van,canvas+bike,picture+car,photo+car,photo+van > car-canvas,canvas
 canvas,photo print,wall art > canvas,car-canvas,window-posters
@@ -68,7 +84,7 @@ poster > window-posters,canvas,banner
 banner > banner,window-posters,floor-graphics
 floor > floor-graphics
 glow,photolum,fire exit > glow-markers,small-signage
-safety band,manifestation,glass door > glass-door-bands,frosted-graphics,svc-office
+safety band,safety dot,manifestation,glass door > glass-door-bands,frosted-graphics,svc-office
 one way,contra vision,contravision,perforated,see through > one-way-vision,frosted-graphics
 frost,etched,privacy,sandblast,glass+office > frosted-graphics,frosted-decals,svc-office
 opening,opens,open+time,closing,shop hours,business hours,hours > opening-hours,window-lettering
@@ -77,13 +93,13 @@ site board,site sign,building site,scaffold,hoarding,fence+sign,fence+board,corr
 show board,show+car,show+classic,show+bike,car show,display board,info board,information board > show-boards,car-canvas
 a board,aboard,a frame,pavement,shopfront sign,fascia,shop sign,shop+sign,panel sign > svc-quote,small-signage,site-boards
 plaque,plaqu,plack,name plate,nameplate,metal plate,plastic plate,brass,engrave,company plate,business plate,reception sign,office sign,meeting room,room name,room sign,door name,door plaque > acrylic-plaques,building-signs,small-signage
-house number,door number,building,door sign,name sign,wayfinding,wall sign,letterbox,postbox > building-signs,small-signage,acrylic-plaques
+house number,house sign,house name,gate sign,door number,building,door sign,name sign,wayfinding,wall sign,letterbox,postbox > building-signs,small-signage,acrylic-plaques
 parking,street sign,roadside,road side,driveway,arrow,direction,notice,dibond,foamex,aluminium,warning,caution,beware,smoking,cctv,private > small-signage,building-signs
 two sided,double sided,2 sided > two-sided-stickers,window-posters
 van+stick,van+decal,car+stick,car+decal,vehicle+stick,vehicle+decal,bumper > cut-vinyl,vehicle-lettering,sticker
 classic+car,classic+van,classic+bike,vintage+car,vintage+van,vintage+bike,car meet > show-boards,car-canvas,vehicle-lettering
 window+stick,window+decal > window-posters,two-sided-stickers,window-lettering
-plumb,electrician,builder,roofer,gardener,landscap,cleaner,cleaning,painter,decorator,joiner,carpenter,plasterer,handyman,mechanic,locksmith,valet,dog walk,trade.,trades.,tradesm > van-trades,site-boards,workwear
+plumb,electrician,solar,builder,roofer,gardener,landscap,cleaner,cleaning,painter,decorator,joiner,carpenter,plasterer,handyman,mechanic,locksmith,valet,dog walk,trade.,trades.,tradesm > van-trades,site-boards,workwear
 van+price,van+cost,van+much,van+quote,vehicle+price > svc-prices,svc-van,van
 luton,box van,trailer > van,svc-van,svc-quote
 car sign > magnetic-signs,vehicle-lettering,svc-van

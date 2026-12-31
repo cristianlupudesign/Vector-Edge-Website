@@ -1,0 +1,21 @@
+{%- comment -%}
+  SIGNS MADE TO SIZE (/pages/rigid-sign)
+  The free-size sign editor that stood here was taken away on 17 September 2026, because it allowed boards bigger than we can make. Until
+  the end of 2026 this page only forwarded people to the quote form. Now it shows the sign designers, each with its own size limits.
+{%- endcomment -%}
+{{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
+<div class="page-width" style="padding-top:4.8rem;padding-bottom:6.4rem">
+  <div class="ve-dts__head">
+    <div>
+      <h1 class="ve-headline">Signs made to size</h1>
+      <p class="ve-intro">Parking and street signs, door numbers, acrylic plaques, site boards and price boards, made to your size in our West London workshop and posted UK-wide. Pick one, type your words or add your artwork, and see the price before you pay.</p>
+    </div>
+  </div>
+  {%- assign keys = 'small-signage,building-signs,acrylic-plaques,site-boards,price-lists,show-boards' | split: ',' -%}
+  <ul class="ve-dts ve-dts--3" role="list">
+    {%- for k in keys -%}<li>{%- render 've-designer-tile', key: k -%}</li>{%- endfor -%}
+  </ul>
+  <h2 class="ve-headline" style="margin-top:4.8rem">Need a shopfront sign, or something bigger?</h2>
+  <p class="ve-intro">Send us a photo and the size. You get a free mockup and price within 2 working days.</p>
+  <p style="margin-top:2rem"><a class="button" href="/pages/get-a-quote">Get a Free Mockup</a></p>
+</div>

@@ -35,7 +35,7 @@
 <div class="se-root ve-smt" id="ve-smt">
   <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
   <div class="se-hero">
-    <h1 class="se-headline">Social media <em>tags</em></h1>
+    <h1 class="se-headline">Social media <em>stickers</em></h1>
     <p class="se-sub">Tick your platforms, add a username for each and pick a style. Single colour or multicolour, made to your size.</p>
   </div>
 
@@ -1272,7 +1272,7 @@
   function orderProps(q) {
     var sz = tagSize(), R = rows(), C = colours();
     var props = {
-      'Product': 'Social media tag',
+      'Product': 'Social media stickers',
       'Colour choice':    state.material === 'cut' ? 'Single colour' : 'Multicolour',
       'Made as':          state.material === 'cut' ? 'Cut vinyl' : 'Printed on white vinyl, laminated, 3 mm white base, contour cut',
       'Style':            (STYLES.filter(function (s) { return s.key === state.style; })[0] || {}).label,
@@ -1332,7 +1332,7 @@
     var q = priceNow(), props = orderProps(q);
     if (q.variant === null) {
       showFlash('That one needs pricing by hand. We’re taking you to the quote form.', 'success');
-      VEFiles.toQuote({ lines: ['Social media tag', 'Quantity: ' + q.qty].concat(VEFiles.lines(props)), files: [] });
+      VEFiles.toQuote({ lines: ['Social media stickers', 'Quantity: ' + q.qty].concat(VEFiles.lines(props)), files: [] });
       return;
     }
 

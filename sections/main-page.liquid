@@ -18,8 +18,10 @@
 <div class="page-width page-width--narrow section-{{ section.id }}-padding">
   {%- comment -%} VE_OWN_H1: area pages etc. carry their own heading in the page text {%- endcomment -%}
   {%- unless page.content contains "<h1" -%}
+  {%- assign ve_h1 = page.title | split: " | " | first -%}
+  {%- case page.handle -%}{%- when 'about' -%}{%- assign ve_h1 = 'About Vector Edge' -%}{%- when 'faq' -%}{%- assign ve_h1 = 'Signwriting questions and answers' -%}{%- endcase -%}
   <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ page.title | split: " | " | first | escape }}
+    {{ ve_h1 | escape }}
   </h1>
   {%- endunless -%}
   {%- comment -%} VE: the text of the delivery page gives no price, so the price stands above it {%- endcomment -%}

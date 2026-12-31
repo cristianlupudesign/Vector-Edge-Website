@@ -115,8 +115,22 @@
         "faq-2": {
           "type": "faq",
           "settings": {
-            "question": "What heights do you use?",
-            "answer": "<p>Two bands: 850–1000mm and 1400–1600mm above the floor, as set out in Approved Document K. Where the marking needs to stand out more, for example for people with poor sight, we can use a contrasting colour.</p>"
+            "question": "What height and size does the marking have to be?",
+            "answer": "<p>Two bands: 850–1000mm and 1400–1600mm above the floor, as set out in <a href=\"https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf\">Approved Document K</a>. A line or pattern has to be at least 50mm high, a logo at least 150mm, and it has to stand out from both sides of the glass. Where frosting is hard to see, we use a contrasting colour.</p>"
+          }
+        },
+        "faq_when": {
+          "type": "faq",
+          "settings": {
+            "question": "When does glass not need marking?",
+            "answer": "<p>Approved Document K leaves out glass less than 400 mm wide between frames, glass with rails at both heights, a single-pane door with a substantial frame, and a door with a large handle or push plate. It doesn’t apply to homes. If you’re unsure, send us a photo.</p>"
+          }
+        },
+        "faq_cost": {
+          "type": "faq",
+          "settings": {
+            "question": "What does glass manifestation cost?",
+            "answer": "<p>It depends on how many doors and screens you have, how wide they are, and whether you want plain bands or your logo in them. Send photos and your postcode: the mockup and the price are free, within 2 working days, with fitting and travel already in the price. Fitting it yourself? <a href=\"/pages/glass-door-safety-bands\">Glass door safety bands</a> start at £15 plus delivery.</p>"
           }
         },
         "faq-3": {
@@ -177,6 +191,8 @@
         "addon-4",
         "faq-1",
         "faq-2",
+        "faq_when",
+        "faq_cost",
         "faq-3",
         "faq-4",
         "faq-5",
@@ -186,15 +202,15 @@
       ],
       "settings": {
         "hero_eyebrow": "",
-        "hero_h1": "FROSTING AND SAFETY BANDS FOR OFFICE GLASS",
-        "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school. Free mockup and price within 2 working days.",
+        "hero_h1": "GLASS MANIFESTATION AND FROSTING FOR OFFICES",
+        "hero_sub": "Safety bands, privacy frosting and logos on glass, fitted at your office, clinic or school across West London. Free mockup and price within 2 working days.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
         "trust_1": "Fitted at the Approved Document K heights",
         "trust_2": "Frosted vinyl cut to your logo",
-        "trust_3": "Free mockup in 2 working days",
+        "trust_3": "Free mockup within 2 working days",
         "maths_h2": "WHY CLEAR GLASS NEEDS MARKING",
-        "maths_body": "<p>People walk into clear glass doors and screens. In workplaces, transparent doors and partitions have to be marked (the trade calls it glass manifestation) where it’s needed for safety. For building work, Approved Document K sets two bands for the marking: 850–1000mm and 1400–1600mm above the floor.</p><p>You have to mark the glass anyway. We make it look like your brand, with frosted bands, your logo cut out and privacy where you need it.</p>",
+        "maths_body": "<p>People walk into clear glass doors and screens. In workplaces, transparent doors and partitions have to be marked (the trade calls it glass manifestation) where it’s needed for safety. For building work, Approved Document K sets two bands for the marking: 850–1000mm and 1400–1600mm above the floor.</p><p>If the glass has to be marked, the marking can look like your brand: frosted bands, your logo cut out, and privacy where you need it.</p>",
         "stack_h2": "WHAT’S INCLUDED",
         "stack_subtotal": "",
         "stack_stamp": "FREE MOCKUP AND PRICE WITHIN 2 WORKING DAYS",

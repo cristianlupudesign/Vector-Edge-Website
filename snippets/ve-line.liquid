@@ -44,11 +44,11 @@
     assign tile = 'cut-vinyl'
   elsif ed contains 'sticker-sheets'
     assign url = pages['sticker-sheets'].url | default: '/pages/design-online?view=sticker-sheets'
-    assign name = 'Sticker sheets'
+    assign name = 'Custom sticker sheets'
     assign tile = 'sticker-sheets'
   elsif cut contains 'Contour'
     assign url = '/pages/sticker-editor'
-    assign name = 'Printed stickers'
+    assign name = 'Custom printed stickers'
     assign tile = 'sticker'
   elsif p['Garment'] != blank and p['Size breakdown'] != blank
     assign url = '/pages/workwear'
@@ -60,7 +60,7 @@
     assign tile = 'banner'
   elsif ed contains 'social-tag'
     assign url = '/pages/social-media-tag'
-    assign name = 'Social media tag'
+    assign name = 'Social media stickers'
     assign tile = 'social-tag'
   elsif p['_Editor version'] != blank
     assign url = '/pages/review-plate-designer'

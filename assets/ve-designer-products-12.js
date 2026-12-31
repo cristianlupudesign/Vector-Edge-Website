@@ -296,7 +296,7 @@
     return n && n < E.length ? 'We supply ' + n + ', you send us ' + (E.length - n) + mail + '. The list says which' : (E.length ? n : buys(s)) ? 'Supply the shirts too' : 'Send us your kit' + mail;
   };
   F.register('kit-numbers', {
-    sheet: true, name: 'Kit names and numbers', group: G, word: 'player',
+    sheet: true, name: 'Shirt names and numbers', group: G, word: 'player',
     facts: 'Names and numbers for the whole squad from your team sheet · back, front and shorts · sponsor and club badge · we prefer you send us your kit',
     tile: 'Squad names and numbers, sponsor and club badge',
     top: [
@@ -456,7 +456,7 @@
     ]
   });
   VED.family('venue-qr', {
-    name: 'QR signs for venues', group: GB, ask: 'What should the code do?',
+    name: 'QR signs for tables and machines', group: GB, ask: 'What should the code do?',
     facts: 'A real QR code on every table or machine, each one with its own number in the link · your colours, or your own design on the table codes',
     tile: 'QR codes for ordering at the table and reporting faults',
     members: [

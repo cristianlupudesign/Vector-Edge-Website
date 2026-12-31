@@ -80,6 +80,31 @@
     {%- endcase -%}
   {%- endfor -%}
 
+  {%- comment -%} the pages this article is about: snippets/ve-article-seo.liquid {%- endcomment -%}
+  {%- include 've-article-seo' -%}
+  {%- if art_links != blank -%}
+    {%- assign art_list = art_links | split: '|' -%}
+    <nav class="article-template__next page-width page-width--narrow" aria-labelledby="ve-article-next">
+      <h2 id="ve-article-next">Related pages</h2>
+      <ul role="list">
+        {%- for l in art_list -%}
+          {%- liquid
+            assign lp = l | split: '::'
+            assign lu = lp[1]
+            assign lu_start = lu | slice: 0, 1
+            if lu_start != '/'
+              assign lu = pages[lp[1]].url
+              if lu == blank
+                assign lu = '/pages/design-online?' | append: lp[2]
+              endif
+            endif
+          -%}
+          <li><a href="{{ lu }}">{{ lp[0] }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
   <div class="article-template__back page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     <a href="{{ blog.url }}" class="article-template__link link animate-arrow">
       <span class="icon-wrap">
@@ -286,8 +311,37 @@
   {%- endif -%}
 </article>
 
+{%- comment -%}
+  Own data for search engines in place of Shopify's article data, which prints the name of the staff account as the author.
+{%- endcomment -%}
 <script type="application/ld+json">
-  {{ article | structured_data }}
+{ "@context": "https://schema.org", "@graph": [
+  {
+    "@type": "BlogPosting",
+    "@id": {{ shop.url | append: article.url | append: '#article' | json }},
+    "headline": {{ article.title | json }},
+    "description": {{ art_desc | default: article.excerpt_or_content | strip_html | strip_newlines | truncate: 155 | json }},
+    {%- if article.image -%}
+    "image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},
+    {%- else -%}
+    "image": {{ 've-og-home.jpg' | asset_url | prepend: 'https:' | json }},
+    {%- endif -%}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "author": { "@type": "Organization", "@id": {{ shop.url | append: '/#business' | json }}, "name": "Vector Edge", "url": {{ shop.url | json }} },
+    "publisher": { "@id": {{ shop.url | append: '/#business' | json }} },
+    "mainEntityOfPage": {{ shop.url | append: article.url | json }},
+    "inLanguage": "en-GB"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | json }} },
+      { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ shop.url | append: blog.url | json }} },
+      { "@type": "ListItem", "position": 3, "name": {{ article.title | json }} }
+    ]
+  }
+] }
 </script>
 
 {% schema %}

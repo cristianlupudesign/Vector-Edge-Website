@@ -447,7 +447,7 @@
   var tap = function (id, v, t, end) { return '<span style="white-space:nowrap"><button type="button" class="ved-link" data-set="' + id + '" data-v="' + v + '"' + (id === 'pos' ? ' data-multi="1"' : '') + '>' + t + '</button>' + end + '</span>'; };
   var dull = function (s, end) { return s.pos.some(isDoor) ? tap('film', DOORS, 'reflective on the doors only', ',') + ' the rest in standard vinyl' + end : tap('film', 'Standard vinyl', 'standard vinyl', end); };
   F.register('fleet-numbers', {
-    name: 'Fleet numbers', group: GF, anchor: 'print', word: 'vehicle',
+    name: 'Fleet number stickers', group: GF, anchor: 'print', word: 'vehicle',
     facts: 'Fleet numbers for the whole fleet in one order · cut vinyl with no background, or on a printed panel · doors, back, bonnet and roof · numbered in order or from your fleet list · from £15 for one vehicle, one place, on a printed panel',
     tile: 'Numbers for vans, trucks, trailers and plant, on every side',
     list: FLEET,
@@ -597,15 +597,15 @@
 
   /* ---------- 3. Vehicle check QR tags ---------- */
   F.register('vehicle-check-qr', {
-    name: 'Vehicle check QR tags', group: GF, word: 'tag',
-    facts: 'A QR tag in every cab that opens your daily walkaround or defect form · each code can carry that vehicle’s fleet number, or leave the numbers off',
+    name: 'Vehicle check QR stickers', group: GF, word: 'sticker',
+    facts: 'A QR sticker in every cab that opens your daily walkaround or defect form · each code can carry that vehicle’s fleet number, or leave the numbers off',
     tile: 'Daily check QR codes, one per vehicle',
     top: [
-      { t: 'text', id: 'url', label: 'Your check form link', v: '', max: 200, ph: 'https://forms.office.com/…', req: true, reqName: 'the link to your check form', rule: 'url', help: 'Each code adds its own fleet number to the link (…`?id=VAN 12`), so every check is logged against the right vehicle. With No numbers every tag opens the same link.' },
+      { t: 'text', id: 'url', label: 'Your check form link', v: '', max: 200, ph: 'https://forms.office.com/…', req: true, reqName: 'the link to your check form', rule: 'url', help: 'Each code adds its own fleet number to the link (…`?id=VAN 12`), so every check is logged against the right vehicle. With No numbers every sticker opens the same link.' },
       { t: 'text', id: 'cta', label: 'Heading', v: 'DAILY WALKAROUND CHECK', max: 28 },
       { t: 'text', id: 'biz', label: 'Company name', opt: true, v: '', max: 30, ph: 'Bright Build Ltd' }
     ],
-    list: Object.assign({}, FLEET, { modes: [RUN, LIST, F.NONE], label: 'Fleet numbers', help: 'No numbers: every tag is the same, with no number printed on it.' }),
+    list: Object.assign({}, FLEET, { modes: [RUN, LIST, F.NONE], label: 'Fleet numbers', help: 'No numbers: every sticker is the same, with no number printed on it.' }),
     sizes: { 'Standard': [70, 100] }, widths: { min: 50, max: 150 },
     mats: { 'Laminated vinyl': [1, 'Dashboard or door frame'] },
     colours: [['bg', 'Heading band', 'Navy']],
@@ -620,28 +620,34 @@
   /* ---------- 4. Cab height notices ---------- */
   var feet = function (m) { var i = Math.ceil(m / .0254 - .01);   /* up to the next inch, never down: the notice must not say lower than the vehicle is */ return Math.floor(i / 12) + ' ft ' + (i % 12) + ' in'; };
   var height = function (e, s) { var v = parseFloat(String(e.c[1] || s.m).replace(',', '.')); return v > 0 && v < 10 ? v : 0; };
+  /* "11 ft 10 in" on one line, the figures h tall, ft and in half of that. Construction and Use Regulations 1986, regulation 10:
+     over 3 m the notice is in feet and inches, or feet and inches and metres, and the feet and inches figures are 40 mm tall or more */
+  var tallFeet = function (x, y, m, w, h, ink) {
+    var P = feet(m).split(' '), Q = [1, .5, 1, .5], G = [.1, .28, .1, 0], cap = D.cap('Anton'), wide = function (i) { return D.measure(P[i], 'Anton', 100) / 100 * h * Q[i] / cap + G[i] * h; },
+      k = Math.min(1, w / (wide(0) + wide(1) + wide(2) + wide(3))), at; h *= k; at = x - (wide(0) + wide(1) + wide(2) + wide(3)) / 2;
+    return P.map(function (t, i) { var o = T(at, y + h * (1 - Q[i]) / 2, t, w, h * Q[i], ink, 'Anton', 'start'); at += wide(i); return o; }).join('');
+  };
   F.register('cab-height', {
-    name: 'Cab height notices', group: GF, word: 'notice',
-    facts: 'The travelling height notice for the cab, in metres and feet and inches · one height for the fleet, or each vehicle’s own from your list',
-    tile: 'In-cab height notices, made to your measured height',
+    name: 'Vehicle height stickers', group: GF, word: 'sticker',
+    facts: 'The height notice for the cab, in feet and inches with metres · figures over 40 mm tall, as the rule for vehicles over 3 m asks · one height, or each vehicle’s own from your list',
+    tile: 'Height notices for the cab, in feet and inches with metres',
     top: [
-      { t: 'info', html: 'Most vehicles over 3 m tall need the travelling height shown in the cab where the driver can see it. Measure with the body, load and any roof kit fitted, and never round down.' },
-      { t: 'text', id: 'm', label: 'Travelling height in metres', v: '', demo: '3.60', ph: '3.60', max: 5, rule: 'metres', help: 'Used for every notice, unless your list gives each vehicle its own height.',
-        req: function (s, api) { return VED.products['cab-height'].list(s, api).some(function (e) { return !e.c[1]; }); } },   /* not asked for when every line has its own */
-      { t: 'chips', id: 'show', label: 'Show', v: 'Metres and feet', opts: ['Metres and feet', 'Metres only'] }
+      { t: 'info', html: 'Most vehicles over 3 m tall need their travelling height shown in the cab in feet and inches, in figures at least 40 mm tall. Measure with the body, load and any roof kit fitted, and never round down.' },
+      { t: 'text', id: 'm', label: 'Travelling height in metres', v: '', demo: '3.60', ph: '3.60', max: 5, rule: 'metres', help: 'Used for every sticker, unless your list gives each vehicle its own height.',
+        req: function (s, api) { return VED.products['cab-height'].list(s, api).some(function (e) { return !e.c[1]; }); } }   /* not asked for when every line has its own */
     ],
-    list: { modes: [SAME, LIST], label: 'Heights', cols: ['Fleet number', 'Height in metres'], rules: ['num', 'metres'], need: [true, false], say: function (e, s) { var m = height(e, s); return e.c[0] ? [e.c[0], m.toFixed(2) + ' m'].concat(s.show === 'Metres only' ? [] : feet(m)) : []; }, ph: '101, 3.60\n102, 3.85\n115, 4.10', nn: '5', help: 'One height for all, or a list with each vehicle’s own.' },
-    sizes: { 'Standard': [150, 100] }, widths: { min: 10, max: 40, cm: true },
+    list: { modes: [SAME, LIST], label: 'Heights', cols: ['Fleet number', 'Height in metres'], rules: ['num', 'metres'], need: [true, false], say: function (e, s) { var m = height(e, s); return e.c[0] ? [e.c[0], feet(m), m.toFixed(2) + ' m'] : []; }, ph: '101, 3.60\n102, 3.85\n115, 4.10', nn: '5', help: 'One height for all, or a list with each vehicle’s own.' },
+    sizes: { 'Standard': [180, 120] }, widths: { min: 18, max: 40, cm: true },   /* any narrower and the figures are under 40 mm */
     mats: { 'Laminated vinyl': [1, 'For the dashboard or the cab header'] },
     colours: [['bg', 'Background', 'Safety Yellow'], ['ink', 'Text', 'Black']],
     cut: { col: 'Black', rate: .012, min: 2, withText: 'Printed on a yellow or coloured notice', noText: 'Just the words and figures, cut from one colour of vinyl, straight onto the cab header' },
     rate: .015, minEach: 2,
-    props: function (s, api, E) { var m = height(E[0] || { c: [] }, s), one = E.every(function (e) { return height(e, s) === m; }); return { "Travelling height": !one ? 'Each vehicle’s own, see the list' : m ? m.toFixed(2) + " m" : String(s.m || ""), "Feet and inches": one && m && s.show !== "Metres only" ? feet(m) : "", Show: s.show }; },  /* the height itself was missing from orders (2026-11-27) */
+    props: function (s, api, E) { var m = height(E[0] || { c: [] }, s), one = E.every(function (e) { return height(e, s) === m; }); return { "Travelling height": !one ? 'Each vehicle’s own, see the list' : m ? m.toFixed(2) + " m" : String(s.m || ""), "Feet and inches": one && m ? feet(m) : "" }; },  /* the height itself was missing from orders (2026-11-27) */
     check: function (s, api, E) { return E.some(function (e) { return !height(e, s); }) ? [{ level: 'error', msg: 'Every height must be a number in metres, like 3.60.' }] : []; },
     face: function (e, s, api, W, H) {
-      var ink = F.ink(s, api, 'ink'), m = height(e, s), feetOn = s.show !== 'Metres only';
-      return T(W / 2, H * .14, 'MAXIMUM TRAVELLING HEIGHT', W * .9, H * .06, ink, 'Barlow') + T(W / 2, H * (feetOn ? .4 : .52), m ? m.toFixed(2) + ' m' : '? m', W * .86, H * .28, ink, 'Archivo Black') +
-        (feetOn && m ? T(W / 2, H * .72, feet(m), W * .86, H * .16, ink, 'Archivo Black') : '') + (e.c[0] ? T(W / 2, H * .91, e.c[0], W * .5, H * .05, ink, 'Barlow') : '');
+      var ink = F.ink(s, api, 'ink'), m = height(e, s), at = e.c[0] ? [.115, .375, .698] : [.17, .44, .773];   /* no fleet number: the rest sits in the middle */
+      return T(W / 2, H * at[0], 'MAXIMUM TRAVELLING HEIGHT', W * .9, H * .06, ink, 'Barlow') + (m ? tallFeet(W / 2, H * at[1], m, W * .92, H * .36, ink) : T(W / 2, H * at[1], '? ft ? in', W * .92, H * .36, ink, 'Anton')) +
+        T(W / 2, H * at[2], m ? m.toFixed(2) + ' m' : '? m', W * .9, H * .165, ink, 'Anton') + (e.c[0] ? T(W / 2, H * .885, e.c[0], W * .5, H * .055, ink, 'Barlow') : '');
     }
   });
 })(window.VED);

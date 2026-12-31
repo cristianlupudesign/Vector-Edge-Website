@@ -288,7 +288,7 @@
     })); }, []);
   };
   VED.register('site-boards', {
-    name: 'Site boards', group: G, anchor: 'board', tiers: 'sign', minTotal: 15, fills: 'art',
+    name: 'Builders’ site boards', group: G, anchor: 'board', tiers: 'sign', minTotal: 15, fills: 'art',
     facts: 'Your name and number on the fence · six ready looks, or your own artwork · light Correx for the length of a job, 3 mm aluminium to stay up · holes included · five 60 × 40 cm boards for £65.25', tile: 'Your name and number for a fence or a scaffold, on Correx or aluminium',
     steps: [
       { t: 'picker', id: 'look', label: 'Look', ask: 'Pick a look', v: L6[0], help: 'Change it any time: your words stay.', opts: function () {
@@ -545,7 +545,7 @@
   }
 
   VED.register('price-lists', {
-    name: 'Price lists', group: G, anchor: 'board', tiers: 'sign',
+    name: 'Price lists and menu boards', group: G, anchor: 'board', tiers: 'sign',
     facts: 'Type your rows and prices, we set them out · four looks · a board for the wall, or a print for inside or outside the glass · A4 to A2 · an A3 board for £43.75', tile: 'Your own rows and prices on a board or in the window',
     steps: [
       { t: 'picker', id: 'look', label: 'Look', ask: 'Pick a look', v: looks[0], help: 'Change it any time: your words stay.', opts: function () {
@@ -784,7 +784,7 @@
   var kinds = function (id, st, eg) { return KINDS.map(function (K) { return Object.assign({ id: id, ph: KIND[K][id], demo: KIND[K][id] + EG, when: function (s) { return s.kind === K; } }, st); }); };
 
   VED.register('show-boards', {
-    name: 'Show boards', group: 'Clubs and events', anchor: 'board', tiers: 'sign', fills: 'photo',
+    name: 'Car and bike show boards', group: 'Clubs and events', anchor: 'board', tiers: 'sign', fills: 'photo',
     facts: 'Your photo, the facts and the story on one board · for cars, bikes and campers · four looks · 3 mm aluminium, matt · A4 to A2 · an A3 board for £51.75', tile: 'Your photo, facts and story on a board to stand by your car or bike',
     steps: [
       { t: 'chips', id: 'kind', label: 'What is it', ask: 'What are you showing?', v: KINDS[0], opts: KINDS },

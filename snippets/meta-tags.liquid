@@ -10,7 +10,7 @@
 {%- capture og_clean -%}{%- if request.page_type == 'product' and product.featured_image != blank -%}{%- render 've-clean', image: product.featured_image -%}{%- endif -%}{%- endcapture -%}
 {%- liquid
   assign og_title = seo_title | default: page_title | default: shop.name | remove: ' | Vector Edge'
-  assign og_url = canonical_url | default: request.origin
+  assign og_url = seo_canonical | default: canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = seo_desc | default: page_description | default: shop.description | default: shop.name
   assign og_cards = '4x4,acrylic-plaques,areas,banner,building-signs,cab-height,canvas,car-canvas,cat-fleet-id-compliance,cat-signs-displays,cat-smart-tags,cat-stickers-labels,cat-vehicle-signwriting,cat-window-glass-graphics,cat-workwear,club-stickers,cut-vinyl,delivery-box,design-online,drive-stickers,driving-school,fleet-numbers,floor-graphics,fridge-magnets,frosted-decals,frosted-graphics,glass-door-bands,glow-markers,guides,hard-hat-stickers,home,id-labels,kit-numbers,magnetic-signs,marshal-vests,moped-graphics,nfc-tags,office-glass,one-way-vision,opening-hours,our-work,parking-permits,price-lists,prices,qr-codes,quote,review-plate,service-labels,services,shop,shop-window-graphics,show-boards,site-boards,small-signage,social-tag,sticker,sticker-sheets,two-sided-stickers,van-designer,van-that-sells,van-trades,vehicle-check-qr,vehicle-lettering,venue-qr,weight-stack-labels,window-lettering,window-posters,workwear' | split: ','

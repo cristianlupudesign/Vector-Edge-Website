@@ -54,11 +54,11 @@
   VED.GROUPS = ['Windows and shopfront', 'Signs and boards', 'Stickers and labels', 'Cars and motorsport', 'Workwear and print'];
   VED.EXTRA = [
     { group: 'Stickers and labels', name: 'Cut vinyl decals', url: '/pages/cut-vinyl-editor', s: 'Upload a logo, pick a vinyl colour, up to 58 cm' },
-    { group: 'Stickers and labels', name: 'Printed stickers', url: '/pages/sticker-editor', s: 'Full colour, contour cut to your artwork, up to 58 cm' },
-    { group: 'Stickers and labels', name: 'Social media tags', url: '/pages/social-media-tag', s: 'Platform logos and a username for each' },
-    { group: 'Signs and boards', name: 'Banners', url: '/pages/banner-editor', s: 'Made to size, up to 130 × 300 cm' },
+    { group: 'Stickers and labels', name: 'Custom printed stickers', url: '/pages/sticker-editor', s: 'Full colour, contour cut to your artwork, up to 58 cm' },
+    { group: 'Stickers and labels', name: 'Social media stickers', url: '/pages/social-media-tag', s: 'Platform logos and a username for each' },
+    { group: 'Signs and boards', name: 'Printed banners', url: '/pages/banner-editor', s: 'Made to size, up to 130 × 300 cm' },
     { group: 'Signs and boards', name: 'Review plates', url: '/pages/review-plate-designer', s: 'Reviews, menu, booking or Wi-Fi: tap or scan' },
-    { group: 'Workwear and print', name: 'Workwear', url: '/pages/workwear', s: 'Printed hoodies, tees, polos and hi-vis' }
+    { group: 'Workwear and print', name: 'Printed workwear', url: '/pages/workwear', s: 'Printed hoodies, tees, polos and hi-vis' }
   ];
 
   /* ---------- helpers ---------- */

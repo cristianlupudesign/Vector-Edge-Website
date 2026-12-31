@@ -1,0 +1,16 @@
+{%- comment -%}
+  VECTOR EDGE - the towns with a page of their own, in one place. Prints four parts with | between them:
+  postcodes | neighbours | first paragraph of the town page | trading estates we would fit at.
+  Use: capture it with render 've-town', slug: 'harrow', then split at '|'.
+  Read by ve-area.liquid (town pages), ve-service-areas.liquid (list of areas) and ve-seo-head.liquid (search description).
+{%- endcomment -%}
+{%- case slug -%}
+  {%- when 'ruislip' -%}HA4, HA5, HA6|Northwood, Pinner, Ickenham and Eastcote|Ruislip is where our workshop is, so this is the shortest trip we make. We letter vans on the drive or at the yard, from Eastcote to South Ruislip, and in Pinner and Northwood too.|Stonefield Way or Braintree Road in South Ruislip
+  {%- when 'harrow' -%}HA1, HA2, HA3|Wealdstone, Kenton and Pinner|Harrow is the next borough to ours. We letter vans on the drive, at the yard or outside the shop, from Harrow on the Hill to Wealdstone, Kenton and Harrow Weald.|Waverley Industrial Park or Barratt Way
+  {%- when 'uxbridge' -%}UB8, UB9, UB10|Cowley, Hillingdon and Ickenham|Uxbridge is in the same borough as our workshop. We letter vans on the drive, at the yard or outside the shop, from Cowley to Ickenham, and out to Denham and Harefield.|Cowley Mill Trading Estate or Uxbridge Trade Park
+  {%- when 'hillingdon' -%}UB8, UB10|Uxbridge, Ickenham and Hayes|Hillingdon is a short drive from our workshop in Ruislip. We letter vans on the drive, at the yard or outside the shop, from Hillingdon Heath to North Hillingdon.|
+  {%- when 'hayes' -%}UB3, UB4|Southall, Yeading and Hillingdon|Hayes is in the same borough as our workshop. We letter vans on the drive, at the yard or outside the shop, from Yeading and Hayes End to Hayes Town and Harlington.|Springfield Road or Pump Lane
+  {%- when 'northolt' -%}UB5|Greenford, South Ruislip and Ealing|Northolt is next door to South Ruislip, so we are never far away. We letter vans on the drive, at the yard or outside the shop, all over UB5.|Belvue Business Centre
+  {%- when 'ealing' -%}W5, W7, W13, UB6|Acton, Hanwell, Greenford and Southall|We come to you across Ealing (W5), Hanwell (W7), West Ealing (W13) and Greenford (UB6), and letter the van on your drive, at the yard or outside the shop.|
+  {%- when 'wembley' -%}HA0, HA9|Alperton, Neasden and Harrow|We come to you across Wembley (HA9), Alperton and Sudbury (HA0), and letter the van on your drive, at the yard or outside the shop.|East Lane Business Park or Fourth Way
+{%- endcase -%}

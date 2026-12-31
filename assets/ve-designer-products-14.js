@@ -43,9 +43,9 @@
   };
   var gWords = function (s) { return String(s.gtext || '').trim() || 'PLANT ROOM'; }, gLong = function (s) { return Math.round(D.runCm(gWords(s), 'Archivo Black', s.gh_h)); };
   VED.register('glow-markers', {
-    name: 'Glow-in-the-dark markers', group: GB, anchor: 'cut', tiers: 'none', minTotal: 15,
+    name: 'Glow-in-the-dark stickers', group: GB, anchor: 'cut', tiers: 'none', minTotal: 15,
     facts: 'Glow-in-the-dark dots, exit arrows, switch surrounds, step strips and words · charges in the light, glows for hours after · packs posted flat',
-    tile: 'Glow-in-the-dark markers for stairs, exits and switches',
+    tile: 'Dots, arrows and strips for stairs, exits and switches',
     steps: [
       { t: 'picker', id: 'kind', label: 'What you need', v: 'Exit arrows', opts: function () { return Object.keys(GLOW).map(function (k) { return [k, GLOW[k][1], '', '', ICONS[k]]; }); } },
       { t: 'chips', id: 'dir', label: 'Arrow points', v: 'Left', opts: ['Left', 'Right', 'Up', 'Down'], when: function (s) { return gk(s) === 'arrows'; } },
