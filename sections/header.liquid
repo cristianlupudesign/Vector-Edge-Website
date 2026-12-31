@@ -431,24 +431,16 @@
   {
     "@context": "http://schema.org",
     "@type": "Organization",
+    "@id": {{ shop.url | append: "/#business" | json }},
     "name": {{ shop.name | json }},
     {%- comment -%} Google shows this one on white, so it is the dark logo, not the white one in the header {%- endcomment -%}
     {%- assign org_logo = images['Asset1d.png'] | default: settings.logo -%}
     {% if org_logo %}
       "logo": {{ org_logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
+    {%- capture org_links -%}{{ settings.social_twitter_link }} {{ settings.social_facebook_link }} {{ settings.social_pinterest_link }} {{ settings.social_instagram_link }} {{ settings.social_tiktok_link }} {{ settings.social_tumblr_link }} {{ settings.social_snapchat_link }} {{ settings.social_youtube_link }} {{ settings.social_vimeo_link }}{%- endcapture -%}
+    "sameAs": {{ org_links | strip | split: " " | json }},
+    "url": {{ shop.url | json }}
   }
 </script>
 

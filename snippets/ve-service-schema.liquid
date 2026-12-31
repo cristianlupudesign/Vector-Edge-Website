@@ -1,0 +1,30 @@
+{%- comment -%}
+  Vector Edge: tells search engines which service a page is about and which questions it answers.
+  Everything in it is also shown on the page. No fitting prices here.
+  Used by sections/van-that-sells.liquid and sections/ve-offer-page.liquid.
+  Accepts: blocks (section.blocks), about (the short text under the page title)
+{%- endcomment -%}
+{%- liquid
+  assign svc = 'Signwriting'
+  case page.handle
+    when 'van-that-sells'
+      assign svc = 'Van signwriting'
+    when 'shop-window-graphics'
+      assign svc = 'Shop window lettering and graphics'
+    when 'office-glass'
+      assign svc = 'Office glass frosting and safety bands'
+  endcase
+  assign faqs = blocks | where: 'type', 'faq'
+-%}
+<script type="application/ld+json">
+{ "@context":"https://schema.org", "@graph":[
+  { "@type":"Service", "name":{{ svc | json }}, "serviceType":{{ svc | json }}, "description":{{ about | strip_html | strip | json }}, "url":{{ canonical_url | json }}, "areaServed":{ "@type":"Place", "name":"West London" }, "provider":{ "@id":{{ shop.url | append: '/#business' | json }} } }
+  {%- if faqs.size > 0 -%},
+  { "@type":"FAQPage", "mainEntity":[
+    {%- for f in faqs -%}
+    { "@type":"Question", "name":{{ f.settings.question | strip_html | json }}, "acceptedAnswer":{ "@type":"Answer", "text":{{ f.settings.answer | strip_html | strip | json }} } }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ] }
+  {%- endif -%}
+] }
+</script>
