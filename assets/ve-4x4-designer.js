@@ -1,9 +1,9 @@
 /* ============================================================
    VECTOR EDGE - 4x4 DESIGNER: PAGE
    Vehicles (VED4.VEHICLES): the Defender with seven camera views, and small / medium / large van
-   (side view each) as alternate shapes. 23 designs. Used by Vector Edge and Speed Army.
+   (side view each) as alternate shapes. 23 designs.
    Needs ve-4x4-views.js, ve-4x4-render.js, ve-4x4-designs.js first, and VED4.BASE (asset url
-   prefix) set by the snippet. Markup: snippets/ve-4x4-ui.liquid (both themes).
+   prefix) set by the snippet. Markup: snippets/ve-4x4-ui.liquid.
    ============================================================ */
 (function (V) {
   var ORACAL = [
@@ -36,7 +36,7 @@
 
   var root = $('v4'), canvas = $('v4-canvas'), msg = $('v4-msg');
   var R;
-  /* Speed Army keeps its own cards and colour heads; Vector Edge has the ones of its other designers (snippets/ve-4x4-ui.liquid, look) */
+  /* cards and colour heads as in the other designers (snippets/ve-4x4-ui.liquid, look); plain ones inside .v4d--sa */
   var sa = !!root.closest('.v4d--sa');
   /* messages start with how urgent they are, in words. VEFiles.tell (Vector Edge) sets those in bold */
   function tell(t) { if (window.VEFiles && VEFiles.tell) VEFiles.tell(msg, t); else msg.textContent = t; }

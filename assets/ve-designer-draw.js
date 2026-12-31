@@ -111,7 +111,7 @@
     /* real length in cm of a run of text at a given cap height */
     runCm: function (t, font, capCm) { return D.measure(t || ' ', font, 100) / (D.cap(font) * 100) * capCm; },
     frame: function (light) {
-      /* VED.STAGE = { bg, grid, note, noteFont } lets a store restyle the dark stage (Speed Army: white) */
+      /* VED.STAGE = { bg, grid, note, noteFont } lets a page restyle the dark stage */
       var T = VED.STAGE || {}, g = T.grid || (light ? 'rgba(14,24,38,.10)' : 'rgba(234,240,251,.07)');
       if (T.bg) return '<defs><pattern id="vedg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="' + g + '"/></pattern></defs><rect width="600" height="400" fill="' + T.bg + '"/><rect width="600" height="400" fill="url(#vedg)"/>';
       return D.ground(light);

@@ -1,13 +1,11 @@
 {%- comment -%}
-  Vehicle designer: its steps and its picture (ve-4x4-*.js), for BOTH shops. IDENTICAL copy in speedarmy-shop/snippets/:
-  edit here, copy across.
+  Vehicle designer: its steps and its picture (ve-4x4-*.js).
   Params:
     quote_url    where "Request this design" goes
     quote_label  the words on that button
     look         'vector-edge': the picture comes first, and the buttons stand in a bar at the foot of the steps, as in
-                 every other Vector Edge designer. Leave it out for Speed Army
-  Styles: ve-4x4.css (.v4d; .v4d--sa for Speed Army). The .ved-... and .se-lab classes are Vector Edge's shared look
-  (ve-editor-brand.css); Speed Army doesn't load it.
+                 every other designer. Without it: the plain layout
+  Styles: ve-4x4.css (.v4d). The .ved-... and .se-lab classes are the shared look of all designers (ve-editor-brand.css).
 {%- endcomment -%}
 {%- liquid
   assign ve = false
