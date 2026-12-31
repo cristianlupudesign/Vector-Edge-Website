@@ -711,11 +711,11 @@ body:has(#holiday-banner) .ve-away { display: inline; }
 @media screen and (max-width: 749px) and (min-height: 480px) {
   .cart__footer.isolate { position: static; }   /* or the bar would sit under the foot of the page */
   #main-cart-footer .cart__ctas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; margin: 0; padding: 1rem var(--ve-gutter, 2rem) calc(1rem + env(safe-area-inset-bottom, 0px)) 42%; border-top: 1px solid var(--ve-line, rgba(247, 247, 245, .16)); background: var(--ve-ink, #00205C); box-shadow: 0 -6px 24px var(--ve-shadow, rgba(0, 16, 46, .5)); }
-  #main-cart-footer .ve-paynow { position: fixed; left: var(--ve-gutter, 2rem); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; flex-direction: column; justify-content: center; height: 5.2rem; margin: 0; color: #F7F7F5; font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
+  #main-cart-footer .ve-paynow { position: fixed; left: var(--ve-gutter, 2rem); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; flex-direction: column; justify-content: center; height: 6rem; margin: 0; color: #F7F7F5; font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
   .ve-paynow b { font-size: 2.4rem; line-height: 1.1; }
   #main-cart-footer.is-empty .cart__ctas, #main-cart-footer.is-empty .ve-paynow { display: none; }
-  body:has(#main-cart-footer:not(.is-empty)) { padding-bottom: 7rem; }
-  body:has(#main-cart-footer:not(.is-empty)) .ve-undo { bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); padding-bottom: .8rem; }
+  body:has(#main-cart-footer:not(.is-empty)) { padding-bottom: 7.8rem; }
+  body:has(#main-cart-footer:not(.is-empty)) .ve-undo { bottom: calc(7.8rem + env(safe-area-inset-bottom, 0px)); padding-bottom: .8rem; }
 }
 
 /* a computer: the list on the left; what it comes to and Check out beside it, on the first screen and in view all the way down */

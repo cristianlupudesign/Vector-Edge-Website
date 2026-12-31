@@ -42,7 +42,7 @@
 .vd2 .vd2-trades:not(.open) .vd2-tiles { display: none; }
 .vd2-tiles { display: grid; grid-template-columns: repeat(var(--c, auto-fit), minmax(var(--least, 9.6rem), 1fr)); gap: 1rem; }
 .vd2-tiles[data-c] { --least: 0; }
-.vd2-tile { display: grid; align-content: start; min-width: 0; margin: 0; padding: 0; border: 1px solid transparent; background: var(--ve-btn2); color: var(--ve-on-btn2); font: 600 1.5rem/1.2 var(--font-body-family); letter-spacing: 0; text-align: center; cursor: pointer; transition: background-color .2s var(--ve-ease); }
+.vd2-tile { display: grid; align-content: start; min-width: 0; margin: 0; padding: 0; border: 1px solid transparent; border-radius: var(--ve-radius-button); overflow: hidden; background: var(--ve-btn2); color: var(--ve-on-btn2); font: 600 1.5rem/1.2 var(--font-body-family); letter-spacing: 0; text-align: center; cursor: pointer; transition: background-color .2s var(--ve-ease); }
 .vd2-tile:hover { background: var(--ve-btn2-over); }
 .vd2-tile .p { display: block; aspect-ratio: 2; background: #E9EDF6 no-repeat 0 0 / 800% 100%; }
 .vd2-tile .n { display: block; padding: .9rem .3rem; white-space: nowrap; }

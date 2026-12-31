@@ -19,9 +19,12 @@
             wide as Theme settings > Layout > Page width. Columns keep the
             same 20px gap in every section, so they line up down the page.
    FADES    Always eased: linear-gradient(to right, var(--ve-fade)).
-   SHAPE    Square, with one 16px cut in the top-right corner. Buttons are
-            straight too, nothing is a pill. No button is only an outline
-            and words: the second button has a fill of its own, --ve-btn2.
+   SHAPE    Cards, panels, pictures and boxes to type in are square, cards
+            with one 16px cut in the top-right corner. What you can press has
+            four slightly rounded corners (--ve-radius-button, 8px), so it is
+            told apart from a label at a glance. Nothing is a pill. No button
+            is only an outline and words: the second button has a fill of its
+            own, --ve-btn2. On phones the main button is about 1 cm tall.
    WORDS    Said once. A card is a picture, a name, a price and at most one
             line: the whole card is the link, so it needs no "View" under
             it. What is true of every card goes in the line above them.
@@ -56,7 +59,7 @@
   --ve-radius-card: 0;
   --ve-radius-panel: 0;
   --ve-radius-input: 0;
-  --ve-radius-button: 0;   /* straight, like the cards and the boxes (owner's choice, 27 Dec 2026): no pills */
+  --ve-radius-button: var(--buttons-radius-outset, 8px);   /* everything you can press: slightly rounded, never a pill (owner's choice, 31 Dec 2026). The number is Theme settings > Buttons > Corner radius, plus the 2px border */
   --ve-cut: 16px;
   --ve-two: calc((200% - var(--ve-gap)) / 3);   /* two of three columns and the gap between them */
   --ve-cut-shape: polygon(0 0, calc(100% - var(--ve-cut)) 0, 100% var(--ve-cut), 100% 100%, 0 100%);
@@ -102,8 +105,11 @@ body,
 body,
 [class*='color-scheme-'] { --ve-btn2: rgb(var(--color-secondary-button)); --ve-on-btn2: rgb(var(--color-secondary-button-text)); }
 .button--secondary::after { --border-opacity: 0; }
-.quantity__button { background: var(--ve-btn2); color: var(--ve-on-btn2); }
-.quantity__button:hover { background: var(--ve-btn2-over); }
+.quantity > .quantity__button:not(:focus-visible):not(.focused), .quantity > .quantity__button:focus { background: var(--ve-btn2); color: var(--ve-on-btn2); }   /* written like base.css's own rules, or its "inherit" wins and the buttons stand empty */
+.quantity, .quantity::before, .quantity::after { border-radius: var(--ve-radius-button); }   /* minus, number and plus are one box: only its four outer corners are round */
+.quantity__button:first-child { border-radius: var(--ve-radius-button) 0 0 var(--ve-radius-button); }
+.quantity__button:last-child { border-radius: 0 var(--ve-radius-button) var(--ve-radius-button) 0; }
+.quantity > .quantity__button:not(:focus-visible):not(.focused):hover { background: var(--ve-btn2-over); }
 
 .color-scheme-3,
 .color-scheme-4 {
@@ -211,8 +217,9 @@ p, li, dd { text-wrap: pretty; }
   .button { padding-left: 1.6rem; padding-right: 1.6rem; }
 }
 
-/* phones: a button on its own line is as wide as the column */
+/* phones: a button on its own line is as wide as the column, and the main one is about 1 cm tall, so a thumb can't miss it */
 @media screen and (max-width: 749px) {
+  .button:not(.button--secondary, .button--tertiary) { min-height: 6rem; font-size: 2.2rem; }
   :is(.ve-stk__all, .ve-c__wa, .ve-q__wa, .ve-faq__cta .button, .ve-pg__foot .button, .cart__warnings > .button) { width: 100%; }
 }
 

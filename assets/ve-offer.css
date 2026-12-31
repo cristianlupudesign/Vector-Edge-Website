@@ -44,7 +44,7 @@
 .ve-o-cards { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ve-gap); }
 .ve-o-card { position: relative; display: flex; flex-direction: column; --in: var(--ve-pad); padding: var(--in); border: 1px solid var(--ve-line); background: var(--ve-fill); }
 .ve-o-card.is-pop { --in: calc(var(--ve-pad) - 1px); border: 2px solid var(--ve-accent); }
-.ve-o-card__badge { position: absolute; top: -1.4rem; left: calc(var(--ve-pad) - 1.2rem); padding: .5rem 1.2rem; border-radius: var(--ve-radius-button); background: var(--ve-yellow); color: var(--ve-ink); font-size: 1.3rem; font-weight: 700; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
+.ve-o-card__badge { position: absolute; top: -1.4rem; left: calc(var(--ve-pad) - 1.2rem); padding: .5rem 1.2rem; background: var(--ve-yellow); color: var(--ve-ink); font-size: 1.3rem; font-weight: 700; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
 .ve-o-card__pic { display: block; width: calc(100% + 2 * var(--in)); max-width: none; height: auto; margin: calc(-1 * var(--in)) calc(-1 * var(--in)) 1.8rem; aspect-ratio: 4/3; object-fit: cover; }
 .ve-o-card__pic--wide { aspect-ratio: 2/1; object-position: 50% 0; }   /* the example photos carry a caption strip along the bottom */
 .ve-o-card.is-pop .ve-o-card__pic--wide { object-position: 50% 45%; }

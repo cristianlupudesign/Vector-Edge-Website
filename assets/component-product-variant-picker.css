@@ -85,7 +85,7 @@ variant-selects {
   margin: 0;
   padding: 0.8rem 1.4rem;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--ve-radius-button);
   background-color: var(--ve-btn2);
   color: var(--ve-on-btn2);
   font-size: 1.6rem;

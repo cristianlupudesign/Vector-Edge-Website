@@ -14,7 +14,7 @@
 
 /* their pictures: a tile each, the open one underneath with its choices */
 .ve-sheets .ss-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr)); gap: 1rem; }
-.ve-sheets .ss-tile { position: relative; box-sizing: border-box; aspect-ratio: 1; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--ve-field-line); border-radius: 0; background: var(--ve-ink); cursor: pointer; }
+.ve-sheets .ss-tile { position: relative; box-sizing: border-box; aspect-ratio: 1; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--ve-field-line); border-radius: var(--ve-radius-button); background: var(--ve-ink); cursor: pointer; }
 .ve-sheets .ss-tile:hover { border-color: rgb(var(--color-foreground)); }
 .ve-sheets .ss-tile.is-active { outline: 2px solid var(--ve-accent); outline-offset: -2px; }
 .ve-sheets .ss-tile:focus-visible { outline: 3px solid rgb(var(--color-foreground)); outline-offset: 3px; }   /* white, so it is never taken for the open one */
