@@ -1,0 +1,329 @@
+{%- comment -%}
+  VECTOR EDGE - HOW MANY
+  Everything is sold in single pieces, and each one costs less when more are bought. This is the box for it on a product page:
+  the number, what the usual numbers cost, and the right price in the price line and on the button.
+  Prints nothing for a product that has no price for more: it keeps the theme's plain Quantity box (main-product.liquid).
+
+  THE PRICES are the online designers' own, so a product and its designer always ask the same. For each product below:
+    table  which discount, see ve-each.js
+    first  what the first piece costs at least, in £
+    rates  £ for each piece. With sizes: size=£, one after the other with ; between them. The size is how the option's name begins
+    more   what a size adds, written the same way
+    print  workwear only: where the print goes until the customer picks a place. PLACES in the script says what each place adds
+    what   piece, vehicle or set
+    show   the numbers on the buttons
+  The price of the product in Shopify has to be what this table gives. When somebody changes it there, this box steps aside and
+  the page sells at the price in Shopify. So change three things together: Shopify, this table and the designer.
+
+  "How many" can be an option of the product as well (1 tag, 5 tags ...): Google and other sales channels need it. Its tiles are hidden here.
+  In the cart the line goes through "Made to order", as a design does: the price each x the number of pieces (ve-piece.js).
+
+  Usage:  {% render 've-each', product: product, section_id: section.id, form_id: product_form_id %}
+{%- endcomment -%}
+{%- liquid
+  assign table = ''
+  assign first = 0
+  assign rates = ''
+  assign more = ''
+  assign print = ''
+  assign back = ''
+  assign what = 'piece'
+  assign show = '2,5,10,25,50'
+  case product.handle
+    when 'fleet-tags'
+      assign table = 'decal'
+      assign first = 15
+      assign rates = '=2.8'
+    when 'nfc-tags'
+      assign table = 'nfc'
+      assign first = 12
+      assign rates = '=1.3'
+    when 'table-counter-signs'
+      assign table = 'sign'
+      assign first = 9
+      assign rates = 'A6=7;A5=10.878;A4=21.8295'
+    when 'schedule-rota-signs'
+      assign table = 'sign'
+      assign rates = 'A4=21.85;A3=43.75;A2=87.5'
+    when 'window-qr-code-decal'
+      assign table = 'sign'
+      assign first = 5
+      assign rates = '10 ×=14.5454;20 ×=25'
+    when 'measuring-tape-decals', 'power-tool-battery-decals', 'toolbox-branding-decals'
+      assign table = 'decal'
+      assign first = 5
+      assign rates = '7.5 cm=1.90125;10 cm=3.38;12.5 cm=5.28125;15 cm=7.605;17.5 cm=10.35125'
+      assign show = '5,10,25,50,100'
+    when 'printed-logo-vehicle-decals'
+      assign table = 'decal'
+      assign first = 5
+      assign rates = '30 ×=20.28;40 ×=40.56;58 ×=56.8516'
+    when 'cut-vinyl-contact-number-decals'
+      assign table = 'decal'
+      assign first = 12
+      assign rates = '=19.5326'
+    when 'website-url-decals'
+      assign table = 'decal'
+      assign first = 12
+      assign rates = '=24.3578'
+    when 'fleet-number-decals-pair', 'reflective-fleet-numbers'
+      assign table = 'decal'
+      assign first = 18.75
+      assign rates = '15 cm=22.05;20 cm=39.2;30 cm=88.2'
+      assign what = 'vehicle'
+    when 'logo-front-print-t-shirt'
+      assign table = 'wear'
+      assign first = 35
+      assign rates = '=9.5'
+      assign more = 'XXL=1.5'
+      assign print = 'Left chest'
+    when 'front-back-print-t-shirt'
+      assign table = 'wear'
+      assign first = 35
+      assign rates = '=18.5'
+      assign more = 'XXL=1.5'
+      assign print = 'Left chest'
+      assign back = ' and a back print'
+    when 'hi-vis-logo-vest'
+      assign table = 'wear'
+      assign first = 35
+      assign rates = '=12'
+      assign more = 'XXL=1.5'
+      assign print = 'Front and back'
+    when 'branded-hoodie'
+      assign table = 'wear'
+      assign first = 35
+      assign rates = '=22'
+      assign print = 'Front and back'
+    when 'branded-zip-hoodie'
+      assign table = 'wear'
+      assign first = 35
+      assign rates = '=26'
+      assign more = 'XXL=1.5'
+      assign print = 'Front and back'
+    when 'hi-vis-branded-jacket'
+      assign table = 'wear'
+      assign first = 35
+      assign rates = '=42'
+      assign more = 'XXL=1.5;3XL=2.5'
+      assign print = 'Front and back'
+  endcase
+-%}
+{%- if table != '' -%}
+  {%- liquid
+    assign rates = rates | split: ';'
+    assign more = more | split: ';'
+    assign now = product.selected_or_first_available_variant
+    assign label = 'How many'
+    if what == 'vehicle'
+      assign label = 'How many vehicles'
+    elsif now.title contains 'Two pieces'
+      assign label = 'How many sets'
+    endif
+  -%}
+  {%- capture rows -%}
+    {%- for v in product.variants -%}
+      {%- liquid
+        assign unit = 0
+        assign per = 1
+        assign many = 1
+        if v.title contains 'Two pieces'
+          assign per = 2
+        endif
+        for name in product.options
+          assign choice = v.options[forloop.index0]
+          if name == 'How many'
+            assign many = choice | split: ' ' | first | plus: 0
+          endif
+          for rate in rates
+            assign pair = rate | split: '='
+            assign size = pair[0] | size
+            assign head = choice | slice: 0, size
+            if size == 0 or head == pair[0]
+              assign unit = pair[1] | plus: 0
+            endif
+          endfor
+        endfor
+        for name in product.options
+          assign choice = v.options[forloop.index0]
+          for add in more
+            assign pair = add | split: '='
+            if choice == pair[0]
+              assign unit = unit | plus: pair[1]
+            endif
+          endfor
+        endfor
+      -%}
+      [{{ v.id | json }},{{ v.title | json }},{{ unit }},{{ per }},{{ many }},{{ v.price }}]{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <div id="Quantity-Form-{{ section_id }}" class="product-form__input product-form__quantity ve-each{% if product.options contains 'How many' %} has-native{% endif %}">
+    <span class="visually-hidden" id="quantity-label-{{ section_id }}">{{ label }}</span>
+    <label class="quantity__label form__label" for="Quantity-{{ section_id }}" aria-labelledby="quantity-label-{{ section_id }}">
+      <span aria-hidden="true">{{ label }}</span>
+      <span class="quantity__rules-cart hidden" aria-hidden="true">{%- render 'loading-spinner' -%}</span>
+    </label>
+    <div class="price-per-item__container">
+      <quantity-input class="quantity" data-url="{{ product.url }}" data-section="{{ section_id }}">
+        <button class="quantity__button" name="minus" type="button">
+          <span class="visually-hidden">{{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}</span>
+          <span class="svg-wrapper">{{- 'icon-minus.svg' | inline_asset_content -}}</span>
+        </button>
+        <input
+          class="quantity__input"
+          type="number"
+          inputmode="numeric"
+          name="quantity"
+          id="Quantity-{{ section_id }}"
+          data-cart-quantity="0"
+          data-min="1"
+          min="1"
+          step="1"
+          value="1"
+          form="{{ form_id }}"
+        >
+        <button class="quantity__button" name="plus" type="button">
+          <span class="visually-hidden">{{- 'products.product.quantity.increase' | t: product: product.title | escape -}}</span>
+          <span class="svg-wrapper">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+        </button>
+      </quantity-input>
+    </div>
+    <div class="ve-each__tiers" role="group" aria-label="What the usual numbers cost"></div>
+    <p class="ve-each__say"></p>
+    <p class="ve-each__big" role="alert" hidden>This order is bigger than we take online. <a href="/pages/get-a-quote">Send it to us</a> and we’ll price it properly.</p>
+  </div>
+  <style>
+    .ve-each__tiers { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.2rem; }
+    .ve-each__tiers:empty, .ve-each__say:empty { display: none; }
+    .ve-each__tiers button { min-width: 0; margin: 0; padding: .9rem 1.4rem; border: 1px solid transparent; border-radius: var(--ve-radius-button); background: var(--ve-btn2); color: var(--ve-on-btn2); font: 500 1.4rem/1.35 var(--font-body-family); letter-spacing: 0; text-align: left; text-transform: none; cursor: pointer; transition: background-color .2s var(--ve-ease); }
+    .ve-each__tiers button:hover { background: var(--ve-btn2-over); }
+    .ve-each__tiers button[aria-pressed="true"] { border: 2px solid var(--ve-accent); padding: calc(.9rem - 1px) calc(1.4rem - 1px); }
+    .ve-each__tiers button:focus-visible { outline: .2rem solid rgb(var(--color-foreground)); outline-offset: .3rem; }
+    .ve-each__tiers b { display: block; font: 700 1.6rem/1.3 var(--font-body-family); }
+    .ve-each__tiers span { color: var(--ve-muted); }
+    .ve-each__say, .ve-each__big { margin: .8rem 0 0; font: 500 1.5rem/1.5 var(--font-body-family); color: var(--ve-muted); }
+    .ve-each__big { font-weight: 700; color: rgb(var(--color-foreground)); }
+    .ve-each__big a { color: inherit; text-underline-offset: .3rem; }
+    .ve-each__line { display: inline-block; margin-left: 1rem; font: 500 1.6rem/1.4 var(--font-body-family); color: var(--ve-muted); }
+    .ve-native { display: none; }   /* the option "How many": the box above asks it */
+    .ve-each-off .ve-native { display: grid; }
+    .ve-each-off .ve-each.has-native { display: none; }
+    {%- if more.size > 0 %}
+    .product-form__input--pill.is-short { --opt: 8rem !important; }   /* what a size adds goes under it */
+    .product-form__input--pill.is-short input[type='radio'] + label { flex-direction: column; justify-content: center; gap: 0; min-height: 5.8rem; }
+    {%- endif %}
+    @media screen and (min-width: 990px) { .ve-each__tiers:has(> :nth-child(6)) { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+  <script src="{{ 've-piece-map.js' | asset_url }}" defer></script>
+  <script>
+  {{ 've-piece.js' | inline_asset_content }}
+  {{ 've-each.js' | inline_asset_content }}
+  (function () {
+    var SID = {{ section_id | json }}, FORM = {{ form_id | json }};
+    var box = document.getElementById('Quantity-Form-' + SID);
+    if (!box || box.veReady) return;
+    box.veReady = true;
+    var sec = box.closest('.shopify-section') || document.body, input = box.querySelector('.quantity__input'), tiers = box.querySelector('.ve-each__tiers');
+    /* one row for each choice: id, name, £ for each piece, pieces in a set, how many the price in Shopify is for, that price in pence */
+    var ROWS = [{{ rows | strip_newlines }}];
+    var TABLE = {{ table | json }}, FIRST = {{ first | json }}, WHAT = {{ what | json }}, SHOW = [{{ show }}], PRINT = {{ print | json }}, BACK = {{ back | json }};
+    var OPTIONS = {{ product.options | json }}, TITLE = {{ product.title | json }}, HANDLE = {{ product.handle | json }};
+    var PLACES = { 'Left chest': [4, 'a left chest print'], 'Front centre': [9, 'a front centre print'], 'Back': [9, 'a back print'], 'Front and back': [13, 'a front and a back print'] };
+    var id = {{ now.id | json }} + '', gbp = window.VEEach && VEEach.gbp;
+
+    function row(name) { return ROWS.filter(function (r) { return name === undefined ? r[0] + '' === id : r[1] === name; })[0]; }
+    function place() { var s = PRINT && sec.querySelector('[name="properties[Print position]"]'); return PLACES[(s && s.value) || PRINT] || PLACES[PRINT]; }
+    function rule(r, p) { return [TABLE, FIRST, +(r[2] + (PRINT ? (p || place())[0] : 0)).toFixed(5), r[3], r[3] > 1 ? 'set' : WHAT].join('|'); }
+    function quote(k, r) { return VEEach.quote(rule(r || row()), k); }
+
+    /* the price in Shopify comes first: if it is not what the table gives, the page works without this box */
+    if (!window.VEEach || !window.VEPiece || !row() || !ROWS.every(function (r) { return Math.round(VEEach.quote(rule(r, PLACES[PRINT]), r[4]).total * 100) === r[5]; })) { sec.classList.add('ve-each-off'); return; }
+
+    var n = row()[4], priceBox = document.getElementById('price-' + SID);
+    /* for ve-personaliser.liquid: the price of a choice, by its name, for the number asked (in pence), and what to do when it changes */
+    var me = sec.veEach = {
+      big: false, then: null,
+      cost: function (name) { var r = row(name); return r ? Math.round(quote(n, r).total * 100) : NaN; },
+      total: function () { return Math.round(quote(n).total * 100); },
+      text: function () { return me.big ? '' : (n > 1 ? n + ' for ' : '') + gbp(quote(n).total); }   /* on the Add to cart button */
+    };
+
+    /* the numbers on the buttons: each of them cheaper per piece than the one before, none over £1000. Always 2, 4 or 6, so the rows are full */
+    function amounts() {
+      function pick(L) { var last = quote(1).each, out = [1]; L.forEach(function (k) { var q = quote(k); if (!q.big && q.each < last - .004) { out.push(k); last = q.each; } }); return out; }
+      var L = pick(SHOW), F = [20, 15, 3, 30, 40, 75, 250, 12], M, i;
+      for (i = 0; L.length % 2 && i < F.length; i++) { M = pick(SHOW.concat(F[i]).sort(function (a, b) { return a - b; })); if (M.length === L.length + 1) L = M; }
+      return L.length % 2 ? L.slice(0, -1) : L;
+    }
+
+    /* the price line under the name says what the number asked costs. The theme writes it anew after every choice */
+    function line() {
+      var q = quote(n), to = priceBox && priceBox.querySelector('.price__regular .price-item--regular'), s, t;
+      if (!to) return;
+      t = q.big ? 'By quote' : gbp(q.total);
+      if (to.textContent.trim() !== t) to.textContent = t;
+      s = priceBox.querySelector('.ve-each__line'); t = n > 1 && !q.big ? n + ' at ' + gbp(q.each) + ' each' : '';
+      if (!s) { if (!t) return; s = document.createElement('span'); s.className = 've-each__line'; to.parentNode.append(' ', s); }
+      if (s.textContent !== t) s.textContent = t;
+    }
+
+    function draw(typing) {
+      if (!row()) return;
+      var q = quote(n), one = quote(1).each, at = document.activeElement, held = at && tiers.contains(at) && at.getAttribute('data-n'), from = 2, L = amounts();
+      if (!typing && input.value !== n + '') input.value = n;
+      tiers.innerHTML = L.length < 2 ? '' : L.map(function (k) {
+        var p = quote(k);
+        return '<button type="button" data-n="' + k + '" aria-pressed="' + (k === n) + '">' + (k > 1 ? '<b>' + k + ' at ' + gbp(p.each) + ' each</b><span>' + gbp(p.total) + ' in total</span>' : '<b>1 for ' + gbp(p.total) + '</b>') + '</button>';
+      }).join('');
+      at = held && tiers.querySelector('[data-n="' + held + '"]'); if (at) at.focus();
+      while (from < 100 && quote(from).each > one - .004) from++;
+      box.querySelector('.ve-each__say').textContent = (from === 2 ? 'The more you order, the less each one costs.' : from < 100 ? 'Each one costs less from ' + from + ' up.' : '') + (PRINT ? ' Prices for ' + place()[1] + BACK + '.' : '');
+      box.querySelector('.ve-each__big').hidden = !q.big; me.big = q.big;
+      line();
+      if (me.then) me.then();
+    }
+    function read(typing) { var v = parseInt(input.value, 10); n = v > 0 ? v : 1; draw(typing); }
+
+    sec.addEventListener('input', function (ev) { if (ev.target === input) read(true); });
+    sec.addEventListener('change', function (ev) {
+      var e = ev.target;
+      if (e === input) read(false);
+      else if (e.name === 'id' && e.form && e.form.getAttribute('id') === FORM) { id = e.value; draw(false); }
+      else if (e.name === 'properties[Print position]') draw(false);
+    });
+    tiers.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      input.value = b.getAttribute('data-n'); input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    /* the theme puts the number back to 1 when it starts, after a choice and after adding to the cart. Here it stays what the customer asked for */
+    function keep() { var q = input.closest('quantity-input'); if (input.value !== n + '') input.value = n; if (q && q.validateQtyRules) q.validateQtyRules(); }
+    sec.addEventListener('product-info:loaded', function () { keep(); if (window.subscribe) window.subscribe('quantity-update', keep); });
+    if (priceBox) new MutationObserver(line).observe(priceBox, { childList: true, subtree: true });
+
+    sec.addEventListener('submit', function (ev) {
+      if (ev.target.getAttribute('id') !== FORM) return;
+      var q = quote(n); if (q.variant) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      if (q.big) { input.focus(); return; }
+      var pf = sec.querySelector('product-form'); if (pf && pf.handleErrorMessage) pf.handleErrorMessage('Not added: this page did not load in full. Refresh it and try again.');   /* the list of cart lines is missing */
+    }, true);
+
+    /* what goes in the cart: the price each x the pieces, with the choices and the customer's answers on it */
+    sec.addEventListener('formdata', function (ev) {
+      if (ev.target.getAttribute('id') !== FORM) return;
+      var d = ev.formData, r = row(), q = quote(n), props = VEEach.props(rule(r), n), kept = Array.from(d.entries()).filter(function (x) { return x[0].indexOf('properties[') === 0; });
+      function put(k, v) { d.append('properties[' + k + ']', v); }
+      kept.forEach(function (x) { d.delete(x[0]); });
+      d.set('id', q.variant); d.set('quantity', q.qty);
+      put('Product', TITLE);
+      r[1].split(' / ').forEach(function (v, i) { if (OPTIONS[i] !== 'How many') put(OPTIONS[i], v); });
+      if (props['How many']) put('How many', props['How many']);
+      kept.forEach(function (x) { if (typeof x[1] === 'string') d.append(x[0], x[1]); else d.append(x[0], x[1], x[1].name); });
+      put('Unit price', props['Unit price']); put('Price', props.Price);
+      put('_item', HANDLE); put('_each', rule(r)); put('_line', Date.now().toString(36));   /* for the cart: which product, how to price another number, and a name of its own */
+    });
+    draw(false);
+  })();
+  </script>
+{%- endif -%}

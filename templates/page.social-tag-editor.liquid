@@ -1032,7 +1032,7 @@
     document.querySelectorAll('#smt-tiers .se-tier').forEach(function (el, i) {
       var n = CONFIG.tiers[i].min, at = VEPiece.quote(rawTotal, n);
       el.classList.toggle('is-active', i === idx);
-      el.innerHTML = at.variant === null ? '<b>' + n + '</b><span>by quote</span>' : '<b>' + n + ' for ' + neat(at.total) + '</b>' + (n > 1 ? '<span>' + neat(at.each) + ' each</span>' : '');
+      el.innerHTML = at.variant === null ? '<b>' + n + '</b><span>by quote</span>' : n > 1 ? '<b>' + n + ' at ' + neat(at.each) + ' each</b><span>' + neat(at.total) + ' in total</span>' : '<b>1 for ' + neat(at.total) + '</b>';
     });
   }
   var METAL = (ORACAL.filter(function (c) { return c.premium; })[0] || {}).code;

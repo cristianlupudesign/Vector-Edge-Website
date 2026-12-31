@@ -132,10 +132,10 @@
   /* ================= Magnetic signs =================
      Priced as the shop's own Magnetic Vehicle Signs page: a pair of 40 x 30 £75, 60 x 40 £99, 75 x 50 £129, 90 x 60 £165.
      In between a straight line by area; smaller and bigger carry on along the nearest one. One sign is a pair / 1.9, the
-     second one of the `sign` steps being .9 of the first. A pair of door magnets on the driving school page costs the same. */
+     second one of the `sign` steps being .9 of the first. */
   var OWN = 'My own artwork', WORDS = 'My words', INLOGO = 'My logo has the name in it', PAIR = 'A pair', CAR = 'Car door', VAN = 'Van door';
   var PAID = [[1200, 75], [2400, 99], [3750, 129], [5400, 165]];
-  var pairPrice = VED.magnetPair = function (a) { var i = a < 2400 ? 0 : a < 3750 ? 1 : 2, p = PAID[i], q = PAID[i + 1]; return p[1] + (a - p[0]) * (q[1] - p[1]) / (q[0] - p[0]); };
+  var pairPrice = function (a) { var i = a < 2400 ? 0 : a < 3750 ? 1 : 2, p = PAID[i], q = PAID[i + 1]; return p[1] + (a - p[0]) * (q[1] - p[1]) / (q[0] - p[0]); };
   /* Until a word is typed the whole example shows; after that only what they typed, or an example line would look like part of the
      order. The space at the end of the name is not one a keyboard makes, so a customer who types our example is not taken for it */
   var EG = { name: 'KERVO\u00A0', line: 'Plumbing & Heating', phone: '07123 456 789', web: 'www.kervo.co.uk' };
@@ -474,7 +474,7 @@
   ];
   VED.register('fridge-magnets', {
     name: 'Fridge magnets', group: 'Stickers and labels', anchor: 'print', tiers: 'sign', minTotal: 15, fills: 'art',
-    facts: 'Your name and number, seen every day · printed on magnetic sheet, cut to shape · from 10 · sticks to steel only',
+    facts: 'Your name and number, seen every day · printed on magnetic sheet, cut to shape · sticks to steel only',
     tile: 'Your name and number on their fridge',
     fitted: 'Ready to use: straight onto the fridge.',
     steps: [
@@ -489,7 +489,7 @@
       { t: 'colour', id: 'acc', label: 'Second colour', palette: 'print', v: KINDS.Trade.acc, custom: true, when: typed },
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', when: function (s) { return !typed(s); }, help: 'A picture or a PDF. Keep words 5 mm in from the edge.' },
       { t: 'picker', id: 'shape', label: 'Size and shape', v: '9 × 5.5 cm', opts: [['9 × 5.5 cm', 'Rounded corners', '', '', MAGPICS['9 × 5.5 cm']], [ROUND, '8 cm across', '', '', MAGPICS[ROUND]], ['10 × 7 cm', 'Rounded corners', '', '', MAGPICS['10 × 7 cm']]], help: 'All three cost the same.' },
-      { t: 'qty', v: 50, min: 10, presets: [25, 50, 100, 250] },
+      { t: 'qty', v: 50, presets: [1, 10, 25, 50, 100, 250] },
       { t: 'info', html: function () { return '<b>Sticks to steel only.</b> Wooden fronts and some stainless steel won’t hold a magnet. Not for vehicles: <a href="/pages/' + ((VED.HANDLES || {})['magnetic-signs'] ? '' : 'design-online?p=') + 'magnetic-signs">magnetic signs</a> are made for those.'; } },   /* its own page as soon as there is one */
       { t: 'confirm', id: 'ok', text: MADE, when: typed },
       { t: 'confirm', id: 'ok', text: ARTOK.text, when: function (s) { return !typed(s); } }

@@ -80,7 +80,7 @@
             assign ve_opt = ve_letters | times: 0.72 | plus: 3
           endif
         -%}
-        <fieldset class="js product-form__input product-form__input--pill{% if ve_short %} is-short{% endif %}" style="--n:{{ ve_n }};--m:{{ ve_m }};--k:{{ ve_k }};--opt:{{ ve_opt }}rem">
+        <fieldset class="js product-form__input product-form__input--pill{% if ve_short %} is-short{% endif %}{% if option.name == 'How many' %} ve-native{% endif %}" style="--n:{{ ve_n }};--m:{{ ve_m }};--k:{{ ve_k }};--opt:{{ ve_opt }}rem">
           <legend class="form__label">{{ option.name }}</legend>
           {% render 'product-variant-options',
             product: product,

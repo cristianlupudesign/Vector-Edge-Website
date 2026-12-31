@@ -228,7 +228,7 @@
     PRICE.tiers.forEach(function (t, i) {
       var at = VEPiece.quote(raw, t[0]), next = PRICE.tiers[i + 1];
       rows[i].classList.toggle('is-active', q.qty >= t[0] && (!next || q.qty < next[0]));
-      rows[i].innerHTML = at.variant === null ? '<b>' + t[0] + '</b><span>by quote</span>' : '<b>' + t[0] + ' for ' + neat(at.total) + '</b>' + (t[0] > 1 ? '<span>' + neat(at.each) + ' each</span>' : '');
+      rows[i].innerHTML = at.variant === null ? '<b>' + t[0] + '</b><span>by quote</span>' : t[0] > 1 ? '<b>' + t[0] + ' at ' + neat(at.each) + ' each</b><span>' + neat(at.total) + ' in total</span>' : '<b>1 for ' + neat(at.total) + '</b>';
     });
     $('rp-caption').textContent = size + ', next to a phone. 3 mm acrylic with an NFC chip and a QR code, the print sealed behind the face.';
     $('ve-rpe-add').firstElementChild.textContent = q.variant === null ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the Change' : 'Add to Cart';

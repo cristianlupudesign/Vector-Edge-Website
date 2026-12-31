@@ -255,10 +255,6 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     </div>
   {%- endunless -%}
 
-  {%- if kind == 'sticker' -%}
-    <p class="ve-pf__hint">One pack is the number you picked above. Leave the quantity below at 1 unless you want more packs.</p>
-  {%- endif -%}
-
   <div class="ve-pf__later">
     <label class="ve-check"><input type="checkbox" id="ve-pf-later-{{ section.id }}" name="properties[Details]" value="To follow after ordering" form="{{ pf }}"><span>I’ll send my details after I order</span></label>
     <p class="ve-pf__hint" hidden>That’s fine. Reply to your order email, or WhatsApp 07348 580 359. We start once we have them and you’ve approved your proof.</p>
@@ -320,23 +316,27 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   function isOther() { return picked().some(function (v) { return /^other/i.test(v); }); }
   function gbp(p) { return '£' + (p / 100).toFixed(2).replace(/\.00$/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function qty() { return sec.querySelector('.quantity__input'); }
-  /* on the Add to cart button: the option the form will send x the quantity, so it is always what will be charged */
+  /* the "How many" box (ve-each.liquid) knows what any number costs, each one cheaper when more are bought */
+  function each() { return sec.veEach; }
+  /* on the Add to cart button: what will be charged. Without that box: the option the form will send x the quantity */
   var COST = { {%- for v in product.variants -%}"{{ v.id }}":{{ v.price }}{% unless forloop.last %},{% endunless %}{%- endfor -%} };
   function price() {
     var f = form(), b = f && f.querySelector('[type="submit"]'), c = b && COST[f.querySelector('[name="id"]').value], e = b && b.querySelector('.ve-btn-price');
-    if (!c) { if (e) e.textContent = ''; return; }
+    var t = each() ? each().text() : c ? gbp(c * Math.max(1, parseInt((qty() || {}).value, 10) || 1)) : '';
+    if (!b || (!e && !t)) return;
     if (!e) { e = document.createElement('span'); e.className = 've-btn-price'; b.appendChild(e); }
-    e.textContent = '\u00a0· ' + gbp(c * Math.max(1, parseInt((qty() || {}).value, 10) || 1));
+    e.textContent = t && '\u00a0· ' + t;
   }
+  function cost(name) { return each() ? each().cost(name) : PRICES[TITLES.indexOf(name)]; }
 
   /* on every other option: what it adds or takes off, as the designers show it ("+£75"). Nothing when the price stays the same */
   function tags() {
     all('variant-selects', sec).forEach(function (vs) {
-      var sets = all('fieldset', vs), on = sets.map(function (f) { return (f.querySelector('input:checked') || {}).value; }), now = PRICES[TITLES.indexOf(on.join(' / '))];
+      var sets = all('fieldset', vs), on = sets.map(function (f) { return (f.querySelector('input:checked') || {}).value; }), now = cost(on.join(' / '));
       sets.forEach(function (f, i) {
         all('input', f).forEach(function (r) {
           var l = r.nextElementSibling, want = on.slice(), d, t, e; if (!l || l.nodeName !== 'LABEL') return;
-          want[i] = r.value; d = PRICES[TITLES.indexOf(want.join(' / '))] - now; t = d ? (d > 0 ? '+' : '−') + gbp(Math.abs(d)) : ''; e = l.querySelector('.ve-opt-price');
+          want[i] = r.value; d = cost(want.join(' / ')) - now; t = d && !(each() || {}).big ? (d > 0 ? '+' : '−') + gbp(Math.abs(d)) : ''; e = l.querySelector('.ve-opt-price');
           if (!e && t) { e = document.createElement('span'); e.className = 've-opt-price'; l.appendChild(e); }
           if (e) { e.textContent = t; e.hidden = !t; }
         });
@@ -427,7 +427,8 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     out.hidden = !r.n;
     if (!r.n) return;
     if (q && +q.value !== r.n) { q.value = r.n; q.dispatchEvent(new Event('change', { bubbles: true })); }
-    out.textContent = r.text + ' is ' + r.n + (r.n === 1 ? ' vehicle' : ' vehicles') + '. We’ve set the quantity to ' + r.n + ': ' + gbp(UNIT * r.n) + '.';
+    var p = !each() ? UNIT * r.n : each().big ? 0 : each().total();
+    out.textContent = r.text + ' is ' + r.n + (r.n === 1 ? ' vehicle' : ' vehicles') + '. We’ve set “How many vehicles” to ' + r.n + (p ? ': ' + gbp(p) : '') + '.';
   }
 
   box.addEventListener('input', function (ev) {
@@ -469,7 +470,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     if (r.bad) { stop(); say(byName('Last number'), r.bad); byName('Last number').focus(); return; }
     if (r.n && q && +q.value !== r.n) {
       stop();
-      say(byName('Last number'), 'Check this: ' + r.text + ' is ' + r.n + ' vehicles, but the quantity below says ' + q.value + '. Change one so they match.');
+      say(byName('Last number'), 'Check this: ' + r.text + ' is ' + r.n + ' vehicles, but “How many vehicles” says ' + q.value + '. Change one so they match.');
       byName('Last number').focus(); return;
     }
   }, true);
@@ -486,6 +487,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
 
   /* the theme swaps the whole picker for a new one after every choice */
   var pick = sec.querySelector('variant-selects'); if (pick) { tags(); new MutationObserver(tags).observe(pick.parentNode, { childList: true }); }
+  if (each()) each().then = function () { price(); tags(); };
   sync();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', price); else price();
 })();

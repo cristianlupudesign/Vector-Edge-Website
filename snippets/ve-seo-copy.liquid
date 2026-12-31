@@ -10,9 +10,9 @@
   shorter. The longest is 60 with the name. seo_desc: 155 characters or fewer.
   ved_name: the designer's name, shown as the page heading, in the page trail and in the links to it. The same name stands in
   ve-designer-tile, in LINKS in ve-seo-block and as `name` in ve-designer-products-*.js: change all four together.
-  price_from is one piece at the smallest size, read from the product code. Where a
-  product has a minimum order it is the price each at that minimum. The same price
-  stands in ve-designer-tile and ve-designer-options: change all three together.
+  price_from is one piece at the smallest size, read from the product code: everything is sold by the piece, and each
+  one costs less when more are bought, so never write the price of a pack. Labels in a run start higher (service labels at 25).
+  The same price stands in ve-designer-tile and ve-designer-options: change all three together.
 {%- endcomment -%}
 {%- assign h1 = '' -%}{%- assign h2 = '' -%}{%- assign ved_name = '' -%}{%- assign intro = '' -%}{%- assign points = '' -%}{%- assign specs = '' -%}{%- assign faqs = '' -%}{%- assign related = '' -%}{%- assign price_from = '' -%}
 {%- case key -%}
@@ -148,16 +148,16 @@
   {%- assign price_from = "10" -%}
 
 {%- when 'hard-hat-stickers' -%}
-  {%- assign seo_title = "Hard Hat Stickers with Your Logo, Minimum 10" -%}
-  {%- assign seo_desc = "Hard hat stickers with your logo, a role like FIRST AIDER, or a name on each from your crew list. Shown on a hat. From £1.70 each, minimum 10." -%}
+  {%- assign seo_title = "Hard Hat Stickers with Your Logo" -%}
+  {%- assign seo_desc = "Hard hat stickers with your logo, a role like FIRST AIDER, or a name on each from your crew list. Shown on a hat. From £10, ten at £1.70 each." -%}
   {%- assign h1 = "Hard hat stickers with your logo" -%}
   {%- assign ved_name = "Hard hat stickers" -%}
   {%- assign intro = "<p>Your logo on every helmet on site. Printed on tough vinyl for the smooth parts of the shell, and laminated if you want it, to stand up to scratches, rain and cleaning. Upload the logo, type a role such as FIRST AIDER, or paste your crew list for a name on each. Pick the shape and width, and see it on a hard hat in your colour.</p><p>Cut it to a rectangle, circle or band, or die-cut it to the shape of your logo. Reflective versions show up in headlights and torchlight for night work and traffic management.</p>" -%}
-  {%- assign points = "Your logo, words such as FIRST AIDER, or a name on each|Rectangle, circle, band, or die-cut to your logo|Any width from 30 to 120 mm|Lamination, yes or no|Standard or reflective film|Minimum ten, and each one costs less as you order more" -%}
-  {%- assign specs = "Width::30–120 mm, the height follows the shape|Shapes::Rectangle, circle, band, die-cut (+15%)|Lamination::Yes or no, adds 30%|Film::White vinyl; reflective doubles the price|Goes on::Smooth, flat or gently curved parts of the hat, clear of ribs and vents|Minimum::10 stickers; with names, any list from £10|Artwork::Your logo, words you type, or a list of names|Lead time::2–3 working days" -%}
+  {%- assign points = "Your logo, words such as FIRST AIDER, or a name on each|Rectangle, circle, band, or die-cut to your logo|Any width from 30 to 120 mm|Lamination, yes or no|Standard or reflective film|One or as many as you need, and each one costs less as you order more" -%}
+  {%- assign specs = "Width::30–120 mm, the height follows the shape|Shapes::Rectangle, circle, band, die-cut (+15%)|Lamination::Yes or no, adds 30%|Film::White vinyl; reflective doubles the price|Goes on::Smooth, flat or gently curved parts of the hat, clear of ribs and vents|How many::From one; each costs less as you order more|Artwork::Your logo, words you type, or a list of names|Lead time::2–3 working days" -%}
   {%- assign faqs = "What is die-cut?::Cut to the shape of your logo instead of a set shape, so the height follows your logo. It adds 15%.|Should I laminate them?::For site use, yes. The clear layer stands up to scratches, rain and cleaning. It adds 30%.|Do they stay on a curved hat?::Yes, on the smooth, gently curved parts: the front and the sides. Keep clear of ribs, vents and sharp bends, and press from the centre outwards. The rounder the hat, the smaller the sticker should be.|Are stickers allowed on hard hats?::Ask before you order. HSE’s general guide to protective equipment (L25) says not to put stickers on head protection, and each hat maker has its own rule. So check the maker’s instructions and your site’s rule first. We supply the stickers, not the hats.|Can I have a role instead of a logo?::Yes. Pick Words only and type it, such as FIRST AIDER or FIRE MARSHAL, up to two lines. For a different name on each hat, pick A name on each and paste your list.|Can I put these on a motorbike or kart helmet?::Only if its maker allows it, so ask them first. Stickers and glue can damage some plastic shells, and the damage may not show. Never on the visor, over damage, or over the approval label.|Reflective or standard?::Reflective for traffic management, rail and night work. Standard for everyone else." -%}
   {%- assign related = "site-boards,id-labels,workwear,sticker" -%}
-  {%- assign price_from = "1.70" -%}
+  {%- assign price_from = "10" -%}
 
 {%- when 'id-labels' -%}
   {%- assign seo_title = "Asset Labels & Tags with Numbers, Barcodes or QR" -%}
@@ -185,15 +185,15 @@
 
 {%- when 'qr-codes' -%}
   {%- assign seo_title = "QR Code Stickers: Menu, Payment, Wi-Fi & Reviews" -%}
-  {%- assign seo_desc = "QR code stickers to take payments, share Wi-Fi, open a menu or collect reviews. Your colours and logo, tested on screen. From £1.85 each, minimum 10." -%}
+  {%- assign seo_desc = "QR code stickers to take payments, share Wi-Fi, open a menu or collect reviews. Your colours and logo, tested on screen. From £5, ten at £1.85 each." -%}
   {%- assign h1 = "QR code stickers for menus, payments, Wi-Fi and reviews" -%}
   {%- assign ved_name = "QR code stickers" -%}
-  {%- assign intro = "<p>Pick what the code should do: take a payment, share your Wi-Fi, open your menu, collect reviews, follow you, join your loyalty card, save your contact details, open your website, call you or start a WhatsApp chat. Add a reason to scan, your colours and your logo.</p><p>The code on the page is the real one, so point your phone at the preview and test it before you buy. Order stickers in packs from 10, or one larger window decal.</p>" -%}
-  {%- assign points = "Ten jobs, from payments and Wi-Fi to loyalty cards|Six looks, from a frame to a round badge|Your colours, or one of our sets|Your logo in the middle if you want it|Test it with your phone before you buy|Stickers from 10, window decals from one" -%}
-  {%- assign specs = "Width::4–58 cm|Stickers::Packs from 10|Window decal::From one, from £8|Window fit::Outside the glass, or inside facing out|Code look::Rounded, dots or square" -%}
+  {%- assign intro = "<p>Pick what the code should do: take a payment, share your Wi-Fi, open your menu, collect reviews, follow you, join your loyalty card, save your contact details, open your website, call you or start a WhatsApp chat. Add a reason to scan, your colours and your logo.</p><p>The code on the page is the real one, so point your phone at the preview and test it before you buy. Order one sticker or as many as you need, or a larger window decal.</p>" -%}
+  {%- assign points = "Ten jobs, from payments and Wi-Fi to loyalty cards|Six looks, from a frame to a round badge|Your colours, or one of our sets|Your logo in the middle if you want it|Test it with your phone before you buy|From one sticker, and each one costs less as you order more" -%}
+  {%- assign specs = "Width::4–58 cm|Stickers::From one, from £5|Window decal::From one, from £8|Window fit::Outside the glass, or inside facing out|Code look::Rounded, dots or square" -%}
   {%- assign faqs = "Will it still scan with my logo on it?::Yes. The code is built with extra error correction, so it still scans with your logo over the centre.|How big should it be?::A code scans from about ten times its width, so 10 cm reads from around a metre.|What if my link changes?::The details are printed into the code, so the stickers would need reprinting. Use a link you control. For a menu, keep the address the same and you can change the menu without new stickers.|Can guests join my Wi-Fi with it?::Yes. Phones join with one tap and nobody types anything. Use your guest network, because anyone who scans it can join.|Can it open our loyalty card?::Yes. Paste the sign-up link from the loyalty app you already use. We print the code, the app is not part of it. Change to another app and the stickers need reprinting.|Which colours work?::A phone needs a dark code on a light background, so the code colour is dark colours only." -%}
   {%- assign related = "service-labels,venue-qr,review-plate,nfc-tags" -%}
-  {%- assign price_from = "1.85" -%}
+  {%- assign price_from = "5" -%}
 
 {%- when 'van-designer' -%}
   {%- assign seo_title = "Van Graphics Kits: Design Online, Posted or Fitted" -%}
@@ -358,15 +358,15 @@
   {%- assign price_from = "15" -%}
 
 {%- when 'driving-school' -%}
-  {%- assign seo_title = "Driving School Car Signs, Magnets & Roof Panels" -%}
-  {%- assign seo_desc = "Driving school car signs: door magnets, a rear magnet and printed panels for your roof sign, with your school name, phone and colours. From £15." -%}
-  {%- assign h1 = "Driving school car signs, magnets and roof panels" -%}
-  {%- assign ved_name = "Driving school car signs" -%}
-  {%- assign intro = "<p>Door magnets, a rear magnet and printed panels for your roof sign, all with your school name, phone number and colours. Add a website, a lessons line and your logo.</p><p>The magnets go on and off in seconds, so the car is yours again after the last lesson. Roof panels are printed to fit the roof sign you already have, front and back.</p>" -%}
-  {%- assign points = "Door magnets in pairs|Rear magnet for a steel boot lid or tailgate|Roof sign panels, front and back|Your school name, phone and colours|Manual, automatic or both|Sizes to suit your car" -%}
-  {%- assign specs = "Door magnets::Up to 100 × 50 cm, a pair|Rear magnet::Up to 100 × 50 cm|Roof sign face::20–80 cm wide, 8–30 cm high, two panels|Lessons line::Manual, automatic, both, or none" -%}
-  {%- assign faqs = "Will magnets stick to my car?::They need a flat steel panel. Measure the flat part of the front door, clear of handles and body lines. The rear magnet goes on a steel boot lid or tailgate, not the glass.|Do you supply the roof sign?::No. We print two panels to fit the roof sign you already have. Measure its flat face.|What goes on the roof panels?::Name and phone, so they read at a distance. A website only shows on the magnets.|What about the red L?::It is for show only. Your car still needs proper L plates front and back when a learner drives.|Can you fit them?::Pick Request a fitting quote, and we price it after your order." -%}
-  {%- assign related = "magnetic-signs,fleet-numbers,drive-stickers,social-tag" -%}
+  {%- assign seo_title = "Driving School Roof Sign Panels to Fit Yours" -%}
+  {%- assign seo_desc = "Printed panels for the roof sign you already have, front and back, with your driving school’s name, phone number and colours. From £15 a car." -%}
+  {%- assign h1 = "Printed panels for your driving school roof sign" -%}
+  {%- assign ved_name = "Driving school roof sign panels" -%}
+  {%- assign intro = "<p>Two printed panels, front and back, for the roof sign you already have: your school name, phone number and colours, with a lessons line and your logo if you like.</p><p>Measure the flat face of your sign and we print to that size. If your name or number changes, you only need new panels.</p>" -%}
+  {%- assign points = "Two panels a car, front and back|Printed to the size of your roof sign|Your school name, phone and colours|Manual, automatic or both|Your logo, and a red L if you want one|A second set costs less" -%}
+  {%- assign specs = "Roof sign face::20–80 cm wide, 8–30 cm high|In each set::Two panels, front and back|Lessons line::Manual, automatic, both, or none|Red L::Yes or no" -%}
+  {%- assign faqs = "Do you supply the roof sign?::No. We print two panels to fit the roof sign you already have. Measure its flat face.|What goes on the panels?::Name and phone, so they read at a distance. A lessons line, your logo and a red L if you want them.|What about the red L?::It is for show only. Your car still needs proper L plates front and back when a learner drives.|Can you letter the car as well?::Yes. Van and car lettering puts your name and number on the doors and the back.|Can you fit them?::Pick Request a fitting quote, and we price it after your order." -%}
+  {%- assign related = "vehicle-lettering,fleet-numbers,drive-stickers,social-tag" -%}
   {%- assign price_from = "15" -%}
 
 {%- when 'moped-graphics' -%}
@@ -454,15 +454,15 @@
 
 {%- when 'glow-markers' -%}
   {%- assign seo_title = "Glow in the Dark Stickers, Arrows & Strips" -%}
-  {%- assign seo_desc = "Glow in the dark stickers: dots, exit arrows, switch surrounds, step strips and words. Charge in the light, glow for hours after. Packs from £15." -%}
+  {%- assign seo_desc = "Glow in the dark stickers: dots, exit arrows, switch surrounds, step strips and words. Charge in the light, glow for hours after. From £5.50." -%}
   {%- assign h1 = "Glow in the dark stickers, arrows and strips" -%}
   {%- assign ved_name = "Glow-in-the-dark stickers" -%}
   {%- assign intro = "<p>Dots for steps and door edges, arrows to point the way out, surrounds for light switches, strips for step edges, and your own words cut in glow vinyl. They charge in daylight or room light and glow for hours afterwards.</p><p>A helpful extra for stairs, plant rooms and dark corners, not a replacement for certified fire safety signs or emergency lighting.</p>" -%}
-  {%- assign points = "Marker dots, 50 or 75 mm|Exit arrows, with or without EXIT|Light switch surrounds for standard UK plates|Step edge strips|Your own words, 2 to 30 cm tall|Packs posted flat, strips posted rolled" -%}
-  {%- assign specs = "Dots::50 or 75 mm, packs of 20, 50, 100|Arrows::20 × 7 or 30 × 10 cm, packs of 5, 10, 20|Switch surrounds::Single, double, socket, packs of 5, 10, 20|Strips::25 mm × 50 cm, 25 mm × 1 m, 50 mm × 1 m, packs of 10, 20, 50|Words::2–30 cm letter height" -%}
-  {%- assign faqs = "How does it charge?::In daylight or room light. It glows for hours afterwards.|What does it look like in daylight?::A pale green-cream. In the dark it glows green.|Does it replace fire safety signs?::No. It is a helpful extra, not a replacement for certified fire safety signs or emergency lighting.|Are the strips anti-slip?::No. They are not an anti-slip nosing. Use them for edges, handrails and kerbs.|How is it sold?::In packs, from £15. Your own words are priced per set." -%}
+  {%- assign points = "Marker dots, 50 or 75 mm|Exit arrows, with or without EXIT|Light switch surrounds for standard UK plates|Step edge strips|Your own words, 2 to 30 cm tall|Posted flat, strips posted rolled" -%}
+  {%- assign specs = "Dots::50 or 75 mm, from £5.50|Arrows::20 × 7 or 30 × 10 cm, from £7|Switch surrounds::Single, double, socket, from £7|Strips::25 mm × 50 cm, 25 mm × 1 m, 50 mm × 1 m, from £6|Words::2–30 cm letter height, from £15" -%}
+  {%- assign faqs = "How does it charge?::In daylight or room light. It glows for hours afterwards.|What does it look like in daylight?::A pale green-cream. In the dark it glows green.|Does it replace fire safety signs?::No. It is a helpful extra, not a replacement for certified fire safety signs or emergency lighting.|Are the strips anti-slip?::No. They are not an anti-slip nosing. Use them for edges, handrails and kerbs.|How is it sold?::By the piece, from £5.50, and each one costs less as you order more. One arrow is £7, ten are £2.50 each. Your own words are priced per set." -%}
   {%- assign related = "building-signs,floor-graphics,small-signage" -%}
-  {%- assign price_from = "15" -%}
+  {%- assign price_from = "5.50" -%}
 
 {%- when 'magnetic-signs' -%}
   {%- assign seo_title = "Magnetic Van Signs & Car Signs, Made to Size" -%}
@@ -473,7 +473,7 @@
   {%- assign points = "A pair for left and right, or one sign|30 to 100 cm wide, 20 to 60 cm high|Your words in three looks, or your own artwork|Printed and laminated, with rounded corners|See it on a car or van door, to scale" -%}
   {%- assign specs = "Size::30–100 cm wide, 20–60 cm high|Material::0.85 mm magnetic sheet, printed and laminated|Corners::Rounded|Sold as::A pair, or one sign|Holds on::Flat steel only" -%}
   {%- assign faqs = "Will they stick to my van?::Only to a flat steel panel. Try a fridge magnet on the door first. Aluminium, plastic and fibreglass doors won’t hold a sign.|What size do I need?::60 × 40 cm suits most car doors, 75 × 50 cm and up are for vans. Measure the flat part of your door, clear of the handle, creases and trim.|How do I look after them?::Put them on a clean, dry door, and not on fresh paint. Once a week lift them, wipe the door and the back of the sign, dry both and put them back.|Can they stay on in the car wash?::No. Take them off first, and put them back when the door is dry.|Do they stay on when I drive?::We can’t promise a speed. They hold best lying flat on a clean, dry door, with no crease, trim or dirt under an edge. Check the edges before you set off.|Can left and right be different?::Yes. Pick One sign, press Add This and Do Another, and change what is different. Two single signs cost a little more than a pair." -%}
-  {%- assign related = "vehicle-lettering,driving-school,fleet-numbers" -%}
+  {%- assign related = "vehicle-lettering,fridge-magnets,fleet-numbers" -%}
   {%- assign price_from = "63" -%}
 
 {%- when 'vehicle-lettering' -%}
@@ -489,20 +489,20 @@
   {%- assign price_from = "12" -%}
 
 {%- when 'fridge-magnets' -%}
-  {%- assign seo_title = "Printed Fridge Magnets for Business, from 10" -%}
-  {%- assign seo_desc = "Fridge magnets with your name, phone number and logo. Round, or with rounded corners. Three ready looks or your own artwork. 50 for £61, from 10." -%}
+  {%- assign seo_title = "Printed Fridge Magnets for Your Business" -%}
+  {%- assign seo_desc = "Fridge magnets with your name, phone number and logo. Round, or with rounded corners. Three ready looks or your own artwork. From £15, 50 at £1.22 each." -%}
   {%- assign h1 = "Printed fridge magnets for your business" -%}
   {%- assign ved_name = "Fridge magnets" -%}
   {%- assign intro = "<p>Your number on the fridge, where it gets seen every day. For trades, takeaways, salons and anyone who gets called again. Type your name, a line and your number, add your logo and pick a look, or upload a design of your own.</p><p>You see it on a fridge door, to scale, before you pay. They stick to steel only, and they are not for vehicles.</p>" -%}
-  {%- assign points = "9 × 5.5 cm, 10 × 7 cm or 8 cm round, same price|Three looks: trade, takeaway and salon|Your logo, or your own finished artwork|From 10, and the more you order the less each costs|See it on a fridge door, to scale" -%}
-  {%- assign specs = "Sizes::9 × 5.5 cm, 10 × 7 cm, 8 cm round|Corners::Rounded, 5 mm|Material::Printed magnetic sheet|Quantity::From 10, one design in each order|Sticks to::Steel only, not for vehicles" -%}
-  {%- assign faqs = "Will they stick to every fridge?::Only to steel. A wooden front on a fitted kitchen won’t hold a magnet, and neither will some stainless steel.|Which size should I pick?::9 × 5.5 cm is about the size of a business card, right for a name and a number. Take 10 × 7 cm if you have a longer line or a logo as well. All three cost the same.|Can I use my own design?::Yes. Pick My own artwork and upload a picture or a PDF. Keep words 5 mm in from the edge.|Can I have two different designs?::Yes, each as an order of 10 or more. Press Add This and Do Another, and change the words or the artwork.|Can I put them on my van?::No, they are too small to hold on a vehicle. Magnetic signs are made for doors." -%}
+  {%- assign points = "9 × 5.5 cm, 10 × 7 cm or 8 cm round, same price|Three looks: trade, takeaway and salon|Your logo, or your own finished artwork|One or a boxful: the more you order, the less each one costs|See it on a fridge door, to scale" -%}
+  {%- assign specs = "Sizes::9 × 5.5 cm, 10 × 7 cm, 8 cm round|Corners::Rounded, 5 mm|Material::Printed magnetic sheet|How many::From one, one design in each order|Sticks to::Steel only, not for vehicles" -%}
+  {%- assign faqs = "Will they stick to every fridge?::Only to steel. A wooden front on a fitted kitchen won’t hold a magnet, and neither will some stainless steel.|Which size should I pick?::9 × 5.5 cm is about the size of a business card, right for a name and a number. Take 10 × 7 cm if you have a longer line or a logo as well. All three cost the same.|Can I use my own design?::Yes. Pick My own artwork and upload a picture or a PDF. Keep words 5 mm in from the edge.|Can I have two different designs?::Yes. Press Add This and Do Another, and change the words or the artwork.|Can I put them on my van?::No, they are too small to hold on a vehicle. Magnetic signs are made for doors." -%}
   {%- assign related = "club-stickers,magnetic-signs,qr-codes" -%}
-  {%- assign price_from = "25.90" -%}
+  {%- assign price_from = "15" -%}
 
 {%- when 'site-boards' -%}
   {%- assign seo_title = "Builders’ Site Boards with Your Name & Number" -%}
-  {%- assign seo_desc = "Builders’ site boards in light Correx or 3 mm aluminium, with your name and number. Six ready looks or your own artwork. Five 60 × 40 cm for £65.25." -%}
+  {%- assign seo_desc = "Builders’ site boards in light Correx or 3 mm aluminium, with your name and number. Six ready looks or your own artwork. From £15, five at £13.05 each." -%}
   {%- assign h1 = "Builders’ site boards with your name and number" -%}
   {%- assign ved_name = "Builders’ site boards" -%}
   {%- assign intro = "<p>While you are on a job, the fence can do your advertising. Pick a look for your trade, type your name and number, and see the board on a fence before you buy it.</p><p>Correx is the light, short-term choice for the length of a job. Aluminium is rigid, for a board that stays up.</p>" -%}
@@ -562,7 +562,7 @@
 
 {%- when 'parking-permits' -%}
   {%- assign seo_title = "Numbered Parking Permit Stickers for Windscreens" -%}
-  {%- assign seo_desc = "Parking permit stickers with your site, the year and a number on each, in order or from your list. Inside the windscreen, read from outside. 50 for £73." -%}
+  {%- assign seo_desc = "Parking permit stickers with your site, the year and a number on each, in order or from your list. They go inside the windscreen. 50 at £1.46 each." -%}
   {%- assign h1 = "Numbered parking permit stickers" -%}
   {%- assign ved_name = "Numbered parking permits" -%}
   {%- assign intro = "<p>Permits for a block of flats, a staff car park or a club: the name of your site, what the permit is for, the year or an end date, and a number big enough to read through the windscreen.</p><p>Number them in order, or paste your list with a flat or registration for each. Pick a new colour every year, and one look tells you which permits are out of date.</p>" -%}

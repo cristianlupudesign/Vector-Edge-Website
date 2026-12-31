@@ -142,7 +142,7 @@
       "nested_label": "{{ title }} for {{ parent_title }}",
       "quantity": {
         "label": "Quantity",
-        "ve_packs": "How many packs",
+        "ve_many": "How many",
         "input_label": "Quantity for {{ product }}",
         "increase": "Increase quantity for {{ product }}",
         "decrease": "Decrease quantity for {{ product }}",
@@ -314,6 +314,7 @@
       "ve_remove": "Remove",
       "ve_removed": "Removed:",
       "ve_put_back": "Put it back",
+      "ve_too_big": "Not changed: that is bigger than we take online. Ask us for a quote.",
       "ve_items": "Items",
       "ve_delivery": "UK delivery",
       "ve_free": "Free",

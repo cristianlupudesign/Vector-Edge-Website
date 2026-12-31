@@ -486,7 +486,7 @@
     if (!busy && !VEFiles.swapping()) btn.firstElementChild.textContent = say(ask ? 'askPrice' : 'cart');
     cards('#ss-sheets', CFG.sheets, 'sheet'); cards('#se-bases', CFG.films, 'film'); cards('#se-laminations', CFG.laminates, 'lam');
     $('#ss-nowhite').hidden = S.film === 'standard';
-    all('#ss-qtys .se-tier').forEach(function (b) { var k = +b.dataset.qty, a = quote(k); b.classList.toggle('is-active', k === S.qty); b.innerHTML = a.variant ? '<b>' + k + ' for ' + neat(a.total) + '</b>' + (k > 1 ? '<span>' + neat(a.each) + ' each</span>' : '') : '<b>' + k + '</b><span>' + say('byQuote').toLowerCase() + '</span>'; });
+    all('#ss-qtys .se-tier').forEach(function (b) { var k = +b.dataset.qty, a = quote(k); b.classList.toggle('is-active', k === S.qty); b.innerHTML = a.variant ? (k > 1 ? '<b>' + k + ' at ' + neat(a.each) + ' each</b><span>' + neat(a.total) + ' in total</span>' : '<b>1 for ' + neat(a.total) + '</b>') : '<b>' + k + '</b><span>' + say('byQuote').toLowerCase() + '</span>'; });
     $('#ss-cap').innerHTML = !L ? '' : (S.pics.length ? '' : '<b>' + say('example') + '</b> ') + many(n, 'sticker') + (n ? ', ' + span(L) + ' cm' : '') + ', ' + S.sheet + ', ' + find(CFG.films, S.film).name.toLowerCase() + ', ' + find(CFG.laminates, S.lam).name.toLowerCase() + (S.pics.length ? '' : '. ' + say('example2'));
   }
   function plan() {

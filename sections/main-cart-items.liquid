@@ -25,10 +25,17 @@
 
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
-{%- comment -%} The customer's own design as the line picture: ve-cart-pics.js. The fonts are the designers' own. {%- endcomment -%}
+{%- comment -%}
+  ve_pics: the customer's own design as the line picture, ve-cart-pics.js. The fonts are the designers' own.
+  ve_prices: a line from the "How many" box on a product page (ve-each.liquid). cart.js works out its price each again when the number changes.
+{%- endcomment -%}
 {%- liquid
   assign ve_pics = false
+  assign ve_prices = false
   for item in cart.items
+    if item.properties['_each'] != blank
+      assign ve_prices = true
+    endif
     if item.properties['_design'] != blank or item.properties['_pic'] != blank
       assign ve_pics = true
     endif
@@ -38,6 +45,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo+Narrow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,700;1,700;1,900&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Poppins:wght@600&family=Roboto+Slab:wght@700&display=swap">
   <script src="{{ 've-cart-pics.js' | asset_url }}" defer></script>
 {%- endif -%}
+{%- if ve_prices -%}
+  <script src="{{ 've-piece.js' | asset_url }}" defer></script>
+  <script src="{{ 've-piece-map.js' | asset_url }}" defer></script>
+  <script src="{{ 've-each.js' | asset_url }}" defer></script>
+{%- endif -%}
 {%- assign ve_more_link = section.settings.more_link | default: '/pages/design-online' -%}
 
 <cart-items
@@ -45,6 +57,7 @@
   view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
   data-removed="{{ 'sections.cart.ve_removed' | t | escape }}"
   data-put-back="{{ 'sections.cart.ve_put_back' | t | escape }}"
+  data-too-big="{{ 'sections.cart.ve_too_big' | t | escape }}"
 >
   <div class="page-width">
     <div class="title-wrapper-with-link">
@@ -112,6 +125,19 @@
                       assign ve_swap = item.key | url_encode
                       assign ve_open = ve_edit | append: '&swap=' | append: ve_swap
                     endif
+                    comment
+                      ve_each: how to price another number of this line. ve_n: how many, or how many sets when ve_per pieces make a set
+                    endcomment
+                    assign ve_each = item.properties['_each']
+                    assign ve_per = 1
+                    assign ve_image = item.image
+                    if ve_each != blank
+                      assign ve_rule = ve_each | split: '|'
+                      assign ve_per = ve_rule[3] | plus: 0 | at_least: 1
+                      assign ve_own = all_products[item.properties['_item']]
+                      assign ve_image = ve_own.featured_image | default: item.image
+                    endif
+                    assign ve_n = item.quantity | divided_by: ve_per
                     assign ve_hide = '|Product|Unit price|Price each|Price|Designer price|Quantity (units)|Total units|Number of zones|Colour hex|Area (m²)|'
                     comment
                       ve_tech: facts for the workshop. They go under "More details", so what the customer typed and picked is always in sight
@@ -137,6 +163,10 @@
                   <tr
                     class="cart-item {% if item.parent_relationship.parent != null %}cart-item__nested-line{% endif %}"
                     id="CartItem-{{ item.index | plus: 1 }}"
+                    {% if ve_each != blank %}
+                      data-ve-each="{{ ve_each | escape }}"
+                      data-ve-line="{{ item.properties['_line'] | escape }}"
+                    {% endif %}
                     {% if item.parent_relationship.parent != null %}
                       aria-label="{{- 'products.product.nested_label' | t: title: item.product.title, parent_title: item.parent_relationship.parent.title | escape -}}"
                     {% endif %}
@@ -154,18 +184,18 @@
                             height="113"
                           >
                         </div>
-                      {% elsif item.image %}
-                        {%- capture house -%}{%- render 've-photo-src', image: item.image, ask: true -%}{%- endcapture -%}
+                      {% elsif ve_image %}
+                        {%- capture house -%}{%- render 've-photo-src', image: ve_image, ask: true -%}{%- endcapture -%}
                         {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
                         <a href="{{ ve_open }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
                         <div class="cart-item__image-container gradient {% if item.parent_relationship.parent == null %}global-media-settings{% endif %}">
                           <img
-                            src="{% render 've-photo-src', image: item.image, width: 300 %}"
+                            src="{% render 've-photo-src', image: ve_image, width: 300 %}"
                             class="cart-item__image {% if item.parent_relationship.parent != null %}global-media-settings{% endif %}"
-                            alt="{{ item.image.alt | escape }}"
+                            alt="{{ ve_image.alt | escape }}"
                             loading="lazy"
                             width="150"
-                            height="{% if house != blank %}83{% else %}{{ 150 | divided_by: item.image.aspect_ratio | ceil }}{% endif %}"
+                            height="{% if house != blank %}83{% else %}{{ 150 | divided_by: ve_image.aspect_ratio | ceil }}{% endif %}"
                           >
                         </div>
                       {% endif %}
@@ -204,9 +234,9 @@
                         <div class="product-option">
                           {{ item.original_price | money }}
                         </div>
-                      {%- elsif item.quantity > 1 -%}
+                      {%- elsif ve_n > 1 -%}
                         <div class="product-option">
-                          {%- assign ve_price = item.original_price | money -%}
+                          {%- assign ve_price = item.original_price | times: ve_per | money -%}
                           {{ 'sections.cart.ve_each' | t: price: ve_price }}
                         </div>
                       {%- endif -%}
@@ -283,7 +313,7 @@
                         {%- endif -%}
                       {%- endif -%}
 
-                      {%- if ve_edit != blank -%}
+                      {%- if ve_edit != blank and ve_each == blank -%}
                         <p class="ve-line-links">
                           {%- if ve_line[2] == 'same' -%}
                             <a href="{{ ve_open }}">{{ 'sections.cart.ve_change' | t }}</a>
@@ -366,8 +396,9 @@
 {%- comment -%}
   The number of pieces was priced in the designer, so it is not changed here. The hidden field still sends it: the form has to
   carry one number for every line, or Check out is refused as soon as a design sits above an ordinary product.
+  A line from the "How many" box can be changed (cart.js, vePrice). Its box is not sent with the form, only the hidden number of pieces is.
 {%- endcomment -%}
-{%- if item.product.handle == 've-made-to-order' -%}<span class="ve-qty-fixed">{{ 'sections.cart.ve_pieces' | t: count: item.quantity }}</span><input type="hidden" name="updates[]" value="{{ item.quantity }}" id="Quantity-{{ item.index | plus: 1 }}" data-quantity-variant-id="{{ item.variant.id }}" data-quantity-line-key="{{ item.key }}">{%- else -%}
+{%- if item.product.handle == 've-made-to-order' and ve_each == blank -%}<span class="ve-qty-fixed">{{ 'sections.cart.ve_pieces' | t: count: item.quantity }}</span><input type="hidden" name="updates[]" value="{{ item.quantity }}" id="Quantity-{{ item.index | plus: 1 }}" data-quantity-variant-id="{{ item.variant.id }}" data-quantity-line-key="{{ item.key }}">{%- else -%}
                             <quantity-input class="quantity cart-quantity">
                               {% assign can_update_quantity = item.instructions.can_update_quantity | default: true %}
                               <button
@@ -379,7 +410,7 @@
                                 {% endif %}
                               >
                                 <span class="visually-hidden">
-                                  {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
+                                  {{- 'products.product.quantity.decrease' | t: product: ve_name | escape -}}
                                 </span>
                                 <span class="svg-wrapper">
                                   {{- 'icon-minus.svg' | inline_asset_content -}}
@@ -390,8 +421,13 @@
                                 data-quantity-variant-id="{{ item.variant.id }}"
                                 data-quantity-line-key="{{ item.key }}"
                                 type="number"
-                                name="updates[]"
-                                value="{{ item.quantity }}"
+                                {% if ve_each == blank %}
+                                  name="updates[]"
+                                {% else %}
+                                  name="ve-number"
+                                  form="ve-none"
+                                {% endif %}
+                                value="{{ ve_n }}"
                                 {% # theme-check-disable %}
                                 data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
                                 min="0"
@@ -401,7 +437,7 @@
                                 {% endif %}
                                 step="{{ item.variant.quantity_rule.increment }}"
                                 {% # theme-check-enable %}
-                                aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                                aria-label="{{ 'products.product.quantity.input_label' | t: product: ve_name | escape }}"
                                 id="Quantity-{{ item.index | plus: 1 }}"
                                 data-index="{{ item.index | plus: 1 }}"
                                 {% if can_update_quantity == false %}
@@ -417,13 +453,14 @@
                                 {% endif %}
                               >
                                 <span class="visually-hidden">
-                                  {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
+                                  {{- 'products.product.quantity.increase' | t: product: ve_name | escape -}}
                                 </span>
                                 <span class="svg-wrapper">
                                   {{- 'icon-plus.svg' | inline_asset_content -}}
                                 </span>
                               </button>
                             </quantity-input>
+                            {%- if ve_each != blank -%}<input type="hidden" name="updates[]" value="{{ item.quantity }}">{%- endif -%}
 {%- endif -%}
                           </div>
                           <cart-remove-button

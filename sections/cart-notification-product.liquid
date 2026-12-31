@@ -1,14 +1,25 @@
 {%- if cart != empty -%}
   {%- for item in cart.items -%}
+    {%- comment -%} A line from the "How many" box (ve-each.liquid) is sold through "Made to order": show the product it is for {%- endcomment -%}
+    {%- liquid
+      assign ve_item = item.properties['_item']
+      assign ve_image = item.image
+      assign ve_name = item.product.title
+      if ve_item != blank
+        assign ve_own = all_products[ve_item]
+        assign ve_image = ve_own.featured_image | default: item.image
+        assign ve_name = item.properties['Product'] | default: ve_name
+      endif
+    -%}
     <div id="cart-notification-product-{{ item.key }}" class="cart-item">
-      {%- if item.image -%}
-        {%- capture house -%}{%- render 've-photo-src', image: item.image, ask: true -%}{%- endcapture -%}
+      {%- if ve_image -%}
+        {%- capture house -%}{%- render 've-photo-src', image: ve_image, ask: true -%}{%- endcapture -%}
         <div class="cart-notification-product__image global-media-settings">
           <img
-            src="{% render 've-photo-src', image: item.image, width: 140 %}"
-            alt="{{ item.image.alt | escape }}"
+            src="{% render 've-photo-src', image: ve_image, width: 140 %}"
+            alt="{{ ve_image.alt | escape }}"
             width="70"
-            height="{% if house != blank %}39{% else %}{{ 70 | divided_by: item.image.aspect_ratio | ceil }}{% endif %}"
+            height="{% if house != blank %}39{% else %}{{ 70 | divided_by: ve_image.aspect_ratio | ceil }}{% endif %}"
             loading="lazy"
           >
         </div>
@@ -19,13 +30,19 @@
         {%- endif -%}
         <div class="cart-notification-product__title">
           <h3 class="cart-notification-product__name h4">
-            {{- item.product.title | escape -}}
+            {{- ve_name | escape -}}
           </h3>
           {% assign modal_id = 'CartDisclosureModal-notification-' | append: item.key | replace: ':', '-' %}
           {%- render 'cart-disclosure-indicator', product: item.product, modal_id: modal_id -%}
         </div>
         <dl>
-          {%- unless item.product.has_only_default_variant -%}
+          {%- if ve_item != blank and item.properties['How many'] == blank -%}
+            <div class="product-option">
+              <dt>{{ 'products.product.quantity.ve_many' | t }}:</dt>
+              <dd>{{ item.quantity }}</dd>
+            </div>
+          {%- endif -%}
+          {%- unless item.product.has_only_default_variant or ve_item != blank -%}
             {%- for option in item.options_with_values -%}
               <div class="product-option">
                 <dt>{{ option.name }}:</dt>
@@ -35,6 +52,7 @@
           {%- endunless -%}
           {%- for property in item.properties -%}
             {%- assign property_first_char = property.first | slice: 0 -%}
+            {%- if ve_item != blank and property.first == 'Product' -%}{%- continue -%}{%- endif -%}
             {%- if property.last != blank and property_first_char != '_' -%}
               <div class="product-option">
                 <dt>{{ property.first }}:</dt>

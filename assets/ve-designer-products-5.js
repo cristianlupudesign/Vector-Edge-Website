@@ -164,7 +164,7 @@
   VED.register('qr-codes', {
     name: 'QR code stickers', group: 'Stickers and labels', anchor: 'print', minTotal: 5,
     tiers: function (s) { return s.use === 'Stickers' && s.sz_w <= 20 ? 'qr' : 'sign'; },
-    facts: 'A QR code that does a job: take payments, share your Wi-Fi, open your menu, collect reviews · in your colours, with your logo · scan it on this page before you buy · from £8 for one small window decal, stickers from 10', tile: 'Payments, Wi-Fi, menus, reviews: designed, and tested on screen before you buy',
+    facts: 'A QR code that does a job: take payments, share your Wi-Fi, open your menu, collect reviews · in your colours, with your logo · scan it on this page before you buy · stickers from £5, a small window decal from £8', tile: 'Payments, Wi-Fi, menus, reviews: designed, and tested on screen before you buy',
     steps: [
       { t: 'picker', id: 'aim', label: 'What should it do', v: 'Review us', opts: function () { return Object.keys(PURPOSE).map(function (k) { var i = ICON[PURPOSE[k].icon]; return [k, '', '', '', '<g transform="translate(36 16) scale(1.16)" ' + (i[0] === 'f' ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + '><path d="' + i[1] + '"/></g>']; }); } }
     ].concat(linkSteps, [
@@ -185,10 +185,10 @@
       { t: 'colour', id: 'ink', label: 'Code colour', v: 'Black', palette: 'qrink', custom: true, when: mine, help: 'Dark colours only. A phone needs a dark code on a light background.' },
       { t: 'chips', id: 'mod', label: 'Code look', v: 'Rounded', opts: ['Rounded', 'Dots', 'Square'] },
       { t: 'upload', id: 'logo', label: 'Logo in the middle', opt: true, cap: 'Upload logo', prop: 'Centre logo', minpx: 300, help: 'Optional. The code is built with extra error correction, so it still scans with your logo over the centre.' },
-      { t: 'cards', id: 'use', label: 'What you need', v: 'Stickers', opts: [['Stickers', 'Packs from 10 · counters, menus, packaging, vans'], ['Window decal', 'One larger code for the shop or van window']] },
+      { t: 'cards', id: 'use', label: 'What you need', v: 'Stickers', opts: [['Stickers', 'Counters, menus, packaging, vans'], ['Window decal', 'One larger code for the shop or van window']] },
       { t: 'size', id: 'sz', label: 'Width', presets: [[5], [7.5], [10], [15], [20], [30]], fields: [{ k: 'w', l: 'Width', v: 10, min: 4, max: CUT, step: .5, why: 'the widest we cut' }], help: 'A code scans from about ten times its width, so 10 cm reads from around a metre.' },
       { t: 'chips', id: 'fit', label: 'Where it goes', v: 'Outside the glass', opts: ['Outside the glass', 'Inside, facing out'], when: function (s) { return s.use === 'Window decal'; }, help: 'Inside, facing out is printed in reverse with white behind, so it reads from the street and can’t be picked off.' },
-      { t: 'qty', v: 10, min: function (s) { return s.use === 'Stickers' ? 10 : 1; }, presets: function (s) { return s.use === 'Stickers' ? [10, 25, 50, 100] : [1, 2, 5]; } },
+      { t: 'qty', v: 10, presets: function (s) { return s.use === 'Stickers' ? [1, 5, 10, 25, 50, 100] : [1, 2, 5]; } },
       { t: 'info', html: 'The details are printed into the code. If a link ever changes the stickers need reprinting, so use one you control. <b>Point your phone at the preview to test it.</b>' },
       { t: 'confirm', id: 'ok', text: 'I’ve scanned the preview and it does the right thing. I own any logo I’ve uploaded.' }
     ]),
@@ -202,7 +202,6 @@
     unit: function (s) { return ramp(s.use === 'Stickers' ? STK : WIN, s.sz_w); },
     check: function (s, api) {
       var out = [], data = payload(s), th = theme(s, api), k = aim(s).kind;
-      if (s.use === 'Stickers' && s.qty < 10) out.push({ level: 'error', msg: 'Stickers come in packs of 10 or more.' });
       var typed = function (v) { return String(v || '').trim(); }, no = k !== 'vcard' ? '' : typed(s.vtel) && !digits(s.vtel) ? 'a phone number' : typed(s.vmail) && !/^\S+@\S+\.\S+$/.test(typed(s.vmail)) ? 'an email address' : typed(s.vweb) && !link(s.vweb) ? 'a web address' : '';
       if (no) out.push({ level: 'error', msg: 'That doesn’t look like ' + no + ' yet.' });
       else if (!data && (s.url || s.phone || s.ssid || s.vname)) out.push({ level: 'error', msg: k === 'tel' || k === 'wa' ? 'That doesn’t look like a phone number yet.' : k === 'wifi' ? 'Add the network name.' : k === 'vcard' ? 'Add a phone number or an email to go with the name.' : 'That doesn’t look like a web address yet.' });

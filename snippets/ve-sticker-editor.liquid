@@ -471,7 +471,7 @@
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const from = CONFIG.tiers[el.dataset.idx].min, at = VEPiece.quote(rawTotal, from);
       el.classList.toggle('is-active', Number(el.dataset.idx) === idx);
-      el.innerHTML = '<b>' + from + ' for ' + neat(at.total) + '</b>' + (from > 1 ? '<span>' + neat(at.each) + ' each</span>' : '');
+      el.innerHTML = from > 1 ? '<b>' + from + ' at ' + neat(at.each) + ' each</b><span>' + neat(at.total) + ' in total</span>' : '<b>1 for ' + neat(at.total) + '</b>';
     });
   }
 

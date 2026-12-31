@@ -289,7 +289,7 @@
   };
   VED.register('site-boards', {
     name: 'Builders’ site boards', group: G, anchor: 'board', tiers: 'sign', minTotal: 15, fills: 'art',
-    facts: 'Your name and number on the fence · six ready looks, or your own artwork · light Correx for the length of a job, 3 mm aluminium to stay up · holes included · five 60 × 40 cm boards for £65.25', tile: 'Your name and number for a fence or a scaffold, on Correx or aluminium',
+    facts: 'Your name and number on the fence · six ready looks, or your own artwork · light Correx for the length of a job, 3 mm aluminium to stay up · holes included · 60 × 40 cm from £15, five at £13.05 each', tile: 'Your name and number for a fence or a scaffold, on Correx or aluminium',
     steps: [
       { t: 'picker', id: 'look', label: 'Look', ask: 'Pick a look', v: L6[0], help: 'Change it any time: your words stay.', opts: function () {
         return L6.map(function (L) { return [L, '', '', '', svg(face({ look: L, name: 'KERVO', line: 'Name and number', phone: PHONE, web: '', col: LOOK[L].a, acc: LOOK[L].b, big: BIG[0] }, null, 60, 37), 4, 1, 1.53)]; }).concat([[MINE, '', '', '', '<rect x="4" y="1" width="92" height="57" fill="#fff"/><path d="M4 58V44l24-19 20 17 14-10 34 26z" fill="#9FB0C8"/><circle cx="72" cy="17" r="7" fill="#F5C501"/>']]);

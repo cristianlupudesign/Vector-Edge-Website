@@ -90,6 +90,8 @@
             class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
           >
             {%- assign product_form_id = 'product-form-' | append: section.id -%}
+            {%- comment -%} The "How many" box: single pieces, each one cheaper when more are bought. It stands under the options and takes the place of the Quantity box. {%- endcomment -%}
+            {%- capture ve_each -%}{%- render 've-each', product: product, section_id: section.id, form_id: product_form_id -%}{%- endcapture -%}
 
             {%- for block in section.blocks -%}
               {%- case block.type -%}
@@ -133,8 +135,8 @@
                         {{ 'products.product.taxes_included' | t }}
                       {%- elsif cart.duties_included -%}
                         {{ 'products.product.duties_included' | t }}
-                      {%- endif -%}
-                      {%- if shop.shipping_policy.body != blank -%}
+                      {%- endif %}
+                      {% if shop.shipping_policy.body != blank -%}
                         {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
                       {%- endif -%}
                     </div>
@@ -234,6 +236,7 @@
                     </details>
                   </div>
                 {%- when 'quantity_selector' -%}
+                  {%- if ve_each == blank -%}
                   <div
                     id="Quantity-Form-{{ section.id }}"
                     class="product-form__input product-form__quantity{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} product-form__quantity-top{% endif %}"
@@ -245,15 +248,11 @@
                       | item_count_for_variant: product.selected_or_first_available_variant.id
                     -%}
                     {% # theme-check-enable %}
-                    {%- assign ve_qty_label = 'products.product.quantity.label' | t -%}
-                    {%- if product.options contains 'Quantity' or product.options contains 'Pack' -%}
-                      {%- assign ve_qty_label = 'products.product.quantity.ve_packs' | t -%}
-                    {%- endif -%}
                     <span class="visually-hidden" id="quantity-label-{{ section.id }}">
                       {%- if cart_qty > 0 -%}
                         {{- 'products.product.quantity.in_cart_aria_label' | t: quantity: cart_qty -}}
                       {%- else -%}
-                        {{- ve_qty_label -}}
+                        {{- 'products.product.quantity.label' | t -}}
                       {%- endif -%}
                     </span>
                     <label
@@ -261,7 +260,7 @@
                       for="Quantity-{{ section.id }}"
                       aria-labelledby="quantity-label-{{ section.id }}"
                     >
-                      <span aria-hidden="true">{{ ve_qty_label }}</span>
+                      <span aria-hidden="true">{{ 'products.product.quantity.label' | t }}</span>
                       <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}" aria-hidden="true">
                         {%- render 'loading-spinner' -%}
                         <span
@@ -464,6 +463,7 @@
                       </volume-pricing>
                     {%- endif -%}
                   </div>
+                  {%- endif -%}
                 {%- when 'popup' -%}
                   <modal-opener
                     class="product-popup-modal__opener quick-add-hidden"
@@ -500,6 +500,7 @@
                     block: block,
                     product_form_id: product_form_id
                   %}
+                  {{ ve_each }}
                 {%- when 'buy_buttons' -%}
                   {%- render 'buy-buttons',
                     block: block,

@@ -66,23 +66,23 @@
   VED.DRAFT = [];
 
   /* Price line on each tile. Same figures as price_from in snippets/ve-seo-copy.liquid: change both together.
-     Hard hat stickers start at 10, so the line gives the price of 10, not of one. */
+     Everything is sold by the piece: the line gives the price of one at the smallest size (labels in a run start higher). */
   VED.FROM = {
-    'magnetic-signs': 'A pair from £63', 'vehicle-lettering': 'From £12', 'fridge-magnets': 'From £25.90',
+    'magnetic-signs': 'A pair from £63', 'vehicle-lettering': 'From £12', 'fridge-magnets': 'From £15',
     'site-boards': 'From £15',
     'price-lists': 'From £16',
     'show-boards': 'From £29.85',
     'service-labels': 'From £15',
     'weight-stack-labels': 'From £15',
     'parking-permits': 'From £15',
-    'id-labels': 'From £15', 'window-posters': 'From £8', 'window-lettering': 'From £12', 'cut-vinyl': 'From £6.50', canvas: 'From £16', 'hard-hat-stickers': '10 from £17',
-    sticker: 'From £5', 'qr-codes': 'From £8', 'nfc-tags': 'From £12', 'two-sided-stickers': 'From £10', 'review-plate': 'From £19.50', 'social-tag': 'From £5',
+    'id-labels': 'From £15', 'window-posters': 'From £8', 'window-lettering': 'From £12', 'cut-vinyl': 'From £6.50', canvas: 'From £16', 'hard-hat-stickers': 'From £10',
+    sticker: 'From £5', 'qr-codes': 'From £5', 'nfc-tags': 'From £12', 'two-sided-stickers': 'From £10', 'review-plate': 'From £19.50', 'social-tag': 'From £5',
     'opening-hours': 'From £25', 'frosted-graphics': 'From £18', 'frosted-decals': 'From £14', 'one-way-vision': 'From £20', 'glass-door-bands': 'From £15',
     van: 'From £169', 'fleet-numbers': 'From £15', 'drive-stickers': 'From £15', 'vehicle-check-qr': 'From £15', 'cab-height': 'From £15', 'driving-school': 'From £15', 'delivery-box': 'From £15',
     'moped-graphics': 'Free mockup and price', '4x4': 'Free mockup and price',
-    'small-signage': 'From £9', 'building-signs': 'From £15', 'acrylic-plaques': 'From £41.50', 'floor-graphics': 'From £15', 'venue-qr': 'From £15', 'glow-markers': 'From £15',
+    'small-signage': 'From £9', 'building-signs': 'From £15', 'acrylic-plaques': 'From £41.50', 'floor-graphics': 'From £15', 'venue-qr': 'From £15', 'glow-markers': 'From £5.50',
     banner: 'From £18', workwear: 'From £35', 'kit-numbers': 'From £15', 'marshal-vests': 'From £20', 'club-stickers': 'From £15',
-    'magnetic-signs': 'A pair from £63', 'vehicle-lettering': 'From £12', 'fridge-magnets': 'From £25.90', 'site-boards': 'From £15', 'price-lists': 'From £16', 'show-boards': 'From £29.85', 'service-labels': 'From £15', 'weight-stack-labels': 'From £15', 'parking-permits': 'From £15', 'sticker-sheets': 'From £12', 'van-trades': 'From £169', 'car-canvas': 'From £16'
+    'magnetic-signs': 'A pair from £63', 'vehicle-lettering': 'From £12', 'fridge-magnets': 'From £15', 'site-boards': 'From £15', 'price-lists': 'From £16', 'show-boards': 'From £29.85', 'service-labels': 'From £15', 'weight-stack-labels': 'From £15', 'parking-permits': 'From £15', 'sticker-sheets': 'From £12', 'van-trades': 'From £169', 'car-canvas': 'From £16'
   };
   /* All designers page: every designer in its own group (price lists stand in two: made for the window and as a board). A string is a designer
      run by this engine; an object is an editor with its own page (q = what opens it while that page is

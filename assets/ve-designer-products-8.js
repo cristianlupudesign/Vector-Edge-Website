@@ -1,6 +1,6 @@
 /* ============================================================
    VECTOR EDGE - DESIGNER PRODUCTS 8: DRIVING SCHOOLS, CLUBS AND EVENTS
-   Driving school signs, and one designer for numbered club stickers
+   Driving school roof sign panels, and one designer for numbered club stickers
    and event plates. Printed on white, so no white ink is needed;
    cut to shape, so every piece stays inside the 58 cm cut limit.
    PRICING in each `unit` is a first pass - review before go-live.
@@ -36,88 +36,53 @@
     return f.onWhite;
   };
 
-  /* ================= Driving school signs =================
-     Door magnets, a rear magnet and printed panels for the roof sign the instructor already
-     has. One set per car. */
-  var PARTS = ['Door magnets (pair)', 'Rear magnet', 'Roof sign panels'];
-  var has = function (s, p) { return s.parts.indexOf(p) > -1; };
-  /* one sign face, w x h in its own units: white, name in the main colour, phone on a colour bar */
-  function dsFace(s, api, w, h, roof) {
+  /* ================= Driving school roof sign panels =================
+     Two printed panels, front and back, for the roof sign the instructor already has. One set per car.
+     No magnets for driving schools since 31 December 2026. */
+  /* one face, w x h in its own units: white, name in the main colour, phone on a colour bar */
+  function dsFace(s, api, w, h) {
     var main = api.colour(s.col, 'print').hex, acc = api.colour(s.acc, 'print').hex, f = api.file('logo'), o = '<rect width="' + w + '" height="' + h + '" fill="#FFFFFF"/>';
-    var bar = h * .3, lx = h * .1, top = h - bar;
-    if (roof && s.L === 'Yes') { var q = top * .86; o += '<rect x="' + h * .07 + '" y="' + (top - q) / 2 + '" width="' + q + '" height="' + q + '" fill="#FFFFFF" stroke="#C8102E" stroke-width="' + q * .03 + '"/><path d="M' + (h * .07 + q * .3) + ' ' + ((top - q) / 2 + q * .16) + 'h' + q * .17 + 'v' + q * .5 + 'h' + q * .28 + 'v' + q * .18 + 'h' + -q * .45 + 'z" fill="#C8102E"/>'; lx = q + h * .14; }
-    else if (f && f.url) { var lh = top * .78; o += D.image(f, { x: h * .07, y: (top - lh) / 2, w: lh, h: lh }).replace('slice', 'meet'); lx = lh + h * .14; }
-    var name = s.name || 'Your Driving School', tw = w - lx - h * .1;
-    o += D.text(lx + tw / 2, top * .5 + Math.min(top * .38, D.fit(name, 'Barlow', tw, 200)) * .36, name, Math.min(top * .38, D.fit(name, 'Barlow', tw, 200)), main, 'Barlow');
-    if (s.trans !== 'Don’t show') { var tt = s.trans.toUpperCase() + ' LESSONS', ts = Math.min(top * .16, D.fit(tt, 'Barlow', tw, 100)); o += D.text(lx + tw / 2, top * .86, tt, ts, '#4A4F54', 'Barlow'); }
-    var ph = s.phone || '07700 900000', line = ph + (s.web && !roof ? '   ·   ' + s.web : '');
+    var bar = h * .3, top = h - bar, L = s.L === 'Yes', q = Math.min(top * .86, w * .28), lh = Math.min(top * .78, w * .25), left = h * .1, right = h * .1;
+    if (L) { o += '<rect x="' + h * .07 + '" y="' + (top - q) / 2 + '" width="' + q + '" height="' + q + '" fill="#FFFFFF" stroke="#C8102E" stroke-width="' + q * .03 + '"/><path d="M' + (h * .07 + q * .3) + ' ' + ((top - q) / 2 + q * .16) + 'h' + q * .17 + 'v' + q * .5 + 'h' + q * .28 + 'v' + q * .18 + 'h' + -q * .45 + 'z" fill="#C8102E"/>'; left = q + h * .14; }
+    if (f && f.url) { o += D.image(f, { x: L ? w - h * .07 - lh : h * .07, y: (top - lh) / 2, w: lh, h: lh }).replace('slice', 'meet'); if (L) right = lh + h * .14; else left = lh + h * .14; }
+    var name = s.name || 'Your Driving School', tw = w - left - right, px = Math.min(top * .38, D.fit(name, 'Barlow', tw, 200)), mid = left + tw / 2;
+    o += D.text(mid, top * .5 + px * .36, name, px, main, 'Barlow');
+    if (s.trans !== 'Don’t show') { var tt = s.trans.toUpperCase() + ' LESSONS'; o += D.text(mid, top * .86, tt, Math.min(top * .16, D.fit(tt, 'Barlow', tw, 100)), '#4A4F54', 'Barlow'); }
+    var ph = s.phone || '07700 900000';
     o += '<rect y="' + top + '" width="' + w + '" height="' + bar + '" fill="' + main + '"/><rect y="' + top + '" width="' + w + '" height="' + bar * .12 + '" fill="' + acc + '"/>';
-    return o + D.text(w / 2, top + bar * .74, line, Math.min(bar * .58, D.fit(line, 'Archivo Black', w * .9, 200)), inkOn(main), 'Archivo Black');
+    return o + D.text(w / 2, top + bar * .74, ph, Math.min(bar * .58, D.fit(ph, 'Archivo Black', w * .9, 200)), inkOn(main), 'Archivo Black');
   }
   VED.register('driving-school', {
-    name: 'Driving school car signs', group: GF, anchor: 'print', tiers: 'sign', minTotal: 15,
-    facts: 'Door magnets, a rear magnet and printed panels for your roof sign · your school name, phone and colours · on and off in seconds',
-    tile: 'Magnets and roof sign panels for driving instructors',
+    name: 'Driving school roof sign panels', group: GF, anchor: 'print', tiers: 'sign', minTotal: 15,
+    facts: 'Two printed panels, front and back, for the roof sign you already have · your school name, phone and colours',
+    tile: 'Your name and number, front and back',
     steps: [
-      { t: 'chips', id: 'parts', label: 'What you need', multi: true, v: ['Door magnets (pair)', 'Roof sign panels'], opts: PARTS, help: 'Roof sign panels are printed to fit the roof sign you already have, front and back.' },
       { t: 'text', id: 'name', label: 'School name', v: '', max: 40, ph: 'Pass First Driving School', req: true, reqName: 'your school name' },
       { t: 'text', id: 'phone', label: 'Phone number', v: '', max: 20, ph: '07700 900123', req: true, reqName: 'your phone number', rule: 'phone' },
-      { t: 'text', id: 'web', label: 'Website', opt: true, v: '', max: 48, ph: 'passfirst.co.uk', rule: 'web', help: 'Shown on the magnets. Roof panels keep to name and phone so they read at a distance.' },
+      { t: 'size', id: 'roof', label: 'Roof sign face', fields: [{ k: 'w', l: 'Width', v: 40, min: 20, max: 80, why: 'the widest roof sign face we print online' }, { k: 'h', l: 'Height', v: 15, min: 8, max: 30 }], help: 'Measure the flat face of your roof sign. We print two panels, front and back.' },
       { t: 'chips', id: 'trans', label: 'Lessons line', v: 'Manual & automatic', opts: ['Manual', 'Automatic', 'Manual & automatic', 'Don’t show'] },
       { t: 'upload', id: 'logo', label: 'Logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 600 },
       { t: 'colour', id: 'col', label: 'Main colour', palette: 'print', v: 'Traffic Blue', custom: true },
       { t: 'colour', id: 'acc', label: 'Accent stripe', palette: 'print', v: 'Safety Yellow', custom: true },
-      { t: 'size', id: 'dr', label: 'Door magnet size', presets: [[60, 30], [50, 25], [40, 20]], fields: [{ k: 'w', l: 'Width', v: 60, min: 20, max: 100, why: 'the widest door magnet we make online' }, { k: 'h', l: 'Height', v: 30, min: 10, max: 50, why: 'the tallest door magnet we make online' }], when: function (s) { return has(s, PARTS[0]); }, help: 'Magnets need a flat steel panel. Measure the flat part of the front door, clear of handles and body lines.' },
-      { t: 'size', id: 'rr', label: 'Rear magnet size', presets: [[40, 20], [30, 15]], fields: [{ k: 'w', l: 'Width', v: 40, min: 20, max: 100, why: 'the widest rear magnet we make online' }, { k: 'h', l: 'Height', v: 20, min: 10, max: 50, why: 'the tallest rear magnet we make online' }], when: function (s) { return has(s, PARTS[1]); }, help: 'For a steel boot lid or tailgate, not the glass.' },
-      { t: 'size', id: 'roof', label: 'Roof sign face', fields: [{ k: 'w', l: 'Width', v: 40, min: 20, max: 80, why: 'the widest roof sign face we print online' }, { k: 'h', l: 'Height', v: 15, min: 8, max: 30 }], when: function (s) { return has(s, PARTS[2]); }, help: 'Measure the flat face of your roof sign. We print two panels, front and back.' },
-      { t: 'chips', id: 'L', label: 'Red L on the roof panels', v: 'Yes', opts: ['Yes', 'No'], when: function (s) { return has(s, PARTS[2]); }, help: 'For show only: your car still needs proper L plates front and back when a learner drives.' },
-      { t: 'qty', v: 1, presets: [1, 2, 3, 5], help: 'One set per car.' },
+      { t: 'chips', id: 'L', label: 'Red L on the panels', v: 'Yes', opts: ['Yes', 'No'], help: 'For show only: your car still needs proper L plates front and back when a learner drives.' },
+      { t: 'qty', v: 1, presets: [1, 2, 3, 5], help: 'One set of two panels per car.' },
       SPELL
     ],
-    pieces: function (s) {
-      var out = [];
-      if (has(s, PARTS[0])) out.push(['Door magnet', s.dr_w, s.dr_h, 2, .014]);
-      if (has(s, PARTS[1])) out.push(['Rear magnet', s.rr_w, s.rr_h, 1, .014]);
-      if (has(s, PARTS[2])) out.push(['Roof panel', s.roof_w, s.roof_h, 2, .010]);
-      return out;
-    },
     face: dsFace,
-    /* a pair of door magnets costs the same as on the magnetic signs page (VED.magnetPair, ve-designer-products-15.js) */
-    unit: function (s) { return this.pieces(s).reduce(function (t, p) { return t + (p[0] === 'Door magnet' ? VED.magnetPair(p[1] * p[2]) / 2 : Math.max(p[4] === .010 ? 6 : 10, p[1] * p[2] * p[4])) * p[3]; }, 0); },
-    check: function (s) { return s.parts.length ? [] : [{ level: 'error', msg: 'Pick at least one sign.' }]; },
-    meta: function (s) { return this.pieces(s).map(function (p) { return p[3] + ' × ' + p[0].toLowerCase() + ' ' + p[1] + '×' + p[2]; }).join(' · '); },
-    props: function (s, api) { return { 'Signs in each set': this.pieces(s).map(function (p) { return p[3] + ' x ' + p[0] + ' ' + p[1] * 10 + 'x' + p[2] * 10 + ' mm'; }).join(', '), School: s.name, Phone: s.phone, Website: s.web, Lessons: s.trans, 'Main colour': api.colour(s.col, 'print').name, Accent: api.colour(s.acc, 'print').name, 'Red L on roof panels': has(s, PARTS[2]) ? s.L : '', Magnets: has(s, PARTS[0]) || has(s, PARTS[1]) ? 'Printed, laminated, on 0.85 mm magnetic sheet' : '' }; },
-    /* HOOK for the realistic car: add 'driving-school' to VED.SCENES (ve-designer-scenes.js) and the
-       "On a car" view appears by itself. Plane 0 = the front door, plane 1 = the roof sign (optional). */
+    unit: function (s) { return 2 * Math.max(6, s.roof_w * s.roof_h * .010); },
+    meta: function (s) { return '2 panels ' + s.roof_w + ' × ' + s.roof_h + ' cm'; },
+    props: function (s, api) { return { 'Panels in each set': '2 roof sign panels ' + s.roof_w * 10 + ' x ' + s.roof_h * 10 + ' mm, front and back', School: s.name, Phone: s.phone, Lessons: s.trans, 'Main colour': api.colour(s.col, 'print').name, Accent: api.colour(s.acc, 'print').name, 'Red L': s.L }; },
     photoLabel: 'On a car',
+    /* the photo, and where its roof sign is: VED.SCENES['driving-school'], ve-designer-scenes.js */
     photo: function (s, api) {
       var Z = VED.SCENES && VED.SCENES['driving-school']; if (!Z) return '';
-      var P = this.pieces(s), get = function (n) { return P.filter(function (p) { return p[0] === n; })[0]; };
-      var fit = function (p, Q, roof) { if (!p) return ''; var aw = Q.aw || 600, ah = Q.ah || 600, g = Math.min(1, p[1] / 60), r = D.box(p[1], p[2], aw * g, ah, aw / 2, ah / 2), pw = p[1] * 10, ph = p[2] * 10; return '<g transform="matrix(' + [r.w / pw, 0, 0, r.h / ph, r.x, r.y].join(' ') + ')">' + dsFace(s, api, pw, ph, roof) + '</g>'; };
-      return D.scene('driving-school', Z.planes.map(function (Q, i) { return i ? fit(get('Roof panel'), Q, true) : fit(get('Door magnet'), Q); }));
+      var Q = Z.planes[0], pw = s.roof_w * 10, ph = s.roof_h * 10, r = D.box(pw, ph, Q.aw, Q.ah, Q.aw / 2, Q.ah / 2);
+      return D.scene('driving-school', '<g transform="translate(' + r.x.toFixed(1) + ' ' + r.y.toFixed(1) + ') scale(' + r.k.toFixed(5) + ')">' + dsFace(s, api, pw, ph) + '</g>');
     },
     draw: function (s, api) {
-      var me = this, o = D.frame(false), car = '#D9DEE5', line = '#4B5563';
-      /* schematic hatchback, side on, nose right; ground y = 214 */
-      o += '<rect x="40" y="214" width="520" height="2" fill="rgba(234,240,251,.18)"/><path d="M118 200Q112 160 150 152L222 142Q262 100 304 96L414 94Q446 96 466 140L488 150Q506 160 504 200Z" fill="' + car + '" stroke="' + line + '" stroke-width="2"/>' +
-        '<path d="M236 142Q268 108 304 106L356 105V142ZM364 105L412 104Q434 106 452 140H364Z" fill="#2A3442"/><path d="M360 104V198M246 146V198" stroke="' + line + '" stroke-width="1.2"/>' +
-        [176, 446].map(function (x) { return '<circle cx="' + x + '" cy="196" r="26" fill="#1C2128" stroke="' + line + '" stroke-width="3"/><circle cx="' + x + '" cy="196" r="11" fill="#3A424E"/>'; }).join('');
-      var face = function (p, x, y, w, h, roof) { var pw = p[1] * 10, ph = p[2] * 10; return '<g transform="matrix(' + [w / pw, 0, 0, h / ph, x, y].join(' ') + ')">' + dsFace(s, api, pw, ph, roof) + '</g>'; };
-      var P = this.pieces(s), get = function (n) { return P.filter(function (p) { return p[0] === n; })[0]; };
-      var dm = get('Door magnet'), rp = get('Roof panel'), rm = get('Rear magnet'), k = .9;   /* px per cm on the car */
-      if (dm) { var dw = dm[1] * k * 1.1, dh = dm[2] * k * 1.1; o += face(dm, 300 - dw / 2, 172 - dh / 2, dw, dh); }
-      if (rp) { var rw = Math.min(110, rp[1] * 1.6), rh = rw * rp[2] / rp[1]; o += '<path d="M' + (318 - rw / 2) + ' 96h' + rw + 'l-6 ' + -8 + 'h' + (-rw + 12) + 'z" fill="#B8C0CB"/>' + face(rp, 318 - rw / 2, 88 - rh, rw, rh, true); }
-      if (rm) o += '<path d="M118 196V158Q120 150 132 150" fill="none" stroke="#E5E521" stroke-width="2" stroke-dasharray="4 3"/>' + D.text(130, 140, 'REAR', 10 * D.big, '#E5E521', 'Mono');
-      /* every piece flat, to one scale: no taller than leaves room for the words under it, and no piece gets less width than its own
-         caption, so no two captions touch */
-      var says = function (p) { return p[3] + ' × ' + p[0].toUpperCase() + (D.big > 1.2 ? '' : ' ' + p[1] + '×' + p[2]); }, sum = function (f) { return P.reduce(function (t, p) { return t + f(p); }, (P.length - 1) * 20); };
-      var sc = Math.min(3.4, (520 - (P.length - 1) * 20) / Math.max(1, P.reduce(function (t, p) { return t + p[1]; }, 0)), (136 - 24 * D.big) / Math.max.apply(null, P.map(function (p) { return p[2]; }).concat(1)));
-      var room = function (p) { return Math.max(p[1] * sc, D.wide(says(p), D.px(10))); }, left;
-      while (sum(room) > 520.5 && sc > .2) sc *= .97;
-      left = 300 - sum(room) / 2;
-      P.forEach(function (p) { var w = p[1] * sc, h = p[2] * sc, y = 246, x = left + (room(p) - w) / 2; o += face(p, x, y, w, h, p[0] === 'Roof panel') + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="rgba(234,240,251,.35)"/>' + D.word(x + w / 2, y + h + 5 + 10 * D.big, says(p), 10, '#E5E521'); left += room(p) + 20; });
-      if (!P.length) o += D.text(300, 300, 'PICK THE SIGNS YOU NEED', 16 * D.big, 'rgba(234,240,251,.5)', 'Barlow');
-      return o + D.note('CAR IS A SCHEMATIC · PANELS BELOW ARE TO SCALE', 392);
+      var r = D.box(s.roof_w, s.roof_h, 430, 250, 292, 172);
+      return D.frame(false) + '<rect x="' + (r.x + 4) + '" y="' + (r.y + 5) + '" width="' + r.w + '" height="' + r.h + '" fill="rgba(0,0,0,.4)"/><g transform="translate(' + r.x + ' ' + r.y + ') scale(' + r.k / 10 + ')">' + dsFace(s, api, s.roof_w * 10, s.roof_h * 10) + '</g>' +
+        D.known(4, r.x - 20, r.y + r.h, r.k) + D.dimH(r.x, r.x + r.w, r.y + r.h + 20, s.roof_w + ' CM') + D.dimV(r.x + r.w + 18, r.y, r.y + r.h, s.roof_h + ' CM') + D.note('TWO PANELS IN EACH SET, FRONT AND BACK', 388);
     }
   });
 

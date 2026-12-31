@@ -6,6 +6,7 @@
     name     what to call it
     same     printed when the line can be opened again with the customer's own settings (_design)
     tile     assets/ve-hub-<tile>.jpg, shown when this browser has no picture of the design itself
+  A line from the "How many" box on a product page (ve-each.liquid) goes through the same product: address and name are the product's own.
   Usage:  {%- capture ve_line -%}{%- render 've-line', item: item -%}{%- endcapture -%}
 {%- endcomment -%}
 {%- liquid
@@ -15,7 +16,10 @@
   assign url = ''
   assign name = ''
   assign tile = ''
-  if p['_designer'] != blank
+  if p['_item'] != blank
+    assign url = '/products/' | append: p['_item']
+    assign name = p['Product'] | default: 'Your order' | replace: '|', ' '
+  elsif p['_designer'] != blank
     assign key = p['_designer'] | url_encode
     assign url = '/pages/design-online?p=' | append: key
     assign name = 'Your design'

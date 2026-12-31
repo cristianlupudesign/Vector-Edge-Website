@@ -88,7 +88,7 @@
   };
   VED.register('hard-hat-stickers', {
     name: 'Hard hat stickers', group: G, anchor: 'print', tiers: 'decal', minTotal: 10,
-    facts: 'Your logo, a role like FIRST AIDER or a name on each, on tough vinyl for the smooth parts of the shell · cut to a shape or round your logo · from 10 · check your hat maker allows stickers first', tile: 'Your logo, a role or a name on every hard hat',
+    facts: 'Your logo, a role like FIRST AIDER or a name on each, on tough vinyl for the smooth parts of the shell · cut to a shape or round your logo · check your hat maker allows stickers first', tile: 'Your logo, a role or a name on every hard hat',
     steps: [
       { t: 'chips', id: 'what', free: true, label: 'What goes on it', v: 'My logo', opts: ['My logo', 'Words only', NAMES], help: 'Words only is for roles, like FIRST AIDER or FIRE MARSHAL. A name on each is for your crew: type or paste the list.' },
       { t: 'upload', id: 'logo', label: 'Your logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', when: function (s) { return !hatWords(s); }, help: 'A picture or a PDF. We print it on white and cut it to the shape below.' },
@@ -102,7 +102,7 @@
       { t: 'chips', id: 'lam', label: 'Lamination', v: 'Yes', opts: ['Yes', 'No'], help: 'A clear layer over the print that stands up to scratches, rain and cleaning.' },
       { t: 'chips', id: 'hat', label: 'Hat colour, for the preview', v: 'White', opts: Object.keys(HATS), help: 'Only so you can see it against your hats. We supply the stickers, not the hats.' },
       { t: 'chips', id: 'refl', label: 'Film', v: 'Standard', opts: ['Standard', 'Reflective'], help: 'Reflective shows up in headlights and torchlight.' },
-      { t: 'qty', v: 10, min: 10, presets: [10, 25, 50, 100], when: function (s) { return !hatNames(s); } },
+      { t: 'qty', v: 10, presets: [1, 5, 10, 25, 50, 100], when: function (s) { return !hatNames(s); } },
       Object.assign({}, ARTOK, { when: function (s) { return !hatNames(s); } }), { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling of every name.', when: hatNames }
     ],
     qty: function (s) { return hatNames(s) ? hatList(s).length * s.each || 1 : s.qty || 1; },

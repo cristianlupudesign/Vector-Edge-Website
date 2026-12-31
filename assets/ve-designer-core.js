@@ -188,7 +188,7 @@
       paint();
     }).catch(function () {});
   }
-  /* tiers, qty presets and qty minimum may be functions of the answers */
+  /* tiers, minTotal, qty presets and qty minimum may be functions of the answers */
   function tiers() { return VED.TIERS[val(cfg.tiers, S) || 'none']; }
   function qtyMin(st) { return val(st.min, S) || 1; }
   function rawTotal(unit, qty) {
@@ -199,7 +199,7 @@
     }
     /* minTotal is what one piece costs at least: the set-up rides on the first piece, so every
        extra piece still adds its own price. A flat minimum made 3 and 5 cost the same. */
-    return sum + Math.max(0, (cfg.minTotal || 0) - unit);
+    return sum + Math.max(0, (val(cfg.minTotal, S) || 0) - unit);
   }
   function priceNow() {
     var unit = Math.max(0, cfg.unit(seen(), api));
@@ -274,8 +274,9 @@
       do p = price(++more); while (p.variant && p.total + inCart < POST_FREE && more < 5000);
       if (p.variant && now.total + POST - p.total > .004) tip = cell(more, 'Make it ' + more + ' for ' + money(p.total), 'Delivery is then free, so you pay ' + money(now.total + POST - p.total) + ' less in all.', true);
     }
-    bands = tiles(Q.map(function (x) { return x[1].variant ? x[0] + ' for ' + money(x[1].total) : 'by quote'; }), 0, 108);
-    return Q.map(function (x) { return x[1].variant ? cell(x[0], x[0] + ' for ' + money(x[1].total), x[0] > 1 && money(x[1].total / x[0]) + ' each') : cell(x[0], x[0], 'by quote'); }).join('') + tip +
+    var says = function (x) { return x[0] > 1 ? x[0] + ' at ' + money(x[1].total / x[0]) + ' each' : '1 for ' + money(x[1].total); };
+    bands = tiles(Q.map(function (x) { return x[1].variant ? says(x) : 'by quote'; }), 0, 108);
+    return Q.map(function (x) { return x[1].variant ? cell(x[0], says(x), x[0] > 1 && money(x[1].total) + ' in total') : cell(x[0], x[0], 'by quote'); }).join('') + tip +
       '<span>' + (n === lo + 1 ? 'The more you order, the less each one costs.' : 'Each one costs less from ' + n + ' up.') + '</span>';
   }
 

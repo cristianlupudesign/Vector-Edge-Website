@@ -959,7 +959,7 @@
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
       const i = Number(el.dataset.idx), n = CONFIG.tiers[i].min, p = VEPiece.quote(rawTotal, n);
       el.classList.toggle('is-active', i === idx && qty > 0);
-      el.innerHTML = p.variant ? '<b>' + n + ' for ' + neat(p.total) + '</b>' + (n > 1 ? '<span>' + neat(p.each) + ' each</span>' : '') : '<b>' + n + '</b><span>by quote</span>';
+      el.innerHTML = !p.variant ? '<b>' + n + '</b><span>by quote</span>' : n > 1 ? '<b>' + n + ' at ' + neat(p.each) + ' each</b><span>' + neat(p.total) + ' in total</span>' : '<b>1 for ' + neat(p.total) + '</b>';
     });
     // Tint size cells with units
     sizesWrap.querySelectorAll('.se-size-cell').forEach(cell => {
