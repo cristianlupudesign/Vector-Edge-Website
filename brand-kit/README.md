@@ -46,6 +46,7 @@ Later: everything else. The shop window (26), opening hours vinyl (28) and A-boa
 - **Charcoal** `#2B2B2B` is for one-ink printing only: forms, workshop labels, one-colour vinyl and garments. Don't use pure black, except on the label printer.
 - **Paper** `#F7F7F5` is the off-white ground.
 - **Type:** Barlow Condensed for headlines (extra heavy, slanted, capitals), small titles and short lines, Bebas Neue for prices, phone numbers, buttons and small labels, Barlow for reading text. Only these three, on everything. All are free Google Fonts (OFL) and are saved in `assets/fonts/`.
+- **Buttons:** slightly rounded corners, a solid fill, words on one line. Never a pill, never only an outline.
 - **The edge:** a blue slab with a half-height yellow shard, cut at the logo's angle. Bottom right corner, or as the caption on a picture.
 - **Words:** short, and each thing said once. A card is a picture, a name, a price and at most one line.
 - **One look:** fronts are Oxford blue, reading sides are paper, forms are white, and all of them use the same `k-` parts from `assets/shared.css`. See `print/09-brand-guidelines.pdf`.
