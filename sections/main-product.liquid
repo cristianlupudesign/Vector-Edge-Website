@@ -127,6 +127,7 @@
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                     </div>
                   {%- endif -%}
+                  {%- unless product.type == 'Design Services' -%}{%- comment -%} a design comes by email: no delivery to pay {%- endcomment -%}
                   {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
                     <div class="product__tax caption rte">
                       {%- if cart.duties_included and cart.taxes_included -%}
@@ -141,6 +142,7 @@
                       {%- endif -%}
                     </div>
                   {%- endif -%}
+                  {%- endunless -%}
                   <div {{ block.shopify_attributes }}>
                     {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
@@ -200,7 +202,20 @@
                     {%- endif -%}
                   </p>
                 {%- when 'description' -%}
-                  {%- if product.description != blank -%}
+                  {%- if product.type == 'Design Services' and product.description contains '<h3>' -%}
+                    {%- comment -%} what you get stands open, every part after it opens on a press. The parts are the <h3> titles in the product's text {%- endcomment -%}
+                    <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                      {%- assign ve_parts = product.description | split: '<h3>' -%}
+                      {%- for part in ve_parts -%}
+                        {%- if forloop.index < 3 -%}
+                          {%- unless forloop.first %}<h3>{% endunless %}{{ part }}
+                        {%- else -%}
+                          {%- assign ve_half = part | split: '</h3>' -%}
+                          <details class="ve-fold"><summary>{{ ve_half[0] }}</summary><div>{{ ve_half[1] }}</div></details>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  {%- elsif product.description != blank -%}
                     <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                       {{ product.description }}
                     </div>

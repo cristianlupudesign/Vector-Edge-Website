@@ -58,16 +58,34 @@
      o.pill   on a rounded banner          o.block  knocked out of a slanted colour block
      o.bar    knocked out of a straight bar the full width of its box
      o.box    inside a thick outlined box  o.split  the words after the first in a second colour
-     o.stroke outlined lettering           o.skew   slanted */
+     o.stroke outlined lettering           o.skew   slanted
+     o.boxed  {from, bg, fg}: the letters from there on knocked out of a box ("YOUR [LOGO]")
+     o.rise   the line climbs towards the back of the vehicle, letters upright
+     o.dots   a list on one line, with dots of this colour between the things */
   var scratch = null;
+  function widest(ctx, t, o) { return Math.max.apply(null, t.split('\n').map(function (l) { return unit(ctx, l, o); })); }
+  function unit(ctx, t, o) { ctx.font = (o.weight || '700') + ' 100px ' + o.font; return ctx.measureText(t).width / 100; }   /* width of a text set at size 1 */
+  function bits(t) { return t.split(/\s*·\s*/); }
   V.line = function (x, y, w, h, icons, str, o) {
+    var bx = o.boxed, ba = bx ? str.slice(0, bx.from).trim() : '', bb = bx ? str.slice(bx.from) : '';
+    /* the three whose width and height hang together: worked out in one go */
+    function special(ctx, W, Hh) {
+      var q, size, t = o.like || str;
+      if (o.rise) { q = widest(ctx, t, o); size = Math.min(W / q, Hh / (.8 + (t.split('\n').length - 1) * .98 + o.rise * q)); q = widest(ctx, str, o); }
+      else if (o.dots) { q = bits(str).reduce(function (a, b) { return a + unit(ctx, b, o); }, 0) + (bits(str).length - 1) * .8; size = Math.min(W / q, Hh * .74); }
+      else { q = (ba ? unit(ctx, ba, o) + .3 : 0) + unit(ctx, bb, o) + .44; size = Math.min(W / q, Hh * .8); }
+      ctx.font = (o.weight || '700') + ' ' + size + 'px ' + o.font;
+      return { iw: 0, sl: 0, pad: 0, size: size, tot: q * size };
+    }
     function fit(ctx, W, Hh, how) {
+      if (o.rise || o.dots || bx) return special(ctx, W, Hh);
       var iw = icons.length ? icons.length * Hh * 1.08 + Hh * .2 : 0, weight = o.weight || '700';
       var sl = o.block ? Hh * .32 : 0, pad = o.pill ? Hh * .55 : o.block || o.bar ? Hh * .42 : o.box ? Hh * .3 : 0, shrink = o.pill ? .8 : o.block || o.bar ? .74 : o.box ? .7 : 1;
       return { iw: iw, sl: sl, pad: pad, size: (how || H.fitFont)(ctx, o.like || str, o.font, weight, Hh * (o.k || .74) * shrink, Math.max(10, W - iw - pad * 2 - sl)) };
     }
     var e = el(x, y, w, h, function (ctx, W, Hh) {
       var f = fit(ctx, W, Hh), iw = f.iw, sl = f.sl, pad = f.pad, size = f.size;
+      if (f.tot) { draw3(ctx, W, Hh, f); return; }
       var tw = ctx.measureText(str).width, tot = iw + tw;
       var x0 = o.align === 'center' ? (W - tot) / 2 : o.align === 'right' ? W - tot - pad - sl : pad + sl * .6;
       ctx.save();
@@ -87,14 +105,36 @@
       else ctx.fillText(str, tx, ty);
       ctx.restore();
     });
-    e.say = str;
+    function draw3(ctx, W, Hh, f) {
+      var size = f.size, x0 = o.align === 'center' ? (W - f.tot) / 2 : o.align === 'right' ? W - f.tot : 0;
+      ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.colour;
+      if (o.rise) {
+        ctx.transform(1, -o.rise, 0, 1, x0, Hh / 2 + o.rise * f.tot / 2);
+        str.split('\n').forEach(function (l, i, a) {
+          var y = size * (.04 + (i - (a.length - 1) / 2) * .98), x = o.align === 'right' ? f.tot - ctx.measureText(l).width : o.align === 'center' ? (f.tot - ctx.measureText(l).width) / 2 : 0;
+          if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = size * .16; ctx.lineJoin = 'round'; ctx.strokeText(l, x, y); }
+          ctx.fillText(l, x, y);
+        });
+      } else if (o.dots) {
+        bits(str).forEach(function (b, i) {
+          if (i) { ctx.fillStyle = o.dots; ctx.beginPath(); ctx.arc(x0 + size * .4, Hh / 2 + size * .06, size * .11, 0, 7); ctx.fill(); x0 += size * .8; ctx.fillStyle = o.colour; }
+          ctx.fillText(b, x0, Hh / 2 + size * .04); x0 += ctx.measureText(b).width;
+        });
+      } else {
+        if (ba) { ctx.fillText(ba, x0, Hh / 2 + size * .04); x0 += ctx.measureText(ba).width + size * .3; }
+        ctx.fillStyle = bx.bg; ctx.fillRect(x0, Hh / 2 - size * .52, ctx.measureText(bb).width + size * .44, size * 1.04);
+        ctx.fillStyle = bx.fg; ctx.fillText(bb, x0 + size * .22, Hh / 2 + size * .04);
+      }
+      ctx.restore();
+    }
+    e.say = str.replace(/\n/g, ' ');
     /* the font size it will be cut at (panel units), for comparing layouts */
     e.fs = function () { scratch = scratch || document.createElement('canvas').getContext('2d'); return fit(scratch, w, h, V.quickFit).size; };   /* V.quickFit: V.composeFlat, while it compares hundreds of layouts */
     /* the part of the box the lettering (and its bar, pill or box) actually covers */
     e.ink = function () {
       if (o.bar) return { x: x, y: y, w: w, h: h };
       scratch = scratch || document.createElement('canvas').getContext('2d');
-      var f = fit(scratch, w, h), tot = f.iw + scratch.measureText(str).width + h * Math.abs(o.skew || 0);
+      var f = fit(scratch, w, h), tot = f.tot || f.iw + scratch.measureText(str).width + h * Math.abs(o.skew || 0);
       var x0 = o.align === 'center' ? (w - tot) / 2 : o.align === 'right' ? w - tot - f.pad - f.sl : f.pad + f.sl * .6;
       var a = Math.max(0, x0 - f.pad - f.sl), b = Math.min(w, x0 + tot + f.pad + f.sl);
       return { x: x + a, y: y, w: b - a, h: h };
@@ -120,24 +160,70 @@
       ctx.lineTo(s * .5, s * .63); ctx.lineTo(s * .31, s * .77); ctx.lineTo(s * .38, s * .55); ctx.lineTo(s * .2, s * .42); ctx.lineTo(s * .42, s * .42); ctx.closePath(); ctx.fill();
     }
   };
+  /* the marks of the named kits (1 January 2027), each in one or two colours and made of plain cut shapes */
+  /* a tall diamond, the bolt in the colour of the lettering */
+  V.MARKS.volt = function (ctx, s, C) {
+    poly(ctx, s, [[50, 0], [84, 50], [50, 100], [16, 50]], C.accent);
+    poly(ctx, s, [[58, 18], [30, 55], [47, 55], [40, 83], [71, 44], [53, 44]], C.letter);
+  };
+  V.MARKS.volt.a = .7;
+  /* three leaves from one point */
+  V.MARKS.leaf = function (ctx, s, C) {
+    ctx.save(); ctx.scale(s / 100, s / 100); ctx.fillStyle = C.accent;
+    [0, 122, 238].forEach(function (a) {
+      var q = Math.asin(21 / 31);
+      ctx.save(); ctx.translate(50, 55); ctx.rotate(a * Math.PI / 180); ctx.beginPath(); ctx.moveTo(0, -4); ctx.arc(0, -33, 20, q, Math.PI - q, true); ctx.closePath(); ctx.fill(); ctx.restore();
+    });
+    ctx.restore();
+  };
+  /* a circle cut in three */
+  V.MARKS.cut = function (ctx, s, C) {
+    ctx.save(); ctx.scale(s / 100, s / 100); ctx.fillStyle = C.accent;
+    ctx.beginPath(); ctx.arc(45, 50, 45, Math.PI / 2, Math.PI * 1.5); ctx.lineTo(45, 39); ctx.lineTo(29, 39); ctx.lineTo(29, 52); ctx.lineTo(45, 52); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(54, 5); ctx.arc(54, 50, 45, -Math.PI / 2, -.16); ctx.lineTo(54, 42.8); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(54, 52); ctx.lineTo(98, 52); ctx.arc(54, 50, 45, .045, Math.PI / 2); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  };
+  /* a ribbon folded twice, a thin gap at each fold */
+  V.MARKS.ribbon = function (ctx, s, C) {
+    [[[2, 94], [20, 94], [44, 6], [26, 6]], [[47, 6], [48, 6], [72, 94], [54, 94], [38.5, 37.2]], [[75, 94], [76, 94], [100, 6], [82, 6], [66.5, 62.8]]].forEach(function (l) { poly(ctx, s, l, C.accent); });
+  };
+  /* a wolf's head, looking at you: the eyes, ears and nose are left open, so the paint shows through */
+  var WOLF = { l: [[50, 30], [41, 25], [36, 24], [20, 2], [14, 26], [13, 38], [4, 50], [13, 54], [7, 66], [18, 70], [17, 81], [30, 82], [38, 92], [45, 98], [50, 99]],
+    cut: [[[22, 12], [20, 29], [31, 27]], [[24, 48], [42, 57], [36, 61], [28, 57]], [[41, 64], [34, 73], [43, 88], [45, 80], [42, 73]], [[50, 35], [46, 49], [50, 61], [54, 49]], [[43, 77], [57, 77], [54, 84], [50, 87], [46, 84]], [[42, 91], [50, 94], [58, 91], [50, 97]]] };
+  function flip(l) { return l.map(function (p) { return [100 - p[0], p[1]]; }); }
+  V.MARKS.wolf = function (ctx, s, C) {
+    var head = WOLF.l.concat(flip(WOLF.l).reverse()), cuts = WOLF.cut.concat(WOLF.cut.slice(0, 3).map(flip));
+    ctx.save(); ctx.scale(s / 100, s / 100); ctx.fillStyle = C.accent; ctx.beginPath();
+    [head].concat(cuts).forEach(function (l) { l.forEach(function (p, i) { ctx[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }); ctx.closePath(); });
+    ctx.fill('evenodd'); ctx.restore();
+  };
+  function poly(ctx, s, l, col) { ctx.fillStyle = col; ctx.beginPath(); l.forEach(function (p, i) { ctx[i ? 'lineTo' : 'moveTo'](p[0] * s / 100, p[1] * s / 100); }); ctx.closePath(); ctx.fill(); }
   /* the marks in words: short for the question in step 03, whole for the order (the circle gets its letter there) */
-  [['badge', 'letter', 'in a circle'], ['bolt', 'bolt', 'lightning bolt in a diamond'], ['lightning', 'bolt', 'lightning bolt'], ['drop', 'water drop', 'water drop'], ['shield', 'shield', 'shield with a star']]
+  [['badge', 'letter', 'in a circle'], ['volt', 'bolt', 'lightning bolt in a diamond'], ['leaf', 'leaves', 'three leaves'], ['cut', 'circle', 'circle cut in three'], ['ribbon', 'ribbon', 'folded ribbon'], ['wolf', 'wolf', 'wolf\u2019s head'], ['bolt', 'bolt', 'lightning bolt in a diamond'], ['lightning', 'bolt', 'lightning bolt'], ['drop', 'water drop', 'water drop'], ['shield', 'shield', 'shield with a star']]
     .forEach(function (m) { V.MARKS[m[0]].say = m.slice(1); });
   /* the customer's logo (keeps its own colours), else the design's placeholder mark */
   V.logoEl = function (S, D, b, align) {
-    return el(b.x, b.y, b.w, b.h, function (ctx, W, Hh) {
+    var e = el(b.x, b.y, b.w, b.h, function (ctx, W, Hh) {
       if (S.logo) {
         var r = Math.min(W / S.logo.width, Hh / S.logo.height), lw = S.logo.width * r, lh = S.logo.height * r;
         ctx.drawImage(S.logo, align === 'left' ? 0 : align === 'right' ? W - lw : (W - lw) / 2, (Hh - lh) / 2, lw, lh);
         return;
       }
-      var s = Math.min(W, Hh);
-      ctx.save(); ctx.translate(align === 'left' ? 0 : align === 'right' ? W - s : (W - s) / 2, (Hh - s) / 2);
+      /* a mark drawn narrower than it is high (D.mark.a): the empty sides of its square don't count */
+      var a = D.mark && D.mark.a || 1, s = Math.min(W / a, Hh), x0 = align === 'left' ? 0 : align === 'right' ? W - s * a : (W - s * a) / 2;
+      ctx.save(); ctx.translate(x0 - s * (1 - a) / 2, (Hh - s) / 2);
       (D.mark || V.MARKS.badge)(ctx, s, S.C, S);
       ctx.restore();
     });
+    /* the part of its box it really covers */
+    e.real = function () {
+      var a = S.logo ? S.logo.width / S.logo.height : D.mark && D.mark.a || 1, h = Math.min(b.h, b.w / a), w = h * a;
+      return { x: align === 'left' ? b.x : align === 'right' ? b.x + b.w - w : b.x + (b.w - w) / 2, y: b.y + (b.h - h) / 2, w: w, h: h };
+    };
+    return e;
   };
-  V.logoAspect = function (S) { return S.logo ? Math.max(.6, Math.min(3.2, S.logo.width / S.logo.height)) : 1; };
+  V.logoAspect = function (S, D) { return !S.logo && D && D.mark && D.mark.a ? D.mark.a : S.logo ? Math.max(.6, Math.min(3.2, S.logo.width / S.logo.height)) : 1; };
 
   /* ---------- QR code: a printed decal on a white backing, caption underneath ---------- */
   var qcache = {};
@@ -191,6 +277,21 @@
         ctx.moveTo(x0 + sl * hh / Hh, Hh - hh); ctx.lineTo(x0 + bw + sl * hh / Hh, Hh - hh); ctx.lineTo(x0 + bw, Hh); ctx.lineTo(x0, Hh); ctx.closePath(); ctx.fill();
       }
     }, true);
+  };
+
+  /* ---------- a slanted open frame: a bar on top and two legs that lean the same way, cut in one piece ----------
+     lean: how far the legs go forward, as a share of the height. cells: where the vinyl is, so the lines inside are not in its way */
+  V.framePath = function (ctx, x, y, w, h, t, lean) {
+    var l = lean * h, q = t * Math.sqrt(1 + lean * lean), d = l * t / h;
+    [[l, 0], [w, 0], [w - l, h], [w - l - q, h], [w - d - q, t], [l - d + q, t], [q, h], [0, h]].forEach(function (p, i) { ctx[i ? 'lineTo' : 'moveTo'](x + p[0], y + p[1]); });
+    ctx.closePath();
+  };
+  V.openFrame = function (x, y, w, h, t, lean, colour) {
+    var e = el(x, y, w, h, function (ctx) { ctx.fillStyle = colour; ctx.beginPath(); V.framePath(ctx, 0, 0, w, h, t, lean); ctx.fill(); }), l = lean * h, q = t * Math.sqrt(1 + lean * lean), n = 10;
+    e.cells = [{ x: x + l, y: y, w: w - l, h: t }];
+    for (var i = 0; i < n; i++) [0, w - l - q].forEach(function (x0) { e.cells.push({ x: x + x0 + l * (1 - (i + 1) / n), y: y + h * i / n, w: q + l / n, h: h / n }); });
+    e.role = 'frame';
+    return e;
   };
 
   /* ---------- livery accents (2026-10-26, from his race-car references; styles only) ----------

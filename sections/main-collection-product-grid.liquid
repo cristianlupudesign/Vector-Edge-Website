@@ -155,12 +155,14 @@
               class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
             >
               <div class="loading-overlay gradient"></div>
+              {%- assign ve_cols = section.settings.columns_desktop -%}
+              {%- if collection.products_count == 9 -%}{%- assign ve_cols = 3 -%}{%- comment -%} nine stand as three rows of three {%- endcomment -%}{%- endif -%}
               <ul
                 id="product-grid"
                 data-id="{{ section.id }}"
                 class="
                   grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
-                  grid--{{ section.settings.columns_desktop }}-col-desktop
+                  grid--{{ ve_cols }}-col-desktop
                   {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
                 "
               >

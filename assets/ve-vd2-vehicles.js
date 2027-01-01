@@ -93,21 +93,24 @@
     { id: 'front-upper', x: 1430, y: 560, w: 600, h: 210 },                     /* window line to the shoulder line, ahead of the handle (2026-10-26) */
     { id: 'rear-upper', x: 2430, y: 530, w: 460, h: 195 },
     { id: 'bed-side', x: 3640, y: 505, w: 860, h: 175, mark: true },
-    { id: 'front-wing', x: 580, y: 600, w: 600, h: 95 }];
+    { id: 'front-wing', x: 580, y: 600, w: 600, h: 95, weak: true }];
   V.SIDES.pickup.band = { y: 1178, h: 28 }; V.SIDES.pickup.seams = [1385, 2390, 3150];
   /* low / narrow doors: the identity may spread over the panels when that makes the name bigger */
-  V.SIDES.pickup.spread = true;
+  V.SIDES.pickup.spread = true; V.SIDES.pickup.doors = ['front-door', 'rear-door'];
   V.SIDES.estate.panels = [
     { id: 'front-door', x: 1510, y: 720, w: 1070, h: 340, main: true },        /* shoulder crease to the lower crease */
-    { id: 'rear-door', x: 2680, y: 700, w: 720, h: 350 },
+    { id: 'rear-door', x: 2680, y: 700, w: 720, h: 350, list: true, fit: true },
     { id: 'rear-quarter', x: 3720, y: 520, w: 620, h: 230, mark: true },
-    { id: 'front-wing', x: 560, y: 570, w: 840, h: 200 }];
+    { id: 'front-wing', x: 800, y: 600, w: 600, h: 165, weak: true }];           /* behind the bonnet line. weak: only when nothing else is left */
   V.SIDES.estate.band = { y: 1110, h: 110 }; V.SIDES.estate.seams = [1490, 2620, 3380];
   V.SIDES.defender.panels = [
     { id: 'front-door', x: 1440, y: 845, w: 1030, h: 280, main: true },        /* under the handles (+5 cm clear), above the stripe band */
     { id: 'rear-door', x: 2540, y: 810, w: 560, h: 310 },                       /* ahead of the rear arch cut-out */
     { id: 'rear-quarter', x: 3580, y: 600, w: 670, h: 200, mark: true },
     { id: 'front-wing', x: 300, y: 660, w: 900, h: 150 }];
+  /* where the thick frame of the Bolt kit stands: low, on flat body, clear of the name */
+  V.SIDES['van-s'].frame = { x: 1480, y: 985, w: 1500, h: 455 }; V.SIDES['van-m'].frame = { x: 1400, y: 930, w: 850, h: 565 }; V.SIDES['van-l'].drop = 5.2; /* the shards of the Stealth kit: under the rail of the sliding door */ V.SIDES['van-l'].frame = { x: 1930, y: 1035, w: 1010, h: 350 };
+  V.SIDES.pickup.frame = { x: 2405, y: 755, w: 735, h: 495 }; V.SIDES.estate.frame = { x: 2640, y: 690, w: 730, h: 560 }; V.SIDES.defender.frame = { x: 2525, y: 800, w: 600, h: 440 };
   V.SIDES.defender.band = { y: 1150, h: 75 }; V.SIDES.defender.seams = [1405, 2497, 3533]; V.SIDES.defender.spread = true;
   /* the large van's rear doors (panel rear-van-l, 2440 x 2149, ~0.75 mm per unit): centre seam ~x 1380 */
   V.END_PANELS = {
@@ -120,13 +123,45 @@
       { id: 'right-low', x: 1830, y: 1470, w: 320, h: 170 }],
       band: { y: 1700, h: 70 }, seams: [1380], span: [330, 2150] }
   };
+  /* ---- the backs of the small van, the medium van and the pickup (1 January 2027) ----
+     Straight-on back views of the same Magnific series (Citroen E-Berlingo, Ford Transit Custom, Nissan Navara). Panel units are
+     mm (mm: 1), measured on a grid over each picture against the vehicle's real width. skip: what this back has no place for */
+  V.PANELS['rear-van-m'] = [1634, 1519];
+  V.END_PANELS['rear-van-m'] = { mm: 1, panels: [
+      { id: 'left-pressed', x: 79, y: 127, w: 696, h: 381, main: true },      /* the closed window panel, left door */
+      { id: 'right-pressed', x: 835, y: 127, w: 696, h: 381 },
+      { id: 'left-mid', x: 29, y: 748, w: 745, h: 283, fit: true },            /* under the long crease */
+      { id: 'right-mid', x: 1200, y: 748, w: 373, h: 283 },                       /* the same, right of the handle */
+      { id: 'left-band', x: 48, y: 615, w: 726, h: 82 },
+      { id: 'right-band', x: 835, y: 615, w: 732, h: 82 }],
+      band: { y: 1297, h: 106 }, seams: [803], span: [34, 1568] };
+  V.PANELS['rear-van-s'] = [1495, 1254];
+  V.END_PANELS['rear-van-s'] = { mm: 1, own: { contact: true, list: true }, panels: [
+      { id: 'left-pressed', x: 172, y: 40, w: 690, h: 489, main: true },
+      { id: 'right-pressed', x: 922, y: 40, w: 383, h: 489 },
+      { id: 'left-mid', x: 25, y: 761, w: 837, h: 164, fit: true },           /* between the handle and the plate */
+      { id: 'right-low', x: 926, y: 702, w: 535, h: 529 }] };
+  V.PANELS['rear-pickup'] = [1465, 522];
+  V.END_PANELS['rear-pickup'] = { mm: 1, spread: true, skip: ['services', 'list', 'email', 'social'], panels: [
+      { id: 'low', x: 24, y: 392, w: 1411, h: 99, main: true },                 /* the flat strip under the pressed V */
+      { id: 'left', x: 20, y: 124, w: 289, h: 236, mark: true },
+      { id: 'right', x: 1160, y: 124, w: 281, h: 236 },
+      { id: 'left-top', x: 24, y: 17, w: 506, h: 85, kind: 'web' },                /* beside the handle */
+      { id: 'right-top', x: 932, y: 17, w: 506, h: 85, kind: 'phone' }] };
+  [['rear-van-m', [420, 110, 1095, 110, 1095, 737.5, 420, 737.5], [520, 572.5, 735, 572.5, 735, 620, 520, 620]],
+   ['rear-van-s', [425, 165, 1075, 165, 1075, 710, 425, 710], [511, 607.5, 737, 607.5, 737, 655, 511, 655]],
+   ['rear-pickup', [420, 375, 1080, 375, 1080, 610, 420, 610], [622.5, 666.5, 875, 666.5, 875, 723, 622.5, 723]]].forEach(function (b) {
+    var f = 've-4x4-' + b[0];
+    V.VIEWS.push({ id: b[0], label: 'Back', size: [1500, 1000], k: f + '-k.webp', w: f + '-w.webp', p: f + '-paint.png',
+      areas: [{ panel: b[0], size: V.PANELS[b[0]], quad: b[1], mask: f + '-m0.png', a: [1, 1, 0, 0] }, { panel: 'plateR', size: V.PANELS.plateR, quad: b[2], mask: f + '-m1.png', a: [1, 1, 0, 0] }] });
+  });
 
   V.VD2_VEHICLES = [
-    { k: 'small-van', side: 'van-s', n: 'Small van', d: 'Caddy, Berlingo, Citan', price: 169, views: ['426556226'] },
-    { k: 'medium-van', side: 'van-m', n: 'Medium van', d: 'Transit Custom, Vito', price: 189, views: ['427511376', '427511367'] },
-    { k: 'medium-panel', side: 'van-p', n: 'Medium van without side windows', card: ['Medium panel van', 'No side windows'], d: 'Transit Custom, Vito', price: 189, views: ['medium-panel-side', 'medium-panel-front'] },
+    { k: 'small-van', side: 'van-s', n: 'Small van', d: 'Caddy, Berlingo, Citan', price: 169, views: ['426556226', 'rear-van-s'] },
+    { k: 'medium-panel', side: 'van-p', n: 'Medium van', d: 'Transit Custom, Vito, Vivaro', price: 189, views: ['medium-panel-side', 'medium-panel-front', 'rear-van-m'] },
+    { k: 'medium-van', side: 'van-m', n: 'Medium van with side windows', card: ['Medium crew van', 'With side windows'], d: 'Transit Custom, Vito', price: 189, views: ['427511376', '427511367', 'rear-van-m'] },
     { k: 'large-van', side: 'van-l', n: 'Large van', d: 'Sprinter, Transit, Ducato', price: 219, views: ['427084105', '427084098'] },
-    { k: 'pickup', side: 'pickup', n: 'Pickup', d: 'Ranger, Hilux, L200', price: 189, views: ['pickup'] },
+    { k: 'pickup', side: 'pickup', n: 'Pickup', d: 'Ranger, Hilux, L200', price: 189, views: ['pickup', 'rear-pickup'] },
     { k: 'car', side: 'estate', n: 'Car / estate', d: 'Golf, Octavia, Astra', price: 169, views: ['estate'] },
     { k: 'suv', side: 'defender', n: '4x4 / SUV', d: 'Defender, crossovers', price: null, views: ['429012183', '429012180', '429012190', '429012193'] },
     { k: 'box-van', side: 'box-van', n: 'Luton / box van', d: 'Any box body', from: 259, price: 259, views: [] },
@@ -184,7 +219,7 @@
   ]);
   /* the same van to lay out: the name on the big closed panel of the sliding door, the services on the blank panel behind it (a little
      narrower than that panel, so that nothing reaches its round corner). fit: as big as the panel allows, in one or two columns */
-  V.SIDES['van-p'] = Object.assign({}, V.SIDES['van-m'], { top: 110, low: 28, panels: [{ id: 'door-blank', x: 2345, y: 165, w: 1150, h: 380, main: true },
+  V.SIDES['van-p'] = Object.assign({}, V.SIDES['van-m'], { top: 110, low: 28, frame: { x: 1540, y: 935, w: 1560, h: 560 }, panels: [{ id: 'door-blank', x: 2345, y: 165, w: 1150, h: 380, main: true },
     { id: 'rear-pressed', x: 3595, y: 155, w: 575, h: 375, mark: true, list: true, fit: true }].concat(V.SIDES['van-m'].panels.filter(function (p) { return p.id !== 'rear-pressed'; }).map(function (p) {
     return Object.assign({}, p, { main: false, mark: p.id === 'front-recess', fit: true });
   })) });
@@ -331,4 +366,13 @@
     });
     V.setSize(k);
   });
+
+  /* the vehicle alone in its picture (measured, px of a 1500 x 1000 picture): the page shows this part, not the empty studio round it */
+  var TIGHT = {
+    '426556226': [149, 274, 1349, 743], 'rear-van-s': [313, 96, 1183, 947], '427511376': [150, 259, 1340, 743], '427511367': [209, 126, 1269, 909], 'rear-van-m': [318, 90, 1185, 952],
+    'medium-panel-side': [150, 259, 1340, 743], 'medium-panel-front': [209, 126, 1269, 909], '427084105': [145, 236, 1343, 759], '427084098': [149, 203, 1311, 804], pickup: [120, 269, 1387, 728],
+    'rear-pickup': [318, 121, 1178, 949], estate: [117, 307, 1367, 710], '429012183': [154, 241, 1345, 757], '429012180': [216, 100, 1251, 909], '429012190': [354, 117, 1147, 907], '429012193': [158, 204, 1292, 787],
+    'box-van-side': [95, 118, 1406, 761], 'box-van-back': [360, 112, 1140, 761], 'trailer-side': [150, 115, 1350, 762], 'trailer-back': [360, 115, 1140, 762]
+  };
+  V.VIEWS.forEach(function (v) { var t = TIGHT[v.id]; if (t) v.tight = { x: t[0], y: t[1], w: t[2] - t[0], h: t[3] - t[1] }; });
 })(window.VED4);

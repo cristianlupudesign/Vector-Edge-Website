@@ -16,24 +16,25 @@
           "type": "group",
           "settings": {
             "title": "Van kits",
-            "intro": "Cut vinyl, ready to stick on. Delivery is included.",
-            "link_label": "See all van kits",
-            "link_url": "shopify://collections/vehicle-signwriting"
+            "intro": "Cut vinyl, ready to stick on. Nine kits and 29 more designs, on any vehicle. Delivery is included.",
+            "link_label": "See the nine kits",
+            "link_url": "/pages/van-designer#vd2-kits-h"
           }
         },
         "van-1": {
           "type": "row",
           "settings": {
-            "item": "Lettering kit",
-            "detail": "Name, phone and services, all vans and cars",
-            "price": "from £49"
+            "item": "Lettering kit, any vehicle",
+            "detail": "Three lines on both sides and the back: name, phone, website",
+            "price": "£49",
+            "url": "/pages/van-designer?kit=minimal"
           }
         },
         "van-2": {
           "type": "row",
           "settings": {
             "item": "Your own design, small van or car",
-            "detail": "Name, logo, services and stripes, both sides and the back",
+            "detail": "Name, logo, services and stripes, both sides and the back. Logo, name and one line only: £70 less",
             "price": "£169",
             "url": "/pages/van-designer"
           }
@@ -208,6 +209,60 @@
             "price": "from £35"
           }
         },
+        "group-design": {
+          "type": "group",
+          "settings": {
+            "title": "Design",
+            "intro": "Drawn for you and sent by email, so there is no delivery to pay.",
+            "link_label": "See all design services",
+            "link_url": "/collections/design-services"
+          }
+        },
+        "des-1": {
+          "type": "row",
+          "settings": {
+            "item": "Logo redraw",
+            "detail": "Your photo or screenshot as a clean vector file",
+            "price": "from £35",
+            "url": "/products/logo-vectorisation"
+          }
+        },
+        "des-2": {
+          "type": "row",
+          "settings": {
+            "item": "Logo design",
+            "detail": "Three first ideas, vector files",
+            "price": "£195",
+            "url": "/products/logo-design"
+          }
+        },
+        "des-3": {
+          "type": "row",
+          "settings": {
+            "item": "Print and stationery design",
+            "detail": "Business cards, letterheads, invoices, flyers",
+            "price": "from £55",
+            "url": "/products/print-stationery-design"
+          }
+        },
+        "des-4": {
+          "type": "row",
+          "settings": {
+            "item": "Brand identity",
+            "detail": "Logo, guidelines, stationery and social pictures",
+            "price": "£495",
+            "url": "/products/brand-identity-package"
+          }
+        },
+        "des-5": {
+          "type": "row",
+          "settings": {
+            "item": "Website",
+            "detail": "Up to 5 pages, up to 10, or an online shop",
+            "price": "from £595",
+            "url": "/products/website-design"
+          }
+        },
         "group-fit": {
           "type": "group",
           "settings": {
@@ -244,6 +299,15 @@
             "url": "/pages/office-glass"
           }
         },
+        "fit-5": {
+          "type": "row",
+          "settings": {
+            "item": "Hoardings",
+            "detail": "Letters and logos cut from vinyl, on your painted boards",
+            "price": "Free quote",
+            "url": "/pages/hoarding-graphics"
+          }
+        },
         "fit-4": {
           "type": "row",
           "settings": {
@@ -277,10 +341,17 @@
         "row-o8",
         "row-o7",
         "row-o9",
+        "group-design",
+        "des-1",
+        "des-2",
+        "des-3",
+        "des-4",
+        "des-5",
         "group-fit",
         "fit-1",
         "fit-2",
         "fit-3",
+        "fit-5",
         "fit-4"
       ],
       "settings": {

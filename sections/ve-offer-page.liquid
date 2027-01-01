@@ -1,5 +1,5 @@
 {%- comment -%}
-  Vector Edge: the offer page for shop windows and office glass. Same shape as van-that-sells.liquid, with its own file
+  Vector Edge: the offer page for shop windows, office glass and hoardings. Same shape as van-that-sells.liquid, with its own file
   because its blocks have other names. First screen, why, what is included, prices, guarantee, how it works, photos,
   extras, questions and the mockup form.
   The look comes from assets/ve-offer.css and assets/ve-brand.css. The words are settings.
@@ -29,12 +29,16 @@
     endcase
   endfor
   assign band_cols = band_count | at_least: 1 | at_most: 4
+  assign hero_pic = false
+  if section.settings.hero_image != blank or section.settings.hero_asset != blank
+    assign hero_pic = true
+  endif
 -%}
 <div class="vts">
 
   {%- comment -%} 1. FIRST SCREEN {%- endcomment -%}
   <section class="ve-frame ve-o color-scheme-3 gradient" aria-labelledby="vts-h1">
-    <div class="ve-frame__inner ve-o-hero{% if section.settings.hero_image == blank %} ve-o-hero--solo{% endif %}">
+    <div class="ve-frame__inner ve-o-hero{% unless hero_pic %} ve-o-hero--solo{% endunless %}">
       <div class="ve-o-hero__copy">
         {%- if section.settings.hero_eyebrow != blank -%}<span class="ve-eyebrow">{{ section.settings.hero_eyebrow }}</span>{%- endif -%}
         <h1 id="vts-h1">{{ section.settings.hero_h1 }}</h1>
@@ -54,9 +58,13 @@
         </ul>
         {%- endif -%}
       </div>
-      {%- if section.settings.hero_image != blank -%}
+      {%- if hero_pic -%}
       <figure class="is-wide">
+        {%- if section.settings.hero_image != blank -%}
         {{ section.settings.hero_image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 750, 900, 1200, 1500, 1800', sizes: '(min-width: 1600px) 790px, (min-width: 750px) 50vw, 100vw' }}
+        {%- else -%}
+        <img src="{{ section.settings.hero_asset | asset_url }}" alt="{{ section.settings.hero_asset_alt | escape }}" width="1600" height="1000" fetchpriority="high">
+        {%- endif -%}
         {%- if section.settings.hero_image_caption != blank -%}<figcaption>{{ section.settings.hero_image_caption }}</figcaption>{%- endif -%}
       </figure>
       {%- endif -%}
@@ -66,9 +74,17 @@
   {%- comment -%} 2. WHY {%- endcomment -%}
   {%- if section.settings.maths_h2 != blank -%}
   <section class="ve-frame ve-o is-same color-scheme-3 gradient" aria-labelledby="vts-maths-h">
-    <div class="ve-frame__inner">
+    {%- assign maths_pic = section.settings.maths_asset -%}
+    <div class="ve-frame__inner{% if maths_pic != blank %} ve-o-hero{% endif %}">
+      {%- if maths_pic != blank -%}<div class="ve-o-hero__copy">{%- endif -%}
       <h2 class="ve-headline" id="vts-maths-h">{{ section.settings.maths_h2 }}</h2>
       {%- if section.settings.maths_body != blank -%}<div class="ve-o__text">{{ section.settings.maths_body }}</div>{%- endif -%}
+      {%- if maths_pic != blank -%}</div>
+      <figure class="is-wide">
+        <img src="{{ maths_pic | asset_url }}" alt="{{ section.settings.maths_asset_alt | escape }}" width="1600" height="1000" loading="lazy">
+        {%- if section.settings.maths_asset_caption != blank -%}<figcaption>{{ section.settings.maths_asset_caption }}</figcaption>{%- endif -%}
+      </figure>
+      {%- endif -%}
     </div>
   </section>
   {%- endif -%}
@@ -246,7 +262,7 @@
           </div>
           {% render 've-photo-upload', id: 'vts-photos', class: '', label: section.settings.form_photo_label, hint: 'Up to 4 files, 20 MB each.' %}
           <div class="is-full">
-            <label for="vts-msg">Anything else?</label>
+            <label for="vts-msg">{{ section.settings.form_message_label | default: 'Anything else?' }}</label>
             <textarea id="vts-msg" name="contact[body]"></textarea>
           </div>
           <p class="ve-o__check">We draw it, you check it. Nothing is cut until you say yes.</p>
@@ -301,6 +317,8 @@
   "settings": [
     { "type": "header", "content": "1 · Hero" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero photo" },
+    { "type": "text", "id": "hero_asset", "label": "Hero photo from the theme, when none is picked above", "info": "File name in assets, 1600 × 1000, e.g. ve-hoarding-1.jpg" },
+    { "type": "text", "id": "hero_asset_alt", "label": "What that photo shows, for people who can’t see it" },
     { "type": "text", "id": "hero_image_caption", "label": "Hero photo caption" },
     { "type":"text","id":"hero_eyebrow","label":"Small label above the title (leave empty for none)" },
     { "type": "text", "id": "hero_h1", "label": "H1", "default": "YOUR NAME ON THE VAN, FITTED WHERE YOU PARK" },
@@ -314,6 +332,9 @@
 
     { "type": "header", "content": "2 · The maths" },
     { "type": "text", "id": "maths_h2", "label": "Heading", "default": "HOW LONG IT LASTS" },
+    { "type": "text", "id": "maths_asset", "label": "Photo beside it, from the theme (optional)", "info": "File name in assets, 1600 × 1000, e.g. ve-hoarding-2.jpg" },
+    { "type": "text", "id": "maths_asset_alt", "label": "What that photo shows, for people who can’t see it" },
+    { "type": "text", "id": "maths_asset_caption", "label": "Photo caption" },
     { "type": "richtext", "id": "maths_body", "label": "Copy", "default": "<p>Black and white last about five years outdoors, most colours about four.</p>" },
 
     { "type": "header", "content": "3 · The stack" },
@@ -351,6 +372,7 @@
     { "type": "text", "id": "form_h2", "label": "Heading", "default": "GET YOUR FREE MOCKUP" },
     { "type": "textarea", "id": "form_sub", "label": "Sub", "default": "The mockup is free. If you don’t like it, that’s the end of it." },
     { "type": "text", "id": "form_submit_label", "label": "Submit button label", "default": "Send Me My Mockup" },
+    { "type": "text", "id": "form_message_label", "label": "Label of the big text box", "default": "Anything else?" },
     { "type": "text", "id": "form_photo_label", "label": "Photo upload label", "default": "Photo of the van, or your logo" },
     { "type": "text", "id": "form_subject", "label": "Email subject for enquiries", "default": "Van: mockup request" },
     { "type": "text", "id": "form_detail_label", "label": "Detail field label", "default": "Van make & model" },

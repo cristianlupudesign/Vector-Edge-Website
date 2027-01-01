@@ -13,6 +13,8 @@
       assign svc = 'Shop window lettering and graphics'
     when 'office-glass'
       assign svc = 'Office glass frosting and safety bands'
+    when 'hoarding-graphics'
+      assign svc = 'Hoarding graphics in cut vinyl'
   endcase
   assign faqs = blocks | where: 'type', 'faq'
 -%}

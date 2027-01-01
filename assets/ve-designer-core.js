@@ -34,6 +34,8 @@
     esc: esc, quoteLink: quoteLink, LIMITS: VED.LIMITS,
     colour: function (name, pal) { return VED.colour(name, pal); },
     file: function (id) { return files[cfg.key + ':' + id] || null; },
+    /* a size set by the designer itself goes through the same rule as a typed one: resize('sz', { w: 40 }) */
+    resize: function (id, v) { Object.keys(v).forEach(function (k) { applySize(sizeStep(id), id + '_' + k, v[k]); }); },
     lines: function (t) { return String(t || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
   };
 
@@ -44,7 +46,7 @@
       if (st.t === 'size') st.fields.forEach(function (f) { s[st.id + '_' + f.k] = f.v; });
       else if (st.t === 'hours') s[st.id] = { mon: ['09:00', '17:30'], tue: ['09:00', '17:30'], wed: ['09:00', '17:30'], thu: ['09:00', '17:30'], fri: ['09:00', '17:30'], sat: ['10:00', '16:00'], sun: ['', ''] };
       else if (st.t === 'gen') { s.gen_p = ''; s.gen_s = 1; s.gen_n = 50; s.gen_pad = 4; s.gen_x = ''; }
-      else if (st.t === 'vehicle') { s.veh_make = ''; s.veh_model = ''; s.veh_year = ''; s.veh_body = 'Hatchback'; }
+      else if (st.t === 'vehicle') { s.veh_reg = s.veh_make = s.veh_model = s.veh_year = s.veh_more = ''; s.veh_body = 'Hatchback'; }
       else if (st.t === 'qty') s.qty = st.v || 1;
       else if (st.t === 'confirm') s[st.id] = false;
       else if (st.id && st.t !== 'upload') s[st.id] = Array.isArray(st.v) ? st.v.slice() : (st.v == null ? '' : st.v);
@@ -54,18 +56,18 @@
   /* cfg.remember = answer keys kept in this browser between visits and shared by every designer that lists
      them (2026-10-23: the customer's car and paint carry over between the stripe and numbers designers).
      Storage can be missing or blocked (private windows): then the designer just starts fresh. */
-  var MINE = 'ved-mine';
+  var MINE = 'ved-mine', guest = false;   /* guest: an order's design is open here, somebody else's, so nothing of it is kept */
   function recall(s) {
     var m; try { m = JSON.parse(localStorage.getItem(MINE) || '{}'); } catch (e) { return; }
     (cfg.remember || []).forEach(function (k) {
-      var v = m[k];
-      if (typeof v !== 'string' || v.length > 60) return;
+      var v = typeof m[k] === 'number' ? String(m[k]) : m[k];   /* the year was kept as a number once */
+      if (typeof v !== 'string' || v.length > (k === 'veh_more' ? 2000 : 60)) return;
       if (k === 'veh_body' && (VED.BODIES || []).indexOf(v) < 0) return;   /* a body type no longer offered */
       s[k] = v;
     });
   }
   function keep() {
-    if (!cfg.remember) return;
+    if (!cfg.remember || guest) return;
     try { var m = JSON.parse(localStorage.getItem(MINE) || '{}'); cfg.remember.forEach(function (k) { if (S[k] != null) m[k] = S[k]; }); localStorage.setItem(MINE, JSON.stringify(m)); } catch (e) {}
   }
   /* The settings stay while the tab is open, one set per designer, so Back from the cart, a refresh or a change of type
@@ -82,6 +84,7 @@
     var m; try { m = JSON.parse(sessionStorage.getItem(NOW + cfg.key)); } catch (e) {}
     lost = m && m._files || {};
     if (m) Object.keys(s).forEach(function (k) { if (typeof s[k] !== 'boolean' && typeof m[k] === typeof s[k] && Array.isArray(m[k]) === Array.isArray(s[k])) s[k] = m[k]; });
+    recall(s);   /* after what this tab had here: another designer may have asked since */
     known();
   }
   /* Every design added to the cart is kept in this browser under a short code, and the cart line carries that code (_design).
@@ -120,13 +123,13 @@
     return (swap ? 'This is the design from your cart. Change what you need, then save it.' : 'Starting from your last design. Change what’s different and add it.');
   }
   /* The design as a link on the order line, for the workshop: the saved copy is in the customer's browser, where we can't look. It holds
-     what differs from a fresh start, after a "#" so no server sees it; no notes, postcode or files (those are on the order).
+     what differs from a fresh start, after a "#" so no server sees it; no notes, postcode, vehicle or files (those are on the order).
      Over 400 characters it stays off the order. Same idea as the van designer's #v= */
   function days(v) { return v && typeof v === 'object' && !Array.isArray(v); }   /* opening hours: one answer with seven parts */
   function seeLink(mine) {   /* mine: the customer's own link ("Send yourself this design"): any length, notes and all */
     var was = initState(cfg), d = {}, u, off = function (a, b) { return JSON.stringify(a) !== JSON.stringify(b); };
     Object.keys(S).forEach(function (k) {
-      if (!(k in was) || (mine ? k === '_view' : /^(_view|notes|fitpc)$/.test(k)) || typeof S[k] === 'boolean' || !off(S[k], was[k])) return;
+      if (!(k in was) || (mine ? k === '_view' : /^(_view|notes|fitpc|veh_(reg|make|model|year|more))$/.test(k)) || typeof S[k] === 'boolean' || !off(S[k], was[k])) return;
       d[k] = days(S[k]) ? Object.keys(S[k]).reduce(function (o, j) { if (off(S[k][j], was[k][j])) o[j] = S[k][j]; return o; }, {}) : S[k];
     });
     var link = function () { return (location.origin + '/pages/design-online?p=' + cfg.key + (mine ? '#my=' : '#d=') + btoa(unescape(encodeURIComponent(JSON.stringify(d))))).replace(/=+$/, ''); }, left = [], long;
@@ -147,7 +150,8 @@
     S = initState(cfg); S._view = cfg.photoOnly ? '' : 'flat';
     Object.keys(S).forEach(function (k) { if (typeof S[k] !== 'boolean' && typeof d[k] === typeof S[k] && Array.isArray(d[k]) === Array.isArray(S[k])) S[k] = days(S[k]) ? Object.keys(S[k]).reduce(function (o, j) { o[j] = typeof d[k][j] === typeof S[k][j] ? clean(d[k][j]) : S[k][j]; return o; }, {}) : clean(d[k]); });
     known();
-    if (m[1] === 'd') return 'This is the design from an order. The customer’s own files are on the order line.' + (Array.isArray(d._l) ? ' <b>Too long for this link, so not in it: ' + cfg.steps.filter(function (st) { return st.id && d._l.indexOf(st.id) > -1; }).map(function (st) { return esc(st.label || st.id); }).join(', ') + '. Read it on the order.</b>' : '');
+    if (m[1] === 'd') guest = true;
+    if (guest) return 'This is the design from an order. The customer’s own files are on the order line.' + (Array.isArray(d._l) ? ' <b>Too long for this link, so not in it: ' + cfg.steps.filter(function (st) { return st.id && d._l.indexOf(st.id) > -1; }).map(function (st) { return esc(st.label || st.id); }).join(', ') + '. Read it on the order.</b>' : '');
     history.replaceState(null, '', location.pathname + location.search);   /* from here on a refresh keeps their changes */
     return 'This is the design you were sent, ready to carry on.' + (d._f ? ' <b>A link can’t carry a file: please add the logo or picture again.</b>' : '');
   }
@@ -288,6 +292,31 @@
     return '<div class="ved-note is-' + level + '"' + (attrs || '') + '>' + msg + '</div>';
   }
 
+  /* ---------- the vehicle ----------
+     One question for everything that is made for a vehicle: { t: 'vehicle', id: 'veh' }. The reg on its own will do, or else make, model and
+     year. many(answers) = how many vehicles: over one, the others can be listed too. got(answers) = we know it already, in a sentence (their
+     list has the regs). dress() gives the step its words, keeps the answer for the other designers and puts it on the order. */
+  var RIDE = ['veh_reg', 'veh_make', 'veh_model', 'veh_year', 'veh_more'], typing = '';   /* typing = the box being typed in: not told off half way through a word */
+  VED.MOCKUP = 'Before we make anything, we contact you with the final mockup: your design on your vehicle, to its real size. We start once you say yes.';
+  /* a reg as it stands on the plate: capitals and one space. New ones, prefix, suffix, older and Northern Irish */
+  VED.reg = function (t) {
+    var r = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), m = r.match(/^([A-Z]{2}\d\d)([A-Z]{3})$/) || r.match(/^([A-Z]\d{1,3})([A-Z]{3})$/) || r.match(/^([A-Z]{3})(\d{1,3}[A-Z])$/) || r.match(/^([A-Z]{1,3})(\d{1,4})$/) || r.match(/^(\d{1,4})([A-Z]{1,3})$/);
+    return m ? m[1] + ' ' + m[2] : r;
+  };
+  /* in a few words, for a drawing or a summary: "Ford Fiesta 2019", or else the reg */
+  VED.vehicle = function (s) { return [s.veh_make, s.veh_model, s.veh_year].filter(Boolean).join(' ') || VED.reg(s.veh_reg); };
+  function ride() { return cfg.steps.filter(function (st) { return st.t === 'vehicle' && (!st.when || st.when(S, api)); })[0]; }   /* the one on the page now */
+  /* what is still missing, or wrong, in words. near = said at the step straight away */
+  function rideLacks(st) {
+    var r = VED.reg(S.veh_reg).replace(' ', ''), y = +S.veh_year, want = ['make', 'model', 'year'].filter(function (k) { return !String(S['veh_' + k]).trim(); });
+    if (st.got && st.got(S, api)) return;
+    if (r && !(r.length > 1 && r.length < 8 && /[A-Z]/.test(r) && /\d/.test(r))) return { near: true, msg: 'That reg doesn’t look right. A UK one is like AB12 CDE. Correct it, or leave it empty and give the make, model and year.' };
+    if (r) return;
+    if (want.length === 3) return { msg: 'Tell us your reg number, or the make, model and year.' };
+    if (want.length) return { msg: 'Add the ' + want.join(' and the ') + ', or just your reg number.' };
+    if (!(y > 1899 && y < new Date().getFullYear() + 2)) return { near: true, msg: 'Type the year in full, like 2021.' };
+  }
+
   /* ---------- step controls ---------- */
   var ID = function (st, k) { return 'ved-' + cfg.key + '-' + st.id + (k ? '-' + k : ''); };
   var C = {
@@ -305,7 +334,9 @@
       /* the width (or the only measurement) gets a slider; the box beside it still takes a typed size */
       var slid = st.fields.filter(function (f) { return /wid/i.test(f.l); })[0] || (st.fields.length === 1 ? st.fields[0] : null);
       var range = !slid || st.slider === false ? '' : '<input type="range" class="ved-range" id="' + ID(st, slid.k) + '-r" data-k="' + st.id + '_' + slid.k + '" data-size="' + st.id + '" min="' + val(slid.min, S) + '" max="' + val(slid.max, S) + '" step="' + (slid.slide || slid.step || 1) + '" value="' + S[st.id + '_' + slid.k] + '" aria-label="' + esc(slid.l) + '">';
-      return range + '<div class="ved-dims">' + st.fields.map(function (f) { return '<label class="ved-dim"><input type="number" inputmode="decimal" id="' + ID(st, f.k) + '" data-k="' + st.id + '_' + f.k + '" data-size="' + st.id + '" min="' + val(f.min, S) + '" max="' + val(f.max, S) + '" step="' + (f.step || 1) + '" value="' + S[st.id + '_' + f.k] + '" aria-label="' + esc(f.l + ' in ' + (st.unit || 'cm')) + '"><span>' + (st.unit || 'cm') + ' ' + esc(f.l in READS ? READS[f.l] : f.l.toLowerCase()) + '</span></label>'; }).join('') + '</div>' + pre;
+      return range + '<div class="ved-dims">' + st.fields.map(function (f) { return '<label class="ved-dim"><input type="number" inputmode="decimal" id="' + ID(st, f.k) + '" data-k="' + st.id + '_' + f.k + '" data-size="' + st.id + '" min="' + val(f.min, S) + '" max="' + val(f.max, S) + '" step="' + (f.step || 1) + '" value="' + S[st.id + '_' + f.k] + '" aria-label="' + esc(f.l + ' in ' + (st.unit || 'cm')) + '"><span>' + (st.unit || 'cm') + ' ' + esc(f.l in READS ? READS[f.l] : f.l.toLowerCase()) + '</span></label>'; }).join('') +
+        /* follows(answers) = the other side, worked out: shown, not typed */
+        (st.follows ? '<output class="ved-dim ved-dim-set" id="' + ID(st, 'f') + '" for="' + ID(st, st.fields[0].k) + '"><b>' + val(st.follows, S) + '</b><span>' + (st.unit || 'cm') + ' high</span></output>' : '') + '</div>' + pre;
     },
     cards: function (st, picker) {
       return '<div class="ved-cards' + (picker ? ' ved-picker' : '') + '"' + tiles(val(st.opts, S).map(function (o) { return o[0]; }), 0, picker ? 104 : 164, picker ? 16 : 19) + '>' + val(st.opts, S).map(function (o) {
@@ -325,13 +356,14 @@
       return '<div class="ved-chips ved-fonts"' + tiles(F.map(function (k) { return wide(k, VED.FONTS[k].w + ' 19px ' + VED.FONTS[k].css); }), costs(st, all)) + '>' + all + '</div>';
     },
     colour: function (st) {
-      var few = st.only && st.only(S), pal = VED.PALETTES[st.palette || 'oracal'].filter(function (c) { return !few || few.indexOf(c.name) > -1; }), cur = VED.colour(S[st.id], st.palette);
+      /* as: a colour can have another name in the vinyl they picked */
+      var as = function (c) { return st.as && st.as(c, S) || c; }, few = st.only && st.only(S), pal = VED.PALETTES[st.palette || 'oracal'].filter(function (c) { return !few || few.indexOf(c.name) > -1; }), cur = VED.colour(S[st.id], st.palette);
       if (pal.length < 5 && !st.custom) {
-        var all = pal.map(function (c) { return '<button type="button" class="ved-chip" data-set="' + st.id + '" data-v="' + esc(c.name) + '" aria-pressed="' + (S[st.id] === c.name) + '"><i style="background:' + c.hex + '"></i><span>' + esc(c.name) + '</span>' + small(choice(st, c.name)) + '</button>'; }).join('');
-        return '<div class="ved-chips"' + tiles(pal.map(function (c) { return c.name; }), costs(st, all) + 34) + '>' + all + '</div>';
+        var all = pal.map(function (c) { return '<button type="button" class="ved-chip" data-set="' + st.id + '" data-v="' + esc(c.name) + '" aria-pressed="' + (S[st.id] === c.name) + '"><i style="background:' + c.hex + '"></i><span>' + esc(as(c).name) + '</span>' + small(choice(st, c.name)) + '</button>'; }).join('');
+        return '<div class="ved-chips"' + tiles(pal.map(function (c) { return as(c).name; }), costs(st, all) + 34) + '>' + all + '</div>';
       }
-      var m = metal(st, pal, cur);
-      return '<div class="ved-swatches">' + pal.map(function (c) { return '<button type="button" class="ved-sw" style="background:' + c.hex + '" data-set="' + st.id + '" data-v="' + esc(c.name) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '"' + (c.premium ? ' data-prem="1"' : '') + ' aria-pressed="' + (S[st.id] === c.name) + '"></button>'; }).join('') + (st.custom ? '<label class="ved-sw ved-sw-custom" title="Pick any colour" aria-pressed="' + (/^#/.test(S[st.id])) + '"><input type="color" data-k="' + st.id + '" value="' + esc(cur.hex) + '" aria-label="Pick any colour"></label>' : '') + '</div><span class="ved-sub"><b>' + esc(cur.name).replace(/#[0-9A-F]{6}$/, '<span class="ve-code">$&</span>') + '</b>' + (cur.code ? ' · <span class="ve-code">' + cur.code + '</span>' : '') + m + (/<br>/.test(m) ? '. ' : '<br>') + 'Screen colours are a guide.</span>';
+      var m = metal(st, pal, cur); cur = as(cur);
+      return '<div class="ved-swatches">' + pal.map(function (c) { return '<button type="button" class="ved-sw" style="background:' + c.hex + '" data-set="' + st.id + '" data-v="' + esc(c.name) + '" title="' + esc(as(c).name) + '" aria-label="' + esc(as(c).name) + '"' + (c.premium ? ' data-prem="1"' : '') + ' aria-pressed="' + (S[st.id] === c.name) + '"></button>'; }).join('') + (st.custom ? '<label class="ved-sw ved-sw-custom" title="Pick any colour" aria-pressed="' + (/^#/.test(S[st.id])) + '"><input type="color" data-k="' + st.id + '" value="' + esc(cur.hex) + '" aria-label="Pick any colour"></label>' : '') + '</div><span class="ved-sub"><b>' + esc(cur.name).replace(/#[0-9A-F]{6}$/, '<span class="ve-code">$&</span>') + '</b>' + (cur.code ? ' · <span class="ve-code">' + cur.code + '</span>' : '') + m + (/<br>/.test(m) ? '. ' : '<br>') + 'Screen colours are a guide.</span>';
     },
     hours: function (st) {
       var first = VED.DAYS.filter(function (d) { var v = S[st.id][d.slice(0, 3).toLowerCase()]; return v[0] || v[1]; })[0];
@@ -347,10 +379,14 @@
       return '<div class="ved-row">' + f('p', 'Letters in front', 't', 'maxlength="12"') + f('s', 'First number', 'n', 'min="0"') + f('n', 'How many', 'n', 'min="1" max="1000"') + f('pad', 'Digits in each', 'n', 'min="1" max="8"') + f('x', 'Letters after', 't', 'maxlength="6"') + '</div>' + function (row) { return '<div class="ved-tiers"' + bands + '>' + row + '</div>'; }(breaks());
     },
     vehicle: function (st) {
-      return '<div class="ved-row"><select class="ved-select" id="' + ID(st, 'make') + '" data-k="veh_make" aria-label="Make"><option value="">Make…</option>' + VED.MAKES.map(function (m) { return '<option' + (m === S.veh_make ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
-        '<input class="ved-field" id="' + ID(st, 'model') + '" data-k="veh_model" maxlength="40" placeholder="Model, e.g. Fiesta ST" value="' + esc(S.veh_model) + '" aria-label="Model">' +
-        '<input class="ved-field" id="' + ID(st, 'year') + '" data-k="veh_year" type="number" min="1960" max="' + (new Date().getFullYear() + 1) + '" placeholder="Year" value="' + esc(S.veh_year) + '" aria-label="Year"></div>' +
-        '<div class="ved-chips"' + tiles(VED.BODIES) + '>' + VED.BODIES.map(function (o) { return '<button type="button" class="ved-chip" data-set="veh_body" data-v="' + o + '" aria-pressed="' + (S.veh_body === o) + '"><span>' + o + '</span></button>'; }).join('') + '</div>';
+      var eg = val(st.eg, S) || ['Ford', 'Transit Custom', '2021'], more = st.many && st.many(S, api) > 1, got = st.got && st.got(S, api); if (got) return '<span class="ved-sub"><b>' + esc(got) + '</b></span>';
+      var box = function (k, name, ph, attrs) { return '<label class="ved-sub">' + name + '<input class="ved-field' + (k === 'reg' ? ' ved-code ved-reg' : '') + '" id="' + ID(st, k) + '" data-k="veh_' + k + '" autocomplete="off" ' + attrs + ' placeholder="e.g. ' + esc(ph) + '" value="' + esc(S['veh_' + k]) + '"></label>'; };
+      return box('reg', 'Reg number' + (more ? ' of the first one' : ''), 'AB12 CDE', 'maxlength="10" autocapitalize="characters" spellcheck="false"' + (/reg doesn/.test((!typing && rideLacks(st) || {}).msg) ? ' aria-invalid="true"' : '')) +
+        '<span class="ved-sub">Don’t have it to hand? Make, model and year will do.</span><div class="ved-row">' + box('make', 'Make', eg[0], 'maxlength="30" list="ved-makes"') + box('model', 'Model', eg[1], 'maxlength="40"') + box('year', 'Year', eg[2], 'maxlength="4" inputmode="numeric"') + '</div>' +
+        '<datalist id="ved-makes">' + VED.MAKES.concat('DAF', 'Ifor Williams', 'Isuzu', 'Iveco', 'LDV', 'MAN', 'Maxus', 'Piaggio', 'Scania', 'Triumph', 'Vespa', 'Yamaha').sort().map(function (m) { return m === 'Other' ? '' : '<option value="' + esc(m) + '">'; }).join('') + '</datalist>' +
+        (more ? '<label class="ved-sub">The others, if you have them: one on each line<textarea class="ved-field ved-area" id="' + ID(st, 'more') + '" data-k="veh_more" maxlength="2000" placeholder="CD34 EFG\n' + esc(eg.join(' ')) + '">' + esc(S.veh_more) + '</textarea></label>' : '') +
+        /* the body type only where it sets the price: a designer that asks for it also remembers it */
+        ((cfg.remember || []).indexOf('veh_body') < 0 ? '' : '<div class="ved-chips"' + tiles(VED.BODIES) + '>' + VED.BODIES.map(function (o) { return '<button type="button" class="ved-chip" data-set="veh_body" data-v="' + o + '" aria-pressed="' + (S.veh_body === o) + '"><span>' + o + '</span></button>'; }).join('') + '</div>');
     },
     qty: function (st) {
       var q = S.qty, presets = val(st.presets, S);
@@ -385,7 +421,7 @@
       if (old.nodeName === 'SELECT') old.selectedIndex = c.selectedIndex;
       return;
     }
-    if (old.parentNode === o) o.replaceChild(c, old);   /* a box that still has the cursor in it says so when it goes, and that redraws the steps from in here */
+    if (old.parentNode === o) try { o.replaceChild(c, old); } catch (e) {}   /* a box that still has the cursor in it says so when it goes, and that redraws the steps from in here: it can be gone by then, and renderSteps draws once more */
   }
   function syncKids(o, n) {
     var nk = Array.prototype.slice.call(n.childNodes), ok = o.childNodes;
@@ -399,16 +435,17 @@
   var drawn = [], draws = 0;   /* the HTML each step was last drawn from: a step that comes out the same is skipped */
   function renderSteps() {
     base = null; settle(); room = room || inner();
-    var n = 0, now = [], box = $('.ved-steps'), mine = ++draws, near = messages().filter(function (m) { return m.near; });
+    var n = 0, now = [], box = $('.ved-steps'), mine = ++draws, near = messages().filter(function (m) { return m.near && !m.quiet; });
     cfg.steps.forEach(function (st) {
       if (st.when && !st.when(S, api)) return;
-      var lab = st.t === 'qty' ? 'Quantity' : st.ask || (st.t === 'colour' && !/colour/i.test(st.label) ? st.label + ' colour' : st.label);   /* ask = the question on the page; label stays the name in lists and orders */
+      var lab = st.t === 'qty' ? 'Quantity' : val(st.ask, S) || (st.t === 'colour' && !/colour/i.test(st.label) ? st.label + ' colour' : st.label);   /* ask = the question on the page; label stays the name in lists and orders */
       if (lab) n++;
-      var tall = /^(hours|cards|picker)$/.test(st.t), say = flash && flash.id && flash.id === st.id ? (flash.err ? note('error', flash.html, ' role="alert"') : '<div class="ved-note" role="status">' + flash.html + '</div>') : '';
+      var tall = /^(hours|cards|picker|vehicle)$/.test(st.t), say = flash && flash.id && flash.id === st.id ? (flash.err ? note('error', flash.html, ' role="alert"') : '<div class="ved-note" role="status">' + flash.html + '</div>') : '';
       var side = [val(st.opt, S) ? 'optional' : '', st.t === 'text' && st.max ? '<span data-count="' + st.id + '">' + String(S[st.id]).length + ' / ' + st.max + '</span>' : ''].filter(Boolean).join(' · ');
       /* the group name is read out with each choice: "Size, A4, not pressed" */
       now.push('<div class="ved-step" data-step="' + (st.id || '') + '"' + (lab && /^(chips|cards|picker|font|colour|size|hours|qty)$/.test(st.t) ? ' role="group" aria-label="' + esc(lab) + '"' : '') + '>' + (lab ? '<div class="ved-label"><span><b>' + ('0' + n).slice(-2) + '</b> ' + esc(lab) + (st.unit ? ', ' + st.unit : '') + '</span>' + (side ? '<span class="ved-opt">' + side + '</span>' : '') + '</div>' : '') +
         (tall ? '<div class="ved-say">' + say + '</div>' : '') + C[st.t](st) + (st.help && val(st.help, S) ? '<span class="ved-sub">' + esc(val(st.help, S)).replace(/`([^`]+)`/g, '<span class="ved-code">$1</span>').replace('Get a free mockup and price', quoteLink()) + '</span>' : '') +
+        (st.t === 'upload' && VED.REDRAW && /^(logo|art|front)$/.test(st.id) && !(files[cfg.key + ':' + st.id] || {}).vec ? '<span class="ved-sub">' + VED.REDRAW + '</span>' : '') +
         (st.pages ? '<span class="ved-sub"><b>Several designs, all this size?</b> Send one PDF with a ' + st.pages + ' on each page and set the quantity to the number of pages: it costs less each. Separate pictures, or different sizes? Use “Add This and Do Another” at the end.</span>' : '') + (notes[st.id] ? '<div class="ved-note" role="status">' + notes[st.id] + '</div>' : '') +
         near.filter(function (m) { return m.id === st.id && !say; }).map(function (m) { return note(m.level, m.msg); }).join('') + (tall ? '' : say) + '</div>');
     });
@@ -468,7 +505,8 @@
       if (off) out.push({ id: st.id, level: 'error', msg: esc(off[0]) + ' can’t be ordered: ' + esc(off[3]) + '.' });
       if (st.t === 'confirm' && !S[st.id]) out.push({ id: st.id, level: 'error', msg: 'Tick this box to continue.', quiet: true });
       if (st.t === 'hours') VED.DAYS.forEach(function (d) { var v = S[st.id][d.slice(0, 3).toLowerCase()]; if (!v[0] !== !v[1]) out.push({ id: st.id, level: 'error', msg: d + ' needs an opening and a closing time. Closed that day? Take its tick off.' }); });
-      if (st.t === 'vehicle' && (!S.veh_make || !String(S.veh_model).trim() || !(+S.veh_year >= 1960))) out.push({ id: st.id, level: 'error', msg: 'Tell us the make, model and year so we cut it to your car.' });
+      var lacks = st.t === 'vehicle' && rideLacks(st);
+      if (lacks) out.push({ id: st.id, level: 'error', msg: lacks.msg, near: lacks.near, quiet: lacks.near && /^veh_(reg|year)$/.test(typing) });
     });
     /* words the colour of what is behind them make a blank sticker. The ID labels check their own list, row by row */
     var on = function (id) { return cfg.steps.filter(function (x) { return x.t === 'colour' && x.id === id && (!x.when || x.when(S, api)); })[0]; }, ink = on('ink') || (!on('ocol') && on('bg') && on('col')), bg = on('bg'), back = cfg.behind ? cfg.behind(S, api) : bg && api.colour(S.bg, bg.palette).hex;
@@ -494,6 +532,7 @@
 
   /* bring one step to the middle of the screen, between the held preview and the pay bar, with a note under it */
   function goTo(id, html, err) {
+    if (document.activeElement) document.activeElement.blur();   /* a box that is still being typed in says so as it is left, and that would take the note away again (an iPhone leaves it only now) */
     flash = { id: id, html: html, err: err }; renderSteps();
     var box = id && $('.ved-steps [data-step="' + id + '"]') || $('.ved-msgs'), el = box.querySelector('input, textarea, select, button:not([disabled])') || box;
     (box.querySelector('.ved-say') || el).scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true });
@@ -555,7 +594,7 @@
       (p.total + inCart < POST_FREE ? (made ? '. One ' : ' One ') + money(POST) + ' delivery for your whole cart, free from ' + money(POST_FREE) + '.' : ''));
     btn.disabled = busy; btn.setAttribute('aria-disabled', blocked);   /* pressable even when something is missing: showMissing() says what */
     /* quoteOnly: nothing is priced online, the only way on is the quote button */
-    hide($('.ved-pricerow'), cfg.quoteOnly); hide($('.ved-fitted'), cfg.quoteOnly);   /* the first one: the phone line under it stays */
+    hide($('.ved-pricerow'), cfg.quoteOnly); hide($('.ved-mockup'), !ride()); hide($('.ved-proof'), cfg.quoteOnly || ride());
     if (cfg.quoteOnly) return tell(words);
     if (sent && !swap) words += '<div class="ved-note"><b>You have one of these in your cart already.</b> Spotted a mistake? <button type="button" class="ved-link" data-fix>Change the one in your cart</button>. Want another one? Carry on and add it.</div>';
     if (enquiry()) words += '<div class="ved-note">Happy with it? Send us this design and we’ll confirm the price and get it cut. Your design details are copied for you to paste into the message.</div>';
@@ -581,7 +620,7 @@
     var a = e.target.closest('a'), map = anchors[cfg.anchor] || {}, lines;
     if (a && a.hasAttribute('data-ask')) try { a.href = VEFiles.whatsapp(S._view === 'eg' || seen() !== S ? [cfg.name] : summary().concat(uploads().filter(function (f) { return f.file; }).map(function (f) { return f.label + ': ' + f.name + ' (I can send it here)'; }))); } catch (x) {}   /* the plain link still works */
     if (!a || a.getAttribute('href') !== opts.quote) return;
-    e.preventDefault();
+    e.preventDefault(); if (cfg.quoteOnly && ride() && a.classList.contains('ved-quote') && showMissing()) return;   /* we can't draw it on a vehicle we don't know */
     try { lines = summary(); } catch (x) { lines = [cfg.name]; }
     if (uploads().length && a.classList.contains('ved-quote')) a.textContent = 'Saving your file…';
     VEFiles.toQuote({ variant: map[Object.keys(map)[0]], lines: lines, files: uploads(), url: opts.quote, fields: cfg.fields ? cfg.fields(S, api) : {} });   /* fields = boxes of the quote form that are answered here already */
@@ -600,8 +639,8 @@
     if (isNaN(v)) v = f.v;
     var max = val(f.max, S), min = val(f.min, S);
     delete want[key];
-    if (v > max) { want[key] = raw; v = max; msg = 'Changed from ' + raw + ' to ' + max + ' ' + (st.unit || 'cm') + ': that is ' + (f.why || 'the most you can order online') + '. Need ' + raw + '? ' + quoteLink() + ' and your size goes with you.'; }
-    if (v < min) v = min;
+    if (v > max) { want[key] = raw; v = max; msg = 'Changed from ' + raw + ' to ' + max + ' ' + (st.unit || 'cm') + ': that is ' + (val(f.why, S) || 'the most you can order online') + '. Need ' + raw + '? ' + quoteLink() + ' and your size goes with you.'; }
+    if (v < min) { v = min; if (st.follows) msg = 'Changed from ' + raw + ' to ' + min + ' ' + (st.unit || 'cm') + ': that is the smallest you can order here.'; }
     S[key] = v;
     /* ratio(S, api) = width / height: the other side follows, and the smaller side is the one held to pairMax */
     var rt = st.ratio && st.fields.length === 2 && st.ratio(S, api);
@@ -694,7 +733,7 @@
     }
     if (!all) return;
     if (clear) { g = bins.indexOf(Math.max.apply(null, bins)); rec.tone = g * 16 + 8; rec.flat = ((bins[g - 1] || 0) + bins[g] + (bins[g + 1] || 0)) / all; }
-    g = (r - l + 1) * (b - t + 1) / (W * H); if (st.id !== 'logo' || g > .85) return;
+    g = (r - l + 1) * (b - t + 1) / (W * H); if (st.id !== 'logo' || g > (st.tight || .85)) return;   /* tight = its size is worked out from its shape, so a little empty space counts too */
     l = Math.max(0, l - 1) / k; t = Math.max(0, t - 1) / k; r = Math.min(W, r + 2) / k - l; b = Math.min(H, b + 2) / k - t;   /* from here r and b are its width and height */
     k = 1600 / Math.max(r, b); if (!rec.vec) k = Math.min(1, k);
     n = rec.w * k; i = rec.h * k; rec.bare = g < .6; rec.w = Math.round(r); rec.h = Math.round(b); c.width = Math.round(r * k); c.height = Math.round(b * k);
@@ -815,25 +854,27 @@
         if (el.type === 'range') {   /* a drag runs the size rule as it goes; the other side and the typed box follow */
           applySize(st, k, v);
           st.fields.forEach(function (x) { var a = document.getElementById(ID(st, x.k)); if (a) a.value = S[st.id + '_' + x.k]; });
+          if (st.follows) document.getElementById(ID(st, 'f')).firstChild.textContent = val(st.follows, S);
           return paint();
         }
         if (isNaN(v) || v < val(f.min, S) || v > val(f.max, S)) return;
         S[k] = v; var rg = document.getElementById(ID(st, f.k) + '-r'); if (rg) rg.value = v;
         renderSteps(); return paint();   /* the "+£" on the choices follow now: when the box was left they jumped, and the tap that left it was lost */
       }
-      var was = S[k]; S[k] = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
+      typing = k; var was = S[k]; S[k] = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
       if (VED.follow) VED.follow(cfg, S, k, was);
       var c = steps.querySelector('[data-count="' + k + '"]'); if (c) c.textContent = el.value.length + ' / ' + el.maxLength;
       reclamp(); renderSteps(); paint();   /* redraw now, not when the box is left: that moved the page and lost the next click */
     });
     steps.addEventListener('change', function (e) {
-      var el = e.target, k = el.dataset.k;
+      var el = e.target, k = el.dataset.k; typing = '';
       if (el.dataset.up) { takeFile(el.dataset.up, el.files && el.files[0]); el.value = ''; return; }   /* emptied once read, or a browser ignores the same file picked again after Remove or for another size */
       if (el.dataset.tick) { S[el.dataset.tick] = el.checked; return paint(); }
       if (el.dataset.open) { var H = S[el.dataset.open], dy = el.dataset.day, was = S._shut = S._shut || {}; if (!el.checked) was[dy] = H[dy]; H[dy] = el.checked ? was[dy] || ['09:00', '17:30'] : ['', '']; renderSteps(); return paint(); }
       if (el.dataset.hr) return renderSteps();
       if (k === 'qty') { var qs = cfg.steps.filter(function (x) { return x.t === 'qty'; })[0]; S.qty = Math.max(qtyMin(qs), Math.min(9999, parseInt(el.value, 10) || 1)); el.value = S.qty; }
       else if (el.dataset.size) { applySize(sizeStep(el.dataset.size), k, parseFloat(el.value)); el.value = S[k]; }   /* the box shows what will be made */
+      else if (k === 'veh_reg') el.value = S[k] = VED.reg(el.value);
       else if (!k) return;
       renderSteps(); paint();
     });
@@ -848,6 +889,7 @@
       else if (d.multi) { var a = S[d.set], i = a.indexOf(d.v); if (i > -1) { if (a.length > 1 || cfg.steps.some(function (x) { return x.id === d.set && x.none; })) a.splice(i, 1); } else a.push(d.v); }   /* none: nothing chosen is an answer too */
       else if (d.set) { S[d.set] = d.v; if ('_' + d.set in S) { delete S['_' + d.set]; notes[d.set] = ''; } if (d.set === 'sit') S.sitBy = 1; if (cfg.onSet) cfg.onSet(d.set, S, api, notes); }
       else return;
+      var at = document.activeElement; if (at && at.dataset.size) at.value = S[at.dataset.k];   /* the box with the cursor in it is not redrawn, but a button like Make it fit can change it */
       renderSteps(); paint();
     });
     /* the note under a step goes as soon as something is answered */
@@ -889,7 +931,7 @@
     room = room || inner();
     el.innerHTML = '<div class="ved-step"><div class="ved-label"><span>' + esc(fam.ask || 'What do you need') + '</span></div><div class="ved-cards"' + tiles(fam.members.map(function (m) { return m[0]; }), 0, 164, 19) + '>' + fam.members.map(function (m) { return '<button type="button" class="ved-card" data-fam="' + esc(m[1]) + '" aria-pressed="' + (m[1] === cfg.key) + '"><span class="h">' + esc(m[0]) + '</span>' + (m[2] ? '<span class="s">' + esc(m[2]) + '</span>' : '') + '</button>'; }).join('') + '</div></div>';
   }
-  function useMember(k) { cfg = VED.products[k]; S = initState(cfg); recall(S); unstash(S); notes = {}; want = {}; sent = ''; flash = null; within(); familyPick(); renderSteps(); paint(); readCart(); backFiles(); }
+  function useMember(k) { cfg = VED.products[k]; S = initState(cfg); unstash(S); notes = {}; want = {}; sent = ''; flash = null; within(); familyPick(); renderSteps(); paint(); readCart(); backFiles(); }
   /* self in VED.OPTIONS: worn, hung up or stuck on by whoever ordered it. Nobody has that fitted, so the page doesn't offer it */
   function fitline() {
     var own = root.dataset.fitted || cfg.fitted;
@@ -900,7 +942,7 @@
       '<div class="ved-grid"><div class="ved-stagecol"><div class="ved-stagewrap"><div class="ved-stage"></div><div class="ved-views" role="group" aria-label="Preview view" hidden></div><div class="ved-stagefoot ved-mono"><span class="ved-meta"></span><span class="ved-foot2">Preview to scale · not a print proof</span></div></div></div>' +
       '<div class="ved-rail"><div class="ved-family"></div><div class="ved-steps"></div><div class="ved-msgs" aria-live="polite"></div><div class="ved-pricebar"><div class="ved-pricerow"><span class="ved-eyebrow">Total</span><span><span class="ved-total">£0</span><div class="ved-unit"></div><div class="ved-post"></div></span></div>' +
       '<button class="ved-btn ved-add" type="button">' + label() + '</button><a class="ved-btn is-quote ved-quote" href="' + esc(opts.quote) + '" hidden>' + esc(root.dataset.quoteLabel || 'Get a Free Mockup') + '</a></div>' +
-      '<div class="ved-next"><button class="ved-btn is-quote ved-again" type="button">Add This and Do Another</button><span class="ved-sub ved-made"></span><span class="ved-fitted">We email you a proof before we make anything.</span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span>' + fitline() + '<span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
+      '<div class="ved-next"><span class="ved-mockup" hidden>' + VED.MOCKUP + '</span><button class="ved-btn is-quote ved-again" type="button">Add This and Do Another</button><span class="ved-sub ved-made"></span><span class="ved-fitted ved-proof">We email you a proof before we make anything.</span><span class="ved-fitted">Not ready yet? <button type="button" class="ved-link" data-send>Send yourself this design</button><span role="status"> and carry on later, on any phone or computer.</span></span>' + fitline() + '<span class="ved-fitted ved-stuck">Stuck, or not sure what to pick? Call <a href="tel:+447348580359">07348 580 359</a> or <a href="https://wa.me/447348580359" target="_blank" rel="noopener" data-ask>ask on WhatsApp</a>. Your design details go with the message.</span></div></div></div></div>';
   }
   function hub() {
     var go = function () { if (location.hash.length > 1) { var at = document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); } };
@@ -965,6 +1007,9 @@
       c.steps.splice(at, 0, { t: 'chips', id: 'keep', label: 'Which part to keep', v: 'Middle', opts: function (s) { return parts(trim(c, s)); }, when: function (s) { return s.sit !== WHOLE && trim(c, s).cut > 3; }, help: 'This size is a different shape from your picture, so some of it has to go. Pick what stays.' });
       ['draw', 'photo'].forEach(function (m) { var was = c[m]; if (was) c[m] = function (s) { VED.D.keep = KEEP[s.keep] || ''; try { return was.apply(this, arguments); } finally { VED.D.keep = ''; } }; });
     }
+    var veh = c.steps.filter(function (st) { return st.t === 'vehicle'; });
+    veh.forEach(function (st) { if (!st.label) { st.label = 'Your vehicle'; st.ask = function (s, a) { return 'Your vehicle' + (st.many && st.many(s, a) > 1 ? 's' : ''); }; } st.help = st.help || 'So we can check the size and the place on that exact vehicle.'; });
+    if (veh.length) c.remember = (c.remember || []).concat(RIDE).filter(function (k, i, all) { return all.indexOf(k) === i; });
     at = by('qty') > -1 ? by('qty') : by('confirm') > -1 ? by('confirm') : c.steps.length;
     c.steps.splice.apply(c.steps, [at, 0].concat(add));
     if (!c.steps.some(function (st) { return st.id === 'notes'; })) { at = by('confirm') > -1 ? by('confirm') : c.steps.length; c.steps.splice(at, 0, { t: 'area', id: 'notes', label: 'Notes for us', opt: true, v: '', ph: o.note || 'Anything we should know: deadlines, a colour match, a question…' }); }
@@ -982,6 +1027,8 @@
       if (k && (k.cut > 3 || k.round)) r.Picture = s.sit === WHOLE ? 'Show all of it, white round it' : 'Fill the shape, edges trimmed';
       var part = c.fills && s.sit !== WHOLE && trim(c, s);
       if (part && part.cut > 3) r['Part to keep'] = s.keep + ', ' + part.side + ' trimmed off';
+      var on = veh.filter(function (st) { return !st.when || st.when(s, a); })[0];
+      if (on && !(on.got && on.got(s, a))) { r.Reg = VED.reg(s.veh_reg); ['Make', 'Model', 'Year'].forEach(function (k) { r[k] = String(s['veh_' + k.toLowerCase()]).trim(); }); if (on.many && on.many(s, a) > 1) r['Other vehicles'] = a.lines(s.veh_more).join(';\n'); }
       if (o.fit && fits(s)) r.Fitting = 'Quote requested, ' + String(s.fitpc || '').trim();
       if (String(s.notes || '').trim()) r.Notes = String(s.notes).trim();
       return r;
@@ -1001,7 +1048,7 @@
     fam = VED.families[key] || VED.families[VED.memberOf[key]] || null;
     cfg = VED.products[VED.families[key] ? fam.members[0][1] : key];
     if (!cfg) return hub();
-    S = initState(cfg); recall(S); unstash(S); notes = {};
+    S = initState(cfg); unstash(S); notes = {};
     var hello = openDesign(design); if (!hello) { swap = null; hello = openLink(); } within();
     shell(); if (hello) $('.ved-steps').insertAdjacentHTML('beforebegin', '<div class="ved-note ved-hello">' + hello + '</div>');
     if (hello && !swap) try { sessionStorage.removeItem(SENT + cfg.key); } catch (e) {}   /* "Design another" means another: no question about the last one */

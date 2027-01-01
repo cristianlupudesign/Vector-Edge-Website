@@ -39,7 +39,7 @@
           "type": "cat",
           "settings": {
             "collection": "signs-displays",
-            "image": "shopify://shop_images/schedule-rota-signs.jpg"
+            "image": "shopify://shop_images/ve-photo-pavement-sign.jpg"
           }
         },
         "c5": {
@@ -62,6 +62,13 @@
             "collection": "stickers-labels",
             "image": "shopify://shop_images/custom-printed-stickers.jpg"
           }
+        },
+        "c8": {
+          "type": "cat",
+          "settings": {
+            "collection": "design-services",
+            "image": "shopify://shop_images/logo-design.jpg"
+          }
         }
       },
       "block_order": [
@@ -71,7 +78,8 @@
         "c4",
         "c5",
         "c6",
-        "c7"
+        "c7",
+        "c8"
       ],
       "settings": {
         "color_scheme": "scheme-1",

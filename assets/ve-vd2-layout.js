@@ -66,6 +66,7 @@
      columns needs this width), qrMain (QR may sit in the band), grow}. */
   V.flow = function (S, D, B, base, o) {
     var F = S.font, C = S.C, al = o.align || D.align || 'left', nst = D.name || {}, sst = D.sub || {};
+    var nF = nst.font && F === D.font ? nst.font : F;   /* a font of its own for the name, until the customer picks one for all */
     var nameCol = C[nst.role || 'letter'], subCol = C[sst.role || 'letter'], txtCol = C[D.textRole || 'letter'];
     var iconBg = C[D.iconRole || 'accent'], iconFg = V.ink(iconBg), cap = 550 / (o.mm || 1);
     var nH = base.name * (nst.k || 1), sH = base.sub * (sst.k || 1), rH = base.row * (D.rowK || 1);
@@ -79,12 +80,14 @@
     /* D.headline: the tagline leads as a big headline above the name ("MOBILE TYRE FITTING") */
     if (hasSub && D.headline) items.push({ k: 'services', head: true, h: nH * (D.headline.k || .85), gap: nH * .2 });
     var nm = (o.lines && V.nameLines(val(S, 'name'), o.lines)) || [val(S, 'name')], like = nm.reduce(function (a, b) { return b.length > a.length ? b : a; });
-    if (hasName) nm.forEach(function (t, i) { items.push({ k: 'name', t: t, i: i, h: nH, gap: nH * (i < nm.length - 1 ? (nst.block || nst.pill ? .08 : 0) : .14) }); });
+    if (hasName && nst.rise && nm.length > 1) { items.push({ k: 'name', t: nm.join('\n'), i: 0, h: nH * (nm.length * .82 + .1), gap: nH * .1 }); like = nm.join('\n'); }
+    else if (hasName) nm.forEach(function (t, i) { items.push({ k: 'name', t: t, i: i, h: nH, gap: nH * (i < nm.length - 1 ? (nst.block || nst.pill ? .08 : 0) : .14) }); });
     if (hasName && D.underline) items.push({ k: 'rule', h: nH * .09, gap: nH * .16 });
     if (hasName && D.crosses) items.push({ k: 'crosses', h: nH * .24, gap: nH * .16 });
     if (hasSub && !D.headline) items.push({ k: 'services', h: sH, gap: rH * .5 });
     var contact = ['phone', 'web', 'email'].filter(function (k) { return on(S, k); }), cm = D.contact || 'rows', social = on(S, 'social');
-    if (cm === 'big' && contact.indexOf('phone') > -1) { items.push({ k: 'bigphone', h: nH * 1.05, gap: rH * .3 }); contact = contact.filter(function (k) { return k !== 'phone'; }); cm = 'inline'; }
+    var bigK = bigOf(D, contact);
+    if (cm === 'big' && bigK) { items.push({ k: 'bigphone', h: nH * 1.05, gap: rH * .3 }); contact = contact.filter(function (k) { return k !== bigK; }); cm = 'inline'; }
     var list = on(S, 'list') && !o.listOut ? V.listItems(S) : [], qr = on(S, 'qr') && o.qrMain, band = false;
     if (B.w >= (o.bandMin || 0) && (list.length || qr) && (contact.length || social || list.length)) {
       /* the lower band: contact | services | QR side by side */
@@ -111,7 +114,7 @@
     if (logoMode === 'lockup') {
       var gh = 0, grp = items.filter(function (it) { return it.k === 'name' || it.k === 'rule' || it.k === 'crosses' || it.k === 'services'; });
       grp.forEach(function (it, i) { gh += it.h * k + (i < grp.length - 1 ? it.gap * k : 0); });
-      var lh = Math.min(gh, cap), lw = Math.min(lh * V.logoAspect(S), B.w * .32);
+      var lh = Math.min(gh, cap), lw = Math.min(lh * V.logoAspect(S, D), B.w * .32);
       var lf = free(o.keepOut, al === 'right' ? B.x + B.w - lw : B.x, al === 'right' ? B.x + B.w : B.x + lw, y, gh);
       lw = Math.min(lw, Math.max(0, lf[1] - lf[0]));
       lock = { w: lw, h: lh, gh: gh };
@@ -129,12 +132,13 @@
       if (it.k === 'logo') { var lh2 = Math.min(h, cap); e = V.logoEl(S, D, { x: sp.x, y: y + (h - lh2) / 2, w: sp.w, h: lh2 }, al); }
       else if (it.k === 'crosses') e = V.crossesEl(sp.x, y, sp.w, h, C[D.crosses], al);
       else if (it.k === 'rule') { var rw = sp.w * .4; e = H.rect(al === 'center' ? sp.x + (sp.w - rw) / 2 : al === 'right' ? sp.x + sp.w - rw : sp.x, y, rw, h, C.accent); }
-      else if (it.k === 'name') e = V.line(sp.x, y, sp.w, Math.min(h, cap), [], nst.caps === false ? it.t : up(it.t), tO({ like: nst.caps === false ? like : up(like), colour: it.i && nst.split ? C[nst.split] : nameCol, weight: nst.weight || '800', skew: nst.skew, k: .82, stroke: nst.stroke && C[nst.stroke], block: nst.block && C[nst.block], split: !it.i && nst.split && C[nst.split], pill: nst.pill && C[nst.pill] }));
+      else if (it.k === 'name') e = V.line(sp.x, y, sp.w, Math.min(h, cap), [], nst.caps === false ? it.t : up(it.t), tO({ like: nst.caps === false ? like : up(like), colour: it.i && nst.split ? C[nst.split] : nameCol, weight: nst.weight || '800', skew: nst.skew, k: .82, stroke: nst.stroke && C[nst.stroke], block: nst.block && C[nst.block], split: !it.i && nst.split && C[nst.split], pill: nst.pill && C[nst.pill],
+        font: nF, rise: nst.rise, boxed: nst.boxed && (nm.length < 2 || it.i) && { from: nm.length < 2 ? it.t.indexOf(' ') + 1 : 0, bg: C[nst.boxed[0]], fg: nst.boxed[1] ? C[nst.boxed[1]] : V.ink(C[nst.boxed[0]]) } }));
       else if (it.k === 'services' && it.head) e = V.line(sp.x, y, sp.w, Math.min(h, cap), [], up(val(S, 'services')), tO({ colour: D.headline.bar ? C[D.headline.on || 'graphic2'] : subCol, weight: '800', k: .8, bar: D.headline.bar && C[D.headline.bar] }));
       else if (it.k === 'services') e = V.line(sp.x, y, sp.w, h, [], sst.caps ? up(val(S, 'services')) : val(S, 'services'), tO({ colour: subCol, weight: sst.weight || '600', pill: sst.pill && C[sst.pill] }));
-      else if (it.k === 'bigphone') e = V.line(sp.x, y, sp.w, Math.min(h, cap), [], val(S, 'phone'), tO({ weight: '800', k: .86, box: D.phoneBox && C[D.phoneBox] }));
+      else if (it.k === 'bigphone') e = V.line(sp.x, y, sp.w, Math.min(h, cap), [], val(S, bigK), tO({ weight: '800', k: .86, box: D.phoneBox && C[D.phoneBox] }));
       else if (it.k === 'inline') e = V.line(sp.x, y, sp.w, h, [], it.list.map(function (c) { return val(S, c); }).join('   ·   '), tO());
-      else if (it.k === 'inlineList') e = V.line(sp.x, y, sp.w, h, [], V.listItems(S).join('  ·  '), tO({ colour: subCol, weight: '600' }));
+      else if (it.k === 'inlineList') e = V.line(sp.x, y, sp.w, h, [], V.listItems(S).join('  ·  '), tO({ colour: subCol, weight: '600', dots: D.dots && C[D.dots] }));
       else if (it.k === 'social') e = V.line(sp.x, y, sp.w, h, (S.E.social.p || ['insta']).slice(0, 3), '@' + val(S, 'social').replace(/^@/, ''), tO({ weight: '600' }));
       else if (it.k === 'band') { bandEls(it, sp, y, h).forEach(function (b) { els.push(b); }); }
       else e = V.line(sp.x, y, sp.w, h, D.icons === false ? [] : [icoOf(it.k)], val(S, it.k), tO());
@@ -157,6 +161,10 @@
       var top = items.filter(function (it) { return it.k === 'name' || it.k === 'services'; })[0];
       var gy = used.y0 + items.slice(0, items.indexOf(top)).reduce(function (a, it) { return a + (it.h + it.gap) * k; }, 0);
       var lx = al === 'right' ? B.x + B.w - lock.w : B.x;
+      if (al === 'center' && lock.w > 0) {
+        var tx = Math.min.apply(null, els.filter(function (e) { return e.role === 'name' || e.role === 'services' || e.role === 'rule' || e.role === 'crosses'; }).map(function (e) { return V.inkOf(e).x; })), lc = tx - lock.gh * .2 - lock.w;
+        var fr = free(o.keepOut, lc, lc + lock.w, gy, lock.gh); if (lc > lx && fr[1] - fr[0] > lock.w - 1) lx = lc;
+      }
       if (lock.w > 0) els.push(Object.assign(V.logoEl(S, D, { x: lx, y: gy + (lock.gh - lock.h) / 2, w: lock.w, h: lock.h }, al === 'right' ? 'right' : 'left'), { role: 'logo' }));
       used.x0 = Math.min(used.x0, lx);
     }
@@ -185,6 +193,7 @@
     Object.keys(S.E).forEach(function (k) { E[k] = keys.indexOf(k) > -1 ? { on: false } : S.E[k]; });
     return Object.assign({}, S, { E: E });
   }
+  function bigOf(D, ks) { return [D.big || 'phone', 'phone', 'web'].filter(function (k) { return ks.indexOf(k) > -1; })[0]; }
   function contactKeys(S) { return ['phone', 'web', 'email'].filter(function (k) { return on(S, k); }); }
   function rowsFit(r, n, mm) { return !!r.kind || r.h * mm >= n * 45 + (n - 1) * 14 && r.w * mm >= 450; }
   function lineFit(r, mm) { return r.h * mm >= 40 && r.w * mm >= 600; }
@@ -196,23 +205,90 @@
   V.contactEls = function (S, D, r, mm) {
     var ks = contactKeys(S), social = on(S, 'social'), o = txtOpts(S, D, mm), out = [], cap = 550 / mm, C = S.C;
     var soc = social ? '@' + val(S, 'social').replace(/^@/, '') : '';
-    if (D.contact === 'big' && ks.indexOf('phone') > -1) {
-      var rest = ks.filter(function (k) { return k !== 'phone'; }).map(function (k) { return val(S, k); }).concat(soc ? [soc] : []);
+    if (D.contactFrame && ks.length + social) { var fr = framedEls(S, D, r, mm, ks.map(function (k) { return [val(S, k), []]; }).concat(soc && !D.socialFrame ? [[soc, (S.E.social.p || ['insta']).slice(0, 3)]] : []), C[D.contactFrame], o); if (fr) return fr; }
+    var bigK = bigOf(D, ks);
+    if (D.contact === 'big' && bigK) {
+      var rest = ks.filter(function (k) { return k !== bigK; }).map(function (k) { return val(S, k); }).concat(soc ? [soc] : []);
       var ph = Math.min(r.h * (rest.length ? .62 : 1), cap);
-      out.push(V.line(r.x, r.y, r.w, ph, [], val(S, 'phone'), Object.assign({}, o, { weight: '800', k: .86, box: D.phoneBox && C[D.phoneBox] })));
+      if (D.kit && rest.length && r.h * mm < 300) { var bo = Object.assign({}, o, { weight: '800' }), row = sideEls(r, mm, [val(S, bigK)].concat(rest).map(function (t) { return [t, []]; }), bo, 170 / mm, V.line(0, 0, r.w, ph, [], val(S, bigK), Object.assign({}, bo, { k: .86 })).fs() / 1.2); if (row) return row; }
+      if (D.kit && rest.length) {
+        ph = Math.min(ph, V.line(0, 0, r.w, ph, [], val(S, bigK), Object.assign({}, o, { weight: '800', k: .86 })).fs() / .86 * 1.04);
+        var hs = Math.min(ph * .55, 110 / mm, r.h - ph * 1.16), y1 = r.y + (r.h - ph * 1.16 - hs) / 2;
+        return [V.line(r.x, y1, r.w, ph, [], val(S, bigK), Object.assign({}, o, { weight: '800', k: .86 })), V.line(r.x, y1 + ph * 1.16, r.w, hs, [], rest.join('   ·   '), o)];
+      }
+      out.push(V.line(r.x, r.y, r.w, ph, [], val(S, bigK), Object.assign({}, o, { weight: '800', k: .86, box: D.phoneBox && C[D.phoneBox] })));
       if (rest.length) { var rh = Math.min(r.h - ph - r.h * .08, 90 / mm); out.push(V.line(r.x, r.y + r.h - rh, r.w, rh, [], rest.join('   ·   '), o)); }
       return out;
     }
-    var n = ks.length + (social ? 1 : 0), rh2 = Math.min(r.h / (n + (n - 1) * .3), (r.cap || 110) / mm), y = r.y + (r.h - (n * rh2 + (n - 1) * rh2 * .3)) / 2;
+    var n = ks.length + (social ? 1 : 0), rh2 = Math.min(r.h / (n + (n - 1) * .3), (r.cap || 110 * (D.contactK || 1)) / mm), y = r.y + (r.h - (n * rh2 + (n - 1) * rh2 * .3)) / 2;
     if (D.contact === 'inline' || !rowsFit(r, n, mm)) {
-      var h = Math.min(r.h, (r.cap || 100) / mm), one = V.line(r.x, r.y + (r.h - h) / 2, r.w, h, [], ks.map(function (k) { return val(S, k); }).concat(soc ? [soc] : []).join('   ·   '), o);
+      var h = Math.min(r.h, (r.cap || 100 * (D.contactK || 1)) / mm), one = V.line(r.x, r.y + (r.h - h) / 2, r.w, h, [], ks.map(function (k) { return val(S, k); }).concat(soc ? [soc] : []).join('   ·   '), o);
       /* one line, unless it has to shrink a lot to fit: then under each other */
       if (!rowsFit(r, n, mm) || one.fs() > rh2 * .5) return [one];
+    }
+    /* the rows are as high as their letters need, so that they all come out the same size. One very long line doesn't pull the rest down: it is smaller than they are */
+    var high = ks.map(function (k) { var h = rh2, i = 0; while (i++ < 40 && V.line(0, 0, r.w, h, D.icons === false ? [] : [icoOf(k)], val(S, k), o).fs() < h * .7) h *= .95; return h; });
+    if (high.length) rh2 = Math.max(Math.min.apply(null, high), Math.max.apply(null, high) * .62);
+    y = r.y + (r.h - (n * rh2 + (n - 1) * rh2 * .3)) / 2;
+    if (D.kit && n > 1) {
+      var be = sideEls(r, mm, ks.map(function (k) { return [val(S, k), D.icons === false ? [] : [icoOf(k)]]; }).concat(soc ? [[soc, (S.E.social.p || ['insta']).slice(0, 3)]] : []), o, (r.cap || 110 * (D.contactK || 1)) / mm, V.line(0, 0, r.w, rh2, D.icons === false ? [] : [icoOf(ks[0] || 'web')], ks.length ? val(S, ks[0]) : soc, o).fs());
+      if (be) return be;
+    }
+    /* in the middle of its panel the group stands on one left edge, so the icons are under each other */
+    if (o.align === 'center' && D.icons !== false && ks.length > 1) {
+      o = Object.assign({}, o, { align: 'left' });
+      var gw = Math.max.apply(null, ks.map(function (k) { return V.line(0, 0, r.w, rh2, [icoOf(k)], val(S, k), o).ink().w; }));
+      r = Object.assign({}, r, { x: r.x + Math.max(0, r.w - gw) / 2, w: Math.min(r.w, gw + 2) });
     }
     ks.forEach(function (k) { out.push(V.line(r.x, y, r.w, rh2, D.icons === false ? [] : [icoOf(k)], val(S, k), o)); y += rh2 * 1.3; });
     if (social) out.push(V.line(r.x, y, r.w, rh2, (S.E.social.p || ['insta']).slice(0, 3), soc, Object.assign({}, o, { weight: '600' })));
     return out;
   };
+  /* lines inside a slanted open frame, each a step further forward than the one above. In a low panel two or three of them
+     share a line, if that makes the letters bigger. null: the panel is too small for it.
+     foot: where the other frame stands; top: lines no higher than this */
+  function framedEls(S, D, r, mm, lines, colour, o, foot, top) {
+    var lean = .42, n = lines.length, best = null;
+    o = Object.assign({}, o, { align: 'left' });
+    function thick(rh) { return clamp(rh * .2, 14 / mm, 45 / mm); }
+    function wide(l, rh) { return V.line(0, 0, 1e5, rh, l[1], l[0], o).ink().w; }
+    var pairs = lines.reduce(function (a, l, i) { if (i % 2 && i < n - 1) a[a.length - 1] = [a[a.length - 1][0] + '  ·  ' + l[0], []]; else a.push(l); return a; }, []);   /* two and two on a line, the last one always on its own */
+    [lines].concat(n > 2 ? [pairs] : [], n > 1 ? [[[lines.map(function (l) { return l[0]; }).join('  ·  '), []]]] : []).forEach(function (ls) {
+      if (ls.some(function (l) { return !l; })) return;
+      var m = ls.length, t0 = 14 / mm, rh = Math.min((r.h - t0) / (m * 1.24 + .7), 125 / mm, top || 1e9);
+      for (; rh * mm > 38; rh *= .96) {
+        var t = thick(rh), fh = t + rh * (m * 1.24 + .5), gw = Math.max.apply(null, ls.map(function (l) { return wide(l, rh); })), pad = rh * .5, q = t * Math.sqrt(1 + lean * lean), fw = lean * fh + 2 * (q + pad) + gw;
+        if (fw <= r.w && fh <= r.h) { if (!best || rh > best.rh * 1.08) best = { ls: ls, rh: rh, t: t, fh: fh, gw: gw, pad: pad, q: q, fw: fw }; return; }
+      }
+    });
+    if (!best) return null;
+    var b = best, x = r.x + (D.align === 'center' ? (r.w - b.fw) / 2 : 0), y = foot && foot <= r.y + r.h && foot - b.fh >= r.y ? foot - b.fh : r.y + (r.h - b.fh) / 2, out = [V.openFrame(x, y, b.fw, b.fh, b.t, lean, colour)];
+    out.foot = y + b.fh; out.rh = b.rh;
+    b.ls.forEach(function (l, i) { var y0 = y + b.t + b.rh * (.45 + i * 1.24); out.push(V.line(x + b.q + b.pad + lean * (b.fh - (y0 - y) - b.rh * .5), y0, b.gw + 2, b.rh, l[1], l[0], o)); });
+    return out;
+  }
+  /* the same lines next to each other, each with its icon; null when that is not clearly bigger than under each other (now: their letter size) */
+  function sideEls(r, mm, lines, o, max, now) {
+    function put(h) { var x = 0; return lines.map(function (l) { var e = V.line(x, r.y + (r.h - h) / 2, 1e5, h, l[1], l[0], Object.assign({}, o, { align: 'left' })), w = e.ink().w; e = [x, w, l]; x += w + h * .9; e.end = x - h * .9; return e; }); }
+    for (var h = Math.min(r.h, max), l = put(h), i = 0; i++ < 60 && l[l.length - 1].end > r.w; l = put(h)) h *= .96;
+    if (l[l.length - 1].end > r.w) return null;
+    var x0 = r.x + (o.align === 'center' ? (r.w - l[l.length - 1].end) / 2 : 0), out = l.map(function (q) { return V.line(x0 + q[0], r.y + (r.h - h) / 2, q[1] + 2, h, q[2][1], q[2][0], Object.assign({}, o, { align: 'left' })); });
+    return out[0].fs() >= now * 1.3 ? out : null;
+  }
+  /* plain lettering: the lines under each other, one size, nothing else (the Minimal kit) */
+  var PLAIN = ['name', 'services', 'phone', 'web', 'email'];
+  function plainEls(S, D, r, mm) {
+    var l = PLAIN.filter(function (k) { return on(S, k); }).map(function (k) { return { k: k, v: val(S, k) }; }), o = Object.assign(txtOpts(S, D, mm), { align: 'left' });
+    if (!l.length) return [];
+    function st(q) { return q.k === 'name' ? Object.assign({}, o, { weight: '800' }) : o; }
+    function wide(l, rh) { return Math.max.apply(null, l.map(function (q) { return V.line(0, 0, 9999, rh, [], q.v, st(q)).ink().w; })); }
+    function high(l) { var n = l.length, rh = Math.min(r.h / (n + (n - 1) * .3), Math.max(D.plain, r.h * mm * .08) / mm), i = 0; while (i++ < 60 && wide(l, rh) > r.w) rh *= .95; return rh; }
+    /* a low panel (the front door of a small van or a pickup): the last two share a line when that makes all of it clearly bigger */
+    var rh = high(l), two = l.length > 2 && rh * mm < 75 && l.slice(0, -2).concat({ k: l[l.length - 2].k, v: l[l.length - 2].v + '  ·  ' + l[l.length - 1].v }), rt = two && high(two);
+    if (two && rt > rh * 1.2) { l = two; rh = rt; }
+    var n = l.length, gw = wide(l, rh), y = r.y + (r.h - rh * (n + (n - 1) * .3)) / 2;
+    return l.map(function (q, j) { var e = V.line(r.x + (r.left ? 0 : (r.w - gw) / 2), y + j * rh * 1.3, gw + 1, rh, [], q.v, st(q)); e.role = q.k; return e; });
+  }
   /* the services list in a panel of its own: ticked rows (two columns when wide), or one line */
   /* p.fit: the rows as big as the panel allows, all letters the same size, in one column or two: [row height, columns, rows] */
   function listRows(S, D, r, mm) {
@@ -226,6 +302,13 @@
   }
   V.listGroup = function (S, D, r, mm) {
     var items = V.listItems(S), o = Object.assign(txtOpts(S, D, mm), { weight: '600', align: 'left' }), out = [];
+    /* one or two lines with dots between, whichever comes out bigger */
+    if (D.dots) {
+      var two = items.length > 2 ? V.nameLines(items.join('~').replace(/ /g, '\u0001').replace(/~/g, ' '), 2).map(function (t) { return t.replace(/ /g, ' · ').replace(/\u0001/g, ' '); }) : null, od = Object.assign({}, o, { dots: S.C[D.dots], align: D.align === 'center' ? 'center' : 'left' });
+      var h1 = Math.min(r.h, 110 / mm), h2 = Math.min(r.h / 2.25, 110 / mm), L1 = V.line(r.x, r.y + (r.h - h1) / 2, r.w, h1, [], items.join(' · '), od);
+      if (!two || L1.fs() >= Math.min.apply(null, two.map(function (t) { return V.line(0, 0, r.w, h2, [], t, od).fs(); }))) return [L1];
+      return two.map(function (t, i) { return V.line(r.x, r.y + r.h / 2 + (i ? h2 * .125 : -h2 * 1.125), r.w, h2, [], t, od); });
+    }
     var cols = items.length > 3 && r.w > r.h * 3.2 ? 2 : 1, per = Math.ceil(items.length / cols);
     var rh = Math.min(r.h / (per + (per - 1) * .3), (r.cap || 90) / mm);
     if (r.fit) { var q = listRows(S, D, r, mm); rh = q[0]; cols = q[1]; per = q[2]; }
@@ -259,6 +342,36 @@
     var h = Math.min(r.h, (D.headline ? 200 : 130) / mm), y = above ? r.y + r.h - h : r.y;   /* hugs the name's side of its panel */
     if (D.headline) return V.line(r.x, y, r.w, h, [], up(t), Object.assign(o, { colour: D.headline.bar ? C[D.headline.on || 'graphic2'] : C[sst.role || 'letter'], weight: '800', k: .8, bar: D.headline.bar && C[D.headline.bar] }));
     return V.line(r.x, y, r.w, h, [], sst.caps ? up(t) : t, Object.assign(o, { colour: C[sst.role || 'letter'], weight: sst.weight || '600', pill: sst.pill && C[sst.pill] }));
+  }
+  /* one line over two panels side by side, parted between two words, so that no letter sits on the door gap. null: one panel does it as well */
+  function acrossEls(S, D, two, mm) {
+    var w = up(val(S, 'services')).split(/\s+/), a = two[0], b = two[1], h = Math.min(a.h, b.h, 200 / mm), best = null, o = Object.assign(txtOpts(S, D, mm), { colour: S.C[(D.sub || {}).role || 'letter'], weight: '800', k: .8 });
+    function L(t, r, al) { return V.line(r.x, r.y + (r.h - h) / 2, r.w, h, [], t, Object.assign({}, o, { align: al })); }
+    for (var i = 1; i < w.length; i++) {
+      var l = [L(w.slice(0, i).join(' '), a, 'right'), L(w.slice(i).join(' '), b, 'left')], f = Math.min(l[0].fs(), l[1].fs());
+      if (!best || f > best.f + .5 || (f > best.f - .5 && Math.abs(l[0].ink().w - l[1].ink().w) < best.d)) best = { f: f, d: Math.abs(l[0].ink().w - l[1].ink().w), l: l, h: h * f / Math.max(l[0].fs(), l[1].fs()), i: i };
+    }
+    if (!best || best.f < L(w.join(' '), b, 'left').fs() * .9) return null;
+    /* both parts in one letter size */
+    var hh = best.f / .8 * 1.02; h = Math.min(h, Math.max(hh, 40 / mm));
+    l = [L(w.slice(0, best.i).join(' '), a, 'right'), L(w.slice(best.i).join(' '), b, 'left')];
+    l.forEach(function (e) { e.role = 'services'; });
+    return l;
+  }
+  /* the name over the two doors of a pickup or a car: the first word on one, the rest in its box on the other, on one line.
+     null: these doors have no room for it. els.rest: what is left of the first door, for the tagline */
+  function doorsEls(S, D, P, mm) {
+    var d = P.doors && P.doors.map(function (id) { return P.panels.filter(function (p) { return p.id === id; })[0]; }), t = val(S, 'name').trim(), i = t.indexOf(' '), nst = D.name || {}, C = S.C;
+    if (!d || !d[0] || !d[1] || i < 1) return null;
+    d = d.map(function (p) { var q = Math.min(30, p.h * .12, p.w * .08); return { x: p.x + q, y: p.y + q, w: p.w - 2 * q, h: p.h - 2 * q, id: p.id }; });
+    var y0 = Math.max(d[0].y, d[1].y), y1 = Math.min(d[0].y + d[0].h, d[1].y + d[1].h), bx = C[nst.boxed[0]], T = [up(t.slice(0, i)), up(t.slice(i + 1))];
+    if ((y1 - y0) * mm < 90) return null;
+    function put(h, y) { return d.map(function (r, j) { return V.line(r.x, y, r.w, h, [], T[j], Object.assign({ align: j ? 'left' : 'right', colour: C[nst.role || 'letter'], k: .8, font: nst.font && S.font === D.font ? nst.font : S.font, weight: nst.weight || '800' }, j ? { boxed: { from: 0, bg: bx, fg: V.ink(bx) } } : {})); }); }
+    var h = Math.min(y1 - y0, 300 / mm), l = put(h, y0), f = Math.min(l[0].fs(), l[1].fs());
+    h = Math.min(h, f / .8 * 1.02); l = put(h, y0);
+    l.forEach(function (e) { e.role = 'name'; });
+    l.used = [d[0].id, d[1].id]; l.rest = { x: d[0].x, y: y0 + h + h * .12, w: d[0].w, h: d[0].y + d[0].h - y0 - h * 1.12 };
+    return l;
   }
   /* a panel next to the main one (above or below, overlapping it sideways) */
   function nextTo(m) {
@@ -313,8 +426,9 @@
     if (!P.spread) return V.biggest(S, function (o) { return compose(D, S, P, o); }, P.low);
     var base = compose(D, S, P, {});
     if (!on(S, 'name')) return base;
-    var vars = [{ sub: 1 }];
-    if (on(S, 'logo') && !S.logoAt && (D.logo === 'lockup' || D.logo === 'above')) vars.push({ logo: 1 }, { sub: 1, logo: 1 });
+    var vars = [{ sub: 1 }, { beside: 1 }];
+    if (D.name && D.name.boxed && P.doors) vars.push({ doors: 1 });
+    if (!D.kit && on(S, 'logo') && !S.logoAt && (D.logo === 'lockup' || D.logo === 'above')) vars.push({ logo: 1 }, { sub: 1, logo: 1 });
     var n0 = fsOf(base, 'name'), s0 = fsOf(base, 'services'), best = base, top = (n0 + s0) * 1.1;
     vars.forEach(function (v) {
       var r = compose(D, S, P, v), n = fsOf(r, 'name'), s = fsOf(r, 'services');
@@ -326,9 +440,27 @@
   V.composeWith = function (D, S, P, opt) { return compose(D, S, P, opt); };   /* test helper */
   function compose(D, S, P, opt) {
     var mm = P.mm || 1, cap = 550 / mm, C = S.C, F = S.font, out = [], dropped = [], lost = 0;
-    var free = P.panels.map(function (p) { var i = Math.min(30, p.h * .12, p.w * .08); return { id: p.id, x: p.x + i, y: p.y + i, w: p.w - 2 * i, h: p.h - 2 * i, main: p.main, mark: p.mark, list: p.list, fit: p.fit, kind: p.kind, cap: p.cap }; }), own = P.own || {};
+    var free = P.panels.map(function (p) { var i = Math.min(30, p.h * .12, p.w * .08); return { id: p.id, x: p.x + i, y: p.y + i, w: p.w - 2 * i, h: p.h - 2 * i, main: p.main, mark: p.mark, list: p.list, fit: p.fit, kind: p.kind, cap: p.cap, weak: p.weak }; }), own = P.own || {};
+    if (D.kit && P.twin && on(S, 'qr') && contactKeys(S).length + (on(S, 'social') ? 1 : 0)) {
+      var tw = free.filter(function (p) { return !p.main && !p.mark && p.h * mm >= 420 && p.w > p.h * 1.5; })[0];
+      if (tw) { var qs = tw.h * .62, qa = Object.assign({}, tw, { id: tw.id + '-code', x: tw.x + tw.w - qs, y: tw.y + (tw.h - qs) / 2, w: qs, h: qs }); tw.w -= qs + tw.h * .12; free.push(qa); own = Object.assign({}, own, { contact: 1 }); }
+    }
+    /* the named kits: a frame low on the side keeps its place free; the plain one goes on the front door */
+    if (D.keepFrame && P.area && P.area.frame) { var fb = P.area.frame, off = free.filter(function (p) { return p.main || p.x >= fb.x + fb.w || fb.x >= p.x + p.w || p.y >= fb.y + fb.h || fb.y >= p.y + p.h; }); if (off.length > 1) free = off; }
+    if (D.plain) {
+      var nP = PLAIN.filter(function (k) { return on(S, k); }).length, door = take(free, function (p) { return (/^(door-(mid|low)|front-door|front-recess|slide-pressed)$/.test(p.id) && rowsFit(p, nP, mm) ? 1e12 : 0) + (p.main ? 1e9 : 0) + p.w * p.h; });
+      /* a box or a trailer has no creases: low at the front end, where a hand would letter it */
+      if (P.size) { var ph = Math.max(D.plain, P.size[1] * .075), pw = Math.min(P.size[0] * .5, 2400); door = P.split ? { x: 60, y: P.size[1] * .2, w: P.size[0] / 2 - 120, h: P.size[1] * .6 } : { x: P.size[0] * .05, y: P.size[1] * .94 - ph * (nP * 1.3 - .3), w: pw, h: ph * (nP * 1.3 - .3), left: true }; }
+      out = plainEls(S, D, door, mm); out.dropped = dropped; out.lost = 0; return out;
+    }
     var main = take(free, function (p) { return p.main ? 1e15 : p.w * p.h * Math.min(1, p.h * mm / 300); });
     var logoAt = opt.logo ? 'mark' : opt.above ? 'above' : S.logoAt || P.logoAt || D.logo || 'lockup', hasLogo = on(S, 'logo'), markP = null, sP = null, lP = null;
+    if (D.kit && logoAt === 'above' && !S.logoAt && !opt.above && !P.size && main.h * mm < 420) logoAt = 'lockup';
+    /* a big mascot: on a panel of its own when that is high enough, else at the back end of the name's panel */
+    if (logoAt === 'end' && free.some(function (p) { return p.mark && Math.min(p.w, p.h) * mm >= 280; })) logoAt = 'mark';
+    if (D.headline && D.headline.up && on(S, 'services')) sP = take(free, function (p) { return p.h * mm >= 60 && p.w * mm >= 900 && p.y < main.y ? nextTo(main)(p) : -Infinity; });
+    var tops = sP && D.headline.up && free.filter(function (p) { return Math.abs(p.y - sP.y) < 20 && Math.abs(p.h - sP.h) < 20 && (Math.abs(p.x + p.w - sP.x) < 160 || Math.abs(sP.x + sP.w - p.x) < 160); })[0], twoEls = tops && acrossEls(S, D, [tops, sP].sort(function (a, b) { return a.x - b.x; }), mm);
+    if (twoEls) free.splice(free.indexOf(tops), 1);
     if (on(S, 'list') && V.listItems(S).length && !D.livery && (D.extras || []).indexOf('slashes') < 0) {
       free.forEach(function (p) { if (p.fit) { p.rows = listRows(S, D, p, mm)[0]; if (p.list && p.rows * mm >= 45) p.rows = 1e9; if (!lP || p.rows > lP.rows) lP = p; } });
       if (lP) free.splice(free.indexOf(lP), 1);
@@ -337,24 +469,33 @@
       markP = take(free, function (p) { return Math.min(p.w, p.h) * mm >= 120 ? (p.mark ? 1e15 : Math.min(p.w, p.h * V.logoAspect(S)) * p.h) : -Infinity; }, 'mark');
       if (!markP) logoAt = 'above';
     }
-    if (opt.sub && on(S, 'services')) sP = take(free, function (p) { return p.h * mm >= 60 && p.w * mm >= 450 ? nextTo(main)(p) : -Infinity; });
+    if (opt.sub && on(S, 'services') && !sP) sP = take(free, function (p) { return p.h * mm >= 60 && p.w * mm >= 450 ? nextTo(main)(p) : -Infinity; });
+    /* or on the door behind it */
+    if (opt.beside && on(S, 'services') && !sP) sP = take(free, function (p) { var ov = Math.min(p.y + p.h, main.y + main.h) - Math.max(p.y, main.y); return p.x > main.x + main.w && p.x - main.x - main.w < 200 && ov > p.h * .5 && p.h * mm >= 60 && p.w * mm >= 450 ? -p.x : -Infinity; });
+    var dE = opt.doors ? doorsEls(S, D, P, mm) : null;
+    if (opt.doors && !dE) { out.dropped = []; out.lost = 99; return out; }
+    if (dE) free = free.filter(function (p) { return dE.used.indexOf(p.id) < 0; });
     /* race-style designs: the number big, in the best panel after the identity */
     var numP = on(S, 'number') && D.number ? take(free, function (p) { var s = D.number === 'block' ? Math.min(p.h, p.w / 2.4) : Math.min(p.w, p.h); return s * mm >= 150 ? s : -Infinity; }, 'number') : null;
+    /* a panel made for one line (the strips beside a tailgate handle) */
+    var alone = ['phone', 'web', 'email'].map(function (k) { var p = on(S, k) && take(free, function () { return -Infinity; }, k); return p && { k: k, p: p, v: val(S, k) }; }).filter(Boolean);
+    if (alone.length) S = without(S, alone.map(function (x) { return x.k; }));
     /* contact and services: in the main panel when it is tall enough, else in panels of their own */
     var roomy = main.h * mm >= 420, nC = contactKeys(S).length + (on(S, 'social') ? 1 : 0), nL = on(S, 'list') ? V.listItems(S).length : 0, cP = null;
-    if (nC && (!roomy || own.contact || (P.twin && !on(S, 'qr') && !D.frame))) cP = take(free, function (p) { return rowsFit(p, D.contact === 'big' ? 2 : nC, mm) || lineFit(p, mm) ? p.w * p.h : -Infinity; }, 'contact');
+    if (nC && (!roomy || own.contact || D.contactFrame || (P.twin && !on(S, 'qr') && !D.frame))) cP = take(free, function (p) { return rowsFit(p, D.contact === 'big' ? 2 : nC, mm) || lineFit(p, mm) ? p.w * p.h * (p.weak ? .2 : 1) : -Infinity; }, 'contact');
     /* race-style kits: their first decal group comes before the services list and the extras */
     var acc0 = (D.extras || []).filter(function (k) { return k !== 'slashes' && V.ACCENTS.indexOf(k) > -1; })[0];
     var aP = acc0 ? take(free, function (p) { return extraFit(acc0, p, mm); }, acc0) : null;
-    if (nL && !lP && (!roomy || own.list || D.listSpot)) lP = take(free, function (p) { return listFit(p, nL, mm) ? p.w * p.h : -Infinity; }, 'list');
-    var Sid = without(S, (cP ? ['phone', 'web', 'email', 'social'] : []).concat(lP ? ['list'] : [], sP ? ['services'] : []));
+    if (nL && !lP && (!roomy || own.list || D.listSpot)) lP = take(free, function (p) { return listFit(p, nL, mm) ? p.w * p.h * (p.weak ? .2 : 1) : -Infinity; }, 'list');
+    var Sid = without(S, (cP ? ['phone', 'web', 'email', 'social'] : []).concat(lP ? ['list'] : [], sP ? ['services'] : [], dE ? ['name'] : []));
     /* the identity, in the main panel */
     var B = { x: main.x, y: main.y, w: main.w, h: main.h }, col = null;
-    if (logoAt === 'column') {
+    if (dE) { out = out.concat(dE); B = dE.rest; if (logoAt !== 'mark') logoAt = 'none'; if (hasLogo && logoAt !== 'mark' || B.h * mm < 45 && contactKeys(Sid).length + (on(Sid, 'services') ? 1 : 0)) { out.dropped = []; out.lost = 99; return out; } }
+    if (logoAt === 'column' || logoAt === 'end') {
       if (hasLogo) {
-        var lh = Math.min(B.h, cap), lw = Math.min(lh * V.logoAspect(S), B.w * .3);
-        col = V.logoEl(S, D, { x: B.x, y: B.y + (B.h - lh) / 2, w: lw, h: lh }, 'left'); col.role = 'logo';
-        B = { x: B.x + lw + 80, y: B.y, w: B.w - lw - 80, h: B.h };
+        var lh = Math.min(B.h, cap), lw = Math.min(lh * V.logoAspect(S, D), B.w * .3), end = logoAt === 'end';
+        col = V.logoEl(S, D, { x: end ? B.x + B.w - lw : B.x, y: B.y + (B.h - lh) / 2, w: lw, h: lh }, end ? 'right' : 'left'); col.role = 'logo';
+        B = { x: end ? B.x : B.x + lw + 80, y: B.y, w: B.w - lw - 80, h: B.h };
       }
       logoAt = 'none';
     }
@@ -364,17 +505,25 @@
     var bar = Math.max(30, 45 / mm);
     if (D.sideBar) B = { x: B.x + bar + 110, y: B.y, w: B.w - bar - 110, h: B.h };
     var f = V.flow(Sid, D, B, { name: B.h * .3, sub: B.h * .12, row: B.h * .11 }, { align: D.align, logo: logoAt, valign: D.valign, mm: mm, bandMin: 1300 / mm,
-      qrMain: roomy && D.qrIn !== 'spot' && !own.qr, mark: markP ? (S.logo ? markP : V.sq(markP, .95)) : null, keepOut: P.keepOut, grow: P.spread ? 3.3 : 0, lines: opt.lines, tight: opt.tight, flat: P.size });
+      qrMain: roomy && D.qrIn !== 'spot' && !own.qr, mark: markP ? (S.logo ? markP : V.sq(markP, .95)) : null, keepOut: P.keepOut, grow: P.spread ? 3.3 : D.grow || 0, lines: opt.lines, tight: opt.tight, flat: P.size });
     if (opt.above) f.els.forEach(function (e) { e.ink = null; });   /* side graphics stay clear of the whole block */
     out = out.concat(f.els, col ? [col] : []);
     if (framed && f.box) out = out.concat(V.frameEls(f.box, C[D.frame], mm));
     if (D.sideBar && f.box) out.push(H.rect(f.box.x - 110 - bar, f.box.y, bar, f.box.h, C[D.sideBar]));
-    if (sP) { var se = subEl(S, D, sP, mm, sP.y < main.y); se.role = 'services'; out.push(se); }
-    if (cP) out = out.concat(V.contactEls(S, D, cP, mm));
+    if (twoEls) out = out.concat(twoEls);
+    else if (sP) { var se = subEl(S, D, sP, mm, sP.y < main.y); se.role = 'services'; out.push(se); }
+    alone.forEach(function (x) { var e = V.line(x.p.x, x.p.y, x.p.w, Math.min(x.p.h, 110 / mm), [], x.v, Object.assign(txtOpts(S, D, mm), { align: x.p.align || 'center' })); e.role = x.k; out.push(e); });
+    var cEls = cP ? V.contactEls(S, P.size && D.socialFrame ? Object.assign({}, D, { socialFrame: 0 }) : D, cP, mm) : [];
+    out = out.concat(cEls);
     if (lP) out = out.concat(V.listGroup(S, D, lP, mm));
     if (numP) out.push(V.numberEl(S, { x: numP.x, y: numP.y + Math.max(0, numP.h - cap) / 2, w: numP.w, h: Math.min(numP.h, cap) }, C, F, D.number));
     else if (on(S, 'number') && D.number) { dropped.push('number'); lost++; }
     /* extras into the panels left (accents: the design's decal groups, as many as it lists) */
+    /* the social handle in a frame of its own colour (the Neon Line kit) */
+    if (D.socialFrame && cP && !P.size && on(S, 'social')) {
+      var soP = take(free, function (p) { return p.h * mm >= 90 && p.w * mm >= 500 ? p.w * Math.min(p.h, 300 / mm) * (p.y < main.y - 20 ? .3 : 1) * (p.weak ? .3 : 1) : -Infinity; }), soc = '@' + val(S, 'social').replace(/^@/, ''), so = soP && framedEls(S, D, soP, mm, [[soc, (S.E.social.p || ['insta']).slice(0, 3)]], C[D.socialFrame], txtOpts(S, D, mm), cEls.foot, cEls.rh && cEls.rh * 1.15);
+      if (so) out = out.concat(so); else { dropped.push('social'); lost++; }
+    }
     var ex = (D.extras || ['qr', 'badges', 'promo']).slice(), acc = V.ACCENTS;
     if (aP) { out.push(V.accentEl(acc0, aP, C, cap, { stars: D.stars })); ex.splice(ex.indexOf(acc0), 1); }
     if (on(S, 'number') && !D.number && ex.indexOf('number') < 0) ex.splice(ex.filter(function (k) { return acc.indexOf(k) < 0; }).length, 0, 'number');
@@ -487,8 +636,9 @@
   V.overlaps = function (els) {
     var bad = [];
     /* a livery piece is only its cells (cut out round the lettering): test the other decal's ink */
+    function real(e) { return e.real ? e.real() : e.cells ? e : V.inkOf(e); }
     function clash(a, b) {
-      if (!hits(a, b, -1)) return false;
+      if (!hits(real(a), real(b), -1)) return false;
       if (a.cells && !b.cells) { var k = V.inkOf(b); return a.cells.some(function (c) { return hits(c, k, -1); }); }
       if (b.cells && !a.cells) return clash(b, a);
       return true;
@@ -507,13 +657,15 @@
   V.low = function (G) { return G.top < G.belt ? (G.top + G.belt) / 2 : G.belt; };
   V.sq = function (z, f) { var s = Math.min(z.w, z.h) * (f || 1); return { x: z.x + (z.w - s) / 2, y: z.y + (z.h - s) / 2, w: s, h: s }; };
   V.sidePanels = function (G) { return { panels: G.panels, band: G.band, seams: G.seams, span: [G.archF[1] + 40, G.archR[0] - 40], mm: G.mm, low: G.low, keepOut: G.keepOut, spread: G.spread, twin: G.twin,
-    area: { x: G.nose, y: G.top, w: G.tail - G.nose, h: G.sill - G.top },
+    area: { x: G.nose, y: G.top, w: G.tail - G.nose, h: G.sill - G.top, frame: G.frame, drop: G.drop || 0, span: [G.archF[1], G.archR[0]] },
     /* wheel arches as three stepped boxes following the curve, 3 cm clear */
     arches: [G.archF, G.archR].reduce(function (l, a) {
       var w = a[1] - a[0], r = w / 2;
       return l.concat([[0, .38], [.14, .1], [.3, 0]].map(function (s) { return { x: a[0] + w * s[0] - 30, y: a[2] + r * s[1] - 30, w: w * (1 - 2 * s[0]) + 60, h: 3000 }; }));
     }, []) }; };
-  V.composeSide = function (D, S, G) { return G.plans ? V.composeFlat(D, S, G.plans) : V.composePanels(D, S, V.sidePanels(G)); };
+  /* D.only: a small kit uses these lines and no others */
+  V.kitState = function (D, S) { return D.only ? only(S, D.only) : S; };
+  V.composeSide = function (D, S, G) { S = V.kitState(D, S); return G.plans ? V.composeFlat(D, S, G.plans) : V.composePanels(D, S, V.sidePanels(G)); };
 
   /* ---------- a flat side or back of any size (trailers, box vans; 1 unit = 1 mm) ----------
      These have no creases that decide where things go, so the space is shared out here: 8 cm free all round, a band for the stripe
@@ -532,7 +684,7 @@
     function want(k, r, cap) { var tag = k === 'number' && code && D.number !== 'block'; l.push({ kind: k, r: tag ? V.tagShape(S) : r, cap: cap, least: tag && LEAST.tag }); }
     if (own.mark) want('mark', clamp(V.logoAspect(S), 1, 3));
     if (on(S, 'number') && D.number) want('number', D.number === 'block' ? 2.2 : 1);
-    if (own.contact && say.length) want('contact', D.contact === 'inline' && !split ? rowsShape([say.join('      ')], 1) : D.contact === 'big' ? 3.6 : rowsShape(say, say.length), clamp(H * .17, 60, 300));
+    if (own.contact && say.length) want('contact', D.contact === 'inline' && !split ? rowsShape([say.join('      ')], 1) : D.contact === 'big' ? 3.6 : rowsShape(say, say.length) * (D.contactFrame ? .95 : 1) + (D.contactFrame ? .6 : 0), clamp(H * .17, 60, 300));
     if (items.length && (own.list || D.listSpot)) want('list', cols > 1 ? Math.max(3.3, 2 * rowsShape(items, Math.ceil(items.length / 2))) : Math.min(3.1, rowsShape(items, items.length)), clamp(H * .1, 45, 160));
     if (on(S, 'number') && !D.number && ex.indexOf('number') < 0) ex.push('number');
     ex.forEach(function (k) {
@@ -546,7 +698,7 @@
     /* the big side graphic of the race designs gets a strip of its own, as long and as low as on a van, so nothing is cut out of it */
     if (D.livery && !rear) {
       if (D.livery === 'belt') { g = clamp(H * .1, 40, 180); area = { x: M + 30, y: M + 30 - g / 1.8, w: W - 2 * M - 60, h: g / .18 }; head = M + 55 + g; }
-      else { g = Math.min((W - 80) / 5.5, (foot - M) * .32); area = { x: 40, y: foot - g, w: W - 80, h: g }; foot -= g + G / 2; }
+      else { g = Math.min((W - 80) / 5.5, (foot - M) * .32); area = { x: 40, y: foot - g, w: W - 80, h: g, flat: true }; foot -= g + G / 2; }
     }
     var w = W - 2 * M, h = foot - head, half = W / 2 - 40 - M, out = [];
     /* the logo beside the name, down the left or above it: whichever makes the lettering biggest, unless they chose the place */
@@ -588,7 +740,7 @@
     var qr = on(S, 'qr'), some = contactKeys(S).length || on(S, 'social'), n = on(S, 'list') ? V.listItems(S).length : 0;
     (qr ? [0, 1] : [0]).forEach(function (qrOut) {
       [[0, 0], [1, 1], [0, 1]].forEach(function (a) {   /* contact and services under the name, both apart, or only the services apart */
-        if ((a[0] && !some) || (a[1] && !n && !a[0]) || (a[0] && qr && !qrOut)) return;
+        if ((a[0] && !some) || (a[1] && !n && !a[0]) || (a[0] && qr && !qrOut) || (D.contactFrame && some && !a[0])) return;
         (n > 3 && (a[1] || D.listSpot) ? [1, 2] : [1]).forEach(function (cols) {
           var own = { contact: a[0], list: a[1] && n, qr: qrOut, mark: on(S, 'logo') && at === 'mark' }, l = flatSpots(D, S, H, own, cols, split);
           if (l.length) share(l, own); else plan(split ? box(M, head, half, h) : box(M, head, w, h), [], own);
@@ -636,7 +788,7 @@
     /* the most promising ones: with the logo in the other places and the name on one, two or three lines; then with lower rows, when
        the width holds the name back and not the height */
     l.slice(0, 5).forEach(function (x) { plans[x.i].places.forEach(function (at) { lines.forEach(function (n) { best.push(go(x.i, at, n, 1)); }); }); });
-    best.sort(better).slice(0, 3).forEach(function (x) { [.8, .64, .5, .4].forEach(function (t) { best.push(go(x.i, x.at, x.n, t)); }); });
+    best.sort(better).slice(0, 3).forEach(function (x) { [.8, .64, .5, .4].concat(plans[x.i].split ? [.3, .22, .16] : []).forEach(function (t) { best.push(go(x.i, x.at, x.n, t)); }); });
     V.quickFit = null;
     return best.sort(better)[0];
   }
@@ -665,6 +817,7 @@
   };
   /* the cab doors of a box van: phone and website, on the flat strip under the handle */
   V.composeCab = function (D, S, W, H) {
+    S = V.kitState(D, S); if (D.plain) return [];
     var l = contactKeys(S).slice(0, 2), o = { font: S.font, colour: S.C[D.textRole || 'letter'], align: 'center', weight: '800', k: .82 };
     return l.map(function (k, i) { return l.length < 2 ? V.line(0, H * .15, W, H * .7, [], val(S, k), o) : V.line(0, i ? H * .56 : 0, W, H * (i ? .44 : .52), [], val(S, k), o); });
   };
@@ -683,19 +836,22 @@
     return Object.assign({}, S, { E: E });
   }
   V.composeEnd = function (D, S, kind, W, Hh, pn) {
+    S = V.kitState(D, S);
+    if (kind === 'bonnet' && (D.plain || D.bonnet === false)) return [];
     if (kind === 'bonnet') return V.biggest(Object.assign({}, S, { logoAt: '' }), function (o) {
       return Object.assign(V.flow(only(S, ['logo', 'name']), D, { x: W * .14, y: Hh * .36, w: W * .72, h: Hh * .42 }, { name: Hh * .2, sub: Hh * .09, row: Hh * .09 }, { align: 'center', logo: o.above ? 'above' : 'lockup', mm: .95, lines: o.lines, tight: o.tight }).els, { lost: 0 });
     });
     var R = V.END_PANELS && V.END_PANELS[pn];
     if (kind !== 'rear' || !R) return [];
+    if (D.plain && R.spread) D = Object.assign({}, D, { plain: 0, align: 'center', name: { caps: false, weight: '800' } });
     /* the rear doors: logo above the name on the left door, everything else on the panels round it */
-    return round(Object.assign({}, D, { align: 'center', logo: 'above', extras: (D.extras || ['qr', 'badges', 'promo']).filter(function (k) { return V.ACCENTS.indexOf(k) < 0; }) }), Object.assign({}, S, { logoAt: '' }), R);
+    return round(Object.assign({}, D, { align: 'center', logo: 'above', extras: (D.extras || ['qr', 'badges', 'promo']).filter(function (k) { return V.ACCENTS.indexOf(k) < 0; }) }), Object.assign({}, R.skip ? without(S, R.skip) : S, { logoAt: '' }), R);
     function round(D2, S2, R2) { return R2.plans ? V.composeFlat(D2, S2, R2.plans) : V.composePanels(D2, S2, R2); }
   };
   /* Defender: bonnet with the front lip, rear door stripe + contact */
   V.composeDefender = function (D, S) {
-    var Z = V.ZONES, C = S.C, out = { front: [], bonnet: [], rear: [] };
-    out.bonnet = V.flow(only(S, ['logo', 'name']), D, { x: Z.bonnet.x, y: Z.bonnet.y + 200, w: Z.bonnet.w, h: 420 }, { name: 140, sub: 70, row: 70 }, { align: 'center', logo: 'above', mm: 1 }).els;
+    S = V.kitState(D, S); var Z = V.ZONES, C = S.C, out = { front: [], bonnet: [], rear: [] };
+    out.bonnet = V.flow(only(S, ['logo', 'name']), D, { x: Z.bonnet.x + Z.bonnet.w * .07, y: Z.bonnet.y + 200, w: Z.bonnet.w * .86, h: 420 }, { name: 140, sub: 70, row: 70 }, { align: 'center', logo: 'above', mm: 1 }).els;
     var lipK = on(S, 'web') ? 'web' : on(S, 'phone') ? 'phone' : null;
     if (lipK) out.bonnet.push(text(Z.lip.x, Z.lip.y, Z.lip.w, Z.lip.h, val(S, lipK), { font: S.font, colour: C.letter, align: 'center', weight: '800' }));
     out.rear = D.stripe ? [V.stripeEl(D, S, Z.rearBand.x, Z.rearBand.y + 6, Z.rearBand.w, 54, '')] : [];
@@ -717,14 +873,15 @@
       ctx.restore();
     });
   }
-  function canvasFor(name, scale) {
-    var s = V.PANELS[name], c = document.createElement('canvas'), k = Math.min(scale || SCALE, 2048 / Math.max(s[0], s[1]));   /* a long trailer: no bigger than a phone can hold */
-    c.width = Math.round(s[0] * k); c.height = Math.round(s[1] * k);
-    var ctx = c.getContext('2d'); ctx.scale(k, k);
+  /* part: only this share of the panel, for a close-up (see ve-4x4-render.js) */
+  function canvasFor(name, scale, part) {
+    var s = V.PANELS[name], c = document.createElement('canvas'), pt = part || { x: 0, y: 0, w: 1, h: 1 }, w = s[0] * pt.w, h = s[1] * pt.h, k = Math.min(scale || SCALE, 2048 / Math.max(w, h));   /* a long trailer: no bigger than a phone can hold */
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    var ctx = c.getContext('2d'); ctx.scale(c.width / w, c.height / h); ctx.translate(-s[0] * pt.x, -s[1] * pt.y);
+    if (part) c.share = part;
     return { c: c, ctx: ctx };
   }
-  function plate(S, rear) {
-    var p = canvasFor(rear ? 'plateR' : 'plateF'), ctx = p.ctx;
+  function plate(ctx, S, rear) {
     ctx.fillStyle = rear ? '#F5D400' : '#F4F4F2'; ctx.fillRect(0, 0, 750, 195);
     ctx.fillStyle = '#123E9C'; ctx.fillRect(0, 0, 92, 195);
     ctx.fillStyle = '#FFFFFF'; ctx.font = '700 46px Arial'; ctx.textAlign = 'center'; ctx.fillText('UK', 46, 160);
@@ -732,35 +889,72 @@
     ctx.fillStyle = '#111'; ctx.textBaseline = 'middle';
     H.fitFont(ctx, reg, "'Barlow Condensed','Arial Narrow',sans-serif", '700', 150, 610);
     ctx.fillText(reg, 92 + 329, 104);
-    return p.c;
   }
-  /* opt.scale: canvas px per panel unit; opt.sideOnly: just the side (design thumbnails).
-     out.dropped: the extras with no room on this vehicle's side */
+  /* every piece of lettering on every panel of the vehicle, worked out once: {els: {panel name: pieces}, dropped: the extras with no room on
+     the side, rearDropped: with none on the back}. sideOnly: just the side (design thumbnails) */
+  V.vd2Pieces = function (D, S, vk, sideOnly) {
+    var G = V.SIDES[vk], els = {}, key = G.panel.replace('side-', ''), q = { els: els, side: G.panel }, side = els[G.panel] = V.composeSide(D, S, G);
+    q.dropped = side.dropped;
+    if (sideOnly) return q;
+    if (vk === 'defender') { var F = V.composeDefender(D, S); ['front', 'bonnet', 'rear'].forEach(function (n) { els[n] = F[n]; }); return q; }
+    ['bonnet', 'rear'].forEach(function (kind) {
+      var pn = kind + '-' + key, sz = V.PANELS[pn]; if (!sz) return;
+      els[pn] = V.composeEnd(D, S, kind, sz[0], sz[1], pn); if (kind === 'rear') q.rearDropped = els[pn].dropped;
+    });
+    var cab = 'cab-' + key; if (V.PANELS[cab]) els[cab] = V.composeCab(D, S, V.PANELS[cab][0], V.PANELS[cab][1]);
+    return q;
+  };
+  /* the same as canvases for the renderer. opt.pieces: from V.vd2Pieces, when the page has them already. opt.scale: canvas px per panel unit
+     on the side. opt.view: only the panels that view shows. opt.view + opt.box: a close-up of it, each panel drawn only where the box shows
+     it, as sharp as the box asks for. out.els: the pieces */
   V.vd2Panels = function (D, S, vk, opt) {
     opt = opt || {};
-    var G = V.SIDES[vk], out = {}, a = canvasFor(G.panel, opt.scale), side = V.composeSide(D, S, G);
-    paint(a.ctx, side); out[G.panel] = a.c; out.dropped = side.dropped;
-    if (opt.sideOnly) return out;
-    if (vk === 'defender') {
-      var P = V.composeDefender(D, S);
-      ['front', 'bonnet', 'rear'].forEach(function (n) { var c = canvasFor(n); paint(c.ctx, P[n]); out[n] = c.c; });
-      var RW = V.PANELS.rear[0], rf = canvasFor('rear');
-      paint(rf.ctx, P.rear, { fx: function (x) { return RW - x; }, sx: 1, fy: function (y) { return y; }, sy: 1 });
-      out['rear:flip'] = rf.c;
-    } else {
-      var key = G.panel.replace('side-', '');
-      ['bonnet', 'rear'].forEach(function (kind) {
-        var pn = kind + '-' + key, sz = V.PANELS[pn];
-        if (sz) {
-          var c = canvasFor(pn), end = V.composeEnd(D, S, kind, sz[0], sz[1], pn), slat = kind === 'rear' && V.END_PANELS[pn].slat;
-          paint(c.ctx, end); out[pn] = c.c; if (kind === 'rear') out.rearDropped = end.dropped;
-          if (slat) for (var y = sz[1] - slat; y > 0; y -= slat) c.ctx.clearRect(0, y - 3, sz[0], 6);   /* a roller shutter: the letters are cut at every joint */
-        }
-      });
-      var cab = 'cab-' + key;
-      if (V.PANELS[cab]) { var cc = canvasFor(cab); paint(cc.ctx, V.composeCab(D, S, V.PANELS[cab][0], V.PANELS[cab][1])); out[cab] = cc.c; }
+    var q = opt.pieces || V.vd2Pieces(D, S, vk, opt.sideOnly), out = { els: q.els, dropped: q.dropped, rearDropped: q.rearDropped }, seen = opt.view && opt.view.areas;
+    function area(name) { for (var i = 0; seen && i < seen.length; i++) if (seen[i].panel === name) return i; return -1; }
+    function sheet(name, scale) {
+      var i = area(name), pt = opt.box && i > -1 ? V.panelPart(opt.view, i, opt.box) : null, s = V.PANELS[name];
+      if (seen && i < 0 || opt.box && !pt) return null;   /* not in this picture */
+      if (!pt) return canvasFor(name, scale);
+      var a = V.panelPoint(opt.view, i, s[0] * (pt.x + pt.w / 2) - 50, s[1] * (pt.y + pt.h / 2)), b = V.panelPoint(opt.view, i, s[0] * (pt.x + pt.w / 2) + 50, s[1] * (pt.y + pt.h / 2));
+      return canvasFor(name, Math.max(SCALE, Math.hypot(b[0] - a[0], b[1] - a[1]) / 100 * opt.box.W / opt.box.w * 1.25), pt);
     }
-    out.plateF = plate(S, false); out.plateR = plate(S, true);
+    Object.keys(q.els).forEach(function (pn) {
+      var c = sheet(pn, pn === q.side ? opt.scale : 0), slat = c && V.END_PANELS && V.END_PANELS[pn] && V.END_PANELS[pn].slat, sz = V.PANELS[pn]; if (!c) return;
+      paint(c.ctx, q.els[pn]); out[pn] = c.c;
+      if (slat) for (var y = sz[1] - slat; y > 0; y -= slat) c.ctx.clearRect(0, y - 3, sz[0], 6);   /* a roller shutter: the letters are cut at every joint */
+    });
+    if (opt.sideOnly) return out;
+    if (q.els.rear && out.rear) {   /* the Defender's back is seen from the other side */
+      var RW = V.PANELS.rear[0], rf = canvasFor('rear');
+      paint(rf.ctx, q.els.rear, { fx: function (x) { return RW - x; }, sx: 1, fy: function (y) { return y; }, sy: 1 }); out['rear:flip'] = rf.c;
+    }
+    [['plateF', false], ['plateR', true]].forEach(function (n) { var c = sheet(n[0]); if (c) { plate(c.ctx, S, n[1]); out[n[0]] = c.c; } });
     return out;
+  };
+
+  /* ---------- where a line comes out on the picture, so that the page can go close to it ---------- */
+  function plainText(t) { return String(t).toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]/g, ''); }
+  /* is this piece (or a part of it: contact lines can share a row) the line k */
+  function isFor(e, S, k) {
+    if (e.role === k || k === 'stripeText' && e.txt) return true;
+    var t = e.say && plainText(e.say), v; if (!t || /^(name|services|promo|badges|qr|number|frame|livery)$/.test(e.role)) return false;
+    if (k === 'list') return V.listItems(S).some(function (i) { i = plainText(i); return i && t.indexOf(i) > -1; });
+    v = /^(services|phone|web|email|social)$/.test(k) ? plainText(val(S, k)) : '';
+    return !!v && t.indexOf(v) > -1;
+  }
+  /* the box round line k on this view, in view px, with the height of its letters (fs). No k: round all the lettering. A line that is on two
+     panels of the view: where it is biggest. null: not on this view */
+  V.spotOf = function (q, view, S, k) {
+    var best = null;
+    view.areas.forEach(function (a, i) {
+      var W = V.PANELS[a.panel][0], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0, fs = 1e9;
+      (q.els[a.panel] || []).forEach(function (e) {
+        if (k ? !isFor(e, S, k) : e.stripe || e.cells || e.role === 'livery' || e.role === 'slashes') return;
+        var r = e.real ? e.real() : V.inkOf(e), h = e.fs ? e.fs() : r.h, c = V.panelPoint(view, i, r.x + r.w / 2, r.y), d = V.panelPoint(view, i, r.x + r.w / 2, r.y + h); n++; fs = Math.min(fs, Math.hypot(d[0] - c[0], d[1] - c[1]));
+        [0, .5, 1].forEach(function (u) { [0, 1].forEach(function (v) { var x = r.x + r.w * u, p = V.panelPoint(view, i, a.flip ? W - x : x, r.y + r.h * v); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
+      });
+      if (n && (!best || (x1 - x0) * (y1 - y0) > best.w * best.h)) best = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, fs: fs, area: i };
+    });
+    return best;
   };
 })(window.VED4);

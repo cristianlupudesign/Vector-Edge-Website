@@ -1,0 +1,11 @@
+{%- comment -%}
+  The line under the Add to cart button on product pages. Something that goes on a vehicle: the final mockup. Anything else: the proof.
+  The designers say the same (VED.MOCKUP in ve-designer-core.js): change both.
+{%- endcomment -%}
+<p class="product__text inline-richtext">
+  {%- if product.type == 'Vehicle Signwriting' or product.options contains 'Number height' -%}
+    <strong>Before we make anything,</strong> we contact you with the final mockup: your design on your vehicle, to its real size. We start once you say yes.
+  {%- else -%}
+    <strong>Proof first.</strong> We email you a proof. Nothing is made until you approve it.
+  {%- endif -%}
+</p>

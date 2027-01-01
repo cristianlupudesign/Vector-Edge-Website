@@ -85,14 +85,16 @@
                     <p class="ve-sum-note">{{ 'sections.cart.ve_spend_more' | t: amount: ve_left }}</p>
                   {%- endif -%}
                 {%- else -%}
-                  <div class="totals">
-                    <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+                  <div class="ve-sum ve-sum--total">
+                    <h2 class="totals__total">{{ 'sections.cart.ve_total' | t }}</h2>
                     <p class="totals__total-value">{{ cart.total_price | money }}</p>
                   </div>
                 {%- endif -%}
 
                 <small class="tax-note caption-large rte">
-                  {%- if cart.duties_included and cart.taxes_included -%}
+                  {%- if cart.requires_shipping == false -%}
+                    {{ 'sections.cart.ve_codes' | t }}
+                  {%- elsif cart.duties_included and cart.taxes_included -%}
                     {%- if shop.shipping_policy.body == blank -%}
                       {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
                     {%- else -%}
@@ -166,9 +168,16 @@
               {%- liquid
                 assign ve_fitted = false
                 assign ve_posted = false
+                assign ve_design = false
                 for item in cart.items
+                  assign ve_kind = item.product.type
+                  if item.properties['_item']
+                    assign ve_kind = all_products[item.properties['_item']].type
+                  endif
                   if item.properties['Fitting'] contains 'Fitted by us'
                     assign ve_fitted = true
+                  elsif ve_kind == 'Design Services'
+                    assign ve_design = true
                   else
                     assign ve_posted = true
                   endif
@@ -176,8 +185,14 @@
               -%}
               <div class="ve-pay" role="group" aria-label="{{ 'sections.footer.payment' | t }}"></div>
               <div class="ve-next">
-                <h3>{{ 'sections.cart.ve_q_proof' | t }}</h3>
-                <p>{{ 'sections.cart.ve_a_proof' | t }}</p>
+                {%- if ve_design -%}
+                  <h3>{{ 'sections.cart.ve_q_design' | t }}</h3>
+                  <p>{{ 'sections.cart.ve_a_design' | t }}</p>
+                {%- endif -%}
+                {%- if ve_fitted or ve_posted -%}
+                  <h3>{{ 'sections.cart.ve_q_proof' | t }}</h3>
+                  <p>{{ 'sections.cart.ve_a_proof' | t }}</p>
+                {%- endif -%}
                 {%- if ve_fitted -%}
                   <h3>{{ 'sections.cart.ve_q_fit' | t }}</h3>
                   <p>{{ 'sections.cart.ve_a_fit' | t }}</p>
@@ -193,7 +208,7 @@
                 {%- endif -%}
                 <h3>{{ 'sections.cart.ve_wrong' | t }}</h3>
                 <p>
-                  {{ 'sections.cart.ve_a_wrong' | t }}
+                  {% if ve_fitted or ve_posted %}{{ 'sections.cart.ve_a_wrong' | t }}{% else %}{{ 'sections.cart.ve_a_design_wrong' | t }}{% endif %}
                   <a href="{{ section.settings.wrong_link | default: '/pages/returns-refunds' }}">{{ 'sections.cart.ve_wrong_more' | t }}</a>
                 </p>
               </div>

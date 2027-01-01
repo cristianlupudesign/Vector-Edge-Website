@@ -1,0 +1,327 @@
+{%- comment -%}
+  Vector Edge: Clothing quote (/pages/clothing-quote). Shopify's contact form in three steps, like sections/ve-quote.liquid.
+  The workwear designer (templates/page.workwear-editor-1.liquid) sends what it can't price here, with the design filled in.
+  Without JavaScript the whole form shows, with room for one garment, and still sends.
+  The garments and places are the designer's own: the data-k of an option or a tile is its key there.
+{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .ve-q { padding-top:{{ section.settings.padding_top }}px; padding-bottom:{{ section.settings.padding_bottom }}px; }
+  /* the same form as sections/ve-quote.liquid */
+  .ve-q__grid { display:grid; grid-template-columns:var(--ve-two) minmax(0,1fr); gap:var(--ve-gap); align-items:start; }
+  .ve-q__form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.4rem var(--ve-gap); }
+  .ve-q [hidden], .ve-q .is-off { display:none !important; }
+  .ve-q__full { grid-column:1 / -1; }
+  .ve-q__form > .button { grid-column:1 / -1; justify-self:start; margin:0; }
+  .ve-q :is(form,input,select,textarea) { scroll-margin:14rem 0 9rem; }
+  .ve-q__prog { margin:0 0 1.6rem; font-size:1.7rem; font-weight:700; }
+  .ve-q__nav { display:flex; gap:2rem; align-items:center; }
+  .ve-q__nav .button { margin:0; min-width:16rem; }
+  .ve-q__back { min-width:4.4rem; min-height:4.8rem; padding:0; text-align:left; background:none; border:0; color:rgb(var(--color-foreground)); font:700 1.6rem var(--font-body-family); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  .ve-q__alt { margin:0; font-size:1.6rem; }
+  .ve-q__alt a { color:inherit; font-weight:700; }
+  .ve-q__success { margin:0 0 2rem; padding:1.6rem; border:2px solid var(--ve-success); background:var(--ve-fill); font-size:1.6rem; font-weight:500; line-height:1.5; }
+  .ve-q__success--bad { border-color:var(--ve-danger); }
+  .ve-q__next { margin:.8rem 0 1.4rem; padding-left:2.2rem; }
+  .ve-q__next li { padding:.3rem 0; }
+  .ve-q__check { margin:0; font-size:1.7rem; font-weight:700; }
+  .ve-q__aside { padding:var(--ve-pad); }
+  .ve-q__aside h2 { margin:0 0 1.2rem; font:700 2.1rem/1.2 var(--ve-head-family); letter-spacing:0; }
+  .ve-q__aside .ve-q__wa { margin:.8rem 0 2.8rem; }
+  .ve-q__aside p { margin:0; font-size:1.6rem; line-height:1.55; }
+  .ve-q__aside p a { color:inherit; font-weight:700; text-underline-offset:.3rem; }
+  .ve-q__contact a { display:flex; align-items:center; gap:.9rem; min-height:4.4rem; color:rgb(var(--color-foreground)); font-size:1.7rem; font-weight:700; text-decoration:none; }
+  .ve-q__contact a:hover { text-decoration:underline; text-underline-offset:.3rem; }
+  .ve-q__contact svg { width:2rem; height:2rem; color:var(--ve-accent); flex:none; }
+
+  /* only here: tiles to tap, and a box for each garment */
+  .ve-cq__tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+  .ve-cq__tiles.is-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ve-form label.ve-cq__tile { position:relative; display:grid; margin:0; letter-spacing:0; text-transform:none; }
+  .ve-cq__tile input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+  .ve-cq__tile span { display:flex; align-items:center; gap:1.2rem; min-height:6.4rem; padding:1rem 1.4rem; border-radius:var(--ve-radius-button); background:var(--ve-btn2); color:var(--ve-on-btn2); font:700 1.7rem/1.25 var(--font-body-family); }
+  .ve-cq__tile input:hover + span { background:var(--ve-btn2-over); }
+  .ve-cq__tile input:checked + span { background:var(--ve-accent); color:var(--ve-on-accent); }
+  .ve-cq__tile input:focus-visible + span { outline:.2rem solid var(--ve-focus); outline-offset:.3rem; }
+  .ve-cq__tile svg { flex:none; width:4.4rem; height:4.1rem; }
+  .ve-cq__tile .z { fill:var(--ve-accent); }
+  .ve-cq__tile input:checked + span .z { fill:var(--ve-on-accent); }
+  .ve-cq__own { margin:1.2rem 0 0; padding:1.2rem 1.4rem; border:1px solid var(--ve-line); background:var(--ve-fill); font-size:1.6rem; line-height:1.5; }
+  .ve-cq__rows { display:grid; gap:1.2rem; }
+  .ve-cq__row { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr) minmax(0,6fr); gap:1.2rem; padding:1.4rem; border:1px solid var(--ve-line); background:var(--ve-fill); }
+  .ve-cq__name { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; min-height:2.4rem; margin:0; font:700 1.9rem/1.2 var(--ve-head-family); letter-spacing:.02em; text-transform:uppercase; }
+  .ve-cq__name button { min-height:4.4rem; margin:-1rem 0; font-size:1.5rem; }
+  .ve-cq__what { grid-column:1 / -1; order:1; }
+  @media (min-width:750px){ .ve-cq__row:has([data-whose]:not([hidden])) .ve-cq__what { grid-column:2 / -1; } }
+  .ve-cq__add { min-height:4.8rem; margin:1.2rem 0 0; padding:0 2rem; border:0; border-radius:var(--ve-radius-button); background:var(--ve-btn2); color:var(--ve-on-btn2); font:400 1.9rem/1 var(--font-heading-family); letter-spacing:.04em; text-transform:uppercase; cursor:pointer; }
+  .ve-cq__add:hover { background:var(--ve-btn2-over); }
+  .ve-cq__three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem var(--ve-gap); }
+  .ve-cq__brief { display:flex; align-items:center; gap:1.6rem; margin:0; }
+  .ve-cq__brief img { flex:none; width:10rem; height:10rem; object-fit:contain; background:var(--ve-btn2); }
+  @media (max-width:989px){ .ve-q__grid { grid-template-columns:minmax(0,1fr); gap:3.2rem; } }
+  @media (max-width:749px){
+    .ve-q__form, .ve-cq__three { grid-template-columns:minmax(0,1fr); }
+    .ve-q__nav .button { flex:1; }
+    .ve-cq__tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ve-cq__tiles.is-3 { grid-template-columns:minmax(0,1fr); }
+    .ve-cq__tiles.is-3 span { min-height:5.2rem; }
+    .ve-cq__tile span { gap:1rem; padding:1rem; font-size:1.6rem; }
+    .ve-cq__tile svg { width:3.6rem; height:3.4rem; }
+    .ve-cq__row { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+    .ve-cq__row .is-wide { grid-column:1 / -1; }
+    .ve-cq__what { order:0; }
+    .ve-cq__add { width:100%; }
+  }
+</style>
+{%- assign places = 'left_chest::Left chest::<path class="z" d="M35 20h10v7H35z"/>|right_chest::Right chest::<path class="z" d="M19 20h10v7H19z"/>|large_front::Large front::<path class="z" d="M20 19h24v24H20z"/>|centre_back::Centre back::<path class="z" d="M20 21h24v24H20z"/>|upper_back::Upper back::<path class="z" d="M20 14h24v7H20z"/>|left_sleeve::Left sleeve::<path class="z" d="m51 16 6-3 4 8-6 3z"/>|right_sleeve::Right sleeve::<path class="z" d="m13 16-6-3-4 8 6 3z"/>|other::Somewhere else, or not sure::' | split: '|' -%}
+<div class="ve-q ve-form color-{{ section.settings.color_scheme }} gradient">
+  <div class="ve-q__inner">
+    <div class="ve-q__head">
+      <h1 class="ve-q__title">{{ section.settings.title }}</h1>
+      <p class="ve-q__intro">{{ section.settings.intro }}</p>
+    </div>
+    <div class="ve-q__grid">
+      <div>
+        {%- form 'contact', id: 've-clothing-form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="ve-q__success" data-posted role="status"><strong>Thanks, your request is in.</strong> What happens next:<ol class="ve-q__next"><li>We email you a free mockup and price within 2 working days, once we have your graphics.</li><li>You check it and tell us what to change. Two rounds of changes are included.</li><li>We email you a proof before we make anything.</li></ol>Sending your own garments? Please wait for our email before you post them.</div>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="ve-q__success ve-q__success--bad" data-errors role="alert">Sorry, that did not send. Check your email address is right, then press Send again. Or call {{ section.settings.phone_display }}.</div>
+          {%- endif -%}
+          <p class="ve-q__prog" data-prog tabindex="-1" hidden></p>
+          <div class="ve-q__form">
+            <input type="hidden" name="contact[Service]" value="Clothing">
+            <div class="ve-q__full" data-step="1" role="group" aria-labelledby="cq-whose">
+              <p class="ve-label" id="cq-whose">Who supplies the garments?</p>
+              <div class="ve-cq__tiles is-3">
+                <label class="ve-cq__tile"><input type="radio" name="contact[Garments supplied by]" value="Vector Edge" checked><span>We supply them</span></label>
+                <label class="ve-cq__tile"><input type="radio" name="contact[Garments supplied by]" value="The customer"><span>I send my own</span></label>
+                <label class="ve-cq__tile"><input type="radio" name="contact[Garments supplied by]" value="Some of each"><span>Some of each</span></label>
+              </div>
+              <p class="ve-cq__own" data-own role="status" hidden><strong>Don’t post anything yet.</strong> Add a photo of the garment and its care label in the next step. We look at it first and email you a yes, with the address. You pay the postage both ways.</p>
+            </div>
+            <div class="ve-q__full" data-step="1">
+              <div class="ve-cq__rows" data-rows>
+                <div class="ve-cq__row" data-row role="group" aria-label="Garment 1">
+                  <p class="ve-cq__name"><span data-n>Garment 1</span><button type="button" class="ve-q__back" data-remove hidden>Remove</button></p>
+                  <div class="is-wide"><label for="cq-type-1">Type</label><select id="cq-type-1" name="contact[Garment 1]" data-f="type" required><option value="" disabled selected>Choose one</option><option data-k="tshirt">T-shirt</option><option data-k="polo">Polo</option><option data-k="hoodie">Hoodie</option><option data-k="hoodie_zip">Zip hoodie</option><option data-k="hivis_vest">Hi-vis vest</option><option data-k="hivis_jacket">Hi-vis jacket</option><option>Something else</option></select></div>
+                  <div class="ve-cq__what" data-what hidden><label for="cq-what-1">What is it?</label><input type="text" id="cq-what-1" name="contact[Garment 1 what]" data-f="what" maxlength="140" placeholder="e.g. aprons" disabled></div>
+                  <div><label for="cq-many-1">How many</label><input type="number" id="cq-many-1" name="contact[Garment 1 how many]" data-f="many" min="1" max="9999" step="1" inputmode="numeric" required></div>
+                  <div><label for="cq-colour-1">Colour</label><input type="text" id="cq-colour-1" name="contact[Garment 1 colour]" data-f="colour" maxlength="80" placeholder="e.g. navy"></div>
+                  <div class="is-wide"><label for="cq-sizes-1">Sizes, if you know them</label><input type="text" id="cq-sizes-1" name="contact[Garment 1 sizes]" data-f="sizes" maxlength="200" placeholder="e.g. S 2, M 4, L 3"></div>
+                  <div class="is-wide" data-whose hidden><label for="cq-whose-1">Who supplies it?</label><select id="cq-whose-1" name="contact[Garment 1 supplied by]" data-f="whose" disabled><option value="Vector Edge">We supply it</option><option value="the customer">I send my own</option></select></div>
+                </div>
+              </div>
+              <button type="button" class="ve-cq__add" data-add hidden>Add another garment</button>
+              <noscript><p class="ve-hint">More than one kind? Write the others under “Anything else”.</p></noscript>
+            </div>
+
+            <div class="ve-q__full ve-q__success ve-cq__brief" data-step="2" data-brief hidden><span>We have your design and your graphics: they are in the box further down. Add anything else, then press Next.</span></div>
+            <div class="ve-q__full" data-step="2" role="group" aria-labelledby="cq-where" aria-describedby="cq-where-hint">
+              <p class="ve-label" id="cq-where">Where do the prints go?</p>
+              <div class="ve-cq__tiles">
+                {%- for place in places -%}
+                  {%- assign p = place | split: '::' -%}
+                  <label class="ve-cq__tile"><input type="checkbox" name="contact[Print, {{ p[1] | downcase }}]" value="Yes" data-k="{{ p[0] }}" data-say="{{ p[1] }}"><span><svg viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" fill-opacity=".16" d="M23 5q9 {% if p[0] contains 'back' %}3{% else %}8{% endif %} 18 0l12 5 9 16-9 5-4-6v31H15V25l-4 6-9-5 9-16z"/><g stroke="none">{% if p[2] != blank %}{{ p[2] }}{% else %}<path class="z" d="M25 27a7 7 0 1 1 9 6.700V37h-4v-6.300a3.500 3.500 0 1 0-1-3.700zM30 40h4v4h-4z"/>{% endif %}</g></svg>{{ p[1] }}</span></label>
+                {%- endfor -%}
+              </div>
+              <p class="ve-hint" id="cq-where-hint">Tap every place that gets a print. Left and right are the wearer’s.</p>
+            </div>
+            <div class="ve-q__full ve-cq__three" data-step="2">
+              <div><label for="cq-designs">How many different graphics?</label><select id="cq-designs" name="contact[Different graphics]"><option value="">Choose one</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>More than 6</option><option>Not sure yet</option></select></div>
+              <div><label for="cq-names">Names on them?</label><select id="cq-names" name="contact[Names on them]"><option value="">Choose one</option><option>No names</option><option>A name on each</option><option>On some of them</option></select></div>
+              <div><label for="cq-by">When do you need them?</label><input type="text" id="cq-by" name="contact[Needed by]" maxlength="80" placeholder="e.g. 14 March, or no rush"></div>
+            </div>
+            {% render 've-photo-upload', id: 'cq-files', class: 've-q__full', step: 2, label: 'Your graphics, and photos of your own garments and care labels', hint: 'Up to 4 files, 20 MB each.' %}
+            <div class="ve-q__full" data-step="2"><label for="cq-body">Anything else we should know?</label><textarea id="cq-body" name="contact[body]" placeholder="A list of names, a colour to match, anything unusual…"></textarea></div>
+
+            <div data-step="3"><label for="cq-name">Name</label><input type="text" id="cq-name" name="contact[name]" autocomplete="name" required></div>
+            <div data-step="3"><label for="cq-phone">Mobile</label><input type="tel" id="cq-phone" name="contact[phone]" autocomplete="tel"></div>
+            <div data-step="3"><label for="cq-email">Email, for your mockup</label><input type="email" id="cq-email" name="contact[email]" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Check the ending, for example .co.uk or .com" required></div>
+            <div data-step="3"><label for="cq-heard">How did you hear about us? (optional)</label><select id="cq-heard" name="contact[Heard about us]"><option value="">Choose one</option><option>Google search</option><option>Google Maps</option><option>Instagram</option><option>Facebook</option><option>Flyer or leaflet</option><option>Saw one of your vans</option><option>Recommended by someone</option><option>eBay</option><option>ChatGPT or another AI</option><option>Other</option></select></div>
+            <input type="hidden" name="contact[Came from]" value="" data-from>
+            <p class="ve-q__success ve-q__success--bad ve-q__full" data-step="3" data-slow role="alert" hidden>This is taking longer than it should. Your answers are safe. Press Send again, call {{ section.settings.phone_display }}, or use the WhatsApp link below.</p>
+            <p class="ve-q__full ve-q__check" data-step="3">Designed and made by us. We email you a proof before we make anything.</p>
+            <button type="submit" class="button button--primary" data-step="3">{{ section.settings.button_label }}</button>
+            <div class="ve-q__nav ve-q__full" data-nav hidden><button type="button" class="ve-q__back" data-back>Back</button><button type="button" class="button button--primary" data-next>Next</button></div>
+            <p class="ve-q__full ve-q__alt" data-step="3" data-wa-alt hidden>Rather message? <a href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener" data-wa-send>Send these details on WhatsApp</a></p>
+          </div>
+        {%- endform -%}
+        <script>
+        (function () {
+          var form = document.getElementById('ve-clothing-form'); if (!form) return;
+          var $ = function (s, r) { return (r || form).querySelector(s); }, all = function (s, r) { return Array.from((r || form).querySelectorAll(s)); };
+          var KEY = 've-clothing-draft', BRIEF = 've-design-brief', wrap = $('.ve-q__form'), done = $('[data-posted]');
+          function put(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+          function get(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+          function read(k) { try { return JSON.parse(get(k) || '{}') || {}; } catch (e) { return {}; } }
+          if (done) {   /* only once it has really gone */
+            [KEY, BRIEF, BRIEF + '-fields', BRIEF + '-pic'].forEach(function (k) { put(k); });
+            wrap.classList.add('is-off'); done.tabIndex = -1; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' }); return;
+          }
+
+          /* the garments: one is in the page, the others are copies of it */
+          var list = $('[data-rows]'), blank = $('[data-row]').cloneNode(true), more = $('[data-add]'), MOST = 8, files = $('label[for="cq-files"]'), PART = { type: '', many: ' how many', colour: ' colour', sizes: ' sizes', what: ' what', whose: ' supplied by' };
+          files.dataset.all = files.textContent;
+          function rows() { return all('[data-row]'); }
+          function number() {
+            var from = $('[name="contact[Garments supplied by]"]:checked').value, ours = from === 'Vector Edge', mixed = from === 'Some of each';
+            rows().forEach(function (r, i) {
+              var n = i + 1, x = $('[data-remove]', r), what = $('[data-what]', r), whose = $('[data-whose]', r), other = $('[data-f="type"]', r).value === 'Something else';
+              $('[data-n]', r).textContent = 'Garment ' + n; r.setAttribute('aria-label', 'Garment ' + n);
+              all('[data-f]', r).forEach(function (e) { e.id = 'cq-' + e.dataset.f + '-' + n; e.previousElementSibling.htmlFor = e.id; e.name = 'contact[Garment ' + n + PART[e.dataset.f] + ']'; });
+              x.hidden = rows().length < 2; x.setAttribute('aria-label', 'Remove garment ' + n);
+              what.hidden = !other; $('input', what).disabled = !other; $('input', what).required = other;
+              whose.hidden = !mixed; $('select', whose).disabled = !mixed;
+            });
+            more.hidden = rows().length >= MOST;
+            $('[data-own]').hidden = ours; files.textContent = whole ? 'More files, if you have any' : ours ? 'Your graphics' : files.dataset.all;
+          }
+          function another() { var r = blank.cloneNode(true); list.appendChild(r); number(); return r; }
+          more.addEventListener('click', function () { var r = another(); save(); $('select', r).focus(); });
+          list.addEventListener('click', function (e) {
+            var x = e.target.closest('[data-remove]'), i; if (!x) return;
+            i = rows().indexOf(x.closest('[data-row]')); rows()[i].remove(); number(); save();
+            $('select', rows()[Math.min(i, rows().length - 1)]).focus();
+          });
+
+          /* keep what they typed: a phone call, the Back button or a lost signal must not cost them their answers */
+          function boxes() { return all('[name^="contact["]').filter(function (e) { return e.type !== 'hidden'; }); }
+          function save() {
+            var v = {}; boxes().forEach(function (e) { if (/^(radio|checkbox)$/.test(e.type) ? e.checked : e.value && !e.disabled) v[e.name] = e.value; });
+            put(KEY, JSON.stringify({ n: rows().length, brief: brief, v: v }));
+          }
+          function fill(d) {
+            var v = d.v; if (!v) { number(); return; }
+            while (rows().length < Math.min(MOST, d.n || 1)) another();
+            boxes().forEach(function (e) { if (e.type === 'radio') { if (v[e.name]) e.checked = e.value === v[e.name]; } else if (e.type === 'checkbox') e.checked = !!v[e.name]; else if (v[e.name]) e.value = v[e.name]; });
+            number();
+          }
+          /* the workwear designer sent them here: their design goes in the box for notes, and the questions it answers are filled in */
+          var LOST = / \(please send us this file\)$/, brief = get(BRIEF), draft = read(KEY), body = $('#cq-body');
+          var lost = brief ? brief.split('\n').filter(function (l) { return LOST.test(l) && l.indexOf('Design picture') !== 0; }).map(function (l) { return l.replace(LOST, '').replace(/^[^:]*: /, ''); }) : [], whole = brief && !lost.length;
+          if (brief && draft.brief !== brief) {
+            var f = read(BRIEF + '-fields'), old = draft.v || {}, v = { 'contact[body]': brief.split('\n').filter(function (l) { return !(LOST.test(l) && l.indexOf('Design picture') === 0); }).join('\n') }, kind = all('option[data-k]').find(function (o) { return o.dataset.k === f.garment; });
+            ['name', 'phone', 'email', 'Heard about us'].forEach(function (k) { k = 'contact[' + k + ']'; if (old[k]) v[k] = old[k]; });
+            if (f.own) { v['contact[Garment 1]'] = 'Something else'; v['contact[Garment 1 what]'] = f.colour; }
+            else if (kind) { v['contact[Garment 1]'] = kind.value; v['contact[Garment 1 colour]'] = f.colour; }
+            if (f.many) v['contact[Garment 1 how many]'] = String(f.many);
+            if (f.sizes) v['contact[Garment 1 sizes]'] = f.sizes;
+            v['contact[Garments supplied by]'] = f.own ? 'The customer' : 'Vector Edge';
+            (f.prints || []).forEach(function (k) { var b = all('input[data-k]').find(function (e) { return e.dataset.k === k; }) || $('input[data-k="other"]'); v[b.name] = 'Yes'; });
+            if (f.designs) v['contact[Different graphics]'] = String(f.designs);
+            if ('names' in f) v['contact[Names on them]'] = f.names ? 'A name on each' : 'No names';
+            draft = { n: 1, v: v };
+          }
+          more.hidden = false; fill(draft); if (brief) save();
+          if (brief) {
+            var say = $('[data-brief]'), pic = get(BRIEF + '-pic'), im; say.hidden = false; body.style.minHeight = '240px';
+            if (!whole) say.firstChild.textContent = 'We have your design, but ' + (lost.length > 1 ? 'these files' : 'this file') + ' did not come with it: ' + lost.join(', ') + '. Please add ' + (lost.length > 1 ? 'them' : 'it') + ' below.';
+            if (/^data:image\/(png|jpeg);/.test(pic)) { im = new Image(); im.src = pic; im.alt = 'Your design'; say.appendChild(im); }
+          }
+          form.addEventListener('input', save); form.addEventListener('change', function () { number(); save(); });
+
+          /* which link or site brought them: kept for the visit */
+          (function () {
+            var p = new URLSearchParams(location.search), bits = [], v;
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (p.get(k)) bits.push(k.slice(4) + '=' + p.get(k).slice(0, 60)); });
+            v = bits.join(' / ');
+            if (!v && document.referrer && document.referrer.indexOf(location.hostname) < 0) { try { v = 'ref=' + new URL(document.referrer).hostname; } catch (e) {} }
+            if (v) put('ve-came-from', v); else v = get('ve-came-from');
+            $('[data-from]').value = v || 'direct';
+          })();
+
+          /* the email: one line for each garment and one for the places, in the order of the form, without what was left empty */
+          form.addEventListener('formdata', function (e) {
+            var d = e.formData, was = Array.from(d.entries()), once = {};
+            function val(r, k) { return $('[data-f="' + k + '"]', r).value.trim(); }
+            was.forEach(function (x) { d.delete(x[0]); });
+            was.forEach(function (x) {
+              var g = x[0].match(/^contact\[Garment (\d+)/), r;
+              if (g) {
+                if (once[g[1]] || !(r = rows()[g[1] - 1])) return; once[g[1]] = 1;
+                d.append('contact[Garment ' + g[1] + ']', [(val(r, 'many') || '?') + ' x ' + (val(r, 'type') === 'Something else' ? val(r, 'what') || 'Something else' : val(r, 'type')), val(r, 'colour'), val(r, 'sizes') && 'sizes: ' + val(r, 'sizes'), !$('[data-f="whose"]', r).disabled && 'supplied by ' + val(r, 'whose')].filter(Boolean).join(', '));
+              } else if (/^contact\[Print, /.test(x[0])) {
+                if (!once.place) d.append('contact[Where the prints go]', all('input[data-say]:checked').map(function (b) { return b.dataset.say; }).join(', ')); once.place = 1;
+              } else if (x[0] === 'contact[body]' || !/^contact\[/.test(x[0]) || String(x[1]).trim()) d.append(x[0], x[1]);
+            });
+          });
+
+          number(); if ($('[data-errors]')) return;
+          var names = ['', 'Step 1 of 3: which garments?', 'Step 2 of 3: the prints, skip any you like', 'Step 3 of 3: where should we send your mockup?'], els = all('[data-step]'), nav = $('[data-nav]'), prog = $('[data-prog]'), step = 1;
+          prog.hidden = nav.hidden = $('[data-wa-alt]').hidden = false;
+          function show(n, move) {
+            step = n;
+            els.forEach(function (e) { e.classList.toggle('is-off', e.dataset.step !== String(n)); });
+            prog.textContent = names[n];
+            $('[data-back]').classList.toggle('is-off', n === 1); $('[data-next]').classList.toggle('is-off', n === 3);
+            if (move) { prog.focus({ preventScroll: true }); prog.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+          }
+          /* the first answer that is missing or wrong, in the steps up to n */
+          function wrong(n) { return all('input, select, textarea').find(function (e) { var s = e.closest('[data-step]'); return s && +s.dataset.step <= n && !e.disabled && !e.checkValidity(); }); }
+          /* each step is a step for the phone's own Back button too */
+          function go(n) { try { history.pushState({ veStep: n, from: step }, ''); } catch (e) {} show(n, true); }
+          function next() {
+            var bad = wrong(step); if (!bad) { go(step + 1); return; }
+            show(+bad.closest('[data-step]').dataset.step); bad.reportValidity();
+          }
+          $('[data-back]').addEventListener('click', function () { if (history.state && history.state.from) history.back(); else show(step - 1, true); });
+          $('[data-next]').addEventListener('click', next);
+          window.addEventListener('popstate', function (e) { show((e.state && e.state.veStep) || first, true); });
+          form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && step < 3 && /^(text|number|radio|checkbox)$/.test(e.target.type)) { e.preventDefault(); next(); } });
+          $('[data-wa-send]').addEventListener('click', function () {
+            var lines = ['Hi Vector Edge, I would like a clothing quote.'];
+            new FormData(form).forEach(function (v, k) {
+              var m = k.match(/^contact\[(.+)\]$/); if (!m || !String(v).trim() || /^(Service|Came from|Heard about us)$/.test(m[1])) return;
+              lines.push((m[1] === 'body' ? 'Notes' : m[1].charAt(0).toUpperCase() + m[1].slice(1)) + ': ' + v);
+            });
+            this.href = this.href.split('?')[0] + '?text=' + encodeURIComponent(lines.join('\n'));
+          });
+          /* never leave them looking at a button that did nothing */
+          var btn = $('button[type="submit"]'), label = btn.textContent, slow = $('[data-slow]'), wait;
+          btn.addEventListener('click', function (e) {
+            var bad = wrong(3);
+            if (bad) { if (+bad.closest('[data-step]').dataset.step !== step) { e.preventDefault(); show(+bad.closest('[data-step]').dataset.step); bad.reportValidity(); } return; }
+            btn.textContent = 'Sending\u2026'; slow.hidden = true; clearTimeout(wait);
+            wait = setTimeout(function () { btn.textContent = label; slow.hidden = false; slow.scrollIntoView({ block: 'center' }); }, 10000);
+          });
+          var first = brief && !wrong(1) ? 2 : 1, at = history.state && history.state.veStep;
+          show(at && !wrong(at - 1) ? at : first);
+          /* the browser puts some answers back after this runs: ours are newer */
+          window.addEventListener('pageshow', function () { setTimeout(function () { fill(read(KEY)); btn.textContent = label; }, 0); });
+        })();
+        </script>
+      </div>
+      <aside class="ve-q__aside color-scheme-2">
+        <h2>Talk to us</h2>
+        <div class="ve-q__contact">
+          {%- if section.settings.phone_display != blank -%}<a href="tel:{{ section.settings.phone_e164 }}">{% render 've-icon-phone' %}{{ section.settings.phone_display }}</a>{%- endif -%}
+          <a href="mailto:{{ section.settings.email }}">{% render 've-icon-mail' %}{{ section.settings.email }}</a>
+        </div>
+        {%- if section.settings.phone_e164 != blank -%}<a class="ve-q__wa" href="https://wa.me/{{ section.settings.phone_e164 | remove: '+' | remove: ' ' }}?text={{ section.settings.wa_text | url_encode }}" target="_blank" rel="noopener">{% render 've-icon-wa' %} WhatsApp us</a>{%- endif -%}
+        <h2>See the price online</h2>
+        <p>T-shirts, polos, hoodies and hi-vis have their price on the page: put your graphics on the garment and order your sizes. <a href="/pages/workwear">Open the workwear designer</a></p>
+      </aside>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "VE Clothing quote",
+  "tag": "section",
+  "class": "ve-section ve-section--quote",
+  "settings": [
+    { "type":"color_scheme","id":"color_scheme","label":"Colour scheme","default":"scheme-1" },
+    { "type":"text","id":"title","label":"Title","default":"Clothing quote" },
+    { "type":"textarea","id":"intro","label":"Intro","default":"For bigger or mixed orders, garments that aren’t in our designer, and your own garments: free mockup and price within 2 working days." },
+    { "type":"text","id":"button_label","label":"Submit label","default":"Send My Request" },
+    { "type":"text","id":"phone_display","label":"Phone (display)","info":"Leave blank to hide" },
+    { "type":"text","id":"phone_e164","label":"Phone / WhatsApp number (international, e.g. +447123456789)","info":"Enables call + WhatsApp buttons" },
+    { "type":"text","id":"email","label":"Email","default":"support@vectoredge.co.uk" },
+    { "type":"text","id":"wa_text","label":"WhatsApp prefilled message","default":"Hi Vector Edge, I would like a clothing quote for" },
+    { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64 },
+    { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":80 }
+  ],
+  "presets": [ { "name":"VE Clothing quote" } ]
+}
+{% endschema %}

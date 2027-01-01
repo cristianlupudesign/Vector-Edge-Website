@@ -38,8 +38,22 @@
       {%- if section.settings.lead != blank -%}<p class="ve-intro">{{ section.settings.lead }}</p>{%- endif -%}
     </div>
 
+    {%- liquid
+      comment
+        a group or a row that links to something still hidden in Shopify stays out of the list
+      endcomment
+      assign ve_out = ''
+      unless collections['design-services'].all_products_count > 0
+        assign ve_out = ve_out | append: ' |/collections/design-services|'
+      endunless
+      if pages['hoarding-graphics'].url == blank
+        assign ve_out = ve_out | append: ' |/pages/hoarding-graphics|'
+      endif
+    -%}
     {%- for block in section.blocks -%}
       {%- if block.type == 'group' -%}
+        {%- assign ve_to = '|' | append: block.settings.link_url | append: '|' -%}
+        {%- if ve_out contains ve_to -%}{%- continue -%}{%- endif -%}
         <div class="ve-pg__group" {{ block.shopify_attributes }}>
           <div class="ve-pg__side">
             <h2 class="ve-headline">{{ block.settings.title }}</h2>
@@ -49,6 +63,8 @@
           <ul class="ve-rows">
             {%- for row in section.blocks offset: forloop.index -%}
               {%- if row.type == 'group' -%}{%- break -%}{%- endif -%}
+              {%- assign ve_to = '|' | append: row.settings.url | append: '|' -%}
+              {%- if ve_out contains ve_to -%}{%- continue -%}{%- endif -%}
               <li {{ row.shopify_attributes }}>
                 <span>
                   <span class="ve-pg__name">{%- if row.settings.url != blank -%}<a href="{{ row.settings.url }}">{{ row.settings.item }}</a>{%- else -%}{{ row.settings.item }}{%- endif -%}</span>

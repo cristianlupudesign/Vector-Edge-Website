@@ -26,6 +26,15 @@
   .ved-day, .ved-shut { grid-column: 1 / -1; }
 }
 
+/* ---------- the vehicle: its reg, and the line by the button ---------- */
+.ved .ved-reg { text-transform: uppercase; }
+.ved .ved-reg::placeholder { text-transform: none; }
+.ved .ved-reg[aria-invalid] { outline: 2px solid var(--ve-danger); }
+/* the side that follows from the other one: shown, not typed */
+.ved .ved-dim-set, .ved .ved-dim-set:hover { border-color: transparent; background: none; cursor: default; }
+.ved-dim-set b { font: 400 2.7rem/1.4 var(--font-heading-family); color: rgb(var(--color-foreground)); }
+.ved-mockup { font: 600 1.6rem/1.5 var(--font-body-family); color: rgb(var(--color-foreground)); }
+
 /* ---------- photo scenes (the "in place" preview) ---------- */
 .ved-stage svg, .ved-stage .ved-eg { display: block; width: 100%; height: 100%; }
 .ved-stage .ved-eg { object-fit: cover; }

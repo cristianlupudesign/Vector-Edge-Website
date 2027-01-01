@@ -13,7 +13,8 @@
     decal: [[1, 1], [10, .68], [25, .5], [50, .45], [100, .35], [250, .28], [500, .23]],
     sign: [[1, 1], [2, .9], [5, .78], [10, .65], [25, .55], [50, .5]],
     nfc: [[1, 1], [10, .85], [25, .75], [50, .65], [100, .55]],
-    wear: [[1, 1], [5, .92], [10, .82], [25, .72], [50, .62], [100, .55]]
+    wear: [[1, 1], [5, .92], [10, .82], [25, .72], [50, .62], [100, .55]],
+    design: [[1, 1], [3, 7 / 9], [4, 1]]   /* £45 a piece: £55 for the first, £50 each for two, £45 each from three */
   };
   /* rule = "table|what the first piece costs at least in £|£ for each piece|pieces in a set|piece, vehicle or set", n = how many of those.
      Gives the pieces (qty), what one of them and all of them cost in £, big when that is over £1000 (it goes to a quote),

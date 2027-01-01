@@ -96,7 +96,30 @@
       });
     };
   }
+  /* shapes over the lower body, from the sill up: x in hundredths of the vehicle's length, v the same unit upwards */
+  function cuts(col, lists) {
+    return function (ctx, A, C) {
+      if (A.flat) return;   /* a box side has shapes of its own (flatOr) */
+      var u = A.w / 100; ctx.fillStyle = C[col];
+      lists.forEach(function (l) { ctx.beginPath(); l.forEach(function (p, i) { ctx[i ? 'lineTo' : 'moveTo'](A.x + p[0] * u, A.y + A.h - (p[1] - (p[1] > 7.9 ? A.drop || 0 : 0)) * u); }); ctx.closePath(); ctx.fill(); });
+    };
+  }
+  function flatOr(shapes) {
+    return function (ctx, A, C) {
+      if (!A.flat) return;
+      var u = A.w / 100, v = Math.min(u, A.h / 15.6);
+      shapes.forEach(function (q) { ctx.fillStyle = C[q[0]]; ctx.beginPath(); q[1].forEach(function (p, i) { ctx[i ? 'lineTo' : 'moveTo'](A.x + p[0] * u, A.y + A.h - p[1] * v); }); ctx.closePath(); ctx.fill(); });
+    };
+  }
   V.LIVERY = {
+    /* the Bolt kit: one thick slanted frame low on the side, open at the sill (V.SIDES[..].frame says where) */
+    frame: [function (ctx, A, C) {
+      var f = A.frame || { x: A.x + A.w * .04, y: A.y, w: Math.min(A.w * .5, A.h * 3.2), h: A.h };
+      ctx.fillStyle = C.graphic; ctx.beginPath(); V.framePath(ctx, f.x, f.y, f.w, f.h, f.h * .2, .5); ctx.fill();
+    }],
+    /* the Stealth kit: sharp shards along the sill, over the front wing and up to the back */
+    stealth: [flatOr([['graphic', [[0, 0], [5, 3.2], [7.5, 1.5], [20, 6.4], [17, 2.6], [37, 8], [33.5, 3.2], [56, 5.4], [52, 2.1], [75, 3.6], [82, 0]]], ['graphic2', [[60, 1.3], [77, 8.6], [75, 5.4], [90, 13.5], [86, 7.6], [100, 15.5], [100, 4.4], [88, 2.8], [91, .8]]]]), cuts('graphic', [[[28, 0], [33, 2.6], [34.6, 1.1], [44, 3.5], [42, 1.3], [52, 2.6], [50, .8], [61, 2.1], [66, 0]], [[67, 9.6], [74, 12.6], [73, 11], [84, 13.6], [81.5, 11.4], [99, 13], [99, 10.4], [84, 9.6], [88, 8.6], [76, 9.6], [78, 8]]]),
+      cuts('graphic2', [[[6, 9.6], [16, 12.3], [14.5, 10.8], [26, 13.3], [24, 11.2], [31, 12], [21, 8.9], [23, 8.3]], [[55, .6], [63, 4.6], [62, 3.2], [67.5, 6.4], [64.5, 2.2]]])],
     shards: [['shards', .06, .42, .48, .56], ['shards', .4, .1, .5, .55], ['shards', .62, .6, .34, .36],
       stars([[.2, .38, .04], [.47, .12, .035], [.63, .55, .03], [.82, .1, .04], [.33, .9, .025]])],
     torn: [['torn', .03, .4, .55, .6], ['torn', .42, .1, .55, .6], ['torn', .7, .55, .3, .4]],
@@ -201,12 +224,46 @@
   var R2 = [['graphic', 'Stripe'], ['graphic2', 'Second stripe colour'], ['letter', 'Lettering'], ['accent', 'Icons & tagline']];
   var R1 = [['graphic', 'Stripe'], ['letter', 'Lettering'], ['accent', 'Icons & tagline']];
 
-  /* 29 kits: 21 (2026-10-25, his note: "too many look the same"): 4 clean basics, 2 fleet kits and 15 with
+  /* the nine named kits first, then 29: 21 (2026-10-25, his note: "too many look the same"): 4 clean basics, 2 fleet kits and 15 with
      their own signature: a lettering treatment (block, two-tone, outline, pill, bar, box), a decal
      accent (slashes, side bar, brackets) or a stripe (chequer, dots, speed, rise), often on a
      coloured van. Ideas from his jobs and the album library; no client names or artwork. */
+  /* what a design costs on a vehicle. level 'lines': the same small kit on any of them. level 'small': less vinyl, the steps between the vehicles stay */
+  V.kitPrice = function (D, v) {
+    if (!v.price) return v.price;
+    return D && D.level === 'lines' ? 49 : D && D.level === 'small' ? v.price - 70 : v.price;
+  };
   var X = ['qr', 'badges', 'promo', 'slashes'];
   V.VD2_DESIGNS = [
+    /* ---- the nine named kits of the shop (1 January 2027), drawn again so that each one fits every vehicle ----
+       kit: shown first. on: the lines it starts with. only: a small kit has these lines and no others. level: its own price step (V.kitPrice) */
+    { k: 'neon-line', kit: true, on: ['logo', 'name', 'services', 'phone', 'web', 'email', 'social'], extras: ['qr', 'badges', 'promo'], n: 'Neon Line', d: 'Contact lines inside a slanted frame, social handle in a second one', paint: 'Black', font: "'Archivo',sans-serif",
+      cols: { letter: 'Yellow', accent: 'Light Blue', graphic: 'Light Blue', graphic2: 'Yellow' }, roles: [['letter', 'Lettering & bolt'], ['graphic', 'Frame'], ['graphic2', 'Second frame'], ['accent', 'Diamond & icons']],
+      align: 'left', logo: 'lockup', mark: M.volt, icons: false, grow: 2.2, name: { weight: '800' }, sub: { caps: true, weight: '600', k: 1.3 }, textWeight: '600', contactFrame: 'graphic', socialFrame: 'graphic2' },
+    { k: 'precision', kit: true, on: ['logo', 'name', 'services', 'list', 'phone', 'web'], extras: ['qr', 'badges', 'promo'], n: 'Precision', d: 'What you do in one big line, name and contact under it, red details', paint: 'White', font: "'Montserrat',sans-serif",
+      cols: { letter: 'Black', accent: 'Red', graphic: 'Red', graphic2: 'Black' }, roles: [['letter', 'Lettering'], ['accent', 'Logo, icons & dots']],
+      align: 'left', logo: 'lockup', mark: M.ribbon, headline: { k: .8, up: true }, name: { weight: '700', k: .85, caps: false }, dots: 'accent', contactK: 1.5 },
+    { k: 'stealth', kit: true, on: ['name', 'services', 'phone', 'web', 'qr'], extras: ['qr', 'badges', 'promo'], livery: 'stealth', overCreases: true, n: 'Stealth', d: 'Half the name in a box, sharp shards along the sill and the wings', paint: 'Black', font: "'Archivo Black',sans-serif",
+      cols: { letter: 'White', accent: 'Yellow', graphic: 'Yellow', graphic2: 'Light Blue' }, roles: [['letter', 'Name'], ['accent', 'Box, icons & tagline'], ['graphic', 'Shards'], ['graphic2', 'Second shard colour']],
+      align: 'left', logo: 'mark', mark: M.volt, name: { weight: '400', boxed: ['accent'] }, sub: { role: 'accent' }, textRole: 'accent', textWeight: '400' },
+    { k: 'mascot', kit: true, on: ['logo', 'name', 'web', 'social'], extras: ['qr', 'badges', 'promo'], n: 'Mascot', d: 'Your mascot large at the back, the name climbing up to it', paint: 'Black', font: "'Archivo Black',sans-serif",
+      cols: { letter: 'White', accent: 'Silver', graphic: 'White', graphic2: 'Black' }, roles: [['letter', 'Lettering'], ['accent', 'Mascot & icons']],
+      align: 'left', logo: 'end', mark: M.wolf, iconRole: 'letter', name: { weight: '400', rise: .085, k: 2 }, textWeight: '400' },
+    { k: 'bolt', kit: true, on: ['logo', 'name', 'services', 'phone', 'web'], extras: ['qr', 'badges', 'promo'], livery: 'frame', overCreases: true, keepFrame: true, n: 'Bolt', d: 'Name up high, one thick slanted frame low across the doors', paint: 'White', font: "'Archivo',sans-serif",
+      cols: { letter: 'Dark Blue', accent: 'Yellow', graphic: 'Dark Blue', graphic2: 'Yellow' }, roles: [['letter', 'Lettering & bolt'], ['graphic', 'Frame'], ['accent', 'Diamond & icons']],
+      align: 'left', logo: 'lockup', mark: M.volt, grow: 2.2, contact: 'inline', contactK: 1.3, name: { weight: '800' }, sub: { caps: true, weight: '600', k: 1.3 }, textWeight: '600' },
+    { k: 'clean-line', kit: true, on: ['logo', 'name', 'services', 'web', 'phone'], extras: ['qr', 'badges', 'promo'], n: 'Clean Line', d: 'Tall narrow lettering, your website large, nothing else', paint: 'White', font: "'Barlow Condensed',sans-serif",
+      cols: { letter: 'Black', accent: 'Brilliant Blue', graphic: 'Brilliant Blue', graphic2: 'Dark Grey' }, roles: [['letter', 'Lettering'], ['graphic2', 'Name'], ['accent', 'Logo & line']],
+      align: 'left', logo: 'lockup', mark: M.cut, contact: 'big', big: 'web', icons: false, grow: 2.2, name: { role: 'graphic2', font: "'Montserrat',sans-serif", weight: '600' }, sub: { caps: true, weight: '700', k: 1.5 }, stripe: { style: 'solid', span: 'full', k: .1 } },
+    { k: 'pro', kit: true, on: ['logo', 'name', 'services', 'phone', 'web', 'qr'], extras: ['qr', 'badges', 'promo'], n: 'Pro', d: 'Round lettering in the middle, logo above, room for a QR code', paint: 'White', font: "'Nunito',sans-serif",
+      cols: { letter: 'Dark Green', accent: 'Dark Green', graphic: 'Dark Green', graphic2: 'Dark Grey' }, roles: [['letter', 'Name & lettering'], ['accent', 'Logo & icons'], ['graphic2', 'Tagline']],
+      align: 'center', logo: 'above', mark: M.leaf, name: { caps: false, weight: '800', k: 1.15 }, sub: { role: 'graphic2', caps: true, weight: '700' }, qrIn: 'spot' },
+    { k: 'volt', kit: true, only: ['logo', 'name', 'services'], level: 'small', on: ['logo', 'name', 'services'], extras: [], n: 'Volt', d: 'Logo, name and one line. No phone number, no website', paint: 'White', font: "'Archivo',sans-serif",
+      cols: { letter: 'Black', accent: 'Brimstone Yellow', graphic: 'Black', graphic2: 'Black' }, roles: [['letter', 'Lettering & bolt'], ['accent', 'Diamond']],
+      align: 'left', logo: 'lockup', mark: M.volt, grow: 2.2, name: { weight: '800' }, sub: { caps: true, weight: '600', k: 1.3 } },
+    { k: 'minimal', kit: true, only: ['name', 'services', 'phone', 'web', 'email'], most: 3, level: 'lines', on: ['name', 'phone', 'web'], extras: [], plain: 92, n: 'Minimal', d: 'Three lines of plain lettering on each side and the back', paint: 'White', font: "'Archivo',sans-serif",
+      cols: { letter: 'Black', accent: 'Black', graphic: 'Black', graphic2: 'Black' }, roles: [['letter', 'Lettering']],
+      align: 'left', logo: 'none', textWeight: '600' },
     /* ---- clean basics ---- */
     { k: 'classic', extras: ['qr', 'badges', 'promo'], n: 'Classic Lettering', d: 'Logo beside the name, tagline, contact and services, one bottom stripe', paint: 'White', font: "'Montserrat',sans-serif",
       cols: { letter: 'Dark Blue', accent: 'Orange', graphic: 'Orange', graphic2: 'Dark Blue' }, roles: R1,
@@ -255,13 +312,13 @@
     { k: 'accent-bar', extras: ['qr', 'badges', 'promo'], n: 'Accent Bar', d: 'A thick upright bar beside big, tall lettering', paint: 'White', font: "'Oswald',sans-serif",
       cols: { letter: 'Black', accent: 'Orange', graphic: 'Orange', graphic2: 'Black' }, roles: R1,
       align: 'left', logo: 'lockup', mark: M.badge, sideBar: 'accent', name: { k: 1.3 }, sub: { role: 'accent', caps: true }, stripe: { style: 'solid', span: 'full', k: .35 } },
-    { k: 'mascot-badge', extras: ['qr', 'badges', 'promo'], n: 'Mascot Badge', d: 'Big logo beside a name on a red pill, bold services, slogan strip', paint: 'White', font: "'Montserrat',sans-serif",
+    { k: 'mascot-badge', extras: ['qr', 'badges', 'promo'], n: 'Name Pill', d: 'Big logo beside a name on a red pill, bold services, slogan strip', paint: 'White', font: "'Montserrat',sans-serif",
       cols: { letter: 'Black', accent: 'Red', graphic: 'Dark Blue', graphic2: 'White' }, roles: [['accent', 'Name pill & icons'], ['graphic2', 'Name lettering'], ['letter', 'Lettering'], ['graphic', 'Strip']],
       align: 'left', logo: 'column', mark: M.shield, name: { pill: 'accent', role: 'graphic2' }, sub: { caps: true, weight: '800' }, stripe: { style: 'solid', span: 'full', k: .5 } },
     { k: 'gold-rise', extras: ['qr', 'badges', 'promo'], n: 'Gold Line', d: 'Black van, centred logo, a gold twin line along the bottom', paint: 'Black', font: "'Exo 2',sans-serif",
       cols: { letter: 'White', accent: 'Gold', graphic: 'Gold', graphic2: 'White' }, roles: R2,
       align: 'center', logo: 'above', mark: M.lightning, sub: { role: 'accent' }, stripe: { style: 'twin', span: 'full', k: .6 } },
-    { k: 'neon', extras: ['qr', 'badges', 'promo'], n: 'Neon Lines', d: 'Black van, bright lettering, a neon side bar and pinstripes', paint: 'Black', font: "'Orbitron',sans-serif",
+    { k: 'neon', extras: ['qr', 'badges', 'promo'], n: 'Bright Pinstripes', d: 'Black van, bright lettering, a neon side bar and pinstripes', paint: 'Black', font: "'Orbitron',sans-serif",
       cols: { letter: 'White', accent: 'Light Blue', graphic: 'Light Blue', graphic2: 'Light Blue' }, roles: [['graphic', 'Neon lines'], ['letter', 'Lettering'], ['accent', 'Bar, icons & tagline']],
       align: 'left', logo: 'lockup', mark: M.lightning, sideBar: 'accent', sub: { role: 'accent' }, stripe: { style: 'pins', span: 'full', k: .55 } },
     { k: 'qr-panel', extras: ['qr', 'badges', 'promo'], qrIn: 'spot', qrPanel: 'accent', n: 'QR Panel', d: 'A big QR code on a green panel, “scan for a quote”, headline lettering', paint: 'White', font: "'Montserrat',sans-serif",

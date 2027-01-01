@@ -128,7 +128,8 @@
   var cell = function (st, v, s, api) {
     var no = function (m) { return { err: '“' + esc(v) + '” isn’t ' + m + ' for ' + esc(colName(st)) }; }, O, hit;
     if (st.t === 'colour') {
-      hit = VED.PALETTES[st.palette || 'oracal'].filter(function (c) { return norm(c.name) === norm(v) || (c.code && c.code === v); })[0];
+      var w = norm((st.also || {})[norm(v)] || v);
+      hit = VED.PALETTES[st.palette || 'oracal'].filter(function (c) { return norm(c.name) === w || (c.code && c.code === v); })[0];
       return hit ? { k: st.id, v: hit.name } : no('a colour we have (use the name shown under the swatches)');
     }
     if (st.t === 'font') { hit = fontsOf(st).filter(function (f) { return norm(f) === norm(v); })[0]; return hit ? { k: st.id, v: hit } : no('one of our fonts'); }
@@ -249,7 +250,8 @@
 
   /* ---------- no background: cut vinyl letters, no shape, one vinyl colour ----------
      A spec opts in with cut: { cut: start with no background, col: vinyl colour, rate / min: cut
-     pricing, names / subs / tags: other words for the two choices, help }. The letters sit straight
+     pricing, names / subs / tags: other words for the two choices, help, and
+     for the colour step only / ask / as / also / when / eg }. The letters sit straight
      on the normal stage with a thin soft shadow, so they read as a separate die-cut piece. */
   var CUTV = F.CUTV = 'No background', PRINTED = F.PRINTED = 'With background', CUTS = {}, CUTUP = F.CUTUP = 1.25;   /* cut vinyl is at least 25% dearer than the printed version */
   CUTS[CUTV] = 1;
@@ -267,7 +269,7 @@
      proportions; more than one shape adds a Shape chip (s.size), and a fixed shape is a true standard
      with no slider. o.widths = { min, max, cm, step }: cm for pieces sold in cm, mm otherwise.
      o.ratio(s, api) = height per unit of width when the proportions come from somewhere else.
-     o.scene(E, s, api, ctx) replaces the layout of the pieces on the stage. */
+     o.scene(E, s, api, ctx) replaces the layout of the pieces on the stage; null = not this time. */
   F.register = function (key, o) {
     var cut = o.cut, isCut = function (s) { return !!cut && F.isCut(s); }, notCut = function (s) { return !isCut(s); };
     var CN = cut && cut.names || [PRINTED, CUTV], subs = cut && cut.subs || ['Printed on a sticker or panel', 'Just the letters, cut from vinyl'], tags = cut && cut.tags || ['WITH BACKGROUND', 'NO BACKGROUND · JUST THE LETTERS'];
@@ -296,7 +298,7 @@
     }
     if (o.mats) steps.push({ t: 'cards', id: 'mat', label: o.matLabel || 'Material', v: o.mat || Object.keys(o.mats)[0], when: cut ? notCut : null, opts: Object.keys(o.mats).map(function (k) { var m = o.mats[k]; return [k, m[1] || '']; }) });
     (o.colours || []).forEach(function (c) { steps.push({ t: 'colour', id: c[0], label: c[1], v: c[2], palette: c[3] || pal, when: cut ? both(notCut, c[4]) : c[4], eg: c[5] }); });
-    if (cut) steps.push({ t: 'colour', id: 'cutcol', label: 'Vinyl colour', v: cut.col || 'Black', palette: 'oracal', only: cut.only, when: isCut });
+    if (cut) steps.push({ t: 'colour', id: 'cutcol', label: 'Vinyl colour', ask: cut.ask, v: cut.col || 'Black', palette: 'oracal', only: cut.only, as: cut.as, also: cut.also, when: cut.when || isCut, eg: cut.eg });
     steps = steps.concat(o.end || []);
     if (!o.list) steps.push({ t: 'qty', v: o.qty || 1, min: o.qtyMin, presets: o.presets, help: o.qtyHelp });
     steps.push(o.confirm || SPELL);
@@ -357,7 +359,7 @@
         if (ZK.length > 1 && !isCut(s) && !(o.sizeWhen && !o.sizeWhen(s, api))) p.Shape = s.size;
         p.Size = varied(E) ? 'As listed, line by line' : o.sizeText ? o.sizeText(s, api) : Math.round(d[0]) + ' x ' + Math.round(d[1]) + ' mm' + tall(E, s, api);
         if (o.sayInk && isCut(s) && !varied(E)) { var ink = inked(s, api, E.slice(0, 200)); p.Size += '. Words: about ' + (ink[1] - ink[0] > 2 ? ink[0] + ' to ' : '') + ink[1] + ' x ' + ink[2] + ' mm'; }
-        if (isCut(s)) { var cc = api.colour(s.cutcol, 'oracal'); p['Vinyl colour'] = cc.name + (cc.code ? ' ' + cc.code : ''); }
+        if (isCut(s)) { var cc = api.colour(s.cutcol, 'oracal'); p['Vinyl colour'] = p['Vinyl colour'] || cc.name + (cc.code ? ' ' + cc.code : ''); }
         else {
           if (o.mats) p.Material = s.mat;
           (o.colours || []).forEach(function (c) { if (!c[4] || c[4](s)) { var k = api.colour(s[c[0]], c[3] || pal); p[c[1]] = k.name + (k.code ? ' ' + k.code : ''); } });
@@ -393,7 +395,8 @@
          columns reach its piece here: each one takes its own size, shape and colours. */
       draw: function (s, api) {
         var E = list(s, api), first = dims(at(s, E[0]), api), W = first[0], H = first[1], bg0 = bgOf(at(s, E[0]), api), light = false;
-        if (o.light) light = o.light(s, api);
+        var lit = o.light ? o.light(s, api) : null;   /* null, here and from o.scene: as usual */
+        if (lit != null) light = lit;
         /* the stage only flips when the vinyl is too dark to see on the navy */
         else if (isCut(s)) light = D.isLight(api.colour(s.cutcol, 'oracal').hex);
         /* a dark plate would sink into the navy ground */
@@ -404,7 +407,8 @@
           return '<g' + (die ? ' filter="url(#veddie)"' : '') + '><g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (w / d[0]).toFixed(5) + ')">' + F.shape(isCut(s) ? 'none' : o.shape ? o.shape(st) : 'soft', d[0], d[1], bgOf(st, api)) + o.face(e || { c: [] }, st, api, d[0], d[1], i) + '</g></g>';
         };
         var out = D.frame(light) + (die ? DIE : ''), top = cut ? 40 : 20, n = (o.list ? E.length : (s.qty || 1)) * per(s);
-        if (o.scene) out += o.scene(E, s, api, { one: one, dims: function (e) { return dims(at(s, e), api); }, light: light });
+        var own = o.scene ? o.scene(E, s, api, { one: one, dims: function (e) { return dims(at(s, e), api); }, light: light }) : null;
+        if (own != null) out += own;
         else {
           var big = Math.min(460 / W, (E.length > 1 ? 225 - top : 300) / H), bw = W * big, bh = H * big;
           out += one(E[0], 300 - bw / 2, E.length > 1 ? top : Math.max(top, 190 - bh / 2), bw, 0);
@@ -438,14 +442,35 @@
   /* ---------- 1. Fleet numbers: cut vinyl numbers, or on a printed panel ---------- */
   var longest = function (E, i) { return E.reduce(function (a, e) { var t = e.c[i || 0] || ''; return t.length > a.length ? t : a; }, '') || '101'; };
   var fleetLine = function (s) { return String(s.line || '').trim(); };
-  var REFL = ['White', 'Yellow', 'Orange', 'Red', 'Green', 'Traffic Blue'];   /* Oralite 5200 colours, as named in the Oracal palette */
-  /* On the road only red may reflect to the back, and red may not reflect to the front (Road Vehicles Lighting Regulations 1989,
-     reg. 11). DOORS: the doors in reflective, every other place in standard vinyl. wrong() = the place that can't be made as it is */
-  var DOORS = 'Reflective on the doors only', isDoor = function (p) { return / door$/.test(p); }, has = function (s, p) { return s.pos.indexOf(p) > -1; };
-  var wrong = function (s) { return !F.isCut(s) || s.film !== 'Reflective' ? '' : s.cutcol !== 'Red' && has(s, 'Back') ? 'Back' : s.cutcol === 'Red' && has(s, 'Bonnet') ? 'Bonnet' : ''; };
+  /* Reflective comes in six colours, and where it goes decides which of them: only red on the back, all but red on the front, any of the
+     six on the doors and the roof. DOORS: the doors in reflective, every other place in standard vinyl.
+     vinyl() = one place of one vehicle: [its colour, does it reflect] */
+  var REFL = ['White', 'Yellow', 'Orange', 'Red', 'Green', 'Traffic Blue'], PLAIN = 'Standard vinyl', SHINE = 'Reflective', DOORS = 'Reflective on the doors only', REAR = 'Red, reflective', SAMEBACK = 'Same colour, standard vinyl';
+  var RULE = VED.REFLECT = 'On the back a reflective marking may only be red. On the front it must never be red: use white.';
+  var isDoor = function (p) { return / door$/.test(p); }, has = function (s, p) { return s.pos.indexOf(p) > -1; }, sidesOf = function (P) { return P.filter(function (p) { return isDoor(p) || p === 'Roof'; }); };
+  var vinyl = function (s, p) { return s.film !== SHINE ? [s.cutcol, s.film === DOORS && isDoor(p)] : p !== 'Back' ? [p === 'Bonnet' ? s.front : s.cutcol, true] : s.rear === SAMEBACK && sidesOf(s.pos).length ? [s.cutcol, false] : ['Red', true]; };
+  /* the answers for one vehicle: a colour in its own line of the list is for the bonnet too, unless it is red */
+  var mine = function (s, e) { var c = e && e.over && e.over.cutcol; return c && c !== 'Red' ? Object.assign({}, s, e.over, { front: c }) : F.at(s, e); };
+  /* its places by colour: [[colour, [places]]], and places in words: "doors and bonnet" */
+  var SPOTS = ['Driver door', 'Passenger door', 'Back', 'Bonnet', 'Roof'], byColour = function (s) { return SPOTS.filter(function (p) { return has(s, p); }).reduce(function (G, p) { var v = vinyl(s, p)[0], g = G.filter(function (x) { return x[0] === v; })[0]; if (g) g[1].push(p); else G.push([v, [p]]); return G; }, []); };
+  var spots = function (P) { var n = P.filter(isDoor).length; return (n ? [n > 1 ? 'doors' : 'door'] : []).concat(P.filter(function (p) { return !isDoor(p); }).map(function (p) { return p.toLowerCase(); })).join(', ').replace(/, ([^,]*)$/, ' and $1'); };
+  /* what a line of their list (o = its own columns) asks for and can't be made: a colour reflective doesn't come in, or one that may not reflect on the only place in that line */
+  var wrong = function (s, o) {
+    var R = s.pos.filter(function (p) { return vinyl(s, p)[1]; }), none = R.map(function (p) { return vinyl(s, p)[0]; }).filter(function (c) { return REFL.indexOf(c) < 0; })[0];
+    return none ? 'reflective doesn’t come in ' + none + '. Write ' + sixOf() + ' in that line.' : o.cutcol === 'Red' && s.pos.length === 1 && R[0] === 'Bonnet' ? 'on the front a reflective marking must never be red. Write White or Standard vinyl in that line.' :
+      o.cutcol && o.cutcol !== 'Red' && s.pos.length === 1 && R[0] === 'Back' ? 'on the back a reflective marking may only be red. Write Red or Standard vinyl in that line.' : '';
+  };
+  /* reflective has names of its own, and no numbers: those are the standard vinyl's */
+  var called = function (c) { return c === 'Traffic Blue' ? 'Blue' : c; }, asShine = function (c, s) { return s.film === PLAIN ? null : { name: called(c.name), hex: c.hex }; };
+  var sixOf = function () { return REFL.map(called).join(', ').replace(/, ([^,]*)$/, ' or $1'); };
+  /* a step that shows when the page, or a line of their list, asks for it */
+  var asked = function (test) { return function (s, api) { return F.isCut(s) && (test(s.film, s.pos) || (s.nums !== RUN && fleetOf(s, api).some(function (e) { var o = e.over; return !!o && test(o.film || s.film, o.pos || s.pos); }))); }; };
+  var onBack = asked(function (f, P) { return f === SHINE && P.indexOf('Back') > -1; });
   /* a button in a message. In a box of its own, or the page puts the picture of the vinyl choice in it; the comma stays with it */
-  var tap = function (id, v, t, end) { return '<span style="white-space:nowrap"><button type="button" class="ved-link" data-set="' + id + '" data-v="' + v + '"' + (id === 'pos' ? ' data-multi="1"' : '') + '>' + t + '</button>' + end + '</span>'; };
-  var dull = function (s, end) { return s.pos.some(isDoor) ? tap('film', DOORS, 'reflective on the doors only', ',') + ' the rest in standard vinyl' + end : tap('film', 'Standard vinyl', 'standard vinyl', end); };
+  var tap = function (id, v, t, end) { return '<span style="white-space:nowrap"><button type="button" class="ved-link" data-set="' + id + '" data-v="' + v + '">' + t + '</button>' + end + '</span>'; };
+  /* their list can have the regs in it already */
+  var fleetOf = function (s, api) { return VED.products['fleet-numbers'].list(s, api); };
+  var fleetRegs = function (s, api) { var E = fleetOf(s, api), n = E.filter(function (e) { return String(e.c[1] || '').trim(); }).length; return !n ? '' : n < E.length ? 'We have ' + n + ' of the ' + E.length + ' regs from your list. Add the others there if you can.' : 'We have ' + (n > 1 ? 'every reg' : 'the reg') + ' from your list.'; };
   F.register('fleet-numbers', {
     name: 'Fleet number stickers', group: GF, anchor: 'print', word: 'vehicle',
     facts: 'Fleet numbers for the whole fleet in one order · cut vinyl with no background, or on a printed panel · doors, back, bonnet and roof · numbered in order or from your fleet list · from £15 for one vehicle, one place, on a printed panel',
@@ -453,20 +478,28 @@
     list: FLEET,
     /* reflective comes in six colours: change one it doesn't come in, to a dark one for a dark one, and say so */
     onSet: function (k, s, api, notes) {
-      notes.film = ''; if (s.film === 'Standard vinyl' || REFL.indexOf(s.cutcol) > -1) return;
+      notes.cutcol = ''; if (s.film === PLAIN || REFL.indexOf(s.cutcol) > -1) return;
       var was = s.cutcol; s.cutcol = D.lum(api.colour(was, 'oracal').hex) < 110 ? 'Traffic Blue' : 'White';
-      notes.film = 'Reflective doesn’t come in ' + was + ', so your numbers are now ' + s.cutcol + '. Pick another colour below if you like.';
+      notes.cutcol = 'Reflective doesn’t come in ' + was + ', so this is now ' + called(s.cutcol) + '. Pick another if you like.';
     },
-    cut: { cut: true, col: 'Black', only: function (s) { return s.film === 'Standard vinyl' ? null : REFL; }, withText: 'The number printed on a panel in your colours, rounded corners', noText: 'Just the number, cut from one colour of vinyl, so the vehicle shows around it' },
+    cut: { cut: true, col: 'Black', only: function (s) { return s.film === PLAIN ? null : REFL; }, as: asShine, also: { blue: 'Traffic Blue' }, eg: ['', 'White', 'Traffic Blue'], when: asked(function (f, P) { return f !== SHINE || sidesOf(P).length > 0; }),
+      ask: function (s) { var P = sidesOf(s.pos); return s.film === SHINE && P.length && P.length < s.pos.length ? 'Colour on the ' + spots(P) : ''; }, withText: 'The number printed on a panel in your colours, rounded corners', noText: 'Just the number, cut from one colour of vinyl, so the vehicle shows around it' },
     mid: [
-      { t: 'chips', id: 'pos', label: 'Where on each vehicle', multi: true, v: ['Driver door', 'Passenger door'], opts: ['Driver door', 'Passenger door', 'Back', 'Bonnet', 'Roof'], help: 'One number is made for every place you pick, and each place adds to the price. Roof numbers are read from CCTV and the air, so they are made bigger.' },
+      { t: 'chips', id: 'pos', label: 'Where on each vehicle', multi: true, v: ['Driver door', 'Passenger door'], opts: SPOTS, help: 'One number is made for every place you pick, and each place adds to the price. Roof numbers are read from CCTV and the air, so they are made bigger.' },
       { t: 'size', id: 'h', label: 'Number height', fields: [{ k: 'h', l: 'Height', v: 15, min: 3, max: function (s) { return F.isCut(s) && fleetLine(s) ? 40 : CUT; }, why: 'the tallest we cut' }], help: 'Height of the digits on the doors, back and bonnet. With an extra line in cut vinyl it stops at 40 cm, so the piece still fits our 58 cm vinyl.' },
       { t: 'chips', id: 'rh', label: 'Roof number height', v: '45 cm', opts: ['30 cm', '45 cm', '58 cm'], when: function (s) { return s.pos.indexOf('Roof') > -1; } },
       { t: 'font', id: 'font', label: 'Font', v: 'Archivo Black' },
-      { t: 'chips', id: 'film', label: 'Vinyl', v: 'Standard vinyl', opts: function (s) { return ['Standard vinyl', 'Reflective'].concat(s.film === DOORS || (s.pos.some(isDoor) && !s.pos.every(isDoor)) ? DOORS : []); }, when: function (s) { return F.isCut(s); }, help: 'Reflective lights up in headlights and torchlight, easy to read at night and on CCTV. White, yellow, orange, red, green or blue.' },
-      { t: 'text', id: 'line', label: 'Extra line', opt: true, v: '', max: 30, ph: 'BRIGHT BUILD LTD', help: 'Under every number, a third of its height: a company name, depot or “FLEET NO.”. Leave blank for the number only.' }
+      { t: 'text', id: 'line', label: 'Extra line', opt: true, v: '', max: 30, ph: 'BRIGHT BUILD LTD', help: 'Under every number, a third of its height: a company name, depot or “FLEET NO.”. Leave blank for the number only.' },
+      { t: 'chips', id: 'film', label: 'Vinyl', v: PLAIN, opts: function (s) { return [PLAIN, SHINE].concat(s.film === DOORS || (s.pos.some(isDoor) && !s.pos.every(isDoor)) ? DOORS : []); }, when: function (s) { return F.isCut(s); }, help: 'Reflective lights up in headlights and torchlight, easy to read at night and on CCTV. White, yellow, orange, red, green or blue.' },
+      { t: 'info', when: asked(function (f) { return f !== PLAIN; }), html: RULE }
     ],
     colours: [['bg', 'Panel colour', 'White'], ['ink', 'Number colour', 'Black']],
+    /* the back on its own is always red, so there is one choice and no state that can go stale */
+    end: [
+      { t: 'chips', id: 'rear', label: 'Colour on the back', v: REAR, row: false, opts: [REAR, SAMEBACK], when: function (s, api) { return sidesOf(s.pos).length > 0 && onBack(s, api); } },
+      { t: 'chips', id: 'rear1', label: 'Colour on the back', v: REAR, row: false, opts: [REAR], when: function (s, api) { return !sidesOf(s.pos).length && onBack(s, api); }, help: 'Another colour on the back? Pick standard vinyl above.' },
+      { t: 'colour', id: 'front', label: 'Colour on the bonnet', v: 'White', row: false, as: asShine, only: function () { return REFL.filter(function (c) { return c !== 'Red'; }); }, when: asked(function (f, P) { return f === SHINE && P.indexOf('Bonnet') > -1; }) },
+      { t: 'vehicle', id: 'veh', many: function (s, api) { return fleetOf(s, api).length; }, got: fleetRegs }],
     /* mm: the number, the extra line under it, and a margin all round */
     dims: function (s, api) {
       var h = s.h_h, t = longest(F.entries(this, s, api)), L = fleetLine(s), w = Math.max(D.runCm(t, s.font, h), L ? D.runCm(L, 'Barlow', h * .3) : 0);
@@ -479,16 +512,15 @@
         if (!cut) { var d = self.dims(s, api), k = h / s.h_h; return Math.max(4, d[0] * d[1] * k * k / 100 * .007); }
         return Math.max(2, (D.runCm(t, s.font, h) * h + (L ? D.runCm(L, 'Barlow', h * .3) * h * .3 : 0)) * .012);
       };
-      return Math.max(4, s.pos.reduce(function (a, p) { return a + one(p === 'Roof' ? rh : s.h_h) * (cut && s.film === DOORS && isDoor(p) ? 1.35 : 1); }, 0) * (cut && s.film === 'Reflective' ? 1.35 : cut && api.colour(s.cutcol, 'oracal').premium ? 1.5 : 1));
+      return Math.max(4, s.pos.reduce(function (a, p) { return a + one(p === 'Roof' ? rh : s.h_h) * (cut && vinyl(s, p)[1] ? 1.35 : 1); }, 0) * (cut && s.film !== SHINE && api.colour(s.cutcol, 'oracal').premium ? 1.5 : 1));
     },
     check: function (s, api, E) {
       var out = s.pos.length ? [] : [{ level: 'error', msg: 'Pick at least one place for the number.' }];
       /* a line of their list can have its own places, vinyl and colour */
-      var row = (E.length ? E : [{}]).filter(function (e) { return wrong(F.at(s, e)); })[0], place = row && wrong(F.at(s, row)), back = place === 'Back', own = row && row.over || {}, mine = own.pos || own.film || own.cutcol;
-      if (row) out.push({ id: mine ? (s.nums === F.UP ? 'listfile' : 'list') : back ? 'film' : 'cutcol', near: true, level: 'error', msg: (mine ? 'Line ' + row.line + ' of your list: on' : 'On') + ' the road ' + (back ? 'only red may reflect to the back' : 'red may not reflect to the front, so not on the bonnet') + '. ' +
-        (mine ? 'Write Standard vinyl in that line, or another place or colour.' : 'Choose ' + dull(s, ',') + ' or ' + (has(s, back ? 'Bonnet' : 'Back') ? tap('pos', place, 'leave out the ' + place.toLowerCase(), '.') : tap('cutcol', back ? 'Red' : 'White', 'make them all ' + (back ? 'red' : 'white'), '.'))) });
-      else if (F.isCut(s) && s.film === 'Reflective' && (has(s, 'Roof') || has(s, 'Bonnet'))) out.push({ id: 'film', near: true, level: 'info', msg: 'Reflective is made for upright panels, so on a roof or bonnet it won’t last as long. Better: ' + dull(s, '.') });
-      if (F.isCut(s) && s.film !== 'Standard vinyl' && REFL.indexOf(s.cutcol) < 0) out.push({ level: 'error', msg: 'Reflective vinyl comes in ' + REFL.join(', ').replace(/, ([^,]*)$/, ' or $1') + '. Pick one of those for the vinyl colour.' });
+      var no, row = F.isCut(s) && E.filter(function (e) { var w = !no && e.over && wrong(mine(s, e), e.over); if (w) no = w; return w; })[0];
+      if (row) out.push({ id: s.nums === F.UP ? 'listfile' : 'list', near: true, level: 'error', msg: 'Line ' + row.line + ' of your list: ' + no });
+      if (F.isCut(s) && s.film === SHINE && (has(s, 'Roof') || has(s, 'Bonnet'))) out.push({ id: 'film', near: true, level: 'info', msg: 'Reflective is made for upright panels, so on a roof or bonnet it won’t last as long. Better: ' + (s.pos.some(isDoor) ? tap('film', DOORS, 'reflective on the doors only', ',') + ' the rest in standard vinyl.' : tap('film', PLAIN, 'standard vinyl', '.')) });
+      if (F.isCut(s) && s.pos.some(function (p) { var v = vinyl(s, p); return v[1] && REFL.indexOf(v[0]) < 0; })) out.push({ level: 'error', msg: 'Reflective vinyl comes in ' + sixOf() + '. Pick one of those for the vinyl colour.' });
       return out;
     },
     sizeText: function (s) { return s.h_h * 10 + ' mm digits' + (s.pos.indexOf('Roof') > -1 ? ', roof ' + parseInt(s.rh, 10) * 10 + ' mm' : ''); },
@@ -499,15 +531,33 @@
       var n = E.length * s.pos.length, self = this, roofed = function (st) { return parseInt(st.rh, 10) / st.h_h; }, sides = function (st) { return st.pos.some(function (p) { return p !== 'Roof'; }); };
       /* every number the same? Then once. A line of their list can have its own height, font, places or background: then each size and the numbers it is for */
       var by = function (f) {
-        var K = [], G = {}, A = E.length ? E : [{ c: [] }]; A.forEach(function (e) { var v = f(F.at(s, e)); if (!v) return; if (!G[v]) { G[v] = []; K.push(v); } G[v].push(e.c[0]); });
+        var K = [], G = {}, A = E.length ? E : [{ c: [] }]; A.forEach(function (e) { var v = f(mine(s, e)); if (!v) return; if (!G[v]) { G[v] = []; K.push(v); } G[v].push(e.c[0]); });
         return K.length === 1 && G[K[0]].length === A.length ? K[0] + (A.length > 1 ? ', the same for every number' : '') : K.map(function (v) { return v + ' for ' + G[v].join(', '); }).join('; ');
       };
+      /* the colour, place by place where they differ. Reflective has no code: the code is the standard vinyl's */
+      var tint = function (st) {
+        var G = byColour(st), R = st.pos.filter(function (p) { return vinyl(st, p)[1]; }).length, n = st.cutcol, code = (R && called(n) !== n ? n + ' ' : '') + api.colour(n, 'oracal').code;
+        return G.map(function (g) { return (R ? called(g[0]) : g[0]) + (G.length > 1 ? ' on the ' + spots(g[1]) : ''); }).join(', ') + (!R ? ' ' + code : R < st.pos.length ? ' (the standard one is ' + code + ')' : '');
+      };
+      var shiny = F.isCut(s) && (E.length ? E : [{}]).some(function (e) { var o = e.over || {}; return (o.film || s.film) !== PLAIN; });
       var panel = function (st, k) { var d = self.dims(st, api); return d.map(function (v) { return Math.round(+(v * k).toFixed(2)); }).join(' x '); }, size = by(function (st) { return !F.isCut(st) && sides(st) ? panel(st, 1) : ''; }), roof = by(function (st) { return !F.isCut(st) && has(st, 'Roof') ? panel(st, roofed(st)) : ''; });
       return { Positions: s.pos.join(', ') + (n > 1 ? ' (' + n + ' numbers in all)' : ''), 'Digit height (mm)': s.h_h * 10, 'Roof digit height (mm)': s.pos.indexOf('Roof') > -1 ? parseInt(s.rh, 10) * 10 : '', Font: s.font, 'Panel size (mm)': size, 'Roof panel size (mm)': roof, Material: size || roof ? 'Printed vinyl, rounded corners' : '', 'Extra line': fleetLine(s),
-        'Extra line letter height (mm)': by(function (st) { var h = self.lineCap(st, api); return h ? (sides(st) ? Math.round(h) : '') + (has(st, 'Roof') ? (sides(st) ? ', on the roof ' : 'on the roof ') + Math.round(h * roofed(st)) : '') : ''; }), Vinyl: !F.isCut(s) ? '' : s.film !== DOORS ? s.film : 'Reflective on the doors, standard vinyl on every other place' };
+        'Extra line letter height (mm)': by(function (st) { var h = self.lineCap(st, api); return h ? (sides(st) ? Math.round(h) : '') + (has(st, 'Roof') ? (sides(st) ? ', on the roof ' : 'on the roof ') + Math.round(h * roofed(st)) : '') : ''; }), Vinyl: !F.isCut(s) ? '' : s.film === DOORS ? 'Reflective on the doors, standard vinyl on every other place' : s.film === SHINE && has(s, 'Back') && !vinyl(s, 'Back')[1] ? 'Reflective, standard vinyl on the back' : s.film,
+        'Vinyl colour': !shiny ? '' : E.some(function (e) { return e.over; }) ? by(tint) : tint(s) };
     },
-    face: function (e, s, api, W, H) {
-      var nh = s.h_h * 10, L = fleetLine(s), ink = F.ink(s, api, 'ink'), cy = L ? H / 2 - nh * .32 : H / 2;
+    light: function (s, api) { return F.isCut(s) && s.film === SHINE ? byColour(s).length < 2 && D.isLight(api.colour(vinyl(s, s.pos[0])[0], 'oracal').hex) : null; },
+    /* reflective in two or three colours: the first vehicle's number in each, on a ground it shows on, with where it goes */
+    scene: function (E, s, api, c) {
+      var e = E[0], G = F.isCut(s) && s.film === SHINE ? byColour(mine(s, e)) : [], n = G.length, d = c.dims(e), w = (568 - 12 * (n - 1)) / n, pw = Math.min(w - 32, 130 * d[0] / d[1]);
+      var say = G.map(function (g) { return [spots(g[1]).toUpperCase(), called(g[0]).toUpperCase()]; }), px = Math.min.apply(null, [].concat.apply([], say).map(function (t) { return 15 * (w - 28) / D.wide(t, 15 * D.big); }).concat(15));
+      return n < 2 ? null : G.map(function (g, i) {
+        var x = 16 + i * (w + 12), lit = D.isLight(api.colour(g[0], 'oracal').hex), y = 250;
+        return '<rect x="' + x + '" y="52" width="' + w + '" height="270" rx="10" fill="' + (lit ? '#EEF2FA' : '#001B4E') + '"/>' + c.one(e, x + (w - pw) / 2, 148 - pw * d[1] / d[0] / 2, pw, g[1][0]) + D.note(say[i][0], y, lit, x + w / 2, px) + D.note(say[i][1], y + 21 * D.big, lit, x + w / 2, px);
+      }).join('');
+    },
+    /* p = the place it is drawn for, else its first */
+    face: function (e, s, api, W, H, p) {
+      var nh = s.h_h * 10, L = fleetLine(s), ink = F.isCut(s) ? api.colour(vinyl(mine(s, e), typeof p === 'string' ? p : s.pos[0])[0], 'oracal').hex : F.ink(s, api, 'ink'), cy = L ? H / 2 - nh * .32 : H / 2;
       return T(W / 2, cy, e.c[0] || '101', W * .86, nh, ink, s.font) + (L ? T(W / 2, cy + nh * .5 + nh * .42, L, W * .86, nh * .3, ink, 'Barlow') : '');
     }
   });

@@ -42,9 +42,6 @@
       assign table = 'sign'
       assign first = 9
       assign rates = 'A6=7;A5=10.878;A4=21.8295'
-    when 'schedule-rota-signs'
-      assign table = 'sign'
-      assign rates = 'A4=21.85;A3=43.75;A2=87.5'
     when 'window-qr-code-decal'
       assign table = 'sign'
       assign first = 5
@@ -107,6 +104,10 @@
       assign rates = '=42'
       assign more = 'XXL=1.5;3XL=2.5'
       assign print = 'Front and back'
+    when 'print-stationery-design'
+      assign table = 'design'
+      assign first = 55
+      assign rates = '=45'
   endcase
 -%}
 {%- if table != '' -%}
@@ -250,6 +251,7 @@
 
     /* the numbers on the buttons: each of them cheaper per piece than the one before, none over £1000. Always 2, 4 or 6, so the rows are full */
     function amounts() {
+      if (TABLE === 'design') return [1, 2, 3, 4];
       function pick(L) { var last = quote(1).each, out = [1]; L.forEach(function (k) { var q = quote(k); if (!q.big && q.each < last - .004) { out.push(k); last = q.each; } }); return out; }
       var L = pick(SHOW), F = [20, 15, 3, 30, 40, 75, 250, 12], M, i;
       for (i = 0; L.length % 2 && i < F.length; i++) { M = pick(SHOW.concat(F[i]).sort(function (a, b) { return a - b; })); if (M.length === L.length + 1) L = M; }
@@ -277,7 +279,7 @@
       }).join('');
       at = held && tiers.querySelector('[data-n="' + held + '"]'); if (at) at.focus();
       while (from < 100 && quote(from).each > one - .004) from++;
-      box.querySelector('.ve-each__say').textContent = (from === 2 ? 'The more you order, the less each one costs.' : from < 100 ? 'Each one costs less from ' + from + ' up.' : '') + (PRINT ? ' Prices for ' + place()[1] + BACK + '.' : '');
+      box.querySelector('.ve-each__say').textContent = (TABLE === 'design' ? 'From 3 up each one is ' + gbp(quote(3).each) + '.' : from === 2 ? 'The more you order, the less each one costs.' : from < 100 ? 'Each one costs less from ' + from + ' up.' : '') + (PRINT ? ' Prices for ' + place()[1] + BACK + '.' : '');
       box.querySelector('.ve-each__big').hidden = !q.big; me.big = q.big;
       line();
       if (me.then) me.then();

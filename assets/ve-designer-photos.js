@@ -60,25 +60,6 @@
     return D.scene('wall-lettering', place('wall-lettering', w, h + (L.length - 1) * lead, .9, null, art), { fx: 'vinyl' });
   });
 
-  /* ---------- service due sticker on a boiler: the flat preview's sticker, cut out ---------- */
-  set('service-stickers', function (s, api) {
-    var d = cm(s.size).map(function (n) { return n / 10; }), k = Math.min(440 / d[0], 300 / d[1]), w = d[0] * k, h = d[1] * k, x = 300 - w / 2, y = 196 - h / 2;
-    var Q = plane('service-labels-boiler'); if (!Q) return '';
-    var u = Q.aw / 40, sw = d[0] * u, sh = d[1] * u;   /* the boiler is about 40 cm wide */
-    return D.scene('service-labels-boiler', '<svg x="' + (Q.aw - sw) / 2 + '" y="' + Q.ah * .12 + '" width="' + sw + '" height="' + sh + '" viewBox="' + [x, y, w, h].join(' ') + '"><clipPath id="vedsvc"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + w * .03 + '"/></clipPath><g clip-path="url(#vedsvc)">' + this.draw(s, api) + '</g></svg>');
-  });
-
-  /* ---------- service record labels: on the boiler, or inside the windscreen ---------- */
-  var L = VED.LABELS;
-  if (L && L.opts) set('service-labels', function (s, api) {
-    var d = L.byId(s.design); if (!d || d.mount === 'under-bonnet') return '';
-    var H = L.isTall(d) ? 180 : 90, art = L.draw(d, L.opts(s, api));
-    if (d.mount === 'windscreen') return D.scene('windscreen-sticker', place('windscreen-sticker', 50, H, .8, null, art));
-    var Q = plane('service-labels-boiler'); if (!Q) return '';
-    var u = Q.aw / 400;   /* mm: the boiler is about 400 mm wide */
-    return D.scene('service-labels-boiler', '<g transform="translate(' + (Q.aw - 50 * u) / 2 + ' ' + Q.ah * .12 + ') scale(' + u + ')">' + art + '</g>');
-  });
-
   /* ---------- rally plate on the back of a car, club sticker on a rear window ---------- */
   set('rally-plates', function (s, api) {
     var d = cm(s.size), e = this.list(s, api)[0] || { n: '', name: '', extra: '' };

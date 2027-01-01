@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "quote": {
+      "type": "ve-clothing-quote",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "title": "Clothing quote",
+        "intro": "For bigger or mixed orders, garments that aren’t in our designer, and your own garments: free mockup and price within 2 working days.",
+        "button_label": "Send My Request",
+        "phone_display": "07348 580 359",
+        "phone_e164": "+447348580359",
+        "email": "support@vectoredge.co.uk",
+        "wa_text": "Hi Vector Edge, I would like a clothing quote for",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "questions": {
+      "type": "ve-faq",
+      "blocks": {
+        "least": {
+          "type": "qa",
+          "settings": {
+            "question": "How many do I have to order?",
+            "answer": "<p>One is enough. One garment costs at least £35, because the set-up rides on the first piece. Every extra one adds its own price, and the more you order, the less each one costs.</p>"
+          }
+        },
+        "own": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I send my own garments?",
+            "answer": "<p>Yes, in cotton, polyester or a mix, new or washed without softener. You pay for the prints and the postage both ways. Send us a photo of the garment and its care label first, and wait for our email with the address before you post anything. Not possible: waterproof or coated cloth, softshell, nylon, fleece, ribbed, very thin or stretchy cloth.</p>"
+          }
+        },
+        "time": {
+          "type": "qa",
+          "settings": {
+            "question": "How long does it take?",
+            "answer": "<p>Free mockup and price within 2 working days. We make your garments in 2 to 5 working days after you approve the proof. If you send your own, those days start when we have the garments and your yes.</p>"
+          }
+        },
+        "which": {
+          "type": "qa",
+          "settings": {
+            "question": "Which garments do you print?",
+            "answer": "<p>T-shirts, polos, hoodies, zip hoodies, hi-vis vests (Class 2) and hi-vis jackets (Class 3), from XS to 4XL. Need something else? Tell us in the form and we check if we can get it and print it well.</p>"
+          }
+        }
+      },
+      "block_order": ["least", "own", "time", "which"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "",
+        "heading": "Questions",
+        "intro": "",
+        "open_first": true,
+        "cta_text": "",
+        "cta_label": "",
+        "padding_top": 0,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": ["quote", "questions"]
+}

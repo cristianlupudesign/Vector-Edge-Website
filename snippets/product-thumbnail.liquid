@@ -191,6 +191,6 @@
     {%- endif -%}
   {%- endif -%}
 </div>
-{%- if house != blank -%}
+{%- if house != blank or product.type == 'Design Services' and media.alt contains 'example design' -%}
   <p class="product__media-caption">{{ 'products.product.media.example_design' | t }}</p>
 {%- endif -%}

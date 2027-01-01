@@ -16,7 +16,7 @@
     {{ k | json }}: {{ pic | json }},
     {%- endif -%}
   {%- endfor %}
-  {%- assign drawn = '4x4,acrylic-plaques,banner,building-signs,cab-height,canvas,car-canvas,club-stickers,delivery-box,drive-stickers,driving-school,fleet-numbers,fridge-magnets,frosted-decals,frosted-graphics,glass-door-bands,glow-markers,kit-numbers,magnetic-signs,marshal-vests,moped-graphics,parking-permits,price-lists,qr-codes,review-plate,service-labels,show-boards,site-boards,social-tag,sticker-sheets,van,van-trades,vehicle-check-qr,vehicle-lettering,venue-qr,weight-stack-labels,window-lettering' | split: ',' -%}
+  {%- assign drawn = '4x4,acrylic-plaques,banner,building-signs,cab-height,canvas,car-canvas,club-stickers,delivery-box,drive-stickers,driving-school,fleet-numbers,fridge-magnets,frosted-decals,frosted-graphics,glass-door-bands,glow-markers,kit-numbers,logo-decals,magnetic-signs,marshal-vests,moped-graphics,parking-permits,pavement-signs,post-signs,price-lists,qr-codes,review-plate,roll-up-banners,show-boards,site-boards,social-tag,sticker-sheets,van,van-trades,vehicle-check-qr,vehicle-lettering,venue-qr,weight-stack-labels,window-lettering' | split: ',' -%}
   {%- for k in drawn %}
     {{ k | json }}: {{ 've-hub-' | append: k | append: '.jpg' | asset_url | json }},
   {%- endfor %}

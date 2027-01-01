@@ -195,6 +195,29 @@
   fsel.addEventListener('change', function () { fontValue = fsel.value; render(); });
   FIELDS.forEach(function (f) { var e = $('v4-' + f); if (e) e.addEventListener('input', render); });
   $('v4-reg').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+  /* which vehicle it is made for: its reg on its own will do, or else make, model and year. The same question, in the same words, as in the van
+     designer (ve-vd2.js) and the other vehicle designers (ve-designer-core.js). Only on the page that has those boxes */
+  var RIDE = ['reg', 'make', 'model', 'year'].filter(function (k) { return $('v4-make') && $('v4-' + k); });
+  function ride(k) { return RIDE.length ? $('v4-' + k).value.trim() : ''; }
+  function rideLacks(near) {
+    if (!RIDE.length) return;
+    var r = ride('reg').replace(/[^A-Z0-9]/gi, '').toUpperCase(), y = +ride('year'), want = ['make', 'model', 'year'].filter(function (k) { return !ride(k); });
+    if (r && !(r.length > 1 && r.length < 8 && /[A-Z]/.test(r) && /\d/.test(r))) return ['That reg doesn’t look right. A UK one is like AB12 CDE. Correct it, or leave it empty and give the make, model and year.', 'reg'];
+    if (ride('year') && !(y > 1899 && y < new Date().getFullYear() + 2)) return ['Type the year in full, like 2021.', 'year'];
+    if (near || r) return;
+    if (want.length === 3) return ['Tell us your reg number, or the make, model and year.', 'reg'];
+    if (want.length) return ['Add the ' + want.join(' and the ') + ', or just your reg number.', want[0]];
+  }
+  function rideTold(no) {
+    var e = $('v4-ride'), t = no ? 'Fix this first: ' + no[0] : '';
+    if (window.VEFiles && VEFiles.tell) VEFiles.tell(e, t); else e.textContent = t;
+    e.classList.toggle('v4-hide', !no);
+    RIDE.forEach(function (k) { $('v4-' + k).setAttribute('aria-invalid', !!no && no[1] === k); });
+  }
+  RIDE.forEach(function (k) {
+    $('v4-' + k).addEventListener('input', function () { if (!rideLacks(true)) rideTold(); });
+    $('v4-' + k).addEventListener('change', function () { rideTold(rideLacks(true)); });
+  });
   var NO_LOGO = $('v4-logo-name').textContent;   /* the page's own words for "no logo yet" */
   $('v4-logo').addEventListener('change', function () {
     var f = this.files && this.files[0];
@@ -222,15 +245,19 @@
     a.click();
   });
   $('v4-quote').addEventListener('click', function () {
+    var no = rideLacks();
+    if (no) { $('v4-' + no[1]).focus(); $('v4-' + no[1]).scrollIntoView({ block: 'center' }); rideTold(no); return; }   /* focus first: leaving a box clears the message */
     var S = state(), cols = picks[sel.k] || sel.cols.map(function (c) { return c[1]; });
     var said = function (glow) { return sel.cols.map(function (c, i) { return /^Fluor/.test(cols[i]) === glow ? c[0] + ' ' + cols[i] : ''; }).filter(Boolean).join(', '); };
-    var lines = ['Vehicle: ' + veh.n, 'Design: ' + sel.n, 'Vehicle colour: ' + paint[0],
+    var car = ['make', 'model', 'year'].map(ride).filter(Boolean).join(' ');
+    var lines = ['Vehicle: ' + veh.n, 'Make, model and year: ' + car, 'Design: ' + sel.n, 'Vehicle colour: ' + paint[0],
       'Vinyl colours (Oracal 651): ' + said(false), 'Fluorescent vinyl (not in 651): ' + said(true),
       'Font: ' + (fsel.options[fsel.selectedIndex] || {}).textContent];
     lines = lines.filter(function (l) { return !/: $/.test(l); });
     FIELDS.forEach(function (f) { if (S[f]) lines.push(f + ': ' + S[f]); });
     var quote = this.getAttribute('data-quote') || '/pages/get-a-quote';
-    if (window.VEFiles) return VEFiles.toQuote({ variant: root.getAttribute('data-file-variant'), lines: lines, files: logoFile ? [{ label: 'Logo file', file: logoFile, name: logoName }] : [], url: quote });
+    if (window.VEFiles) return VEFiles.toQuote({ variant: root.getAttribute('data-file-variant'), lines: lines, files: logoFile ? [{ label: 'Logo file', file: logoFile, name: logoName }] : [], url: quote,
+      fields: { 'q-v-make': [car, ride('reg')].filter(Boolean).join(', '), 'q-v-colour': paint[0] } });
     if (logoName) lines.push('Logo file: ' + logoName + ' (please attach it to your reply)');
     var text = lines.join('\n');
     try { sessionStorage.setItem('ve-design-brief', text); } catch (e) {}

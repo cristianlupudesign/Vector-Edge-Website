@@ -784,9 +784,9 @@
     name: 'One-way vision film', group: G, anchor: 'print', tiers: 'sign', minTotal: 20,
     facts: 'Perforated window film · your print from outside, a clear view out from inside · fits on the outside of the glass', tile: 'Printed window film you can still see out through',
     steps: [
-      { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', help: 'Bold shapes and big type work best: half the surface is holes, so fine detail is lost. We email a proof.' },
+      { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', help: 'Bold shapes and big type work best: half the surface is holes, so fine detail is lost.' },
       { t: 'chips', id: 'use', label: 'What it’s going on', v: 'Shop or office window', opts: ['Shop or office window', 'Vehicle rear window'] },
-      { t: 'text', id: 'veh', label: 'Vehicle make, model and year', v: '', max: 50, ph: 'Ford Transit Custom 2022', when: function (s) { return s.use === 'Vehicle rear window'; }, help: 'So we can check your sizes against that window before we print.' },
+      { t: 'vehicle', id: 'veh', when: function (s) { return s.use === 'Vehicle rear window'; } },
       { t: 'size', id: 'sz', label: 'Glass size', fields: [{ k: 'w', l: 'Width', v: 120, min: 20, max: 126, why: 'the widest we make this film (the print adds 2 cm each side, 130 cm in all)', step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 60, min: 20, max: 300, step: .1, slide: 1 }], help: 'Measure the visible glass. Width up to 126 cm in a single piece. We add 2 cm all round to trim on the glass.' },
       { t: 'chips', id: 'lam', label: 'Clear laminate', v: 'Yes', opts: ['Yes', 'No'], when: lamFits, help: 'Stops rain and dirt filling the holes, so you can still see out in the wet. Strongly advised on vehicles. We can laminate glass up to 70 cm on the shorter side.' },
       { t: 'qty', v: 1 }, ARTOK
@@ -802,7 +802,7 @@
       return out;
     },
     meta: function (s) { return s.sz_w + ' × ' + s.sz_h + ' cm · ' + s.use.toLowerCase() + (lamOn(s) ? ' · laminated' : ''); },
-    props: function (s) { return { 'Going on': s.use, Vehicle: s.use === 'Vehicle rear window' ? s.veh : '', 'Glass size (mm)': Math.round(s.sz_w * 10) + ' x ' + Math.round(s.sz_h * 10), 'Print size (mm)': Math.round(s.sz_w * 10 + 40) + ' x ' + Math.round(s.sz_h * 10 + 40), 'Clear laminate': lamOn(s) ? 'Yes' : lamFits(s) ? 'No' : 'No, over 74 cm', Fit: 'Outside of the glass' }; },
+    props: function (s) { return { 'Going on': s.use, 'Glass size (mm)': Math.round(s.sz_w * 10) + ' x ' + Math.round(s.sz_h * 10), 'Print size (mm)': Math.round(s.sz_w * 10 + 40) + ' x ' + Math.round(s.sz_h * 10 + 40), 'Clear laminate': lamOn(s) ? 'Yes' : lamFits(s) ? 'No' : 'No, over 74 cm', Fit: 'Outside of the glass' }; },
     /* the whole print as the street sees it, or half and half with the view out */
     photoLabel: 'From outside', flatLabel: 'Half outside, half inside',
     photo: function (s, api) { return '<svg viewBox="0 0 600 400" role="img" aria-label="One-way vision from outside">' + this.draw(s, api, true) + '</svg>'; },

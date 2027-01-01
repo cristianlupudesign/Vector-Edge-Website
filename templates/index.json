@@ -673,13 +673,13 @@
           "type": "option",
           "settings": {
             "group": "van",
-            "name": "Lettering kit",
-            "detail": "Name, phone and services. You fit it yourself",
+            "name": "Lettering kit, any vehicle",
+            "detail": "Three lines: name, phone, website. You fit it yourself",
             "amount": 49,
-            "prefix": "from",
+            "prefix": "",
             "unit": "delivered, you fit it yourself",
-            "link": "shopify://collections/vehicle-signwriting",
-            "link_label": "See the kits",
+            "link": "/pages/van-designer?kit=minimal",
+            "link_label": "See the kit",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
         },

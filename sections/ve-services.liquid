@@ -36,6 +36,11 @@
       {%- endfor -%}
     </div>
     {%- if section.settings.note != blank -%}<p class="ve-note">{{ section.settings.note }}</p>{%- endif -%}
+    {%- capture more -%}
+      {%- if section.settings.hoarding_note != blank and pages['hoarding-graphics'].url != blank -%}{{ section.settings.hoarding_note }} {% endif -%}
+      {%- if section.settings.design_note != blank and collections['design-services'].all_products_count > 0 -%}{{ section.settings.design_note }}{%- endif -%}
+    {%- endcapture -%}
+    {%- if more != blank -%}<p class="ve-note">{{ more }}</p>{%- endif -%}
   </div>
 </div>
 {% schema %}
@@ -50,6 +55,8 @@
     { "type":"checkbox","id":"title_h1","label":"Main heading of the page (not on the home page)","default":false },
     { "type":"textarea","id":"intro","label":"Intro","default":"From van lettering to workwear and smart tags: everything to put your brand in front of more customers." },
     { "type":"text","id":"note","label":"Small line under the cards" },
+    { "type":"inline_richtext","id":"design_note","label":"Line about design","info":"Shows once the category Design Services has products in the shop." },
+    { "type":"inline_richtext","id":"hoarding_note","label":"Line about hoardings","info":"Shows once the page Hoarding Graphics is in the shop." },
     { "type":"range","id":"padding_top","label":"Padding top","min":0,"max":120,"step":4,"unit":"px","default":64 },
     { "type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":120,"step":4,"unit":"px","default":64 }
   ],

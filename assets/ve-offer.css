@@ -99,6 +99,7 @@
   .ve-o:has(> .ve-o-hero figure) { padding-top: 2rem; }
   .ve-o-hero__copy { padding-right: 0; }
   .ve-o-hero figure { order: -1; }   /* on a phone the picture comes first */
+  .ve-o.is-same .ve-o-hero figure { order: 0; }   /* further down the page the words do */
   .ve-o-hero figure img { aspect-ratio: 16/10; }
   .ve-o-hero__cta .button { width: 100%; }
   .ve-o-card:has(> .ve-o-card__badge) { padding-top: 2.6rem; }   /* the badge stands on the frame: keep the name clear of it */

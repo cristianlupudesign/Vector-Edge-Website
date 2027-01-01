@@ -48,8 +48,6 @@
       assign kind = 'windscreen'
     when 'customizable-mascot-van-graphics-kit-universal-fit-for-cars-vans'
       assign kind = 'mascot'
-    when 'schedule-rota-signs'
-      assign kind = 'rota'
     when 'table-counter-signs'
       assign kind = 'table'
     when 'fleet-tags'
@@ -66,7 +64,7 @@
   assign logo_msg = 'Add your logo, or paste a link to it.'
 -%}
 {%- capture vehicle_line -%}
-Vehicle|Your vehicle|text|yes|e.g. white Vauxhall Vivaro 2021|Tell us your vehicle, so we cut it to fit. Your reg on its own is fine.|Make, model, year and colour, or just your reg.|100
+Vehicle|Your reg number, or make, model and year|text|yes|e.g. AB12 CDE, or Ford Transit 2021|Tell us your reg number, or the make, model and year.|So we can check the size and the place on that exact vehicle.|100
 {%- endcapture -%}
 {%- capture list -%}
 {%- case kind -%}
@@ -91,7 +89,8 @@ Apply to|Where will it go?|The back;The sides;Somewhere else (say where below)|y
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
 {%- when 'printed' -%}
-Going on|What is it going on?|text|yes|e.g. driver’s door of a white Ford Transit 2020|Tell us what it’s going on.|A vehicle, a machine, a toolbox. Say which part.|120
+Apply to|Where will it go?|A door;The side;The back;A trailer;A machine or a toolbox;Another part (say where below)|yes||Tell us where it’s going.
+{{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no|e.g. two copies, one for each door|||500
 {%- when 'magnet' -%}
 Business name|Business name|text|logo|e.g. Bright Build Cleaning|Add your business name, or upload your logo.||80
@@ -99,7 +98,7 @@ Phone number|Phone number|tel|logo|07…|Add the phone number for the sign, or u
 Website|Website (optional)|web|no|www…|||120
 Service line|What you do (optional)|text|no|e.g. Homes · Offices · End of tenancy|||120
 Colours|Colours (optional)|text|no|e.g. white on dark blue|||80
-Vehicle|Your vehicle (optional)|text|no|e.g. grey Ford Fiesta 2019||Magnets only hold on steel. If a fridge magnet won’t stick to your door, these won’t either.|100
+Vehicle|Your reg number, or make, model and year|text|yes|e.g. AB12 CDE, or Ford Fiesta 2019|Tell us your reg number, or the make, model and year.|Magnets only hold on steel. If a fridge magnet won’t stick to your door, these won’t either.|100
 Notes|Anything else we should know? (optional)|area|no||||500
 {%- when 'windscreen' -%}
 Wording|What should it say?|text|yes|e.g. Bright Build, or www.brightbuild.co.uk|Add the words for your windscreen, exactly as you want them.||100
@@ -111,15 +110,9 @@ First number|First number|num|run|e.g. 101|Add your first number, or list them b
 Last number|Last number|num|run|e.g. 112|Add your last number. Just one? Use the same number twice.||8
 Number list|Not in a run? List them (optional)|area|no|e.g. 4, 9, 15, 22|||500
 Prefix|Letters in front (optional)|text|no|e.g. VAN|||12
-Colour|Colour|{% if product.handle contains 'reflective' or product.title contains 'Reflective' %}White;Yellow;Orange;Red;Green;Blue;Not sure, advise me{% else %}{{ vinyl }}{% endif %}|yes||Pick a colour. If you can’t decide, choose “Not sure, advise me”.
-{% unless product.options contains 'Number height' %}Number height (cm)|Number height in cm (optional)|text|no|e.g. 15||Not sure? Leave it blank and we’ll show a size on your proof.|20{% endunless %}
-Notes|Anything else we should know? (optional)|area|no|e.g. which vehicles, and where the numbers go|||500
-{%- when 'rota' -%}
-Sign for|What is it for?|Opening hours;Weekly rota;Job schedule;Something else|yes||Pick what the sign is for.
-Wording|What should it say?|area|logo|Days, times, names or column headings, exactly as you want them|Add the wording, or upload a sketch or file.||800
-Layout|Which way up? (optional)|Upright;Sideways|no
-Fixing|How will you fix it up?|Self-adhesive;Pre-drilled holes;Not sure, advise me|yes||Pick how you’ll fix it up.
-Colours|Colours (optional)|text|no|e.g. black on white|||80
+Colour|Colour|{% if product.handle contains 'reflective' or product.title contains 'Reflective' %}White;Yellow;Orange;Red;Green;Blue;Not sure, advise me{% else %}{{ vinyl }}{% endif %}|yes||Pick a colour. If you can’t decide, choose “Not sure, advise me”.{% if product.handle contains 'reflective' or product.title contains 'Reflective' %}|On the back a reflective marking may only be red. On the front it must never be red: use white.{% endif %}
+{% if product.options contains 'Number height' %}Vehicle|Your reg number, or make, model and year|area|yes|e.g. AB12 CDE, BD51 SMR|Tell us your reg number, or the make, model and year.|So we can check the size and the place on that exact vehicle. Several? List as many as you can.|500{% else %}Number height (cm)|Number height in cm (optional)|text|no|e.g. 15||Not sure? Leave it blank and we’ll show a size on your proof.|20{% endif %}
+Notes|Anything else we should know? (optional)|area|no|e.g. where on the vehicle the numbers go|||500
 {%- when 'table' -%}
 Wording|What should it say?|area|logo|Exactly as you want it to read|Add the wording, or upload your artwork.||800
 Printed on|One side or both?|One side;Both sides|yes||Pick one side or both.
@@ -173,7 +166,199 @@ Finish|Finish|Cut vinyl lettering;Frosted film;Full-colour print;One-way vision;
 Approx size|Size of the glass in cm|text|yes|e.g. 100 wide × 50 high|Add the rough size of the glass.||60
 Colour|Colours (optional)|text|no|e.g. white text, blue logo|||80
 {%- when 'design' -%}
+{%- comment -%}
+  THE DESIGN SERVICES, each with its own questions. They know a few more kinds of lines:
+    fold|title  ...  end   the questions in between stand folded
+    info|text              a line to read
+    type ticks;a;b;c       tick all that fit. Part 8 = how many at most, or "pages" = the number in the choice above. Part 5 "count" = the ticks set "How many"
+    type files             up to four files. Part 5 = name on the order for "Or paste a link to it", part 8 = a tick for people who have none
+    type tick              one box that has to be ticked
+    part 9                 asked only when:  name of a question~answer~answer   or  *~word = a choice at the top with that word in it
+{%- endcomment -%}
+{%- liquid
+  assign redraw = all_products['logo-vectorisation']
+  assign limit = ' Up to 4 files, 20&nbsp;MB together.'
+  assign only_photo = ''
+  if redraw.id
+    assign only_photo = redraw.price_min | money_without_trailing_zeros
+    if redraw.price_varies
+      assign only_photo = only_photo | prepend: 'from '
+    endif
+    assign only_photo = only_photo | prepend: ' Only a photo or a screenshot of it? <a href="/products/logo-vectorisation" target="_blank">We redraw it, ' | append: '</a>.'
+  endif
+-%}
+{%- capture what_they_do -%}
+What they do|What do you do, and who for?|text|yes|e.g. loft conversions for homes in Ealing|Tell us what you do.||200
+{%- endcapture -%}
+{%- capture used_on -%}
+Used on|Where will it be used?|ticks;Van or car;Shop sign;Workwear;Stickers;Print;Online|yes||Tick where it will be used.|Tick all that fit.
+{%- endcapture -%}
+{%- capture feel -%}
+Feel|How should it feel?|ticks;Strong;Friendly;Smart;Simple;Modern;Traditional;Fun;High-end|yes||Tick how it should feel.|Tick up to three.|3
+{%- endcapture -%}
+{%- capture kind_of_logo -%}
+Kind of logo|What kind of logo?|A symbol and the name;Only the name;Initials;A badge;Not sure, show me different ones|yes||Pick a kind of logo. If you can’t decide, choose “Not sure, show me different ones”.
+{%- endcapture -%}
+{%- capture must_stay -%}
+Must stay|What has to stay?|ticks;The name;The colours;The symbol;The lettering;Nothing has to|yes||Tick what has to stay.|Tick all that fit.
+{%- endcapture -%}
+{%- capture two_pieces -%}
+Two pieces|Which two pieces of stationery?|ticks;Business card;Letterhead;Invoice or quote;Compliment slip;Flyer;Price list or menu|yes||Tick two pieces.|Tick two.|2
+{%- endcapture -%}
+{%- capture social -%}
+Social pages|Which social pages?|ticks;Facebook;Instagram;LinkedIn;TikTok;YouTube;X;None yet|yes||Tick your pages, or “None yet”.|Tick all you use.
+{%- endcapture -%}
+{%- capture colours -%}
+Colours|Colours to use, or to stay away from|text|no|e.g. dark blue, no red|||160
+{%- endcapture -%}
+{%- capture liked -%}
+Logos they like|Logos you like, and why|area|no|Names or web addresses|||600
+Sketches and examples|A sketch, or pictures of logos you like|files|no|||Up to 4 files, 20&nbsp;MB together.
+{%- endcapture -%}
+{%- capture yes_from -%}
+Who approves|Who may say yes to the design?|text|yes|Name, and email if it isn’t you|Tell us who may say yes to the design.||120
+Permission|I may use this logo and these pictures|tick|yes||Tick this, so we may work with them.
+{%- endcapture -%}
+{%- capture also -%}
+Needed by|When do you need it?|text|no|e.g. 20 March|||80
+Notes|Anything else we should know?|area|no||||1000
+end
+{%- endcapture -%}
+{%- case product.handle -%}
+{%- when 'logo-vectorisation' -%}
+Logo to redraw|Your logo|files|yes|Logo link|Add your logo, or paste a link to it.|The clearest copy you have. A photo of a van, a sign or a card is fine.{{ limit }}
+Changes|Should anything change?|No, draw it exactly as it is;Yes, something small|yes||Pick one: does anything change?
+What to change|What should change?|area|yes|e.g. leave out the phone number|Tell us what should change.||500|Changes~Yes, something small
+Colours|Which colours?|The ones in the picture;I have the exact colours;Not sure, advise me|yes||Pick one. If you can’t decide, choose “Not sure, advise me”.
+Exact colours|Your colours|text|yes|e.g. Pantone 281, or #00205C|Add your colours, or pick “The ones in the picture”.||200|Colours~I have the exact colours
+{{ used_on }}
+{{ yes_from }}
+fold|More that helps (optional)
+Words in the logo|The words in it, spelled exactly|text|no|Only if they are hard to read|||160
+Font|The name of the font, if you know it|text|no||||80
+{{ also }}
+{%- when 'custom-sticker-decal-design' -%}
+Used for|What is it for?|Van or car;Window;Product or box;Tools or machines;Giving away;Something else|yes||Pick what it is for.
+Used for, in words|What will you use it for?|text|yes|e.g. a wheelie bin|Tell us what you will use it for.||120|Used for~Something else
+Wording|What must be on it?|area|yes|The words, phone number or web address, exactly as you want them|Add the words. Only a picture? Write “no words”.||600
+Size|Rough size in cm|text|yes|e.g. 10 wide × 6 high|Add a rough size, or write “advise me”.||60
+Shape|Which shape?|Cut round the design;Circle;Square;Rectangle;Not sure, advise me|yes||Pick a shape. If you can’t decide, choose “Not sure, advise me”.
+Logo or picture|Your logo or a picture (optional)|files|no|Artwork link||PDF, SVG, EPS, AI, PNG or JPG.{{ limit }}{{ only_photo | replace: 'screenshot of it', 'screenshot of your logo' }}
+Print it too|Shall we print it too?|Yes, send me the price with the design;No, just the file|yes||Pick one: do we print it too?
+{{ yes_from }}
+fold|More that helps (optional)
+{{ colours }}
+Behind the design|What is behind the design?|White;See-through;A colour;Not sure, advise me|no
+Photo of the place|A photo of where it goes|files|no
+Examples|Stickers you like|files|no
+{{ also }}
+{%- when 'print-stationery-design' -%}
+Pieces|Which pieces?|ticks;Business card;Letterhead;Invoice or quote;Compliment slip;Flyer;Price list or menu;Something else|yes|count|Tick the pieces you need.|Each tick is one piece and sets “How many” at the top.
+Other piece|What is the other piece?|text|yes|e.g. a loyalty card|Tell us what the other piece is.||120|Pieces~Something else
+Wording|What goes on them?|area|yes|Names, job titles, phone, email, web address, opening hours|Add the words. Same as your old ones? Write that, and add the old ones below.||2000
+Company details|Company number and registered address|text|no|Only for a limited company||A limited company has to show them on its letters.|300|Pieces~Letterhead~Invoice or quote~Compliment slip
+info|<b>Bank details:</b> don’t type them here. We put your bank details in at the end, you send them by email.|||||||Pieces~Invoice or quote
+Logo|Your logo|files|yes|Logo link|Add your logo, or tick that you don’t have one yet.|PDF, SVG, EPS or AI is best.{{ limit }}{{ only_photo }}|No logo yet, set my name in letters
+Look|How should they look?|Like my logo;Like my old ones;Something new|yes||Pick how they should look.
+Old ones|Your old ones (optional)|files|no|||A photo is fine.
+{{ yes_from }}
+fold|More that helps (optional)
+Colours and fonts|Colours or fonts to keep|text|no|e.g. dark blue #00205C, Barlow|||160
+Printer|Who will print them?|text|no|If you know, we follow their sizes|||120
+Examples|Ones you like|files|no
+{{ also }}
+{%- when 'logo-design' -%}
+Name on the logo|The name on it, spelled exactly|text|yes|e.g. Bright Build|Add the name, spelled exactly.||80
+{{ what_they_do }}
+{{ kind_of_logo }}
+{{ feel }}
+Colours|Colours to use, or to stay away from|text|yes|e.g. dark blue, no red. Or “you choose”|Add the colours, or write “you choose”.||160
+{{ used_on }}
+{{ yes_from | replace: 'this logo and these pictures', 'this name and these pictures' }}
+fold|More that helps (optional)
+Line under the name|A line under the name|text|no|e.g. Lofts and extensions|||120
+Symbols|Symbols to use, or to stay away from|text|no|e.g. a roof, no house keys|||160
+{{ liked }}
+Competitors|Who are your competitors?|text|no|So yours doesn’t look like theirs|||200
+{{ also }}
+{%- when 'logo-redesign' -%}
+Logo now|Your logo as it is now|files|yes|Logo link|Add your logo, or paste a link to it.|Any copy you have. A photo is fine.{{ limit }}
+What is wrong|What bothers you about it?|ticks;It looks old;Hard to read;Too much small detail;Too many colours;New name or trade;Something else|yes||Tick what bothers you.|Tick all that fit.
+New name or trade|The new name or trade, spelled exactly|text|yes|e.g. Bright Build Lofts|Add the new name or trade.||120|What is wrong~New name or trade
+What else is wrong|What else bothers you?|text|yes||Tell us what else bothers you.||300|What is wrong~Something else
+{{ must_stay }}
+How much|How much should change?|A little, people know it at once;A lot, the same idea with a new look;Not sure, advise me|yes||Pick how much should change.
+{{ used_on }}
+{{ yes_from }}
+fold|More that helps (optional)
+{{ colours }}
+{{ liked }}
+Photos|Where it is now: your van, sign or shop|files|no
+{{ also }}
+{%- when 'brand-guidelines-document' -%}
+Logo files|Your logo|files|yes|Logo link|Add your logo, or paste a link to it.|PDF, SVG, EPS or AI is best.{{ limit }}{{ only_photo }}
+{{ what_they_do }}
+Colours and fonts|Do you have fixed colours and fonts?|Yes, both;Only colours;No, pick them for me|yes||Pick one: do you have fixed colours and fonts?
+Which ones|Which ones?|text|yes|e.g. dark blue #00205C and Barlow|Add your colours and fonts.||200|Colours and fonts~Yes, both~Only colours
+{{ used_on }}
+Guide is for|Who is the guide for?|ticks;Us;Printers;Sign makers;Web designers;New staff|yes||Tick who the guide is for.|Tick all that fit.
+{{ yes_from }}
+fold|More that helps (optional)
+What goes wrong|What goes wrong with it now?|text|no|e.g. people stretch the logo|||300
+Photos|How it looks today: van, sign, website|files|no
+{{ also }}
+{%- when 'brand-identity-package' -%}
+Business name|Your business name, spelled exactly|text|yes|e.g. Bright Build|Add your business name, spelled exactly.||80
+{{ what_they_do }}
+Logo|Do you have a logo now?|No, I need a new one;Yes, bring it up to date;Yes, but I want a new one|yes||Pick one: do you have a logo now?
+Logo now|Your logo as it is now|files|yes|Logo link|Add your logo, or paste a link to it.|Any copy you have. A photo is fine.{{ limit }}||Logo~Yes, bring it up to date~Yes, but I want a new one
+{{ feel }}
+{{ two_pieces }}
+{{ social }}
+{{ yes_from }}
+fold|More that helps (optional)
+{{ kind_of_logo | replace: '|yes|', '|no|' }}
+{{ colours }}
+{{ used_on | replace: '|yes|', '|no|' }}
+{{ liked }}
+{{ also }}
+{%- when 'full-rebranding-package' -%}
+Business name|Your business name from now on|text|yes|Spelled exactly as you want it|Add your business name, spelled exactly.||80
+{{ what_they_do }}
+Logo now|Your logo as it is now|files|yes|Logo link|Add your logo, or paste a link to it.|Any copy you have. A photo is fine.{{ limit }}
+{{ must_stay }}
+Vehicle to design|Your vehicle|text|yes|e.g. white Ford Transit Custom 2021|Tell us your vehicle. Your reg on its own is fine. No vehicle? Write “none”.|Make, model, year and colour, or just your reg.|100
+Sign|Your sign, in cm|text|yes|e.g. 300 wide × 60 high|Add a rough size. No sign? Write “none”.|The size, and where it goes.|120
+Workwear|Which workwear?|ticks;T-shirts;Polo shirts;Hoodies;Jackets;Hi-vis;None|yes||Tick your workwear, or “None”.|Tick all you wear.
+{{ yes_from }}
+fold|More that helps (optional)
+Photos|Your van, shop or sign today|files|no
+{{ feel | replace: '|yes|', '|no|' }}
+{{ two_pieces | replace: '|yes|', '|no|' }}
+{{ social | replace: '|yes|', '|no|' }}
+{{ colours }}
+{{ also }}
+{%- when 'website-design' -%}
+Business name|Your business name|text|yes|e.g. Bright Build|Add your business name.||80
+What they do|What do you do, and where?|text|yes|e.g. electrician, Uxbridge and around|Tell us what you do.||200
+Web address|Your web address|web|yes|www…|Add your web address, or the one you would like.|The one you have now, or the one you would like.|160
+Main job|What should people do on it first?|Call or message you;Ask for a quote;Book a time;Buy online;Look at your work|yes||Pick the most important thing.
+Pages|Which pages?|ticks;Home;What we do;Our work;Prices;About us;Areas we cover;Questions;Contact|yes||Tick the pages you need.|Tick the ones you need.|pages
+Forms|Which forms?|ticks;Ask for a quote;Book a time;Send a file;Apply for a job|yes||Tick the forms you need.|A contact form is always in.||*~forms
+Products|How many products?|Up to 20;21 to 50;51 to 100;More than 100|yes||Pick how many products.|The first 20 are in the price. We tell you the price of more before we start.||*~shop
+Words and photos|Do you have the words and photos?|Yes, both;Some of them;Not yet|yes||Pick one: do you have the words and photos?
+Logo and photos|Your logo and a few photos (optional)|files|no|Files link||The rest can follow by email.{{ limit }}
+{{ yes_from }}
+fold|More that helps (optional)
+Other pages|Other pages you need|text|no|e.g. one for each service|||200
+Websites they like|Websites you like, and why|area|no||||600
+Extras|Anything special on it?|ticks;Map;Customer reviews;Photo gallery;Instagram pictures;Online booking;Newsletter|no
+Address is with|Who is your web address with?|text|no|Who sends you the yearly bill|||120
+{{ also }}
+{%- else -%}
 Project brief|Tell us about the project|area|yes|What you need, your business, any ideas|Tell us a little about what you need.||1500
+{{ yes_from }}
+{%- endcase -%}
 {%- else -%}
 Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
 {%- endcase -%}
@@ -187,6 +372,10 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     assign logo_msg = 'Upload the logo you want printed, or paste a link to it.'
   endif
   assign rows = list | strip | newline_to_br | split: '<br />'
+  assign rides = false
+  if list contains 'Vehicle|'
+    assign rides = true
+  endif
 -%}
 {%- if product.options contains 'Installation' or kind == 'contact' or kind == 'webdecal' or kind == 'printed' or kind == 'qr' -%}
   <div class="ve-pf__zones">
@@ -194,14 +383,23 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   </div>
 {%- endif -%}
 <div id="ve-personaliser-{{ section.id }}" class="ve-personaliser ve-form" data-kind="{{ kind }}">
+  {%- if kind == 'design' -%}
+  <div class="ve-personaliser__head">
+    <h3 class="ve-title">Tell us what you need</h3>
+    <p class="ve-personaliser__intro">Most answers are one tap. What is folded away can wait.</p>
+  </div>
+  {%- else -%}
   <div class="ve-personaliser__head">
     <h3 class="ve-title">Make it yours</h3>
-    <p class="ve-personaliser__intro">Tell us what goes on it. We send a digital proof for you to approve before anything is made.</p>
+    <p class="ve-personaliser__intro">Tell us what goes on it.{% unless rides %} We send a digital proof for you to approve before anything is made.{% endunless %}</p>
     {%- if product.type == 'Workwear' -%}
       <p class="ve-personaliser__intro">The picture is an example. Yours is made in the colour you pick, with your own logo.</p>
-    {%- endif -%}
+      <p class="ve-personaliser__intro">For a team: <a class="ve-personaliser__live" href="/pages/workwear">design it online</a> or <a class="ve-personaliser__live" href="/pages/clothing-quote">get a quote</a></p>
+    {%- else -%}
     {% render 've-personaliser-live', kind: kind %}
+    {%- endif -%}
   </div>
+  {%- endif -%}
 
   {%- for row in rows -%}
     {%- liquid
@@ -216,11 +414,61 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
       if f[6] != blank
         assign desc = fid | append: '-h ' | append: desc
       endif
+      assign letters = f[7] | strip
+      if f[2] == 'files' or f[2] contains 'ticks;'
+        assign letters = ''
+      endif
     -%}
+    {%- capture asked -%}{% if f[8] != blank %} data-when="{{ f[8] | strip | escape }}" hidden{% endif %}{%- endcapture -%}
     {%- capture attrs -%}
-      id="{{ fid }}" name="properties[{{ name | escape }}]" form="{{ pf }}" data-label="{{ f[1] | remove: ' (optional)' | escape }}" data-msg="{{ f[5] | escape }}" aria-describedby="{{ desc }}"{% if need != 'no' %} aria-required="true"{% endif %}{% if f[7] != blank %} maxlength="{{ f[7] | strip }}"{% endif %}{% if need == 'other' %} disabled{% endif %}
+      id="{{ fid }}" name="properties[{{ name | escape }}]" form="{{ pf }}" data-label="{{ f[1] | remove: ' (optional)' | escape }}" data-msg="{{ f[5] | escape }}" aria-describedby="{{ desc }}"{% if need != 'no' %} aria-required="true"{% endif %}{% if letters != blank %} maxlength="{{ letters }}"{% endif %}{% if need == 'other' or asked != blank %} disabled{% endif %}
     {%- endcapture -%}
-    <div class="ve-pf__row{% if need == 'run' %} ve-pf__half{% endif %}" data-need="{{ need }}"{% if need == 'other' %} hidden{% endif %}>
+    {%- comment -%} the lines only the design services have. Everything else is drawn below them {%- endcomment -%}
+    {%- if name == 'fold' -%}
+      <details class="ve-fold ve-pf__more"><summary>{{ f[1] }}</summary><div>
+      {%- continue -%}
+    {%- elsif name == 'end' -%}
+      </div></details>
+      {%- continue -%}
+    {%- elsif name == 'info' -%}
+      <p class="ve-pf__hint ve-pf__info"{{ asked }}>{{ f[1] }}</p>
+      {%- continue -%}
+    {%- elsif f[2] contains 'ticks;' -%}
+      {%- assign choices = f[2] | split: ';' -%}
+      <fieldset class="ve-pf__row ve-pf__ticks" data-need="{{ need }}"{% if f[7] != blank %} data-most="{{ f[7] | strip }}"{% endif %}{% if f[4] == 'count' %} data-count{% endif %}{{ asked }}>
+        <legend class="ve-label">{{ f[1] }}</legend>
+        {%- if f[6] != blank %}<p class="ve-pf__hint" id="{{ fid }}-h">{{ f[6] }}</p>{% endif -%}
+        <div>
+          {%- for c in choices offset: 1 -%}
+            <label class="ve-check"><input type="checkbox" value="{{ c | escape }}" {% if forloop.first %}{{ attrs }}{% else %}name="properties[{{ name | escape }}]" form="{{ pf }}"{% if asked != blank %} disabled{% endif %}{% endif %}><span>{{ c }}</span></label>
+          {%- endfor -%}
+        </div>
+        <p class="ve-pf__err" id="{{ fid }}-e" hidden></p>
+      </fieldset>
+      {%- continue -%}
+    {%- elsif f[2] == 'files' -%}
+      <div class="ve-pf__row ve-pf__file" data-need="{{ need }}"{{ asked }}>
+        <label for="{{ fid }}">{{ f[1] }}</label>
+        {%- if f[6] != blank %}<p class="ve-pf__hint" id="{{ fid }}-h">{{ f[6] }}</p>{% endif -%}
+        <input type="file" multiple accept=".png,.jpg,.jpeg,.pdf,.ai,.eps,.svg" {{ attrs | remove: ' aria-required="true"' }}>
+        <p class="ve-pf__err" id="{{ fid }}-e" hidden></p>
+        {%- if f[4] != blank -%}
+          <label class="ve-pf__sub" for="{{ fid }}-l">Or paste a link to it</label>
+          <input type="text" inputmode="url" autocapitalize="none" enterkeyhint="next" id="{{ fid }}-l" name="properties[{{ f[4] | escape }}]" form="{{ pf }}" maxlength="500" placeholder="Dropbox, Google Drive or your website"{% if asked != blank %} disabled{% endif %}>
+        {%- endif -%}
+        {%- if f[7] != blank -%}
+          <label class="ve-check"><input type="checkbox" name="properties[{{ name | escape }}]" value="{{ f[7] | strip | escape }}" form="{{ pf }}"><span>{{ f[7] }}</span></label>
+        {%- endif -%}
+      </div>
+      {%- continue -%}
+    {%- elsif f[2] == 'tick' -%}
+      <div class="ve-pf__row" data-need="{{ need }}">
+        <label class="ve-check"><input type="checkbox" value="{{ f[1] | escape }}" {{ attrs }}><span>{{ f[1] }}</span></label>
+        <p class="ve-pf__err" id="{{ fid }}-e" hidden></p>
+      </div>
+      {%- continue -%}
+    {%- endif -%}
+    <div class="ve-pf__row{% if need == 'run' %} ve-pf__half{% endif %}" data-need="{{ need }}"{% if need == 'other' %} hidden{% endif %}{{ asked }}>
       <label for="{{ fid }}">{{ f[1] }}</label>
       {%- if f[6] != blank %}<p class="ve-pf__hint" id="{{ fid }}-h">{{ f[6] }}</p>{% endif -%}
       {%- if f[2] contains ';' -%}
@@ -244,7 +492,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     <p class="ve-pf__ok" data-run role="status" hidden></p>
   {%- endif -%}
 
-  {%- unless kind == 'numbers' or kind == 'tag' or kind == 'fleettag' -%}
+  {%- unless kind == 'numbers' or kind == 'tag' or kind == 'fleettag' or kind == 'design' -%}
     <div class="ve-pf__row ve-pf__file" data-need="{{ logo_need }}" data-logo>
       <label for="ve-pf-up-{{ section.id }}">{% if kind == 'mascot' %}Your logo or mascot{% elsif kind == 'printed' %}Your logo{% else %}Logo or artwork (optional){% endif %}</label>
       <p class="ve-pf__hint" id="ve-pf-up-h-{{ section.id }}">PNG, JPG, PDF, AI, EPS or SVG, up to 20 MB. A photo of it is fine.</p>
@@ -255,10 +503,17 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     </div>
   {%- endunless -%}
 
+  {%- if kind == 'design' -%}
   <div class="ve-pf__later">
     <label class="ve-check"><input type="checkbox" id="ve-pf-later-{{ section.id }}" name="properties[Details]" value="To follow after ordering" form="{{ pf }}"><span>I’ll send my details after I order</span></label>
-    <p class="ve-pf__hint" hidden>That’s fine. Reply to your order email, or WhatsApp 07348 580 359. We start once we have them and you’ve approved your proof.</p>
+    <p class="ve-pf__hint" hidden>That’s fine. Reply to your order email, or WhatsApp 07348 580 359. The days start when we have them.</p>
   </div>
+  {%- else -%}
+  <div class="ve-pf__later">
+    <label class="ve-check"><input type="checkbox" id="ve-pf-later-{{ section.id }}" name="properties[Details]" value="To follow after ordering" form="{{ pf }}"><span>I’ll send my details after I order</span></label>
+    <p class="ve-pf__hint" hidden>That’s fine. Reply to your order email, or WhatsApp 07348 580 359. We start once we have them and you’ve {% if rides %}said yes to the mockup{% else %}approved your proof{% endif %}.</p>
+  </div>
+  {%- endif -%}
   <div class="ve-pf__sum" role="alert" hidden></div>
 </div>
 <style>
@@ -285,6 +540,21 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   .ve-pf__err button{ display:block; margin-top:1rem; min-height:4.4rem; padding:.8rem 2rem; font:700 1.5rem/1.2 var(--font-body-family); color:rgb(var(--color-button-text)); background:rgb(var(--color-button)); border:0; border-radius:var(--ve-radius-button); white-space:nowrap; cursor:pointer; }
   .ve-pf__err button:focus-visible{ outline:.2rem solid var(--ve-focus); outline-offset:.3rem; }
   .ve-pf__err a, .ve-pf__sum a{ color:inherit; text-underline-offset:.3rem; }
+  .ve-pf__more{ border-top:1px solid var(--ve-line); }
+  .ve-pf__more + .ve-pf__later{ border-top:0; }
+  .ve-personaliser .ve-pf__more > div{ max-width:none; padding:.8rem 0 0; color:inherit; }
+  .ve-personaliser .ve-pf__more .ve-pf__row{ margin-bottom:2rem; }
+  .ve-pf__info b{ color:rgb(var(--color-foreground)); }
+  .ve-pf__info{ margin-bottom:2rem; }
+  .ve-pf__hint a{ color:inherit; font-weight:700; text-underline-offset:.3rem; }
+  .ve-pf__ticks{ min-width:0; margin-inline:0; padding:0; border:0; }
+  .ve-pf__ticks legend{ padding:0; }
+  .ve-pf__ticks > div{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr)); gap:.8rem; }
+  .ve-pf__ticks .ve-check{ gap:.8rem; padding:.7rem 1rem; border:1px solid transparent; border-radius:var(--ve-radius-button); background:var(--ve-btn2); color:var(--ve-on-btn2); line-height:1.25; }
+  .ve-pf__ticks .ve-check:hover{ background:var(--ve-btn2-over); }
+  .ve-pf__ticks .ve-check:has(:checked){ border-color:var(--ve-accent); box-shadow:inset 0 0 0 1px var(--ve-accent); font-weight:700; }
+  .ve-pf__ticks .ve-check:has(:disabled){ background:var(--ve-fill); color:var(--ve-muted); cursor:default; }
+  .ve-pf__ticks:has([aria-invalid="true"]) .ve-check{ border-color:var(--ve-danger); }
   .ve-pf__later{ padding-top:.8rem; border-top:1px solid var(--ve-line); }
   .ve-pf__later .ve-pf__hint{ margin:0 0 0 3.4rem; }
   .ve-pf__sum{ margin-top:1.2rem; padding:1.6rem; border:2px solid var(--ve-accent); font-size:1.5rem; font-weight:500; line-height:1.5; }
@@ -309,7 +579,8 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   function form() { return document.getElementById(FORM); }
   function byName(n) { return all('[name]').filter(function (e) { return e.name === FROM + n + ']'; })[0]; }
   function field(row) { return row.querySelector('input,select,textarea'); }
-  function filled(e) { return !!e && (e.type === 'file' ? e.files.length > 0 : e.value.trim() !== ''); }
+  function filled(e) { return !!e && (e.type === 'file' ? e.files.length > 0 : e.type === 'checkbox' ? e.checked : e.value.trim() !== ''); }
+  function answers(n) { return all('[name]').filter(function (e) { return e.name === FROM + n + ']' && !e.disabled && filled(e); }).map(function (e) { return e.value; }); }
   function hasLogo() { return filled(byName('Artwork upload')) || filled(byName('Artwork link')); }
   function later() { return box.querySelector('.ve-pf__later input'); }
   function picked() { return all('variant-selects input:checked, variant-selects select', sec).map(function (e) { return e.value; }); }
@@ -348,18 +619,47 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   function todo(msg) { return 'Still to do: ' + msg.charAt(0).toLowerCase() + msg.slice(1); }
   function say(e, msg) {
     var row = e.closest('.ve-pf__row'), p = row && row.querySelector('.ve-pf__err');
-    if (msg) e.setAttribute('aria-invalid', 'true'); else e.removeAttribute('aria-invalid');
+    if (msg) e.setAttribute('aria-invalid', 'true'); else (row ? all('[aria-invalid]', row) : [e]).forEach(function (x) { x.removeAttribute('aria-invalid'); });
     if (p) { p.textContent = msg || ''; p.hidden = !msg; }
     return p;
   }
 
+  /* a question that only goes with one answer, or with one choice at the top (*) */
+  function when() {
+    all('[data-when]').forEach(function (r) {
+      var w = r.getAttribute('data-when').split('~'), q = w.shift(), e = field(r);
+      var show = (q === '*' ? picked() : answers(q)).some(function (v) { return w.some(function (x) { return q === '*' ? v.toLowerCase().indexOf(x) > -1 : v === x; }); });
+      r.hidden = !show; all('input,select,textarea', r).forEach(function (x) { x.disabled = !show; });
+      if (!show && e) say(e, '');
+    });
+    /* as many ticks as the question takes: then the others can't be ticked any more */
+    all('[data-most]').forEach(function (r) {
+      var t = all('input', r), full = t.filter(filled).length >= most(r);
+      t.forEach(function (x) { x.disabled = r.hidden || (full && !x.checked); });
+    });
+  }
+  function most(r) { var m = r.getAttribute('data-most'); return m ? +m || +(picked().join(' ').match(/\d+/) || [99])[0] : 99; }
+  function over(r) { var n = r.matches('.ve-pf__ticks') ? all('input:checked', r).length : 0; return n > most(r) ? 'Check this: you ticked ' + n + ', and your choice at the top is up to ' + most(r) + '.' : ''; }
+  /* ticked pieces set "How many", so three pieces are charged as three */
+  function pieces() { var r = box.querySelector('[data-count]'); return r ? all('input:checked', r).length : 0; }
+  function setPieces(n) {
+    var r = all('variant-selects input', sec).filter(function (x) { return parseInt(x.value, 10) === n; })[0];
+    if (each()) { qty().value = n; qty().dispatchEvent(new Event('change', { bubbles: true })); } else if (r) r.click();   /* without that box: the tiles of the option */
+  }
+  function none(e) { return /^(None|Nothing)/.test(e.value); }
+  function go(e) { var d = e.closest('details'); if (d) d.open = true; e.focus(); }
+
   /* "which colour" only for Other Colour */
   function sync() {
+    when();
     all('[data-need="other"]').forEach(function (r) {
       var show = isOther(), e = field(r);
       r.hidden = !show; e.disabled = !show;
       if (!show) say(e, '');
     });
+    /* a machine or a toolbox has no reg */
+    var at = byName('Apply to'), v = byName('Vehicle'), off = !!at && /toolbox/.test(at.value);
+    if (v) { v.closest('.ve-pf__row').hidden = v.disabled = off; if (off) say(v, ''); }
   }
 
   /* "say which below" and "say where below" only work with the note filled in */
@@ -370,10 +670,12 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
       var need = r.getAttribute('data-need'), e = field(r);
       if (r.hidden || (need === 'no' && !(/Notes/.test(e.name) && owed()))) return false;
       if (skip) return false;
+      var f = all('input,select,textarea', r);
+      if (f[1] && !r.hasAttribute('data-logo')) return !!over(r) || !f.some(filled);   /* ticks, or a file with a link beside it */
       if (r.hasAttribute('data-logo')) return !hasLogo();
       if (need === 'logo' && hasLogo()) return false;
       if (need === 'run' && filled(byName('Number list'))) return false;
-      return !filled(e);
+      return !filled(e) || (/\[Vehicle\]/.test(e.name) && !(/\d/.test(e.value) && /[a-z]/i.test(e.value)));   /* a reg, or a make and a year: both have letters and figures */
     }).map(field);
   }
 
@@ -383,11 +685,11 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     s.hidden = !list.length;
     if (!list.length) return;
     var p = document.createElement('p'), ul = document.createElement('ul');
-    p.textContent = 'Still to do: ' + (WORDS[list.length] || list.length) + (list.length === 1 ? ' thing' : ' things') + ' before we can make this';
+    p.textContent = 'Still to do: ' + (WORDS[list.length] || list.length) + (list.length === 1 ? ' thing' : ' things') + (box.getAttribute('data-kind') === 'design' ? ' before we can start' : ' before we can make this');
     list.forEach(function (e) {
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = '#' + e.id; a.textContent = e.getAttribute('data-label');
-      a.addEventListener('click', function (ev) { ev.preventDefault(); e.focus(); });
+      a.addEventListener('click', function (ev) { ev.preventDefault(); go(e); });
       li.appendChild(a); ul.appendChild(li);
     });
     s.appendChild(p); s.appendChild(ul);
@@ -403,7 +705,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     summary(m);
     if (!m.length) { s.textContent = 'That’s everything, thanks. You can add it to your cart now.'; s.hidden = false; }
     s.style.minHeight = h + 'px';
-    all('[aria-invalid]').forEach(function (x) { if (m.indexOf(x) < 0 && !/last number/i.test(x.name) && (x.type !== 'file' || hasLogo())) say(x, ''); });
+    all('[aria-invalid]').forEach(function (x) { if (m.indexOf(x) < 0 && !/last number/i.test(x.name) && (x.type !== 'file' || hasLogo() || all('input', x.closest('.ve-pf__row')).some(filled))) say(x, ''); });
   }
 
   /* fleet numbers: the run sets the quantity, so 12 vehicles are charged as 12 */
@@ -439,13 +741,19 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   sec.addEventListener('change', function (ev) {
     var e = ev.target;
     price(); tags();
+    if (box.contains(e)) {
+      if (e.checked && e.closest('.ve-pf__ticks')) all('input', e.closest('.ve-pf__ticks')).forEach(function (x) { if (none(x) !== none(e)) x.checked = false; });   /* "None" and the others don't go together */
+      when();
+      if (e.closest('[data-count]')) setPieces(pieces() || 1);
+    } else if (e === qty() && pieces() && +e.value >= pieces()) say(field(box.querySelector('[data-count]')), '');
     if (e === later()) {
       e.closest('.ve-pf__later').querySelector('.ve-pf__hint').hidden = !e.checked;
       if (e.checked) say(byName('Last number') || e, '');
     }
-    var up = e.type === 'file' && e.files[0], no = !up ? '' : up.size > 20 * 1024 * 1024 ? 'Not added: that file is over 20 MB. Paste a link to it below, or email it to support@vectoredge.co.uk after you order.' : !up.size ? 'Not added: that file is empty. Choose it again, or save a new copy of it first.' : /\.(png|jpe?g|jfif|webp|heic|pdf|ai|eps|svg)$/i.test(up.name) ? '' : 'Not added: we can’t use that kind of file. Choose a PNG, JPG, PDF, AI, EPS or SVG.';
+    var up = e.type === 'file' ? Array.from(e.files) : [], big = up.reduce(function (n, f) { return n + f.size; }, 0) > 20 * 1024 * 1024, no = !up.length ? '' : up.length > 4 ? 'Not added: up to 4 files here. You can email us the rest after you order.' : big ? 'Not added: ' + (up[1] ? 'together they are' : 'that file is') + ' over 20 MB. Paste a link below, or email it to support@vectoredge.co.uk after you order.' : up.some(function (f) { return !f.size; }) ? 'Not added: that file is empty. Choose it again, or save a new copy of it first.' : up.every(function (f) { return /\.(png|jpe?g|jfif|webp|heic|pdf|ai|eps|svg)$/i.test(f.name); }) ? '' : 'Not added: we can’t use that kind of file. Choose a PNG, JPG, PDF, AI, EPS or SVG.';
     if (no) { e.value = ''; say(e, no); } else if (box.contains(e) && filled(e)) say(e, '');
     if (/First number|Last number|Number list/.test(e.name || '')) runShow(true);
+    if (/\[Apply to\]/.test(e.name || '')) sync();
     if (e.closest && e.closest('variant-selects')) setTimeout(sync, 0);
     refresh();
   });
@@ -463,10 +771,12 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     if (ev.target.getAttribute('id') !== FORM) return;
     function stop() { ev.preventDefault(); ev.stopPropagation(); }
     var m = missing();
-    m.forEach(function (e) { say(e, todo(e.getAttribute('data-msg') || 'You picked “' + owed() + '”. Tell us here.')); });
+    m.forEach(function (e) { say(e, over(e.closest('.ve-pf__row')) || todo(e.getAttribute('data-msg') || 'You picked “' + owed() + '”. Tell us here.')); });
     summary(m);
-    if (m.length) { stop(); m[0].focus(); return; }
-    var r = run(), q = qty();
+    if (m.length) { stop(); go(m[0]); return; }
+    var r = run(), q = qty(), c = box.querySelector('[data-count]');
+    var many = c && (each() ? +q.value : parseInt(picked()[0], 10));
+    if (c && !later().checked && many < pieces()) { stop(); say(field(c), 'Check this: you ticked ' + pieces() + ' pieces, but “How many” says ' + many + '. Change one so they match.'); field(c).focus(); return; }
     if (r.bad) { stop(); say(byName('Last number'), r.bad); byName('Last number').focus(); return; }
     if (r.n && q && +q.value !== r.n) {
       stop();
@@ -475,20 +785,23 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
     }
   }, true);
 
-  /* leave empty answers off the order */
+  /* leave empty answers off the order. Several ticks become one line, several files one line each */
   sec.addEventListener('formdata', function (ev) {
     if (ev.target.getAttribute('id') !== FORM) return;
     var d = ev.formData;
-    Array.from(d.keys()).forEach(function (k) {
-      var v = k.indexOf(FROM) === 0 ? d.get(k) : null;
-      if (v !== null && (typeof v === 'string' ? !v.trim() : !v.name)) d.delete(k);
+    Array.from(new Set(d.keys())).forEach(function (k) {
+      if (k.indexOf(FROM) !== 0) return;
+      var v = d.getAll(k).filter(function (x) { return typeof x === 'string' ? x.trim() : x.name; }), f = v.filter(function (x) { return typeof x !== 'string'; });
+      d.delete(k);
+      f.forEach(function (x, i) { d.append(i ? k.slice(0, -1) + ' ' + (i + 1) + ']' : k, x, x.name); });
+      if (!f.length && v.length) d.append(k, v.join(', '));
     });
   });
 
   /* the theme swaps the whole picker for a new one after every choice */
   var pick = sec.querySelector('variant-selects'); if (pick) { tags(); new MutationObserver(tags).observe(pick.parentNode, { childList: true }); }
   if (each()) each().then = function () { price(); tags(); };
-  sync();
+  sync(); window.addEventListener('pageshow', sync);   /* Back keeps the answers: show the questions that go with them */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', price); else price();
 })();
 </script>

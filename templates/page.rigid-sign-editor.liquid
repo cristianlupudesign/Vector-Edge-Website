@@ -8,10 +8,10 @@
   <div class="ve-dts__head">
     <div>
       <h1 class="ve-headline">Signs made to size</h1>
-      <p class="ve-intro">Parking and street signs, door numbers, acrylic plaques, site boards and price boards, made to your size in our West London workshop and posted UK-wide. Pick one, type your words or add your artwork, and see the price before you pay.</p>
+      <p class="ve-intro">Parking and street signs, door numbers, acrylic plaques, site boards, signs on posts, pavement signs and price boards, made in our West London workshop and posted UK-wide. Pick one, type your words or add your artwork, and see the price before you pay.</p>
     </div>
   </div>
-  {%- assign keys = 'small-signage,building-signs,acrylic-plaques,site-boards,price-lists,show-boards' | split: ',' -%}
+  {%- assign keys = 'small-signage,building-signs,acrylic-plaques,site-boards,post-signs,pavement-signs,price-lists,show-boards' | split: ',' -%}
   <ul class="ve-dts ve-dts--3" role="list">
     {%- for k in keys -%}<li>{%- render 've-designer-tile', key: k -%}</li>{%- endfor -%}
   </ul>

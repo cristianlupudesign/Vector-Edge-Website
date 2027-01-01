@@ -215,6 +215,7 @@
       { t: 'chips', id: 'nm', label: 'Your name next to the logo', v: 'Show both', opts: ['Show both', INLOGO], when: function (s, api) { return typed(s) && !!api.file('logo'); } },
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', when: function (s) { return !typed(s); }, help: 'A picture or a PDF, printed to the size above. Keep words 2 cm in from the edge. No artwork yet? Pick My words, or Get a free mockup and price.' },
       { t: 'qty', v: 1, presets: [1, 2, 3, 5], help: function (s) { return 'How many vehicles.' + (pair(s) ? ' Each one gets its own pair.' : ' One sign for each.'); } },
+      { t: 'vehicle', id: 'veh', many: function (s) { return s.qty; } },
       { t: 'info', html: '<b>Looking after them</b><br>Put them on a clean, dry panel, not across a crease or trim, and not on fresh paint. Take them off before a car wash. Once a week lift them, wipe the door and the back of the sign, dry both and put them back.' },
       { t: 'confirm', id: 'ok', text: MADE, when: typed },
       { t: 'confirm', id: 'ok', text: ARTOK.text, when: function (s) { return !typed(s); } }
@@ -259,12 +260,36 @@
     }
   });
 
+  /* ---------- a logo is measured by its width ----------
+     The height follows its own shape, so only the width is asked for. A file we can't read here (PDF, AI, EPS) has no shape to follow:
+     then both are. o: id, long = the longest side, eg = width / height of the example, when, shape(file, answers) = its shape when
+     that is not the whole picture, fine = heights under 10 cm to the millimetre. of = [width, height] in cm */
+  VED.byWidth = function (o) {
+    var LIM = VED.LIMITS.cut, W = o.id + '_w', BW = o.id + 'b_w', BH = o.id + 'b_h', file = function () { return VED.api.file('logo'); }, blind = function () { var f = file(); return !!f && !f.url && !(f.w && f.h); };
+    var ask = function (yes) { return function (s) { return (!o.when || o.when(s)) && blind() === yes; }; };
+    var shape = function (s) { var f = file(); return f && f.w && f.h ? o.shape ? o.shape(f, s) : f.w / f.h : o.eg; };
+    var tops = function (s) { var a = shape(s); return a < 1 ? [LIM, o.long * a] : [LIM * a, o.long]; }, most = function (s) { return Math.max(1, Math.floor(Math.min.apply(null, tops(s)))); };
+    var least = function (s) { return Math.min(most(s), Math.max(5, Math.ceil(2 * shape(s)))); };   /* and never under 2 cm high */
+    var high = function (s) { var h = s[W] / shape(s), r = o.fine && h < 10 ? 10 : 1; return Math.max(1 / r, Math.round(h * r) / r); };
+    var of = function (s) { return blind() ? [s[BW], s[BH]] : [s[W], high(s)]; };
+    return {
+      of: of, shape: shape, blind: blind,
+      /* the same as a width and a height box would have, for the window lettering */
+      box: function (s) { var z = of(s), b = {}; b[W] = z[0]; b[o.id + '_h'] = blind() ? z[1] : z[0] / shape(s) * 1.0001; return b; },
+      set: function (s, w) { if (blind()) VED.api.resize(o.id + 'b', { w: Math.floor(w), h: Math.floor(s[BH] * w / s[BW]) }); else VED.api.resize(o.id, { w: Math.floor(w) }); },
+      steps: [
+        { t: 'size', id: o.id, label: 'Logo size', ask: 'How wide', when: ask(false), follows: high, fields: [{ k: 'w', l: 'Width', v: 40, min: least, max: most, why: function (s) { var a = shape(s), t = tops(s); return t[0] <= t[1] ? a < 1 ? 'the widest we cut' : 'as wide as this logo can be, because we cut up to ' + LIM + ' cm high' : a < 1 ? 'as wide as this logo can be, because we cut up to ' + o.long + ' cm long' : 'the longest we cut'; } }], help: function () { return file() ? 'The height follows the shape of your logo.' : 'The height follows the shape of your logo once it’s in. Until then this is the example.'; } },
+        { t: 'size', id: o.id + 'b', label: 'Logo size', ask: 'How big', when: ask(true), pairMax: LIM, pairVerb: 'cut', fields: [{ k: 'w', l: 'Width', v: 40, min: 5, max: o.long }, { k: 'h', l: 'Height', v: 25, min: 5, max: o.long }], help: 'We can’t see the shape of this file here, so type both. We check them against your file.' }
+      ]
+    };
+  };
+
   /* ================= Van and car lettering =================
      The window lettering designer with vehicle words: the same cutting, sizes and price (asked from that product, so the two can
      never drift apart), on a drawn place in the customer's paint. */
   var WL = VED.products['window-lettering'], LONGEST = 300, LOGO = '2 lines and a logo', MODES = ['3 lines of text', LOGO];
   var SIDE = 'Van or lorry side', DOOR = 'Car door', TRAILER = 'Trailer or horsebox', BOAT = 'Boat', WALL = 'Shop wall or board';
-  var ONE = 'One side', BOTH = 'Both sides', ALL = 'Both sides and the back', PLAIN = 'Ordinary vinyl', SHINE = 'Reflective';
+  var ONE = 'One side', BOTH = 'Both sides', ALL = 'Both sides and the back', PLAIN = 'Ordinary vinyl', SHINE = 'Reflective', SAMEBACK = 'Same colour, ordinary vinyl', REDBACK = 'Red, reflective';
   var SHINES = ['White', 'Yellow', 'Orange', 'Red', 'Green', 'Traffic Blue'];   /* what reflective comes in: the same six as the fleet numbers */
   var PAINTS = { White: '#F7F8F9', Silver: SILVER, Grey: '#5E666F', Black: '#1B1E22', Blue: '#1F4E96', Red: '#B3202B', Green: '#1F6B45', Yellow: '#F5C400' };
   /* flat = what is usually free there, in cm: bigger words get a tip and a button that makes them fit */
@@ -287,15 +312,21 @@
     return '<rect width="600" height="400" fill="#D9D3C7"/><rect y="0" width="600" height="58" fill="#CBC4B6"/><path d="M0 58H600" stroke="#B4AC9C" stroke-width="2"/><rect x="42" y="92" width="520" height="132" fill="#000" opacity=".28" filter="url(#vedso)"/>' + P.body('M38 84H562V220H38Z') + '<path d="M38 84H562V220H38Z" fill="none" stroke="#5C6878" stroke-width="1.6"/><g fill="#8993A0"><circle cx="50" cy="96" r="3.4"/><circle cx="550" cy="96" r="3.4"/><circle cx="50" cy="208" r="3.4"/><circle cx="550" cy="208" r="3.4"/></g>' +
       '<rect x="38" y="250" width="352" height="150" fill="#2A323C"/><rect x="50" y="262" width="158" height="138" fill="url(#vedgl)"/><rect x="220" y="262" width="158" height="138" fill="url(#vedgl)"/><path d="M96 262H128L82 400H50ZM290 262H306L262 400H246Z" fill="#fff" opacity=".07"/><rect x="418" y="250" width="144" height="150" fill="#2A323C"/><rect x="434" y="266" width="112" height="134" fill="url(#vedgl)"/><rect x="532" y="330" width="6" height="42" rx="3" fill="#C9D0D8"/>'; } };
 
-  var logoMode = function (s) { return s.mode === LOGO; }, onWall = function (s) { return s.where === WALL; }, many = function (s) { return onWall(s) ? 1 : s.sets === ONE ? 1 : s.sets === BOTH ? 2 : 3; };
-  /* On the road only red may reflect to the back (Road Vehicles Lighting Regulations 1989, reg 11). So the back of a reflective set
-     in another colour is made in ordinary vinyl, and priced as that */
-  var plainBack = function (s) { return s.film === SHINE && many(s) === 3 && s.ink !== 'Red'; };
+  var CARE = 'Put it on a clean, dry surface at 10 °C or warmer; new paint needs 3 weeks first. Wait a week before the first wash. Hand wash is best: jet wash from about 50 cm, never at an edge.';
+  VED.RIDES = { place: place, car: DOORS[CAR], van: DOORS[VAN], side: PLACES[SIDE], trailer: PLACES[TRAILER], silver: SILVER, care: CARE };   /* for the printed logo decals, products 19 */
+
+  var logoMode = function (s) { return s.mode === LOGO; }, onWall = function (s) { return s.where === WALL; }, onRoad = function (s) { return !onWall(s) && s.where !== BOAT; }, many = function (s) { return onWall(s) ? 1 : s.sets === ONE ? 1 : s.sets === BOTH ? 2 : 3; };
+  /* reflective has names of its own, and no numbers */
+  var called = function (s) { return s.film === SHINE && s.ink === 'Traffic Blue' ? 'Blue' : s.ink; };
+  /* Only red may reflect to the back. So with reflective sides in another colour the back is made in ordinary vinyl, and priced as
+     that, or in red reflective if they pick it */
+  var ownBack = function (s) { return s.film === SHINE && many(s) === 3 && s.ink !== 'Red'; }, plainBack = function (s) { return ownBack(s) && s.rear !== REDBACK; }, redBack = function (s) { return ownBack(s) && s.rear === REDBACK; };
   /* the example, all three lines of it, until a word is typed. A boat has a name and a home, not a phone number */
   var CUT_EG = ['Kervo Plumbing\u00A0', '07123 456 789', 'www.kervo.co.uk'], BOAT_EG = ['Kervo\u00A0', 'Ruislip', ''];
   var blank = function (s) { return !logoMode(s) && !String(s.l2 || '').trim() && !String(s.l3 || '').trim() && (!String(s.l1 || '').trim() || s.l1 === CUT_EG[0] || s.l1 === BOAT_EG[0]); };
-  var lines = function (s) { var e = s.where === BOAT ? BOAT_EG : CUT_EG, b = blank(s); return Object.assign({}, s, { col: s.ink, l1: tidyWeb(b ? e[0] : s.l1), l2: tidyWeb(b ? e[1] : s.l2), l3: tidyWeb(b ? e[2] : s.l3) }); };
+  var lines = function (s) { var e = s.where === BOAT ? BOAT_EG : CUT_EG, b = blank(s); return Object.assign({}, s, { col: s.ink, l1: tidyWeb(b ? e[0] : s.l1), l2: tidyWeb(b ? e[1] : s.l2), l3: tidyWeb(b ? e[2] : s.l3) }, logoMode(s) ? LG.box(s) : {}); };
   var zone = function (s, api) { return WL.zone(lines(s), api); };
+  var LG = VED.byWidth({ id: 'lg', long: LONGEST, eg: 4 / 3, when: logoMode });
   /* the logo in one colour, and the rows of words under it, all at one scale k with their middle at c */
   function cutArt(z, s, api, hex, k, c) {
     var y = c[1] - z.H * k / 2, o = '', rows = [], f = api.file('logo');
@@ -328,16 +359,18 @@
       { t: 'chips', id: 'where', label: 'Goes on', ask: 'Where does it go', free: true, v: SIDE, opts: [SIDE, DOOR, TRAILER, BOAT, WALL], help: function (s) { return PLACES[s.where].tip; } },
       { t: 'chips', id: 'body', label: 'Colour it goes on', ask: 'What colour is it', free: true, v: 'White', opts: Object.keys(PAINTS), help: 'The nearest one will do: it’s for the picture, and to check that your letters stand out.' },
       { t: 'chips', id: 'mode', label: 'What are we cutting', v: MODES[0], opts: MODES },
-      { t: 'upload', id: 'logo', label: 'Logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', minpx: 1000, cut: true, when: logoMode, help: 'We take the background away, so only the logo is cut, in one vinyl colour. Nothing finer than 1.5 mm. We send a proof before cutting.' },
-      { t: 'size', id: 'lg', label: 'Logo size', pairMax: VED.LIMITS.cut, pairVerb: 'cut', ratio: function (s, api) { var f = api.file('logo'); return f && f.w && f.h ? f.w / f.h : 0; }, when: logoMode, fields: [{ k: 'w', l: 'Width', v: 40, min: 5, max: LONGEST }, { k: 'h', l: 'Height', v: 30, min: 5, max: LONGEST }], help: 'Up to ' + VED.LIMITS.cut + ' cm on its shorter side. Change one and the other follows your logo’s proportions.' }
-    ].concat(
+      { t: 'upload', id: 'logo', label: 'Logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', minpx: 1000, cut: true, tight: .98, when: logoMode, help: 'We take the background away, so only the logo is cut, in one vinyl colour. Nothing finer than 1.5 mm.' },
+    ].concat(LG.steps,
       cutLine(1, ['Line 1: your name', 'Line 1: the boat’s name'], ['Kervo Plumbing', 'Kervo'], 15), cutLine(2, ['Line 2: phone number', 'Line 2: home port'], ['07123 456 789', 'Ruislip'], 10), cutLine(3, ['Line 3: website', 'Line 3'], ['www.kervo.co.uk', 'www.kervo.co.uk'], 8), [
         { t: 'font', id: 'font', label: 'Font', v: 'Barlow', help: 'Wide letters use more vinyl, so they cost more.' },
-        { t: 'chips', id: 'film', label: 'Vinyl', v: PLAIN, opts: [PLAIN, SHINE], help: function (s) { return s.film === SHINE ? 'It shines back in headlights. For upright panels, not a bonnet or roof.' + (s.ink === 'Red' && !onWall(s) ? ' Red may not reflect to the front, so never put it on the front.' : '') : 'Gloss, one colour. Reflective is for the sides: it shines back in headlights, and comes in white, yellow, orange, red, green and blue.'; } },
-        { t: 'colour', id: 'ink', label: 'Vinyl colour', v: 'Traffic Blue', only: function (s) { return s.film === SHINE ? SHINES : null; } },
-        { t: 'cards', id: 'sets', label: 'How many sets', v: BOTH, when: function (s) { return !onWall(s); }, opts: function (s) { return [[ONE, 'One set'], [BOTH, 'Two sets, the same'], [ALL, plainBack(Object.assign({}, s, { sets: ALL })) ? 'Three sets, the back one in ordinary vinyl' : 'Three sets, the same']]; } },
+        { t: 'chips', id: 'film', label: 'Vinyl', v: PLAIN, opts: [PLAIN, SHINE], help: function (s) { return s.film === SHINE ? 'It shines back in headlights. For upright panels, not a bonnet or roof.' : 'Gloss, one colour. Reflective shines back in headlights, and comes in white, yellow, orange, red, green and blue.'; } },
+        { t: 'info', when: function (s) { return s.film === SHINE && !onWall(s); }, html: VED.REFLECT },
+        { t: 'colour', id: 'ink', label: 'Vinyl colour', ask: function (s) { return ownBack(s) ? 'Colour on the sides' : ''; }, v: 'Traffic Blue', as: function (c, s) { return s.film !== SHINE ? null : { name: called({ film: SHINE, ink: c.name }), hex: c.hex }; }, only: function (s) { return s.film === SHINE ? SHINES : null; } },
+        { t: 'cards', id: 'sets', label: 'How many sets', v: BOTH, when: function (s) { return !onWall(s); }, opts: function (s) { return [[ONE, 'One set'], [BOTH, 'Two sets, the same'], [ALL, plainBack(Object.assign({}, s, { sets: ALL })) ? 'Three sets, the back one in ordinary vinyl' : redBack(Object.assign({}, s, { sets: ALL })) ? 'Three sets, the back one in red' : 'Three sets, the same']]; } },
+        { t: 'chips', id: 'rear', label: 'Colour on the back', v: SAMEBACK, opts: [SAMEBACK, REDBACK], when: ownBack },
         { t: 'qty', v: 1, help: function (s) { return onWall(s) ? 'How many sets, all the same.' : 'How many vehicles'.replace('vehicles', s.where === BOAT ? 'boats' : s.where === TRAILER ? 'trailers' : 'vehicles') + '. Each gets the sets above.'; } },
-        { t: 'info', html: '<b>Putting it on</b><br>It comes on transfer tape, spaced and ready, with fitting steps. Put it on a clean, dry surface at 10 °C or warmer; new paint needs 3 weeks first. Wait a week before the first wash. Hand wash is best: jet wash from about 50 cm, never at an edge.' },
+        { t: 'vehicle', id: 'veh', when: onRoad, many: function (s) { return s.qty; }, help: function (s) { return 'So we can check the size and the place on that exact vehicle.' + (s.where === TRAILER ? ' A towed trailer wears the plate of the car: give its own make, model and year.' : ''); } },
+        { t: 'info', html: '<b>Putting it on</b><br>It comes on transfer tape, spaced and ready, with fitting steps. ' + CARE },
         { t: 'confirm', id: 'ok', text: SPELL.text, when: function (s) { return !logoMode(s); } },
         { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling, and I own this logo or have permission to use it.', when: logoMode }
       ]),
@@ -346,19 +379,19 @@
       if (k === 'fitw') {
         /* first every row that is too wide on its own, then all of them together when they are too tall */
         var flat = PLACES[s.where].flat, w = lines(s), z = zone(s, api), n = 0, all = 1, r = z.ld ? Math.min(1, flat[0] / z.ld[0]) : 1, keep = z.ld;
-        if (z.ld) { s.lg_w = Math.max(5, Math.floor(keep[0] * r)); s.lg_h = Math.max(5, Math.floor(keep[1] * r)); }
+        if (z.ld) LG.set(s, keep[0] * r);
         [1, 2, 3].forEach(function (i) { s['ln' + i + '_h'] = Math.max(2, Math.floor(s['ln' + i + '_h'] * Math.min(1, flat[0] / D.runCm(w['l' + i], s.font, s['ln' + i + '_h'])))); });
         while ((z = zone(s, api)).H > flat[1] && n++ < 9) {
           all = Math.min(.97, flat[1] / z.H); ['ln1_h', 'ln2_h', 'ln3_h'].forEach(function (h) { s[h] = Math.max(2, Math.floor(s[h] * all)); });
-          if (z.ld) { s.lg_w = Math.max(5, Math.floor(z.ld[0] * all)); s.lg_h = Math.max(5, Math.floor(z.ld[1] * all)); }
+          if (z.ld) LG.set(s, z.ld[0] * all);
         }
         delete s.fitw; return;
       }
       notes.ink = ''; if (s.film !== SHINE || SHINES.indexOf(s.ink) > -1) return;
       var was = s.ink, light = D.lum(PAINTS[s.body]) > 128; s.ink = light ? 'Traffic Blue' : 'White';
-      notes.ink = 'Reflective doesn’t come in ' + was + ', so your letters are now ' + s.ink + '. Pick another colour if you like.';
+      notes.ink = 'Reflective doesn’t come in ' + was + ', so your letters are now ' + called(s) + '. Pick another colour if you like.';
     },
-    onFile: function (id, f, s) { if (id === 'logo') VED.fitCut(s, 'lg', f, VED.LIMITS.cut); },
+    onFile: function (id, f, s) { if (id === 'logo') LG.set(s, s.lg_w); },
     behind: function (s) { return PAINTS[s.body]; },
     qty: function (s) { return s.qty * many(s); },
     /* a set costs what window lettering costs; reflective x 1.35, as on the fleet numbers. With an ordinary back, the average of the three */
@@ -367,11 +400,11 @@
       var out = [], z = zone(s, api), P = PLACES[s.where], self = this, any = z.L.length || z.ld;
       if (any && (z.W > P.flat[0] || z.H > P.flat[1])) out.push({ id: 'where', near: true, level: 'warn', msg: (blank(s) ? 'With these words a set is about ' : 'Your set is about ') + Math.round(z.W) + ' × ' + Math.round(z.H) + ' cm. A ' + P.on + ' usually has about ' + P.flat[0] + ' × ' + P.flat[1] + ' cm of flat space. <button type="button" class="ved-link" data-set="fitw" data-v="1">Make it fit</button>, or measure yours and set the heights yourself.' });
       z.L.forEach(function (l) { if (l.w <= LONGEST) return; var w = lines(s), n = [w.l1, w.l2, w.l3].indexOf(l.t) + 1; out.push({ id: 'ln' + n, near: true, level: 'error', msg: 'This line would be about ' + Math.round(l.w) + ' cm wide, and the longest piece we cut is ' + LONGEST + ' cm. Make the letters smaller, or split it over two lines.' }); });
-      if (plainBack(s)) out.push({ id: 'sets', near: true, level: 'info', msg: 'The back comes in <b>ordinary ' + D.esc(api.colour(s.ink).name) + ' vinyl</b>, at the ordinary price: on the road only red may reflect to the back. Want the back to reflect too? <button type="button" class="ved-link" data-set="ink" data-v="Red">Make it all red</button>.' });
+      if (redBack(s) && s.body === 'Red') out.push({ id: 'rear', near: true, level: 'error', msg: 'Red won’t show on red paint. Pick the other one.' });
       if (any && Math.max(z.W, z.H) > 61) out.push({ level: 'info', msg: 'About ' + Math.round(Math.max(z.W, z.H)) + ' cm long, so it goes by courier rather than Royal Mail. Delivery costs the same.' });
       return out;
     },
-    meta: function (s, api) { var z = zone(s, api), n = this.qty(s); return n + (n > 1 ? ' sets' : ' set') + ' · ≈ ' + Math.round(z.W) + ' × ' + Math.round(z.H) + ' cm each · ' + s.ink + (s.film === SHINE ? plainBack(s) ? ' reflective, back ordinary' : ' reflective' : ''); },
+    meta: function (s, api) { var z = zone(s, api), n = this.qty(s); return n + (n > 1 ? ' sets' : ' set') + ' · ≈ ' + Math.round(z.W) + ' × ' + Math.round(z.H) + ' cm each · ' + called(s) + (s.film === SHINE ? plainBack(s) ? ' reflective, back ordinary' : redBack(s) ? ' reflective, back red' : ' reflective' : ''); },
     props: function (s, api) {
       var w = lines(s), z = zone(s, api), c = api.colour(s.ink), n = this.qty(s), o = { 'Goes on': s.where + ', ' + s.body.toLowerCase() }, back = plainBack(s), each = s.qty > 1 ? ' on each of ' + s.qty : '';
       o['Sets to make'] = n + (onWall(s) ? '' : ' (' + (s.sets === ONE ? 'one side' : s.sets === BOTH ? 'both sides, the same' : 'both sides and the back') + each + ')');
@@ -379,7 +412,7 @@
       [w.l1, w.l2, logoMode(s) ? '' : w.l3].forEach(function (t, i) { if (t) { o['Line ' + (i + 1)] = t; o['Line ' + (i + 1) + ' letters'] = 'capitals ' + s['ln' + (i + 1) + '_h'] + ' cm tall, about ' + Math.round(D.runCm(t, s.font, s['ln' + (i + 1) + '_h'])) + ' cm wide'; } });
       if (z.L.length) o.Font = s.font;
       o.Vinyl = s.film === SHINE ? back ? 'Reflective for the ' + 2 * s.qty + ' sides, ordinary for the ' + (s.qty > 1 ? s.qty + ' backs' : 'back') : 'Reflective' : 'Ordinary, gloss';
-      o.Colour = c.name + (s.film !== SHINE ? ' ' + c.code : back ? ' (the ordinary one is ' + c.code + ')' : '');   /* the code is the ordinary vinyl's */
+      o.Colour = called(s) + (s.film !== SHINE ? ' ' + c.code : back ? ' (the ordinary one is ' + (called(s) !== c.name ? c.name + ' ' : '') + c.code + ')' : redBack(s) ? ' on the sides, Red on the back' : '');   /* the code is the ordinary vinyl's */
       o['Size of one set'] = Math.round(z.W) + ' x ' + Math.round(z.H) + ' cm'; o.Comes = 'On transfer tape, with fitting steps';
       return o;
     },
@@ -391,7 +424,7 @@
     draw: function (s, api) {
       var hex = PAINTS[s.body], L = D.lum(hex) > 128, c = D.ink(L), z = zone(s, api), k = Math.min(470 / Math.max(z.W, 1), 270 / Math.max(z.H, 1), 6), a = cutArt(z, s, api, api.colour(s.ink).hex, k, [288, 172]), x = D.besideX(a.x2 + 12, 540, a.rows), n = many(s);
       return '<rect width="600" height="400" fill="' + hex + '"/>' + a.svg + D.dimH(a.x1, a.x2, a.y2 + 24, '≈ ' + Math.round(z.W) + ' CM', L) + a.rows.map(function (r) { return D.dimR(x, r, r[2] + ' CM', c); }).join('') +
-        D.note(n === 1 ? 'ONE SET' : n === 2 ? 'TWO OF THESE, ONE FOR EACH SIDE' : plainBack(s) ? 'TWO REFLECTIVE FOR THE SIDES, ONE ORDINARY FOR THE BACK' : 'THREE OF THESE, FOR BOTH SIDES AND THE BACK', 388, L);
+        D.note(n === 1 ? 'ONE SET' : n === 2 ? 'TWO OF THESE, ONE FOR EACH SIDE' : plainBack(s) ? 'TWO REFLECTIVE FOR THE SIDES, ONE ORDINARY FOR THE BACK' : redBack(s) ? 'TWO OF THESE FOR THE SIDES, ONE IN RED FOR THE BACK' : 'THREE OF THESE, FOR BOTH SIDES AND THE BACK', 388, L);
     }
   });
 
@@ -490,7 +523,7 @@
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', when: function (s) { return !typed(s); }, help: 'A picture or a PDF. Keep words 5 mm in from the edge.' },
       { t: 'picker', id: 'shape', label: 'Size and shape', v: '9 × 5.5 cm', opts: [['9 × 5.5 cm', 'Rounded corners', '', '', MAGPICS['9 × 5.5 cm']], [ROUND, '8 cm across', '', '', MAGPICS[ROUND]], ['10 × 7 cm', 'Rounded corners', '', '', MAGPICS['10 × 7 cm']]], help: 'All three cost the same.' },
       { t: 'qty', v: 50, presets: [1, 10, 25, 50, 100, 250] },
-      { t: 'info', html: function () { return '<b>Sticks to steel only.</b> Wooden fronts and some stainless steel won’t hold a magnet. Not for vehicles: <a href="/pages/' + ((VED.HANDLES || {})['magnetic-signs'] ? '' : 'design-online?p=') + 'magnetic-signs">magnetic signs</a> are made for those.'; } },   /* its own page as soon as there is one */
+      { t: 'info', html: function () { return '<b>Sticks to steel only.</b> Wooden fronts and some stainless steel won’t hold a magnet. Not for vehicles: <a class="ved-link" href="/pages/' + ((VED.SOON || []).indexOf('magnetic-signs') < 0 ? '' : 'design-online?p=') + 'magnetic-signs">magnetic signs</a> are made for those.'; } },   /* its own page as soon as there is one */
       { t: 'confirm', id: 'ok', text: MADE, when: typed },
       { t: 'confirm', id: 'ok', text: ARTOK.text, when: function (s) { return !typed(s); } }
     ],

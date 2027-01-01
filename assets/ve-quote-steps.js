@@ -41,7 +41,7 @@
   function show(n, move) {
     step = n;
     els.forEach(function (e) { e.classList.toggle('is-off', e.dataset.step !== String(n)); });
-    prog.textContent = names[n];
+    prog.textContent = / website design$/.test(sel.value) ? names[n].replace('mockup', 'price') : names[n];
     nav.classList.toggle('is-off', n === 1);
     $('[data-next]').classList.toggle('is-off', n !== 2);
     if (move) { prog.focus({ preventScroll: true }); prog.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
@@ -61,7 +61,7 @@
   if (pick) { var i = $('[data-pick-in]'); i.disabled = false; i.value = pick; $('[data-pick]').hidden = false; $('[data-pick]').textContent = 'You picked: ' + pick + ' '; var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Remove'; x.addEventListener('click', function () { dropPick(); prog.focus(); }); $('[data-pick]').appendChild(x); }
   if (pc) $('#q-postcode').value = pc;
   $('[data-wa-send]').addEventListener('click', function () {
-    var lines = ['Hi Vector Edge, I would like a free mockup and price.'];
+    var lines = [/ website design$/.test(sel.value) ? 'Hi Vector Edge, I would like a price for a design.' : 'Hi Vector Edge, I would like a free mockup and price.'];
     new FormData(form).forEach(function (v, k) {
       var m = k.match(/^contact\[(.+)\]$/); if (!m || !String(v).trim() || m[1] === 'Came from' || m[1] === 'Heard about us') return;
       lines.push((m[1] === 'body' ? 'Notes' : m[1].charAt(0).toUpperCase() + m[1].slice(1)) + ': ' + v);

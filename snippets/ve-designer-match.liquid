@@ -37,7 +37,7 @@ moped,scooter,deliveroo,uber eats,just eat,delivery+bike,delivery+box,food+bike,
 google,review,trustpilot,testimonial > review-plate,nfc-tags,qr-codes
 nfc,tap to,smart tag,contactless > nfc-tags,review-plate,qr-codes
 weight+label,weight+stick,weight+number,weight stack,weight plate,weight+wrap,stack+wrap,gym+label,gym+stick,gym+wrap,gym+decal,gym+graphic,gym+brand,gym machine,gym equipment > weight-stack-labels,id-labels
-service label,service stick,serviced by,service due,next due,next service,boiler+label,boiler+stick,tested by,installed by,maintenance label,write on > service-labels,id-labels
+service label,service stick,serviced by,service due,next due,next service,boiler+label,boiler+stick,tested by,installed by,maintenance label,write on > id-labels,sticker
 label+qr,qr+asset,qr+tag > id-labels,qr-codes,nfc-tags
 loyalty,stamp card,reward card > qr-codes,nfc-tags
 price list,pricelist,price board,price sign,price+salon,price+barber,tariff,barber,salon,nail bar,hairdress,treatment,menu board,menu sign,menu poster > price-lists,opening-hours,window-lettering
@@ -48,7 +48,7 @@ wifi,wi fi,scan to pay,tap plate,booking page,appointment > review-plate,qr-code
 loyalty > nfc-tags,qr-codes,venue-qr
 wifi,wi fi > qr-codes,venue-qr
 qr > qr-codes,id-labels,venue-qr
-service+label,service+sticker,serviced by,tested by,installed by,repaired by,next due,service+due,servicing,inspection,boiler,oil change,test label,test sticker,engineer+label > service-labels,id-labels
+service+label,service+sticker,serviced by,tested by,installed by,repaired by,next due,service+due,servicing,inspection,boiler,oil change,test label,test sticker,engineer+label > id-labels,sticker
 weight stack,weight+label,weight+sticker,gym,dumbbell > weight-stack-labels,floor-graphics,canvas
 asset,barcode,bar code,serial,id label,id tag,equipment label,equipment tag,inventory,numbered,sequential > id-labels,qr-codes
 name+number,squad,football,shirt number,kit number,sponsor+shirt,sponsor+kit,club badge,team badge,team kit,team+shirt,team+top,team+name > kit-numbers,workwear
@@ -63,10 +63,11 @@ holograph,hologram,chrome,mirror,glitter,rainbow > sticker
 taxi,minicab,private hire > magnetic-signs,vehicle-lettering,fleet-numbers
 reflect > fleet-numbers,vehicle-lettering,small-signage
 wedding,birthday,party > banner,sticker-sheets,sticker
-market stall,craft fair,trade show,exhibition > banner,price-lists,venue-qr
+roll up,rollup,roller banner,roller stand,pull up,pullup,banner stand,retractable,pop up+banner,pop up+stand,popup+banner > roll-up-banners,banner
+market stall,craft fair,trade show,exhibition > roll-up-banners,banner,price-lists
 allergen,allergy > price-lists,small-signage
 first aid > hard-hat-stickers,small-signage,sticker
-pat test,pat label,appliance test > service-labels,id-labels
+pat test,pat label,appliance test > id-labels,sticker
 property of > id-labels,sticker
 jar,candle,bottle,soap,honey,cosmetic,product+label,address+label > sticker,sticker-sheets
 wheelie,bin number,bin numbers,bin stick,bins. > cut-vinyl,sticker,building-signs
@@ -87,16 +88,21 @@ glow,photolum,fire exit > glow-markers,small-signage
 safety band,safety dot,manifestation,glass door > glass-door-bands,frosted-graphics,svc-office
 one way,contra vision,contravision,perforated,see through > one-way-vision,frosted-graphics
 frost,etched,privacy,sandblast,glass+office > frosted-graphics,frosted-decals,svc-office
+hoarding > svc-hoarding,site-boards,banner
 opening,opens,open+time,closing,shop hours,business hours,hours > opening-hours,window-lettering
 open sign,open closed,open+stick,we re open > two-sided-stickers,opening-hours
-site board,site sign,building site,scaffold,hoarding,fence+sign,fence+board,correx,corex,for sale,to let,estate agent,sold sign,sold board > site-boards,banner,small-signage
+post.+sign,posts.+sign,post.+board,posts.+board,post.+mount,signpost,pole.+sign,poles.+sign,farm shop,farm+sign,field+sign,land+sign > post-signs,site-boards,small-signage
+site board,site sign,building site,scaffold,hoarding,fence+sign,fence+board,correx,corex,for sale,to let,estate agent,sold sign,sold board > site-boards,post-signs,banner
 show board,show+car,show+classic,show+bike,car show,display board,info board,information board > show-boards,car-canvas
-a board,aboard,a frame,pavement,shopfront sign,fascia,shop sign,shop+sign,panel sign > svc-quote,small-signage,site-boards
+a board,aboard,a frame,pavement,panel sign,swing sign,sandwich board > pavement-signs,window-posters
+shopfront sign,fascia,shop sign,shop+sign > svc-quote,pavement-signs,small-signage
 plaque,plaqu,plack,name plate,nameplate,metal plate,plastic plate,brass,engrave,company plate,business plate,reception sign,office sign,meeting room,room name,room sign,door name,door plaque > acrylic-plaques,building-signs,small-signage
 house number,house sign,house name,gate sign,door number,building,door sign,name sign,wayfinding,wall sign,letterbox,postbox > building-signs,small-signage,acrylic-plaques
 parking,street sign,roadside,road side,driveway,arrow,direction,notice,dibond,foamex,aluminium,warning,caution,beware,smoking,cctv,private > small-signage,building-signs
 two sided,double sided,2 sided > two-sided-stickers,window-posters
-van+stick,van+decal,car+stick,car+decal,vehicle+stick,vehicle+decal,bumper > cut-vinyl,vehicle-lettering,sticker
+logo+van,logo+car.,logo+vehicle,logo+truck,logo+lorry,logo+trailer,logo+machine,logo+decal,printed+decal > logo-decals,sticker,vehicle-lettering
+bumper > cut-vinyl,vehicle-lettering,sticker
+van+stick,van+decal,car+stick,car+decal,vehicle+stick,vehicle+decal > logo-decals,vehicle-lettering,cut-vinyl
 classic+car,classic+van,classic+bike,vintage+car,vintage+van,vintage+bike,car meet > show-boards,car-canvas,vehicle-lettering
 window+stick,window+decal > window-posters,two-sided-stickers,window-lettering
 plumb,electrician,solar,builder,roofer,gardener,landscap,cleaner,cleaning,painter,decorator,joiner,carpenter,plasterer,handyman,mechanic,locksmith,valet,dog walk,trade.,trades.,tradesm > van-trades,site-boards,workwear
@@ -104,6 +110,8 @@ van+price,van+cost,van+much,van+quote,vehicle+price > svc-prices,svc-van,van
 luton,box van,trailer > van,svc-van,svc-quote
 car sign > magnetic-signs,vehicle-lettering,svc-van
 van,vehicle,car.,cars.,truck,lorry,transit,sprinter,crafter,caddy,vivaro,trafic,vito,berlingo,fleet,livery,wrap > svc-van,van,vehicle-lettering,magnetic-signs
+logo+stick > sticker,sticker-sheets,cut-vinyl
+logo+design,logo+redraw,logo+new,logo+make,redraw,vectoris,vectoriz,vector file,rebrand,brand+guide,stationery,business card,letterhead,flyer,leaflet,invoice,website.,web design > svc-design,svc-quote
 signwrit,sign writ > svc-van,svc-shop,svc-office
 window,shop,glass,letter,lettr,leter > window-lettering,window-posters,opening-hours
 office > svc-office,frosted-graphics,acrylic-plaques
@@ -112,7 +120,7 @@ label,lable > id-labels,sticker,qr-codes
 number > fleet-numbers,building-signs,kit-numbers
 decal,cut vinyl,vinyl,vynil,vinal > cut-vinyl,sticker,window-lettering
 sticker,stick,stik,transfer > sticker,sticker-sheets,cut-vinyl
-logo,artwork > sticker,cut-vinyl,workwear
+logo,artwork > sticker,logo-decals,workwear
 sponsor > kit-numbers,banner,workwear
 jersey,sport+shirt,sport+kit,rugby,netball,cricket,hockey,basketball,sunday league > kit-numbers,workwear
 shirt > workwear,kit-numbers

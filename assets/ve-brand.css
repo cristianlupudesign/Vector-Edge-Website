@@ -552,10 +552,10 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
   font: 400 1.6rem/1.5 var(--font-body-family);
   letter-spacing: 0;
 }
-.ve-form select {
+.ve-form.ve-form select {   /* twice, or the padding of the rule above wins and the words run under the arrow */
   -webkit-appearance: none;
   appearance: none;
-  padding-right: 4rem;
+  padding-right: 3rem;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position: calc(100% - 2rem) 52%, calc(100% - 1.4rem) 52%;
   background-size: 6px 6px;

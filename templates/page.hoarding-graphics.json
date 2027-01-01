@@ -1,0 +1,165 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ve-offer-page",
+      "blocks": {
+        "stack-1": {
+          "type": "stack_item",
+          "settings": {
+            "title": "Smooth and flat",
+            "line": "No open wood grain, no filler, no screw heads.",
+            "worth": "",
+            "included": true
+          }
+        },
+        "stack-2": {
+          "type": "stack_item",
+          "settings": {
+            "title": "Sound paint, fully cured",
+            "line": "Not flaking, not dusty. The maker of the paint says how long it needs.",
+            "worth": "",
+            "included": true
+          }
+        },
+        "stack-3": {
+          "type": "stack_item",
+          "settings": {
+            "title": "Clean and dry",
+            "line": "On the day we fit it.",
+            "worth": "",
+            "included": true
+          }
+        },
+        "faq_cost": {
+          "type": "faq",
+          "settings": {
+            "question": "What does it cost?",
+            "answer": "<p>It depends on the length, the size of the letters and how much goes on it. Send photos with the length and height: the mockup and the price are free, within 2 working days, with fitting and travel already in the price.</p>"
+          }
+        },
+        "faq_panels": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you supply the boards or print panels?",
+            "answer": "<p>No. We cut letters, logos and shapes from vinyl and fit them on boards that are already up and painted. For a printed sign to screw on, see <a href=\"/pages/rigid-sign\">our signs</a>. For the fence, see <a href=\"/pages/banner-editor\">printed banners</a>.</p>"
+          }
+        },
+        "faq_post": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you post the letters, so our own people fit them?",
+            "answer": "<p>Not for a hoarding. The boards have to be measured and checked, and the letters set out on site, so we fit it ourselves.</p>"
+          }
+        },
+        "faq_paint": {
+          "type": "faq",
+          "settings": {
+            "question": "How soon after painting?",
+            "answer": "<p>When the paint is fully cured, not only dry to the touch. That can take from a few days to a month: the maker of the paint says how long. Tell us which paint it is and the day it went on.</p>"
+          }
+        },
+        "faq_size": {
+          "type": "faq",
+          "settings": {
+            "question": "How big can the letters be?",
+            "answer": "<p>As big as the hoarding needs. Our machine cuts pieces up to 58 cm wide, so bigger letters are made in parts, with joins you hardly see.</p>"
+          }
+        },
+        "faq_last": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does it last?",
+            "answer": "<p>Cut vinyl lettering lasts about 5 years in black or white, and about 4 in colours, on smooth, sound paint.</p>"
+          }
+        },
+        "faq_allowed": {
+          "type": "faq",
+          "settings": {
+            "question": "Do we need permission?",
+            "answer": "<p>Ask your council’s planning team before you book: it depends on the site, the size and how long it stays up. Closing the pavement, and any permit for that, is for the site to arrange.</p>"
+          }
+        },
+        "faq_weather": {
+          "type": "faq",
+          "settings": {
+            "question": "What if it rains?",
+            "answer": "<p>Vinyl needs a dry board and a mild day. In rain, frost or strong wind we agree another day with you.</p>"
+          }
+        },
+        "faq_area": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you cover my area?",
+            "answer": "<p>We are based in Ruislip and fit across West London: HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. <a href=\"/pages/service-areas\">See where we fit</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "stack-1",
+        "stack-2",
+        "stack-3",
+        "faq_cost",
+        "faq_panels",
+        "faq_post",
+        "faq_paint",
+        "faq_size",
+        "faq_last",
+        "faq_allowed",
+        "faq_weather",
+        "faq_area"
+      ],
+      "settings": {
+        "hero_eyebrow": "",
+        "hero_h1": "HOARDING GRAPHICS, CUT FROM VINYL AND FITTED BY US",
+        "hero_sub": "We cut your letters and logo from outdoor vinyl and fit them straight onto your hoarding, across West London. You have it put up, painted and perfectly smooth.",
+        "hero_cta_label": "Get a Free Mockup",
+        "hero_secondary": "or call 07348 580 359",
+        "hero_more": "No printed panels, no boards, and nothing posted for someone else to fit.",
+        "trust_1": "Free mockup and price within 2 working days",
+        "trust_2": "Measured and fitted by us",
+        "trust_3": "Outdoor vinyl",
+        "maths_h2": "ONLY THE LETTERS GO ON",
+        "maths_body": "<p>Every letter is cut out on its own, with nothing around it. Between the letters you see your own boards, so the paint you choose is the background.</p>",
+        "maths_asset": "ve-hoarding-2.jpg",
+        "maths_asset_alt": "Close-up: cut vinyl letters on smooth painted boards",
+        "maths_asset_caption": "Example design",
+        "stack_h2": "THE HOARDING HAS TO BE PERFECTLY SMOOTH",
+        "stack_subtotal": "",
+        "stack_stamp": "A STRETCH THAT ISN’T SMOOTH? WE SAY SO BEFORE WE START",
+        "stack_stamp_small": "From your photos, or when we come to measure.",
+        "guarantee_h2": "IF A LETTER LIFTS IN THE FIRST 6 MONTHS, WE FIX IT FREE",
+        "guarantee_body": "It covers anything we fitted that lifts, peels or bubbles. Send us a photo and we come back to your site.",
+        "how_h2": "HOW IT WORKS",
+        "step_1": "Send photos of the hoarding, its length and height, and your postcode. Free mockup and price back within 2 working days.",
+        "step_2": "Tell us what to change. Two rounds of changes are included.",
+        "step_3": "We come to measure and check the boards.",
+        "step_4": "We cut the letters, then fit them on a day we agree with you.",
+        "faq_h2": "FREQUENTLY ASKED",
+        "form_h2": "GET YOUR FREE HOARDING MOCKUP",
+        "form_sub": "The mockup is free. If you don’t like it, that’s the end of it.",
+        "form_submit_label": "Send Me My Mockup",
+        "form_subject": "Hoarding: mockup request",
+        "form_detail_label": "Length and height of the hoarding",
+        "form_photo_label": "Photos of the hoarding, and your logo",
+        "form_message_label": "Paint, site hours, date you need it",
+        "form_success": "Thanks. Your hoarding mockup request is in. We’ll be in touch within 2 working days.",
+        "tracking_page": "hoarding-graphics",
+        "hero_asset": "ve-hoarding-1.jpg",
+        "hero_asset_alt": "Painted site hoarding with a name, a phone number and a logo in cut vinyl letters",
+        "hero_image_caption": "Example design"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -19,9 +19,26 @@
 
   CUSTOMER INPUT
   --------------
-  Pick a garment, garment colour, one or more
-  placement zones (left chest, centre back, sleeves), upload an
-  optional logo, then specify size breakdown — units per size.
+  Pick a garment (ours, or their own, sent in by post) and its colour, upload
+  up to prints.most graphics, drag each one to its place, then say how many
+  of each size.
+
+  WHERE A GRAPHIC MAY GO ("print" of each garment)
+  ------------------------------------------------
+  Figures are cm on the real garment, seen the way the picture shows it: x from
+  the middle (minus is the left of the picture), y down from the collar.
+    tall    the drawings are too long for their width. They are shown this much
+            shorter, so a cm is as long across as it is down
+    cm      drawing units in one cm (a drawing is 850 x 1000, its middle 425)
+    y0      where y = 0 is in the drawing; "from" is what we call that line
+    areas   [left, top, right, bottom]: a graphic has to fit inside one of them.
+            "clear" says what they keep away from
+    most    the largest graphic there, wide and high
+    count   how many on that side at most (hi-vis: enough bright fabric has to show)
+    show    the part shown close up, from this y to that y
+    line    a sleeve's middle from shoulder to cuff, on the sleeve at the left of
+            the front drawing, in drawing units
+    spots   the usual places: middle x, top edge y, and the box a graphic fills
 
   FRONT / BACK VIEW
   -----------------
@@ -30,14 +47,23 @@
   Back is empty for now, so the back is the front SVG with mockup.back.drop
   taken out and mockup.back.add put in. Fill in back.url and those are
   ignored. A PNG has no colour tokens, so use urlByCode: one file per colour.
-  mockup.zones are fractions of the image, written as the image reads:
-  a "left_chest" zone is the left of the picture. The draw swaps left and
-  right on the front view, where the wearer's left is the picture's right.
+  A sleeve is the front image, turned.
 
   PRICE - FIRST PASS, review it
   -----------------------------
   minPricePerOrder is what one garment costs at least: the set-up rides on
   the first piece, so every extra garment adds to the total.
+  prints.bySize: a graphic costs what the first box it fits in costs, either
+  way round. On a sleeve it is always prints.sleeve.
+
+  THEIR OWN GARMENTS ("own")
+  --------------------------
+  They pay for the prints, not for a garment, plus the parcel back to them.
+  post = that parcel, up to so many garments. Above the last one: by quote.
+  checkout = what Shopify charges for delivery and the order it is free from
+  (Settings > Shipping and delivery, and the same two in ve-order-files.js):
+  under that sum the checkout's delivery is the parcel back, so it is not
+  asked for twice.
 {%- endcomment -%}
 
 {%- assign PRODUCT_HANDLE = 'custom-workwear-quote' -%}
@@ -64,16 +90,14 @@
       "mockup": {
         "url": "{{ 'mockup-hoodie.svg' | asset_url }}",
         "tintable": true,
-        "back": { "url": null, "urlByCode": null, "drop": ["M322 615","M322 618","M348 208 C 352","M348 208 C 358","M400 262","M450 262","cx=\"399\"","cx=\"451\""], "add": "<path fill='__BODY_M__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M312 206 C 300 262 360 322 425 326 C 490 322 550 262 538 206 C 500 196 350 196 312 206 Z'/><path fill='none' stroke='#000000' stroke-opacity='0.14' stroke-width='2.5' d='M425 200 L 425 324'/>" },
-        "zones": {
-          "left_chest":   { "x": 0.31,  "y": 0.33, "w": 0.13,  "h": 0.09 },
-          "right_chest":  { "x": 0.56,  "y": 0.33, "w": 0.13,  "h": 0.09 },
-          "large_front":  { "x": 0.33,  "y": 0.36, "w": 0.34,  "h": 0.22 },
-          "centre_back":  { "x": 0.33,  "y": 0.33, "w": 0.34,  "h": 0.28 },
-          "upper_back":   { "x": 0.32,  "y": 0.30, "w": 0.36,  "h": 0.05 },
-          "left_sleeve":  { "x": 0.095, "y": 0.44, "w": 0.085, "h": 0.085 },
-          "right_sleeve": { "x": 0.82,  "y": 0.44, "w": 0.085, "h": 0.085 }
-        }
+        "back": { "url": null, "urlByCode": null, "drop": ["M322 615","M322 618","M348 208 C 352","M348 208 C 358","M400 262","M450 262","cx=\"399\"","cx=\"451\""], "add": "<path fill='__BODY_M__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M312 206 C 300 262 360 322 425 326 C 490 322 550 262 538 206 C 500 196 350 196 312 206 Z'/><path fill='none' stroke='#000000' stroke-opacity='0.14' stroke-width='2.5' d='M425 200 L 425 324'/>" }
+      },
+      "print": {
+        "tall": 0.82, "cm": 7.6,
+        "front":  { "y0": 278, "from": "the hood seam", "show": [-7, 37], "most": [28, 22], "areas": [[-22, 8, 22, 35], [-22, 1.5, -5, 35], [5, 1.5, 22, 35]], "clear": "the cords and the pocket" },
+        "back":   { "y0": 200, "from": "the neck seam", "show": [-2, 54], "most": [28, 28], "areas": [[-22, 15, 22, 67]], "clear": "the hood and the seams" },
+        "sleeve": { "line": [178, 220.7, 104, 600], "cm": 5.6, "from": "the shoulder seam", "show": [2, 42], "all": [-5, 64], "most": [8, 6], "areas": [[-6, 12, 6, 59]], "clear": "the seams and the cuff" },
+        "spots":  { "left_chest": [10, 7, 10, 8], "right_chest": [-10, 7, 10, 8], "large_front": [0, 9, 28, 22], "centre_back": [0, 16, 28, 28], "upper_back": [0, 15.5, 28, 8], "left_sleeve": [0, 15, 8, 6], "right_sleeve": [0, 15, 8, 6] }
       },
       "colours": [
         { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
@@ -93,15 +117,14 @@
       "mockup": {
         "url": "{{ 'mockup-hoodie-zip.svg' | asset_url }}",
         "tintable": true,
-        "back": { "url": null, "urlByCode": null, "drop": ["M322 615","M528 615","M322 618","x=\"419\"","M425 274","M348 208 C 352","M348 208 C 358","M394 262","M456 262","cx=\"393\"","cx=\"457\""], "add": "<path fill='__BODY_M__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M312 206 C 300 262 360 322 425 326 C 490 322 550 262 538 206 C 500 196 350 196 312 206 Z'/><path fill='none' stroke='#000000' stroke-opacity='0.14' stroke-width='2.5' d='M425 200 L 425 324'/>" },
-        "zones": {
-          "left_chest":   { "x": 0.285, "y": 0.33, "w": 0.125, "h": 0.09 },
-          "right_chest":  { "x": 0.59,  "y": 0.33, "w": 0.125, "h": 0.09 },
-          "centre_back":  { "x": 0.33,  "y": 0.33, "w": 0.34,  "h": 0.28 },
-          "upper_back":   { "x": 0.32,  "y": 0.30, "w": 0.36,  "h": 0.05 },
-          "left_sleeve":  { "x": 0.095, "y": 0.44, "w": 0.085, "h": 0.085 },
-          "right_sleeve": { "x": 0.82,  "y": 0.44, "w": 0.085, "h": 0.085 }
-        }
+        "back": { "url": null, "urlByCode": null, "drop": ["M322 615","M528 615","M322 618","x=\"419\"","M425 274","M348 208 C 352","M348 208 C 358","M394 262","M456 262","cx=\"393\"","cx=\"457\""], "add": "<path fill='__BODY_M__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M312 206 C 300 262 360 322 425 326 C 490 322 550 262 538 206 C 500 196 350 196 312 206 Z'/><path fill='none' stroke='#000000' stroke-opacity='0.14' stroke-width='2.5' d='M425 200 L 425 324'/>" }
+      },
+      "print": {
+        "tall": 0.82, "cm": 7.6,
+        "front":  { "y0": 278, "from": "the hood seam", "show": [-7, 37], "most": [10, 8], "areas": [[-22, 1.5, -5, 35], [-22, 8, -2, 35], [2, 8, 22, 35], [5, 1.5, 22, 35]], "clear": "the zip, the cords and the pockets" },
+        "back":   { "y0": 200, "from": "the neck seam", "show": [-2, 54], "most": [28, 28], "areas": [[-22, 15, 22, 67]], "clear": "the hood and the seams" },
+        "sleeve": { "line": [178, 220.7, 104, 600], "cm": 5.6, "from": "the shoulder seam", "show": [2, 42], "all": [-5, 64], "most": [8, 6], "areas": [[-6, 12, 6, 59]], "clear": "the seams and the cuff" },
+        "spots":  { "left_chest": [10, 7, 10, 8], "right_chest": [-10, 7, 10, 8], "centre_back": [0, 16, 28, 28], "upper_back": [0, 15.5, 28, 8], "left_sleeve": [0, 15, 8, 6], "right_sleeve": [0, 15, 8, 6] }
       },
       "colours": [
         { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
@@ -117,16 +140,14 @@
       "mockup": {
         "url": "{{ 'mockup-tshirt.svg' | asset_url }}",
         "tintable": true,
-        "back": { "url": null, "urlByCode": null, "drop": ["M338 132 C 345","M356 125"], "add": "<path fill='__BODY_L__' d='M336 130 C 345 180 382 203 425 203 C 468 203 505 180 514 130 Z'/><path fill='__BODY_M__' stroke='__LINE__' stroke-width='2.5' stroke-linejoin='round' d='M338 132 C 380 120 470 120 512 132 C 490 152 360 152 338 132 Z'/>" },
-        "zones": {
-          "left_chest":   { "x": 0.29,  "y": 0.30,  "w": 0.145, "h": 0.10 },
-          "right_chest":  { "x": 0.565, "y": 0.30,  "w": 0.145, "h": 0.10 },
-          "large_front":  { "x": 0.31,  "y": 0.27,  "w": 0.38,  "h": 0.34 },
-          "centre_back":  { "x": 0.31,  "y": 0.33,  "w": 0.38,  "h": 0.34 },
-          "upper_back":   { "x": 0.30,  "y": 0.245, "w": 0.40,  "h": 0.065 },
-          "left_sleeve":  { "x": 0.10,  "y": 0.24,  "w": 0.12,  "h": 0.09 },
-          "right_sleeve": { "x": 0.78,  "y": 0.24,  "w": 0.12,  "h": 0.09 }
-        }
+        "back": { "url": null, "urlByCode": null, "drop": ["M338 132 C 345","M356 125"], "add": "<path fill='__BODY_L__' d='M336 130 C 345 180 382 203 425 203 C 468 203 505 180 514 130 Z'/><path fill='__BODY_M__' stroke='__LINE__' stroke-width='2.5' stroke-linejoin='round' d='M338 132 C 380 120 470 120 512 132 C 490 152 360 152 338 132 Z'/>" }
+      },
+      "print": {
+        "tall": 0.82, "cm": 8,
+        "front":  { "y0": 200, "from": "the collar", "show": [-6, 40], "most": [28, 28], "areas": [[-22, 2, 22, 60]], "clear": "the collar and the seams" },
+        "back":   { "y0": 147, "from": "the collar", "show": [-4, 48], "most": [28, 28], "areas": [[-22, 2, 22, 66]], "clear": "the collar and the seams" },
+        "sleeve": { "line": [203.5, 264.5, 99, 367], "cm": 5.8, "from": "the shoulder seam", "show": [-5, 27], "most": [8, 6], "areas": [[-6, 2.5, 6, 20]], "clear": "the seams" },
+        "spots":  { "left_chest": [10, 8, 10, 8], "right_chest": [-10, 8, 10, 8], "large_front": [0, 7, 28, 28], "centre_back": [0, 12, 28, 28], "upper_back": [0, 7, 28, 8], "left_sleeve": [0, 8, 8, 6], "right_sleeve": [0, 8, 8, 6] }
       },
       "colours": [
         { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
@@ -146,15 +167,14 @@
       "mockup": {
         "url": "{{ 'mockup-polo.svg' | asset_url }}",
         "tintable": true,
-        "back": { "url": null, "urlByCode": null, "drop": ["M402 196","M425 200 L","cx=\"436\"","M322 176","M340 128","M348 136"], "add": "<path fill='__BODY_L__' d='M335 128 C 355 160 380 184 399 198 L 399 340 L 451 340 L 451 198 C 470 184 495 160 515 128 Z'/><path fill='__BODY_L__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M332 134 C 372 114 478 114 518 134 L 508 166 C 470 154 380 154 342 166 Z'/>" },
-        "zones": {
-          "left_chest":   { "x": 0.29,  "y": 0.34, "w": 0.13, "h": 0.095 },
-          "right_chest":  { "x": 0.575, "y": 0.34, "w": 0.13, "h": 0.095 },
-          "centre_back":  { "x": 0.31,  "y": 0.36, "w": 0.38, "h": 0.32 },
-          "upper_back":   { "x": 0.30,  "y": 0.26, "w": 0.40, "h": 0.06 },
-          "left_sleeve":  { "x": 0.10,  "y": 0.24, "w": 0.12, "h": 0.09 },
-          "right_sleeve": { "x": 0.78,  "y": 0.24, "w": 0.12, "h": 0.09 }
-        }
+        "back": { "url": null, "urlByCode": null, "drop": ["M402 196","M425 200 L","cx=\"436\"","M322 176","M340 128","M348 136"], "add": "<path fill='__BODY_L__' d='M335 128 C 355 160 380 184 399 198 L 399 340 L 451 340 L 451 198 C 470 184 495 160 515 128 Z'/><path fill='__BODY_L__' stroke='__LINE__' stroke-width='3' stroke-linejoin='round' d='M332 134 C 372 114 478 114 518 134 L 508 166 C 470 154 380 154 342 166 Z'/>" }
+      },
+      "print": {
+        "tall": 0.82, "cm": 8,
+        "front":  { "y0": 205, "from": "the collar", "show": [-7, 33], "most": [10, 8], "areas": [[-22, 5, -4, 60], [4, 5, 22, 60], [-22, 15, 22, 60]], "clear": "the collar and the buttons" },
+        "back":   { "y0": 158, "from": "the collar", "show": [-4, 48], "most": [28, 28], "areas": [[-22, 2, 22, 66]], "clear": "the collar and the seams" },
+        "sleeve": { "line": [203.5, 264.5, 99, 367], "cm": 5.8, "from": "the shoulder seam", "show": [-5, 27], "most": [8, 6], "areas": [[-6, 2.5, 6, 18.5]], "clear": "the seams and the cuff" },
+        "spots":  { "left_chest": [10, 8, 10, 8], "right_chest": [-10, 8, 10, 8], "centre_back": [0, 12, 28, 28], "upper_back": [0, 7, 28, 8], "left_sleeve": [0, 8, 8, 6], "right_sleeve": [0, 8, 8, 6] }
       },
       "colours": [
         { "code": "BLK", "name": "Black",        "hex": "#1A1A1A" },
@@ -175,15 +195,14 @@
           "HVO": "{{ 'mockup-hivis-vest-orange.svg' | asset_url }}"
         },
         "tintable": false,
-        "back": { "url": null, "urlByCode": null, "drop": ["M317 152","x=\"420\"","M425 223","x=\"419\"","fill=\"none\" stroke=\"rgba(10,15,31,0.45)\""], "add": "<path fill='__FILL__' d='M313 148 C 348 190 392 214 425 220 C 458 214 502 190 537 148 C 480 176 370 176 313 148 Z'/><path fill='none' stroke='rgba(10,15,31,0.45)' stroke-width='3' d='M315 150 C 370 176 480 176 535 150'/>" },
-        "zones": {
-          "left_chest":   { "x": 0.384, "y": 0.30,  "w": 0.103, "h": 0.105 },
-          "right_chest":  { "x": 0.513, "y": 0.30,  "w": 0.103, "h": 0.105 },
-          "centre_back":  { "x": 0.384, "y": 0.295, "w": 0.232, "h": 0.232 },
-          "upper_back":   { "x": 0.384, "y": 0.235, "w": 0.232, "h": 0.05 },
-          "name_front":   { "x": 0.384, "y": 0.30,  "w": 0.103, "h": 0.105 },
-          "name_back":    { "x": 0.384, "y": 0.235, "w": 0.232, "h": 0.05 }
-        }
+        "back": { "url": null, "urlByCode": null, "drop": ["M317 152","x=\"420\"","M425 223","x=\"419\"","fill=\"none\" stroke=\"rgba(10,15,31,0.45)\""], "add": "<path fill='__FILL__' d='M313 148 C 348 190 392 214 425 220 C 458 214 502 190 537 148 C 480 176 370 176 313 148 Z'/><path fill='none' stroke='rgba(10,15,31,0.45)' stroke-width='3' d='M315 150 C 370 176 480 176 535 150'/>" }
+      },
+      "print": {
+        "tall": 0.8, "cm": 8.2,
+        "front":  { "y0": 218, "from": "the collar", "show": [-6, 35], "most": [10, 8], "areas": [[-12, 2, -1.5, 32], [1.5, 2, 12, 32]], "clear": "the zip and the reflective strips", "count": 2 },
+        "back":   { "y0": 170, "from": "the collar", "show": [-4, 38], "most": [24, 24], "areas": [[-12, 2, 12, 36.5]], "clear": "the reflective strips", "count": 2 },
+        "sleeve": null,
+        "spots":  { "left_chest": [7, 9, 10, 8], "right_chest": [-7, 9, 10, 8], "centre_back": [0, 7, 24, 24], "upper_back": [0, 3, 24, 8] }
       },
       "colours": [
         { "code": "HVY", "name": "Hi-vis yellow", "hex": "#E8E92B" },
@@ -201,17 +220,14 @@
           "HVN": "{{ 'mockup-hivis-jacket-navy.svg' | asset_url }}"
         },
         "tintable": false,
-        "back": { "url": null, "urlByCode": null, "drop": ["M275 480","M470 472","x=\"419\"","M425 210","x=\"418\""], "add": "" },
-        "zones": {
-          "left_chest":   { "x": 0.414, "y": 0.35, "w": 0.073, "h": 0.09 },
-          "right_chest":  { "x": 0.513, "y": 0.35, "w": 0.073, "h": 0.09 },
-          "centre_back":  { "x": 0.414, "y": 0.34, "w": 0.172, "h": 0.19 },
-          "upper_back":   { "x": 0.414, "y": 0.27, "w": 0.172, "h": 0.055 },
-          "left_sleeve":  { "x": 0.115, "y": 0.39, "w": 0.095, "h": 0.09 },
-          "right_sleeve": { "x": 0.79,  "y": 0.39, "w": 0.095, "h": 0.09 },
-          "name_front":   { "x": 0.414, "y": 0.35, "w": 0.073, "h": 0.09 },
-          "name_back":    { "x": 0.414, "y": 0.27, "w": 0.172, "h": 0.055 }
-        }
+        "back": { "url": null, "urlByCode": null, "drop": ["M275 480","M470 472","x=\"419\"","M425 210","x=\"418\""], "add": "" }
+      },
+      "print": {
+        "tall": 0.72, "cm": 6.1,
+        "front":  { "y0": 204, "from": "the collar", "show": [-6, 33], "most": [10, 8], "areas": [[-12, 3.5, -1.5, 30.5], [1.5, 3.5, 12, 30.5]], "clear": "the zip and the reflective strips", "count": 2 },
+        "back":   { "y0": 204, "from": "the collar", "show": [-6, 41], "most": [24, 24], "areas": [[-12, 3.5, 12, 39]], "clear": "the reflective strips", "count": 2 },
+        "sleeve": { "line": [176.5, 212.8, 127, 600], "cm": 5.2, "from": "the shoulder seam", "show": [2, 42], "most": [8, 6], "areas": [[-6, 10, 6, 39]], "clear": "the reflective strips", "count": 1 },
+        "spots":  { "left_chest": [7, 10, 10, 8], "right_chest": [-7, 10, 10, 8], "centre_back": [0, 9, 24, 24], "upper_back": [0, 5, 24, 8], "left_sleeve": [0, 15, 8, 6], "right_sleeve": [0, 15, 8, 6] }
       },
       "colours": [
         { "code": "HVY", "name": "Hi-vis yellow", "hex": "#E8E92B" },
@@ -227,14 +243,27 @@
     }
   ],
   "placements": [
-    { "key": "left_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "Left chest",  "sub": "Up to 10 × 8 cm", "price": 4.00 },
-    { "key": "right_chest", "view": "front", "hivis": "Up to 10 × 8 cm, clear of the reflective strip", "head": "Right chest", "sub": "Up to 10 × 8 cm", "price": 4.00 },
-    { "key": "large_front", "view": "front", "head": "Large front", "sub": "Up to 28 × 28 cm, 28 × 22 on a hoodie. Takes the place of a chest logo", "price": 9.00 },
-    { "key": "centre_back", "view": "back", "hivis": "Up to 24 × 24 cm, between the reflective strips", "head": "Centre back", "sub": "Up to 28 × 28 cm", "price": 9.00 },
-    { "key": "left_sleeve", "view": "both", "head": "Left sleeve", "sub": "Up to 8 × 6 cm", "price": 3.50 },
-    { "key": "right_sleeve", "view": "both","head": "Right sleeve", "sub": "Up to 8 × 6 cm", "price": 3.50 },
-    { "key": "upper_back", "view": "back", "hivis": "Between the reflective strips, up to 24 × 8 cm", "head": "Upper back",  "sub": "Across the shoulders, up to 28 × 8 cm", "price": 6.00 }
+    { "key": "left_chest",   "view": "front", "head": "Left chest" },
+    { "key": "right_chest",  "view": "front", "head": "Right chest" },
+    { "key": "large_front",  "view": "front", "head": "Large front" },
+    { "key": "centre_back",  "view": "back",  "head": "Centre back" },
+    { "key": "upper_back",   "view": "back",  "head": "Upper back" },
+    { "key": "left_sleeve",  "view": "left",  "head": "Left sleeve" },
+    { "key": "right_sleeve", "view": "right", "head": "Right sleeve" }
   ],
+  "prints": {
+    "most": 6, "smallest": 3,
+    "sleeve": 3.50,
+    "bySize": [
+      { "box": [10, 8],  "price": 4.00 },
+      { "box": [28, 8],  "price": 6.00 },
+      { "box": [28, 28], "price": 9.00 }
+    ]
+  },
+  "own": {
+    "post": [ { "to": 5, "price": 5.99 }, { "to": 20, "price": 11.99 } ],
+    "checkout": { "delivery": 5.99, "freeFrom": 50 }
+  },
   "sizes": [
     { "key": "XS",  "label": "XS",  "extra": 0.00 },
     { "key": "S",   "label": "S",   "extra": 0.00 },
@@ -258,13 +287,100 @@
 
 {{ 've-editor.css' | asset_url | stylesheet_tag }}
 {%- render 've-editor-brand' -%}
+<style>
+  /* Only this editor: a garment stands upright, so its picture is taller than the others' */
+  .se-root .se-stage { position: absolute; inset: 0; }
+  /* a graphic on the picture is a button that can be dragged. Only there a finger moves the graphic; anywhere else it scrolls the page */
+  .se-gr { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .se-gr::before { content: ""; position: absolute; inset: min(0px, calc((100% - 4.4rem) / 2)); }
+  .se-gr:hover { outline: 1px dashed var(--line); outline-offset: 2px; }
+  .se-gr.is-far { cursor: pointer; }
+  .se-gr.is-on { z-index: 2; outline: 2px solid var(--line); outline-offset: 2px; }
+  .se-gr:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; box-shadow: 0 0 0 7px var(--ground); }
+  .se-gr.is-held { cursor: grabbing; }
+  .se-grip { display: none; position: absolute; right: -3.4rem; bottom: -3.4rem; width: 4.4rem; height: 4.4rem; cursor: nwse-resize; }
+  .se-gr.is-on .se-grip { display: block; }
+  .se-grip::after { content: ""; position: absolute; left: .9rem; top: .9rem; box-sizing: border-box; width: 1.6rem; height: 1.6rem; border: 2px solid var(--ground); background: var(--line); }
+  .se-tools { position: absolute; z-index: 3; top: .8rem; right: 2.2rem; display: flex; gap: .8rem; }
+  .se-tools button, .se-zoom { min-width: 4.4rem; min-height: 4.4rem; margin: 0; border: 0; border-radius: var(--ve-radius-button); background: var(--ve-btn2); color: var(--ve-on-btn2); cursor: pointer; }
+  .se-tools button, .se-zoom { display: grid; place-items: center; padding: 0; }
+  :is(.se-tools, .se-zoom) svg { display: block; width: 2.2rem; height: 2.2rem; }
+  .se-zoom { position: absolute; z-index: 3; right: .8rem; bottom: .8rem; }
+  .se-zoom.is-near .in { display: none; }
+  :is(.se-tools button, .se-zoom):hover { background: var(--ve-btn2-over); }
+  .se-root .se-flag { z-index: 3; max-width: calc(100% - 6.8rem); padding: .6rem 1.2rem; text-wrap: pretty; }
+  /* four sides on one line, on the smallest phone too */
+  .se-root .ved-views { flex-wrap: nowrap; }
+  .se-root .ved-tab { min-width: 4.4rem; }
+  @media (max-width: 749px) {
+    /* the one-tap answers in a note: a line of their own, high enough for a thumb */
+    .se-root .se-note .se-swap { display: block; min-width: 4.4rem; min-height: 4.4rem; margin: 0; }
+    .se-root .se-note .se-swap + br { display: none; }
+  }
+
+  /* the list: a graphic's picture, its place and size, what it adds. What can be changed stands under the chosen one */
+  #se-graphics > .se-fcard { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; gap: 0 1.4rem; min-height: 7.2rem; --pt: 1rem; --pb: 1rem; }
+  #se-graphics .pic { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 6.4rem; height: 4.8rem; }
+  #se-graphics > .se-fcard > .head { grid-column: 2; align-self: end; font-size: 1.8rem; letter-spacing: 0; }
+  #se-graphics > .se-fcard > .sub { grid-column: 2; align-self: start; margin-top: .3rem; overflow-wrap: anywhere; }
+  #se-graphics > .se-fcard > .pct { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 0; }
+  .se-gr-more { display: grid; gap: 1.2rem; min-width: 0; margin: -1rem 0 0; padding: 1.6rem 1.4rem; border: 1px solid var(--ve-line); border-top: 0; background: var(--ve-fill); }
+  .se-gr-more > * { margin: 0; }
+  .se-gr-more .se-lab b { font-weight: 700; color: var(--ve-accent); }
+  .se-gr-size { display: grid; grid-template-columns: 4.8rem minmax(0, 1fr) 4.8rem; align-items: center; gap: 1.2rem; }
+  .se-gr-size button { min-height: 4.8rem; margin: 0; padding: 0; border: 0; border-radius: var(--ve-radius-button); background: var(--ve-btn2); color: var(--ve-on-btn2); font: 400 2.7rem/1 var(--font-heading-family); cursor: pointer; }
+  .se-gr-size button:hover { background: var(--ve-btn2-over); }
+  .se-gr-do { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .se-root .se-gr-do .ved-btn { padding-inline: .6rem; font-size: 1.7rem; }
+
+  @media (max-width: 374px) { .se-gr-more { padding-inline: .8rem; } #se-places > button { padding-inline: .9rem; } }   /* the places two by two here too */
+
+  /* the list of names: air between the small titles and their boxes */
+  #se-naming-more:not([hidden]) { display: grid; gap: .8rem; min-width: 0; }
+  #se-naming-more > * { margin: 0; }
+  #se-naming-more > .se-lab:not(:first-child) { margin-top: .8rem; }
+  #se-names-read:empty { display: none; }
+
+  /* their own garments */
+  .se-own { display: grid; gap: 1.2rem; }
+  .se-own > * { margin: 0; }
+  .se-own .ve-fold { border-top: 1px solid var(--ve-line); }
+  .se-own .ve-fold ol { margin: 0; padding-left: 2.2rem; }
+  .se-own .ve-fold li { padding: .3rem 0; }
+  .se-own .se-filename { color: rgb(var(--color-foreground)); }
+  .se-own .se-filename button { min-height: 4.4rem; }
+  .se-bill { display: grid; gap: .6rem; margin: 0; }
+  .se-bill > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; }
+  .se-bill dt { font: 500 1.6rem/1.4 var(--font-body-family); }
+  .se-bill dd { margin: 0; font: 400 2.1rem/1.2 var(--font-heading-family); white-space: nowrap; }
+  .se-root.is-own :is(#se-garments .sub, .se-size-cell .extra, #se-post) { display: none; }
+  .se-root.is-own .se-summary[data-own]::after { content: attr(data-own); }
+
+  @media (min-width: 1024px) {
+    .se-root .se-canvas-wrap { aspect-ratio: 5 / 4; max-height: calc(100 * var(--ve-vh) - 15rem); }
+  }
+  @media (max-width: 1023px) and (orientation: portrait), (max-width: 559px), (max-width: 699px) and (min-height: 501px) {
+    /* as wide as the screen: room to drag with a finger, and enough left under it for the steps */
+    .se-root .se-canvas-area { gap: 0; padding: 0; }
+    .se-root .se-canvas-wrap { max-width: none; height: clamp(26rem, calc(41 * var(--ve-vh)), 54rem); aspect-ratio: auto; clip-path: none; }
+    .se-root .ved-views { justify-content: space-between; gap: 0 1rem; padding: 0 var(--ve-gutter); }
+    .se-root .ved-tab { letter-spacing: .02em; }
+  }
+  @media (orientation: portrait) and (max-height: 599px), (max-width: 559px) and (max-height: 599px) {
+    .se-root .se-canvas-wrap { height: calc(30 * var(--ve-vh)); }
+  }
+  @media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+    /* on its side: the four sides stay in sight above the bar */
+    .se-root .se-canvas-wrap { height: calc(100 * var(--ve-vh) - 15.6rem); min-height: 16rem; aspect-ratio: auto; }
+  }
+</style>
 
 <div class="se-root">
   <a class="ved-back" href="/pages/design-online">&larr; All designers</a>
 
   <section class="se-hero">
     <h1 class="se-headline">Printed <em>workwear</em></h1>
-    <p class="se-sub">Pick a garment, a colour and where the logo sits, then order your sizes. Branded in our West London workshop.</p>
+    <p class="se-sub">Pick a garment and a colour, put your graphics where you want them, then order your sizes. Designed and made by us.</p>
   </section>
 
   <div class="se-body">
@@ -272,7 +388,14 @@
 
     <section class="se-canvas-area">
       <div class="se-canvas-wrap">
-        <canvas id="se-canvas" width="1500" height="1000" aria-label="Garment preview"></canvas>
+        <canvas id="se-canvas" width="1500" height="1200" role="img" aria-label="Garment preview"></canvas>
+        <div class="se-stage" id="se-stage"></div>
+        <div class="se-tools" id="se-tools" role="group" aria-label="The chosen graphic" hidden>
+          <button type="button" data-do="copy" aria-label="Copy it to another place" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 8h12v12H8zM16 8V4H4v12h4"/></svg></button>
+          <button type="button" data-do="remove" aria-label="Delete it" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+        </div>
+        <p class="se-flag" id="se-say" role="status" hidden></p>
+        <button type="button" class="se-zoom" id="se-zoom" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.2 15.2 21 21M7.5 10.5h6"/><path class="in" d="M10.5 7.5v6"/></svg></button>
         <div class="se-overlay" id="se-overlay-start">
           <span class="big">Loading preview</span>
         </div>
@@ -285,16 +408,48 @@
       <div class="ved-views" id="se-views" role="group" aria-label="Side of the garment">
         <button type="button" class="ved-tab se-view is-active" data-view="front" aria-pressed="true">Front</button>
         <button type="button" class="ved-tab se-view" data-view="back" aria-pressed="false">Back</button>
+        <button type="button" class="ved-tab se-view" data-view="left" aria-pressed="false">Left sleeve</button>
+        <button type="button" class="ved-tab se-view" data-view="right" aria-pressed="false">Right sleeve</button>
       </div>
       <div class="se-legend">
-        <span class="se-legend-item"><span class="se-swatch is-box" id="se-box"></span> <span id="se-legend">Where your logo goes</span></span>
+        <span>Drag a graphic to move it, pull its corner to change the size. On a keyboard: the arrows, + and −, Delete.</span>
       </div>
     </section>
 
     <aside class="se-controls">
       <div class="se-block">
         <label class="se-label"><b>01</b> Garment</label>
+        <div class="se-fcards" id="se-whose"></div>
         <div class="se-fcards" id="se-garments"></div>
+        <p class="se-subnote" id="se-like" hidden>Pick the drawing that looks most like yours. It is only for the picture and the places.</p>
+        <p class="se-subnote">Garment not here, or a big mixed order? <a href="/pages/clothing-quote">Ask for a clothing quote</a></p>
+        <div class="se-own" id="se-own" hidden>
+          <label class="se-lab" for="se-own-what">What are they? Make, fabric and colour</label>
+          <input type="text" id="se-own-what" class="ved-field" maxlength="140" autocomplete="off" placeholder="e.g. plain navy T-shirts, 100% cotton, new">
+          <span class="se-lab">Photos: the garment, and its care label</span>
+          <input type="file" id="se-own-photos" class="se-file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Photos of the garment and its care label">
+          <label for="se-own-photos" class="se-upload-btn">
+            <span>Add photos</span>
+            <span class="hint">Up to 4, 20 MB each</span>
+          </label>
+          <div class="se-own" id="se-own-list"></div>
+          <p class="se-note"><b>Don’t post anything yet.</b> We look at the photos first and email you a yes, with the address and your order number. If we have to say no, you get your money back.</p>
+          <p class="se-note" id="se-own-post"></p>
+          <details class="ve-fold" id="se-own-rules">
+            <summary>How it works with your own garments</summary>
+            <div class="ve-fold__a">
+              <ol>
+                <li>New, or washed without softener, dry and not ironed. Send one spare of each kind if you can: heat marks some fabrics.</li>
+                <li>Cotton, polyester or a mix, flat where the print goes: no seam, zip or pocket there. Not possible: waterproof or coated cloth, softshell, nylon, fleece or other deep pile, ribbed, very thin or stretchy cloth.</li>
+                <li>After our email, send them by tracked post, with your name and the order number on the parcel and inside it.</li>
+                <li>We check them when they arrive, and test the cloth first where it is needed. If it won’t take the print, we email you and send it back. You don’t pay for the print then, only the return postage.</li>
+                <li>Nothing is printed before you say yes to the proof. The 2 to 5 working days start when we have your yes and the garments.</li>
+                <li>We can’t promise how a cloth we don’t know takes the print. If we make a mistake, we put it right: a new print, or the print money back.</li>
+              </ol>
+            </div>
+          </details>
+          <label class="ved-check"><input type="checkbox" id="se-own-ok" autocomplete="off"><span>I have read this, and I’ll wait for the email before I post anything</span></label>
+        </div>
       </div>
 
       <div class="se-block">
@@ -306,34 +461,46 @@
           </div>
         </div>
         <div class="se-colour-grid" id="se-colours"></div>
-        <p class="se-subnote">Colours depend on the garment. Want one you can’t see here? Ask us in the notes.</p>
+        <p class="se-subnote" id="se-colour-tip"></p>
       </div>
 
       {%- comment -%} Method step removed on purpose. The container stays (hidden) because the script builds into it. {%- endcomment -%}
       <div id="se-decorations" hidden style="display:none"></div>
 
       <div class="se-block">
-        <label class="se-label"><b>03</b> Logo placement <span class="se-opt">pick one or more</span></label>
-        <div class="se-fcards" id="se-placements"></div>
-        <p class="se-note se-tip" id="se-place-tip" role="status" hidden></p>
-        <p class="se-subnote">Left and right are the wearer’s. The same logo goes on every place you pick, unless you tell us in the notes.</p>
-      </div>
-
-      <div class="se-block">
-        <label class="se-label"><b>04</b> Logo <span class="se-opt">optional</span></label>
-        <input type="file" id="se-file" class="se-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.ai,.eps">
+        <label class="se-label"><b>03</b> Your graphics <span class="se-opt" id="se-graphics-many"></span></label>
+        <input type="file" id="se-file" class="se-file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.ai,.eps" multiple aria-label="Upload graphics">
         <label for="se-file" class="se-upload-btn">
-          <span>Upload logo</span>
-          <span class="hint">SVG · PNG · PDF · JPG</span>
+          <span id="se-upload-say">Upload graphics</span>
+          <span class="hint">SVG · PNG · PDF · JPG, one or more at once</span>
         </label>
-        <div class="se-filename is-empty" id="se-filename">No logo selected</div>
-        <p class="se-note se-tip" id="se-logo-tip" role="status" hidden></p>
+        <p class="se-note se-tip" id="se-place-tip" role="status" hidden></p>
+        <div class="se-fcards" id="se-graphics" data-least="2000"></div>
+        <div class="se-gr-more" id="se-graphic" role="group" aria-label="The chosen graphic">
+          <span class="se-lab">Where it goes <span>or drag it on the picture</span></span>
+          <div class="se-size-chips" id="se-places"></div>
+          <span class="se-lab">Size: <b id="se-gr-cm"></b></span>
+          <div class="se-gr-size">
+            <button type="button" data-size="-1" aria-label="Smaller">−</button>
+            <input type="range" class="se-slider" id="se-gr-slide" min="3" max="28" step="0.5" autocomplete="off" aria-label="Longest side in centimetres">
+            <button type="button" data-size="1" aria-label="Bigger">+</button>
+          </div>
+          <p class="se-subnote" id="se-gr-where"></p>
+          <p class="se-note se-tip" id="se-logo-tip" role="status" hidden></p>
+          <div class="se-gr-do">
+            <button type="button" class="ved-btn ghost" data-do="copy">Copy</button>
+            <button type="button" class="ved-btn ghost" data-do="file" id="se-gr-file">Change file</button>
+            <button type="button" class="ved-btn ghost" data-do="remove">Delete</button>
+          </div>
+        </div>
+        <p class="se-subnote" id="se-print-prices"></p>
         <p class="se-subnote">Only artwork you own or have permission to use: no bands, clubs or makers’ badges that aren’t yours.</p>
         <p class="se-note"><b>No logo file yet?</b> Leave this empty and we’ll sort it out with you by email. Any PNG or JPG works; SVG and PDF print sharpest.</p>
+        {% render 've-redraw', class: 'se-note' %}
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>05</b> A name on each <span class="se-opt">optional</span></label>
+        <label class="se-label"><b>04</b> A name on each <span class="se-opt">optional</span></label>
         <div class="se-fcards" id="se-naming"></div>
         <div id="se-naming-more" hidden>
           <label class="se-lab" for="se-names">Your list, one garment on each line: name, then size</label>
@@ -351,20 +518,21 @@
       </div>
 
       <div class="se-block">
-        <label class="se-label"><b>06</b> Size breakdown</label>
+        <label class="se-label"><b>05</b> Size breakdown</label>
         <div class="se-sizes" id="se-sizes"></div>
         <p class="se-subnote" id="se-sizes-from" hidden>Counted from your list of names. To change a size, change the list.</p>
         <div class="se-size-total">
           <span class="lab">Garments in total</span>
           <span class="val" id="se-size-total">0</span>
         </div>
+        <dl class="se-bill" id="se-bill" hidden></dl>
         <div class="se-tiers" id="se-tiers"></div>
         <p class="se-subnote" id="se-first"></p>
       </div>
 
       <div class="se-block">
-        <label class="se-label" for="se-notes"><b>07</b> Notes for us <span class="se-opt">optional</span></label>
-        <textarea id="se-notes" class="se-notes" rows="3" maxlength="600" placeholder="A different logo per placement, a colour to match, a deadline…"></textarea>
+        <label class="se-label" for="se-notes"><b>06</b> Notes for us <span class="se-opt">optional</span></label>
+        <textarea id="se-notes" class="se-notes" rows="3" maxlength="600" placeholder="A colour to match, a deadline…"></textarea>
       </div>
 
       <p class="se-post" id="se-post"></p>
@@ -386,7 +554,7 @@
 
       <div class="se-flash" id="se-flash" role="status"></div>
 
-      <div class="se-disclaimer">The garment here is a drawing. We send a digital proof before anything is printed.</div>
+      <div class="se-disclaimer">The garment here is a drawing. We email you a proof before we make anything.</div>
     </aside>
   </div>
   </div>
@@ -400,21 +568,31 @@
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ---------- DOM ----------
+  const root      = $('.se-root');
   const canvas    = $('#se-canvas');
   const ctx       = canvas.getContext('2d');
+  const stage     = $('#se-stage');
+  const tools     = $('#se-tools');
+  const zoomBtn   = $('#se-zoom');
+  const sayBox    = $('#se-say');
   const fileInput = $('#se-file');
+  const photoInput = $('#se-own-photos');
   const ovStart   = $('#se-overlay-start');
   const ovWork    = $('#se-overlay-work');
   const workLabel = $('#se-work-label');
   const workSub   = $('#se-work-sub');
   const workBar   = $('#se-work-bar');
-  const fileName  = $('#se-filename');
   const viewWrap      = $('#se-views');
   const notesIn       = $('#se-notes');
   const namesIn       = $('#se-names');
+  const whoseWrap     = $('#se-whose');
+  const whatIn        = $('#se-own-what');
   const garmentWrap   = $('#se-garments');
   const decWrap       = $('#se-decorations');
-  const placementWrap = $('#se-placements');
+  const graphicWrap   = $('#se-graphics');
+  const panel         = $('#se-graphic');
+  const placeWrap     = $('#se-places');
+  const slider        = $('#se-gr-slide');
   const colourGrid    = $('#se-colours');
   const colourSwatch  = $('#se-colour-swatch');
   const colourName    = $('#se-colour-name');
@@ -429,39 +607,27 @@
   // ---------- State ----------
   const initialGarment = CONFIG.garments[2]; // t-shirt by default
   const state = {
-    image:    null,
-    imageName: null,
-    view:          'front',                   // 'front' or 'back'
+    view:          'front',                   // 'front', 'back', or a sleeve: 'left' and 'right' are the wearer's
     garmentKey:    initialGarment.key,
     decorationKey: CONFIG.decorations[0].key, // single entry: "Printed"
-    placements:    new Set(['left_chest']),
     colourCode:    initialGarment.colours[0].code,
     colourHex:     initialGarment.colours[0].hex,
     colourName:    initialGarment.colours[0].name,
+    /* { id, f: its file ('' = to follow), v: its side, x y w: where and how wide in cm (see "print" at the top), r: wide / high, spot: the usual place it is on or '',
+       bg: a logo on a plain background, 'keep', 'off' or 'all' (off, inside the letters too), tint: all in 'white' or 'black', last: where they put it last, off: this garment has no such place } */
+    graphics: [], picked: 0,
+    own: false, ownWhat: '', ownOk: false, photos: [],   // they send the garments: what they are, and the photos of them
     sizes: {},       // { S: 0, M: 2, L: 4, ... }
-    logoBg: '',      // a logo on a plain background: 'keep', 'off', or 'all' (off, inside the letters too)
-    logoTint: '',    // the whole logo in one colour: 'white' or 'black'
     naming: false,   // a name on each garment, from the list in names
     names: '', nameAt: 'right_chest', nameInk: '',   // nameInk '' = whichever of black and white shows best
     byHand: null     // the sizes counted by hand, while the list counts them
   };
   /* leaving the page and coming back, or "Change this design" in the cart, finds everything as it was */
-  const KEEP = ['garmentKey', 'colourCode', 'colourHex', 'colourName', 'sizes', 'view', 'logoBg', 'logoTint', 'naming', 'names', 'nameAt', 'nameInk', 'byHand'], last = VEFiles.start('workwear');
-  if (CONFIG.garments.some(g => g.key === last.garmentKey)) {
-    KEEP.forEach(k => { if (last[k] != null) state[k] = last[k]; });
-    state.placements = new Set(last.placements);
-    notesIn.value = last.notes || '';
-  }
-  /* a link can open the page ready set: ?start=tee-front. Only once: it leaves the address, so a refresh keeps what they changed since */
-  const START = { 'tee-front': 'tshirt', 'hoodie-front': 'hoodie' }, ask = new URLSearchParams(location.search), ready = CONFIG.garments.find(g => g.key === START[ask.get('start')]);
-  if (ready) {
-    if (state.garmentKey !== ready.key) { const c = ready.colours.find(c => c.code === state.colourCode) || ready.colours[0]; Object.assign(state, { garmentKey: ready.key, colourCode: c.code, colourHex: c.hex, colourName: c.name }); }
-    state.placements = new Set(['large_front']); state.view = 'front';
-    ask.delete('start'); try { history.replaceState(null, '', location.pathname + (String(ask) ? '?' + ask : '') + location.hash); } catch (e) {}
-  }
-  CONFIG.sizes.forEach(s => { state.sizes[s.key] = state.sizes[s.key] | 0; });
-  namesIn.value = state.names;
-  const settings = () => Object.assign(Object.fromEntries(KEEP.map(k => [k, state[k]])), { placements: Array.from(state.placements) });
+  const KEEP = ['garmentKey', 'colourCode', 'colourHex', 'colourName', 'sizes', 'view', 'graphics', 'picked', 'own', 'ownWhat', 'ownOk', 'photos', 'naming', 'names', 'nameAt', 'nameInk', 'byHand'];
+  const ask = new URLSearchParams(location.search), last = VEFiles.start('workwear'), swapKey = VEFiles.swapping() && ask.get('swap');
+  const files = {};   /* f1: { file, name, size, whole: the picture, cut: without its plain background, boxed }, g1: a photo of their own garment */
+  const settings = () => Object.assign(Object.fromEntries(KEEP.map(k => [k, state[k]])), { files: Object.fromEntries(inUse().map(id => [id, files[id] ? [files[id].name, files[id].size] : last.files[id]])) });
+  const inUse = () => Array.from(new Set(state.graphics.map(g => g.f).concat(state.photos))).filter(id => id && (files[id] || (last.files || {})[id]));
 
   const fmt = n => CONFIG.currency + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const neat = n => fmt(n).replace(/\.00$/, '');   /* on the page £203, on the order £203.00 */
@@ -483,6 +649,15 @@
     ovStart.classList.add('is-hidden');
     ovWork.classList.add('is-hidden');
   };
+  /* a word on the picture itself: what just happened, or the size while it changes. back = one press to undo it */
+  function note(text, back) {
+    clearTimeout(note.t); sayBox.hidden = !text; note.back = !!back;
+    if (sayBox.dataset.said !== text || back) {
+      sayBox.dataset.said = text; sayBox.textContent = text;
+      if (back) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Put it back'; b.onclick = () => { note(''); back(); }; sayBox.append(b); }
+    }
+    if (text) note.t = setTimeout(() => { note(''); }, back ? 12000 : 5000);
+  }
 
   // ---------- Helpers ----------
   function totalUnits() {
@@ -494,14 +669,155 @@
   function activeDecoration() { return CONFIG.decorations.find(d => d.key === state.decorationKey); }
   /* the colour we print on: the navy hi-vis jacket is yellow where the logo goes */
   const ground = () => (activeGarment().colours.find(c => c.code === state.colourCode) || {}).ground || state.colourHex;
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16));
   function isLightHex(hex) {
     const h = hex.replace('#', '');
     const r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
     return (0.299*r + 0.587*g + 0.114*b) > 200;
   }
+  const esc = t => t.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  const fill = (el, html) => { if (el.dataset.said !== html) { el.dataset.said = html; el.innerHTML = html; } };
+  const calls = g => g.key === 'hoodie_zip' ? 'zip hoodie' : g.key === 'tshirt' ? 'T-shirt' : g.head.toLowerCase();   /* the garment's name inside a sentence */
+
+  // ---------- Where a graphic may go ----------
+  /* all in cm on the garment: x from its middle, y down from the collar. The figures are in "print" at the top */
+  const GAP = 1;   /* between two prints */
+  const isSleeve = v => v === 'left' || v === 'right';
+  const face = v => { const p = activeGarment().print; return isSleeve(v) ? p.sleeve : p[v]; };   /* null: this garment has no such side */
+  const spots = () => activeGarment().print.spots;
+  const place = k => CONFIG.placements.find(p => p.key === k) || {};
+  const headOf = k => place(k).head;
+  const high = g => g.w / g.r, long = g => Math.max(g.w, high(g));
+  const half = n => Math.round(n * 2) / 2;
+  const on = v => state.graphics.filter(g => !g.off && g.v === v);
+  const chosen = () => state.graphics.find(g => g.id === state.picked) || state.graphics[0];
+  const mates = g => on(g.v).filter(o => o.id !== g.id);
+  /* how wide something of this shape is when it fills a box: its longer side in half centimetres */
+  const widest = (r, W, H) => { const w = Math.min(W, H * r), l = Math.max(w, w / r); return w * Math.floor(l * 2 + 0.001) / 2 / l; };
+  const longest = g => { const m = face(g.v).most, w = widest(g.r, m[0], m[1]); return Math.max(w, w / g.r); };
+
+  /* the nearest place where a graphic w wide may go: inside one of the allowed areas and clear of the other graphics (not of those skip() names). d = how far that is from
+     where it was asked for. null = no room */
+  function room(g, x, y, w, skip) {
+    const f = face(g.v), h = w / g.r, E = 0.001, others = mates(g).filter(o => !skip || !skip(o)), lim = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+    let best = null;
+    if (!f || w > f.most[0] + E || h > f.most[1] + E || mates(g).length >= (f.count || 99)) return null;
+    f.areas.forEach(a => {
+      const L = a[0] + w / 2, R = a[2] - w / 2, T = a[1], B = a[3] - h;
+      if (L > R + E || T > B + E) return;
+      const xs = [lim(x, L, R), L, R], ys = [lim(y, T, B), T, B];
+      others.forEach(o => { xs.push(o.x - (o.w + w) / 2 - GAP, o.x + (o.w + w) / 2 + GAP); ys.push(o.y - GAP - h, o.y + high(o) + GAP); });
+      xs.forEach(p => ys.forEach(q => {
+        if (p < L - E || p > R + E || q < T - E || q > B + E) return;
+        if (others.some(o => Math.abs(p - o.x) < (w + o.w) / 2 + GAP - E && q < o.y + high(o) + GAP - E && q + h > o.y - GAP + E)) return;
+        const d = Math.hypot(p - x, q - y);
+        if (!best || d < best.d - E) best = { x: p, y: q, d };
+      }));
+    });
+    return best;
+  }
+  /* the usual place k as it is now: the middle of the back starts below whatever is across the shoulders */
+  function spotAt(k, g) {
+    const s = spots()[k]; if (!s) return null;
+    let y = s[1];
+    if (k === 'centre_back') {
+      on('back').forEach(o => { if (o.spot === 'upper_back' && (!g || o.id !== g.id)) y = Math.max(y, o.y + high(o) + GAP); });
+      if (state.naming && nameSpot() === 'upper_back') { const b = nameBox('upper_back'); y = Math.max(y, b.y + b.h + GAP); }
+    }
+    return { x: s[0], y };
+  }
+  /* room at the usual place k. What is on the middle of the back moves down for what comes above it (settle) */
+  const roomAt = (g, k, w) => { const at = spotAt(k, g); return room(g, at.x, at.y, w, o => k === 'upper_back' && o.spot === 'centre_back'); };
+  /* the usual place a graphic is on. A small one in the middle of the front isn't a large front print */
+  const spotOf = g => (CONFIG.placements.find(p => {
+    if (p.view !== g.v || (p.key === 'large_front' && long(g) <= 10)) return false;
+    const at = spotAt(p.key, g); return at && Math.abs(at.x - g.x) < 0.05 && Math.abs(at.y - g.y) < 0.05;
+  }) || { key: '' }).key;
+  /* on a usual place, as large as is usual there or w wide. false = there is no room for it */
+  function put(g, k, w) {
+    const s = spots()[k], was = Object.assign({}, g); if (!s) return false;
+    Object.assign(g, { v: place(k).view, spot: k, off: false });
+    const art = look(g); if (art) g.r = art.width / art.height; else if (!w && (files[g.f] || !g.f)) g.r = s[2] / s[3];   /* nothing to show: the box itself */
+    g.w = w ? Math.min(w, widest(g.r, face(g.v).most[0], face(g.v).most[1])) : widest(g.r, s[2], s[3]);
+    const p = roomAt(g, k, g.w);
+    if (!p) { Object.assign(g, was); return false; }
+    Object.assign(g, { x: p.x, y: p.y }); g.spot = spotOf(g);
+    return true;
+  }
+  /* what they chose, so another garment and back again leaves it as it was. full = the usual size, whatever that is on the next garment */
+  function chose(g) {
+    const s = g.spot && spots()[g.spot];
+    g.last = { v: g.v, spot: g.spot, x: g.x, y: g.y, w: g.w, full: !!s && Math.abs(g.w - widest(g.r, s[2], s[3])) < 0.01 };
+  }
+  /* half a centimetre at a time: l = the longer side. The middle and the top edge stay where they are, if there is room */
+  function resize(g, l) {
+    const now = long(g);
+    for (l = Math.max(CONFIG.prints.smallest, Math.min(longest(g), half(l))); ; l -= 0.5) {
+      const w = g.r >= 1 ? l : l * g.r, p = room(g, g.x, g.y, w);
+      if (p && p.d < 7) { Object.assign(g, { w, x: p.x, y: p.y }); g.spot = spotOf(g); return Math.abs(l - now) > 0.01; }
+      if (l <= now + 0.01) return false;
+    }
+  }
+  /* the middle of the back gives way to what comes above it, and moves up again when that goes. No room lower down? Then it gets smaller */
+  function settle() {
+    on('back').forEach(g => {
+      if (g.spot !== 'centre_back') return;
+      const at = spotAt(g.spot, g);
+      for (let l = long(g); l >= CONFIG.prints.smallest; l -= 0.5) { const w = g.r >= 1 ? l : l * g.r, p = room(g, at.x, at.y, w); if (p) { Object.assign(g, { x: p.x, y: p.y, w }); return; } }
+    });
+  }
+  /* a new one goes on the first usual place that is free, the side on show first. All taken? Then wherever there is room, as large as on a chest. false = the garment is full */
+  function settleIn(g, first) {
+    const keys = CONFIG.placements.map(p => p.key).filter(k => k !== 'large_front');
+    const k = [].concat(first || [], keys.filter(k => place(k).view === state.view), keys).find(k => { const t = Object.assign({}, g); return spots()[k] && put(t, k) && t.spot === k; });
+    if (k) return put(g, k);
+    return [state.view, 'front', 'back', 'left', 'right'].some(v => {
+      if (!face(v)) return false;
+      const t = Object.assign({}, g, { v, spot: '', off: false }), W = Math.min(10, face(v).most[0]), H = Math.min(8, face(v).most[1]), art = look(g);
+      t.r = art ? art.width / art.height : W / H; t.w = widest(t.r, W, H);
+      const p = room(t, 0, 20, t.w), q = p && room(t, half(p.x), half(p.y), t.w); if (!p) return false;
+      Object.assign(g, t, { x: q.x, y: q.y }); return true;
+    });
+  }
+  let lastId = 0;
+  const blank = k => { const g = { id: ++lastId, f: '', v: 'front', x: 0, y: 0, w: 10, r: 1.25, spot: '', bg: '', tint: '' }; put(g, k); return g; };
+  /* another garment: every graphic goes back to where they put it, or as near as this garment allows. What has no place here waits */
+  function refit() {
+    const said = [], gs = state.graphics;
+    gs.forEach(g => { if (!g.last) chose(g); g.off = true; });
+    gs.forEach(g => {
+      const t = g.last, chest = ['left_chest', 'right_chest'], name = calls(activeGarment());
+      if (t.spot && !spots()[t.spot] && t.spot === 'large_front') {
+        if (chest.some(k => { const c = Object.assign({}, g, { off: false }); return put(c, k) && c.spot === k && put(g, k); })) said.push('A large front print doesn’t fit on a ' + name + ', so it is on the ' + headOf(g.spot).toLowerCase() + ' for now.');
+      } else if (t.spot) put(g, t.spot, t.full ? 0 : t.w);
+      else if (face(t.v)) {
+        Object.assign(g, { v: t.v, spot: '', off: false });
+        const m = face(t.v).most, w = Math.min(t.w, widest(g.r, m[0], m[1])), p = room(g, t.x, t.y, w);
+        if (p) { Object.assign(g, { x: p.x, y: p.y, w }); g.spot = spotOf(g); } else g.off = true;
+      }
+      if (g.off) said.push(isSleeve(t.v) && !face(t.v) ? 'A ' + name + ' has no sleeves, so the print there is off for now.' : 'There is no room for graphic ' + (gs.indexOf(g) + 1) + ' on a ' + name + ', so it is off for now.');
+      else if (g.w < t.w - 0.3 && !g.off && g.spot === t.spot) said.push('Graphic ' + (gs.indexOf(g) + 1) + ' is smaller now: ' + sizeSay(g) + ' is the most there on a ' + name + '.');
+    });
+    if (gs.length && gs.every(g => g.off)) { put(gs[0], 'left_chest'); said.length = 0; said.push('There is no place for it on a ' + calls(activeGarment()) + ', so your graphic is on the left chest for now.'); }
+    if (chosen().off) state.picked = gs.find(g => !g.off).id;
+    return said;
+  }
+
+  // ---------- In words ----------
+  const cm = n => String(Math.round(n * 10) / 10);
+  const sizeSay = g => cm(g.w) + ' × ' + cm(high(g)) + ' cm';
+  const SIDE = { front: 'Front', back: 'Back', left: 'Left sleeve', right: 'Right sleeve' };
+  const title = g => headOf(g.spot) || SIDE[g.v];
+  /* the two distances to print it by */
+  function where(g) {
+    const f = face(g.v), x = Math.round(Math.abs(g.x) * 10) / 10;
+    const to = isSleeve(g.v) ? (g.x < 0) === (g.v === 'left') ? 'towards the front' : 'towards the back' : 'on the wearer’s ' + ((g.x > 0) === (g.v === 'front') ? 'left' : 'right');
+    return [cm(g.y) + ' cm below ' + f.from, x ? 'centre ' + cm(x) + ' cm from the middle, ' + to : isSleeve(g.v) ? 'in the middle of the sleeve' : 'in the middle'];
+  }
+  const nameOf = g => files[g.f] ? files[g.f].name : '';
 
   // ---------- Mockup image cache (optional photo backgrounds) ----------
-  // CONFIG.garments[i].mockup carries { url, urlByCode, tintable, zones }.
+  // CONFIG.garments[i].mockup carries { url, urlByCode, tintable, back }.
   // The mockup file is an SVG. For tintable garments the SVG contains the
   // sentinel tokens __BODY_L__, __BODY_M__, __BODY_D__ and __BODY_X__ at
   // each body-fill position (light → dark). We string-replace each sentinel
@@ -509,7 +825,7 @@
   // garment keeps its shading depth. The result is loaded as an Image and
   // drawn into the canvas like any other photo. Non-tintable garments
   // (hi-vis) load their SVG directly with no substitution.
-  // Failed loads silently fall back to the canvas-drawn silhouette.
+  // When a file can't be loaded, a plain outline is drawn instead.
   const svgTextCache = {};       // url → raw SVG text
   const tintedImageCache = {};   // 'url#hex' → loaded Image
   // Two shade sets: dark garments get LIGHTER accents (multiplying a
@@ -531,16 +847,16 @@
     return '#' + to2(cl(r)) + to2(cl(g)) + to2(cl(b));
   }
 
-  /* The image for the view on show. With no back image of its own the back is built from the
-     front SVG, so src.back carries what to change. */
-  function mockupFor(garment, colourCode, colourHex) {
+  /* The image for one side. With no back image of its own the back is built from the
+     front SVG, so src.back carries what to change. A sleeve is the front, turned. */
+  function mockupFor(garment, colourCode, colourHex, side) {
     const m = garment && garment.mockup;
     if (!m) return null;
-    const b = state.view === 'back' ? (m.back || {}) : null;
+    const b = side === 'back' ? (m.back || {}) : null;
     const own = b && ((b.urlByCode && b.urlByCode[colourCode]) || b.url);
     const url = own || (m.urlByCode && m.urlByCode[colourCode]) || m.url;
     if (!url) return null;
-    return { url, tint: !!m.tintable, back: b && !own ? b : null, key: url + (m.tintable ? '#' + colourHex : '') + (b ? '#back' : '') };
+    return { url, tint: !!m.tintable, back: b && !own ? b : null, key: garment.key + url + (m.tintable ? '#' + colourHex : '') + (b ? '#back' : '') };
   }
   /* front SVG to back: front-only details out (zip, pocket, collar opening), back details in */
   function backOf(svg, b) {
@@ -573,8 +889,8 @@
   }
 
   // Returns a Promise resolving to the (possibly tinted) Image, or null on failure.
-  function getMockupImage(garment, colourCode, colourHex) {
-    const src = mockupFor(garment, colourCode, colourHex);
+  function getMockupImage(garment, colourCode, colourHex, side) {
+    const src = mockupFor(garment, colourCode, colourHex, side);
     if (!src) return Promise.resolve(null);
 
     const cacheKey = src.key;
@@ -600,49 +916,40 @@
         const line = lum < 90 ? 'rgba(255,255,255,0.38)' : 'rgba(0,32,92,0.42)';
         svg = svg.split('__LINE__').join(line);
       }
+      /* its own size and shape written into it: twice as big, for a sharp close-up, and as short as "tall" says. Told by the canvas instead, one browser stretches it and another leaves a border */
+      svg = svg.replace('<svg ', '<svg width="1700" height="' + 2000 * garment.print.tall + '" preserveAspectRatio="none" ');
       return loadImageFromText(svg).then(img => {
         tintedImageCache[cacheKey] = img;
         return img;
       });
     });
   }
+  const mockupOf = v => { const s = mockupFor(activeGarment(), state.colourCode, state.colourHex, v === 'back' ? 'back' : 'front'); return s ? tintedImageCache[s.key] : null; };
+  const loadSide = v => getMockupImage(activeGarment(), state.colourCode, state.colourHex, v === 'back' ? 'back' : 'front');
 
-  // Pre-load whichever mockup applies to the current state. When done, redraw.
+  // Pre-load whichever mockup applies to the current state. When done, redraw. The other side follows, for the order's picture.
   function ensureCurrentMockup() {
-    const g = activeGarment();
-    getMockupImage(g, state.colourCode, state.colourHex).then(() => { draw(); hideWork(); });
+    loadSide(state.view).then(() => { draw(); hideWork(); loadSide(state.view === 'back' ? 'front' : 'back'); });
   }
 
-  // ---------- Which places go together ----------
-  /* a large front print covers both chests, so the one picked last takes the other's place. The back and the sleeves stay as they are */
-  const CHEST = ['left_chest', 'right_chest'], headOf = k => (CONFIG.placements.find(p => p.key === k) || {}).head;
-  const without = k => k === 'large_front' ? CHEST : CHEST.includes(k) ? ['large_front'] : [];
-  const picked = k => new Set(Array.from(state.placements).filter(p => !without(k).includes(p)).concat(k));   /* the places once k is picked */
-  const placesOn = g => { const s = Array.from(state.placements).filter(k => g.mockup.zones[k]); return new Set(s.length ? s : ['left_chest']); };   /* the places once this garment is picked */
-  let parked = false;   /* a large front print, waiting while a garment without room for it is on show */
-  /* what changed with the places, and one press to have it back */
+  // ---------- What the page says about the places ----------
   const placeTip = $('#se-place-tip');
-  let spotWas = '';   /* where the names were in the last drawing */
-  function sayPlace(html, back) {
+  let spotWas = '', placeSaid = '';   /* where the names were a moment ago */
+  function sayPlace(html) {
+    placeSaid = html;
     const spot = state.naming ? nameSpot() : '', moved = state.naming && spotWas && spot !== spotWas;
-    if (moved && spot) html = html ? html + ' The names go on the ' + NAMES.at[spot].say.toLowerCase() + ' now.' : 'the names go on the ' + NAMES.at[spot].say.toLowerCase() + ' now.';
+    if (moved && spot) html = (html ? html + ' The' : 'the') + ' names go on the ' + NAMES.at[spot].say.toLowerCase() + ' now.';
     if (html) html = '<b>Check this:</b> ' + html;
     if (moved && !spot) html = (html ? html + '<br>' : '') + first(FULL);
-    placeTip.innerHTML = html ? html + (back ? ' <button type="button" class="se-swap">' + back.say + '</button>' : '') : '';
-    placeTip.hidden = !html; placeTip.back = back ? back.to : null;
+    fill(placeTip, html || ''); placeTip.hidden = !html;
   }
-  placeTip.addEventListener('click', (e) => {
-    if (!e.target.closest('.se-swap') || !placeTip.back) return;
-    state.placements = new Set(placeTip.back); state.view = 'front'; parked = false; sayPlace('');
-    syncViews(); refreshPricing(); ensureCurrentMockup();
-  });
   // ---------- A name on each ----------
   /* one line of the list is one garment (or more of the same): its name and its size. So the list fills in the counters too */
   const NAMES = { price: 3, most: 24, face: '"Barlow Condensed", "Arial Narrow", sans-serif', at: { right_chest: { say: 'Right chest', wide: 10, high: 1.6 }, upper_back: { say: 'Upper back', wide: 28, high: 3 } } };
-  const nameWide = k => k === 'upper_back' && activeGarment().mockup.zones.name_back ? 24 : NAMES.at[k].wide;   /* on hi-vis it stays between the reflective strips */
+  const nameWide = k => Math.min(NAMES.at[k].wide, spots()[k][2]);   /* on hi-vis it stays between the reflective strips */
+  const nameBox = k => ({ x: spots()[k][0], y: spots()[k][1], w: nameWide(k), h: NAMES.at[k].high });
   const COLUMN = /^((first|last|full|staff|employee)? ?names?|surnames?|staff|person|people|employees?|((t-?)?shirt |garment )?sizes?|qty|quantity|how many|number|no\.?)$/i;
   let list = [], show = 0, lastList = '';
-  const esc = t => t.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   const first = t => esc(t).replace(/^[A-Z][a-z ]{4,22}:/, '<b>$&</b>');   /* the words that say how urgent it is, in bold (VEFiles.tell does the same) */
   /* "large", "X-Large", "XXL" and "(2xl)" are sizes as well */
   const sizeOf = t => {
@@ -701,11 +1008,14 @@
     $('#se-sizes-from').hidden = !on;
   }
   const named = () => !state.naming ? 0 : list.length ? list.reduce((n, x) => n + (x.name && x.size ? x.many : 0), 0) : totalUnits();
-  /* a name goes where there is no logo: the place they picked, else the other one */
-  const nameFits = k => !state.placements.has(k) && !(k === 'right_chest' && state.placements.has('large_front'));
+  /* a name goes where there is no graphic: the place they picked, else the other one. What is on the middle of the back moves down for it (spotAt) */
+  const nameFits = k => {
+    const b = nameBox(k), v = place(k).view, E = 0.001;
+    return on(v).length < (face(v).count || 99) && !on(v).some(g => g.spot !== 'centre_back' && Math.abs(g.x - b.x) < (g.w + b.w) / 2 + GAP - E && g.y < b.y + b.h + GAP - E && g.y + high(g) > b.y - GAP + E);
+  };
   const nameSpot = () => [state.nameAt, 'right_chest', 'upper_back'].find(nameFits) || '';
-  const nameInk = () => state.nameInk || (light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.23 ? 'black' : 'white');
-  const FULL = 'Fix this first: there’s no room left for a name. Your logo is on the front and on the upper back, so take one of them off.';
+  const nameInk = () => state.nameInk || (light(rgb(ground())) > 0.23 ? 'black' : 'white');
+  const FULL = 'Fix this first: there’s no room left for a name. Move a graphic off the right chest or the upper back.';
   /* what still has to be put right before the names can be ordered */
   function namesWrong() {
     const bad = list.filter(x => x.bad), b = bad[0];
@@ -715,37 +1025,37 @@
     if (b) return 'Fix this first: line ' + b.n + ', “' + (b.raw.length > 40 ? b.raw.slice(0, 38).trim() + '…' : b.raw) + '”. ' + b.bad + (bad.length > 1 ? ' ' + (bad.length - 1) + (bad.length > 2 ? ' more lines need' : ' more line needs') + ' a look too.' : '');
     return named() ? '' : 'Still to do: put a name in front of a size, like Dan, M. Your list has only sizes so far. Or choose No names.';
   }
-  const fill = (el, html) => { if (el.dataset.said !== html) { el.dataset.said = html; el.innerHTML = html; } };
-  /* the block on the page. Runs with every drawing, so it always goes with the garment on show */
+  /* the block on the page. Runs with every change, so it always goes with the garment on show */
   function showNames() {
     const on = state.naming, spot = nameSpot(), ink = nameInk(), wrong = on && list.length ? namesWrong() : on && !spot ? FULL : '';
     const pill = (k, v, t, act, off) => '<button type="button" class="se-preset' + (act ? ' is-active' : '') + '" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + act + '"' + (off ? ' disabled' : '') + '>' + t + '</button>';
     const full = !spot && !on, cards = namingWrap.querySelectorAll('.se-fcard');
-    cards.forEach(b => { const a = (b.dataset.key === 'yes') === on; b.classList.toggle('is-active', a); b.setAttribute('aria-pressed', a); });
-    cards[1].disabled = full; cards[1].querySelector('.sub').textContent = full ? 'No room left: your logo is on the front and on the upper back' : '£' + NAMES.price + ' a garment, from your list';
-    $('#se-naming-more').hidden = !on; $('#se-legend').textContent = on ? 'Where your logo and the name go' : 'Where your logo goes';
+    pressed(namingWrap, on ? 'yes' : 'no');
+    cards[1].disabled = full; cards[1].querySelector('.sub').textContent = full ? 'No room left: move a graphic off the right chest or the upper back' : '£' + NAMES.price + ' a garment, from your list';
+    $('#se-naming-more').hidden = !on;
     spotWas = on ? spot : '';
     if (!on) return;
     const again = !namesIn.value.trim() && lastList;
     fill($('#se-names-tip'), wrong ? first(wrong) : again ? 'For the same people again? <button type="button" class="se-swap" data-k="again">Use your last list</button>' : ''); $('#se-names-tip').hidden = !wrong && !again;
     fill($('#se-names-read'), list.map((x, i) => { const t = (i + 1) + '. ' + (x.name ? esc(x.name) : 'No name') + ' · ' + x.size + (x.many > 1 ? ' × ' + x.many : ''); return x.bad ? '' : x.name ? pill('show', i, t, i === show) : '<span class="se-preset">' + t + '</span>'; }).join(''));
-    fill($('#se-name-at'), Object.keys(NAMES.at).map(k => pill('nameAt', k, NAMES.at[k].say + (nameFits(k) ? ', up to ' + nameWide(k) + ' cm wide' : k === 'right_chest' && state.placements.has('large_front') ? ': the large front print is there' : ': your logo is there'), k === spot, !nameFits(k))).join(''));
+    fill($('#se-name-at'), Object.keys(NAMES.at).map(k => pill('nameAt', k, NAMES.at[k].say + (nameFits(k) ? ', up to ' + nameWide(k) + ' cm wide' : ': a graphic is there'), k === spot, !nameFits(k))).join(''));
     fill($('#se-name-ink'), ['white', 'black'].map(k => pill('nameInk', k, k === 'white' ? 'White' : 'Black', k === ink)).join(''));
-    const a = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))), b = light(ink === 'white' ? [255, 255, 255] : [17, 17, 17]), lost = Math.max(a, b) / Math.min(a, b) < 1.8, best = ink === 'white' ? 'black' : 'white';
-    fill($('#se-name-ink-tip'), lost ? '<b>Check this:</b> ' + ink + ' letters will be hard to read on ' + (ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow') + '. <button type="button" class="se-swap" data-k="nameInk" data-v="' + best + '">Print them in ' + best + '</button>' : ''); $('#se-name-ink-tip').hidden = !lost;
+    const a = light(rgb(ground())), b = light(ink === 'white' ? [255, 255, 255] : [17, 17, 17]), lost = Math.max(a, b) / Math.min(a, b) < 1.8, best = ink === 'white' ? 'black' : 'white';
+    fill($('#se-name-ink-tip'), lost ? '<b>Check this:</b> ' + ink + ' letters will be hard to read on ' + onWhat() + '. <button type="button" class="se-swap" data-k="nameInk" data-v="' + best + '">Print them in ' + best + '</button>' : ''); $('#se-name-ink-tip').hidden = !lost;
   }
-  /* a name in the picture, to scale: as wide as its place at most, and no higher than high */
-  function letters(t, x, y, wide, high) {
-    ctx.font = '700 100px ' + NAMES.face;
-    ctx.font = '700 ' + Math.min(wide / ctx.measureText(t).width * 100, high / 0.7) + 'px ' + NAMES.face;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = nameInk() === 'white' ? '#FFFFFF' : '#111111'; ctx.fillText(t, x, y);
+  const onWhat = () => ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow';
+  /* a name in a picture, to scale: as wide as its place at most, and no higher than high */
+  function letters(c, t, x, y, wide, high) {
+    c.font = '700 100px ' + NAMES.face;
+    c.font = '700 ' + Math.min(wide / c.measureText(t).width * 100, high / 0.7) + 'px ' + NAMES.face;
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = nameInk() === 'white' ? '#FFFFFF' : '#111111'; c.fillText(t, x, y);
   }
   const sample = () => (list[show] && list[show].name || 'NAME').slice(0, NAMES.most);
-  const facing = () => { const v = nameSpot() === 'upper_back' ? 'back' : 'front'; if (state.naming && nameSpot() && state.view !== v) state.view = v; };   /* turn the garment to the name */
+  const facing = () => { if (state.naming && nameSpot()) state.view = place(nameSpot()).view; };   /* turn the garment to the name */
   namesIn.addEventListener('input', () => {
     readNames(); countNames();
     const n = namesIn.value.slice(0, namesIn.selectionStart).split('\n').length, at = list.findIndex(x => x.n === n && x.name); if (at > -1) show = at;   /* the garment shows the line being typed */
-    refreshPricing(); draw();
+    refresh();
   });
   $('#se-naming-more').addEventListener('click', (e) => {
     const b = e.target.closest('[data-k]'); if (!b) return;
@@ -754,48 +1064,123 @@
     else state[b.dataset.k] = b.dataset.v;
     if (b.dataset.k !== 'nameInk') facing();
     const box = b.parentNode, i = Array.from(box.children).indexOf(b);
-    syncViews(); refreshPricing(); ensureCurrentMockup(); showNames();
+    spotWas = ''; refresh(); ensureCurrentMockup();
     if (box.children[i]) box.children[i].focus({ preventScroll: true });
   });
-  // ---------- Front / Back view ----------
-  function placementShows(pl, view) { return pl.view === 'both' || pl.view === view; }
-  /* each tab shows how many placements sit on that view, so one out of sight isn't forgotten */
-  function syncViews() {
-    const zones = activeGarment().mockup.zones;   // a vest has no sleeve zones
-    /* so a sleeve print can't be bought for one */
-    placementWrap.querySelectorAll('.se-fcard').forEach(b => {
-      const ok = !!zones[b.dataset.key], p = CONFIG.placements.find(x => x.key === b.dataset.key);
-      b.hidden = !ok;
-      b.querySelector('.sub').textContent = zones.name_back && p.hivis || p.sub;   /* name_back: hi-vis, where we print between the reflective strips, never on them */
-    });
-    state.placements = placesOn(activeGarment());
-    placementWrap.querySelectorAll('.se-fcard').forEach(b => { const on = state.placements.has(b.dataset.key); b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
-    viewWrap.querySelectorAll('.se-view').forEach(b => {
-      const v = b.dataset.view, on = v === state.view;
-      const n = CONFIG.placements.filter(p => state.placements.has(p.key) && zones[p.key] && placementShows(p, v)).length;
-      const s = state.naming && nameSpot(), all = n + (s && v === (s === 'upper_back' ? 'back' : 'front') ? 1 : 0);
-      b.textContent = (v === 'back' ? 'Back' : 'Front') + (all ? ', ' + all + (all > 1 ? ' prints' : ' print') : '');
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on);
+
+  // ---------- Image helpers ----------
+  function readAsDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.onerror = () => rej(new Error('File read failed'));
+      r.readAsDataURL(file);
     });
   }
-  function setView(v) {
-    state.view = v;
-    syncViews();
-    ensureCurrentMockup();
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => rej(new Error('Image decode failed'));
+      img.src = src;
+    });
   }
-  viewWrap.addEventListener('click', (e) => {
-    const b = e.target.closest('.se-view');
-    if (b) setView(b.dataset.view);
+
+  // ---------- Will a graphic show on this garment? ----------
+  /* the logo at 96 px: its solid pixels, and whether all four corners are filled (a logo in a box) */
+  function logoInk(img) {
+    const w = 96, h = Math.max(2, Math.min(96, Math.round(96 * img.height / img.width) || 96)), c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, at = i => d[i * 4 + 3] > 120, ink = [];
+    for (let i = 0; i < w * h; i++) if (at(i)) ink.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+    return { ink, box: at(0) && at(w - 1) && at(w * h - w) && at(w * h - 1) };
+  }
+  const light = c => { const f = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2] + 0.05; };
+  /* a graphic as it will print: with its plain background or without it, in its own colours or all in one. null = there is nothing to show: no file yet, or one a browser can't open */
+  function look(g) {
+    const f = files[g.f], key = g.bg + g.tint; if (!f || !f.whole) return null;
+    if (f.made[key]) return f.made[key];
+    const art = !f.cut || g.bg === 'keep' ? f.whole : g.bg === 'all' ? VEFiles.cutout(f.whole, true).art : f.cut.art;
+    let out = art;
+    if (g.tint) {
+      const x = (out = document.createElement('canvas')).getContext('2d');
+      out.width = art.width; out.height = art.height;
+      x.drawImage(art, 0, 0, out.width, out.height); VEFiles.insides(art, out); x.globalCompositeOperation = 'source-in'; x.fillStyle = g.tint === 'white' ? '#FFFFFF' : '#111111'; x.fillRect(0, 0, out.width, out.height);
+    }
+    try { f.made['ink' + key] = logoInk(out); } catch (e) {}
+    return (f.made[key] = out);
+  }
+  /* the shape changed (its background came off): as large as it was, in the same place */
+  function reshape(g) {
+    const a = look(g), l = long(g); if (!a) return;
+    g.r = a.width / a.height; g.w = g.r >= 1 ? l : l * g.r;
+    const m = face(g.v).most; g.w = Math.min(g.w, widest(g.r, m[0], m[1]));
+    const p = room(g, g.x, g.y, g.w); if (p) Object.assign(g, { x: p.x, y: p.y });
+    g.spot = spotOf(g); chose(g);
+  }
+  /* what is happening to the graphic, and one tap to have it the other way */
+  function logoTip(g) {
+    const f = files[g.f], a = look(g), L = a && f.made['ink' + g.bg + g.tint], cut = f && f.cut, say = [], under = light(rgb(ground()));
+    const tap = (k, v, t) => ' <button type="button" class="se-swap" data-k="' + k + '" data-v="' + v + '">' + t + '</button>';
+    if (L && cut) {
+      if (g.bg === 'keep') say.push('This one prints with its background, as a box.' + tap('bg', 'off', 'Take the background off'));
+      else say.push((g.bg === 'all' ? 'We took the background off, inside the letters too.' : 'We took the plain background off.') + tap('bg', 'keep', 'Keep it')
+        + (cut.inside < 0.004 || (under > 0.75 && cut.white) || g.tint ? '' : g.bg === 'all' ? tap('bg', 'off', 'Put the inside back') : tap('bg', 'all', 'Take it out inside the letters too')));
+    } else if (L && f.boxed) say.push('This picture has a solid background, so it will print as a box. If you don’t want that, upload a PNG with a clear background or tell us in the notes.');
+    else if (f && !a) say.push('We can’t show this file here. We make it as large as fits in the box you see.');
+    const px = L ? Math.max(a.width, a.height) * (cut && g.bg !== 'keep' ? cut.up : 1) : 0;
+    if (px && !f.sharp && px / long(g) < 28.5) say.push('This picture is small (' + f.px + ' px), so it may look soft printed this large. A bigger picture or a PDF is safer.');
+    if (g.tint) say.push('It prints all in ' + g.tint + '.' + tap('tint', '', 'Use its own colours'));
+    if (L && L.ink.length && !L.box) {
+      const lost = L.ink.filter(p => { const a = light(p); return Math.max(a, under) / Math.min(a, under) < 1.5; }).length / L.ink.length, best = under > 0.23 ? 'black' : 'white';
+      if (lost > 0.12) say.push('Part of it is close to ' + onWhat() + ' and will be hard to see.' + (g.tint === best ? '' : tap('tint', best, 'Print it all in ' + best)));
+    }
+    if (say.length) say[0] = '<b>Check this:</b> ' + say[0][0].toLowerCase() + say[0].slice(1);
+    fill($('#se-logo-tip'), say.join('<br>')); $('#se-logo-tip').hidden = !say.length;
+  }
+  $('#se-logo-tip').addEventListener('click', (e) => {
+    const b = e.target.closest('.se-swap'), g = chosen(); if (!b) return;
+    g[b.dataset.k] = b.dataset.v; if (g.bg === 'keep') g.tint = '';
+    if (b.dataset.k === 'bg') reshape(g);
+    refresh();
+    const next = $('#se-logo-tip .se-swap'); if (next) next.focus({ preventScroll: true });
   });
 
+  // ---------- As they left it ----------
+  const keyed = CONFIG.garments.some(g => g.key === last.garmentKey);
+  if (keyed) {
+    KEEP.forEach(k => { if (last[k] != null) state[k] = last[k]; });
+    notesIn.value = last.notes || '';
+    lastId = Math.max(0, ...state.graphics.map(g => g.id));
+    /* a design from when there was one logo: that logo, in each of its places */
+    if (!last.graphics) {
+      state.graphics = (last.placements || []).filter(k => spots()[k]).map(k => Object.assign(blank(k), { f: 'f1', bg: last.logoBg || '', tint: last.logoTint || '' }));
+      last.files = { f1: null };
+    }
+  }
+  if (!last.files) last.files = {};
+  /* a link can open the page ready set: ?start=tee-front, or ?own=1 for their own garments. Only once: it leaves the address, so a refresh keeps what they changed since */
+  const START = { 'tee-front': 'tshirt', 'hoodie-front': 'hoodie' }, ready = CONFIG.garments.find(g => g.key === START[ask.get('start')]);
+  if (ready) {
+    if (state.garmentKey !== ready.key) { const c = ready.colours.find(c => c.code === state.colourCode) || ready.colours[0]; Object.assign(state, { garmentKey: ready.key, colourCode: c.code, colourHex: c.hex, colourName: c.name }); }
+    state.graphics = [blank('large_front')]; state.view = 'front';
+  }
+  if (ask.get('own')) state.own = true;
+  if (ready || ask.get('own')) { ask.delete('start'); ask.delete('own'); try { history.replaceState(null, '', location.pathname + (String(ask) ? '?' + ask : '') + location.hash); } catch (e) {} }
+  if (!state.graphics.some(g => !g.off)) state.graphics = [blank('left_chest')];
+  state.graphics.forEach(g => { if (!g.last) chose(g); });
+  state.picked = chosen().id;
+  if (!face(state.view)) state.view = 'front';
+  CONFIG.sizes.forEach(s => { state.sizes[s.key] = state.sizes[s.key] | 0; });
+  namesIn.value = state.names;
+
   // ---------- Build UI: cards ----------
-  function buildFcards(wrap, items, activeKey, multi) {
+  function buildFcards(wrap, items) {
     items.forEach(it => {
       const b = document.createElement('button');
       b.type = 'button';
-      const isActive = multi ? state.placements.has(it.key) : (it.key === activeKey);
-      b.className = 'se-fcard' + (multi ? ' is-multi' : '') + (isActive ? ' is-active' : '');
+      b.className = 'se-fcard';
       b.dataset.key = it.key;
       b.innerHTML =
         '<span class="head">' + it.head + '</span>' +
@@ -804,15 +1189,23 @@
       wrap.appendChild(b);
     });
   }
-  buildFcards(garmentWrap,   CONFIG.garments,    state.garmentKey,    false);
-  buildFcards(decWrap,       CONFIG.decorations, state.decorationKey, false);
-  buildFcards(placementWrap, CONFIG.placements,  null,                true);
+  const pressed = (wrap, key) => wrap.querySelectorAll('.se-fcard').forEach(b => { const a = b.dataset.key === key; b.classList.toggle('is-active', a); b.setAttribute('aria-pressed', a); });
+  buildFcards(whoseWrap, [{ key: 'no', head: 'We supply them', sub: 'New garments, from the list below' }, { key: 'yes', head: 'I send my own', sub: 'You pay for the prints and the postage both ways' }]);
+  buildFcards(garmentWrap, CONFIG.garments);
+  buildFcards(decWrap,     CONFIG.decorations);
   const namingWrap = $('#se-naming');
-  buildFcards(namingWrap, [{ key: 'no', head: 'No names', sub: 'The same on every garment' }, { key: 'yes', head: 'A name on each', sub: '' }], '', false);
+  buildFcards(namingWrap, [{ key: 'no', head: 'No names', sub: 'The same on every garment' }, { key: 'yes', head: 'A name on each', sub: '' }]);
+  pressed(garmentWrap, state.garmentKey); pressed(decWrap, state.decorationKey);
   namingWrap.addEventListener('click', (e) => {
     const b = e.target.closest('.se-fcard'); if (!b || (b.dataset.key === 'yes') === state.naming) return;
-    state.naming = b.dataset.key === 'yes'; sayPlace('');
-    countNames(); facing(); syncViews(); refreshPricing(); showNames(); ensureCurrentMockup();
+    state.naming = b.dataset.key === 'yes'; spotWas = ''; sayPlace('');
+    countNames(); facing(); refresh(); ensureCurrentMockup();
+  });
+  CONFIG.placements.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'se-preset'; b.dataset.place = p.key;
+    b.innerHTML = p.head + '<small></small>';
+    placeWrap.appendChild(b);
   });
 
   // ---------- Build UI: garment colour swatches (rebuilt when garment changes) ----------
@@ -876,19 +1269,20 @@
     }
     return { tier: chosen, idx };
   }
+  /* what a graphic costs on one garment: by its size, either way round. On a sleeve always the same */
+  function costOf(g) {
+    const P = CONFIG.prints, w = Math.round(g.w * 10) / 10, h = Math.round(high(g) * 10) / 10;
+    if (isSleeve(g.v)) return P.sleeve;
+    return (P.bySize.find(b => (w <= b.box[0] && h <= b.box[1]) || (h <= b.box[0] && w <= b.box[1])) || P.bySize[P.bySize.length - 1]).price;
+  }
   function placementsPrice() {
-    let p = 0;
-    state.placements.forEach(key => {
-      const pl = CONFIG.placements.find(x => x.key === key);
-      if (pl) p += pl.price;
-    });
-    return p;
+    return state.graphics.reduce((p, g) => p + (g.off ? 0 : costOf(g)), 0);
   }
   function unitPriceForSize(sizeKey) {
     const g = activeGarment();
     const d = activeDecoration();
     const sz = CONFIG.sizes.find(s => s.key === sizeKey);
-    const garmentCost = g.base + (sz ? sz.extra : 0);
+    const garmentCost = state.own ? 0 : g.base + (sz ? sz.extra : 0);   /* their own garments: only the prints */
     const decoCost = placementsPrice() * d.mult;
     return garmentCost + decoCost;
   }
@@ -911,7 +1305,7 @@
   /* raw total for q garments. Marginal bands, like the banner and the designer engine: a tier
      only applies to the garments inside it. Applied to the whole order, 25 cost less than 24
      and the next few added next to nothing. */
-  function rawTotal(q) {
+  function printsTotal(q) {
     const unit = averageUnit(), T = CONFIG.tiers;
     let total = 0;
     for (let i = 0; i < T.length && q >= T[i].min; i++) {
@@ -920,46 +1314,74 @@
     }
     return total + setUp();
   }
+  /* ---- their own garments: the parcel back to them ---- */
+  const OWN = CONFIG.own;
+  let rest = { total: 0, own: 0, paid: 0 };   /* what else is in their cart: its price, how many of their own garments, and the return postage in its price */
+  const parcel = n => { const p = OWN.post.find(p => n <= p.to); return p ? p.price : null; };
+  /* { due: the parcel back, less what the cart has paid for it already, inside: the part that has to go in the price }. Under the sum for free delivery the checkout asks for
+     one delivery: that one pays for the parcel, so nobody is asked for it twice. null = more garments than we have a price for */
+  function postage(q, money) {
+    const all = parcel(rest.own + q); if (all == null) return null;
+    const due = Math.max(0, all - rest.paid), free = rest.total + money + due >= OWN.checkout.freeFrom - 0.004;
+    return { due, inside: free ? due : Math.max(0, due - OWN.checkout.delivery) };
+  }
+  function rawTotal(q) {
+    const money = printsTotal(q), p = state.own && q > 0 && postage(q, money);
+    return money + (p ? p.inside : 0);
+  }
   /* { qty, each, total, variant }: one cart line of qty x the price each, null variant = quote */
+  const priceOf = n => state.own && !postage(n, 0) ? { qty: n, each: 0, total: 0, variant: null } : VEPiece.quote(rawTotal, n);
   function quote() {
     const qty = totalUnits();
-    return qty ? VEPiece.quote(rawTotal, qty) : { qty: 0, each: 0, total: 0, variant: null };
+    return qty ? priceOf(qty) : { qty: 0, each: 0, total: 0, variant: null };
   }
   /* what the page shows: the order, or one garment while no sizes are picked yet */
-  const shown = () => totalUnits() ? quote() : VEPiece.quote(rawTotal, 1);
-  /* what a choice adds, under its name. Before any sizes are picked the page prices one garment, and that sits on the
+  const shown = () => totalUnits() ? quote() : priceOf(1);
+  /* what a choice adds, under its name: set() makes it, and everything is put back. Before any sizes are picked the page prices one garment, and that sits on the
      minimum, so a dearer choice would read "Same price": say the most it can add to each garment instead */
-  function adds(set, undo) {
-    const was = shown().total, unit = averageUnit(); set();
-    const more = shown().total - was, each = averageUnit() - unit; undo();
-    if (totalUnits() || Math.abs(each) < .005) return VEFiles.worth(more);
-    return 'Up to ' + VEFiles.worth(each) + ' each';
+  function adds(set) {
+    const was = Object.assign({}, state), before = shown().total, unit = averageUnit();
+    state.graphics = state.graphics.map(g => Object.assign({}, g)); set();
+    const more = shown().total - before, each = averageUnit() - unit, sized = totalUnits(); Object.assign(state, was);
+    return sized || Math.abs(each) < .005 ? VEFiles.worth(more) : 'Up to ' + VEFiles.worth(each) + ' each';
   }
   function refreshPricing() {
     const q = quote(), now = shown();
-    const qty = q.qty;
-    VEFiles.keep('workwear', settings());
+    const qty = q.qty, byHand = qty > 0 && !q.variant, post = state.own && postage(qty || 1, printsTotal(qty || 1)), later = post ? post.due - post.inside : 0;   /* later: the part of the parcel back that the checkout asks for */
     sizeTotalEl.textContent = qty;
-    unitOut.textContent = qty ? neat(q.each) : 'for one garment';
-    unitOut.classList.toggle('is-one', !qty);
+    unitOut.textContent = byHand && !q.total ? (state.own ? 'over ' + OWN.post[OWN.post.length - 1].to + ' of your own garments' : 'we price this by hand') : qty ? neat(q.each) : 'for one garment';
+    unitOut.classList.toggle('is-one', !qty || (byHand && !q.total));
     $('#se-each-lab').textContent = qty ? 'Price each' : 'Price';
-    totOut.textContent  = neat(now.total);
-    if (qty) unitOut.dataset.n = qty; else delete unitOut.dataset.n;   /* the bar on a phone reads "10 × £1.66 each" */
+    totOut.textContent  = byHand && !q.total ? 'By quote' : neat(now.total);
+    if (qty && q.total) unitOut.dataset.n = qty; else delete unitOut.dataset.n;   /* the bar on a phone reads "10 × £1.66 each" */
     document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
-    const swaps = (g, places) => { const had = state.garmentKey, was = state.placements; return adds(() => { state.garmentKey = g.key; state.placements = places; }, () => { state.garmentKey = had; state.placements = was; }); };
-    garmentWrap.querySelectorAll('.se-fcard').forEach(b => { const k = b.dataset.key, had = state.garmentKey; b.querySelector('.pct').textContent = k === had ? '' : swaps(CONFIG.garments.find(g => g.key === k), placesOn(CONFIG.garments.find(g => g.key === k))); });
-    placementWrap.querySelectorAll('.se-fcard').forEach(b => {
-      const k = b.dataset.key;
-      b.querySelector('.pct').textContent = state.placements.has(k) ? '' : swaps(activeGarment(), picked(k));
+    cartBtn.firstElementChild.textContent = byHand ? 'Ask for a Quote' : VEFiles.swapping() ? 'Save the Change' : 'Add to Cart';
+    garmentWrap.querySelectorAll('.se-fcard').forEach(b => { const k = b.dataset.key; b.querySelector('.pct').textContent = state.own || k === state.garmentKey ? '' : adds(() => { state.garmentKey = k; refit(); }); });
+    /* what each graphic adds. One on its own has nothing to be compared with: what it costs on a garment */
+    const lone = state.graphics.filter(g => !g.off).length === 1;
+    state.graphics.forEach((g, i) => {
+      card(g.id).querySelector('.pct').textContent = g.off || (byHand && !q.total) ? '' : !qty || lone ? neat(costOf(g)) + ' each' : adds(() => { state.graphics[i].off = true; }).replace('−', '+').replace('Same price', 'Included');
     });
-    namingWrap.querySelectorAll('.se-fcard').forEach(b => { const yes = b.dataset.key === 'yes', had = state.naming; b.querySelector('.pct').textContent = yes === had || (yes && !nameSpot()) ? '' : adds(() => { state.naming = yes; }, () => { state.naming = had; }); });
-    $('#se-first').textContent = (setUp() > 0.005 ? 'One garment costs ' + neat(VEPiece.quote(rawTotal, 1).total) + ' because it covers setting up your logo. Every extra one adds about ' + neat(averageUnit()) + '. ' : '') + 'The more you order, the less each one costs.';
-    document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
-    const { idx } = tierFor(qty);
+    placeWrap.querySelectorAll('.se-preset').forEach(b => {
+      const g = Object.assign({}, chosen());
+      b.querySelector('small').textContent = spots()[b.dataset.place] && put(g, b.dataset.place) ? neat(costOf(g)) : '';
+    });
+    namingWrap.querySelectorAll('.se-fcard').forEach(b => { const yes = b.dataset.key === 'yes'; b.querySelector('.pct').textContent = yes === state.naming || (yes && !nameSpot()) ? '' : adds(() => { state.naming = yes; }); });
+    $('#se-first').textContent = byHand ? '' : (setUp() > 0.005 ? 'One garment costs ' + neat(priceOf(1).total) + ' because it covers setting up your graphics. Every extra one adds about ' + neat(averageUnit()) + '. ' : '') + 'The more you order, the less each one costs.';
+    document.getElementById('se-post').textContent = VEFiles.post(q.qty && !state.own ? q.total : 0);
+    /* their own: the prints and the parcel back, each on a line of its own */
+    const bar = $('.ve-paybar .se-summary'), bill = $('#se-bill');
+    bill.hidden = !state.own || !qty || !post;
+    if (!bill.hidden) fill(bill, [['Prints on ' + qty + (qty > 1 ? ' garments' : ' garment'), neat(now.total - post.inside)],
+      ['Return postage' + (rest.own ? ', with what is in your cart' : '') + (later && post.inside ? ', ' + neat(later) + ' of it as the delivery at checkout' : later ? ', paid as the delivery at checkout' : ''), post.due ? fmt(post.due) : 'Paid already'],
+      ['All together', fmt(now.total + later)]].map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join(''));
+    bar.dataset.own = !state.own || !post ? '' : later ? fmt(now.total + later) + ' with return postage' : post.due ? 'Includes ' + fmt(post.due) + ' return postage' : 'Return postage is paid already';
+    const { idx } = tierFor(qty), steps = state.own ? [1].concat(CONFIG.tiers.map(t => t.min), OWN.post.map(p => p.to)).filter((n, i, all) => all.indexOf(n) === i && n <= OWN.post[OWN.post.length - 1].to).sort((a, b) => a - b) : CONFIG.tiers.map(t => t.min);
     tierWrap.querySelectorAll('.se-tier').forEach(el => {
-      const i = Number(el.dataset.idx), n = CONFIG.tiers[i].min, p = VEPiece.quote(rawTotal, n);
-      el.classList.toggle('is-active', i === idx && qty > 0);
-      el.innerHTML = !p.variant ? '<b>' + n + '</b><span>by quote</span>' : n > 1 ? '<b>' + n + ' at ' + neat(p.each) + ' each</b><span>' + neat(p.total) + ' in total</span>' : '<b>1 for ' + neat(p.total) + '</b>';
+      const i = Number(el.dataset.idx), n = steps[i]; el.hidden = !n; if (!n) return;
+      const p = priceOf(n), back = state.own && postage(n, printsTotal(n)), all = p.total + (back ? back.due - back.inside : 0);
+      el.classList.toggle('is-active', !state.own && i === idx && qty > 0);
+      el.innerHTML = !p.variant ? '<b>' + n + '</b><span>by quote</span>' : state.own ? '<b>' + n + ' for ' + neat(all) + '</b><span>' + (n > 1 ? neat(Math.round(all / n * 100) / 100) + ' each, ' : '') + 'with return postage</span>' : n > 1 ? '<b>' + n + ' at ' + neat(p.each) + ' each</b><span>' + neat(p.total) + ' in total</span>' : '<b>1 for ' + neat(p.total) + '</b>';
     });
     // Tint size cells with units
     sizesWrap.querySelectorAll('.se-size-cell').forEach(cell => {
@@ -967,310 +1389,158 @@
     });
   }
 
-  // ---------- Image helpers ----------
-  function readAsDataURL(file) {
-    return new Promise((res, rej) => {
-      const r = new FileReader();
-      r.onload = e => res(e.target.result);
-      r.onerror = () => rej(new Error('File read failed'));
-      r.readAsDataURL(file);
-    });
-  }
-  function loadImage(src) {
-    return new Promise((res, rej) => {
-      const img = new Image();
-      img.onload = () => res(img);
-      img.onerror = () => rej(new Error('Image decode failed'));
-      img.src = src;
-    });
-  }
-
-  // ---------- Will the logo show on this garment? ----------
-  /* the logo at 96 px: its solid pixels, and whether all four corners are filled (a logo in a box) */
-  function logoInk(img) {
-    const w = 96, h = Math.max(2, Math.min(96, Math.round(96 * img.height / img.width) || 96)), c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
-    const d = x.getImageData(0, 0, w, h).data, at = i => d[i * 4 + 3] > 120, ink = [];
-    for (let i = 0; i < w * h; i++) if (at(i)) ink.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
-    return { ink, box: at(0) && at(w - 1) && at(w * h - w) && at(w * h - 1) };
-  }
-  const light = c => { const f = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2] + 0.05; };
-  /* the logo as it will print: with its plain background or without it, in its own colours or all in one */
-  function logoUp() {
-    const cut = state.cut, art = !cut || state.logoBg === 'keep' ? state.whole : state.logoBg === 'all' ? (cut.bare = cut.bare || VEFiles.cutout(state.whole, true).art) : cut.art;
-    state.image = art;
-    if (art && state.logoTint && !(cut ? state.logoBg === 'keep' : state.boxed)) {
-      const c = document.createElement('canvas'), x = c.getContext('2d');
-      c.width = art.width; c.height = art.height;
-      x.drawImage(art, 0, 0, c.width, c.height); VEFiles.insides(art, c); x.globalCompositeOperation = 'source-in'; x.fillStyle = state.logoTint === 'white' ? '#FFFFFF' : '#111111'; x.fillRect(0, 0, c.width, c.height);
-      state.image = c;
-    } else state.logoTint = '';
-    try { state.logoInk = art ? logoInk(state.image) : null; } catch (e) { state.logoInk = null; }
-  }
-  /* what is happening to the logo, and one tap to have it the other way */
-  function logoTip() {
-    const tip = document.getElementById('se-logo-tip'), g = [1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16)), L = state.image && state.logoInk, cut = state.cut, say = [];
-    const tap = (k, v, t) => ' <button type="button" class="se-swap" data-k="' + k + '" data-v="' + v + '">' + t + '</button>', pale = light(g) > 0.75;
-    if (L && cut) {
-      if (state.logoBg === 'keep') say.push('Your logo prints with its background, as a box.' + tap('logoBg', 'off', 'Take the background off'));
-      else say.push((state.logoBg === 'all' ? 'We took the background off, inside the letters too.' : 'We took the plain background off.') + tap('logoBg', 'keep', 'Keep it')
-        + (cut.inside < 0.004 || (pale && cut.white) || state.logoTint ? '' : state.logoBg === 'all' ? tap('logoBg', 'off', 'Put the inside back') : tap('logoBg', 'all', 'Take it out inside the letters too')));
-    } else if (L && state.boxed) say.push('This picture has a solid background, so it will print as a box. If you don’t want that, upload a PNG with a clear background or tell us in the notes.');
-    const big = ['large_front', 'centre_back'].some(k => state.placements.has(k)), px = L && state.whole ? Math.max(state.whole.width, state.whole.height) : 0;
-    if (big && px && px < 800 && !/svg/i.test(state.file ? state.file.type || state.file.name : '')) say.push('This picture is small (' + state.whole.width + ' × ' + state.whole.height + ' px), so it may look soft printed this large. A bigger picture or a PDF is safer.');
-    if (state.logoTint) say.push('Your logo prints all in ' + state.logoTint + '.' + tap('logoTint', '', 'Use its own colours'));
-    if (L && L.ink.length && !L.box) {
-      const lost = L.ink.filter(p => { const a = light(p), b = light(g); return Math.max(a, b) / Math.min(a, b) < 1.5; }).length / L.ink.length, best = light(g) > 0.23 ? 'black' : 'white';
-      if (lost > 0.12) say.push('Part of your logo is close to ' + (ground() === state.colourHex ? state.colourName.toLowerCase() : 'hi-vis yellow') + ' and will be hard to see.' + (state.logoTint === best ? '' : tap('logoTint', best, 'Print it all in ' + best)));
+  // ---------- The list of graphics, and what can be changed on the chosen one ----------
+  const card = id => graphicWrap.querySelector('.se-fcard[data-key="' + id + '"]');
+  const many = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+  function showGraphics() {
+    const gs = state.graphics, g = chosen(), ids = gs.map(x => x.id).join();
+    if (graphicWrap.dataset.ids !== ids) {
+      graphicWrap.dataset.ids = ids;
+      graphicWrap.querySelectorAll('.se-fcard').forEach(b => b.remove());
+      gs.forEach(x => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'se-fcard'; b.dataset.key = x.id;
+        b.innerHTML = '<canvas class="pic" width="128" height="96" aria-hidden="true"></canvas><span class="head"></span><span class="sub"></span><span class="pct"></span>';
+        graphicWrap.append(b);
+      });
     }
-    if (say.length) say[0] = '<b>Check this:</b> ' + say[0][0].toLowerCase() + say[0].slice(1);
-    const html = say.join('<br>');
-    if (tip.dataset.said !== html) { tip.dataset.said = html; tip.innerHTML = html; }
-    tip.hidden = !say.length;
+    pressed(graphicWrap, String(g.id));
+    gs.forEach((x, i) => {
+      const b = card(x.id), c = b.firstChild.getContext('2d'), a = look(x), lost = x.f && !files[x.f] && (last.files[x.f] || [])[0];
+      b.querySelector('.head').textContent = (i + 1) + '. ' + title(x);
+      b.querySelector('.sub').textContent = (x.off ? 'Off for now' : sizeSay(x)) + ', ' + (nameOf(x) || (lost ? 'add ' + lost + ' again' : 'no file yet'));
+      c.fillStyle = ground(); c.fillRect(0, 0, 128, 96);
+      if (a) { const k = Math.min(108 / a.width, 76 / a.height), w = a.width * k, h = a.height * k; c.drawImage(a, 64 - w / 2, 48 - h / 2, w, h); }
+      else { const k = Math.min(100 / x.r, 64) , w = k * x.r, h = k; c.strokeStyle = marker(); c.lineWidth = 3; c.setLineDash([8, 6]); c.strokeRect(64 - w / 2, 48 - h / 2, w, h); c.setLineDash([]); }
+    });
+    if (card(g.id).nextSibling !== panel) card(g.id).after(panel);
+    placeWrap.querySelectorAll('.se-preset').forEach(b => { const a = b.dataset.place === g.spot && !g.off; b.hidden = !spots()[b.dataset.place]; b.classList.toggle('is-active', a); b.setAttribute('aria-pressed', a); });
+    showSize(g);
+    $('#se-gr-file').textContent = nameOf(g) ? 'Change file' : 'Add file';
+    $('#se-upload-say').textContent = gs.some(x => x.f) ? 'Upload another graphic' : 'Upload graphics';
+    $('#se-graphics-many').textContent = gs.filter(x => x.f).length ? many(gs.length, 'print') + ' of up to ' + CONFIG.prints.most : 'up to ' + CONFIG.prints.most;
+    logoTip(g);
   }
-  $('#se-logo-tip').addEventListener('click', (e) => {
-    const b = e.target.closest('.se-swap'); if (!b) return;
-    state[b.dataset.k] = b.dataset.v;
-    logoUp(); refreshPricing(); draw();
-    const next = $('#se-logo-tip .se-swap'); if (next) next.focus({ preventScroll: true });
+  function showSize(g) {
+    $('#se-gr-cm').textContent = sizeSay(g);
+    slider.min = CONFIG.prints.smallest; slider.max = half(longest(g)); slider.value = long(g); slider.setAttribute('aria-valuetext', sizeSay(g));
+    const w = where(g).join(', '); $('#se-gr-where').textContent = w[0].toUpperCase() + w.slice(1) + '.';
+  }
+  /* everything on the page goes by what is in "state" */
+  function refresh() {
+    if (note.back) note('');   /* "Put it back" is for the last change only */
+    settle();
+    if (state.naming && spotWas && nameSpot() !== spotWas) sayPlace(placeSaid);   /* the names had to move */
+    VEFiles.keep('workwear', settings());
+    syncViews(); showGraphics(); showNames(); showOwn(); refreshPricing(); draw();
+  }
+  function syncViews() {
+    if (!face(state.view)) state.view = 'front';
+    viewWrap.querySelectorAll('.se-view').forEach(b => {
+      const v = b.dataset.view, act = v === state.view, s = state.naming && nameSpot(), n = on(v).length + (s && place(s).view === v ? 1 : 0);
+      b.hidden = !face(v);
+      b.textContent = SIDE[v] + (n ? ' (' + n + ')' : '');
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-pressed', act);
+    });
+  }
+  function setView(v) { state.view = v; refresh(); ensureCurrentMockup(); }
+  viewWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-view'); if (!b) return;
+    note(''); const there = on(b.dataset.view); if (there.length && chosen().v !== b.dataset.view) state.picked = there[0].id;
+    setView(b.dataset.view);
   });
-
-  // ---------- Garment silhouettes ----------
-  // Each shape draws a front or back view into a bounding box and returns
-  // a map of placement zones (x, y, w, h) in canvas coordinates so logos
-  // can be overlaid at the right spot. Only used if a mockup fails to load.
-  function drawGarment(c, shape, x, y, w, h, bodyFill, view) {
-    const isBack = view === 'back';
-    c.save();
-    c.fillStyle = bodyFill;
-    c.strokeStyle = 'rgba(0,32,92,0.4)';
-    c.lineWidth = 1.5;
-
-    const isLight = isLightHex(bodyFill);
-    const shade = isLight ? 'rgba(0,32,92,0.06)' : 'rgba(255,255,255,0.05)';
-    const zones = {};
-
-    // Common reference points
-    const cx = x + w / 2;
-    const shoulderY = y + h * 0.18;
-    const hemY = y + h * 0.96;
-
-    if (shape === 'hoodie' || shape === 'hoodie_zip') {
-      // Hood + body + sleeves
-      // Hood
-      c.beginPath();
-      c.moveTo(cx - w * 0.18, y + h * 0.05);
-      c.bezierCurveTo(cx - w * 0.05, y, cx + w * 0.05, y, cx + w * 0.18, y + h * 0.05);
-      c.lineTo(cx + w * 0.20, y + h * 0.22);
-      c.lineTo(cx - w * 0.20, y + h * 0.22);
-      c.closePath();
-      c.fill(); c.stroke();
-      // Body + sleeves
-      c.beginPath();
-      c.moveTo(x + w * 0.08, shoulderY);                    // left shoulder out
-      c.lineTo(x, y + h * 0.32);                            // left sleeve top
-      c.lineTo(x + w * 0.04, y + h * 0.62);                 // sleeve cuff start
-      c.lineTo(x + w * 0.15, y + h * 0.58);                 // sleeve cuff end
-      c.lineTo(x + w * 0.22, y + h * 0.35);                 // armpit
-      c.lineTo(x + w * 0.22, hemY);                         // side
-      c.lineTo(x + w * 0.78, hemY);                         // hem
-      c.lineTo(x + w * 0.78, y + h * 0.35);                 // side
-      c.lineTo(x + w * 0.85, y + h * 0.58);                 // sleeve cuff start
-      c.lineTo(x + w * 0.96, y + h * 0.62);                 // sleeve cuff end
-      c.lineTo(x + w, y + h * 0.32);                        // right sleeve top
-      c.lineTo(x + w * 0.92, shoulderY);                    // right shoulder
-      c.lineTo(x + w * 0.62, y + h * 0.22);                 // neckline right
-      c.lineTo(x + w * 0.38, y + h * 0.22);                 // neckline left
-      c.closePath();
-      c.fill(); c.stroke();
-      if (!isBack) {
-        // Pouch / pocket front (decorative)
-        c.fillStyle = shade;
-        c.beginPath();
-        c.moveTo(x + w * 0.30, y + h * 0.55);
-        c.lineTo(x + w * 0.70, y + h * 0.55);
-        c.lineTo(x + w * 0.68, y + h * 0.78);
-        c.lineTo(x + w * 0.32, y + h * 0.78);
-        c.closePath();
-        c.fill();
-        // Zip line if hoodie_zip
-        if (shape === 'hoodie_zip') {
-          c.strokeStyle = 'rgba(0,32,92,0.4)';
-          c.lineWidth = 1;
-          c.beginPath();
-          c.moveTo(cx, y + h * 0.22);
-          c.lineTo(cx, hemY);
-          c.stroke();
-        }
-        // Drawstrings
-        c.strokeStyle = isLight ? 'rgba(0,32,92,0.35)' : 'rgba(255,255,255,0.55)';
-        c.lineWidth = 1.5;
-        c.beginPath();
-        c.moveTo(x + w * 0.43, y + h * 0.22);
-        c.lineTo(x + w * 0.45, y + h * 0.36);
-        c.moveTo(x + w * 0.57, y + h * 0.22);
-        c.lineTo(x + w * 0.55, y + h * 0.36);
-        c.stroke();
-      }
-
-      // Zones
-      zones.left_chest   = { x: x + w * 0.27, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
-      zones.right_chest  = { x: x + w * 0.59, y: y + h * 0.30, w: w * 0.14, h: h * 0.10 };
-      if (shape === 'hoodie') zones.large_front = { x: x + w * 0.335, y: y + h * 0.325, w: w * 0.33, h: h * 0.22 };
-      zones.centre_back  = { x: x + w * 0.30, y: y + h * 0.32, w: w * 0.40, h: h * 0.35 };
-      zones.upper_back   = { x: x + w * 0.28, y: y + h * 0.26, w: w * 0.44, h: h * 0.08 };
-      zones.left_sleeve  = { x: x + w * 0.04, y: y + h * 0.40, w: w * 0.13, h: h * 0.10 };
-      zones.right_sleeve = { x: x + w * 0.83, y: y + h * 0.40, w: w * 0.13, h: h * 0.10 };
-
-    } else if (shape === 'tshirt' || shape === 'polo') {
-      // Short-sleeve tee body
-      c.beginPath();
-      c.moveTo(x + w * 0.10, shoulderY);                    // left shoulder
-      c.lineTo(x, y + h * 0.30);                            // sleeve outer
-      c.lineTo(x + w * 0.10, y + h * 0.40);                 // sleeve hem
-      c.lineTo(x + w * 0.22, y + h * 0.36);                 // armpit
-      c.lineTo(x + w * 0.20, hemY);                         // side
-      c.lineTo(x + w * 0.80, hemY);                         // hem
-      c.lineTo(x + w * 0.78, y + h * 0.36);                 // armpit
-      c.lineTo(x + w * 0.90, y + h * 0.40);                 // sleeve hem
-      c.lineTo(x + w, y + h * 0.30);                        // sleeve outer
-      c.lineTo(x + w * 0.90, shoulderY);                    // right shoulder
-      // Neckline
-      if (shape === 'polo' && !isBack) {
-        c.lineTo(x + w * 0.62, y + h * 0.21);
-        c.lineTo(x + w * 0.55, y + h * 0.32);               // collar V right
-        c.lineTo(x + w * 0.45, y + h * 0.32);               // collar V left
-        c.lineTo(x + w * 0.38, y + h * 0.21);
-      } else {
-        c.bezierCurveTo(
-          x + w * 0.62, y + h * 0.20,
-          x + w * 0.38, y + h * 0.20,
-          x + w * 0.38, shoulderY
-        );
-      }
-      c.closePath();
-      c.fill(); c.stroke();
-      // Polo collar visualised
-      if (shape === 'polo' && !isBack) {
-        c.strokeStyle = 'rgba(0,32,92,0.4)';
-        c.lineWidth = 1.5;
-        c.beginPath();
-        c.moveTo(x + w * 0.38, y + h * 0.21);
-        c.lineTo(x + w * 0.30, y + h * 0.28);
-        c.moveTo(x + w * 0.62, y + h * 0.21);
-        c.lineTo(x + w * 0.70, y + h * 0.28);
-        c.stroke();
-        // Placket
-        c.beginPath();
-        c.moveTo(cx, y + h * 0.32);
-        c.lineTo(cx, y + h * 0.48);
-        c.stroke();
-      }
-
-      zones.left_chest   = { x: x + w * 0.26, y: y + h * 0.38, w: w * 0.14, h: h * 0.10 };
-      zones.right_chest  = { x: x + w * 0.60, y: y + h * 0.38, w: w * 0.14, h: h * 0.10 };
-      if (shape === 'tshirt') zones.large_front = { x: x + w * 0.29, y: y + h * 0.27, w: w * 0.42, h: h * 0.35 };
-      zones.centre_back  = { x: x + w * 0.28, y: y + h * 0.38, w: w * 0.44, h: h * 0.35 };
-      zones.upper_back   = { x: x + w * 0.26, y: y + h * 0.30, w: w * 0.48, h: h * 0.08 };
-      zones.left_sleeve  = { x: x + w * 0.02, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
-      zones.right_sleeve = { x: x + w * 0.85, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
-
-    } else if (shape === 'hivis_vest') {
-      // Sleeveless vest with reflective bands
-      c.beginPath();
-      c.moveTo(x + w * 0.15, shoulderY);
-      c.lineTo(x + w * 0.10, y + h * 0.35);
-      c.lineTo(x + w * 0.10, hemY);
-      c.lineTo(x + w * 0.90, hemY);
-      c.lineTo(x + w * 0.90, y + h * 0.35);
-      c.lineTo(x + w * 0.85, shoulderY);
-      c.bezierCurveTo(
-        x + w * 0.62, y + h * 0.20,
-        x + w * 0.38, y + h * 0.20,
-        x + w * 0.15, shoulderY
-      );
-      c.closePath();
-      c.fill(); c.stroke();
-      // Reflective bands — horizontal silver across torso
-      c.fillStyle = 'rgba(220,225,235,0.85)';
-      c.fillRect(x + w * 0.10, y + h * 0.55, w * 0.80, h * 0.06);
-      c.fillRect(x + w * 0.10, y + h * 0.72, w * 0.80, h * 0.06);
-      // Vertical bands on shoulders
-      c.fillRect(x + w * 0.30, y + h * 0.22, w * 0.05, h * 0.30);
-      c.fillRect(x + w * 0.65, y + h * 0.22, w * 0.05, h * 0.30);
-      // Zip line down centre
-      if (!isBack) {
-        c.strokeStyle = 'rgba(0,32,92,0.5)';
-        c.lineWidth = 1.5;
-        c.beginPath();
-        c.moveTo(cx, y + h * 0.24);
-        c.lineTo(cx, hemY);
-        c.stroke();
-      }
-
-      zones.left_chest   = { x: x + w * 0.36, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
-      zones.right_chest  = { x: x + w * 0.51, y: y + h * 0.30, w: w * 0.13, h: h * 0.10 };
-      zones.centre_back  = { x: x + w * 0.36, y: y + h * 0.33, w: w * 0.28, h: h * 0.20 };
-      zones.upper_back   = { x: x + w * 0.36, y: y + h * 0.24, w: w * 0.28, h: h * 0.08 };
-      // No sleeves
-      zones.left_sleeve  = null;
-      zones.right_sleeve = null;
-
-    } else if (shape === 'hivis_jacket') {
-      // Long-sleeve hi-vis bomber with reflective bands
-      c.beginPath();
-      c.moveTo(x + w * 0.08, shoulderY);
-      c.lineTo(x + w * 0.02, y + h * 0.32);
-      c.lineTo(x + w * 0.05, y + h * 0.70);
-      c.lineTo(x + w * 0.18, y + h * 0.68);
-      c.lineTo(x + w * 0.22, y + h * 0.40);
-      c.lineTo(x + w * 0.22, hemY);
-      c.lineTo(x + w * 0.78, hemY);
-      c.lineTo(x + w * 0.78, y + h * 0.40);
-      c.lineTo(x + w * 0.82, y + h * 0.68);
-      c.lineTo(x + w * 0.95, y + h * 0.70);
-      c.lineTo(x + w * 0.98, y + h * 0.32);
-      c.lineTo(x + w * 0.92, shoulderY);
-      c.lineTo(x + w * 0.62, y + h * 0.22);
-      c.lineTo(x + w * 0.38, y + h * 0.22);
-      c.closePath();
-      c.fill(); c.stroke();
-      // Reflective bands torso
-      c.fillStyle = 'rgba(220,225,235,0.85)';
-      c.fillRect(x + w * 0.22, y + h * 0.58, w * 0.56, h * 0.05);
-      c.fillRect(x + w * 0.22, y + h * 0.75, w * 0.56, h * 0.05);
-      // Reflective bands sleeves
-      c.fillRect(x + w * 0.02, y + h * 0.55, w * 0.20, h * 0.04);
-      c.fillRect(x + w * 0.78, y + h * 0.55, w * 0.20, h * 0.04);
-      // Collar
-      c.strokeStyle = 'rgba(0,32,92,0.4)';
-      c.lineWidth = 1.5;
-      c.beginPath();
-      c.moveTo(x + w * 0.38, y + h * 0.22);
-      c.lineTo(x + w * 0.42, y + h * 0.30);
-      c.lineTo(x + w * 0.58, y + h * 0.30);
-      c.lineTo(x + w * 0.62, y + h * 0.22);
-      c.stroke();
-      // Zip
-      if (!isBack) {
-        c.beginPath();
-        c.moveTo(cx, y + h * 0.30);
-        c.lineTo(cx, hemY);
-        c.stroke();
-      }
-
-      zones.left_chest   = { x: x + w * 0.27, y: y + h * 0.34, w: w * 0.14, h: h * 0.10 };
-      zones.right_chest  = { x: x + w * 0.59, y: y + h * 0.34, w: w * 0.14, h: h * 0.10 };
-      zones.centre_back  = { x: x + w * 0.28, y: y + h * 0.36, w: w * 0.44, h: h * 0.20 };
-      zones.upper_back   = { x: x + w * 0.26, y: y + h * 0.30, w: w * 0.48, h: h * 0.06 };
-      zones.left_sleeve  = { x: x + w * 0.03, y: y + h * 0.42, w: w * 0.16, h: h * 0.10 };
-      zones.right_sleeve = { x: x + w * 0.81, y: y + h * 0.42, w: w * 0.16, h: h * 0.10 };
+  /* choose one, and turn the garment to it */
+  function pick(g) { state.picked = g.id; if (!g.off && state.view !== g.v) { state.view = g.v; ensureCurrentMockup(); } refresh(); }
+  graphicWrap.addEventListener('click', (e) => { const b = e.target.closest('.se-fcard'); if (!b) return; note(''); pick(state.graphics.find(g => g.id === +b.dataset.key)); });
+  /* the chosen one to a usual place. Another one is on it? Then they change places. No room? Then as near as it can be */
+  placeWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-preset'), k = b && b.dataset.place, g = chosen(), from = g.spot, was = state.graphics.map(x => Object.assign({}, x)); if (!b) return;
+    const there = from && from !== k && on(place(k).view).find(o => o.id !== g.id && o.spot === k);
+    if (there) {
+      there.off = true;
+      if (put(g, k) && g.spot === k && put(there, from) && there.spot === from) { sayPlace(''); chose(g); chose(there); pick(g); note('They changed places: graphic ' + (state.graphics.indexOf(there) + 1) + ' is on the ' + headOf(from).toLowerCase() + ' now.'); return; }
+      state.graphics.forEach((x, i) => Object.assign(x, was[i]));
     }
-
-    c.restore();
-    return zones;
+    if (!put(g, k)) { note(noRoom(g, place(k).view)); return; }
+    sayPlace(''); chose(g); pick(g); note(g.spot === k ? '' : 'Another graphic is there, so this one sits next to it.');
+  });
+  const noRoom = (g, v) => { const f = face(v), n = f && f.count; return n && mates(Object.assign({}, g, { v })).length >= n ? 'Up to ' + many(n, 'print') + ' on this side, so enough bright fabric still shows.' : 'There is no room left on this side. Move or shrink another graphic first.'; };
+  /* true = it changed. If not, the picture says why */
+  function size(l) {
+    const g = chosen(), was = long(g), done = !g.off && resize(g, l);
+    if (done) { chose(g); sayPlace(''); }
+    else if (!g.off && Math.abs(l - was) > 0.01) note(l < was ? 'That is the smallest: ' + sizeSay(g) + '.' : was > longest(g) - 0.3 ? 'That is the largest we print here: ' + sizeSay(g) + '.' : 'There is no room to make it bigger here.');
+    refresh(); return done;
   }
+  slider.addEventListener('input', () => size(+slider.value));
+  panel.addEventListener('click', (e) => { const b = e.target.closest('[data-size]'); if (b) size(half(long(chosen())) + b.dataset.size / 2); });
+  [panel, tools].forEach(box => box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return;
+    if (b.dataset.do === 'copy') copy(); else if (b.dataset.do === 'remove') remove(); else { into = state.picked; fileInput.click(); }
+  }));
+  const LIMIT = () => 'Not added: up to ' + CONFIG.prints.most + ' graphics here. Need more? Ask for a clothing quote.';
+  /* the same graphic once more, on the place it is most often wanted next, or the first one that is free */
+  function copy() {
+    const g = chosen(), next = { left_chest: 'centre_back', right_chest: 'left_chest', large_front: 'centre_back', centre_back: 'left_chest', upper_back: 'left_chest', left_sleeve: 'right_sleeve', right_sleeve: 'left_sleeve' }[g.spot];
+    if (state.graphics.length >= CONFIG.prints.most) { note(LIMIT().replace('Not added', 'Not copied')); return; }
+    const c = Object.assign({}, g, { id: ++lastId });
+    if (!settleIn(c, next)) { note('Not copied: there is no room left on this garment. Move or shrink another graphic first.'); return; }
+    chose(c); state.graphics.push(c); sayPlace('');
+    pick(c); note('Copied to the ' + title(c).toLowerCase() + '.');
+  }
+  /* an order has one print at least: the last one loses its file, and its place stays */
+  function remove() {
+    const gs = state.graphics, g = chosen(), i = gs.indexOf(g), was = gs.map(x => Object.assign({}, x)), held = stage.contains(document.activeElement);
+    if (gs.length === 1 && !g.f) { note('An order has one print at least, so this place stays.'); return; }
+    if (gs.length === 1) { Object.assign(g, { f: '', bg: '', tint: '' }); if (g.spot) put(g, g.spot); chose(g); } else gs.splice(i, 1);
+    if (gs.every(x => x.off)) put(gs[0], 'left_chest');
+    sayPlace(''); pick(gs[Math.min(i, gs.length - 1)]);
+    note('Deleted.', () => { state.graphics = was; pick(was[i]); });
+    if (held) { const b = stage.querySelector('.is-on'); if (b) b.focus({ preventScroll: true }); }
+  }
+
+  // ---------- Their own garments ----------
+  const photosWrap = $('#se-own-list'), OWNPOST = OWN.post.map((p, i) => fmt(p.price) + (i ? ' for ' + (OWN.post[i - 1].to + 1) + ' to ' + p.to : ' for up to ' + p.to)).join(', ');
+  $('#se-own-post').innerHTML = '<b>Return postage:</b> ' + OWNPOST + ' garments. You also pay the postage to us. More than ' + OWN.post[OWN.post.length - 1].to + ' garments: <a href="/pages/clothing-quote">ask for a quote</a>.';
+  const ownHead = $('#se-like');
+  function showOwn() {
+    const own = state.own, ids = state.photos.filter(id => files[id]);
+    root.classList.toggle('is-own', own);
+    pressed(whoseWrap, own ? 'yes' : 'no');
+    $('#se-own').hidden = ownHead.hidden = !own;
+    $('#se-colour-tip').textContent = own ? 'The nearest one will do: it is only for the picture.' : 'Colours depend on the garment. Want one you can’t see here? Ask us in the notes.';
+    if (whatIn.value !== state.ownWhat) whatIn.value = state.ownWhat;
+    $('#se-own-ok').checked = state.ownOk;
+    fill(photosWrap, ids.map(id => '<div class="se-filename"><span>' + esc(files[id].name) + '</span><button type="button" class="se-swap" data-photo="' + id + '" aria-label="Remove ' + esc(files[id].name) + '">Remove</button></div>').join('')
+      + (ids.length === 1 ? '<p class="se-subnote">Is the care label on it? If not, add a photo of that too.</p>' : ''));
+  }
+  /* what still has to be filled in before garments can come to us */
+  const ownWrong = () => !state.own ? '' : !state.ownWhat.trim() ? 'Still to do: tell us what your garments are.' : !state.photos.some(id => files[id]) ? 'Still to do: add a photo of the garment, and one of its care label.' : !state.ownOk ? 'Still to do: read how it works with your own garments, then tick the box under it.' : '';
+  whoseWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-fcard'); if (!b || (b.dataset.key === 'yes') === state.own) return;
+    state.own = b.dataset.key === 'yes'; refresh(); readRest();
+  });
+  whatIn.addEventListener('input', () => { state.ownWhat = whatIn.value; VEFiles.keep('workwear', settings()); });
+  $('#se-own-ok').addEventListener('change', (e) => { state.ownOk = e.target.checked; VEFiles.keep('workwear', settings()); });
+  photosWrap.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-photo]'); if (!b) return;
+    state.photos = state.photos.filter(id => id !== b.dataset.photo); store(); refresh(); photoInput.focus({ preventScroll: true });
+  });
+  /* the parcel back is paid once for everything in the cart, and the checkout's delivery can pay for it */
+  function readRest() {
+    if (!state.own) return Promise.resolve();
+    return fetch('/cart.js', { headers: { Accept: 'application/json' } }).then(r => r.json()).then(c => {
+      rest = { total: 0, own: 0, paid: 0 };
+      c.items.forEach(i => { const p = i.properties || {}; if (i.key === swapKey) return; rest.total += i.final_line_price / 100; rest.own += +p._own || 0; rest.paid += +p._own_post || 0; });
+      refreshPricing();
+    }).catch(() => {});
+  }
+
+  // ---------- The picture ----------
+  let near = canvas.parentNode.clientWidth < 560;   /* a small picture starts close up, where the prints go */
+  let held = null;                                  /* the graphic under the finger */
+  let frame = null, layer = {};                     /* what is in the picture now, and the garment as it was drawn last */
+  const marker = () => light(rgb(ground())) > 0.4 ? '#00205C' : '#E5E521';   /* yellow can't be seen on white or hi-vis */
 
   /* where the garment is in its drawing: the files have a wide empty border, so it is drawn larger without it */
   function inkOf(img) {
@@ -1289,245 +1559,300 @@
     } catch (e) {}
     return (img.ink = r > l && b > t ? { x: l / w, y: t / h, w: (r - l) / w, h: (b - t) / h } : { x: 0, y: 0, w: 1, h: 1 });
   }
+  /* where x = 0, y = 0 of a side is in its drawing, how many drawing units one cm is, and how far the drawing turns so that a sleeve hangs straight down.
+     The drawing shows the wearer's right sleeve on its left */
+  function axis(v) {
+    const p = activeGarment().print, f = face(v);
+    if (!isSleeve(v)) return { ox: 425, oy: f.y0 * p.tall, cm: p.cm, turn: 0 };
+    const [x1, y1, x2, y2] = f.line.map((n, i) => i % 2 ? n * p.tall : v === 'left' ? 850 - n : n);
+    return { ox: x1, oy: y1, cm: f.cm, turn: Math.atan2(x2 - x1, y2 - y1) };
+  }
+  /* a side in a picture of W x H dots: the middle at the collar is at x, y, and one cm is s dots. close = only the part where prints go */
+  function frameOf(v, W, H, close, u) {
+    const f = face(v), A = axis(v), tall = activeGarment().print.tall;
+    let a, b, wide, top = 0;
+    if (close || isSleeve(v)) {
+      [a, b] = !close && f.all || f.show;
+      b = Math.max(b, ...on(v).map(g => g.y + high(g) + 1.5));
+      wide = isSleeve(v) ? 20 : Math.max(...f.areas.map(r => r[2])) * 2 + 2;
+    } else {
+      const img = mockupOf(v), ink = img ? inkOf(img) : { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }, pad = 10 * u;
+      a = (ink.y * 1000 * tall - A.oy) / A.cm; b = ((ink.y + ink.h) * 1000 * tall - A.oy) / A.cm; wide = ink.w * 850 / A.cm;
+      W -= 2 * pad; H -= 2 * pad; top = pad;
+    }
+    const s = Math.min(H / (b - a), W / wide);
+    return { x: W / 2 + (top ? 10 * u : 0), y: top + (H - (b - a) * s) / 2 - a * s, s };
+  }
+  /* where a point of side v is in a picture of side "at", and how large and how far turned things are there: the sleeves show on the front and on the back too */
+  function seen(F, at, v, x, y) {
+    if (at === v) return { x: F.x + x * F.s, y: F.y + y * F.s, s: F.s, turn: 0 };
+    const A = axis(at), B = axis(v), m = at === 'back' ? -1 : 1, k = F.s / A.cm, t = -B.turn * m, X = x * m * B.cm, Y = y * B.cm;
+    return { x: F.x + k * (m * (B.ox - 425) + X * Math.cos(t) - Y * Math.sin(t)), y: F.y + k * (B.oy - A.oy + X * Math.sin(t) + Y * Math.cos(t)), s: k * B.cm, turn: t };
+  }
+  const show4 = at => state.graphics.filter(g => !g.off && (g.v === at || (isSleeve(g.v) && !isSleeve(at))));   /* the prints in a picture of this side */
+
+  /* the garment, without anything on it. Told once for each view: a big drawing takes time, and a finger doesn't wait */
+  const PLAIN = new Path2D('M300 170Q425 250 550 170L690 235 800 400 690 470 640 400V850H210V400L160 470 50 400 160 235Z');
+  function garment(c, v, F, u) {
+    const A = axis(v), k = F.s / A.cm, img = mockupOf(v), tall = activeGarment().print.tall;
+    c.save();
+    c.translate(F.x, F.y); c.rotate(A.turn); c.scale(k, k); c.translate(-A.ox, -A.oy);
+    c.shadowColor = 'rgba(0,32,92,0.22)'; c.shadowBlur = 14 * u; c.shadowOffsetY = 6 * u;
+    if (img) c.drawImage(img, 0, 0, 850, 1000 * tall);
+    else { c.scale(1, tall); c.fillStyle = state.colourHex; c.fill(PLAIN); }
+    c.restore();
+  }
+  const dashed = (c, x, y, w, h, u, colour) => { c.save(); c.strokeStyle = colour; c.lineWidth = Math.max(1.5, 1.5 * u); c.setLineDash([5 * u, 4 * u]); c.strokeRect(x, y, w, h); c.restore(); };
+  const font = (c, n) => { c.font = '700 ' + Math.round(n) + 'px "Barlow Condensed", "Arial Narrow", sans-serif'; };
+  /* the prints on it: the graphics, a box where one still has to come, and the name */
+  function prints(c, at, F, u, bare) {
+    const ink = marker();
+    show4(at).forEach(g => {
+      const m = seen(F, at, g.v, g.x, g.y + high(g) / 2), w = g.w * m.s, h = high(g) * m.s, a = look(g);
+      c.save(); c.translate(m.x, m.y); c.rotate(m.turn);
+      if (a) c.drawImage(a, -w / 2, -h / 2, w, h);
+      else if (!bare || nameOf(g)) {
+        dashed(c, -w / 2, -h / 2, w, h, u, ink);
+        const words = nameOf(g) ? [nameOf(g), 'File'] : ['Your graphic', 'Graphic'];
+        font(c, 14 * u); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+        const say = words.find(t => c.measureText(t).width < w - 6 * u); if (say && h > 15 * u) c.fillText(say, 0, u);
+      }
+      c.restore();
+    });
+    const k = state.naming && nameSpot(), b = k && place(k).view === at && nameBox(k);
+    if (!b) return;
+    const x = F.x + b.x * F.s, y = F.y + b.y * F.s, w = b.w * F.s, h = b.h * F.s;
+    if (!bare) dashed(c, x - w / 2, y - 3 * u, w, h + 6 * u, u, ink);
+    letters(c, sample(), x, y + h * 0.54, w * 0.94, h);
+  }
 
   // ---------- Main draw ----------
   function draw() {
-    const W = canvas.width, H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const g = activeGarment();
-    if (!g) return;
-    logoTip(); showNames();
-
-    // Fit a portrait-style box in the canvas
-    const u = W / (canvas.clientWidth || W);   /* canvas dots per screen dot, so labels read the same on a phone */
-    const padT = 30 * u;
-    const availW = W - 16 * u;
-    const availH = H - padT - 12 * u;
-    const aspect = 0.85;
-    let bw, bh;
-    bh = availH;
-    bw = bh * aspect;
-    if (bw > availW) { bw = availW; bh = bw / aspect; }
-    const bx = (W - bw) / 2;
-    const by = padT + (availH - bh) / 2;
-
-    // Resolve mockup image. For tintable SVG garments the cache key includes
-    // the chosen colour hex so each colour gets its own pre-recoloured image.
-    // The SVG sentinel substitution happens upstream in getMockupImage()
-    // before the image is rasterised, so no canvas tinting is needed here.
-    const src       = mockupFor(g, state.colourCode, state.colourHex);
-    const mockupImg = src ? tintedImageCache[src.key] : null;
-    const usePhoto  = !!mockupImg;
-
-    let zones, wide = bw;
-    if (usePhoto) {
-      // The garment as large as the picture allows, preserving its aspect; pw × ph is the whole drawing at that size
-      const ink = inkOf(mockupImg);
-      const fit = Math.min(availH / (mockupImg.height * ink.h), availW * 0.66 / (mockupImg.width * ink.w));
-      const pw = mockupImg.width * fit, ph = mockupImg.height * fit;
-      wide = pw * ink.w;
-      const px = (W - wide) / 2 - ink.x * pw;
-      const py = padT + (availH - ph * ink.h) / 2 - ink.y * ph;
-
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,32,92,0.22)';
-      ctx.shadowBlur = 28;
-      ctx.shadowOffsetY = 12;
-      ctx.drawImage(mockupImg, px, py, pw, ph);
-      ctx.restore();
-
-      // Build zone map in canvas coordinates from percentage zones on the photo
-      zones = {};
-      const zdef = (g.mockup && g.mockup.zones) || {};
-      Object.keys(zdef).forEach(k => {
-        const z = zdef[k];
-        if (!z) return;
-        zones[k] = { x: px + z.x * pw, y: py + z.y * ph, w: z.w * pw, h: z.h * ph };
-      });
-    } else {
-      // Silhouette fallback — canvas-drawn garment shape with its built-in zones
-      zones = drawGarment(ctx, g.shape, bx, by, bw, bh, state.colourHex, state.view);
+    const box = canvas.parentNode, u = Math.min(2, window.devicePixelRatio || 1), W = Math.round(box.clientWidth * u), H = Math.round(box.clientHeight * u), v = state.view;
+    if (!W || !H) return;
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const close = near && !(isSleeve(v) && !face(v).all), F = frame = held ? held.F : frameOf(v, W, H, close, u), img = mockupOf(v), ink = marker();
+    const key = [state.garmentKey, state.colourHex, v, W, H, F.x, F.y, F.s, !!img].join();
+    if (layer.key !== key) {
+      layer = { key, c: layer.c || document.createElement('canvas') };
+      layer.c.width = W; layer.c.height = H; garment(layer.c.getContext('2d'), v, F, u);
     }
-
-    // Draw placement zones — outlined yellow boxes, filled with the logo if uploaded.
-    // Left and right mean the wearer's, so on the front view they are the other way round.
-    const mark = light([1, 3, 5].map(i => parseInt(ground().substr(i, 2), 16))) > 0.4 ? '#00205C' : '#E5E521';   /* yellow can't be seen on white or hi-vis */
-    $('#se-box').style.cssText = '--box:' + ground() + ';--line:' + mark;
-    const SWAP = { left_chest: 'right_chest', right_chest: 'left_chest', left_sleeve: 'right_sleeve', right_sleeve: 'left_sleeve' };
-    state.placements.forEach(key => {
-      if (!placementShows(CONFIG.placements.find(p => p.key === key), state.view)) return;
-      const z = zones[state.view === 'front' ? (SWAP[key] || key) : key];
-      if (!z) return;
-      // Outline box
-      ctx.save();
-      ctx.strokeStyle = mark;
-      ctx.lineWidth = Math.max(1.5, u);
-      ctx.setLineDash([4 * u, 3 * u]);
-      ctx.strokeRect(z.x, z.y, z.w, z.h);
-      ctx.setLineDash([]);
-      // Logo inside, fitted
-      if (state.image) {
-        const ar = state.image.width / state.image.height;
-        let lw, lh;
-        if (ar >= z.w / z.h) { lw = z.w * 0.92; lh = lw / ar; }
-        else                  { lh = z.h * 0.92; lw = lh * ar; }
-        ctx.drawImage(state.image, z.x + (z.w - lw) / 2, z.y + (z.h - lh) / 2, lw, lh);
-      } else {
-        // Placeholder label inside the zone
-        ctx.fillStyle = mark;
-        ctx.font = '700 ' + Math.round(13 * u) + 'px "Barlow Condensed", sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const label = (CONFIG.placements.find(p => p.key === key) || {}).head || key;
-        const say = [state.file ? 'Your logo' : label, 'Logo'].find(w => ctx.measureText(w).width < z.w - 4 * u);   // the box alone when neither fits
-        if (say) ctx.fillText(say, z.x + z.w / 2, z.y + z.h / 2);
-      }
-      ctx.restore();
+    ctx.clearRect(0, 0, W, H); ctx.drawImage(layer.c, 0, 0);
+    /* while one is dragged: where it may go, and the middle */
+    if (held && held.moved) {
+      const f = face(v), at = (x, y) => [F.x + x * F.s, F.y + y * F.s], area = new Path2D();
+      f.areas.forEach(a => { const [x, y] = at(a[0], a[1]); area.rect(x, y, (a[2] - a[0]) * F.s, (a[3] - a[1]) * F.s); });
+      ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = ink; ctx.fill(area); ctx.restore();
+      const [x, y] = at(0, Math.min(...f.areas.map(a => a[1]))), end = at(0, Math.max(...f.areas.map(a => a[3])))[1];
+      ctx.save(); ctx.strokeStyle = ink; ctx.lineWidth = (held.g.x === 0 ? 2.5 : 1.2) * u; ctx.setLineDash([2 * u, 4 * u]); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, end); ctx.stroke(); ctx.restore();
+    }
+    prints(ctx, v, F, u);
+    // What is on show, in the corner: garment and colour
+    VEFiles.badge(ctx, state.own ? 'Your own garment' : activeGarment().head + ' · ' + state.colourName, 8 * u, 8 * u, u);
+    buttons(F, u);
+    zoomBtn.hidden = !!held || (isSleeve(v) && !face(v).all); zoomBtn.classList.toggle('is-near', near);
+    zoomBtn.title = near ? 'Zoom out' : 'Zoom in'; zoomBtn.setAttribute('aria-label', zoomBtn.title);
+  }
+  /* the graphics on the picture are buttons, so a finger, a mouse and a keyboard can all take hold of them. They keep their place in the page while they are dragged */
+  function buttons(F, u) {
+    const v = state.view, shown = show4(v);
+    stage.style.cssText = '--line:' + marker() + ';--ground:' + ground();
+    stage.querySelectorAll('.se-gr').forEach(b => { if (!shown.some(g => g.id === +b.dataset.id)) b.remove(); });
+    shown.forEach(g => {
+      let b = stage.querySelector('[data-id="' + g.id + '"]');
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'se-gr'; b.dataset.id = g.id; b.innerHTML = '<span class="se-grip"></span>'; stage.append(b); }
+      const m = seen(F, v, g.v, g.x, g.y + high(g) / 2), w = g.w * m.s / u, h = high(g) * m.s / u, far = g.v !== v, act = !far && g.id === chosen().id;
+      b.style.cssText = 'left:' + (m.x / u - w / 2) + 'px;top:' + (m.y / u - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px' + (m.turn ? ';transform:rotate(' + m.turn + 'rad)' : '');
+      b.hidden = far && (m.x < 0 || m.x > canvas.width || m.y > canvas.height);
+      b.classList.toggle('is-on', act); b.classList.toggle('is-far', far);
+      const n = state.graphics.indexOf(g) + 1, name = 'Graphic ' + n + ', ' + (far ? title(g).toLowerCase() + '. Open that side' : title(g).toLowerCase() + ', ' + sizeSay(g) + ', ' + where(g).join(', ') + '. Arrows move it, plus and minus change its size, Delete takes it off.');
+      if (b.getAttribute('aria-label') !== name) b.setAttribute('aria-label', name);
+      b.setAttribute('aria-pressed', act);
     });
-
-    /* the name in its place, to scale */
-    const spot = state.naming && nameSpot(), side = spot === 'upper_back' ? 'back' : 'front', nz = spot && state.view === side ? zones['name_' + side] || zones[SWAP[spot] || spot] : null;
-    if (nz) {
-      const h = Math.min(NAMES.at[spot].high * nz.w / nameWide(spot), nz.h * 0.75), box = Math.min(h * 1.9, nz.h), cy = Math.min(nz.y + nz.h / 2, side === 'back' && state.placements.has('centre_back') ? zones.centre_back.y - box / 2 - 3 * u : H);   /* above a logo on the back */
-      ctx.save();
-      ctx.strokeStyle = mark; ctx.lineWidth = Math.max(1.5, u); ctx.setLineDash([4 * u, 3 * u]);
-      ctx.strokeRect(nz.x, cy - box / 2, nz.w, box); ctx.setLineDash([]);
-      letters(sample(), nz.x + nz.w / 2, cy + h * 0.04, nz.w * 0.94, h);
-      ctx.restore();
-    }
-
-    /* a chest logo is a few millimetres wide on a phone, so it is shown again beside the garment, close up */
-    const room = Math.max((W - wide) / 2 - 18 * u, 78 * u);   /* on a phone it may sit over the hem, where no logo goes */
-    if (state.image) {
-      const w = Math.min(room, 170 * u), h = w * 0.7, x = W - w - 10 * u, y = H - h - 10 * u, k = Math.min(w * 0.84 / state.image.width, h * 0.8 / state.image.height);
-      ctx.save();
-      ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = '#E5E521'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
-      ctx.drawImage(state.image, x + (w - state.image.width * k) / 2, y + (h - state.image.height * k) / 2, state.image.width * k, state.image.height * k);
-      ctx.font = '700 ' + Math.round(14 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#E5E521';
-      if (!nz) ctx.fillText('Close up', x, y - 7 * u);
-      ctx.restore();
-    }
-    if (nz) {   /* and so is a name, on top of it */
-      const w = Math.min(room, 170 * u), h = w * 0.36, x = W - w - 10 * u, y = H - h - 10 * u - (state.image ? w * 0.7 + 6 * u : 0);
-      ctx.save();
-      ctx.fillStyle = ground(); ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = '#E5E521'; ctx.lineWidth = Math.max(1.5, u); ctx.strokeRect(x, y, w, h);
-      letters(sample(), x + w / 2, y + h * 0.52, w * 0.86, h * 0.46);
-      ctx.font = '700 ' + Math.round(14 * u) + 'px "Barlow Condensed", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#00205C'; ctx.fillRect(x - ctx.lineWidth / 2, y - 22 * u, ctx.measureText('Close up').width + 14 * u, 21 * u);   /* it may sit on a sleeve */
-      ctx.fillStyle = '#E5E521'; ctx.fillText('Close up', x + 6 * u, y - 7 * u);
-      ctx.restore();
-    }
-
-    // What is on show, in the corner: garment, colour, how many logos
-    const badge = g.head + ' · ' + state.colourName + ' · ' + state.placements.size + (state.placements.size === 1 ? ' logo' : ' logos') + (state.naming ? ' + name' : '');
-    const at = W / u > 500 ? 12 * u : 5 * u;   /* on a phone the shoulder starts right below it */
-    VEFiles.badge(ctx, badge, at, at, u);
+    tools.hidden = !!(held && held.moved) || chosen().v !== v || chosen().off;
   }
+  zoomBtn.addEventListener('click', () => { near = !near; draw(); });
 
-  // ---------- File handling (optional logo) ----------
-  async function processFile(file, was) {   /* was = the design it was sold with, when it comes back from the cart */
-    if (!file) return;
-    const still = state.file ? ' We still have ' + state.imageName + '.' : '';
-    if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(file.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(file.type) || !file.size) {
-      showFlash('Not added: ' + (file.size ? 'we can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.' : 'that file is empty. Choose it again, or save a new copy of it first.') + still, 'error');
-      return;
-    }
-    if (file.size > 20 * 1024 * 1024) {
-      showFlash('Not added: that file is over 20 MB. Save a smaller copy and upload that.' + still, 'error');
-      return;
-    }
-    state.file = file;
-    state.imageName = file.name;
-    state.whole = state.cut = state.image = state.logoInk = null; state.boxed = false;
-    try {
-      showWork('Reading your logo', file.name, 30);
-      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-      if (isPdf) {
-        state.image = null;
-        state.imageName = file.name;
-        fileName.classList.remove('is-empty');
-        fileName.innerHTML = '<span class="tag">PDF, no preview</span>' + esc(file.name);
-      } else {
-        const dataUrl = await readAsDataURL(file);
-        const img = await loadImage(dataUrl);
-        state.whole = VEFiles.snug(img);
-        state.boxed = logoInk(img).box;
-        /* a plain white background comes off; a coloured one stays until they say otherwise */
-        state.cut = state.boxed ? VEFiles.cutout(img) : null;
-        state.logoBg = !state.cut ? '' : was && was.logoBg ? was.logoBg : state.cut.white ? 'off' : 'keep';
-        if (!was) state.logoTint = '';
-        logoUp();
-        state.imageName = file.name;
-        fileName.classList.remove('is-empty');
-        fileName.innerHTML = '<span class="tag">Added</span>' + esc(file.name);
-      }
-      hideWork();
-      refreshPricing();
-      draw();
-    } catch (e) {
-      console.error(e);
-      /* no preview for this one, but the file itself still goes with the order */
-      state.image = null;
-      fileName.classList.remove('is-empty');
-      fileName.innerHTML = '<span class="tag">No preview</span>' + esc(file.name);
-      showFlash('File added: we can’t show it here, but it comes to us with your order.', 'success');
-      hideWork();
-      draw();
-    }
+  // ---------- Dragging ----------
+  /* a light pull to the usual places and to the middle */
+  function pull(g, x, y, d) {
+    const k = CONFIG.placements.map(p => p.key).find(k => {
+      if (place(k).view !== g.v || !spots()[k] || (k === 'large_front' && long(g) <= 10)) return false;
+      const s = spotAt(k, g); return Math.hypot(s.x - x, s.y - y) < d && (roomAt(g, k, g.w) || { d: 9 }).d < 0.01;
+    });
+    return k ? Object.assign({ k }, spotAt(k, g)) : { x: Math.abs(x) < d * 0.8 ? 0 : x, y };
   }
-  fileInput.addEventListener('change', (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (f) processFile(f);
+  stage.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.se-gr'), g = b && state.graphics.find(x => x.id === +b.dataset.id);
+    if (!g || e.button || held || g.v !== state.view) return;
+    if (g.id !== state.picked) pick(g);
+    const grip = b.querySelector('.se-grip').getBoundingClientRect(), corner = grip.width > 0 && e.clientX > grip.left && e.clientY > grip.top;
+    held = { g, b, id: e.pointerId, F: frame, x: e.clientX, y: e.clientY, dx: 0, dy: 0, was: Object.assign({}, g), corner, moved: false };
+    b.focus({ preventScroll: true });
+    try { b.setPointerCapture(e.pointerId); } catch (x) {}
   });
+  stage.addEventListener('pointermove', (e) => {
+    const h = held; if (!h || e.pointerId !== h.id) return;
+    h.dx = e.clientX - h.x; h.dy = e.clientY - h.y;
+    if (!h.moved && Math.hypot(h.dx, h.dy) < 4) return;
+    if (!h.moved) { h.moved = true; h.b.classList.add('is-held'); }
+    if (!h.due) h.due = requestAnimationFrame(drag);
+  });
+  function drag() {
+    const h = held; if (!h) return; h.due = 0;
+    const g = h.g, was = h.was, k = canvas.width / canvas.clientWidth / h.F.s;   /* cm for one dot of the screen */
+    let stuck = false;
+    if (h.corner) {   /* the corner goes with the finger, the top edge and the middle stay */
+      const a = was.w / 2, b = high(was), t = ((a + h.dx * k) * a + (b + h.dy * k) * b) / (a * a + b * b), want = half(long(was) * t);
+      Object.assign(g, was); resize(g, want); stuck = want > long(g) + 0.9;
+    } else {
+      const low = (canvas.height - h.F.y) / h.F.s - high(g) - 0.5, to = pull(g, was.x + h.dx * k, Math.min(was.y + h.dy * k, Math.max(low, was.y)), 9 * k), p = to.k ? roomAt(g, to.k, g.w) : room(g, to.x, to.y, g.w);   /* never out of the picture */
+      if (p) { Object.assign(g, { x: p.x, y: p.y }); g.spot = spotOf(g); stuck = p.d > 1; }
+    }
+    const alone = stuck && !h.corner && room(g, was.x + h.dx * k, was.y + h.dy * k, g.w, () => true);
+    note(!stuck ? sizeSay(g) + ', ' + where(g).join(', ') : h.corner ? (long(g) > longest(g) - 0.3 ? 'The largest here: ' : 'No more room here: ') + sizeSay(g) : alone && alone.d < 1 ? 'Two prints can’t overlap.' : 'We keep clear of ' + face(g.v).clear + '.');
+    h.stuck = stuck; settle(); showSize(g); draw();
+  }
+  function drop(e) {
+    const h = held; if (!h || (e && e.pointerId !== h.id)) return;
+    if (h.due) { cancelAnimationFrame(h.due); if (e && e.type === 'pointerup') drag(); }
+    const g = h.g; held = null; h.b.classList.remove('is-held');
+    if (!h.moved) return;
+    if (!e || e.type !== 'pointerup') { Object.assign(g, h.was); h.stuck = false; }
+    else if (!h.corner && !g.spot) { const p = room(g, half(g.x), half(g.y), g.w); if (p) { Object.assign(g, { x: p.x, y: p.y }); g.spot = spotOf(g); } }
+    chose(g); sayPlace(''); refresh();
+    if (!h.stuck) note(sizeSay(g) + ', ' + where(g).join(', '));   /* what it came to, in whole and half cm */
+  }
+  ['pointerup', 'pointercancel'].forEach(t => stage.addEventListener(t, drop));
+  stage.addEventListener('click', (e) => {
+    const b = e.target.closest('.se-gr'), g = b && state.graphics.find(x => x.id === +b.dataset.id); if (!g) return;
+    if (g.v !== state.view) { pick(g); const next = stage.querySelector('.is-on'); if (next) next.focus({ preventScroll: true }); }
+    else if (g.id !== state.picked) pick(g);
+  });
+  stage.addEventListener('dragstart', e => e.preventDefault());
+  stage.addEventListener('keydown', (e) => {
+    const b = e.target.closest('.se-gr'), g = b && state.graphics.find(x => x.id === +b.dataset.id); if (!g || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape' && held) { drop(); return; }
+    if (held || g.v !== state.view) return;
+    const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], grow = { '+': 0.5, '=': 0.5, '-': -0.5, _: -0.5 }[e.key];
+    if (!way && !grow && e.key !== 'Delete' && e.key !== 'Backspace') return;
+    e.preventDefault(); if (g.id !== state.picked) pick(g);
+    if (grow) { if (size(half(long(g)) + grow)) note(sizeSay(g)); return; }
+    if (!way) { remove(); return; }
+    /* one cm that way, or over what is in between */
+    for (let n = 1; n < 45; n++) {
+      const p = room(g, g.x + way[0] * n, g.y + way[1] * n, g.w), dx = p && p.x - g.x, dy = p && p.y - g.y;
+      if (p && dx * way[0] + dy * way[1] > 0.01 && Math.abs(dx * way[1]) + Math.abs(dy * way[0]) < 0.01) {
+        Object.assign(g, { x: p.x, y: p.y }); g.spot = spotOf(g); chose(g); sayPlace(''); refresh(); note(sizeSay(g) + ', ' + where(g).join(', ')); return;
+      }
+    }
+    note('That is as far as it goes: we keep clear of ' + face(g.v).clear + '.');
+  });
+
+  // ---------- Files ----------
+  let into = 0;   /* "Change file": the graphic that gets the next file */
+  let fileNo = Math.max(0, ...Object.keys(last.files).map(k => +k.slice(1) || 0));
+  const MB = 1024 * 1024, store = () => VEPics.hold('!workwear', Object.fromEntries(Object.keys(files).map(id => [id, files[id].file])));
+  /* why a file can't be used, '' when it can */
+  function cant(f) {
+    if (!f.size) return 'that file is empty. Choose it again, or save a new copy of it first.';
+    if (!/\.(png|jpe?g|webp|svg|pdf|ai|eps)$/i.test(f.name) && !/^(image\/(png|jpeg|webp|svg)|application\/(pdf|postscript|illustrator))/.test(f.type)) return 'we can’t use that kind of file here. Save it as a PNG or JPG and upload that, or a PDF, SVG, AI or EPS.';
+    if (f.size > 20 * MB) return 'that file is over 20 MB. Save a smaller copy and upload that.';
+    return inUse().reduce((n, id) => n + (files[id] ? files[id].size : 0), f.size) > 40 * MB ? 'your files are over 40 MB together. Save a smaller copy of this one and upload that.' : '';
+  }
+  /* a file and its picture, with and without its plain background. One that can't be shown still goes with the order */
+  async function read(id, file) {
+    const f = { file, name: file.name, size: file.size, made: {}, whole: null, cut: null, boxed: false, px: '', sharp: /svg/i.test(file.type || file.name) };
+    if (file.type !== 'application/pdf' && !/\.(pdf|ai|eps)$/i.test(file.name)) try {
+      const img = await loadImage(await readAsDataURL(file));
+      f.px = img.width + ' × ' + img.height;
+      f.boxed = logoInk(img).box; f.cut = f.boxed ? VEFiles.cutout(img) : null; f.whole = VEFiles.snug(img);
+    } catch (e) { f.whole = f.cut = null; }
+    files[id] = f;
+    return f;
+  }
+  /* every file gets a print: one that is still empty, else a new one */
+  async function addFiles(picked) {
+    const one = state.graphics.find(g => g.id === into), start = JSON.stringify(state.graphics.map(g => g.f)); let said = '', shown = null, blind = false; into = 0;
+    for (const file of one ? picked.slice(0, 1) : picked) {
+      const no = cant(file); if (no) { said = 'Not added: ' + (picked.length > 1 ? file.name + ': ' : '') + no; continue; }
+      const again = Object.keys(last.files).find(id => !files[id] && (last.files[id] || [])[0] === file.name && state.graphics.some(x => x.f === id));   /* the file a reload lost */
+      let g = one || (again && state.graphics.find(x => x.f === again)) || [chosen()].concat(state.graphics).find(x => !x.off && !files[x.f]);
+      if (!g && state.graphics.length >= CONFIG.prints.most) { said = LIMIT(); break; }
+      showWork('Reading your file', file.name, 30);
+      const id = again || 'f' + ++fileNo, f = await read(id, file), fresh = !g, put1 = x => { if (x.spot && x.last.full) put(x, x.spot); else reshape(x); chose(x); };
+      if (again) state.graphics.filter(x => x.f === id).forEach(put1);
+      else {
+        /* a plain white background comes off; a coloured one stays until they say otherwise */
+        g = Object.assign(g || { id: ++lastId, v: 'front', x: 0, y: 0, w: 10, r: 1, spot: '' }, { f: id, bg: !f.cut ? '' : f.cut.white ? 'off' : 'keep', tint: '' });
+        if (!fresh) put1(g);
+        else {
+          if (!settleIn(g)) { delete files[id]; said = 'Not added: there is no room left on this garment. Move, shrink or delete a graphic first.'; break; }
+          chose(g); state.graphics.push(g);
+        }
+      }
+      shown = g; blind = blind || (!f.whole && !/pdf$/i.test(file.type || file.name));
+    }
+    hideWork();
+    if (said) showFlash(said, 'error'); else if (blind) showFlash('File added: we can’t show it here, but it comes to us with your order.', 'success');
+    if (shown) { sayPlace(''); pick(shown); store(); } else refresh();
+  }
+  /* a phone photo is 4 to 12 MB: 2400 px is plenty to read a care label on, and goes up on a weak signal */
+  function smaller(f) {
+    if (!/^image\/(jpeg|webp|heic|heif)$/.test(f.type) || f.size < 1.5 * MB || !window.createImageBitmap) return Promise.resolve(f);
+    return createImageBitmap(f, { imageOrientation: 'from-image' }).then(b => new Promise(go => {
+      const k = Math.min(1, 2400 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+      c.toBlob(x => go(x && x.size < f.size ? new File([x], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f), 'image/jpeg', .85);
+    })).catch(() => f);
+  }
+  async function addPhotos(picked) {
+    let said = '';
+    state.photos = state.photos.filter(id => files[id]);
+    for (const file of picked) {
+      if (state.photos.length >= 4) { said = 'Not added: up to 4 photos here.'; break; }
+      if (!/^image\//.test(file.type) || !file.size || file.size > 20 * MB) { said = 'Not added: ' + file.name + (file.size > 20 * MB ? ' is over 20 MB.' : ' is not a photo we can open. Use a JPG or PNG.'); continue; }
+      const f = await smaller(file), id = 'g' + ++fileNo;
+      files[id] = { file: f, name: f.name, size: f.size, made: {} }; state.photos.push(id);
+    }
+    if (said) showFlash(said, 'error');
+    store(); refresh();
+  }
+  /* before anybody else hears of it: VEFiles keeps one file for a page, here there can be more, and store() keeps them */
+  window.addEventListener('change', (e) => {
+    if (e.target !== fileInput && e.target !== photoInput) return;
+    e.stopPropagation();
+    const picked = Array.from(e.target.files); e.target.value = '';
+    if (picked.length) (e.target === fileInput ? addFiles : addPhotos)(picked);
+  }, true);
+  fileInput.addEventListener('click', e => { if (e.isTrusted) into = 0; });
+  ['dragover', 'drop'].forEach(t => window.addEventListener(t, (e) => {
+    if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files') || !root.contains(e.target)) return;
+    e.preventDefault(); e.stopPropagation();
+    if (t === 'drop') { into = 0; (e.target.closest('#se-own') ? addPhotos : addFiles)(Array.from(e.dataTransfer.files)); }
+  }, true));
+  /* the files they had: from this tab's cupboard, and from the one of the design in the cart. was = null: a design from when there was one logo */
+  async function restore(kept) {
+    for (const id of Object.keys(last.files)) {
+      const was = last.files[id], f = kept[id] || (!was && kept.file);
+      if (files[id] || !(f instanceof Blob) || (was && (f.name !== was[0] || f.size !== was[1]))) continue;
+      const got = id[0] === 'g' ? (files[id] = { file: f, name: f.name, size: f.size, made: {} }) : await read(id, f);
+      if (!was) state.graphics.filter(g => g.f === id).forEach(g => { if (!got.cut) g.bg = ''; else if (!g.bg) g.bg = got.cut.white ? 'off' : 'keep'; if (g.spot) put(g, g.spot); chose(g); });
+    }
+  }
 
   // ---------- Single-select cards (garment, decoration) ----------
   garmentWrap.addEventListener('click', (e) => {
-    const b = e.target.closest('.se-fcard'); if (!b) return;
-    garmentWrap.querySelectorAll('.se-fcard').forEach(x => x.classList.remove('is-active'));
-    b.classList.add('is-active');
-    const large = state.placements.has('large_front');
-    state.garmentKey = b.dataset.key;
-    const g = activeGarment(), fits = !!g.mockup.zones.large_front, name = g.key === 'hoodie_zip' ? 'zip hoodie' : g.head.toLowerCase();
-    sayPlace('');
-    if (parked && fits) { state.placements = parked; parked = false; }
-    else if (large && !fits) { parked = new Set(state.placements); sayPlace('a large front print doesn’t fit on a ' + name + ', so ' + (Array.from(state.placements).some(k => k !== 'large_front' && g.mockup.zones[k]) ? 'we took it off for now.' : 'your logo is on the left chest for now.')); }
-    rebuildColourGrid();
-    syncViews();
-    refreshPricing();
-    ensureCurrentMockup();
+    const b = e.target.closest('.se-fcard'); if (!b || b.dataset.key === state.garmentKey) return;
+    note(''); state.garmentKey = b.dataset.key; pressed(garmentWrap, state.garmentKey);
+    sayPlace(refit().map((s, i) => i ? s : s[0].toLowerCase() + s.slice(1)).join(' '));
+    if (chosen().v !== state.view && !(state.naming && nameSpot() && place(nameSpot()).view === state.view)) state.view = chosen().v;
+    rebuildColourGrid(); refresh(); ensureCurrentMockup();
   });
   decWrap.addEventListener('click', (e) => {
     const b = e.target.closest('.se-fcard'); if (!b) return;
-    decWrap.querySelectorAll('.se-fcard').forEach(x => x.classList.remove('is-active'));
-    b.classList.add('is-active');
-    state.decorationKey = b.dataset.key;
+    state.decorationKey = b.dataset.key; pressed(decWrap, state.decorationKey);
     refreshPricing();
-  });
-
-  // ---------- Multi-select cards (placements) ----------
-  placementWrap.addEventListener('click', (e) => {
-    const b = e.target.closest('.se-fcard'); if (!b) return;
-    const key = b.dataset.key;
-    parked = false;
-    if (state.placements.has(key)) {
-      // Don't allow removing the last placement
-      if (state.placements.size === 1) {
-        showFlash('Not taken off: your logo needs at least one place. Pick another one first.', 'error');
-        return;
-      }
-      state.placements.delete(key);
-      sayPlace('');
-    } else {
-      const was = Array.from(state.placements), off = without(key).filter(k => state.placements.has(k));
-      state.placements = picked(key);
-      sayPlace(!off.length ? '' : key === 'large_front' ? 'a large front print takes the place of a chest logo.' : 'a chest logo takes the place of the large front print.', off.length && { say: key === 'large_front' ? 'Back to the ' + off.map(k => headOf(k).toLowerCase()).join(' and ') : 'Back to the large front print', to: was });
-      /* turn the garment round to the placement just picked */
-      const pl = CONFIG.placements.find(p => p.key === key);
-      if (!placementShows(pl, state.view)) state.view = pl.view;
-    }
-    syncViews(); refreshPricing(); ensureCurrentMockup();
   });
 
   // ---------- Colour pick ----------
@@ -1541,7 +1866,7 @@
     state.colourName = c.name;
     colourGrid.querySelectorAll('.se-swatch-btn').forEach(x => x.classList.remove('is-active'));
     b.classList.add('is-active');
-    updateColourReadout();
+    updateColourReadout(); refresh();
     ensureCurrentMockup();
   });
 
@@ -1555,7 +1880,7 @@
     state.sizes[sizeKey] = next;
     const input = sizesWrap.querySelector('input[data-size="' + sizeKey + '"]');
     if (input) input.value = next;
-    refreshPricing();
+    sized();
   });
   sizesWrap.addEventListener('input', (e) => {
     const input = e.target.closest('input[data-size]');
@@ -1565,8 +1890,56 @@
     if (v > 999) v = 999;
     input.value = v;
     state.sizes[input.dataset.size] = v;
-    refreshPricing();
+    sized();
   });
+  const sized = () => { VEFiles.keep('workwear', settings()); refreshPricing(); };
+
+  // ---------- What goes with the order ----------
+  /* the picture for the workshop: every side with a print on it, close up, and each print's size and place in words */
+  function sheet() {
+    const s = state.naming && nameSpot(), sides = ['front', 'back', 'left', 'right'].filter(v => face(v) && (on(v).length || (s && place(s).view === v)));
+    const two = sides.length > 1, CW = two ? 600 : 1200, PH = two ? 560 : 820, LH = 30, c = document.createElement('canvas'), x = c.getContext('2d');
+    font(x, 24);
+    const lines = sides.map(v => on(v).map(g => (state.graphics.indexOf(g) + 1) + ': ' + title(g) + ', ' + sizeSay(g) + ', ' + where(g).join(', ')).concat(s && place(s).view === v ? 'Name: ' + NAMES.at[s].say + ', ' + where(nameAt(s)).join(', ') : []).reduce((all, t) => {
+      let l = ''; t.split(' ').forEach(w => { if (l && x.measureText(l + ' ' + w).width > CW - 48) { all.push(l); l = '   ' + w; } else l += (l ? ' ' : '') + w; });
+      return all.concat(l);
+    }, []));
+    const row = i => PH + 24 + LH * Math.max(...lines.slice(i, i + 2).map(l => l.length)), tops = []; let H = 0;
+    for (let i = 0; i < sides.length; i += 2) { tops.push(H); H += row(i); }
+    c.width = two ? 1200 : CW; c.height = H;
+    sides.forEach((v, i) => {
+      const F = frameOf(v, CW - 16, PH, true, 1.4), ink = marker();
+      x.save(); x.translate((i % 2) * CW + 8, tops[i >> 1]);
+      x.save(); x.beginPath(); x.rect(0, 0, CW - 16, PH); x.clip();
+      garment(x, v, F, 1.4);
+      /* the lines to measure from: the collar and the middle */
+      x.save(); x.strokeStyle = ink; x.globalAlpha = 0.7; x.lineWidth = 1.5; x.setLineDash([3, 6]); x.beginPath();
+      x.moveTo(F.x, F.y); x.lineTo(F.x, PH); x.moveTo(F.x - 14 * F.s, F.y); x.lineTo(F.x + 14 * F.s, F.y); x.stroke(); x.restore();
+      prints(x, v, F, 1.4);
+      on(v).forEach(g => VEFiles.badge(x, String(state.graphics.indexOf(g) + 1), F.x + (g.x - g.w / 2) * F.s - 42, F.y + g.y * F.s, 1.2));
+      VEFiles.badge(x, SIDE[v] + (i ? '' : state.own ? ', the customer’s own garment' : ', ' + activeGarment().head + ', ' + state.colourName), 8, 8, 1.6);
+      x.restore();
+      font(x, 24); x.fillStyle = '#FFFFFF'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+      lines[i].forEach((l, n) => x.fillText(l, 16, PH + 32 + n * LH));
+      x.restore();
+    });
+    document.createElement('div').append(c);
+    return c;
+  }
+  const nameAt = k => { const b = nameBox(k); return { v: place(k).view, x: b.x, y: b.y }; };
+  /* the picture in the cart: the whole garment, the side with the most on it */
+  function small() {
+    const v = ['front', 'back', 'left', 'right'].filter(face).sort((a, b) => on(b).length - on(a).length)[0], at = isSleeve(v) ? 'front' : v, c = document.createElement('canvas'), F = ((c.width = c.height = 640), frameOf(at, 640, 640, false, 1.5)), x = c.getContext('2d');
+    garment(x, at, F, 1.5); prints(x, at, F, 1.5, true);
+    return c;
+  }
+  const plain = t => t.replace(/×/g, 'x').replace(/’/g, '\'');
+  /* one print in words the workshop can work by */
+  function facts(g, pic) {
+    const f = files[g.f], [down, across] = where(g);
+    return plain(SIDE[g.v] + (g.spot && !isSleeve(g.v) ? ', ' + headOf(g.spot).toLowerCase() : '') + ': ' + (look(g) ? '' : 'up to ') + sizeSay(g) + '. Top edge ' + down + ', ' + across + '. '
+      + (!f ? 'Artwork to follow by email' : pic + ', ' + f.name + (!look(g) ? ', as large as fits that size' : (!f.cut ? '' : { keep: ', printed with its background, as a box', off: ', background taken off', all: ', background taken off, inside the letters too' }[g.bg]) + (g.tint ? ', all in ' + g.tint : ''))));
+  }
 
   // ---------- Cart ----------
   /* the names as we print them. ends: only the first and the last, to find the file by */
@@ -1574,59 +1947,69 @@
     const all = list.map((x, i) => (i + 1) + '. ' + (x.name || '(no name)') + ' | ' + x.size + (x.many > 1 ? ' | ' + x.many + ' garments' : ''));
     return ends ? all[0] + ' … ' + all[all.length - 1] + ' (all of them in the file)' : all.join(';\n');
   }
-  const missing = () => namesWrong() || (totalUnits() === 0 ? 'Still to do: tell us how many of each size.' : '');
+  const missing = () => ownWrong() || namesWrong() || (totalUnits() === 0 ? 'Still to do: tell us how many of each size.' : '');
   VEFiles.ready(missing);
   cartBtn.addEventListener('click', async () => {
     if (missing()) {
       showFlash(missing(), 'error');
-      (namesWrong() ? namesIn : sizesWrap).scrollIntoView({ block: 'center' });
+      (ownWrong() ? (!state.ownWhat.trim() ? whatIn : !state.photos.some(id => files[id]) ? photoInput.nextElementSibling : $('#se-own-rules')) : namesWrong() ? namesIn : sizesWrap).scrollIntoView({ block: 'center' });
       return;
     }
+    const told = quote().total; await readRest();
+    if (quote().total !== told) { showFlash('Check this: the return postage goes by what is in your cart, and that has changed. Look at the new total, then press the button again.', 'error'); return; }
     const q = quote();
     const notes = notesIn.value.trim();
     const g = activeGarment();
-    const d = activeDecoration();
-    const placementList = Array.from(state.placements)
-      .map(k => CONFIG.placements.find(p => p.key === k))
-      .filter(Boolean);
+    const gs = state.graphics.filter(x => !x.off), used = Array.from(new Set(gs.map(x => x.f))).filter(id => files[id]), pic = id => 'Picture ' + (used.indexOf(id) + 1);
     const sizeBreakdown = CONFIG.sizes
       .filter(s => (state.sizes[s.key] | 0) > 0)
       .map(s => s.key + ': ' + state.sizes[s.key])
       .join(', ');
+    const back = state.own && postage(q.qty, printsTotal(q.qty)), later = back ? back.due - back.inside : 0;
 
     const props = {
       'Product': 'Printed workwear',
-      'Garment':            g.head + ' (' + g.sub + ')',
-      'Garment colour':     state.colourName + ' [' + state.colourCode + ']',
-      'Logo placements':    placementList.map(p => p.head + (p.key === 'large_front' ? ' (up to ' + (g.key === 'hoodie' ? '28 x 22' : '28 x 28') + ' cm)' : '')).join(', '),
-      'Reflective strips':  g.mockup.zones.name_back ? 'Kept clear. Chest between the strip and the zip, back up to 24 cm wide between the strips' : '',
-      'Number of zones':    placementList.length,
+      'Garment':            state.own ? 'The customer’s own: ' + state.ownWhat.trim() : g.head + ' (' + g.sub + ')',
+      'Garment colour':     state.own ? '' : state.colourName + ' [' + state.colourCode + ']',
+      'Garments from the customer': state.own ? q.qty + ', posted to us after we have said yes by email. Drawn here as: ' + g.head + ', ' + state.colourName : '',
+      'Return postage':     !back ? '' : !back.due ? 'Paid with the other garments in this order' : fmt(back.due) + (!later ? ', in the price' : back.inside ? ': ' + fmt(back.inside) + ' in the price, ' + fmt(later) + ' as the delivery at checkout' : ', paid as the delivery at checkout'),
+      'Logo placements':    gs.map(title).join(', '),
+    };
+    gs.forEach((x, i) => { props['Print ' + (i + 1)] = facts(x, pic(x.f)); });
+    Object.assign(props, {
+      'Reflective strips':  g.print.front.count ? 'Kept clear. Chest between the strip and the zip, back up to 24 cm wide between the strips' : '',
+      'Number of zones':    gs.length,
       'Size breakdown':     sizeBreakdown,
       'Total units':        q.qty,
-      'Names':              !state.naming ? '' : named() + ' x ' + CONFIG.currency + NAMES.price.toFixed(2) + ', ' + headOf(nameSpot()) + ', up to ' + nameWide(nameSpot()) + ' cm wide, in ' + nameInk(),
+      'Names':              !state.naming ? '' : plain(named() + ' x ' + CONFIG.currency + NAMES.price.toFixed(2) + ', ' + headOf(nameSpot()) + ', up to ' + nameWide(nameSpot()) + ' cm wide, in ' + nameInk() + '. Top edge ' + where(nameAt(nameSpot())).join(', ')),
       'Full list, name | size': !state.naming ? '' : everyName(),
       'Price each':         CONFIG.currency + q.each.toFixed(2),
       'Price':              CONFIG.currency + q.total.toFixed(2),
-      'Logo filename':      state.imageName || 'TO FOLLOW BY EMAIL',
-      'Logo background':    !state.cut ? '' : { keep: 'Printed, as a box', off: 'Taken off', all: 'Taken off, inside the letters too' }[state.logoBg],
-      'Logo colour':        state.logoTint ? 'All in ' + state.logoTint : '',
+      'Logo filename':      used.map(id => files[id].name).join(', ') || 'TO FOLLOW BY EMAIL',
       'Notes':              notes,
       '_preview_at':        new Date().toISOString()
-    };
-    const files = state.file ? [{ label: 'Logo', file: state.file, name: state.imageName }] : [], long = 'Full list, name | size';
+    });
+    const pics = used.map(id => ({ label: pic(id), file: files[id].file, name: files[id].name })).concat(!state.own ? [] : state.photos.filter(id => files[id]).map((id, i) => ({ label: 'Photo of the garment ' + (i + 1), file: files[id].file, name: files[id].name }))), long = 'Full list, name | size';
+    await Promise.all([loadSide('front'), loadSide('back')]);   /* both sides go in the picture for the workshop */
+    const thumb = () => { const c = small(); return VEPics.shrink(c, c.width, c.height); };
     if (!q.variant) {
-      showFlash('That one needs pricing by hand. We’re taking you to the quote form with your file.', 'success');
-      VEFiles.toQuote({ variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom workwear'].concat(VEFiles.lines(props)), files: files });
+      showFlash('That one needs pricing by hand. We’re taking you to the quote form with your design.', 'success');
+      if (!q.total) { delete props['Price each']; delete props.Price; delete props['Return postage']; }
+      VEFiles.toQuote({
+        variant: Object.values(window.VE_PRICE_VARIANTS)[0], lines: ['Custom workwear'].concat(VEFiles.lines(props)), files: pics.concat(VEFiles.shot(sheet())), url: '/pages/clothing-quote', pic: thumb(),
+        fields: { garment: g.key, colour: state.own ? state.ownWhat.trim() : state.colourName, many: q.qty, sizes: sizeBreakdown, own: state.own, prints: gs.map(x => x.spot || x.v), designs: used.length, names: state.naming }
+      });
       return;
     }
     /* a long list goes with the order as a text file */
-    if (props[long].length > 400) { files.push({ label: 'Full list (file)', file: new File([props[long]], 'names-and-sizes.txt', { type: 'text/plain' }) }); props[long] = everyName(1); }
+    if (props[long].length > 400) { pics.push({ label: 'Full list (file)', file: new File([props[long]], 'names-and-sizes.txt', { type: 'text/plain' }) }); props[long] = everyName(1); }
     cartBtn.classList.add('is-busy');
     cartBtn.disabled = true;
-    props._design = VEFiles.hold('workwear', Object.assign(settings(), { notes }), state.file, () => VEPics.shrink(canvas, canvas.width, canvas.height));
+    props._design = VEFiles.hold('workwear', Object.assign(settings(), { notes }), Object.fromEntries(inUse().filter(id => files[id]).map(id => [id, files[id].file])), thumb);
+    if (state.own) { props._own = q.qty; props._own_post = back.inside.toFixed(2); }
 
     try {
-      const body = VEFiles.form(q.variant, props, files.concat(VEFiles.shot(canvas)));
+      const body = VEFiles.form(q.variant, props, pics.concat(VEFiles.shot(sheet())));
       body.set('quantity', q.qty);   // VEFiles.form writes 1: this line is qty x the price each
       const r = await fetch('/cart/add.js', {
         method: 'POST',
@@ -1637,39 +2020,42 @@
         const err = await r.json().catch(() => ({}));
         throw new Error(err.description || 'Cart error');
       }
-      VEFiles.added({ what: q.qty + ' × ' + g.head.toLowerCase() + ', ' + sizeBreakdown + ', ' + neat(q.total), more: 'Add Another Garment', again: nextGarment });
+      VEFiles.added({ what: q.qty + ' × ' + (state.own ? 'print on your own garments' : calls(g)) + ', ' + sizeBreakdown + ', ' + neat(q.total), more: 'Add Another Garment', again: nextGarment });
     } catch (e) {
       showFlash('Not in your cart yet: ' + VEFiles.sorry(e), 'error');
     }
     cartBtn.classList.remove('is-busy');
     cartBtn.disabled = false;
   });
-  /* another garment: the logo and where it goes stay, the sizes start again */
+  /* another garment: the graphics and where they go stay, the sizes start again */
   function nextGarment() {
     if (state.naming && list.length) { lastList = namesIn.value; namesIn.value = ''; namesIn.dispatchEvent(new Event('input', { bubbles: true })); }
     CONFIG.sizes.forEach(s => { state.sizes[s.key] = 0; });
     sizesWrap.querySelectorAll('input').forEach(i => { i.value = 0; });
-    refreshPricing();
+    sized(); store(); readRest();
     garmentWrap.scrollIntoView({ block: 'center' });
   }
 
   // ---------- Init ----------
+  $('#se-print-prices').textContent = 'The price goes by the size of each print: up to ' + CONFIG.prints.bySize.map(b => b.box.join(' × ') + ' cm ' + neat(b.price)).join(', up to ') + ', on a sleeve ' + neat(CONFIG.prints.sleeve) + '. Left and right are the wearer’s.';
   readNames();
   if (state.naming) countNames();
   try { Promise.all(['700 40px "Barlow Condensed"', '700 14px "Barlow Condensed"'].map(f => document.fonts.load(f))).then(draw); } catch (e) {}   /* the letters of the names, and of the labels */
-  syncViews();
-  refreshPricing();
-  draw();
+  refresh();
   ensureCurrentMockup();
-  /* after Back the browser still holds the file: put it back on the page */
-  window.addEventListener('pageshow', () => { if (!state.file && fileInput.files[0]) processFile(fileInput.files[0], last); });
-  VEFiles.reopen(f => { if (!state.file) processFile(f, last); });
-
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(draw, 120);
+  readRest();
+  const design = ask.get('design');
+  Promise.all([VEPics.held('!workwear'), design ? VEPics.held(design) : {}]).then(async ([here, sold]) => {
+    await restore(here); await restore(sold);
+    const lost = inUse().filter(id => !files[id]).map(id => last.files[id][0]);
+    state.graphics.forEach(g => { if (g.f && !files[g.f] && !last.files[g.f]) g.f = ''; });
+    refresh(); if (Object.keys(files).length) store();
+    if (lost.length && !(design && !Object.keys(sold).length)) { const n = document.createElement('p'); n.className = 'se-note'; n.setAttribute('role', 'status'); VEFiles.tell(n, 'Still to do: add ' + lost.join(' and ') + ' again. It was lost when the page reloaded.'); $('.se-controls').prepend(n); }
   });
+  VEFiles.reopen(() => {});
+
+  /* a phone that turns, a keyboard that opens: the picture changes size */
+  new ResizeObserver(() => { if (!held) draw(); }).observe(canvas.parentNode);
 })();
 </script>
 

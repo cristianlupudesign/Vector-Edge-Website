@@ -137,8 +137,12 @@
     }) };
   }
 
+  /* What a 3 mm aluminium board of a cm² costs, the same wherever we sell one (site boards here, signs on posts in -18): the first
+     2,500 cm² at the small sign rate, what is over that at less than half of it, and £2 for the holes or the channels */
+  VED.aluBoard = function (a) { return Math.max(7, Math.min(a, 2500) * .035 + Math.max(0, a - 2500) * .015) + 2; };
+
   /* ================= Site boards =================
-     A firm's name and number on a fence. Correx at the club sticker rate, aluminium at the small sign rate (ve-designer-products-8 and -2). */
+     A firm's name and number on a fence. Correx at the club sticker rate (ve-designer-products-8), aluminium at VED.aluBoard. */
   var OWNSIZE = 'Own size', MINE = 'My own artwork', CORREX = 'Correx', ALU = 'Aluminium 3 mm';
   var SITE = { '60 × 40 cm': [60, 40], '80 × 60 cm': [80, 60], 'A2': [59.4, 42], 'A3': [42, 29.7] };
   /* each look: its colours, its letters, and the words it opens with */
@@ -320,7 +324,7 @@
     },
     onFile: function (id, f, s) { if (id === 'art' && f.w !== f.h) s.way = f.w > f.h ? 'Wide' : 'Tall'; },
     dims: function (s) { if (s.size === OWNSIZE) return [s.cz_w, s.cz_h]; var d = SITE[s.size] || SITE['60 × 40 cm']; return s.way === 'Tall' ? [d[1], d[0]] : d; },
-    unit: function (s) { var d = this.dims(s), a = d[0] * d[1]; return s.mat === CORREX ? Math.max(1.5, a * .006) : Math.max(7, a * .035) + 2; },
+    unit: function (s) { var d = this.dims(s), a = d[0] * d[1]; return s.mat === CORREX ? Math.max(1.5, a * .006) : VED.aluBoard(a); },
     /* what the logo stands on: white on the garden and the agent's board, the main colour on the others, or its card */
     behind: function (s, api) { var u = ready(s) && !/Landscaper|Sold/.test(s.look) ? api.colour(s.col, 'print').hex : WHITE; return ready(s) && card(api.file('logo'), u) || u; },
     check: function (s, api) {
@@ -502,7 +506,7 @@
   document.head.insertAdjacentHTML('beforeend', '<style>#ved-price-lists-rows,#ved-show-boards-facts{min-height:300px;line-height:1.5}.ved-steps .ved-step[data-step="space"]{display:none}</style>');
 
   var ONWALL = 'Board', INSIDE = 'On the window, inside', OUTSIDE = 'On the window, outside', PAL = 'boards';
-  /* wide, high, how many rows it takes, and the price of the board: the same as a small sign without holes and the shop's Schedule & Rota Signs */
+  /* wide, high, how many rows it takes, and the price of the board: the same as a small sign without holes */
   var SHEET = { 'A4': [21, 29.7, 14, 21.85, 300], 'A3': [29.7, 42, 20, 43.75, 250], 'A2': [42, 59.4, 28, 87.5, 200] };   /* and the dots to the inch of its print file */
   var MENU = { head: 'KERVO Barbers', foot: 'Walk-ins welcome, closed Mondays', rows: 'Cuts\nDry cut: £18\nSkin fade: £22\nScissor cut: £24\nKids under 12: £14\nBeards\nBeard trim: £12\nHot towel shave: £20\nTogether\nCut and beard trim: £28\nWash, cut and style: £30' };
   /* the example words end in spaces nobody sees: so a customer who types the very same words doesn't get EXAMPLE ONLY across their own design */
@@ -864,4 +868,7 @@
     }
   });
   ['site-boards', 'price-lists', 'show-boards'].forEach(VED.filled);
+
+  /* the parts, the looks and the rules of these boards, for the signs in ve-designer-products-18.js */
+  VED.BOARD = { box: box, path: path, words: words, pic: pic, svg: svg, jpg: jpg, run: run, on: on, clear: clear, tidy: tidy, mix: mix, fold: fold, stack: stack, card: card, firm: firm, reach: reach, drawn: DRAWN, tag: tag, short: short, link: link, once: once, twin: twin };
 })();

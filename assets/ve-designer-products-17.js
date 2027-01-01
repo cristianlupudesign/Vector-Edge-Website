@@ -1,6 +1,5 @@
 /* ============================================================
    VECTOR EDGE - DESIGNER PRODUCTS 17: LABELS WITH A JOB
-   Service labels: the engineer writes the date on them on site.
    Weight stack wraps: one picture across the plates of a gym machine, by quote.
    Parking permits: a number, a number plate or both on each, for inside the windscreen, at the club stickers' price.
    Loads after products 1-14 and before the options and the core.
@@ -11,93 +10,16 @@
   /* mm wide at a capital height of cap mm, in the one font these labels use: narrow and bold, so it stays readable small */
   var FONT = 'Barlow', wide = function (t, cap) { return D.measure(t, FONT, 100) / 100 * cap / D.cap(FONT); };
   var near = function (id, level, msg) { return { id: id, near: true, level: level, msg: msg }; };
-  var pick = function (id, v, words) { return '<button type="button" class="ved-chip" data-set="' + id + '" data-v="' + D.esc(v) + '">' + D.esc(words) + '</button>'; };
 
-  /* ================= Service labels =================
-     PRICE: the ID label rate and its steps (products 3: £.026 per cm2, at least 15p each), laminate +30% as on hard hat
-     stickers. An ID label order also pays £15 once for setting up its list. These are all alike, so there is no list to set
-     up: £15 is only the least an order comes to. */
-  var RATE = .026, EACH = .15, LAM = 1.3, LEAST = 15, FEW = 25, FEWSUM = 9 + 15 * .68 + .5;   /* what the smallest order, 25, costs in single labels */
-  var SIZES = { '60 × 40 mm': [60, 40], '75 × 50 mm': [75, 50], '100 × 70 mm': [100, 70] }, NAMES = Object.keys(SIZES);
-  var ROW = 6, RUN = 22, DOT = .4;   /* mm: least height to write in, shortest line, smallest square of a QR code a phone still reads */
-  var OWN = 'My own words', NOLOGO = 'No, print it beside the logo', PLAIN = 'White vinyl, plain', MATT = 'Matt laminate';
-  var said = function (t, or) { return String(t || '').trim() || or; };
-  var head = function (s) { return said(s.head === OWN ? s.own : s.head, 'YOUR WORDS').toUpperCase(); };
-  /* printed without the https:// that comes along when an address is copied */
-  var site = function (s) { return String(s.web || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, ''); };
-  var link = function (s) { var t = String(s.qr || '').trim(); return !t || /^https?:\/\//i.test(t) ? t : 'https://' + t; };
-  var isAddress = function (t) { return VED.ruleOk('web', t); };
-  /* "+44 (0)20 7946 0000" is how many firms write it: the shop's rule doesn't know the (0) */
-  var isPhone = function (t) { return VED.ruleOk('phone', String(t).trim().replace(/^(\+44)\s*\(0\)/, '$1')); };
+  var OWN = 'My own words', isOwn = function (s) { return s.head === OWN; }, said = function (t, or) { return String(t || '').trim() || or; };
   /* a long name in two lines, broken where they come out most alike */
   var halves = function (t) {
     var w = t.split(/\s+/), best = [t], top = wide(t, 1), i, a, b, m;
     for (i = 1; i < w.length; i++) { a = w.slice(0, i).join(' '); b = w.slice(i).join(' '); m = Math.max(wide(a, 1), wide(b, 1)); if (m < top) { top = m; best = [a, b]; } }
     return best;
   };
-  /* The whole label in mm from its top left corner, as a list of parts. The preview, the basket picture and the print file are all
-     drawn from this list, so they can't differ. The lines get what they need first (ROW high each, RUN long), the name and
-     number share the rest. no = why this size can't hold it all: 'lines' or 'code'. */
-  var plan = function (s, api) {
-    var W = SIZES[s.size][0], H = SIZES[s.size][1], u = H / 50, m = H * .06, b = H * .18, P = { W: W, H: H, round: 2, no: '', parts: [], write: [] };
-    var band = VED.colour(s.band, 'print').hex, dark = D.lum(band) < 150, strong = dark ? band : BLACK;
-    var put = function (o) { P.parts.push(o); return o; }, words = function (t, x, y, cap, fill, at) { return put({ is: 'words', t: t, x: x, y: y, cap: cap, fill: fill, at: at || 'start' }); };
-    put({ is: 'box', x: 0, y: 0, w: W, h: b, fill: band, edge: true });
-    var t = head(s), cap = Math.min(b * .47, b * .47 * (W - 2.6 * m) / wide(t, b * .47));
-    words(t, W / 2, (b + cap) / 2, cap, dark ? '#FFFFFF' : BLACK, 'middle');
-
-    /* the business: logo on the left if there is one, then name, number and address under each other */
-    var f = api.file('logo'), only = f && s.logoas !== NOLOGO, name = said(s.name, 'Your business name'), web = site(s), top = b + H * .055, end = H - m * .95;
-    var full = (only ? 0 : 6.1 * u) + 3.4 * u + (web ? 3.8 * u : 0), aspect = f && f.w ? f.w / f.h : 1.6;
-    var lh = f ? Math.max(full, 8.5 * u) : 0, lw = Math.min(W * (only ? .5 : aspect > 2.2 ? .34 : .26), lh * aspect), left = m + (f ? lw + 2.4 * u : 0), room = W - m - left;
-    var L = [], add = function (t, cap, gap, fill) { var w = wide(t, cap); L.push({ t: t, cap: Math.min(cap, cap * room / w), gap: gap, fill: fill }); };
-    if (!only) {
-      cap = 4.4 * u;
-      if (wide(name, cap) * .7 > room && /\s/.test(name)) halves(name).forEach(function (x, i, all) { add(x, cap * .8, i ? 1.5 * u : 0, strong); if (i) all.cap = 0; }); else add(name, cap, 0, strong);
-      if (L[1]) L[0].cap = L[1].cap = Math.min(L[0].cap, L[1].cap);
-    }
-    add(said(s.phone, '07123 456 789'), 3.4 * u, L.length ? 1.7 * u : 0, BLACK);
-    if (web) add(web, 2.3 * u, 1.5 * u, BLACK);
-    var tall = Math.max(f ? 8.5 * u : 0, L.reduce(function (h, x) { return h + x.cap + x.gap; }, 0));
-    var least = Math.max(only ? 0 : 2.6 / (4.4 * u), 2.2 / (3.4 * u), web ? 1.6 / (2.3 * u) : 0);   /* how far the block may shrink before it is hard to read */
-
-    /* the lines: each on its own; else the first two (the dates are short) side by side; else all in twos */
-    var ask = s.lines, small = Math.min(2.5, Math.max(1.6, 1.9 * u)), gap = 1.1 * u, air = 3 * u, one = ask.map(function (x) { return [x]; });
-    var ways = [one]; if (ask.length > 2) ways.push([ask.slice(0, 2)].concat(one.slice(2))); if (ask.length > 1) ways.push(ask.reduce(function (r, x, i) { if (i % 2) r[r.length - 1].push(x); else r.push([x]); return r; }, []));
-    var url = link(s), q = url && isAddress(url) ? VED.QR.make(url, 'M') : null, n = q ? q.getModuleCount() : 25, say = url && s.qrsay !== 'No words' ? s.qrsay.toUpperCase() : '', foot = say ? 2.9 * u : 0;
-    var body = end - top, best = null;
-    ways.forEach(function (rows, i) {
-      var need = function (row) { return Math.max(rows.length * row, url ? 25 * DOT * 1.15 + foot : 0); }, k = Math.min(1, (body - gap - need(ROW)) / tall), easy = (body - gap - need(ROW * 1.1)) / tall >= .9;
-      var h = body - gap - tall * Math.max(0, k), size = url ? Math.min(W * .27, (h + gap - foot) * n / (n + 4)) : 0, c = size / n,   /* four empty squares over the code, or a phone can miss it */
-        x2 = W - m - (url ? size + Math.max(4 * c, 2 * u) : 0);
-      var at = function (r, j) { var w = (x2 - m - (r.length - 1) * air) / r.length, x = m + j * (w + air); return { x: x, line: x + Math.max.apply(null, rows.map(function (z) { return z.length === r.length && z[j] ? wide(z[j].toUpperCase(), small) : 0; })) + 1.2 * u, end: x + w }; };
-      var ok = k >= Math.min(1, least) && rows.every(function (r) { return r.every(function (x, j) { var a = at(r, j); return a.end - a.line >= RUN; }); });
-      var W1 = { rows: rows, k: k, at: at, size: size, c: c, ok: ok, easy: easy && ok, x2: x2 };
-      if (!best || (!best.easy && (W1.easy || (ok && (!best.ok || k > best.k + .05))))) best = W1;
-    });
-    if (!best.ok) P.no = 'lines'; else if (url && best.c < DOT) P.no = 'code';
-
-    /* what is left over goes to the name and number first, then to the rows */
-    var row = Math.min(11 * u, (body - gap - tall * best.k) / best.rows.length), spare = body - gap - row * best.rows.length - tall, k = best.k < 1 ? Math.max(.4, best.k) : Math.min(1.3, 1 + Math.max(0, spare) / tall), y = top;
-    if (best.k >= 1) { L.forEach(function (x) { k = Math.min(k, Math.max(1, room / wide(x.t, x.cap))); }); y += Math.max(0, body - gap - row * best.rows.length - tall * k) * .4; }
-    var h = L.reduce(function (h, x) { return h + (x.cap + x.gap) * k; }, 0), hc = Math.max(h, tall * k);
-    if (f) put({ is: 'logo', f: f, x: m, y: y + (hc - Math.min(hc, lw / aspect)) / 2, w: Math.min(lw, hc * aspect), h: Math.min(hc, lw / aspect) });
-    if (f) left = m + Math.min(lw, hc * aspect) + 2.4 * u;
-    y += (hc - h) / 2;
-    L.forEach(function (x) { y += (x.gap + x.cap) * k; words(x.t, left, y, x.cap * k, x.fill); });
-    P.tiny = !only && L[0].cap * k < 1.9;
-
-    best.rows.forEach(function (r, i) {
-      var yy = end - row * (best.rows.length - 1 - i);
-      r.forEach(function (x, j) { var a = best.at(r, j); words(x.toUpperCase(), a.x, yy, small, BLACK); put({ is: 'line', x: a.line, y: yy, w: a.end - a.line }); P.write.push({ what: x, x: a.line, y: yy, w: a.end - a.line, h: row }); });
-    });
-    if (url) {
-      var z = Math.min(best.size, best.c * n), qx = W - m - z, qy = end - foot - z;
-      put({ is: 'code', q: q, n: n, x: qx, y: qy, w: z });
-      if (say) words(say, qx + z / 2, end, Math.min(1.7 * u, 1.7 * u * z / wide(say, 1.7 * u)), BLACK, 'middle');
-    }
-    return P;
-  };
+  /* A label in mm from its top left corner is a list of parts. The preview, the basket picture and the print file are all drawn from that
+     list, so they can’t differ. */
   var asSvg = function (P) {
     var box = function (p, more) { return '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" ' + more + '/>'; };
     var id = 'vedsl' + (P.W + 'x' + P.H).replace(/\./g, '_');   /* two sizes on one page must not share a cut-out */
@@ -137,82 +59,6 @@
     });
     return pngFile(c, name, dpi);
   };
-
-  /* On a boiler, close up: the front panel with the edge of its controls, all at the label's own scale, and a pen's writing on the lines */
-  var PEN = { Date: '14 / 3 / 27', 'Next due': '14 / 3 / 28', Engineer: 'Sam', 'Job no.': '20431' };
-  var onBoiler = function (P) {
-    var k = Math.min(4.7, 296 / P.H), x = 300 - P.W * k / 2, y = 166 - P.H * k / 2;
-    return '<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your label on a boiler, filled in with a pen"><defs><linearGradient id="vedsc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset=".6" stop-color="#E6EAEF"/><stop offset="1" stop-color="#CDD4DD"/></linearGradient><linearGradient id="vedsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3444"/><stop offset="1" stop-color="#171E2A"/></linearGradient><filter id="vedsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#0E1826" flood-opacity=".34"/></filter></defs>' +
-      '<rect width="600" height="400" fill="url(#vedsc)"/><path d="M-60 0L190 0L20 400L-60 400Z" fill="#FFFFFF" opacity=".5"/><path d="M0 330H600" stroke="#9AA6B5" stroke-width="3"/><rect y="332" width="600" height="68" fill="url(#vedsp)"/>' +
-      '<circle cx="66" cy="372" r="26" fill="#0E141E" stroke="#4B5A70" stroke-width="2.5"/><path d="M66 372L52 356" stroke="#F7F7F5" stroke-width="4" stroke-linecap="round"/><circle cx="534" cy="372" r="26" fill="#0E141E" stroke="#4B5A70" stroke-width="2.5"/><path d="M534 372L546 354" stroke="#F7F7F5" stroke-width="4" stroke-linecap="round"/>' +
-      '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><rect width="' + P.W + '" height="' + P.H + '" rx="' + P.round + '" fill="#fff" filter="url(#vedsh)"/>' + asSvg(P) +
-      P.write.map(function (w, i) { var t = PEN[w.what] || '', px = Math.min(6.4, w.h * .78); px = Math.min(px, px * (w.w - 2) / D.measure(t, 'Marker', px)); return '<g transform="rotate(' + (i % 2 ? .8 : -1.2) + ' ' + w.x + ' ' + w.y + ')">' + D.text(w.x + 1.6, w.y - .9, t, px.toFixed(2), '#1B2A6B', 'Marker', 'start') + '</g>'; }).join('') + '</g>' +
-      D.note('PEN SHOWN AS AN EXAMPLE', 384 - 16 * D.big) + D.note('YOUR LABELS COME WITH THE LINES EMPTY', 384) + '</svg>';
-  };
-
-  var unit = 0, isOwn = function (s) { return s.head === OWN; }, hasLogo = function (s, api) { return !!api.file('logo'); };
-  var tooSmall = function (s, api, z) { return plan(Object.assign({}, s, { size: z }), api).no; };
-  /* the first bigger size that holds it all */
-  var bigger = function (s, api) { return NAMES.slice(NAMES.indexOf(s.size) + 1).filter(function (z) { return !tooSmall(s, api, z); })[0]; };
-  var matt = function (s) { return s.mat === MATT; };
-  VED.register('service-labels', {
-    name: 'Boiler and service stickers', group: G, anchor: 'print', tiers: 'decal',
-    /* read straight after unit(): what is missing to the least order rides on the first label, so each extra one still adds its own price */
-    get minTotal() { return unit + Math.max(0, LEAST - unit * FEWSUM); },
-    facts: 'Serviced by, tested by, next due · your name and number printed, the dates left for your pen · from 25', tile: 'Serviced by, next due: your number, your pen',
-    photoLabel: 'In use',
-    steps: [
-      { t: 'chips', id: 'head', label: 'Heading', ask: 'What is it for', v: 'Serviced by', opts: ['Serviced by', 'Installed by', 'Tested by', 'Repaired by', OWN], free: true },
-      { t: 'text', id: 'own', label: 'Your own heading', v: '', max: 32, ph: 'Next filter change', demo: 'Next filter change', req: true, reqName: 'the words for the top of the label', when: isOwn },
-      { t: 'text', id: 'name', label: 'Business name', v: '', max: 60, ph: 'KERVO Heating', demo: 'KERVO Heating', req: true, reqName: 'your business name' },
-      { t: 'text', id: 'phone', label: 'Phone number', v: '', max: 22, ph: '07123 456 789', demo: '07123 456 789', req: true, reqName: 'the number customers should call' },
-      { t: 'text', id: 'web', label: 'Website or email', opt: true, v: '', max: 45, ph: 'www.kervo.co.uk' },
-      { t: 'chips', id: 'lines', label: 'Lines to write on', multi: true, free: true, v: ['Date', 'Next due', 'Engineer'], opts: ['Date', 'Next due', 'Engineer', 'Job no.'], help: 'Tap to add or take off. Write with a permanent marker, and try one first: pens differ.' },
-      { t: 'cards', id: 'size', label: 'Size', v: '75 × 50 mm', opts: function (s) {
-        return [['60 × 40 mm', 'Small covers and panels'], ['75 × 50 mm', 'Boilers, alarm panels'], ['100 × 70 mm', 'Plant, lifts, big units']].map(function (o) {
-          var no = o[0] !== s.size && tooSmall(s, VED.api, o[0]);   /* the chosen one stays open: its own note says what to do */
-          return no ? [o[0], o[1], '', o[0] + ' is too small for ' + (no === 'code' ? 'a code with an address this long' : 'all the lines you want to write on')] : o;
-        });
-      } },
-      { t: 'colour', id: 'band', label: 'Colour', v: 'Traffic Blue', palette: 'print', custom: true, only: function () { return VED.PALETTES.print.map(function (c) { return c.name; }).filter(function (n) { return n !== 'White'; }); }, help: 'For the strip at the top. The part you write on stays white.' },
-      { t: 'upload', id: 'logo', label: 'Your logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 300, help: 'Your own business label. A scheme’s own labels and stickers (Gas Safe, NICEIC) come from the scheme.' },
-      { t: 'chips', id: 'logoas', label: 'Name beside the logo', ask: 'Does your logo already say your name', v: NOLOGO, opts: [NOLOGO, 'Yes, just the logo'], free: true, when: hasLogo },
-      { t: 'text', id: 'qr', label: 'QR code', ask: 'QR code to a web page', opt: true, v: '', max: 120, ph: 'www.kervo.co.uk/book', help: function (s) { var u = link(s); return u && isAddress(u) ? 'It opens ' + u + '. Tap “What you get” and scan it with another phone to check.' : 'Type a web address and we add the code, at no extra cost. People scan it to book the next visit.'; } },
-      { t: 'chips', id: 'qrsay', label: 'Words under the code', v: 'Scan to book', opts: ['Scan to book', 'Scan for help', 'No words'], free: true, when: function (s) { return !!link(s); } },
-      { t: 'cards', id: 'mat', label: 'Material', v: PLAIN, opts: [[PLAIN, 'Best to write on. For indoors'], [MATT, 'Clear matt layer on top. For outdoors and hard use']], help: 'For smooth, clean, cool surfaces like painted metal, not for flues, hot pipes or rough plastic. Powder-coated? Ask us for one label to try first.' },
-      { t: 'qty', min: FEW, v: 50, presets: [25, 50, 100, 250, 500] },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the name, the number and the spelling.' }
-    ],
-    unit: function (s) { var z = SIZES[s.size]; return unit = Math.max(EACH, z[0] * z[1] / 100 * RATE) * (matt(s) ? LAM : 1); },
-    check: function (s, api) {
-      var out = [], P = plan(s, api), up = P.no && bigger(s, api), web = site(s), u = link(s);
-      if (String(s.phone).trim() && !isPhone(s.phone)) out.push(near('phone', 'error', 'That isn’t a whole UK phone number yet. It looks like 07123 456 789 or 020 7946 0000.'));
-      if (P.tiny && !P.no) out.push(near('name', 'warn', 'Your name is long, so it comes out small on this size. ' + (bigger(s, api) ? pick('size', bigger(s, api), 'Make it ' + bigger(s, api)) + ' or shorten the name.' : 'A shorter name reads better.')));
-      if (web && !isAddress(web) && !VED.ruleOk('email', web)) out.push(near('web', 'error', 'That isn’t a web address or an email address yet. It looks like www.kervo.co.uk or office@kervo.co.uk. Leave it empty if you don’t want one.'));
-      if (u && !isAddress(u)) out.push(near('qr', 'error', 'That isn’t a web address yet. It looks like www.kervo.co.uk/book. Leave it empty for no code.'));
-      if (P.no === 'lines') out.push(near('lines', 'error', (s.lines.length > 1 ? s.lines.length + ' lines don’t' : 'This doesn’t') + ' fit on ' + s.size + (u ? ' with the QR code' : '') + ': each needs ' + ROW + ' mm of room for a pen. ' + (up ? pick('size', up, 'Make it ' + up) + ' or take a line off.' : 'Take a line off.')));
-      if (P.no === 'code') out.push(near('qr', 'error', 'This address is long, so its code would be too fine to scan on ' + s.size + '. ' + (up ? pick('size', up, 'Make it ' + up) + ' or use a shorter address.' : 'Use a shorter address.')));
-      return out;
-    },
-    meta: function (s) { return (s.qty || 50) + ' labels · ' + s.size + ' · ' + (matt(s) ? 'matt laminate' : 'plain, to write on'); },
-    props: function (s, api) {
-      var f = api.file('logo'), only = f && s.logoas !== NOLOGO, r = { Heading: head(s), 'Business name': String(s.name).trim() + (only ? ' (in the logo, not printed again)' : ''), Phone: String(s.phone).trim(), 'Website or email': site(s), 'Lines to write on': s.lines.join(', ').toUpperCase(), 'QR code opens': link(s), 'Words under the code': link(s) ? s.qrsay : '',
-        Size: s.size + ', corners rounded 2 mm', Material: matt(s) ? 'White vinyl with clear matt laminate' : 'White vinyl, no laminate', Colour: api.colour(s.band, 'print').name + ' strip at the top, the rest white' };
-      if (f && !f.img) r['Logo place'] = 'We couldn’t show this file: put it on the left, beside the name and number';
-      return r;
-    },
-    /* the owner prints from this. Not made when the logo is a file the browser can't draw: a print file without the logo would be wrong */
-    printFiles: function (s, api) {
-      var f = api.file('logo'), F = VED.FONTS[FONT]; if (f && !f.img) return [];
-      return Promise.resolve(document.fonts && document.fonts.load(F.w + ' 100px ' + F.css)).catch(function () {}).then(function () { return asPrint(plan(s, api), 'service-label-' + SIZES[s.size].join('x') + 'mm-plus-2mm-all-round.png'); }).then(function (file) { return [{ label: 'Print file', file: file }]; });
-    },
-    photo: function (s, api) { return onBoiler(plan(s, api)); },
-    draw: function (s, api) {
-      var P = plan(s, api), k = Math.min(400 / P.W, 276 / P.H, 5.4), x = Math.max(12, 72 - 32 * D.big) + (400 - P.W * k) / 2, y = 176 - P.H * k / 2, w = P.W * k, h = P.H * k;
-      return D.frame(false) + '<rect x="' + (x + 2) + '" y="' + (y + 4) + '" width="' + w + '" height="' + h + '" rx="' + P.round * k + '" fill="rgba(0,0,0,.35)"/><g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + asSvg(P) + '</g>' +
-        D.dimH(x, x + w, y + h + 16, P.W + ' MM') + D.dimV(x + w + 14, y, y + h, P.H + ' MM') + D.known(462, 128, y + h, k * 10, ['card', 'coin']);
-    }
-  });
 
   /* ================= Weight stack wraps =================
      Every plate of a gym machine gets a strip as wide as the plate, and together the strips make one picture. By quote, like the
@@ -483,5 +329,5 @@
       return o;
     }
   });
-  ['service-labels', 'weight-stack-labels', 'parking-permits'].forEach(VED.filled);
+  ['weight-stack-labels', 'parking-permits'].forEach(VED.filled);
 })(window.VED);

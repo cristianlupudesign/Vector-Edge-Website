@@ -63,10 +63,9 @@
           }
         },
         "note_proof": {
-          "type": "text",
+          "type": "custom_liquid",
           "settings": {
-            "text": "<strong>Proof first.</strong> We email you a proof. Nothing is made until you approve it.",
-            "text_style": "body"
+            "custom_liquid": "{% render 've-proof-note' %}"
           }
         },
         "note_delivery": {

@@ -30,16 +30,30 @@
     .mega-menu__list--condensed > li { break-inside: avoid; }
     .mega-menu__list--condensed .mega-menu__link { font-size: 1.65rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
   }
-  /* small laptops and tablets on their side: everything a little smaller, so the menu stays on one line */
-  @media screen and (min-width: 990px) and (max-width: 1179px) {
-    .header .header__heading-logo { max-width: 14.5rem; height: auto; }
-    .header__inline-menu .header__menu-item { font-size: 1.4rem; }
+  /* seven names in the menu: a little less room around each, so it stays on one line on a small laptop */
+  @media screen and (min-width: 990px) and (max-width: 1319px) {
+    .header .header__heading-logo { max-width: 17rem; height: auto; }
     .header__inline-menu .list-menu--inline > li > .header__menu-item { padding-left: 0.3rem; padding-right: 0.3rem; }
     .header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item { padding-left: 0.3rem; padding-right: 1.6rem; }
     .header__inline-menu .list-menu--inline > li > header-menu > details > summary .icon-caret { right: 0.3rem; }
+  }
+  /* smaller still, and tablets on their side: smaller names, button and logo */
+  @media screen and (min-width: 990px) and (max-width: 1229px) {
+    .header .header__heading-logo { max-width: 14.5rem; }
+    .header__inline-menu .header__menu-item { font-size: 1.4rem; }
     .ve-header-cta { font-size: 1.7rem; padding: 1.2rem; }
   }
-  @media screen and (min-width: 990px) and (max-width: 1023px) { .ve-header-cta { margin-right: 0; padding: 1.2rem 0.8rem; } }
+  /* a tablet on its side has no room for the small arrows: a tap on the name opens the list all the same */
+  @media screen and (min-width: 990px) and (max-width: 1119px) {
+    .header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item { padding-right: 0.3rem; }
+    .header__inline-menu .list-menu--inline > li > header-menu > details > summary .icon-caret { display: none; }
+  }
+  @media screen and (min-width: 990px) and (max-width: 1023px) {
+    .header .header__heading-logo { max-width: 13rem; }
+    .header__inline-menu .list-menu--inline > li > .header__menu-item,
+    .header__inline-menu .list-menu--inline > li > header-menu > details > summary.header__menu-item { padding-left: 0.2rem; padding-right: 0.2rem; }
+    .ve-header-cta { margin-right: 0; padding: 1.2rem 0.8rem; }
+  }
 </style>
 {%- endunless -%}
 <a

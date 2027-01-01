@@ -10,14 +10,19 @@
 {%- endcomment -%}
 {%- assign ve_phone_e164 = '447348580359' -%}
 {%- assign ve_wa_text = 'Hi Vector Edge, I would like a mockup and price please.' -%}
-{%- if page.handle == 'van-that-sells' or page.handle == 'shop-window-graphics' or page.handle == 'office-glass' -%}{%- assign ve_mockup_url = '#vts-form' -%}{%- elsif page.handle contains 'vehicle-graphics-' -%}{%- assign ve_mockup_url = '/pages/get-a-quote?service=van' -%}{%- else -%}{%- assign ve_mockup_url = '/pages/get-a-quote' -%}{%- endif -%}
+{%- comment -%} no "Free Mockup" on the quote form, nor on a design we sell at a set price: both have their own form and button {%- endcomment -%}
+{%- assign ve_own_form = false -%}
+{%- if product.type == 'Design Services' -%}
+  {%- assign ve_own_form = true -%}{%- assign ve_wa_text = product.title | prepend: 'Hi Vector Edge, I have a question about your ' | append: '.' -%}
+{%- elsif page.handle contains 'quote' -%}{%- assign ve_own_form = true -%}{%- endif -%}
+{%- if page.handle == 'van-that-sells' or page.handle == 'shop-window-graphics' or page.handle == 'office-glass' or page.handle == 'hoarding-graphics' -%}{%- assign ve_mockup_url = '#vts-form' -%}{%- elsif page.handle contains 'vehicle-graphics-' -%}{%- assign ve_mockup_url = '/pages/get-a-quote?service=van' -%}{%- else -%}{%- assign ve_mockup_url = '/pages/get-a-quote' -%}{%- endif -%}
 
 {%- unless request.page_type == 'cart' -%}
 <style>
   .ve-mcta { display: none; }
   @media (max-width: 749px) {
     .ve-mcta {
-      display: grid; grid-template-columns: 1fr 1fr{% unless page.handle == 'get-a-quote' %} 1.25fr{% endunless %};
+      display: grid; grid-template-columns: 1fr 1fr{% unless ve_own_form %} 1.25fr{% endunless %};
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       border-top: 1px solid var(--ve-navy-2);
       box-shadow: 0 -6px 24px rgba(0, 16, 46, .4);
@@ -50,7 +55,7 @@
     WhatsApp
   </a>
   {%- comment -%} not on the form itself: there it sat right under "Send my request" and started the form again {%- endcomment -%}
-  {%- unless page.handle == 'get-a-quote' -%}
+  {%- unless ve_own_form -%}
     <a class="ve-mcta__mock" href="{{ ve_mockup_url }}" data-ve-cta="mockup">Free Mockup</a>
   {%- endunless -%}
 </div>

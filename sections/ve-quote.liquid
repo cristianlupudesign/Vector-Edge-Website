@@ -76,7 +76,7 @@
             <div class="ve-q__full" data-step="1" data-select><label for="q-service">What is it for?</label>
               <select id="q-service" name="contact[Service]" required>
                 <option value="" disabled selected>Choose one</option>
-                <option>Van or vehicle</option><option>Shop window</option><option>Office glass</option><option>Signs</option><option>Stickers &amp; labels</option><option>Workwear</option><option value="Fleet numbers &amp; safety markings">Fleet &amp; safety markings</option><option>QR / NFC tags</option><option>Something else</option>
+                <option>Van or vehicle</option><option>Shop window</option><option>Office glass</option><option>Hoarding</option><option>Signs</option><option>Stickers &amp; labels</option><option>Workwear</option><option value="Fleet numbers &amp; safety markings">Fleet &amp; safety markings</option><option>QR / NFC tags</option><option>Logo, print or website design</option><option>Something else</option>
               </select>
             </div>
 
@@ -102,6 +102,17 @@
               <div class="ve-q__full"><label for="q-o-need">What do you need?</label><select id="q-o-need" name="contact[Glass job]"><option>Safety bands (Approved Document K heights)</option><option>Branded frost band with our logo</option><option>Privacy frosting for rooms</option><option>Reception logo on glass</option><option>A mix, advise me</option></select></div>
             </div>
 
+            <div class="ve-q__svc" data-step="2" data-svc="Hoarding" hidden>
+              <div class="ve-q__svc-title">A few details about the hoarding</div>
+              <div><label for="q-h-long">Length</label><input type="text" id="q-h-long" name="contact[Hoarding length]" placeholder="e.g. 24 m"></div>
+              <div><label for="q-h-high">Height</label><input type="text" id="q-h-high" name="contact[Hoarding height]" placeholder="e.g. 2.4 m"></div>
+              <div><label for="q-h-paint">What is it painted with, and when?</label><input type="text" id="q-h-paint" name="contact[Paint, and when painted]" placeholder="e.g. blue masonry paint, 3 March"></div>
+              <div><label for="q-h-state">Are the boards smooth?</label><select id="q-h-state" name="contact[Boards]"><option>Smooth and flat all along</option><option>Rough, or screws showing, in places</option><option>Bare wood, not painted yet</option><option>Not put up yet</option><option>Not sure, see my photos</option></select></div>
+              <div><label for="q-h-site">Access and hours on site</label><input type="text" id="q-h-site" name="contact[Access and site hours]" placeholder="e.g. 8 to 5, from the pavement"></div>
+              <div><label for="q-h-date">When do you need it?</label><input type="text" id="q-h-date" name="contact[Needed by]" placeholder="e.g. end of March"></div>
+              <p class="ve-q__full ve-q__alt">We cut letters and logos from vinyl and fit them on your painted boards. We don’t supply boards or printed panels.</p>
+            </div>
+
             <div class="ve-q__svc" data-step="2" data-svc="Workwear" hidden>
               <div class="ve-q__svc-title">A few details about the workwear</div>
               <div><label for="q-k-items">What and how many?</label><input type="text" id="q-k-items" name="contact[Garments]" placeholder="e.g. 5 hoodies + 10 tees"></div>
@@ -111,8 +122,8 @@
 
             <div class="ve-q__svc" data-step="2" data-svc="Signs" hidden>
               <div class="ve-q__svc-title">A few details about the sign</div>
-              <div><label for="q-s-type">Sign type</label><select id="q-s-type" name="contact[Sign type]"><option>Shop / business sign</option><option>Building number or name</option><option>A-board / pavement sign</option><option>Site boards</option><option>Wall lettering or logo</option><option>Indoor sign or display</option><option>Something else</option></select></div>
-              <div><label for="q-s-size">Approx size</label><input type="text" id="q-s-size" name="contact[Sign size]" placeholder="e.g. 600 × 400 mm"></div>
+              <div><label for="q-s-type">Sign type</label><select id="q-s-type" name="contact[Sign type]"><option>Shop / business sign</option><option>Building number or name</option><option>A-board / pavement sign</option><option>Site boards</option><option>Sign on posts</option><option>Roll-up banner</option><option>Wall lettering or logo</option><option>Indoor sign or display</option><option>Something else</option></select></div>
+              <div><label for="q-s-size">Approx size</label><input type="text" id="q-s-size" name="contact[Sign size]" placeholder="e.g. 60 × 40 cm"></div>
               <div class="ve-q__full"><label for="q-s-out">Indoors or out?</label><select id="q-s-out" name="contact[Sign location]"><option>Outdoor</option><option>Indoor</option><option>Both / mixed</option></select></div>
             </div>
 
@@ -125,7 +136,7 @@
             <div class="ve-q__svc" data-step="2" data-svc="Stickers &amp; labels" hidden>
               <div class="ve-q__svc-title">A few details about the stickers</div>
               <div><label for="q-t-qty">Quantity</label><input type="text" id="q-t-qty" name="contact[Sticker quantity]" placeholder="e.g. 100"></div>
-              <div><label for="q-t-size">Size &amp; shape</label><input type="text" id="q-t-size" name="contact[Sticker size]" placeholder="e.g. 75 mm circle"></div>
+              <div><label for="q-t-size">Size &amp; shape</label><input type="text" id="q-t-size" name="contact[Sticker size]" placeholder="e.g. 7.5 cm circle"></div>
               <div class="ve-q__full"><label for="q-t-use">Where will they live?</label><select id="q-t-use" name="contact[Sticker use]"><option>Outdoors / on tools</option><option>Packaging</option><option>Indoors</option><option>Mixed</option></select></div>
               <p class="ve-q__full ve-q__alt">Quicker online: <a href="/pages/design-online">design them yourself</a> and see the price before you pay.</p>
             </div>
@@ -137,8 +148,17 @@
               <div class="ve-q__full"><label for="q-q-form">Format</label><select id="q-q-form" name="contact[Tag format]"><option>Stickers</option><option>Review plates</option><option>Keyrings</option><option>Not sure</option></select></div>
             </div>
 
+            <div class="ve-q__svc" data-step="2" data-svc="Logo, print or website design" hidden>
+              <div class="ve-q__svc-title">A few details about the design</div>
+              <div><label for="q-d-job">What do you need?</label><select id="q-d-job" name="contact[Design job]"><option>A new logo</option><option>My logo redrawn or brought up to date</option><option>Business cards, letterheads or flyers</option><option>A website</option><option>A whole new look</option><option>Not sure, advise me</option></select></div>
+              <div><label for="q-d-trade">What do you do?</label><input type="text" id="q-d-trade" name="contact[Business]" placeholder="e.g. loft conversions"></div>
+              <p class="ve-q__full ve-q__alt">For design work we send you a price, not a free mockup.{% if collections['design-services'].all_products_count > 0 %} Most jobs have a set price: <a href="/collections/design-services">see them here</a>.{% endif %}</p>
+            </div>
+
             <div class="ve-q__full" data-step="2"><p class="ve-q__success" id="q-brief" hidden>We have your design: it is in the box below. Add anything else, then press Next.</p><label for="q-body">Anything else we should know?</label><textarea id="q-body" name="contact[body]" placeholder="Wording, colours, deadline, anything unusual…"></textarea></div>
-            {% render 've-photo-upload', id: 'q-photos', class: 've-q__full', step: 2, label: 'Photos and logo', hint: 'A photo of the van, window, glass or machine, and your logo if you have one. Up to 4 files, 20 MB each.' %}
+            {% render 've-photo-upload', id: 'q-photos', class: 've-q__full', step: 2, label: 'Photos and logo', hint: 'A photo of the van, window, glass, hoarding or machine, and your logo if you have one. Up to 4 files, 20 MB each.' %}
+            {%- capture redraw -%}{%- render 've-redraw', class: 've-q__alt' -%}{%- endcapture -%}
+            {%- if redraw != blank -%}<div class="ve-q__full" data-step="2">{{ redraw }}</div>{%- endif -%}
             <div class="ve-q__full" data-step="2"><label for="q-logo">Website or artwork link (optional)</label><input type="text" inputmode="url" id="q-logo" name="contact[Artwork link]" placeholder="e.g. yourbusiness.co.uk or a Dropbox link" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
             <div data-step="3"><label for="q-name">Name</label><input type="text" id="q-name" name="contact[name]" autocomplete="name" required></div>
             <div data-step="3"><label for="q-phone">Mobile</label><input type="tel" id="q-phone" name="contact[phone]" autocomplete="tel"></div>
@@ -185,7 +205,11 @@
             var groups = root.querySelectorAll('.ve-q__svc');
             if (!sel || !groups.length) return;
             function upd(){
-              var pc = root.querySelector('#q-postcode'); if (pc) pc.required = ['Van or vehicle', 'Shop window', 'Office glass'].indexOf(sel.value) > -1;   /* travel is in the fitted price */
+              var pc = root.querySelector('#q-postcode'); if (pc) pc.required = ['Van or vehicle', 'Shop window', 'Office glass', 'Hoarding'].indexOf(sel.value) > -1;   /* travel is in the fitted price */
+              var paid = / website design$/.test(sel.value);   /* design work: a price, no free mockup */
+              root.querySelector('label[for="q-email"]').textContent = paid ? 'Email, for your price' : 'Email, for your mockup';
+              root.querySelector('.ve-q__check').hidden = paid;
+              if (pc) pc.parentNode.hidden = paid;
               groups.forEach(function(g){
                 var tmp = document.createElement('div');
                 tmp.innerHTML = g.getAttribute('data-svc');
@@ -196,7 +220,7 @@
             }
             sel.addEventListener('change', upd);
             /* SVCMAP: links can open the form on a service, e.g. /pages/get-a-quote?service=office */
-            try { var SVCMAP = { van: "Van or vehicle", vehicle: "Van or vehicle", shop: "Shop window", window: "Shop window", office: "Office glass", glass: "Office glass", signs: "Signs", stickers: "Stickers & labels", workwear: "Workwear", fleet: "Fleet numbers & safety markings", tags: "QR / NFC tags" }; var want = SVCMAP[(new URLSearchParams(location.search).get("service") || "").toLowerCase()]; if (want) sel.value = want; } catch (e) {}
+            try { var SVCMAP = { van: "Van or vehicle", vehicle: "Van or vehicle", shop: "Shop window", window: "Shop window", office: "Office glass", glass: "Office glass", hoarding: "Hoarding", design: "Logo, print or website design", logo: "Logo, print or website design", website: "Logo, print or website design", signs: "Signs", stickers: "Stickers & labels", workwear: "Workwear", fleet: "Fleet numbers & safety markings", tags: "QR / NFC tags" }; var want = SVCMAP[(new URLSearchParams(location.search).get("service") || "").toLowerCase()]; if (want) sel.value = want; } catch (e) {}
             upd();
           })();
         </script>

@@ -58,11 +58,14 @@
     {%- when 'social-media-tag' -%}{%- assign seo_key = 'social-tag' -%}
     {%- when 'magnetic-signs' -%}{%- assign seo_key = 'magnetic-signs' -%}
     {%- when 'van-lettering' -%}{%- assign seo_key = 'vehicle-lettering' -%}
+    {%- when 'logo-decals' -%}{%- assign seo_key = 'logo-decals' -%}
     {%- when 'fridge-magnets' -%}{%- assign seo_key = 'fridge-magnets' -%}
     {%- when 'site-boards' -%}{%- assign seo_key = 'site-boards' -%}
+    {%- when 'pavement-signs' -%}{%- assign seo_key = 'pavement-signs' -%}
+    {%- when 'roll-up-banners' -%}{%- assign seo_key = 'roll-up-banners' -%}
+    {%- when 'post-signs' -%}{%- assign seo_key = 'post-signs' -%}
     {%- when 'price-lists' -%}{%- assign seo_key = 'price-lists' -%}
     {%- when 'show-boards' -%}{%- assign seo_key = 'show-boards' -%}
-    {%- when 'service-labels' -%}{%- assign seo_key = 'service-labels' -%}
     {%- when 'weight-stack-labels' -%}{%- assign seo_key = 'weight-stack-labels' -%}
     {%- when 'parking-permits' -%}{%- assign seo_key = 'parking-permits' -%}
     {%- when 'sticker-sheets' -%}{%- assign seo_key = 'sticker-sheets' -%}
@@ -77,6 +80,9 @@
     {%- when 'get-a-quote', 'quote', 'request-a-quote' -%}
       {%- assign seo_title = "Signwriting Quote: Free Mockup and Price" -%}
       {%- assign seo_desc = "Tell us what you need on your van, shop window, office glass or sign. Free mockup and fixed price within 2 working days. Fitted across West London." -%}
+    {%- when 'clothing-quote' -%}
+      {%- assign seo_title = "Printed Clothing Quote: T-Shirts, Hoodies & Hi-Vis" -%}
+      {%- assign seo_desc = "Printed T-shirts, polos, hoodies and hi-vis for a team, or prints on your own garments. Free mockup and price within 2 working days." -%}
     {%- when 'contact' -%}
       {%- assign seo_title = "Contact Vector Edge, Signwriters in Ruislip, West London" -%}
       {%- assign seo_desc = "Call 07348 580 359 or email support@vectoredge.co.uk. Mobile signwriting from Ruislip, HA4, across West London. Mon to Fri 9 to 5:30, Sat 9 to 1." -%}
@@ -101,6 +107,9 @@
     {%- when 'office-glass' -%}
       {%- assign seo_title = "Office Glass Manifestation & Frosting, West London" -%}
       {%- assign seo_desc = "Glass safety bands at Approved Document K heights, branded frosting and privacy film, fitted in West London. Free mockup and price within 2 working days." -%}
+    {%- when 'hoarding-graphics' -%}
+      {%- assign seo_title = "Hoarding Graphics: Cut Vinyl, Fitted in West London" -%}
+      {%- assign seo_desc = "Letters and logos cut from outdoor vinyl and fitted by us on your painted hoarding in West London. Free mockup and price within 2 working days." -%}
     {%- when 'prices' -%}
       {%- assign seo_title = "Signwriting Prices: Van Kits, Windows, Signs & Stickers" -%}
       {%- assign seo_desc = "Prices for van kits, lettering, stickers, labels and signs, posted UK-wide. Fitted in West London: free mockup and price within 2 working days." -%}
@@ -185,8 +194,8 @@
         {%- assign seo_title = "QR Code Stickers & NFC Tags for Business" -%}
         {%- assign seo_desc = "QR code stickers, NFC tags and review plates that open your website, reviews, menu or contact details. Programmed and tested before we post them." -%}
       {%- when 'design-services' -%}
-        {%- assign seo_title = "Logo Design & Vectorising for Vans and Signs" -%}
-        {%- assign seo_desc = "Logo design, redrawing an old logo as a clean vector file, and layouts for vans, windows and signs. Made in Ruislip, West London." -%}
+        {%- assign seo_title = "Logo Design, Logo Redraw, Print & Web Design" -%}
+        {%- assign seo_desc = "Logo design, old logos redrawn as vector files, stationery, brand guidelines and small business websites. Clear prices, ordered online, sent by email." -%}
       {%- else -%}
         {%- assign seo_long = collection.description | replace: '<', ' <' -%}
         {%- if seo_long == blank -%}{%- assign seo_desc = collection.title | append: " made in our West London workshop. Order online, posted UK-wide, or fitted by us in West London." -%}{%- endif -%}

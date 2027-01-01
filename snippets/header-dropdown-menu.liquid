@@ -40,13 +40,13 @@
                 tabindex="-1"
               >
                 {%- for childlink in link.links -%}
-                  {%- comment -%} Rigid Sign Designer retired 2026-09-17: hidden until its item is deleted from the navigation in admin {%- endcomment -%}
-                  {%- if childlink.url contains '/pages/rigid-sign' -%}{%- continue -%}{%- endif -%}
+                  {%- capture to -%}{%- render 've-menu-url', url: childlink.url -%}{%- endcapture -%}
+                  {%- if to == blank -%}{%- continue -%}{%- endif -%}
                   <li>
                     {%- if childlink.links == blank -%}
                       <a
                         id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
+                        href="{{ to }}"
                         class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if childlink.current %} list-menu__item--active{% endif %}"
                         {% if childlink.current %}
                           aria-current="page"

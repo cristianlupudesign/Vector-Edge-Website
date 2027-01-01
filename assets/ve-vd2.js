@@ -28,6 +28,7 @@
     ['Montserrat', "'Montserrat',sans-serif"], ['Exo 2', "'Exo 2',sans-serif"], ['Russo One', "'Russo One',sans-serif"],
     ['Bebas Neue', "'Bebas Neue',sans-serif"], ['Oswald', "'Oswald',sans-serif"], ['Teko', "'Teko',sans-serif"],
     ['Orbitron', "'Orbitron',sans-serif"], ['Righteous', "'Righteous',sans-serif"], ['Alfa Slab One', "'Alfa Slab One',serif"],
+    ['Archivo', "'Archivo',sans-serif"], ['Barlow Condensed', "'Barlow Condensed',sans-serif"], ['Nunito', "'Nunito',sans-serif"],
     ['Roboto Slab', "'Roboto Slab',serif"], ['Permanent Marker', "'Permanent Marker',cursive"], ['Pacifico', "'Pacifico',cursive"]
   ];
   var ROLES = ['letter', 'accent', 'graphic', 'graphic2'];
@@ -52,7 +53,7 @@
   canvas.addEventListener('webglcontextrestored', function () { try { R = new V.Renderer(canvas); render(); } catch (e) {} });
 
   /* ---------- the one state ---------- */
-  var st = { veh: 'medium-van', design: V.VD2_DESIGNS[0].k, paint: null, picks: {}, font: '', logoAt: '', reg: '', make: '', size: {}, many: 1, run: false, regs: '', regOff: null, logoLater: false, E: {} };
+  var st = { veh: 'medium-panel', design: V.VD2_DESIGNS[0].k, paint: null, picks: {}, font: '', logoAt: '', reg: '', make: '', model: '', year: '', air: false, redraw: false, stick: false, size: {}, many: 1, run: false, regs: '', regOff: null, logoLater: false, E: {} };
   V.ELEMENTS.forEach(function (e) { st.E[e.k] = { on: e.on, v: '' }; });
   st.E.social.p = ['insta', 'fb'];
   var logoImg = null, logoName = '', logoFile = null, logoData = null;
@@ -88,7 +89,7 @@
       if (link.start) begin = link; else saved = Object.assign(saved && saved.logo ? { logo: saved.logo } : {}, link);
     }
     if (saved) {
-      ['veh', 'design', 'paint', 'picks', 'font', 'logoAt', 'logoOne', 'reg', 'make', 'fit', 'trade', 'own', 'size', 'many', 'run', 'regs', 'regOff', 'logoLater'].forEach(function (k) { if (saved[k] !== undefined) st[k] = saved[k]; });
+      ['veh', 'design', 'paint', 'picks', 'font', 'logoAt', 'logoOne', 'reg', 'make', 'model', 'year', 'air', 'redraw', 'stick', 'fit', 'trade', 'own', 'size', 'many', 'run', 'regs', 'regOff', 'logoLater'].forEach(function (k) { if (saved[k] !== undefined) st[k] = saved[k]; });
       Object.keys(st.E).forEach(function (k) { if (saved.E && saved.E[k]) Object.assign(st.E[k], saved.E[k]); });
       (saved.badgeLogos || []).forEach(function (b) { var bi = new Image(), o = { name: b.name, data: b.data, img: bi }; bi.onload = function () { badges.push(o); syncBadges(); changed(true); }; bi.src = b.data; });
       if (saved.logo && saved.logo.data) { logoData = saved.logo.data; var im = new Image(); im.onload = function () { setLogo(im); logoName = saved.logo.name; syncLogo(); changed(true); }; im.src = saved.logo.data; }
@@ -96,18 +97,35 @@
     if (begin) startFrom(begin);
   } catch (e) {}
   tidy();
+  if (!saved) st.E = linesFor(design());   /* a first visit: the lines of the kit it opens with. A trade's own lines are marked as asked for (startFrom) */
+  /* every kit has an address of its own, with the vehicle of its picture: ?kit=bolt&on=small-van. The old product pages and the pictures under
+     the designer use it. Read once: after that the address is the plain one, so a reload keeps what they changed */
+  var ownVeh = !!saved;   /* they have a vehicle of their own: a picture under the designer does not change it */
+  function openKit(k, on) {
+    if (V.VD2_VEHICLES.some(function (x) { return x.k === on; })) setVeh(on);
+    if (V.VD2_DESIGNS.some(function (d) { return d.k === k; })) { st.design = k; delete st.trade; st.E = linesFor(design()); }
+  }
+  (function () {
+    function ask(n) { return (location.search.match(new RegExp('[?&]' + n + '=([\\w-]+)')) || [])[1]; }
+    if (again.E || !ask('kit') && !ask('on')) return;
+    openKit(ask('kit'), ask('on')); ownVeh = ownVeh || !!ask('on');
+    try { var u = new URL(location.href); u.searchParams.delete('kit'); u.searchParams.delete('on'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+  })();
   /* an old or half-copied link can name a van, design, colour or font we do not have: our first choice then, never an empty page */
   function tidy() {
     function known(l, v, k) { return l.some(function (x) { return x[k] === v; }); }
     function obj(o) { return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
-    if (!known(V.VD2_VEHICLES, st.veh, 'k')) st.veh = 'medium-van';
+    if (!known(V.VD2_VEHICLES, st.veh, 'k')) st.veh = 'medium-panel';
     if (!known(V.VD2_DESIGNS, st.design, 'k')) st.design = V.VD2_DESIGNS[0].k;
     if (!known(FONTS, st.font, 1)) st.font = '';
     if (!known(LOGO_AT, st.logoAt, 0)) st.logoAt = '';
     if (!known(V.VD2_TRADES || [], st.trade, 'k')) delete st.trade;
     if (!(Array.isArray(st.paint) && /^#[0-9a-f]{6}$/i.test(st.paint[1]))) st.paint = null;
     st.picks = obj(st.picks); Object.keys(st.picks).forEach(function (r) { if (!known(ORACAL, st.picks[r], 0)) delete st.picks[r]; });
-    ['reg', 'make', 'regs'].forEach(function (k) { if (typeof st[k] !== 'string') st[k] = ''; });
+    ['reg', 'make', 'model', 'year', 'regs'].forEach(function (k) { st[k] = typeof st[k] === 'string' ? st[k].slice(0, 100) : ''; });
+    /* saved when make, model and year were one box: "Ford Transit Custom 2021" */
+    if (st.make && !st.model && !st.year && /\s/.test(st.make)) { var m = st.make.match(/\b(19|20)\d\d\b/), l = st.make.replace(/\b(19|20)\d\d\b/, ' ').trim().split(/\s+/); st.year = m ? m[0] : ''; st.make = l.shift() || ''; st.model = l.join(' '); }
+    st.reg = plateOf(st.reg); ['air', 'redraw', 'stick'].forEach(function (k) { st[k] = !!st[k]; });
     st.many = $('vd2-many') ? Math.max(1, Math.min(6, Math.round(+st.many) || 1)) : 1; st.run = !!st.run; st.logoLater = !!st.logoLater;
     var w = st.regOff && obj(st.regOff); st.regOff = w && typeof w.reg === 'string' && typeof w.regs === 'string' ? w : null;
     V.ELEMENTS.forEach(function (e) { var x = st.E[e.k]; x.on = !!x.on; x.v = typeof x.v === 'string' ? x.v : ''; gap[e.k] = gapSaid(e.k, x.v); x.v = (gap[e.k] ? address(e.k, x.v) : x.v).slice(0, e.max || 200); });
@@ -140,7 +158,7 @@
     Object.keys(o.E || {}).forEach(function (k) {
       var x = st.E[k], n = o.E[k]; if (!x) return;
       if (n.v && x.v && x.v !== n.v && !ours(x.v)) own[k] = x.v;
-      st.E[k] = Object.assign({}, x, n, { v: n.v || x.v });
+      st.E[k] = Object.assign({}, x, n, { v: n.v || x.v }); if (n.on !== undefined) st.E[k].asked = n.on;
     });
     if (logoData || st.logoLater) st.E.logo.on = true;
     if (Object.keys(own).length) st.own = own;
@@ -159,6 +177,23 @@
   }
   function vehicle() { return V.VD2_VEHICLES.filter(function (v) { return v.k === st.veh; })[0] || V.VD2_VEHICLES[1]; }
   function design() { return V.VD2_DESIGNS.filter(function (d) { return d.k === st.design; })[0] || V.VD2_DESIGNS[0]; }
+  /* what a design costs on a vehicle, posted. Nothing: we look at it first */
+  function price(D, v) { return V.kitPrice(D || design(), v || vehicle()); }
+  /* the lines a design starts with: its own list. One they ticked, unticked or typed stays as they left it, and a small kit only has room for a
+     few (only: which ones, most: how many) */
+  function linesFor(D) {
+    var E = {}, l = [], at = function (k) { var i = (D.on || []).indexOf(k); return i < 0 ? 99 : i; };
+    V.ELEMENTS.forEach(function (e) {
+      var x = st.E[e.k], mine = !!x.v || e.k === 'logo' && (!!logoData || st.logoLater) || e.k === 'badges' && badges.length > 0;
+      var go = x.asked !== undefined ? x.asked : mine || (D.on ? D.on.indexOf(e.k) > -1 : e.on);
+      if (D.only && D.only.indexOf(e.k) < 0) go = false;
+      E[e.k] = Object.assign({}, x, { on: !!go }); if (go) l.push(e.k);
+    });
+    if (D.most) l.sort(function (a, b) { return at(a) - at(b); }).slice(D.most).forEach(function (k) { E[k].on = false; });
+    return E;
+  }
+  /* another design: its lines, its own colours and font on them, the whole vehicle in the picture */
+  function setDesign(k) { st.design = k; st.E = linesFor(design()); goNear(null); }
   function paintNow() { return st.paint || VCOLOURS.filter(function (c) { return c[0] === (design().paint || 'White'); })[0] || VCOLOURS[0]; }
   /* contrast of two colours, 1 (same) to 21 (black on white) */
   function contrast(a, b) { var l = [a, b].map(function (h) { return rgb(h).map(function (v) { return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce(function (t, v, i) { return t + v * [.2126, .7152, .0722][i]; }, 0); }).sort(function (x, y) { return y - x; }); return (l[0] + .05) / (l[1] + .05); }
@@ -171,14 +206,14 @@
     if (st.picks[r] || !st.paint || own || contrast(hexOf(c), st.paint[1]) >= limit) return st.picks[r] || c;
     return contrast('#FFFFFF', st.paint[1]) > contrast('#000000', st.paint[1]) ? 'White' : 'Black';
   }
-  function stateFor(D) {
+  function stateFor(D, E) {
     var C = {};
     ROLES.forEach(function (r) { C[r] = hexOf(roleName(D, r)); });
-    return { E: shown(), logo: logoNow(C.letter), badgeImgs: badges.map(function (b) { return b.img; }), logoAt: st.logoAt, font: st.font || D.font, C: C, reg: st.reg || st.many > 1 && regs()[0] || '' };
+    return { E: shown(E), logo: logoNow(C.letter), badgeImgs: badges.map(function (b) { return b.img; }), logoAt: st.logoAt, font: st.font || D.font, C: C, reg: st.reg || st.many > 1 && regs()[0] || '' };
   }
 
   /* ---------- rendering ---------- */
-  var VIEW_BY_ID = {}, imgCache = {};
+  var VIEW_BY_ID = {}, imgCache = {}, got = {};   /* got: the pictures of a side that are here already */
   V.VIEWS.forEach(function (v) { VIEW_BY_ID[v.id] = v; });
   function load(src) { return new Promise(function (res, rej) { var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { res(im); }; im.onerror = rej; im.src = (CFG.base || '') + src; }); }
   var pics = {}, drawn = {};
@@ -186,49 +221,175 @@
   function viewImages(v) {
     /* drawn here: a trailer or box van to the size it has now, the medium van without side windows once */
     if (v.draw) {
-      if (!drawn[v.id] || drawn[v.id].stamp !== v.stamp) drawn[v.id] = { stamp: v.stamp, imgs: Promise.all(v.pics.map(pic)).then(function (l) { return v.draw(l); }) };
+      if (!drawn[v.id] || drawn[v.id].stamp !== v.stamp) drawn[v.id] = { stamp: v.stamp, imgs: Promise.all(v.pics.map(pic)).then(function (l) { return got[v.id] = v.draw(l); }) };
       return drawn[v.id].imgs;
     }
     if (!imgCache[v.id]) imgCache[v.id] = Promise.all([load(v.k), load(v.w), load(v.p)].concat(v.areas.map(function (a) { return load(a.mask); })))
-      .then(function (l) { return { k: l[0], w: l[1], p: l[2], masks: l.slice(3) }; });
+      .then(function (l) { return got[v.id] = { k: l[0], w: l[1], p: l[2], masks: l.slice(3) }; });
     return imgCache[v.id];
   }
   /* new sizes: the drawing engine still holds the pictures of the old ones */
-  function drawOn(r, v, imgs, P, col) {
+  function drawOn(r, v, imgs, P, col, box) {
     if (imgs.stamp && r[v.id] !== imgs.stamp) {
       r[v.id] = imgs.stamp;
       ['k', 'w', 'p'].forEach(function (n) { r.texture(imgs[n], 'img:' + v[n]); });
       v.areas.forEach(function (a, i) { var m = r.meshes[v.id + ':' + i]; if (m) { [m.bp, m.bu, m.bi].forEach(function (b) { r.gl.deleteBuffer(b); }); delete r.meshes[v.id + ':' + i]; } });
     }
-    r.draw(v, imgs, P, col);
+    r.draw(v, imgs, P, col, box);
   }
   function views() { return vehicle().views.map(function (id) { return VIEW_BY_ID[id]; }); }
-  var viewIdx = 0, timer = null;
+  var viewIdx = 0, timer = null, runs = 0;
+
+  /* ---------- the picture goes to what they are typing ----------
+     Whole, the vehicle fills the frame. While they are in the box of a line, the picture goes close to that line, large enough to read, and
+     on to the next one as they move from box to box. If the line is not on the side they look at, it shows the side where it is. Out of the
+     boxes: the whole vehicle again. The button on the picture (or a press on it) does the same by hand, and then it can be dragged.
+     All sizes here are in px of the photo (1500 x 1000); the picture is drawn at the real size of the frame, so it is always sharp */
+  var stage = canvas.parentNode, near = $('vd2-near'), typing = '', closer = null, held = null, cam = null, now = null, moving = 0, still = matchMedia('(prefers-reduced-motion: reduce)');
+  /* typing: the line whose box they are in. closer: the spot they went close to themselves. held: the close-up of that line, kept while the line
+     still fits in it. cam: the part of the photo that is shown. now: what it was drawn from */
+  function frame() {
+    var d = Math.min(2, window.devicePixelRatio || 1), w = stage.clientWidth || 750, h = stage.clientHeight || 450;
+    return { w: w, h: h, W: Math.round(w * d), H: Math.round(h * d) };
+  }
+  function wholeBox(v, f) {
+    var t = v.tight || { x: 0, y: 0, w: v.size[0], h: v.size[1] }, w = t.w * 1.04, h = t.h * 1.1, a = f.W / f.H;
+    if (w / h < a) w = h * a; else h = w / a;
+    return { x: t.x + t.w / 2 - w / 2, y: t.y + t.h / 2 - h / 2 + (h - t.h) * .16, w: w, h: h };   /* a little above the middle: room for the button under it */
+  }
+  function around(x, y, w, v, f) {
+    var all = wholeBox(v, f), h; w = Math.min(w, all.w); h = w * f.H / f.W;
+    return { x: Math.max(all.x, Math.min(all.x + all.w - w, x - w / 2)), y: Math.max(all.y, Math.min(all.y + all.h - h, y - h / 2)), w: w, h: h };
+  }
+  function aim(v, q, S, f) {
+    var s = typing && V.spotOf(q, v, S, typing), a = f.W / f.H, h = held, w;
+    if (s) {
+      w = Math.max(f.w < 600 ? 420 : 560, s.w * 1.2, s.h * 1.5 * a);
+      /* as it is, while the line is all in it and not much smaller than it could be */
+      if (h && h.v === v && h.a === a && h.box.w < w * 1.55 && s.x > h.box.x + h.box.w * .02 && s.x + s.w < h.box.x + h.box.w * .98 && s.y > h.box.y + h.box.h * .03 && s.y + s.h < h.box.y + h.box.h * .97) return h.box;
+      held = { v: v, a: a, box: around(s.x + s.w / 2, s.y + s.h / 2, w * 1.08, v, f) };
+      return held.box;
+    }
+    held = null;
+    return closer ? around(closer.x, closer.y, wholeBox(v, f).w / 2.3, v, f) : wholeBox(v, f);
+  }
+  /* the side they chose. While they type a line that is not on it: the one where it is, the back first */
+  function sideFor(q, S) {
+    var l = views(), v = l[viewIdx] || l[0];
+    if (!typing || V.spotOf(q, v, S, typing)) return v;
+    return l.filter(function (o) { return V.spotOf(q, o, S, typing); }).sort(function (x, y) { return /^Back/.test(y.label) - /^Back/.test(x.label); })[0] || v;
+  }
+  /* now, seen through this box. sharp: the lettering drawn again at the size it has here. Without it (on the move) the sheets that are there */
+  function put(box, sharp) {
+    var b = Object.assign({ W: now.f.W, H: now.f.H }, box), o = { pieces: now.q, view: now.v };
+    cam = box; if (sharp) o.box = b; else if (!now.P) now.P = V.vd2Panels(now.D, now.S, now.side, o);
+    drawOn(R, now.v, now.imgs, sharp ? V.vd2Panels(now.D, now.S, now.side, o) : now.P, now.col, b);
+  }
+  function glide(to) {
+    var from = cam, run = ++moving, t0 = 0;
+    if (!from || still.matches || ['x', 'y', 'w'].every(function (k) { return Math.abs(from[k] - to[k]) < 1; })) return put(to, true);
+    requestAnimationFrame(function step(t) {
+      if (run !== moving) return;
+      t0 = t0 || t; var u = Math.min(1, (t - t0) / 340), e = 1 - Math.pow(1 - u, 3), b = {};
+      if (u === 1) return put(to, true);
+      ['x', 'y', 'w', 'h'].forEach(function (k) { b[k] = from[k] + (to[k] - from[k]) * e; });
+      put(b); requestAnimationFrame(step);
+    });
+  }
+  /* every letter a design writes with */
+  function fontsFor(D, S) {
+    return Promise.all([S.font, !st.font && D.name && D.name.font].filter(Boolean).map(function (f) { return Promise.all([400, 600, 700, 800].map(function (w) { return document.fonts.load(w + ' 40px ' + f); })); })).catch(function () {});
+  }
   function render() {
-    clearTimeout(timer);
+    clearTimeout(timer); stage.classList.toggle('is-typing', !!typing);
     timer = setTimeout(function () {
-      var v = views()[viewIdx] || views()[0], D = design(), S = stateFor(D);
+      var run = ++runs, D = design(), S = stateFor(D), side = vehicle().side;
       root.classList.add('vd2-loading');
-      var font = document.fonts.load('700 40px ' + S.font);   /* asked for together with the pictures, not after them */
-      viewImages(v).then(function (imgs) {
-        return font.then(function () {
-          if (views()[viewIdx] !== v) return;
-          var P = V.vd2Panels(D, S, vehicle().side);
-          drawOn(R, v, imgs, P, rgb(paintNow()[1]));
-          noteDropped(P.dropped || [], P.rearDropped);
+      Promise.all([viewImages(views()[viewIdx] || views()[0]), fontsFor(D, S)]).then(function () {   /* the letters are asked for together with the pictures, not after them */
+        if (run !== runs) return;
+        var q = V.vd2Pieces(D, S, side), v = sideFor(q, S);
+        return viewImages(v).then(function (imgs) {
+          if (run !== runs) return;
+          var f = frame(), same = now && now.v === v && now.imgs === imgs && now.f.W === f.W && now.f.H === f.H, box;
+          now = { v: v, imgs: imgs, q: q, D: D, S: S, f: f, side: side, col: rgb(paintNow()[1]) };
+          box = aim(v, q, S, f);
+          if (same && cam) glide(box); else { moving++; put(box, true); }
+          [].forEach.call(vtabs.children, function (b, i) { pick(b, views()[i] === v); });
+          noteDropped(q.dropped || [], q.rearDropped);
           root.classList.remove('vd2-loading', 'vd2-wait');
-          views().forEach(function (o) { viewImages(o); });   /* now the other angles, so their tabs are instant */
+          views().forEach(function (o) { viewImages(o); });   /* now the other sides, so their tabs are instant */
         });
       }).catch(function () { root.classList.remove('vd2-wait'); say('Not showing: the picture of the van did not load. Refresh the page.'); });
     }, 30);
   }
+  if (window.ResizeObserver) new ResizeObserver(function () { var f = frame(); if (now && (now.f.W !== f.W || now.f.H !== f.H)) { held = null; render(); } }).observe(stage);
 
-  /* what the chosen design has no room for on this vehicle's side (it still goes on the rear doors) */
+  /* closer by hand, and back: p = the spot, in px of the photo. The same press again shows the whole vehicle */
+  function goNear(p) {
+    closer = p; held = null; if (!p) typing = ''; stage.classList.toggle('is-near', !!p); near.textContent = p ? 'Whole ' + unit(1) : 'Closer'; near.setAttribute('aria-pressed', !!p);
+  }
+  function spotAt(e) { var r = canvas.getBoundingClientRect(); return { x: cam.x + (e.clientX - r.left) / r.width * cam.w, y: cam.y + (e.clientY - r.top) / r.height * cam.h }; }
+  near.addEventListener('click', function () {
+    if (!now) return;
+    var s = V.spotOf(now.q, now.v, now.S, now.S.E.name.on ? 'name' : undefined) || V.spotOf(now.q, now.v, now.S), t = now.v.tight || { x: 0, y: 0, w: 1500, h: 1000 };
+    goNear(closer ? null : s ? { x: s.x + s.w / 2, y: s.y + s.h / 2 } : { x: t.x + t.w / 2, y: t.y + t.h / 2 }); render();
+  });
+  var drag = null;
+  canvas.addEventListener('pointerdown', function (e) { if (cam && !e.button) drag = { at: e, x: e.clientX, y: e.clientY, cam: cam, on: false }; });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!drag || !now || !closer) return;
+    var r = canvas.getBoundingClientRect(), dx = e.clientX - drag.x, dy = e.clientY - drag.y, k = drag.cam.w / r.width;
+    if (!drag.on) { if (Math.abs(dx) + Math.abs(dy) < 6) return; drag.on = true; moving++; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} }
+    closer = { x: drag.cam.x + drag.cam.w / 2 - dx * k, y: drag.cam.y + drag.cam.h / 2 - dy * k };
+    put(around(closer.x, closer.y, drag.cam.w, now.v, now.f));
+  });
+  function dropIt(e) {
+    var d = drag; drag = null; if (!d || !now) return;
+    if (d.on) { closer = { x: cam.x + cam.w / 2, y: cam.y + cam.h / 2 }; put(cam, true); return; }
+    if (e.type !== 'pointerup' || Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 8) return;
+    var at = spotAt(e); stopTyping(); goNear(closer ? null : at); render();
+  }
+  canvas.addEventListener('pointerup', dropIt); canvas.addEventListener('pointercancel', dropIt);
+
+  /* which line a box belongs to */
+  function lineOf(e) {
+    if (e.id === 'vd2-first') return 'name';
+    if (e.id === 'vd2-run-from') return 'number';
+    var r = /^(text|textarea)$/.test(e.type || '') && e.closest('.vd2-elements .vd2-el'); return r ? r.getAttribute('data-k') : '';
+  }
+  var leave = null;
+  root.addEventListener('focusin', function (e) {
+    var k = lineOf(e.target); if (!k) return;
+    clearTimeout(leave); if (k !== typing) { typing = k; render(); } setTimeout(inSight, 300);
+  });
+  root.addEventListener('focusout', function (e) { if (!lineOf(e.target)) return; clearTimeout(leave); leave = setTimeout(stopTyping, 400); });
+  function stopTyping() { clearTimeout(leave); if (!typing) return; typing = ''; inSight(); render(); }
+
+  /* A phone's keyboard does not make the page smaller, it covers it: the page moves up and takes the picture with it. So while they type, the
+     picture follows to the top of what is left, a little lower when it must be, and the box they type in stands right under it */
+  var vv = window.visualViewport, left = root.querySelector('.v4-side'), down = 0;
+  function follow() {
+    var h = getComputedStyle(left).display === 'contents' ? stage : left, top = h.getBoundingClientRect().top - down;
+    down = typing && vv && vv.scale < 1.02 && h.offsetWidth > .9 * innerWidth ? Math.max(0, Math.round(vv.offsetTop - Math.max(0, top))) : 0;
+    h.style.transform = down ? 'translateY(' + down + 'px)' : ''; return h;
+  }
+  function inSight() {
+    var h = follow(), e = document.activeElement, covers = vv && typing && e && h.offsetWidth > .9 * innerWidth && innerHeight - vv.height > 120 && vv.scale < 1.02, b, s, low;
+    stage.style.height = ''; if (!covers) return;
+    b = e.getBoundingClientRect(); low = h.offsetHeight + Math.min(b.height, 120) + 44 - vv.height;
+    if (low > 0) stage.style.height = Math.max(96, stage.clientHeight - low) + 'px';
+    s = vv.offsetTop + h.offsetHeight + 34; b = e.getBoundingClientRect();
+    if (b.top < s) scrollBy(0, b.top - s); else if (b.bottom > vv.offsetTop + vv.height - 8) scrollBy(0, Math.min(b.top - s, b.bottom - vv.offsetTop - vv.height + 8));
+    follow();
+  }
+  if (vv) { var calm = null; vv.addEventListener('scroll', follow); vv.addEventListener('resize', function () { clearTimeout(calm); calm = setTimeout(inSight, 120); }); addEventListener('scroll', function () { if (typing || down) follow(); }, { passive: true }); }
+
+    /* what the chosen design has no room for on this vehicle's side (it still goes on the rear doors) */
   var NAMES = { qr: 'the QR code', badges: 'the accreditations', promo: 'the highlight badge', list: 'the services list', number: 'the number', services: 'the tagline' };
   var noSpot = null;   /* what found no room in the picture: [on the side, on the back (when we draw it)] */
   /* what they call the back of it */
   function backSays() { return /van|panel/.test(st.veh) && !vehicle().size ? 'the back doors' : 'the back'; }
-  /* where the numbers are, next to the switch in step 06: never "in the picture" when they are not */
+  /* where the numbers are, next to the switch in step 07: never "in the picture" when they are not */
   function numbersIn() {
     if (!noSpot) return '';
     return noSpot[0].indexOf('number') < 0 ? ' The picture shows the first.' : noSpot[1] && noSpot[1].indexOf('number') < 0 ? ' They go on ' + backSays() + ': the picture shows the first there.' :
@@ -243,47 +404,65 @@
       note(n, gone.length ? 'Check this: no room at this size for ' + names(gone) + ', so we leave it off. Want it on? Untick something else in step 03.' + (d.length ? ' No room on the side for ' + names(d) + ', so it goes on the back only.' : '') :
         d.length ? 'Check this: no room on the side for ' + names(d) + ', so it goes on the back only.' : ''); return;
     }
-    var rear = views().some(function (v) { return /^Rear/.test(v.label); }) && !(back && d.some(function (k) { return back.indexOf(k) > -1; }));
+    var rear = views().some(function (v) { return /^(Rear|Back)/.test(v.label); }) && !(back && d.some(function (k) { return back.indexOf(k) > -1; }));
     note(n, d.length ? 'Check this: no room on the side for ' + d.map(function (k) { return NAMES[k]; }).join(' or ') + ', so it goes on ' + backSays() + (rear ? '' : ' (you see it in the proof)') + '. Want it on the side? Untick something else in step 03.' : '');
   }
 
-  /* design thumbnails: each design in sight drawn on THIS vehicle with THIS customer's content. The ones behind "Show all" wait: 29 at a time made typing slow */
-  var thumbR = null, thumbTimer = null, thumbRun = 0;
+  /* a second drawing engine, off the page: for the cards and for the whole pictures that go with an order */
+  var spareR = null;
+  function spare() {
+    if (!spareR) try { var c = document.createElement('canvas'); c.width = 1500; c.height = 1000; spareR = new V.Renderer(c); c.addEventListener('webglcontextlost', function () { spareR = null; }); } catch (e) {}
+    return spareR;
+  }
+  /* each design in sight drawn on THIS vehicle with THIS customer's content. The ones behind "Show all" wait: 38 at a time made typing slow */
+  var thumbTimer = null, thumbRun = 0;
   function thumbs() {
     clearTimeout(thumbTimer);
     thumbTimer = setTimeout(function () {
       if (root.classList.contains('vd2-wait')) return thumbs();   /* the big picture first */
-      var run = ++thumbRun, v = views()[0], veh = vehicle();
-      if (!thumbR) { try { var c = document.createElement('canvas'); c.width = 1500; c.height = 1000; thumbR = new V.Renderer(c); c.addEventListener('webglcontextlost', function () { thumbR = null; }); } catch (e) { return; } }
+      var run = ++thumbRun, v = views()[0], veh = vehicle(); if (!spare()) return;
       viewImages(v).then(function (imgs) {
-        var q = v.areas[0].quad, x0 = Math.max(0, q[0] - 40), x1 = Math.min(1500, q[2] + 40), y0 = Math.max(0, q[1] - 90), y1 = Math.min(1000, q[5] + 140);
         var list = V.VD2_DESIGNS.filter(function (d) { return !dcard(d.k).hidden; }), i = 0;
         (function next() {
           if (run !== thumbRun || i >= list.length) return;
-          var D = list[i++], S = stateFor(D), card = dcard(D.k).querySelector('canvas');
-          document.fonts.load('700 40px ' + S.font).then(function () {
+          var D = list[i++], S = stateFor(D, linesFor(D)), card = dcard(D.k).querySelector('canvas'), f = { W: card.width, H: card.height };
+          fontsFor(D, S).then(function () {
             if (run !== thumbRun) return;
-            var p = st.paint || VCOLOURS.filter(function (c) { return c[0] === (D.paint || 'White'); })[0];
-            if (!thumbR) return thumbs();
-            drawOn(thumbR, v, imgs, V.vd2Panels(D, S, veh.side, { scale: .16, sideOnly: true }), rgb(p[1]));
-            if (card) { var g = card.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#E9EDF6'; g.fillRect(0, 0, card.width, card.height); g.globalCompositeOperation = 'multiply'; g.drawImage(thumbR.canvas, x0, y0, x1 - x0, y1 - y0, 0, 0, card.width, card.height); card.drawn = true; }
+            var p = st.paint || VCOLOURS.filter(function (c) { return c[0] === (D.paint || 'White'); })[0], r = spare(), g = card.getContext('2d'); if (!r) return thumbs();
+            drawOn(r, v, imgs, V.vd2Panels(D, S, veh.side, { scale: .2, sideOnly: true }), rgb(p[1]), Object.assign({ W: f.W, H: f.H }, wholeBox(v, f)));
+            g.globalCompositeOperation = 'source-over'; g.fillStyle = '#E9EDF6'; g.fillRect(0, 0, f.W, f.H); g.globalCompositeOperation = 'multiply'; g.drawImage(r.canvas, 0, 0); card.drawn = true;
             setTimeout(next, 0);
           });
         })();
       });
     }, 500);
   }
+  /* one side, the whole vehicle as large as it goes, 1500 px wide: for the order, the cart and the picture they save. P: its lettering, when it is there already */
+  function wholePic(v, q) {
+    var D = design(), S = stateFor(D), r = spare() || R, side = vehicle().side;
+    drawOn(r, v, got[v.id], V.vd2Panels(D, S, side, { pieces: q || V.vd2Pieces(D, S, side), view: v }), rgb(paintNow()[1]), Object.assign({ W: 1500, H: 1000 }, wholeBox(v, { W: 1500, H: 1000 })));
+    if (r === R) now = null;   /* no second engine: the one on the page is drawn again after this */
+    return r.canvas;
+  }
+  function onView() { var l = views(); return l[viewIdx] || l[0]; }
   function changed(all) { save(); render(); noteRoom(design()); if (all) thumbs(); updPrice(); }
 
-  /* ---------- 01 vehicle ---------- */
+  /* ---------- 02 vehicle ---------- */
   var vwrap = $('vd2-vehicles'), vtabs = $('vd2-views');
   V.VD2_VEHICLES.forEach(function (x) {
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'v4-card ved-card'; c.setAttribute('data-k', x.k);
-    c.innerHTML = '<span class="h">' + (x.card ? x.card[0] : x.n) + '</span><span class="s">' + (x.card ? x.card[1] : x.d) + '</span><span class="x">' + (x.from || x.price ? 'Kit from £' + (x.from || x.price) : 'Free mockup') + '</span>';
-    c.addEventListener('click', function () { setVeh(x.k); $('vd2-reg').value = st.reg; if ($('vd2-regs')) $('vd2-regs').value = st.regs; viewIdx = 0; syncVehicle(); changed(true); });
+    c.innerHTML = '<span class="h">' + (x.card ? x.card[0] : x.n) + '</span><span class="s">' + (x.card ? x.card[1] : x.d) + '</span><span class="x"></span>';
+    c.addEventListener('click', function () { setVeh(x.k); ownVeh = true; $('vd2-reg').value = st.reg; if ($('vd2-regs')) $('vd2-regs').value = st.regs; viewIdx = 0; closer = null; syncVehicle(); changed(true); });
     vwrap.appendChild(c);
   });
+  /* what each vehicle costs with the design they have, and each design on the vehicle they have */
+  function priceTags() {
+    var D = design(), v = vehicle();
+    function tag(box, k, p, from) { box.querySelector('[data-k="' + k + '"] .x').textContent = p ? (from ? 'From £' : '£') + p : 'Free mockup'; }
+    V.VD2_VEHICLES.forEach(function (x) { var p = price(D, x.from ? { price: x.from } : x); tag(vwrap, x.k, p, x.from && D.level !== 'lines'); });
+    V.VD2_DESIGNS.forEach(function (d) { tag(dwrap, d.k, price(d, v)); });
+  }
   /* trailers and box vans: the customer's own sizes. An empty box shows our example in grey, and nobody has to fill it in. A box is read
      when they stop typing or leave it. A size that can't be stays in
      its box with a note, the picture keeps the last good one, and buying waits until it is put right */
@@ -330,15 +509,17 @@
     return a && b ? '' : a ? 'Drawn ' + z[h] + ' cm high, as an example. ' : b ? 'Drawn ' + z[w] + ' cm wide, as an example. ' : 'Drawn at an example size: ' + z[w] + ' × ' + z[h] + ' cm. ';
   }
   /* the widest side this price is for */
-  function priceTo() { var v = vehicle(); return v.price ? V.SIZED[v.k].price.filter(function (p) { return v.size.w <= p[0]; })[0][0] : 0; }
+  function priceTo() { var v = vehicle(); return v.price && design().level !== 'lines' ? V.SIZED[v.k].price.filter(function (p) { return v.size.w <= p[0]; })[0][0] : 0; }
   /* what the price is for, in words */
   function sizeFor(v) { return 'both sides' + (v.size.back === 'none' ? '' : v.k === 'box-van' ? ', the back' : ' and the back') + (v.k === 'box-van' ? ' and both cab doors' : ''); }
   function syncSize() {
     var v = vehicle(), z = v.size, d = V.SIZED[v.k], box = $('vd2-size'), row = $('vd2-size-backs'), bad = '';
     if (sizeVeh !== st.veh) { sizeVeh = st.veh; badSize = {}; }   /* another vehicle: its boxes show its own sizes */
-    box.classList.toggle('v4-hide', !z); root.classList.toggle('vd2-sized', !!z); $('vd2-makel').textContent = z ? 'Make & model, if you like' : 'Make & model';
-    $('vd2-make').placeholder = 'e.g. ' + (v.k === 'trailer' ? 'Ifor Williams box trailer' : z ? 'Ford Transit Luton 2021' : 'Ford Transit Custom 2021');
-    var tow = v.k === 'trailer'; root.classList.toggle('vd2-tow', tow); root.classList.toggle('vd2-noreg', tow && !st.reg); root.classList.toggle('vd2-noregs', tow && !st.regs); if (!z) return;
+    box.classList.toggle('v4-hide', !z); root.classList.toggle('vd2-sized', !!z);
+    var tow = v.k === 'trailer', eg = { trailer: ['Ifor Williams', 'BV84', '2019'], car: ['Volkswagen', 'Golf', '2021'], pickup: ['Ford', 'Ranger', '2021'], suv: ['Land Rover', 'Defender', '2021'], 'box-van': ['Ford', 'Transit Luton', '2021'], 'small-van': ['Citroën', 'Berlingo', '2021'], 'large-van': ['Mercedes-Benz', 'Sprinter', '2021'] }[v.k] || ['Ford', 'Transit Custom', '2021'];
+    ['make', 'model', 'year'].forEach(function (k, i) { $('vd2-' + k).placeholder = 'e.g. ' + eg[i]; });
+    $('vd2-ridel').textContent = tow ? 'Make, model and year, if you know them.' : 'Don’t have it to hand? Make, model and year will do.';
+    root.classList.toggle('vd2-tow', tow); root.classList.toggle('vd2-noreg', tow && !st.reg); root.classList.toggle('vd2-noregs', tow && !st.regs); if (!z) return;
     Object.keys(sizeIn).forEach(function (n) { if (document.activeElement !== sizeIn[n] && !badSize[n]) sizeIn[n].value = measured(n) ? z[n] : ''; sizeIn[n].placeholder = z[n]; sizeIn[n].classList.toggle('bad', !!badSize[n]); sizeIn[n].parentNode.classList.toggle('is-bad', !!badSize[n]); sizeIn[n].setAttribute('aria-invalid', !!badSize[n]); if (badSize[n] && !(z.back === 'none' && n.charAt(0) === 'b')) bad = badSize[n]; });
     if (row.getAttribute('data-k') !== st.veh) {
       row.innerHTML = ''; row.setAttribute('data-k', st.veh);
@@ -346,12 +527,14 @@
     }
     d.backs.forEach(function (b, i) { pick(row.children[i], b[0] === z.back); });
     $('vd2-size-back').classList.toggle('v4-hide', z.back === 'none');
-    var eg = sizeEg('w', 'h');
-    $('vd2-size-eg').textContent = eg && eg + 'Type yours if you know it.' + (priceTo() && !measured('w') ? ' This price is for a side up to ' + priceTo() + ' cm wide.' : '');
+    var at = sizeEg('w', 'h');
+    $('vd2-size-eg').textContent = at && at + 'Type yours if you know it.' + (priceTo() && !measured('w') ? ' This price is for a side up to ' + priceTo() + ' cm wide.' : '');
     $('vd2-size-bhint').textContent = (z.back === 'none' ? '' : sizeEg('bw', 'bh')) + { panel: '', doors: 'Both doors together. Nothing goes across the gap. ', shutter: 'We cut the letters at each slat. ', none: '' }[z.back] + (z.back === 'none' ? '' : 'Lamps, reflectors and the number plate stay clear.');
     var p = d.price, up = p.filter(function (x) { return z.w <= x[0]; })[0], line = $('vd2-size-line');
+    function of(x) { return price(design(), { price: x }); }   /* the small kits cost less on each size too */
+    if (design().level === 'lines') p = [p[p.length - 1]];
     VEFiles.tell(line, bad || (!v.price ? 'Over ' + V.SIZES.w[1] + ' cm wide or ' + V.SIZES.h[1] + ' cm high we look at a photo first. Get the free mockup: this design and your sizes go with it.' :
-      'Kit £' + v.price + ': ' + sizeFor(v) + '.' + (p.length > 1 ? (up === p[0] ? ' Over ' + p[0][0] + ' cm wide: £' + p[1][1] + '.' : ' Up to ' + p[0][0] + ' cm wide: £' + p[0][1] + '.') : '')));
+      'Kit £' + of(v.price) + ': ' + sizeFor(v) + '.' + (p.length > 1 ? (up === p[0] ? ' Over ' + p[0][0] + ' cm wide: £' + of(p[1][1]) + '.' : ' Up to ' + p[0][0] + ' cm wide: £' + of(p[0][1]) + '.') : '')));
     line.className = bad ? 'ved-note is-error bad' : 'vd2-sizel';
   }
   function syncVehicle() {
@@ -363,7 +546,7 @@
     list.forEach(function (v, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ved-tab v4-vw'; pick(b, i === viewIdx); b.textContent = v.label;
-      b.addEventListener('click', function () { viewIdx = i; vtabs.querySelectorAll('.v4-vw').forEach(function (x) { pick(x, x === b); }); render(); });
+      b.addEventListener('click', function () { viewIdx = i; typing = ''; goNear(null); vtabs.querySelectorAll('.v4-vw').forEach(function (x) { pick(x, x === b); }); render(); });
       vtabs.appendChild(b);
     });
   }
@@ -393,30 +576,49 @@
     cu.appendChild(inp); row.appendChild(cu);
     var L = design(); $('vd2-paint-name').textContent = cur[0] + (st.paint ? '' : ' (as designed)') + (!st.picks.letter && roleName(L, 'letter') !== L.cols.letter ? ' · lettering now ' + roleName(L, 'letter').toLowerCase() + ', so it shows' : '');
   }
-  ['make', 'reg'].forEach(function (k) {
+  /* which vehicle it is made for: its reg on its own will do, or else make, model and year. The same question, in the same words, as in the other
+     designers (ve-designer-core.js) */
+  function plateOf(t) {
+    var r = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9), m = r.match(/^([A-Z]{2}\d\d)([A-Z]{3})$/) || r.match(/^([A-Z]\d{1,3})([A-Z]{3})$/) || r.match(/^([A-Z]{3})(\d{1,3}[A-Z])$/) || r.match(/^([A-Z]{1,3})(\d{1,4})$/) || r.match(/^(\d{1,4})([A-Z]{1,3})$/);
+    return m ? m[1] + ' ' + m[2] : r;
+  }
+  /* what is missing or wrong, and its box. near: said as soon as they leave the box */
+  function rideLacks(near) {
+    var r = st.reg.replace(' ', ''), y = +st.year, want = ['make', 'model', 'year'].filter(function (k) { return !st[k]; });
+    if (r && !(r.length > 1 && r.length < 8 && /[A-Z]/.test(r) && /\d/.test(r))) return ['That reg doesn’t look right. A UK one is like AB12 CDE. Correct it, or leave it empty and give the make, model and year.', 'reg'];
+    if (st.year && !(y > 1899 && y < new Date().getFullYear() + 2)) return ['Type the year in full, like 2021.', 'year'];
+    if (near || r || st.veh === 'trailer' || st.many > 1 && regs().length) return;
+    if (want.length === 3) return ['Tell us your reg number, or the make, model and year.', 'reg'];
+    if (want.length) return ['Add the ' + want.join(' and the ') + ', or just your reg number.', want[0]];
+  }
+  function rideSaid() { return [st.make, st.model, st.year].filter(Boolean).join(' '); }
+  ['reg', 'make', 'model', 'year'].forEach(function (k) {
     var e = $('vd2-' + k); e.value = st[k] || '';
-    e.addEventListener('input', function () { if (k === 'reg') e.value = e.value.toUpperCase(); st[k] = e.value.trim(); if (k === 'reg') render(); save(); });
+    function told(no) { note($('vd2-ride'), no ? 'Fix this first: ' + no[0] : ''); ['reg', 'year'].forEach(function (n) { $('vd2-' + n).setAttribute('aria-invalid', !!no && no[1] === n); }); }
+    e.addEventListener('input', function () { st[k] = k === 'reg' ? plateOf(e.value) : e.value.trim(); if (k === 'reg') render(); save(); if (!rideLacks(true)) told(); });
+    e.addEventListener('change', function () { if (k === 'reg') e.value = st.reg; told(rideLacks(true)); });
   });
 
-  /* ---------- 02 design ---------- */
+  /* ---------- 01 design ---------- */
   /* a design named after its code or number, with that line still switched off */
   function noteRoom(D) {
     var k = D.qrPanel && !st.E.qr.on ? 'QR code' : D.number && !st.E.number.on ? 'race or fleet number' : '';
     note($('vd2-room'), k ? 'Still to do: this design is built round your ' + k + '. Tick it in step 03 to see it.' : '');
   }
-  var dwrap = $('vd2-designs'), more = $('vd2-all'), FEW = 6, all = false;
+  var dwrap = $('vd2-designs'), more = $('vd2-all'), FEW = V.VD2_DESIGNS.filter(function (d) { return d.kit; }).length || 6, all = false;   /* the named kits first, the rest behind a button */
   function dcard(k) { return dwrap.querySelector('[data-k="' + k + '"]'); }
   V.VD2_DESIGNS.forEach(function (d) {
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'v4-card ved-card vd2-dcard'; c.setAttribute('data-k', d.k);
-    c.innerHTML = '<canvas width="260" height="128" aria-hidden="true"></canvas><span class="h">' + d.n + '</span><span class="s">' + d.d + '</span>';
-    c.addEventListener('click', function () { st.design = d.k; syncDesign(); changed(false); });
+    c.innerHTML = '<canvas width="408" height="200" aria-hidden="true"></canvas><span class="h">' + d.n + '</span><span class="s">' + d.d + '</span><span class="x"></span>';
+    c.addEventListener('click', function () { setDesign(d.k); syncDesign(); syncRows(); changed(false); });
     dwrap.appendChild(c);
   });
-  /* six of them to begin with, the chosen one always among them, and a button for the rest */
+  /* the named kits to begin with, the chosen design always among them, and a button for the rest */
   function few() {
     var l = [].slice.call(dwrap.children), at = l.indexOf(dcard(st.design)), fresh = false;
     l.forEach(function (c, i) { c.hidden = !all && i !== at && i >= FEW - (at >= FEW ? 1 : 0); if (!c.hidden && !c.querySelector('canvas').drawn) fresh = true; });
+    var seen = l.filter(function (c) { return !c.hidden; }); l.forEach(function (c) { c.classList.toggle('is-odd', seen.length % 2 === 1 && c === seen[seen.length - 1]); });
     more.textContent = 'Show All ' + l.length + ' Designs'; more.classList.toggle('v4-hide', all || l.length <= FEW);
     if (fresh) thumbs();
   }
@@ -426,9 +628,9 @@
   });
   function syncDesign() {
     dwrap.querySelectorAll('.v4-card').forEach(function (c) { pick(c, c.getAttribute('data-k') === st.design); }); few();
-    buildPaint(); buildSlots();
+    buildPaint(); buildSlots(); syncLogo();
     var D = design();
-    noteRoom(D);
+    noteRoom(D); if (vehicle().size) syncSize();
     $('vd2-logo-at').options[0].textContent = 'As the design has it' + (function (w) { return w ? ' (' + w + ')' : ''; })({ lockup: 'beside the name', above: 'above the name', mark: 'own spot' }[D.logo || 'lockup']);
     logoNo.options[0].textContent = 'Use the ' + mark().say[0] + ' as in the picture';
   }
@@ -461,7 +663,10 @@
     var cb = row.querySelector('input[type=checkbox]'), inp = row.querySelector('.vd2-eb input[type=text], .vd2-eb textarea');
     cb.checked = st.E[e.k].on;
     row.classList.toggle('off', !cb.checked);
-    cb.addEventListener('change', function () { st.E[e.k].on = st.E[e.k].asked = cb.checked; row.classList.toggle('off', !cb.checked); if (e.k === 'logo') syncLogo(); changed(true); });
+    cb.addEventListener('change', function () {
+      if (cb.checked && full()) { cb.checked = false; fewLines(true); return; }
+      st.E[e.k].on = st.E[e.k].asked = cb.checked; row.classList.toggle('off', !cb.checked); fewLines(); if (e.k === 'logo') syncLogo(); changed(true);
+    });
     if (inp) {
       var said = row.querySelector('.vd2-gap');
       if (said) inp.addEventListener('change', function () { var t = gapSaid(e.k, inp.value); inp.value = address(e.k, inp.value); said.textContent = t; });
@@ -469,7 +674,7 @@
       inp.addEventListener('input', function () {
         st.E[e.k].v = address(e.k, inp.value); if (said) said.textContent = '';
         /* typing into a switched-off line switches it back on */
-        if (!st.E[e.k].on && st.E[e.k].v) { st.E[e.k].on = cb.checked = true; row.classList.remove('off'); }
+        if (!st.E[e.k].on && st.E[e.k].v) { st.E[e.k].on = st.E[e.k].asked = cb.checked = true; row.classList.remove('off'); }
         changed(true);
       });
     }
@@ -485,6 +690,15 @@
     });
     ewrap.appendChild(row);
   });
+  /* a small kit has its own few lines: the others wait, with what they typed, until they pick a bigger design */
+  function full() { var D = design(); return !!D.most && V.ELEMENTS.filter(function (e) { return st.E[e.k].on; }).length >= D.most; }
+  function fewLines(now) {
+    var D = design(), few = { 3: 'three', 4: 'four', 5: 'five' }[D.most];
+    V.ELEMENTS.forEach(function (e) { ewrap.querySelector('[data-k="' + e.k + '"]').classList.toggle('v4-hide', !!D.only && D.only.indexOf(e.k) < 0); });
+    note($('vd2-few'), !D.only ? '' : D.most ? (now ? 'Check this: ' : '') + D.n + ' is ' + few + ' lines. ' + (now ? 'Untick one first' : 'Tick the ones you want') + ', or pick a bigger design for more.' :
+      D.n + ' is your ' + D.only.map(function (k) { return k === 'services' ? 'one line of text' : k; }).join(', ').replace(/, ([^,]*)$/, ' and $1') + '. Want your number on it too? Pick another design.');
+    $('vd2-few').className = (now ? 'ved-note is-warn' : 'ved-sub') + (D.only ? '' : ' v4-hide');
+  }
   /* accreditation logos: up to 4, shown before any typed badges */
   function syncBadges() {
     var l = $('vd2-badge-list'); if (!l) return;
@@ -492,7 +706,7 @@
     l.querySelectorAll('[data-i]').forEach(function (b) { b.addEventListener('click', function () { badges.splice(+b.getAttribute('data-i'), 1); syncBadges(); changed(true); }); });
   }
   $('vd2-badge-up').addEventListener('change', function () { takeBadges(Array.prototype.slice.call(this.files || [])); this.value = ''; });
-  function turnOn(k) { var r = ewrap.querySelector('[data-k="' + k + '"]'); st.E[k].on = r.querySelector('input[type=checkbox]').checked = true; r.classList.remove('off'); }
+  function turnOn(k) { var r = ewrap.querySelector('[data-k="' + k + '"]'); st.E[k].on = st.E[k].asked = r.querySelector('input[type=checkbox]').checked = true; r.classList.remove('off'); }
   /* back = their own files coming back with a design from the cart: one they had switched off stays off */
   function takeBadges(files, back) {
     files.slice(0, 4 - badges.length).forEach(function (f) {
@@ -512,7 +726,7 @@
   var logoNo = $('vd2-logo-no');
   logoNo.addEventListener('change', function () {
     var none = logoNo.value === 'none', r = ewrap.querySelector('[data-k="logo"]');
-    st.logoLater = logoNo.value === 'later'; st.E.logo.on = r.querySelector('input[type=checkbox]').checked = !none; r.classList.toggle('off', none); changed(true);
+    st.logoLater = logoNo.value === 'later'; st.E.logo.on = st.E.logo.asked = r.querySelector('input[type=checkbox]').checked = !none; r.classList.toggle('off', none); changed(true);
   });
   function mark() { return design().mark || V.MARKS.badge; }
   /* how much of the logo is too close to the van's colour to see */
@@ -562,13 +776,13 @@
   first.addEventListener('input', function () { nameInp.value = first.value; nameInp.dispatchEvent(new Event('input')); });
   nameInp.addEventListener('input', function () { if (document.activeElement !== first) first.value = nameInp.value; });
 
-  /* ---------- start from your trade: open on a first visit, folded away once they picked one or came back ---------- */
+  /* ---------- start from your trade: one line, its eight tiles open on a press ---------- */
   var tbox = $('vd2-trades');
   (V.VD2_TRADES || []).forEach(function (t, i) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'vd2-tile'; b.setAttribute('data-k', t.k);
     b.innerHTML = '<span class="p" style="background-image:url(' + (CFG.base || '') + 've-van-trades.svg);background-position:' + i * 100 / 7 + '% 0"></span><span class="n">' + t.n + '</span>';
-    b.addEventListener('click', function () { var o = V.tradeStart(t); if (vehicle().size) o.veh = st.veh; startFrom(o); viewIdx = 0; syncRows(); syncVehicle(); syncDesign(); syncLogo(); foldTrades(false); changed(true); tradeSeen(); });
+    b.addEventListener('click', function () { var o = V.tradeStart(t); if (vehicle().size) o.veh = st.veh; startFrom(o); viewIdx = 0; goNear(null); syncRows(); syncVehicle(); syncDesign(); foldTrades(false); changed(true); tradeSeen(); });
     $('vd2-tiles').appendChild(b);
   });
   function foldTrades(open) {
@@ -590,7 +804,7 @@
       r.querySelector('input[type=checkbox]').checked = st.E[e.k].on; r.classList.toggle('off', !st.E[e.k].on);
       if (i) i.value = st.E[e.k].v || '';
     });
-    first.value = nameInp.value; fsel.value = st.font || ''; logoAt.value = st.logoAt || '';
+    first.value = nameInp.value; fsel.value = st.font || ''; logoAt.value = st.logoAt || ''; fewLines();
   }
   /* after a choice: the trade, and in words what the price buys as the van stands now */
   function tradeLine() {
@@ -605,9 +819,9 @@
       if (st.E[e.k].on) l.push(e.k === 'list' ? V.listItems({ E: st.E }).length + ' services' : e.k === 'name' || e.k === 'logo' ? 'your ' + e.k : e.k === 'qr' ? 'QR code' : e.n.toLowerCase());
     });
     if (D.stripe || D.livery) l.push('the stripes');
-    $('vd2-tline').textContent = 'On the ' + v.n.toLowerCase() + ' now: ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. ' + (!v.price ? 'Free mockup first, then a price.' : fitMode === 'fitted' ? 'We fit it: free quote within 2 working days.' : st.many > 1 ? (byHand() ? 'We price ' + st.many + ' together.' : '£' + deal().each + ' each for all of it on ' + where + ', ' + st.many + ' kits in the post.') : '£' + v.price + ' for all of it on ' + where + ', as a kit in the post.') + ' The services are examples: change them in step 03.';
+    $('vd2-tline').textContent = 'On the ' + v.n.toLowerCase() + ' now: ' + l.join(', ').replace(/, ([^,]*)$/, ' and $1') + ', on ' + where + '. The services are examples: change them in step 03.';
   }
-  $('vd2-tmine').addEventListener('click', function () { Object.keys(st.own || {}).forEach(function (k) { st.E[k].v = st.own[k]; st.E[k].on = true; }); st.own = null; syncRows(); changed(true); });
+  $('vd2-tmine').addEventListener('click', function () { Object.keys(st.own || {}).forEach(function (k) { st.E[k].v = st.own[k]; st.E[k].on = st.E[k].asked = true; }); st.own = null; syncRows(); changed(true); });
 
   /* ---------- 04 colours (by role, kept across designs) + font ---------- */
   /* a colour the customer picked that will not show: against the block when the name sits on one, else against the van */
@@ -617,15 +831,20 @@
     if (block && r === (n.role || 'letter')) return contrast(me, hexOf(roleName(D, block))) < 2 ? 'the block behind it' : '';
     return contrast(me, paintNow()[1]) < (r === 'letter' ? 2 : 1.4) ? 'the van' : '';
   }
+  var slot = null;   /* the colour that is open: one at a time, or four sets of 28 colours stand under each other */
   function buildSlots() {
-    var box = $('vd2-slots'), D = design();
+    var box = $('vd2-slots'), D = design(), one = D.roles.length === 1, open = one || !D.roles.some(function (r) { return r[0] === slot; }) && slot !== '' ? D.roles[0][0] : slot;
     box.innerHTML = '';
     D.roles.forEach(function (r) {
-      var cur = roleName(D, r[0]), d = document.createElement('div');
+      var cur = roleName(D, r[0]), d = document.createElement('div'), is = open === r[0];
       d.className = 'v4-slot';
-      d.innerHTML = '<p class="se-lab sl-name">' + r[1] + ' <span>· ' + cur + '</span></p>';
-      var row = document.createElement('div'); row.className = 'ved-swatches v4-swrow';
-      chips(row, ORACAL, function (c) { return c[0] === cur; }, function (c) { st.picks[r[0]] = c[0]; buildSlots(); syncLogo(); changed(true); });
+      if (one) d.innerHTML = '<p class="se-lab sl-name">' + r[1] + ' <span>· ' + cur + '</span></p>';
+      else {
+        d.innerHTML = '<button type="button" class="vd2-slot" aria-expanded="' + is + '"><i style="background:' + hexOf(cur) + '"></i><b>' + r[1] + '</b><span>' + cur + '</span><u>' + (is ? 'Close' : 'Change') + '</u></button>';
+        d.firstChild.addEventListener('click', function () { var n = D.roles.indexOf(r); slot = is ? '' : r[0]; buildSlots(); box.children[n].firstChild.focus({ preventScroll: true }); });
+      }
+      var row = document.createElement('div'); row.className = 'ved-swatches v4-swrow' + (is ? '' : ' v4-hide');
+      chips(row, ORACAL, function (c) { return c[0] === cur; }, function (c) { slot = r[0]; st.picks[r[0]] = c[0]; buildSlots(); syncLogo(); changed(true); });
       d.appendChild(row); box.appendChild(d);
       var on = weak(D, r[0]);
       if (on) { var w = document.createElement('p'); w.className = 'ved-note is-warn'; w.setAttribute('role', 'status'); VEFiles.tell(w, 'Check this: ' + cur + ' is too close to the colour of ' + on + ', so it will be hard to read. Pick a lighter or darker one.'); d.appendChild(w); }
@@ -638,21 +857,29 @@
   fsel.value = st.font || '';
   fsel.addEventListener('change', function () { st.font = fsel.value; changed(true); });
 
-  /* ---------- 05 fitting + price + cart ---------- */
+  /* ---------- 05 extras ----------
+     air: per cent of the kit, as in every other designer. The stickers are the sticker editor's own price (20 round ones, 6 cm, gloss).
+     Redrawing a logo is the price of that service. When: what it is for, or it is not offered */
+  var EXTRAS = {
+    air: { n: 'Air release vinyl', cost: function (kits) { return kits * .2; }, when: function () { return fitMode !== 'fitted'; } },
+    redraw: { n: 'Logo redrawn', cost: function () { return CFG.redrawCost || 0; }, when: function () { return !!CFG.redrawCost && (!!logoData || st.logoLater) && !/\.svg$/i.test(logoName) && design().logo !== 'none'; } },
+    stick: { n: '20 matching stickers', cost: function () { return CFG.stickers || 0; }, when: function () { return !!CFG.stickers; } }
+  };
+  /* ---------- 06 fitting + price + cart ---------- */
   /* the kit in the post has a price here. Fitting never does: it goes to the quote form */
   var fitMode = 'supply', picked = false;
   function updPrice() {
-    var v = vehicle(), can = !!v.price, q = deal(), hand = byHand(), n = st.many, fit = fitMode === 'fitted';
+    var v = vehicle(), can = !!price(), q = deal(), hand = byHand(), n = st.many, fit = fitMode === 'fitted';
     $('vd2-add').classList.toggle('v4-hide', !can || hand || fit);
     $('vd2-kitnote').classList.toggle('v4-hide', !(can && picked && !fit));
     /* the yellow button follows what they chose: nothing yet, no price or fitting -> ask us; the kit -> buy */
     var buy = can && !hand && picked && !fit;
-    $('vd2-add').textContent = VEFiles.swapping() ? (slim.matches ? 'Save Change' : 'Save the Change') : q ? 'Buy ' + n + ' Kits' : 'Buy the Kit';
+    $('vd2-add').textContent = VEFiles.swapping() ? (slim.matches ? 'Save Change' : 'Save the Change') : n > 1 ? 'Buy ' + n + ' Kits' : 'Buy the Kit';
     $('vd2-quote').textContent = !can ? 'Get a Free Mockup' : hand && !fit ? 'Get a Fleet Price' : buy ? 'Ask Us First' : slim.matches ? 'Free Quote' : 'Get a Free Quote';
     $('vd2-add').classList.toggle('ghost', !buy); $('vd2-quote').classList.toggle('ghost', buy);
-    $('vd2-pp').textContent = !can ? 'Free mockup' : fit ? 'Free quote' : hand ? 'Fleet price' : '£' + (q ? q.total : v.price);
-    $('vd2-pt').textContent = !can ? 'Quoted for your vehicle' : fit ? (n > 1 ? n + ' ' + unit(n) + ', fitted by us' : 'Fitted by us') : hand ? n + ' ' + unit(n) + ' the same' : q ? n + ' kits, posted' : 'Kit, posted';
-    tradeLine(); syncMany();
+    $('vd2-pp').textContent = !can ? 'Free mockup' : fit ? 'Free quote' : hand ? 'Fleet price' : pounds(q.total);
+    $('vd2-pt').textContent = !can ? 'Quoted for your vehicle' : fit ? (n > 1 ? n + ' ' + unit(n) + ', fitted by us' : 'Fitted by us') : hand ? n + ' ' + unit(n) + ' the same' : (n > 1 ? n + ' kits' : 'Kit') + (extras().length ? ' and extras' : '') + ', posted';
+    tradeLine(); syncMany(); syncExtras(); priceTags();
   }
   root.querySelectorAll('.vd2-fitopt').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -676,20 +903,37 @@
     for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
     return new Blob([u], { type: type });
   }
-  /* ---------- 06 several vans the same ---------- */
+  /* ---------- 07 several vans the same ---------- */
   /* Kits in the post only. From three, 10% off each, as the shop promises on its price list: rounded down to the whole pound, so it is
      never less than 10%. The order product has fixed totals only, so these go on the price-each lines the other designers use
      (ve-piece.js): £170 x 3. Over £1,000, and fitting, we price by hand */
   function unit(n) { return ({ car: 'car', pickup: 'pickup', suv: '4x4', trailer: 'trailer' }[st.veh] || 'van') + (n > 1 ? 's' : ''); }
-  function pounds(n) { return '£' + String(n).replace(/(\d)(\d{3})$/, '$1,$2'); }
-  function deal() {
-    var b = vehicle().price;
-    return st.many > 1 && b && window.VEPiece ? VEPiece.quote(function (n) { return n * (n > 2 ? Math.floor(b * 9 / 10) : b); }, st.many) : null;
+  function pounds(n) { return '£' + (n % 1 ? n.toFixed(2) : String(n)).replace(/(\d)(\d{3})(?=\.|$)/, '$1,$2'); }
+  function extras() { return Object.keys(EXTRAS).filter(function (k) { return st[k] && (!EXTRAS[k].when || EXTRAS[k].when()); }); }
+  /* n kits and the extras, in £, as the cart can charge it: from three the same 10% off each kit, rounded down to the whole pound */
+  function deal(all) {
+    var b = price(), n = st.many, list = all || extras(); if (!b || !window.VEPiece) return null;
+    return VEPiece.quote(function (q) {
+      var kits = q * (q > 2 ? Math.floor(b * 9 / 10) : b);
+      return kits + (q < n ? 0 : list.reduce(function (t, k) { return t + EXTRAS[k].cost(kits); }, 0));
+    }, n);
   }
-  function byHand() { var q = deal(); return st.many > 1 && !!vehicle().price && (fitMode === 'fitted' || !q || !q.variant); }
+  /* what ticking it does to the total */
+  function extraCost(k) {
+    var l = extras().filter(function (x) { return x !== k; }), a = deal(l), b = deal(l.concat(k)); return a && b ? b.total - a.total : 0;
+  }
+  function syncExtras() {
+    Object.keys(EXTRAS).forEach(function (k) {
+      var box = $('vd2-x-' + k); if (!box) return;
+      var row = box.closest('.vd2-xrow'), c = extraCost(k); box.checked = !!st[k]; row.classList.toggle('v4-hide', !!EXTRAS[k].when && !EXTRAS[k].when()); row.classList.toggle('on', !!st[k]);
+      row.querySelector('.c').textContent = c ? '+£' + String(Math.round(c * 100) / 100).replace(/(\.\d)$/, '$10') : 'We price it with your mockup';
+    });
+  }
+  Object.keys(EXTRAS).forEach(function (k) { var box = $('vd2-x-' + k); if (box) box.addEventListener('change', function () { st[k] = box.checked; save(); updPrice(); }); });
+  function byHand() { var q = deal(); return !!price() && (!q || !q.variant || st.many > 1 && fitMode === 'fitted'); }
   function priceSaid() {
-    var q = deal();
-    return q ? pounds(q.total) + ' for ' + st.many + ' kits, posted' + (q.variant ? '' : ' (over £1,000, so we price it)') : '£' + vehicle().price + ' for the kit, posted';
+    var q = deal(), x = extras().map(function (k) { return EXTRAS[k].n.toLowerCase(); });
+    return pounds(q.total) + ' for ' + (q.qty > 1 ? q.qty + ' kits' : 'the kit') + (x.length ? ' with ' + x.join(', ').replace(/, ([^,]*)$/, ' and $1') : '') + ', posted' + (q.variant ? '' : ' (over £1,000, so we price it)');
   }
   /* a number on each van: the race / fleet number of step 03 is the first one, the others count up from it (7, 8, 9 or 007, 008, 009 or
      KV-1042, KV-1043, KV-1044) */
@@ -705,13 +949,13 @@
   }
   function syncMany() {
     if (!$('vd2-many')) return;   /* the step can be taken out of the page */
-    var n = st.many, q = deal(), b = vehicle().price, num = st.E.number, go = st.run && num.on && !!num.v, l = counts() ? numbers() : null, r = regs(), from = $('vd2-run-from'), note = $('vd2-regs-note');
+    var n = st.many, q = deal([]), b = price(), num = st.E.number, go = st.run && num.on && !!num.v, l = counts() ? numbers() : null, r = regs(), from = $('vd2-run-from'), note = $('vd2-regs-note');
     $('vd2-many-q').textContent = 'How many ' + unit(2) + ' like this?';
     $('vd2-many').querySelectorAll('button').forEach(function (x, i) { pick(x, i + 1 === n); });
     $('vd2-many-line').textContent = n < 2 ? 'Three or more the same, posted: 10% off each.' : !b ? 'We price the ' + n + ' together, with your free mockup.' :
-      fitMode === 'fitted' ? 'Fitting ' + n + ' ' + unit(n) + ' is one job: press Get a Free Quote.' + (q && q.variant ? ' Or take the kits by post: ' + pounds(q.total) + ' for ' + n + '.' : '') :
+      fitMode === 'fitted' ? 'Fitting ' + n + ' ' + unit(n) + ' is one job: press Get a Free Quote.' + (q && q.variant && !extras().length ? ' Or take the kits by post: ' + pounds(q.total) + ' for ' + n + '.' : '') :
       !q || !q.variant ? n + ' kits at £' + (q ? q.each : b) + ' come to ' + pounds(q ? q.total : b * n) + '. Over £1,000 we price it with you: press Get a fleet price.' :
-      n + ' kits at £' + q.each + ', posted: ' + pounds(q.total) + '.' + (n > 2 ? ' One alone is £' + b + '.' : ' From three the same, 10% off each.');
+      n + ' kits at £' + q.each + ', posted: ' + pounds(q.total) + (extras().length ? ', without the extras' : '') + '.' + (n > 2 ? ' One alone is £' + b + '.' : ' From three the same, 10% off each.');
     $('vd2-many-more').classList.toggle('v4-hide', n < 2);
     $('vd2-run').checked = go; $('vd2-run-row').classList.toggle('off', !go); $('vd2-run-name').textContent = 'A number on each ' + unit(1);
     if (document.activeElement !== from) from.value = go ? num.v : '1';
@@ -741,7 +985,7 @@
   })();
   /* what is switched on but found no room: [on the side, on the back (when we draw it)] */
   function noRoom() {
-    var D = design(), S = stateFor(D), v = vehicle(), rear = 'rear-' + v.side, sz = V.END_PANELS[rear] && V.PANELS[rear];
+    var D = design(), S = stateFor(D), v = vehicle(), rear = V.SIDES[v.side].panel.replace('side-', 'rear-'), sz = V.END_PANELS[rear] && V.PANELS[rear];
     return [V.composeSide(D, S, V.SIDES[v.side]).dropped, sz && V.composeEnd(D, S, 'rear', sz[0], sz[1], rear).dropped];
   }
   /* where the number goes: as drawn, or on the back doors when the side has no room for it */
@@ -761,7 +1005,8 @@
       if (v.k === 'box-van') p['Cab doors'] = cab ? cab + ' on both, 60 x 13 cm' : 'Nothing';
     }
     p['Vehicle colour'] = paintNow()[0];
-    p['Make & model'] = st.make; p['Registration'] = p['Registrations'] ? '' : st.reg;
+    if (!p['Registrations']) p.Reg = st.reg;
+    p.Make = st.make; p.Model = st.model; p.Year = st.year;   /* the same four names as on every other vehicle order */
     V.ELEMENTS.forEach(function (e) {
       if (e.k === 'logo' || e.k === 'number' && st.many > 1) return;
       var x = st.E[e.k];
@@ -778,17 +1023,17 @@
     [['Vinyl colours (Oracal 651)', false], ['Fluorescent vinyl', true]].forEach(function (l) { p[l[0]] = D.roles.filter(function (r) { return /^Fluor/.test(roleName(D, r[0])) === l[1]; }).map(function (r) { return r[1] + ': ' + roleName(D, r[0]); }).join('; '); });
     p['Name size on the side'] = st.E.name.on ? nameSize() + (guess ? ', at the example size' : '') : '';
     p['Lettering font'] = st.font ? (fsel.options[fsel.selectedIndex] || {}).textContent : 'As designed';
+    extras().forEach(function (k) { p[EXTRAS[k].n] = k === 'stick' ? 'Yes, round, 6 cm, gloss, with the ' + (logoData || st.logoLater ? 'logo' : 'name and phone number') : 'Yes'; });
     return p;
   }
-  /* a JPG of every side, exactly as the customer saw it, for the order and for the quote */
+  /* a JPG of every side, the whole vehicle, exactly as the customer saw it, for the order and for the quote */
   function pictures() {
-    return Promise.all(views().map(function (v) { return viewImages(v).then(function (imgs) { return [v, imgs]; }); })).then(function (l) {
-      var D = design(), P = V.vd2Panels(D, stateFor(D), vehicle().side), was = views()[viewIdx], pics = l.map(function (x, i) {
-        drawOn(R, x[0], x[1], P, rgb(paintNow()[1]));
-        var u = canvas.toDataURL('image/jpeg', .85);
+    return Promise.all(views().map(viewImages)).then(function () {
+      var D = design(), q = V.vd2Pieces(D, stateFor(D), vehicle().side), pics = views().map(function (v, i) {
+        var u = wholePic(v, q).toDataURL('image/jpeg', .85);
         return { label: 'Design picture ' + (i + 1), file: dataBlob(u), name: 'design-' + (i + 1) + '.jpg', url: u };
       });
-      if (was) render();
+      if (!now) render();
       return pics;
     }).catch(function () { return []; });
   }
@@ -799,14 +1044,14 @@
     return Math.round(Math.max.apply(null, n.map(function (e) { return e.ink().w; })) * G.mm / 10) + ' cm wide, capitals about ' + (n[0].fs() * G.mm * .7 / 10).toFixed(1) + ' cm high, on ' + n.length + (n.length > 1 ? ' lines' : ' line');
   }
   /* switched on but empty: the picture shows our example words there */
-  function emptyLines() { return V.ELEMENTS.filter(function (e) { return e.k !== 'logo' && (e.k !== 'qr' || !st.E.web.v) && st.E[e.k].on && !st.E[e.k].v && !(e.k === 'badges' && badges.length); }); }
+  function emptyLines(E) { E = E || st.E; return V.ELEMENTS.filter(function (e) { return e.k !== 'logo' && (e.k !== 'qr' || !E.web.v) && E[e.k].on && !E[e.k].v && !(e.k === 'badges' && badges.length); }); }
   /* our sample words leave the van once the customer has typed two lines of their own. A line they switched on
      themselves keeps its sample, so they see where it goes; the QR code stays, it is a picture */
-  function shown() {
-    var E = st.E;
+  function shown(E) {
+    E = E || st.E;
     if (V.ELEMENTS.filter(function (e) { return E[e.k].v && !(st.run && e.k === 'number'); }).length < 2) return E;
     E = Object.assign({}, E);
-    emptyLines().forEach(function (e) { if (e.k !== 'qr' && !E[e.k].asked) E[e.k] = Object.assign({}, E[e.k], { on: false }); });
+    emptyLines(E).forEach(function (e) { if (e.k !== 'qr' && !E[e.k].asked && e.k !== typing) E[e.k] = Object.assign({}, E[e.k], { on: false }); });   /* the box they are in now: they see where it goes */
     return E;
   }
   function dropEmpty(holes) {
@@ -825,7 +1070,7 @@
     if (st.E.name.on && !st.E.name.v && !logoFile && !logoData) return ['Still to do: type your business name, so we know what to cut.', first, true];
     if (!logoFile && !logoData && !badges.length && !V.ELEMENTS.some(function (e) { return e.k !== 'logo' && st.E[e.k].on && st.E[e.k].v; })) return ['Still to do: there is nothing on it yet. Add your phone number or website, or upload your logo.', null, true];
     if (st.many > 1 && regs().length > st.many) return [$('vd2-regs-note').textContent, $('vd2-regs')];
-    if (!st.make && !st.reg && !vehicle().size && !(st.many > 1 && regs().length)) return ['Still to do: add your make and model, or just your registration, so we cut it to fit.', $('vd2-make')];
+    var no = rideLacks(); if (no) return [(/^(Tell|Add)/.test(no[0]) ? 'Still to do: ' : 'Fix this first: ') + no[0].charAt(0).toLowerCase() + no[0].slice(1), $('vd2-' + no[1])];
   }
   function goTo(no) { say(no[0]); if (no[1]) { no[1].focus({ preventScroll: true }); no[1].scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
   VEFiles.ready(missing, $('vd2-add'));
@@ -843,19 +1088,20 @@
     }
     if (sizeWrong()) return;
     if (no) return goTo(no);
-    var q = deal(), total = q ? q.total : vehicle().price, id = byHand() ? null : q ? q.variant : (CFG.variants || {})[total];
+    /* one kit at a price the kit product has: that product. Any other total, and more than one: a price-each line, as in the other designers (ve-piece.js) */
+    var q = deal(), own = q && q.qty === 1 && (CFG.variants || {})[q.total], id = !q || byHand() ? null : own || q.variant;
     if (!id) { say('Not on sale online yet: send us this design and we’ll price it.'); return; }
     /* first on the list, so the cart shows it without "See all the details" */
     var p = Object.assign({ Fitting: 'Kit posted to you, you fit it' }, brief());
-    p['Designer price'] = '£' + total;
-    if (q) p = Object.assign({ Product: (st.veh === 'trailer' ? 'Trailer' : 'Van') + ' graphics kit' }, p, { 'Unit price': '£' + q.each.toFixed(2), 'Price': '£' + total.toFixed(2), _editor: 'van' });   /* what the cart and the workshop read on a price-each line */
+    p['Designer price'] = '£' + q.total;
+    if (!own) p = Object.assign({ Product: (st.veh === 'trailer' ? 'Trailer' : 'Van') + ' graphics kit' }, p, { 'Unit price': '£' + q.each.toFixed(2), 'Price': '£' + q.total.toFixed(2), _editor: 'van' });   /* what the cart and the workshop read on a price-each line */
     var up = uploads(), mine = {};
     up.forEach(function (f) { mine[f.label] = f.file; });
-    p._design = VEFiles.hold('van', memo(), mine, function () { return VEPics.shrink(canvas, canvas.width, canvas.height); });   /* the van in the cart, not a stock picture */
+    p._design = VEFiles.hold('van', memo(), mine, function () { return VEPics.shrink(wholePic(onView()), 1500, 1000); });   /* the van in the cart, not a stock picture */
     btn.disabled = true; say(VEFiles.swapping() ? 'Saving…' : 'Adding to cart…');
     /* Shopify stores the uploaded files and puts their links on the order line */
     pictures().then(function (pics) {
-      return fetch('/cart/add.js', { method: 'POST', body: VEFiles.form(id, p, up.concat(pics), q ? q.qty : 1), headers: { Accept: 'application/json' } });
+      return fetch('/cart/add.js', { method: 'POST', body: VEFiles.form(id, p, up.concat(pics), q.qty), headers: { Accept: 'application/json' } });
     }).then(function (r) {
       if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.description || 'Cart error'); });
       say('Done. Taking you to the cart…');
@@ -869,40 +1115,42 @@
     var up = uploads(), vars = CFG.variants || {};
     say('Saving your design…');
     var pc = postcode();
-    var url = this.getAttribute('href'), p = brief(), pic = canvas.toDataURL('image/jpeg', .7);
+    var url = this.getAttribute('href'), p = brief();
     p.Fitting = byHand() && !picked ? 'Please price it posted and fitted' + (pc ? ' at ' + pc : '') : fitMode === 'fitted' || !picked ? 'Please price it fitted' + (pc ? ' at ' + pc : '') : 'I will fit it myself';
-    if (vehicle().price) p['Price shown online'] = priceSaid();
+    if (price()) p['Price shown online'] = priceSaid();
     pictures().then(function (pics) {
       VEFiles.toQuote({ variant: vars[Object.keys(vars)[0]], lines: VEFiles.lines(p), files: pics.concat(up), url: url,
-        pic: (pics[0] || {}).url || pic, fields: { 'q-v-make': st.make || st.reg, 'q-v-colour': paintNow()[0], 'q-postcode': pc } });
+        pic: (pics[0] || {}).url || '', fields: { 'q-v-make': [rideSaid(), st.reg].filter(Boolean).join(', '), 'q-v-colour': paintNow()[0], 'q-postcode': pc } });
     });
   });
   /* a link that opens this design on another phone or computer (all but the logo file, which is too big for a link) */
   function shareLink() { return location.origin + '/pages/van-designer#v=' + btoa(unescape(encodeURIComponent(JSON.stringify(memo())))); }
   /* phones: the share sheet (WhatsApp, email, photos); everything else: a download */
   function savePicture() {
-    var say = (st.veh === 'trailer' ? 'My trailer: ' : 'My van: ') + design().n + (vehicle().price ? ', ' + priceSaid() : '') + '. Open it: ' + shareLink();
-    var name = 'my-van-' + st.veh + '-' + st.design + '.jpg', data = canvas.toDataURL('image/jpeg', .9), file = null;
+    var say = (st.veh === 'trailer' ? 'My trailer: ' : 'My van: ') + design().n + (price() ? ', ' + priceSaid() : '') + '. Open it: ' + shareLink();
+    var name = 'my-van-' + st.veh + '-' + st.design + '.jpg', data = now ? wholePic(now.v, now.q).toDataURL('image/jpeg', .9) : '', file = null; if (!data) return; if (!now) render();
     try { file = new File([dataBlob(data)], name, { type: 'image/jpeg' }); } catch (e) {}
     if (file && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'My van design', text: say }).catch(function () {}); return; }
     var a = document.createElement('a'); a.download = name; a.href = data; a.click();
   }
   $('vd2-share').addEventListener('click', savePicture);
+  /* the large pictures of the named kits, further down the page */
+  document.querySelectorAll('.vd2-kit').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); openKit(a.getAttribute('data-kit'), ownVeh ? '' : a.getAttribute('data-on')); viewIdx = 0; goNear(null); syncRows(); syncVehicle(); syncDesign(); changed(true);
+      root.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+      var c = dcard(st.design); if (c) c.focus({ preventScroll: true });
+    });
+  });
   /* an old message goes as soon as something changes */
   root.addEventListener('input', function () { msg.textContent = ''; }, true);
   root.addEventListener('click', function (e) { if (!e.target.closest('.vd2-buy')) msg.textContent = ''; }, true);
-  /* tap the picture to look closer, tap again to go back */
-  canvas.addEventListener('click', function (e) {
-    var r = canvas.parentNode.getBoundingClientRect(), big = root.classList.toggle('vd2-close');
-    $('vd2-tip').textContent = big ? 'Press again to go back' : 'Press the van to look closer';
-    canvas.style.transformOrigin = big ? (e.clientX - r.left) / r.width * 100 + '% ' + (e.clientY - r.top) / r.height * 100 + '%' : '';
-  });
-
   VEFiles.reopen(function (f) {
     takeLogo(f['Logo file'], true);
     takeBadges(Object.keys(f).filter(function (k) { return k !== 'Logo file'; }).map(function (k) { return f[k]; }), true);
   });
-  syncVehicle(); syncDesign(); syncLogo(); foldTrades(!saved && !begin);
+  goNear(null); syncVehicle(); syncDesign(); syncRows(); foldTrades(false);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { thumbs(); });
   changed(true);
   /* designs drawn in Illustrator (ve-vd2-art-*.svg): fetched once, redrawn when they arrive */

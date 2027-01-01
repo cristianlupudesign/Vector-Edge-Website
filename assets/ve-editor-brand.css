@@ -407,7 +407,7 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
   :root { --ve-rail: var(--ve-gutter); }
   /* upright: one column. The preview is held at the top, the steps run from edge to edge under it with their words on the page's own left edge */
   :is(.ved-grid, .se-grid, .ve-rpe-grid) { display: grid; grid-template-columns: minmax(0, 1fr); }
-  :is(.ved-stagecol, .se-canvas-area, .ve-rpe-previewcol) { position: sticky; top: 0; z-index: 3; align-self: start; margin: 0 calc(-1 * var(--ve-gutter)); padding: .8rem var(--ve-gutter); background: var(--ve-ink); }
+  :is(.ved-stagecol, .se-canvas-area, .ve-rpe-previewcol) { position: sticky; top: 0; z-index: 3; align-self: start; margin: 0 calc(-1 * var(--ve-gutter)); padding: .8rem var(--ve-gutter); background: var(--ve-ink); box-shadow: 0 1px 0 var(--ve-ink); }   /* the shadow: without it Chrome on a phone draws a hairline in the colour of the board under a picture with a big plain board */
   :is(.ved-stage, .se-canvas-wrap, .ve-rpe-svgwrap, .smt-stage) { max-width: calc(54 * var(--ve-vh)); margin: 0 auto; }
   :is(.ved-rail, .se-controls, .ve-rpe-controls) { margin: 0 calc(-1 * var(--ve-gutter)); }
   :is(.ved-foot2, .se-legend, .ve-rpe-plate-caption, .smt-cap) { display: none; }

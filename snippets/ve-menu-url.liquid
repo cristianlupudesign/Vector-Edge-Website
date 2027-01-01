@@ -1,0 +1,27 @@
+{%- comment -%}
+  The address a menu link opens today. The menu in Shopify holds the final addresses.
+  A page that is still hidden in Shopify opens in its designer or its own view instead, so no link ever ends on "not found".
+  Gives nothing for a link the menu should leave out: the retired Rigid Sign Designer, and design services while none is on sale.
+    {%- capture to -%}{%- render 've-menu-url', url: childlink.url -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign to = url
+  if url contains '/pages/rigid-sign'
+    assign to = ''
+  elsif url contains '/collections/design-services'
+    if collections['design-services'].all_products_count == 0 or collections['design-services'] == blank
+      assign to = ''
+    endif
+  elsif url contains '/pages/'
+    assign h = url | split: '/pages/' | last | split: '?' | first | split: '#' | first
+    assign by_key = '|van-lettering|magnetic-signs|logo-decals|fridge-magnets|site-boards|price-lists|show-boards|weight-stack-labels|parking-permits|pavement-signs|roll-up-banners|post-signs|'
+    assign by_view = '|sticker-sheets|van-trades|hoarding-graphics|clothing-quote|'
+    assign t = '|' | append: h | append: '|'
+    if by_key contains t and pages[h].url == blank
+      assign to = '/pages/design-online?p=' | append: h | replace: 'van-lettering', 'vehicle-lettering'
+    elsif by_view contains t and pages[h].url == blank
+      assign to = '/pages/design-online?view=' | append: h
+    endif
+  endif
+-%}
+{{- to -}}

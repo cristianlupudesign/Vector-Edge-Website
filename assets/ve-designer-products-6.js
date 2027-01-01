@@ -52,7 +52,7 @@
       perPanel('Lid'), perPanel('Left side'), perPanel('Right side'), perPanel('Back'), perPanel('Front'),
       { t: 'chips', id: 'lam', label: 'Finish', v: 'Gloss', opts: ['Gloss', 'Matt'], help: 'Both are laminated against scratches and rain.' },
       { t: 'qty', v: 1, presets: [1, 2, 5, 10, 20] },
-      { t: 'info', html: function (s) { return 'Running a fleet? Same artwork on every box gets the bigger discount above. For the bikes themselves, see <a href="' + (VED.HANDLES ? '/pages/moped-graphics' : '?p=moped-graphics') + '">moped graphics</a>.'; } },
+      { t: 'info', html: function (s) { return 'Running a fleet? Same artwork on every box gets the bigger discount above. For the bikes themselves, see <a class="ved-link" href="/pages/moped-graphics">moped graphics</a>.'; } },
       ARTOK
     ],
     unit: function (s) {
@@ -65,7 +65,7 @@
       /* a box is read from a few metres away, so 60 dpi at full panel size is the floor */
       var soft = picked(s).filter(function (p) { var f = artFor(s, p, api), a = panel(s, p); return f && f.w && !/svg/i.test(f.name) && Math.max(f.w, f.h) / (Math.max(a[0], a[1]) / 2.54) < 60; });
       if (soft.length) out.push({ level: 'warn', msg: 'Your image is low resolution for the ' + soft.join(', ').toLowerCase() + ' and may print soft. Upload a larger file or a PDF.' });
-      if (!own(s)) out.push({ level: 'info', msg: 'Box panels go by courier, at no extra delivery cost. Or collect from Ruislip.' });
+      if (!own(s)) out.push({ level: 'info', msg: 'Box panels go by courier, at no extra delivery cost.' });
       return out;
     },
     meta: function (s, api) { return (own(s) ? 'Decals only' : 'Box panels + decals') + ' · ' + BOX_TEXT + ' · ' + api.colour(s.bc, 'print').name.toLowerCase() + ' box · ' + picked(s).length + ' panel' + (picked(s).length === 1 ? '' : 's') + ' · ' + s.lam.toLowerCase() + ' laminate'; },
@@ -117,12 +117,12 @@
   };
   var MSAFE = { x: 125, y: 40, w: 300, h: 190 };
   var MTYPE = [['Scooter', '50 to 125 cc, the usual delivery bike'], ['Maxi-scooter', 'Bigger bodywork, more panel to use'], ['Electric moped', 'Battery mopeds and e-scooters'], ['Motorbike', 'Training school, courier or blood bike'], ['Not sure', 'Tell us the model below']];
-  var isBike = function (s) { return s.type === 'Motorbike'; }, noBike = function (s) { return !isBike(s); };
+  var isBike = function (s) { return s.type === 'Motorbike'; };
   VED.register('moped-graphics', {
     name: 'Moped and scooter graphics', group: G, anchor: 'print', tiers: 'none', quoteOnly: true,
     facts: 'Logos, contact details and fleet numbers for delivery and hire mopeds, and for business motorbikes · every model is shaped differently, so we draw yours and send a free mockup and a fixed price', tile: 'Fleet graphics for mopeds and motorbikes, with a free mockup',
     steps: [
-      { t: 'info', html: '<b>How it works:</b> tell us about the bike and the look you’re after. We send you a free mockup and a fixed price, drawn on your own model. Nothing is printed until you approve it.' },
+      { t: 'info', html: '<b>How it works:</b> tell us about the bike and the look you’re after. We send you a free mockup and a fixed price, drawn on your own model.' },
       { t: 'cards', id: 'type', label: 'Type of bike', v: 'Scooter', opts: MTYPE, help: function (s) { return isBike(s) ? 'Logos, names and numbers for business bikes, on smooth painted or plain plastic panels. We don’t make full race or motocross kits.' : ''; } },
       { t: 'colour', id: 'col', label: 'Colour of the bike', palette: 'print', v: 'White' },
       { t: 'picker', id: 'look', label: 'The look', v: 'Logo and details', opts: function () { return Object.keys(LOOKS).map(function (k) { return [k, LOOKS[k][0], '', '', LOOKS[k][1]]; }); } },
@@ -130,9 +130,8 @@
       { t: 'upload', id: 'logo', label: 'Logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 600, help: 'No logo yet? Leave it and we’ll set your name in a clean style.' },
       { t: 'text', id: 'biz', label: 'Business name', v: '', max: 60, req: true, reqName: 'your business name' },
       { t: 'text', id: 'phone', label: 'Phone or website on the bike', opt: true, v: '', max: 40, ph: '020 7946 0000' },
-      { t: 'text', id: 'model', label: 'Make and model', opt: true, v: '', max: 60, ph: 'Honda PCX 125, Yamaha NMAX', when: noBike, help: 'More than one model? List them all.' },
-      { t: 'text', id: 'model', label: 'Make and model', opt: true, v: '', max: 60, ph: 'Honda CB125F, Yamaha MT-07', when: isBike, help: 'More than one model? List them all.' },
       { t: 'cards', id: 'fleet', label: 'How many bikes', v: '2 – 5', opts: [['1'], ['2 – 5'], ['6 – 20'], ['20+']] },
+      { t: 'vehicle', id: 'veh', label: 'Your bike', ask: function (s) { return s.fleet === '1' ? 'Your bike' : 'Your bikes'; }, eg: function (s) { return ['Honda', isBike(s) ? 'CB125F' : 'PCX 125', '2021']; }, many: function (s) { return s.fleet === '1' ? 1 : 2; } },
       { t: 'cards', id: 'use', label: 'The bikes are for', v: 'Delivery', opts: [['Delivery', 'Takeaway, courier, pharmacy, blood bike'], ['Hire', 'Rented to riders, in removable vinyl'], ['Training', 'CBT and riding school']] },
       { t: 'chips', id: 'nums', label: 'Fleet numbers', v: 'No', opts: ['No', 'Yes'] },
       { t: 'chips', id: 'box', label: 'Top boxes too?', v: 'No', opts: ['No', 'Yes, add boxes'], help: 'Box decals can also be ordered ready-made in the delivery box designer.' },
@@ -140,7 +139,7 @@
     ],
     unit: function () { return 1; },   /* never shown or charged: quoteOnly */
     meta: function (s) { return s.type + ' · ' + s.look.toLowerCase() + ' · ' + s.fleet + ' bike' + (s.fleet === '1' ? '' : 's'); },
-    props: function (s, api) { return { Order: (isBike(s) ? 'Motorbike' : 'Moped') + ' graphics: free mockup and price', Business: s.biz, 'Type of bike': s.type, 'Colour of the bike': api.colour(s.col, 'print').name, Look: s.look, 'Main colour': api.colour(s.acc, 'print').name, 'Phone or website': s.phone, 'Make and model': s.model, 'Number of bikes': s.fleet, Use: s.use, 'Fleet numbers': s.nums, 'Top boxes': s.box, Vinyl: s.use === 'Hire' ? 'Removable' : '' }; },
+    props: function (s, api) { return { Order: (isBike(s) ? 'Motorbike' : 'Moped') + ' graphics: free mockup and price', Business: s.biz, 'Type of bike': s.type, 'Colour of the bike': api.colour(s.col, 'print').name, Look: s.look, 'Main colour': api.colour(s.acc, 'print').name, 'Phone or website': s.phone, 'Number of bikes': s.fleet, Use: s.use, 'Fleet numbers': s.nums, 'Top boxes': s.box, Vinyl: s.use === 'Hire' ? 'Removable' : '' }; },
     /* The photo scene 'moped-1': plane 0 = the rear cowl, plane 1 = the front mudguard. It has no top
        box, so that choice only shows on the "To scale" drawing. MSAFE = the flat of the cowl, in the
        plane's units, read off its keep mask: art outside it runs into the seat rail or the curve. */

@@ -7,10 +7,10 @@
   Usage, inside .ved in ve-designer.liquid: {% render 've-hub-list', heading: h1 %}
 {%- endcomment -%}
 {%- capture groups -%}
-Stickers and labels::stickers::sticker,sticker-sheets,cut-vinyl,id-labels,service-labels,hard-hat-stickers,qr-codes,nfc-tags,two-sided-stickers,weight-stack-labels,review-plate,social-tag
+Stickers and labels::stickers::sticker,sticker-sheets,cut-vinyl,id-labels,hard-hat-stickers,qr-codes,nfc-tags,two-sided-stickers,weight-stack-labels,review-plate,social-tag
 Windows and glass::windows::window-lettering,window-posters,opening-hours,price-lists,frosted-graphics,frosted-decals,one-way-vision,glass-door-bands
-Vans and vehicles::vehicles::van,van-trades,vehicle-lettering,magnetic-signs,fleet-numbers,drive-stickers,vehicle-check-qr,cab-height,driving-school,delivery-box,moped-graphics,4x4
-Signs and buildings::signs::small-signage,site-boards,building-signs,acrylic-plaques,price-lists,show-boards,floor-graphics,parking-permits,venue-qr,glow-markers
+Vans and vehicles::vehicles::van,van-trades,vehicle-lettering,logo-decals,magnetic-signs,fleet-numbers,drive-stickers,vehicle-check-qr,cab-height,driving-school,delivery-box,moped-graphics,4x4
+Signs and buildings::signs::small-signage,site-boards,post-signs,pavement-signs,roll-up-banners,building-signs,acrylic-plaques,price-lists,show-boards,floor-graphics,parking-permits,venue-qr,glow-markers
 Print, clubs and workwear::print::banner,canvas,car-canvas,workwear,kit-numbers,marshal-vests,club-stickers,fridge-magnets
 {%- endcapture -%}
 {%- assign lines = groups | strip | newline_to_br | split: '<br />' -%}

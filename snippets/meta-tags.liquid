@@ -13,7 +13,7 @@
   assign og_url = seo_canonical | default: canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = seo_desc | default: page_description | default: shop.description | default: shop.name
-  assign og_cards = '4x4,acrylic-plaques,areas,banner,building-signs,cab-height,canvas,car-canvas,cat-fleet-id-compliance,cat-signs-displays,cat-smart-tags,cat-stickers-labels,cat-vehicle-signwriting,cat-window-glass-graphics,cat-workwear,club-stickers,cut-vinyl,delivery-box,design-online,drive-stickers,driving-school,fleet-numbers,floor-graphics,fridge-magnets,frosted-decals,frosted-graphics,glass-door-bands,glow-markers,guides,hard-hat-stickers,home,id-labels,kit-numbers,magnetic-signs,marshal-vests,moped-graphics,nfc-tags,office-glass,one-way-vision,opening-hours,our-work,parking-permits,price-lists,prices,qr-codes,quote,review-plate,service-labels,services,shop,shop-window-graphics,show-boards,site-boards,small-signage,social-tag,sticker,sticker-sheets,two-sided-stickers,van-designer,van-that-sells,van-trades,vehicle-check-qr,vehicle-lettering,venue-qr,weight-stack-labels,window-lettering,window-posters,workwear' | split: ','
+  assign og_cards = '4x4,acrylic-plaques,areas,banner,building-signs,cab-height,canvas,car-canvas,cat-design-services,cat-fleet-id-compliance,cat-signs-displays,cat-smart-tags,cat-stickers-labels,cat-vehicle-signwriting,cat-window-glass-graphics,cat-workwear,club-stickers,cut-vinyl,delivery-box,design-online,drive-stickers,driving-school,fleet-numbers,floor-graphics,fridge-magnets,frosted-decals,frosted-graphics,glass-door-bands,glow-markers,guides,hard-hat-stickers,hoarding-graphics,home,id-labels,kit-numbers,logo-decals,magnetic-signs,marshal-vests,moped-graphics,nfc-tags,office-glass,one-way-vision,opening-hours,our-work,parking-permits,pavement-signs,post-signs,price-lists,prices,qr-codes,quote,review-plate,roll-up-banners,services,shop,shop-window-graphics,show-boards,site-boards,small-signage,social-tag,sticker,sticker-sheets,two-sided-stickers,van-designer,van-that-sells,van-trades,vehicle-check-qr,vehicle-lettering,venue-qr,weight-stack-labels,window-lettering,window-posters,workwear' | split: ','
   assign og_card = ''
   assign og_photo = ''
   assign og_alt = ''
@@ -26,6 +26,8 @@
       case page.handle
         when 'get-a-quote', 'quote', 'request-a-quote', 'contact'
           assign og_card = 'quote'
+        when 'clothing-quote'
+          assign og_card = 'cat-workwear'
         when 'service-areas'
           assign og_card = 'areas'
         when 'rigid-sign'
