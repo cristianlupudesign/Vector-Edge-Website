@@ -1,8 +1,8 @@
 /* ============================================================
    VECTOR EDGE - DESIGNER PRODUCTS 17: LABELS WITH A JOB
    Service labels: the engineer writes the date on them on site.
-   Weight stack labels: ID labels with the typing done, for gyms.
-   Parking permits: a numbered run for inside the windscreen, at the club stickers' price.
+   Weight stack wraps: one picture across the plates of a gym machine, by quote.
+   Parking permits: a number, a number plate or both on each, for inside the windscreen, at the club stickers' price.
    Loads after products 1-14 and before the options and the core.
    ============================================================ */
 (function (VED) {
@@ -214,160 +214,114 @@
     }
   });
 
-  /* ================= Weight stack labels =================
-     ID labels with the typing done: a first number, a step and a count make the list. The price is asked of the ID labels
-     themselves (products 3) with the same list, so the two can't drift apart. */
-  var UNEVEN = 'Uneven steps', OTHER = 'Another number', NOUNIT = 'Just the number', MORE = 'More', IDS = VED.products['id-labels'], stepWas = '5', setsWas = 1, PLATES = 40, MOST = 1000;
-  /* weights are counted in hundredths, so 2.5 + 2.5 can't come out as 4.99 */
-  var hundredths = function (t) { t = String(t == null ? '' : t).trim(); return /^\d{1,4}([.,]\d{1,2})?$/.test(t) ? Math.round(parseFloat(t.replace(',', '.')) * 100) : NaN; };
-  var unitOf = function (s) { return s.kind === NOUNIT ? '' : s.kind.toUpperCase(); }, uneven = function (s) { return s.step === UNEVEN; };
-  /* one on each line is what we ask for. "5, 10, 15" on one line is understood too, and "7,5" is seven and a half */
-  var splitUp = function (t) {
-    return String(t || '').split(/[\n;\t]+/).reduce(function (all, l) { return all.concat(/,/.test(l) && !/^\s*(\d+\s*[x×*]\s*)?\d+,(5|25|75)\s*(\D*|\D*[x×*]\s*\d+\s*)$/i.test(l) ? l.split(/,\s*/) : [l]); }, []).map(function (x) { return x.trim(); }).filter(Boolean);
-  };
-  /* what stands on each line of their list: { n: number, u: unit, times: how many labels of it, raw: as typed }. "60 x2", "60 ×2" and "2 x 60" are
-     two labels of 60: the weight is the one with a unit or a decimal, or else the bigger one. Not a number, like TOP or BAR: it prints as it is */
-  var WEIGHT = '(\\d{1,4}(?:[.,]\\d{1,2})?)\\s*(kgs?|kilos?|lbs?|pounds?)?', ONE = new RegExp('^' + WEIGHT + '$', 'i'), SOME = new RegExp('^' + WEIGHT + '\\s*[x×*]\\s*' + WEIGHT + '$', 'i');
-  var listOf = function (s) {
-    var unit = function (t) { return t ? (/^k/i.test(t) ? 'KG' : 'LB') : unitOf(s); }, num = function (t) { return String(hundredths(t) / 100); };
-    return splitUp(s.list).map(function (x) {
-      var m = x.match(ONE), k = !m && x.replace(/[()]/g, ' ').trim().match(SOME), last, times;
-      if (m) return { n: num(m[1]), u: unit(m[2]), times: 1, raw: x };
-      if (k) {
-        last = k[2] || /\D/.test(k[1]) ? true : k[4] || /\D/.test(k[3]) ? false : +k[3] <= +k[1];   /* does the count stand last */
-        times = last ? k[3] : k[1];
-        if (/^\d{1,3}$/.test(times) && +times) return { n: num(last ? k[1] : k[3]), u: unit(k[2] || k[4]), times: +times, raw: x };
-      }
-      return { n: x.toUpperCase(), u: '', times: 1, raw: x, word: true };
+  /* ================= Weight stack wraps =================
+     Every plate of a gym machine gets a strip as wide as the plate, and together the strips make one picture. By quote, like the
+     moped graphics: no price and no cart, unit is never shown or charged. We go and measure the machines first, so the picture here
+     is a first idea on a stack of twelve plates. The key and the page address are still "weight-stack-labels". */
+  var MOST = 1000;   /* labels of one order that we sell online: more goes to a quote */
+  var OURS = 'We design it', THEIRS = 'I have a design', STRIPES = 'Logo and stripes', FADE = 'Colour fade', PHOTO = 'One photo', COME = 'We measure and fit', SEND = 'I fit it myself', TWO = 'kg and lb', NONE = 'None', SIGN = 'Anton';
+  var isOurs = function (s) { return s.who !== THEIRS; }, onPhoto = function (s) { return isOurs(s) && s.look === PHOTO; }, comes = function (s) { return s.fit === COME; }, several = function (s) { return s.many !== '1'; };
+  var paint = function (v) { return VED.colour(v, 'print').hex; }, over = function (hex) { return D.lum(hex) > 150 ? BLACK : '#FFFFFF'; };
+  /* the front of each plate in the photo 'stack-1', top and bottom, in the picture's own units: 600 x 501 */
+  var FRONT = [[-.1, 34.6], [42.8, 77.5], [84.9, 119.6], [127.4, 162.1], [169.9, 204.6], [213.1, 247.5], [255.2, 289.6], [297.3, 331.7], [340.2, 374.6], [382.3, 416.7], [424.4, 458.8], [466.9, 501.2]];
+  /* how wide something round r.x may be from top to bottom: clear of the weights at the sides, and of the slanted stripes */
+  var spare = function (r, top, bottom) { return 2 * Math.min(r.x - (r.slant ? Math.max(r.l, 166 - top / 2) : r.l), (r.slant ? Math.min(r.r, 684 - bottom / 2) : r.r) - r.x); };
+  /* the gym's name as big as it fits there: in one line, or in two where that makes it bigger */
+  var sign = function (t, r, fill, second) {
+    var best = null, cap = D.cap(SIGN), gap = .17;
+    [[t], halves(t)].forEach(function (l) {
+      var all = l.length * (cap + gap) - gap, px = r.h / all, w = l.map(function (q) { return D.measure(q, SIGN, 100) / 100; }), top = r.y - r.h / 2;
+      var fits = function (v, i) { var a = top + i * px * (cap + gap); return v * px <= spare(r, a, a + cap * px); };
+      while (px > 8 && !w.every(fits)) { px *= .98; top = r.y - px * all / 2; }
+      if (!best || px > best.px * 1.05) best = { l: l, px: px, top: top };
     });
+    return best.l.map(function (q, i) { return D.text(r.x, best.top + best.px * (cap + i * (cap + gap)), q, best.px, i ? second : fill, SIGN); }).join('');
   };
-  /* what each label of one set says: { n: number, u: unit } */
-  var stack = function (s) {
-    var u = unitOf(s), a = hundredths(s.first), d = hundredths(s.step === OTHER ? s.stepx : s.step), n = hundredths(s.plates) / 100, out = [], i;
-    if (uneven(s)) { listOf(s).forEach(function (e) { for (i = 0; i < e.times && out.length < 1500; i++) out.push({ n: e.n, u: e.u }); }); return out; }
-    if (isNaN(a)) a = 500; if (!d) d = 500; if (!(n >= 1 && n <= PLATES && n % 1 === 0)) n = 16;   /* a box left empty or half typed: the picture carries on with the usual numbers, the order waits */
-    for (i = 0; i < n; i++) out.push({ n: String((a + i * d) / 100), u: u });
-    return out;
-  };
-  var says = function (e) { return e.n + (e.u ? ' ' + e.u : ''); }, gym = function (s) { return String(s.gym || '').trim(); };
-  var fromTo = function (R) { return R.length > 1 ? says(R[0]) + (R.length > 2 ? ' to ' : ' and ') + says(R[R.length - 1]) : R.length ? says(R[0]) : ''; };
-  /* one of these as an ID label, which is what sets its price: all of an order are alike in size and material */
-  var asId = function (s) { return { src: 'Paste a list', list: '1', word: '', extra: gym(s), code: 'None', font: FONT, lb_w: s.lb_w, lb_h: s.lb_h, mat: 'White vinyl', lam: s.lam, ink: 'White', bg: s.bg }; };
-  /* one label in mm from its own corner, as a list of parts like the service label. Every number of a set comes out the same size,
-     set by the widest; the unit is half as high beside it, the gym's name small underneath */
-  var faces = function (s) {
-    var W = s.lb_w, H = s.lb_h, R = stack(s), bg = VED.colour(s.bg, 'print').hex, ink = D.lum(bg) < 150 ? '#FFFFFF' : BLACK, name = gym(s), room = W - 2 * Math.max(2, W * .06), cap = H * (name ? .47 : .56);
-    var long = function (e, c) { return wide(e.n, c) + (e.u ? c * .24 + wide(e.u, c * .5) : 0); };
-    cap *= Math.min(1, room / Math.max.apply(null, R.map(function (e) { return long(e, cap); }).concat(1)));
-    var small = name ? Math.min(H * .13, H * .13 * room / wide(name, H * .13)) : 0, gap = name ? H * .1 : 0, y = (H - cap - gap - small) / 2 + cap;
-    return { W: W, H: H, bg: bg, small: small, all: R.map(function (e) {
-      var x = (W - long(e, cap)) / 2, P = [{ is: 'words', t: e.n, x: x, y: y, cap: cap, fill: ink, at: 'start' }];
-      if (e.u) P.push({ is: 'words', t: e.u, x: x + wide(e.n, cap) + cap * .24, y: y, cap: cap * .5, fill: ink, at: 'start' });
-      if (name) P.push({ is: 'words', t: name, x: W / 2, y: y + gap + small, cap: small, fill: ink, at: 'middle' });
-      return P;
-    }) };
-  };
-  var words = function (p) { return D.text(p.x.toFixed(3), p.y.toFixed(3), p.t, (p.cap / D.cap(FONT)).toFixed(3), p.fill, FONT, p.at); };
-  var ROUND = 1.5;
-  var face = function (F, i, x, y, k) { return '<g transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + k.toFixed(4) + ')"><rect width="' + F.W + '" height="' + F.H + '" rx="' + ROUND + '" fill="' + F.bg + '"/>' + F.all[i].map(words).join('') + '</g>'; };
-  /* On the machine: steel plates with the selector pin, all at the label's own scale. The label sits beside the hole, never over it */
-  var onStack = function (F) {
-    var n = F.all.length, ph = F.H + 8, pw = Math.max(2 * (F.W + 22), 130), full = Math.max(4, Math.floor(306 / ((ph + 1.6) * 520 / pw))), k = Math.min(520 / pw, 306 / (full * (ph + 1.6))), w = pw * k, h = ph * k, x = 300 - w / 2, o = '', y = 54, i, r = 5.4 * k;   /* whole plates only, so no label is half hidden */
-    var rod = function (cx) { return '<rect x="' + (cx - 6) + '" y="-4" width="12" height="62" fill="url(#vedwr)"/>'; };
-    for (i = 0; i < full; i++, y += (ph + 1.6) * k) {
-      o += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + 1.6 * k + '" fill="url(#vedwp)"/><path d="M' + (x + 4) + ' ' + (y + 1.2) + 'H' + (x + w - 4) + '" stroke="#DDE3EA" stroke-width="1.6" opacity=".75"/><path d="M' + x + ' ' + (y + h + .8 * k) + 'H' + (x + w) + '" stroke="#05080D" stroke-width="' + 1.6 * k + '"/>' +
-        '<circle cx="300" cy="' + (y + h / 2) + '" r="' + r + '" fill="#0B0F16" stroke="#59636F" stroke-width="1.4"/>';
-      if (i < n) o += face(F, i, x + (w / 2 - r - F.W * k) / 2, y + 4 * k, k);
-      if (i === 2) o += '<g filter="url(#vedws)"><rect x="' + (300 - 2.6 * k) + '" y="' + (y + h / 2 - 2.6 * k) + '" width="' + 9 * k + '" height="' + 5.2 * k + '" fill="#C6CDD6"/><circle cx="' + (300 + 5 * k) + '" cy="' + (y + h / 2) + '" r="' + 9.5 * k + '" fill="url(#vedwk)"/></g>';
+  /* a logo that would not show on the colour under it gets a white or a dark card, as on the site boards */
+  var card = function (f, under) { return !f || !f.url ? '' : f.tone != null ? Math.abs(f.tone - D.lum(under)) > 90 ? '' : f.tone > 140 ? BLACK : '#FFFFFF' : under !== '#FFFFFF' && VED.onWhite(f) ? '#FFFFFF' : ''; };
+  /* the whole picture, before it is cut into strips */
+  var picture = function (s, api) {
+    var all = { x: 0, y: 0, w: 600, h: 501 }, main = paint(s.main), line = paint(s.second), ink = over(main), f, r, o, i, a, h, e, bg;
+    var fill = function (c, more) { return '<rect width="600" height="501" fill="' + c + '"' + (more || '') + '/>'; };
+    /* the free space: y = its middle. The pin sits on the last plate, so nothing goes there */
+    r = { l: s.units === NONE ? 16 : 104, r: s.units === TWO ? 496 : 584, y: onPhoto(s) ? 411 : isOurs(s) && s.look === FADE ? 188 : 250, h: onPhoto(s) ? 98 : isOurs(s) && s.look === FADE ? 288 : 345, slant: isOurs(s) && s.look === STRIPES };
+    r.x = r.slant ? (Math.max(r.l, 41) + Math.min(r.r, 559)) / 2 : (r.l + r.r) / 2;
+    if (!isOurs(s)) {
+      f = api.file('art');
+      return f && f.url ? D.image(f, all) : fill('#D1DBEE') + sign(f ? 'YOUR FILE IS ADDED' : 'YOUR DESIGN', r, '#00205C', '#00205C');
     }
-    return '<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your labels on the plates of a gym machine"><defs><linearGradient id="vedwp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B2BD"/><stop offset=".12" stop-color="#8B95A2"/><stop offset="1" stop-color="#66707D"/></linearGradient><linearGradient id="vedwr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6C7682"/><stop offset=".4" stop-color="#F4F7FA"/><stop offset="1" stop-color="#5B6470"/></linearGradient><radialGradient id="vedwk" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#F2566C"/><stop offset="1" stop-color="#9C0F26"/></radialGradient><radialGradient id="vedwb" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2C3748"/><stop offset="1" stop-color="#0D121A"/></radialGradient><filter id="vedws" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#05080D" flood-opacity=".6"/></filter></defs>' +
-      '<rect width="600" height="400" fill="url(#vedwb)"/>' + rod(x + w * .1) + rod(x + w * .9) + rod(300) + '<rect x="' + (x - 14) + '" y="' + (y - .8 * k) + '" width="' + (w + 28) + '" height="60" fill="#1C2430"/><path d="M' + (x - 14) + ' ' + y + 'h' + (w + 28) + '" stroke="#4A5666" stroke-width="1.5"/>' + o + D.note(n > full ? 'THE FIRST ' + full + ' OF ' + n + ', BESIDE THE PIN HOLE, TO SCALE' : 'THE LABEL GOES BESIDE THE PIN HOLE, TO SCALE', 386) + '</svg>';
+    if (onPhoto(s)) {
+      f = api.file('photo'); o = '<defs><linearGradient id="vedwf" x1="0" y1="0" x2="0" y2="1">';
+      for (i = 0; i <= 8; i++) { a = .5 - .5 * Math.cos(Math.PI * i / 8); o += '<stop offset="' + (.46 + .34 * i / 8).toFixed(3) + '" stop-color="' + main + '" stop-opacity="' + (.94 * a).toFixed(3) + '"/>'; }
+      o += '</linearGradient></defs>' + (f && f.url ? D.image(f, all) : D.image({ url: (VED.ASSET_BASE || '../assets/') + 've-scene-stack-sample.jpg' }, all)) + fill('url(#vedwf)');
+    } else if (s.look === FADE) o = '<defs><linearGradient id="vedwf" x1="0" y1="0" x2="0" y2="1">' + D.fade(main, line, .5, 1) + '</linearGradient></defs>' + fill('url(#vedwf)');
+    else {
+      o = fill(main);
+      for (i = -1; i < 8; i++) o += '<path d="M' + (i * 130 + 60) + ' 0h56l-250 501h-56z" fill="' + ink + '" fill-opacity=".07"/>';
+      o += '<path d="M694 0h54L498 501h-54zM770 0h16L536 501h-16zM102 0h54L-94 501h-54zM64 0h16L-170 501h-16z" fill="' + line + '"/>';
+    }
+    f = api.file('logo');
+    if (!f || !f.url) return o + sign(said(s.gym, 'YOUR GYM').toUpperCase(), r, ink, D.lum(line) > 150 === (ink === '#FFFFFF') && s.look !== FADE ? line : ink);
+    bg = card(f, main); e = bg ? 14 : 0; a = f.w && f.h ? f.w / f.h : 2; h = r.h - 2 * e;
+    while (h > 12 && h * a + 2 * e > spare(r, r.y - h / 2 - e, r.y + h / 2 + e)) h *= .98;
+    return o + (bg ? '<rect x="' + (r.x - h * a / 2 - e).toFixed(1) + '" y="' + (r.y - h / 2 - e).toFixed(1) + '" width="' + (h * a + 2 * e).toFixed(1) + '" height="' + (h + 2 * e).toFixed(1) + '" rx="10" fill="' + bg + '"/>' : '') + D.image(f, { x: r.x - h * a / 2, y: r.y - h / 2, w: h * a, h: h }).replace('slice', 'meet');
   };
-  /* one set on one sheet, 2 mm more colour round each label, with a corner mark where each cut goes */
-  var asSheet = function (F, name) {
-    var n = F.all.length, g = 2 * SPILL + 3, cols = Math.max(1, Math.min(n, Math.floor((500 + g) / (F.W + g)))), rows = Math.ceil(n / cols), P = { W: cols * (F.W + g) - g, H: rows * (F.H + g) - g, parts: [] };
-    P.dpi = Math.max(150, Math.min(DPI, Math.floor(Math.sqrt(8e6 * 645.16 / ((P.W + 4) * (P.H + 4))) / 50) * 50));   /* about 8 million dots at most: more is slow on a phone */
-    F.all.forEach(function (L, i) {
-      var x = i % cols * (F.W + g), y = Math.floor(i / cols) * (F.H + g), tick = function (tx, ty, tw, th) { P.parts.push({ is: 'box', x: tx, y: ty, w: tw, h: th, fill: '#75787B' }); };
-      P.parts.push({ is: 'box', x: x - SPILL, y: y - SPILL, w: F.W + 2 * SPILL, h: F.H + 2 * SPILL, fill: F.bg });
-      if (i % cols < cols - 1) [y, y + F.H].forEach(function (ty) { tick(x + F.W + SPILL + .3, ty - .06, 2.4, .12); });
-      if (i + cols < n) [x, x + F.W].forEach(function (tx) { tick(tx - .06, y + F.H + SPILL + .3, .12, 2.4); });
-      L.forEach(function (p) { P.parts.push(Object.assign({}, p, { x: x + p.x, y: y + p.y })); });
-    });
-    return asPrint(P, name);
+  /* what each plate weighs: kilos on the left, pounds on the right. Steps of 5 kg or 10 lb stand in until we have copied theirs */
+  var weights = function (s) {
+    var back = isOurs(s) ? paint(s.second) : '#FFFFFF', ink = over(back);
+    var tag = function (p, n, unit, right) {
+      var y = (p[0] + p[1]) / 2 + 31 * D.cap('Barlow') / 2, x = right ? 563 : 56;
+      return '<path d="' + (right ? 'M600 ' + p[0] + 'H508L518 ' + p[1] + 'H600z' : 'M0 ' + p[0] + 'H92L82 ' + p[1] + 'H0z') + '" fill="' + back + '"/>' + D.text(x, y, n, 31, ink, 'Barlow', 'end') + D.text(x + 3, y, unit, 15, ink, 'Barlow', 'start');
+    };
+    return s.units === NONE ? '' : FRONT.map(function (p, i) { return tag(p, (s.units === 'lb' ? 10 : 5) * (i + 1), s.units === 'lb' ? 'LB' : 'KG') + (s.units === TWO ? tag(p, Math.round(5 * (i + 1) * 2.20462), 'LB', true) : ''); }).join('');
   };
-  var setOf = function (s) { return stack(s).length; };
-  /* how many machines get the same set. "More" with nothing typed yet: as many as before, so the price doesn't jump */
-  var sets = function (s) { var t = String(s.sets === MORE ? s.setsx : s.sets).trim(); return /^\d{1,3}$/.test(t) && +t > 0 ? +t : setsWas; };
   VED.register('weight-stack-labels', {
-    name: 'Weight stack labels', group: G, anchor: 'print', tiers: IDS.tiers, minTotal: IDS.minTotal,
-    facts: 'New numbers for worn gym machines · kg or lb, any steps · one set, or one for every machine', tile: 'New numbers for worn gym machines, kg or lb',
-    photoLabel: 'On the machine', flatLabel: 'What you get',
+    name: 'Weight stack wraps', group: G, anchor: 'print', tiers: 'none', quoteOnly: true,
+    facts: 'One picture across the whole stack, designed to match your gym · we come and measure every machine, then make the strips and fit them · free mockup and a fixed price', tile: 'One picture across every plate, to match your gym',
+    photoLabel: 'On the machine', flatLabel: 'The strips',
     steps: [
-      { t: 'chips', id: 'kind', label: 'Unit', ask: 'Kilos or pounds', v: 'kg', opts: ['kg', 'lb', NOUNIT], free: true },
-      { t: 'text', id: 'first', label: 'First plate', v: '5', max: 7, ph: '5', req: true, reqName: 'the number on the first plate', when: function (s) { return !uneven(s); }, help: 'The top plate. Copy what your machine says now: some show the weight you feel, not what the plate weighs.' },
-      { t: 'chips', id: 'step', label: 'Each plate adds', v: '5', opts: ['2.5', '5', '7', '10', '15', '20', OTHER, UNEVEN], free: true },
-      { t: 'text', id: 'stepx', label: 'How much each plate adds', v: '', max: 7, ph: '12.5', demo: '12.5', req: true, reqName: 'how much each plate adds', when: function (s) { return s.step === OTHER; } },
-      { t: 'text', id: 'plates', label: 'How many plates', v: '16', max: 2, ph: '16', req: true, reqName: 'how many plates the machine has', when: function (s) { return !uneven(s); }, help: function (s) { return 'Your set: ' + fromTo(stack(s)) + '.'; } },
-      { t: 'area', id: 'list', label: 'Your numbers', v: '', ph: '5\n10\n15\n20\n30\n40', demo: '5\n10\n15\n20\n30\n40', req: true, reqName: 'your numbers, one on each line', when: uneven, help: 'One on each line. Two the same? Write 60 x2. Only a few worn out? Type just those.' },
-      { t: 'size', id: 'lb', label: 'Label size', unit: 'mm', presets: [[38, 19], [50, 25], [75, 25]], fields: [{ k: 'w', l: 'Width', v: 50, min: 25, max: 150, why: 'the widest we make online' }, { k: 'h', l: 'Height', v: 25, min: 12, max: 60, why: 'the tallest we make online' }], help: 'Measure the flat front of a plate first, beside the pin hole. We don’t cut a hole in the label.' },
-      { t: 'colour', id: 'bg', label: 'Label colour', v: 'Black', palette: 'print', help: 'The numbers are white or black, whichever reads best on it.' },
-      { t: 'text', id: 'gym', label: 'Your gym’s name under the number', opt: true, v: '', max: 40, ph: 'KERVO GYM' },
-      { t: 'cards', id: 'lam', label: 'Laminate', ask: 'Clear laminate over the print?', v: 'No', opts: [['No', 'For home gyms and light use'], ['Yes', 'A clear film on top, for busy gyms']], help: 'They go on clean, smooth metal: wipe off oil and dust first. Powder-coated? Ask us for one label to try first.' },
-      { t: 'chips', id: 'sets', label: 'Machines with these numbers', ask: 'How many machines have these numbers', v: '1', opts: ['1', '2', '3', '4', '5', '6', '8', '10', MORE], help: function (s) { return 'One set of ' + setOf(s) + ' labels for each. Other machines? Use “Add This and Do Another” below.'; } },
-      { t: 'text', id: 'setsx', label: 'How many machines', v: '', max: 3, ph: '12', req: true, reqName: 'how many machines', when: function (s) { return s.sets === MORE; } },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the numbers and measured a plate.' }
+      { t: 'info', html: '<b>How it works:</b> each plate gets its own strip, and together they make one picture. Tell us about your gym and we send you a free mockup and a fixed price. Say yes, and we come and measure every machine, then make the strips and fit them.' },
+      { t: 'cards', id: 'who', label: 'The design', ask: 'Who designs it?', v: OURS, opts: [[OURS, 'To match your logo and your gym’s colours'], [THEIRS, 'We cut it into strips that line up']] },
+      { t: 'upload', id: 'art', label: 'Your design', cap: 'Upload your design', prop: 'Design', req: true, reqName: 'your design', minpx: 1400, when: function (s) { return !isOurs(s); }, help: 'One picture for the whole stack.' },
+      { t: 'picker', id: 'look', label: 'The look', v: STRIPES, when: isOurs, opts: [
+        [STRIPES, 'Your logo or name, big, across the whole stack', '', '', '<path d="M16 9h68v9H16zM16 20h68v9H16zM16 31h68v9H16zM16 42h68v9H16z" fill="currentColor" fill-opacity=".3"/><path d="M62 9h12L53 51H41z" fill="currentColor"/>'],
+        [FADE, 'One colour runs into the other, with your name on it', '', '', '<path d="M16 9h68v9H16z" fill="currentColor" fill-opacity=".25"/><path d="M16 20h68v9H16z" fill="currentColor" fill-opacity=".45"/><path d="M16 31h68v9H16z" fill="currentColor" fill-opacity=".7"/><path d="M16 42h68v9H16z" fill="currentColor"/>'],
+        [PHOTO, 'A picture fills the stack, with your name under it', '', '', '<path d="M16 9h68v9H16zM16 20h68v9H16zM16 31h68v9H16zM16 42h68v9H16z" fill="currentColor" fill-opacity=".3"/><path d="M16 51V43l17-17 13 13 12-10 26 22z" fill="currentColor"/><circle cx="68" cy="17" r="6" fill="currentColor"/>']] },
+      { t: 'upload', id: 'photo', label: 'Your photo', opt: true, cap: 'Upload a photo', prop: 'Photo for the stack', minpx: 1400, when: onPhoto, help: 'Pick a big, sharp one. Until then you see our example.' },
+      { t: 'text', id: 'gym', label: 'Your gym’s name', v: '', max: 30, ph: 'KERVO GYM', demo: 'KERVO GYM', req: true, reqName: 'your gym’s name' },
+      { t: 'upload', id: 'logo', label: 'Logo', opt: true, cap: 'Upload your logo', prop: 'Logo', minpx: 600, when: isOurs, help: 'It takes the place of the name.' },
+      { t: 'colour', id: 'main', label: 'Main colour', v: 'Black', palette: 'print', custom: true, when: isOurs },
+      { t: 'colour', id: 'second', label: 'Second colour', v: 'Safety Yellow', palette: 'print', custom: true, when: isOurs },
+      { t: 'chips', id: 'units', label: 'Weights on the plates', v: 'kg', opts: ['kg', 'lb', TWO, NONE], help: 'We copy the numbers from your machines.' },
+      { t: 'cards', id: 'fit', label: 'Measuring and fitting', v: COME, opts: [[COME, 'We come to your gym, measure every machine, then come back and fit it'], [SEND, 'You measure, we post the strips']], help: function (s) { return comes(s) ? 'We fit across West London, from Ruislip: HA, UB, TW, WD, W3 to W14 and SL0 to SL3. Anywhere else, ask us for a quote. Fitting and travel are already in the price we send you.' : 'We tell you what to measure.'; } },
+      { t: 'text', id: 'pc', label: 'Your gym’s postcode', v: '', max: 8, ph: 'HA4', req: true, reqName: 'your gym’s postcode', when: comes },
+      { t: 'cards', id: 'many', label: 'How many machines', v: '2 – 5', opts: [['1'], ['2 – 5'], ['6 – 10'], ['11 – 20'], ['20+']] },
+      { t: 'chips', id: 'same', label: 'Design on each machine', v: 'The same on all', opts: ['The same on all', 'A different one on each'], when: several },
+      { t: 'area', id: 'list', label: 'Your machines', opt: true, v: '', ph: 'Lat pulldown, 16 plates\nLeg press, 20 plates', help: 'One on each line, with the number of plates if you know it.' },
+      { t: 'upload', id: 'pic', label: 'Photo of a machine', opt: true, cap: 'Upload photo', prop: 'Machine photo', help: 'From the front, with the whole stack in it. You can add more on the next page.' }
     ],
-    /* the first plate mostly weighs what each one adds, so it follows until they type their own. "Uneven" starts from the even list, to change a few */
-    onSet: function (k, s) {
-      if (k === 'kind' && s.first === s.step && s.step === (s.kind === 'lb' ? '5' : '10')) s.first = s.step = stepWas = s.kind === 'lb' ? '10' : '5';
-      if (k !== 'step') return;
-      if (uneven(s) && !String(s.list).trim()) s.list = stack(Object.assign({}, s, { step: hundredths(stepWas) ? stepWas : '5' })).map(function (e) { return e.n; }).join('\n');
-      if (hundredths(s.step) && s.first === stepWas) s.first = s.step;
-    },
-    qty: function (s) { return Math.max(1, setOf(s)) * sets(s); },
-    unit: function (s, api) { return IDS.unit(asId(s), api); },
-    check: function (s, api) {
-      var out = [], R = stack(s), F = faces(s), n = setOf(s) * sets(s), typed = function (k) { return String(s[k] || '').trim(); }, last = R.length && R[R.length - 1], top = s.kind === 'lb' ? 660 : 300;
-      stepWas = s.step; setsWas = sets(s);
-      if (!uneven(s)) {
-        if (typed('first') && isNaN(hundredths(s.first))) out.push(near('first', 'error', 'Type only the number, like 5 or 2.5.'));
-        if (s.step === OTHER && typed('stepx') && !hundredths(s.stepx)) out.push(near('stepx', 'error', 'Type only the number, like 7.5 or 12.5.'));
-        if (typed('plates') && !(/^\d+$/.test(typed('plates')) && +typed('plates') >= 1 && +typed('plates') <= PLATES)) out.push(near('plates', 'error', 'Type a whole number from 1 to ' + PLATES + '.'));
-        else if (last && +last.n > top) out.push(near('plates', 'warn', 'The last plate says ' + says(last) + '. Check the first number and what each plate adds.'));
-      } else if (typed('list')) {
-        var T = listOf(s), L = T.map(says), twice = L.filter(function (x, i) { return L.indexOf(x) !== i && L.indexOf(x, i + 1) < 0; }), bad = T.filter(function (e) { return says(e).length > 14 || !/^[A-Z0-9 .,\/+-]+$/.test(e.n); });
-        var more = T.filter(function (e) { return e.times > 1; }), odd = T.filter(function (e) { return e.word && bad.indexOf(e) < 0; }).map(function (e) { return e.n; });
-        if (!R.length) out.push(near('list', 'error', 'Type at least one number.'));
-        if (bad.length) out.push(near('list', 'error', 'We can’t print this as it is: ' + D.esc(bad.slice(0, 3).map(says).join(', ').slice(0, 60)) + '. Use numbers and plain letters, up to 14 on a label.'));
-        if (R.length > 100) out.push(near('list', 'error', 'That’s ' + (R.length < 1500 ? R.length : 'over 1,000') + ' labels in one set, and it holds up to 100. Several machines alike? List one, then say how many machines below.'));
-        if (twice.length) out.push(near('list', 'warn', D.esc(twice.slice(0, 4).join(', ')) + (twice.length > 1 ? ' are' : ' is') + ' in your list more than once. We print every line. ' + pick('list', T.filter(function (e, i) { return L.indexOf(L[i]) === i; }).map(function (e) { return e.raw; }).join('\n'), 'Take the repeats out')));
-        if (more.length) out.push(near('list', 'info', 'That makes ' + D.esc(more.slice(0, 4).map(function (e) { return e.times + ' of ' + says(e); }).join(', ')) + (more.length > 4 ? ' and so on' : '') + '. Not what you meant? Give each label a line of its own.'));
-        if (odd.length) out.push(near('list', /\d/.test(odd.join('')) ? 'warn' : 'info', '“' + D.esc(odd.slice(0, 4).join('”, “')) + '”' + (odd.length > 4 ? ' and ' + (odd.length - 4) + ' more' : '') + (odd.length > 1 ? ' aren’t plain numbers, so they print' : ' isn’t a plain number, so it prints') + ' just as typed. For a weight write one number on a line, like 60, or 60 x2 for two the same.'));
-      }
-      if (gym(s) && F.small < 1.4) out.push(near('gym', 'warn', 'The name comes out only ' + F.small.toFixed(1) + ' mm high on this size. A shorter name or a wider label reads better.'));
-      if (s.sets === MORE && typed('setsx') && !(/^\d+$/.test(typed('setsx')) && +typed('setsx') > 0)) out.push(near('setsx', 'error', 'Type a whole number, like 12.'));
-      else if (n > MOST) out.push(near(s.sets === MORE ? 'setsx' : 'sets', 'error', 'That’s ' + n.toLocaleString('en-GB') + ' labels, and we sell up to 1,000 online in one go. ' + api.quoteLink('Get a price for all of them') + '.'));
-      return out;
-    },
-    meta: function (s) { return setOf(s) + ' labels' + (sets(s) > 1 ? ' × ' + sets(s) + ' machines' : '') + ' · ' + fromTo(stack(s)) + ' · ' + s.lb_w + ' × ' + s.lb_h + ' mm'; },
+    unit: function () { return 1; },   /* never shown or charged: quoteOnly */
+    behind: function (s, api) { return isOurs(s) ? card(api.file('logo'), paint(s.main)) || paint(s.main) : ''; },   /* what a logo stands on */
+    meta: function (s) { return said(s.gym, 'Your gym') + ' · ' + (isOurs(s) ? s.look.toLowerCase() : 'own design') + ' · ' + s.many + ' machine' + (several(s) ? 's' : ''); },
     props: function (s, api) {
-      var R = stack(s), c = api.colour(s.bg, 'print');
-      return { 'Numbers on one set': R.map(says).join(', '), 'Labels in a set': R.length, Sets: sets(s) + (sets(s) > 1 ? ' the same, ' + R.length * sets(s) + ' labels in all' : ''), 'Under the number': gym(s), 'Label size': s.lb_w + ' x ' + s.lb_h + ' mm, corners rounded ' + ROUND + ' mm', Material: 'White vinyl', Lamination: s.lam === 'Yes' ? 'Clear, over the print' : '', 'Label colour': c.name + ', ' + (D.lum(c.hex) < 150 ? 'white' : 'black') + ' numbers', Font: FONT };
+      var us = isOurs(s);
+      return { Order: 'Weight stack wraps: free mockup and price', Gym: String(s.gym || '').trim(), Design: us ? 'Vector Edge designs it' : 'Own design', Look: us ? s.look : '', 'Main colour': us ? api.colour(s.main, 'print').name : '', 'Second colour': us ? api.colour(s.second, 'print').name : '', 'Weights on the plates': s.units,
+        'Measuring and fitting': comes(s) ? 'Come and measure, then fit it' : 'Customer measures and fits it, post the strips', Postcode: comes(s) ? String(s.pc || '').trim().toUpperCase() : '', 'How many machines': s.many, 'Design on each machine': several(s) ? s.same : '', Machines: String(s.list || '').split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).join(' / ') };
     },
-    printFiles: function (s) {
-      var F = VED.FONTS[FONT];
-      return Promise.resolve(document.fonts && document.fonts.load(F.w + ' 100px ' + F.css)).catch(function () {}).then(function () { return [{ label: 'Print file, one set', file: asSheet(faces(s), 'weight-stack-' + setOf(s) + '-labels-' + s.lb_w + 'x' + s.lb_h + 'mm-plus-2mm-all-round.png') }]; });
+    /* boxes of the quote form that are answered already */
+    fields: function (s) { return { 'q-postcode': comes(s) ? String(s.pc || '').trim().toUpperCase() : '' }; },
+    photo: function (s, api) {
+      if (!(VED.SCENES && VED.SCENES['stack-1'])) return '';
+      return D.scene('stack-1', ['<defs><clipPath id="vedwc">' + FRONT.map(function (p) { return '<rect y="' + p[0] + '" width="600" height="' + (p[1] - p[0]).toFixed(1) + '" rx="3.5"/>'; }).join('') + '</clipPath></defs><g clip-path="url(#vedwc)">' + picture(s, api) + weights(s) + '</g>']);
     },
-    photo: function (s) { return onStack(faces(s)); },
-    /* the whole set to scale, in as many columns as shows it biggest */
-    draw: function (s) {
-      var F = faces(s), n = F.all.length, g = 5, best = { k: 0 }, c, r, k, o = D.frame(false);
-      for (c = 1; c <= n; c++) { r = Math.ceil(n / c); k = Math.min(424 / (c * (F.W + g) - g), 286 / (r * (F.H + g) - g), 5); if (k > best.k + .001) best = { k: k, c: c, r: r }; }
-      if (!n) return o;
-      k = best.k; var w = (best.c * (F.W + g) - g) * k, h = (best.r * (F.H + g) - g) * k, x = 28 + (424 - w) / 2, y = 182 - h / 2;
-      F.all.forEach(function (L, i) { var fx = x + i % best.c * (F.W + g) * k, fy = y + Math.floor(i / best.c) * (F.H + g) * k; o += '<rect x="' + (fx + 1.5).toFixed(2) + '" y="' + (fy + 2.5).toFixed(2) + '" width="' + (F.W * k).toFixed(2) + '" height="' + (F.H * k).toFixed(2) + '" rx="' + (ROUND * k).toFixed(2) + '" fill="rgba(0,0,0,.35)"/>' + face(F, i, fx, fy, k); });
-      return o + D.dimH(x, x + F.W * k, y + h + 14, F.W + ' MM') + D.dimV(x + w + 12, y + h - F.H * k, y + h, F.H + ' MM') + D.known(474, 118, y + h, k * 10, ['card', 'coin']) + (sets(s) > 1 ? D.note(sets(s) + ' SETS LIKE THIS', 384) : '');
+    /* the strips as they leave the workshop, a little further apart than on the machine */
+    draw: function (s, api) {
+      var k = .6, x = 300 - 300 * k, o = D.frame(false) + '<defs><clipPath id="vedwh"><path clip-rule="evenodd" d="' + FRONT.map(function (p) { return 'M0 ' + p[0] + 'H600V' + p[1] + 'H0zM288.9 ' + ((p[0] + p[1]) / 2).toFixed(1) + 'a11.5 11.5 0 1 0 23 0a11.5 11.5 0 1 0-23 0z'; }).join('') + '"/></clipPath><g id="vedwa" clip-path="url(#vedwh)">' + picture(s, api) + weights(s) + '</g></defs>';
+      FRONT.forEach(function (p, i) {
+        var h = p[1] - p[0], y = 20 + i * 28.4;
+        o += '<rect x="' + (x + 1.5) + '" y="' + (y + 2.5).toFixed(1) + '" width="' + 600 * k + '" height="' + (h * k).toFixed(1) + '" rx="2" fill="rgba(0,0,0,.35)"/><svg x="' + x + '" y="' + y.toFixed(1) + '" width="' + 600 * k + '" height="' + (h * k).toFixed(1) + '" viewBox="0 ' + p[0] + ' 600 ' + h.toFixed(1) + '"><use href="#vedwa"/></svg>';
+      });
+      return o + D.note('ONE STRIP FOR EACH PLATE, WITH A HOLE FOR THE PIN', 384);
     }
   });
 
@@ -377,22 +331,37 @@
      Made like every sticker that goes inside the glass: printed in reverse on clear film, white film behind it. */
   var CLUB = VED.products['club-stickers'], STICKER = { mat: 'Vinyl sticker' }, clubUnit = CLUB.unit;
   var PSIZE = { '80 × 56 mm': [80, 56], '100 × 70 mm': [100, 70], '120 × 84 mm': [120, 84] };
-  var INRUN = 'Numbered in order', INLIST = 'From my list', AYEAR = 'A year', ADATE = 'An end date', NODATE = 'No date', FROM = '001', LONG = 12;
+  var INRUN = 'Numbered in order', INPLATES = 'Number plates', INLIST = 'From my list', BOTH = 'Yes, under the plate', ONLYPLATE = 'No, only the plate', PLATE = '#FFD21F', AYEAR = 'A year', ADATE = 'An end date', NODATE = 'No date', FROM = '001', LONG = 12;
   var thisYear = new Date().getFullYear(), nextYear = String(thisYear + (new Date().getMonth() > 7 ? 1 : 0));   /* only an example: from September on people order for next year */
-  var inRun = function (s) { return s.nums === INRUN; };
+  var inRun = function (s) { return s.nums === INRUN; }, onPlates = function (s) { return s.nums === INPLATES; }, counted = function (s) { return inRun(s) || (onPlates(s) && s.plnum !== ONLYPLATE); };
   /* "001" and 50 make 001 to 050, "R1" and 3 make R1, R2, R3. Nothing when there is no number to count from */
   var runFrom = function (first, n) {
     var m = String(first || '').trim().match(/^([A-Za-z .\/#-]*)(\d+)([A-Za-z .\/#-]*)$/), out = [], i, d; if (!m) return out;
     for (i = 0; i < Math.min(n, 9999); i++) { d = String(+m[2] + i); while (d.length < m[2].length && m[2][0] === '0') d = '0' + d; out.push({ n: (m[1] + d + m[3]).toUpperCase(), sub: '', line: i + 1 }); }
     return out;
   };
-  /* a line of the list: the number, then a flat or a registration. A heading that came along from a spreadsheet is the one line without any digit */
+  var lines = function (t) {
+    return String(t || '').split(/\r?\n/).map(function (l, i) { var c = l.split(/\s*[\t;,]\s*/).map(function (x) { return x.replace(/^"|"$/g, '').trim(); }); return { n: (c[0] || '').toUpperCase(), sub: c.slice(1).filter(Boolean).join(', '), line: i + 1, raw: l.trim() }; }).filter(function (e) { return e.raw; });
+  };
+  /* a line of the list: the number, then a flat or a name. A heading that came along from a spreadsheet is the one line without any digit */
   var listed = function (s) {
-    var L = String(s.list || '').split(/\r?\n/).map(function (l, i) { var c = l.split(/\s*[\t;,]\s*/).map(function (x) { return x.replace(/^"|"$/g, '').trim(); }); return { n: (c[0] || '').toUpperCase(), sub: c.slice(1).filter(Boolean).join(', '), line: i + 1, raw: l.trim() }; }).filter(function (e) { return e.raw; });
+    var L = lines(s.list);
     if (L.length > 2 && !/\d/.test(L[0].raw) && L.slice(1).every(function (e) { return /\d/.test(e.raw); })) L.head = L.shift().raw;
     return L;
   };
-  var permits = function (s) { var R = inRun(s) ? runFrom(s.from, Math.max(1, Math.round(+s.qty) || 1)) : listed(s); return R.length ? R : inRun(s) ? runFrom(FROM, Math.max(1, Math.round(+s.qty) || 1)) : R; };
+  /* A plate as it stands on the car: AB12CDE gets its space. Anything else, like a private plate or VISITOR, stays as it was typed */
+  var NOW = /^([A-Z]{2}\d\d)([A-Z]{3})$/, OLD = [/^([A-Z]\d{1,3})([A-Z]{3})$/, /^([A-Z]{3})(\d{1,3}[A-Z])$/], bare = function (t) { return t.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+  var spaced = function (t) { var x = bare(t), m = [NOW].concat(OLD).map(function (r) { return x.match(r); }).filter(Boolean)[0]; return m ? m[1] + ' ' + m[2] : t.toUpperCase().replace(/\s+/g, ' '); };
+  /* AB1O CDE: a letter where today's plates have a number, or the other way round */
+  var mixedUp = function (t) { var x = bare(t); return x.length === 7 && ![NOW].concat(OLD).some(function (r) { return r.test(x); }) && NOW.test(x.split('').map(function (c, i) { return (i === 2 || i === 3 ? { O: '0', I: '1' } : { 0: 'O', 1: 'I' })[c] || c; }).join('')); };
+  /* one plate on each line, and its number counted up under it */
+  var plated = function (s) {
+    var L = lines(s.plates), N; if (L.length > 1 && !/\d/.test(L[0].raw) && /\b(reg|regs|registrations?|plates?|vehicles?|vrm|cars?)\b/i.test(L[0].raw)) L.head = L.shift().raw;
+    N = counted(s) ? runFrom(s.from, L.length) : []; if (counted(s) && !N.length) N = runFrom(FROM, L.length);
+    L.forEach(function (e, i) { e.n = spaced(e.n); e.sub = [N[i] ? N[i].n : '', e.sub].filter(Boolean).join(' · '); });
+    return L;
+  };
+  var permits = function (s) { if (onPlates(s)) return plated(s); var R = inRun(s) ? runFrom(s.from, Math.max(1, Math.round(+s.qty) || 1)) : listed(s); return R.length ? R : inRun(s) ? runFrom(FROM, Math.max(1, Math.round(+s.qty) || 1)) : R; };
   var untilWords = function (s) { var t = String(s.date || '').trim().replace(/^(valid\s+)?(to|until|till|expires?)\s*:?\s+/i, ''); return s.until === ADATE && t ? 'VALID TO ' + t.toUpperCase() : ''; };
   var forWhat = function (s) { return said(s.head === OWN ? s.own : s.head, 'YOUR WORDS').toUpperCase(); };
   /* the widest number and the widest second line of the run: all permits carry the same size of letters */
@@ -414,7 +383,16 @@
     /* on the white: the logo on the left if there is one, the number in the middle of what is left */
     var f = api.file('logo'), pad = 4 * u, bh = box.h - 2 * pad, x0 = box.x + pad, r = f && f.w ? f.w / f.h : 1.3, lw = f ? Math.min(26 * u, bh * r) : 0;
     if (f) { P.parts.push({ is: 'logo', f: f, x: x0, y: box.y + (box.h - lw / r) / 2, w: lw, h: lw / r }); x0 += lw + 4 * u; }
-    var aw = box.x + box.w - pad - x0, sc = big.sub ? Math.min(5 * u, aw / big.sub) : 0, nc = Math.min(21 * u, (bh - (big.sub ? sc + 3 * u : 0)) * (big.sub ? 1 : .8), aw / big.n);
+    var aw = box.x + box.w - pad - x0, sc = big.sub ? Math.min(5 * u, aw / big.sub) : 0;
+    /* a number plate: black on yellow in a black line, the same size and place on every permit, so it stands in the print file too */
+    if (onPlates(s)) {
+      var pc = Math.min(15 * u, (bh - (big.sub ? sc + 3 * u : 0)) / 1.7, aw / (big.n + .9)), pw = pc * (big.n + .9), ph = pc * 1.7, px = x0 + (aw - pw) / 2, py = box.y + (box.h - ph - (big.sub ? sc + 3 * u : 0)) / 2, rim = .55 * u;
+      P.parts.push({ is: 'box', x: px, y: py, w: pw, h: ph, fill: BLACK, r: 1.9 * u }, { is: 'box', x: px + rim, y: py + rim, w: pw - 2 * rim, h: ph - 2 * rim, fill: PLATE, r: 1.9 * u - rim });
+      P.number = pc; P.sub = sc; P.plate = [pw, ph];
+      if (e) { put(e.n, x0 + aw / 2, py + (ph + pc) / 2, pc, BLACK, 'middle'); if (e.sub) put(e.sub.toUpperCase(), x0 + aw / 2, py + ph + 3 * u + sc, sc, BLACK, 'middle'); }
+      return P;
+    }
+    var nc = Math.min(21 * u, (bh - (big.sub ? sc + 3 * u : 0)) * (big.sub ? 1 : .8), aw / big.n);
     P.number = nc; P.sub = sc;
     if (e) { var sub = e.sub ? sc + 3 * u : 0, ny = box.y + (box.h - nc - sub) / 2 + nc; put(e.n, x0 + aw / 2, ny, nc, BLACK, 'middle'); if (e.sub) put(e.sub.toUpperCase(), x0 + aw / 2, ny + 3 * u + sc, sc, BLACK, 'middle'); }
     return P;
@@ -434,7 +412,7 @@
   };
   VED.register('parking-permits', {
     name: 'Numbered parking permits', group: G, anchor: 'print', tiers: CLUB.tiers(STICKER), minTotal: CLUB.minTotal,
-    facts: 'Your site, the year and a number on each · in order or from your list · for inside the windscreen, read from outside', tile: 'Your site and a number on each, for inside the windscreen',
+    facts: 'Your site, the year, and a number or a number plate on each · for inside the windscreen, read from outside', tile: 'A number or a number plate on each, for inside the windscreen',
     photoLabel: 'On a car',
     steps: [
       { t: 'text', id: 'site', label: 'Site or club name', v: '', max: 48, ph: 'KERVO Court', demo: 'KERVO Court', req: true, reqName: 'the name of the site or club' },
@@ -443,45 +421,57 @@
       { t: 'chips', id: 'until', label: 'Valid for', ask: 'How long is it valid', v: AYEAR, opts: [AYEAR, ADATE, NODATE], free: true },
       { t: 'text', id: 'year', label: 'Year', v: '', max: 9, ph: nextYear, demo: nextYear, req: true, reqName: 'the year', when: function (s) { return s.until === AYEAR; } },
       { t: 'text', id: 'date', label: 'End date', v: '', max: 40, ph: '31 December ' + nextYear, demo: '31 December ' + nextYear, req: true, reqName: 'the end date', when: function (s) { return s.until === ADATE; }, help: function (s) { return 'It prints as: ' + (untilWords(s) || 'VALID TO 31 DECEMBER ' + nextYear) + '.'; } },
-      { t: 'chips', id: 'nums', label: 'Numbers', v: INRUN, opts: [INRUN, INLIST], free: true },
-      { t: 'text', id: 'from', code: true, label: 'First number', v: FROM, max: LONG, ph: FROM, demo: FROM, req: true, reqName: 'the first number, like 1, 001 or R1', when: inRun, help: function (s) { var R = permits(s); return 'You get ' + R[0].n + (R[1] ? ' to ' + R[R.length - 1].n : '') + '.'; } },
-      { t: 'area', id: 'list', code: true, label: 'Your list', v: '', ph: '001, Flat 1\n002, Flat 2\n014, AB12 CDE', demo: '001, Flat 1\n002, Flat 2\n014, AB12 CDE', req: true, reqName: 'your list, one permit on each line', when: function (s) { return !inRun(s); }, help: function (s) { var L = listed(s); return (L.length ? L.length + (L.length > 1 ? ' permits' : ' permit') + (L.head ? ', without your heading “' + L.head + '”' : '') + '. ' : '') + 'One on each line: the number, then a comma and a flat or registration if you want that printed too. You can paste it from a spreadsheet.'; } },
+      { t: 'cards', id: 'nums', label: 'On each permit', v: INRUN, opts: [[INRUN, 'Counted up for you: 001, 002, 003'], [INPLATES, 'Each permit is for one car'], [INLIST, 'A number with a flat or a name']], free: true },
+      { t: 'area', id: 'plates', code: true, label: 'Your number plates', v: '', ph: 'AB12 CDE\nCD34 EFG\nEF56 GHJ', demo: 'AB12 CDE\nCD34 EFG\nEF56 GHJ', req: true, reqName: 'the number plates, one on each line', when: onPlates, help: function (s) { var L = plated(s); return (L.length ? L.length + (L.length > 1 ? ' permits' : ' permit') + (L.head ? ', without your heading “' + L.head + '”' : '') + '. ' : '') + 'One plate on each line, or paste a column from a spreadsheet. For spares, add lines that say VISITOR.'; } },
+      { t: 'chips', id: 'plnum', label: 'A number as well', v: BOTH, opts: [BOTH, ONLYPLATE], free: true, when: onPlates },
+      { t: 'text', id: 'from', code: true, label: 'First number', v: FROM, max: LONG, ph: FROM, demo: FROM, req: true, reqName: 'the first number, like 1, 001 or R1', when: counted, help: function (s) { var n = permits(s).length || 1, R = runFrom(s.from, Math.max(2, n)); if (!R.length) R = runFrom(FROM, 2); if (onPlates(s) && n < 2) return 'The first plate gets ' + R[0].n + ', the next one ' + R[1].n + '.'; R = R.slice(0, n); return 'You get ' + R[0].n + (R[1] ? ' to ' + R[R.length - 1].n : '') + '.'; } },
+      { t: 'area', id: 'list', code: true, label: 'Your list', v: '', ph: '001, Flat 1\n002, Flat 2\n014, Bay 7', demo: '001, Flat 1\n002, Flat 2\n014, Bay 7', req: true, reqName: 'your list, one permit on each line', when: function (s) { return s.nums === INLIST; }, help: function (s) { var L = listed(s); return (L.length ? L.length + (L.length > 1 ? ' permits' : ' permit') + (L.head ? ', without your heading “' + L.head + '”' : '') + '. ' : '') + 'One on each line: the number, then a comma and a flat or a name if you want that printed too. You can paste it from a spreadsheet.'; } },
       { t: 'qty', id: 'qty', v: 50, presets: [25, 50, 100, 250, 500], when: inRun, help: 'Add a few spares: once on the glass, a permit isn’t made to be moved to another car.' },
       { t: 'colour', id: 'band', label: 'Colour', v: 'Traffic Blue', palette: 'print', custom: true, only: function () { return VED.PALETTES.print.map(function (c) { return c.name; }).filter(function (n) { return n !== 'White'; }); }, help: 'A new colour each year shows at a glance which permits are out of date.' },
-      { t: 'upload', id: 'logo', label: 'Your logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 300, help: 'It goes on the white part, beside the number.' },
+      { t: 'upload', id: 'logo', label: 'Your logo', opt: true, cap: 'Upload logo', prop: 'Logo', minpx: 300, help: function (s) { return 'It goes on the white part, beside the ' + (onPlates(s) ? 'plate' : 'number') + '.'; } },
       { t: 'cards', id: 'size', label: 'Size', v: '100 × 70 mm', opts: [['80 × 56 mm', 'About as big as a bank card'], ['100 × 70 mm', 'The usual size'], ['120 × 84 mm', 'Easier to read from further away']] },
-      { t: 'info', html: '<b>For the inside of the glass.</b> The print faces out, so it reads from outside. Put it on clean, dry glass, low down on the passenger side. It is a label, not a parking scheme: keep your own list of who has which number.' },
-      { t: 'confirm', id: 'ok', text: 'I’ve checked the name, the date and the numbers.' }
+      { t: 'info', html: '<b>For the inside of the glass.</b> The print faces out, so it reads from outside. Put it on clean, dry glass, low down on the passenger side. It is a label, not a parking scheme: keep your own list of who has which permit.' },
+      { t: 'confirm', id: 'ok', text: function (s) { return 'I’ve checked the name, the date and the ' + (onPlates(s) ? 'number plates.' : 'numbers.'); } }
     ],
-    qty: function (s) { return inRun(s) ? Math.max(1, Math.round(+s.qty) || 1) : Math.max(1, listed(s).length); },
+    qty: function (s) { return inRun(s) ? Math.max(1, Math.round(+s.qty) || 1) : Math.max(1, permits(s).length); },
     unit: function (s, api) { var z = PSIZE[s.size]; return clubUnit.call({ dims: function () { return [z[0] / 10, z[1] / 10]; } }, STICKER, api); },
     check: function (s, api) {
       var out = [], typed = function (k) { return String(s[k] || '').trim(); }, R = permits(s), P = permit(s, api, null, widest(R)), n = inRun(s) ? +s.qty : R.length, old = function (id, t) { var y = (t.match(/20\d\d/g) || []).map(Number); if (y.length && Math.max.apply(null, y) < thisYear) out.push(near(id, 'warn', 'That year has already gone. Is it a typing mistake?')); };
       if (s.until === AYEAR && typed('year')) { if (!/^20\d\d(\s*[\/–-]\s*(20)?\d\d)?$/.test(typed('year'))) out.push(near('year', 'error', 'Type a year like ' + nextYear + ' or ' + nextYear + '/' + String(+nextYear + 1).slice(2) + '. For a day, tap “An end date” above.')); else if (!/[\/–-]/.test(typed('year'))) old('year', typed('year')); }
       if (s.until === ADATE && typed('date')) { if (/\d/.test(typed('date')) && !/\d{4}|\d[\/.-]\d+[\/.-]\d\d/.test(typed('date'))) out.push(near('date', 'warn', 'There’s no year in this date. Add it if you want it printed.')); old('date', typed('date')); }
-      if (inRun(s) && typed('from') && !runFrom(s.from, 1).length) out.push(near('from', 'error', /\d/.test(typed('from')) ? 'Use one number, with letters before or after it if you like: 1, 001 or R1.' : 'There has to be a number in it to count on from, like 1, 001 or R1.'));
-      if (!inRun(s) && typed('list')) {
+      if (counted(s) && typed('from') && !runFrom(s.from, 1).length) out.push(near('from', 'error', /\d/.test(typed('from')) ? 'Use one number, with letters before or after it if you like: 1, 001 or R1.' : 'There has to be a number in it to count on from, like 1, 001 or R1.'));
+      var second = function (id) { if (R.some(function (e) { return e.sub.length > 28; })) out.push(near(id, 'warn', 'Some of the second parts are long, so they all come out small. Up to 28 letters reads better.')); };
+      if (onPlates(s) && typed('plates')) {
+        var odd = R.filter(function (e) { return !/^[A-Z0-9\u00C0-\u017F][A-Z0-9\u00C0-\u017F .\/#-]*$/.test(e.n) || e.n.length > LONG; }), had = {}, again = R.filter(function (e) { var k = bare(e.n), t = had[k]; had[k] = 1; return t && /\d/.test(k); }), slip = R.filter(function (e) { return mixedUp(e.n); });
+        if (!R.length) out.push(near('plates', 'error', 'Type at least one number plate.'));
+        if (odd.length) out.push(near('plates', 'error', 'One plate on each line, up to ' + LONG + ' letters and numbers. Look at line ' + odd.slice(0, 4).map(function (e) { return e.line; }).join(', ') + (odd.length > 4 ? ' and ' + (odd.length - 4) + ' more' : '') + ': ' + D.esc(odd[0].raw.slice(0, 40)) + '.'));
+        if (slip.length) out.push(near('plates', 'warn', 'Check ' + D.esc(slip.slice(0, 4).map(function (e) { return e.n + ' on line ' + e.line; }).join(', ')) + (slip.length > 4 ? ' and ' + (slip.length - 4) + ' more' : '') + ': a letter and a number look mixed up, like O and 0.'));
+        if (again.length) out.push(near('plates', 'warn', D.esc(again.slice(0, 4).map(function (e) { return e.n; }).join(', ')) + (again.length > 1 ? ' are' : ' is') + ' in your list more than once. We print every line, so that car gets two permits.'));
+        second('plates');
+      }
+      if (s.nums === INLIST && typed('list')) {
         var bad = R.filter(function (e) { return !/^[A-Z0-9][A-Z0-9 .\/#-]*$/.test(e.n) || e.n.length > LONG; }), seen = {}, twice = R.filter(function (e) { var t = seen[e.n]; seen[e.n] = 1; return t; });
         if (!R.length) out.push(near('list', 'error', 'Type at least one number.'));
         if (bad.length) out.push(near('list', 'error', 'Start every line with its number, up to ' + LONG + ' letters and digits, then a comma. Look at line ' + bad.slice(0, 4).map(function (e) { return e.line; }).join(', ') + (bad.length > 4 ? ' and ' + (bad.length - 4) + ' more' : '') + ': ' + D.esc(bad[0].raw.slice(0, 40)) + '.'));
         else if (twice.length) out.push(near('list', 'warn', D.esc(twice.slice(0, 4).map(function (e) { return e.n; }).join(', ')) + (twice.length > 1 ? ' are' : ' is') + ' in your list more than once. We print every line, so check that two cars don’t get the same number.'));
-        if (R.some(function (e) { return e.sub.length > 28; })) out.push(near('list', 'warn', 'Some of the second parts are long, so they all come out small. Up to 28 letters reads better.'));
+        second('list');
       }
-      if (n > MOST) out.push(near(inRun(s) ? 'qty' : 'list', 'error', 'That’s ' + n.toLocaleString('en-GB') + ' permits, and we sell up to 1,000 online in one go. ' + api.quoteLink('Get a price for all of them') + '.'));
+      if (n > MOST) out.push(near(inRun(s) ? 'qty' : onPlates(s) ? 'plates' : 'list', 'error', 'That’s ' + n.toLocaleString('en-GB') + ' permits, and we sell up to 1,000 online in one go. ' + api.quoteLink('Get a price for all of them') + '.'));
       if (P.small < 2.2) out.push(near(typed('own') && s.head === OWN && typed('own').length > typed('site').length ? 'own' : 'site', 'warn', 'That is a long line for this size, so it comes out small. A shorter one reads better through glass.'));
       return out;
     },
-    meta: function (s) { var R = permits(s); return this.qty(s) + (this.qty(s) > 1 ? ' permits' : ' permit') + (inRun(s) ? ' · ' + R[0].n + (R[1] ? ' to ' + R[R.length - 1].n : '') : ' · from your list') + ' · ' + s.size; },
+    meta: function (s) { var R = permits(s); return this.qty(s) + (this.qty(s) > 1 ? ' permits' : ' permit') + (inRun(s) ? ' · ' + R[0].n + (R[1] ? ' to ' + R[R.length - 1].n : '') : onPlates(s) ? ' · with number plates' : ' · from your list') + ' · ' + s.size; },
     props: function (s, api) {
       var R = permits(s), P = permit(s, api, null, widest(R)), f = api.file('logo'), mm = function (v) { return (Math.round(v * 10) / 10) + ' mm'; };
       var r = { 'Site or club': String(s.site).trim(), 'Under the name': forWhat(s), 'Year or end date': s.until === AYEAR ? String(s.year).trim() : untilWords(s) || 'None printed', 'First number': R[0] ? R[0].n : '', 'Last number': R[1] ? R[R.length - 1].n : '', Count: R.length, 'Full list': inRun(s) ? '' : R.map(function (e) { return e.n + (e.sub ? ', ' + e.sub : ''); }).join('\n'),
-        Size: s.size + ', corners rounded ' + mm(P.round), Colour: api.colour(s.band, 'print').name + ', the number black on white', 'Goes on': 'Inside the glass, reads from outside', Print: 'In reverse, with white behind it', Font: FONT, Layout: 'Number ' + mm(P.number) + ' high' + (P.sub ? ', the line under it ' + mm(P.sub) : '') + (f ? ', logo at the left of the white part, number in the middle of the rest' : ', in the middle of the white part') + (f && !f.img ? '. The customer saw a grey box: we couldn’t show this file' : '') };
+        Size: s.size + ', corners rounded ' + mm(P.round), Colour: api.colour(s.band, 'print').name + (onPlates(s) ? ', the plate black on yellow ' + PLATE : ', the number black on white'), 'Goes on': 'Inside the glass, reads from outside', Print: 'In reverse, with white behind it', Font: FONT, Layout: (P.plate ? 'Plate ' + mm(P.plate[0]) + ' × ' + mm(P.plate[1]) + ', its letters ' + mm(P.number) + ' high' : 'Number ' + mm(P.number) + ' high') + (P.sub ? ', the line under it ' + mm(P.sub) : '') + (f ? ', logo at the left of the white part, the ' + (P.plate ? 'plate' : 'number') + ' in the middle of the rest' : ', in the middle of the white part') + (f && !f.img ? '. The customer saw a grey box: we couldn’t show this file' : '') };
+      if (onPlates(s)) { r['First plate'] = r['First number']; r['Last plate'] = r['Last number']; delete r['First number']; delete r['Last number']; r['On each'] = counted(s) ? 'A number plate with a number under it' : 'A number plate'; }
       return r;
     },
     /* the permit without its number, for the numbers to be merged onto. The right way round: it is turned over when it is printed */
     printFiles: function (s, api) {
       var f = api.file('logo'), F = VED.FONTS[FONT]; if (f && !f.img) return [];
-      return Promise.resolve(document.fonts && document.fonts.load(F.w + ' 100px ' + F.css)).catch(function () {}).then(function () { return [{ label: 'Print file, without the numbers', file: asPrint(permit(s, api, null, widest(permits(s))), 'parking-permit-' + PSIZE[s.size].join('x') + 'mm-no-numbers-plus-2mm-all-round.png') }]; });
+      return Promise.resolve(document.fonts && document.fonts.load(F.w + ' 100px ' + F.css)).catch(function () {}).then(function () { return [{ label: onPlates(s) ? 'Print file, the plate still empty' : 'Print file, without the numbers', file: asPrint(permit(s, api, null, widest(permits(s))), 'parking-permit-' + PSIZE[s.size].join('x') + 'mm-' + (onPlates(s) ? 'plate-empty' : 'no-numbers') + '-plus-2mm-all-round.png') }]; });
     },
     photo: function (s, api) { var R = permits(s); return onCar(permit(s, api, R[0], widest(R))); },
     /* the first one big, then the second and the last small, so the run can be checked */

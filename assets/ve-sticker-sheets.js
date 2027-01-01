@@ -254,20 +254,59 @@
   }
 
   /* ---------- laying the sheet out ---------- */
-  /* rows, tallest first, every sticker upright. at = [[x, y]] by item, or null when they don't all fit */
-  function rows(it, W, H) {
-    var order = it.map(function (_, i) { return i; }).sort(function (a, b) { return it[b].h - it[a].h || a - b; }), R = [], y = 0, i, k, r;
-    for (i = 0; i < order.length; i++) {
-      k = it[order[i]]; r = R.filter(function (z) { return z.x + k.w <= W + 1e-9; })[0];
-      if (!r) { if (y + k.h > H + 1e-9 || k.w > W + 1e-9) return null; r = { y: y, h: k.h, x: 0, on: [] }; R.push(r); y += k.h + GAP; }
-      r.on.push(order[i]); r.x += k.w + GAP;
+  /* The pictures take turns: 1 2 3 1 2 3, so the same one is not side by side while there are others. To lose little room they go by
+     height, tallest first, in groups of two or more that share their rows. One group for all looks most mixed, more groups give
+     bigger stickers. some = the groupings to try, or null for all of them and then one picture after the other, which fits most */
+  var known = {};
+  function splits(m) {   /* m pictures in groups, fewest groups first: 4 = [4] or [2, 2] */
+    if (known[m]) return known[m]; var out = [];
+    (function go(left, list) { if (!left) out.push(list); for (var n = left; n > 1; n--) if (left - n !== 1) go(left - n, list.concat(n)); })(m, []);
+    return known[m] = (m > 1 ? out : [[m]]).sort(function (a, b) { return a.length - b.length; });
+  }
+  function turns(group) {   /* more of one than of another: they spread evenly between the others */
+    var out = []; group.forEach(function (d, i) { d.on.forEach(function (n, j) { out.push([(j + .5) / d.on.length, i, n]); }); });
+    return out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (q) { return q[2]; });
+  }
+  function rows(it, some, W, H) {
+    var by = [], i, R;
+    it.forEach(function (k, n) { var d = by.filter(function (z) { return z.o === k.o; })[0]; if (!d) by.push(d = { o: k.o, h: k.h, i: by.length, on: [] }); d.on.push(n); });
+    by.sort(function (a, b) { return b.h - a.h || a.i - b.i; }); some = some || splits(by.length).concat([by.map(function () { return 1; })]);
+    for (i = 0; i < some.length; i++) if ((R = filled(it, by, some[i], W, H))) { R.split = some[i]; return R; }
+    return null;
+  }
+  /* every sticker upright, in the first row with room for it where it does not land next to itself. null = they don't all fit */
+  function filled(it, by, split, W, H) {
+    var R = [], y = -GAP, from = 0, g, i, j, on, k, r, last;
+    for (g = 0; g < split.length; g++) for (on = turns(by.slice(from, from += split[g])), i = 0; i < on.length; i++) {
+      k = it[on[i]]; last = R[R.length - 1]; r = null; if (k.w > W + 1e-9) return null;
+      for (j = 0; j < R.length && !r; j++) if (R[j].x + k.w <= W + 1e-9 && (R[j] === last || k.h <= R[j].h + 1e-9 && it[R[j].on[R[j].on.length - 1]].o !== k.o)) r = R[j];
+      if (!r) { R.push(r = { g: g, h: 0, x: 0, on: [] }); y += GAP; }
+      if (k.h > r.h) { y += k.h - r.h; r.h = k.h; }
+      if (y > H + 1e-9) return null;
+      r.on.push(on[i]); r.x += k.w + GAP;
     }
-    /* what is left over goes between them, up to 1.2 cm; the rest round the outside */
-    var at = [], spare = H - y + GAP, gy = Math.min(1.2, spare / (R.length + 1)), top = (spare - gy * (R.length - 1)) / 2;
-    R.forEach(function (z) {
-      var left = W - z.x + GAP, gx = Math.min(1.2, left / (z.on.length + 1)), x = (left - gx * (z.on.length - 1)) / 2;
-      z.on.sort(function (a, b) { return a - b; }).forEach(function (n) { at[n] = [x, top + (z.h - it[n].h) / 2]; x += it[n].w + GAP + gx; });
-      top += z.h + GAP + gy;
+    R.tall = Math.max(0, y); return R;
+  }
+  /* where each one goes: [[x, y]] by item. Rows of different groups take turns too, and a row starts with another picture than the ones
+     above it. What room is left over goes between them, up to 1.2 cm; the rest round the outside */
+  function spread(it, R, W, H) {
+    var all = [], seen = [], at = [], above = [[], []], spare = H - R.tall, gy = Math.min(1.2, spare / (R.length + 1)), top = (spare - gy * (R.length - 1)) / 2;
+    R.forEach(function (r) { all[r.g] = (all[r.g] || 0) + 1; });
+    R.forEach(function (r) { seen[r.g] = (seen[r.g] || 0) + 1; r.turn = (seen[r.g] - .5) / all[r.g]; });
+    R.slice().sort(function (a, b) { return a.turn - b.turn || a.g - b.g; }).forEach(function (r) {
+      var n = r.on.length, left = W - r.x + GAP, gx = Math.min(1.2, left / (n + 1)), best = null, i, line;
+      function put(on) {
+        var x = (left - gx * (n - 1)) / 2, cost = 0;
+        on = on.map(function (m, j) {
+          var q = { n: m, o: it[m].o, x: x, to: x + it[m].w }; x = q.to + GAP + gx; if (j && it[on[j - 1]].o === q.o) cost += 99;
+          above.forEach(function (z, far) { z.forEach(function (u) { if (u.o === q.o) cost += Math.max(0, Math.min(u.to, q.to) - Math.max(u.x, q.x)) * (far ? .4 : 1); }); });
+          return q;
+        });
+        if (!best || cost < best.cost - 1e-6) best = { on: on, cost: cost };
+      }
+      for (i = 0; i < 2 * n; i++) { line = r.on.slice(i % n).concat(r.on.slice(0, i % n)); put(i < n ? line : line.reverse()); }
+      best.on.forEach(function (q) { at[q.n] = [q.x, top + (r.h - it[q.n].h) / 2]; });
+      above = [best.on, above[0]]; top += r.h + GAP + gy;
     });
     return at;
   }
@@ -297,16 +336,24 @@
     it.forEach(function (k, i) { if (at[i]) out.it.push({ o: k.o, w: k.w, h: k.h, x: EDGE + at[i][0], y: EDGE + at[i][1] }); });
     out.over = it.length - out.it.length; return out;
   }
-  /* k of each, all with the same area, as big as the sheet allows */
+  /* k of each, all with the same area, as big as the sheet allows. A better mix may cost up to 5% of the size */
   function same(k) {
-    var list = pics(), a = list.map(shape), best = null;
+    var list = pics(), a = list.map(shape), all = splits(list.length), best = null, out;
     function items(s) { var it = []; list.forEach(function (o, i) { for (var n = 0; n < k; n++) it.push({ o: o, w: s * Math.sqrt(a[i]) + 2 * RIM, h: s / Math.sqrt(a[i]) + 2 * RIM }); }); return it; }
     ways().forEach(function (way) {
-      var lo = .4, hi = 42, n, s, it, at;
-      for (n = 0; n < 15; n++) { s = (lo + hi) / 2; it = items(s); at = rows(it, way[0] - 2 * EDGE, way[1] - 2 * EDGE); if (at) { lo = s; if (!best || best.way === way || s > best.s * 1.04) best = { s: s, it: it, at: at, way: way }; } else hi = s; }
+      var W = way[0] - 2 * EDGE, H = way[1] - 2 * EDGE, top, few, mix = null;
+      function seek(some, lo, hi, n) {   /* the biggest size, from lo to hi, at which one of these groupings fits */
+        var got = null, s, it, R;
+        for (s = lo; n--; s = (lo + hi) / 2) { it = items(s); R = rows(it, some, W, H); if (R) { got = { s: s, it: it, R: R, W: W, H: H, way: way }; lo = s; } else if (got) hi = s; else return null; }
+        return got;
+      }
+      top = seek(all, .4, 42, 16); if (!top) return;
+      few = all.filter(function (g) { return g.length < top.R.split.length && rows(items(top.s * .95), [g], W, H); });
+      few.forEach(function (g) { if (g.length > few[0].length) return; var t = seek([g], top.s * .95, top.s * 1.02, 8); if (!mix || t.s > mix.s) mix = t; });
+      top = mix || top; if (!best || top.s > best.s * 1.04) best = top;
     });
     if (!best) return { W: ways()[0][0], H: ways()[0][1], it: [], n: 0, over: 0, s: 0, fine: false };
-    var out = placed(best.it, best.at, best.way); out.s = best.s;
+    out = placed(best.it, spread(best.it, best.R, best.W, best.H), best.way); out.s = best.s;
     out.fine = best.it.every(function (z) { return Math.max(z.w, z.h) >= LEAST && Math.min(z.w, z.h) >= THIN; });
     return out;
   }
@@ -320,7 +367,7 @@
     pics().forEach(function (o) { var z = sized(o, Math.max(smallest(o), Math.min(biggest(o), f === 1 ? o.size : Math.floor(o.size * f * 10) / 10))), n; for (n = 0; n < o.n; n++) it.push(z); });
     more = Math.max(0, it.length - 200); it = it.slice(0, 200);   /* a sheet never holds more than about 150 */
     ways().forEach(function (way) {
-      var W = way[0] - 2 * EDGE, H = way[1] - 2 * EDGE, l = placed(it, rows(it, W, H) || corners(it, W, H), way);
+      var W = way[0] - 2 * EDGE, H = way[1] - 2 * EDGE, R = rows(it, null, W, H), l = placed(it, R ? spread(it, R, W, H) : corners(it, W, H), way);
       if (!best || l.over < best.over) best = l;
     });
     best.over += more; best.n += more; return best;

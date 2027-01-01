@@ -529,7 +529,7 @@
     var html = (eg ? chip('eg', 'Example', egOn) : '') + (both ? chip('photo', cfg.photoLabel || 'In place', on && !egOn) + chip('flat', cfg.flatLabel || 'To scale', !on && !egOn) : eg ? chip('photo', 'Your design', !egOn) : '');
     hide(v, !html);
     if (v.innerHTML !== html) v.innerHTML = html;
-    put('.ved-foot2', egOn ? 'A made-up example · yours shows here as you design it' : cfg.quoteOnly && !on ? 'A first idea · not to scale' : on && !cfg.flatLabel ? 'Shown in place · not to scale' : 'Preview to scale · not a print proof');
+    put('.ved-foot2', egOn ? 'A made-up example · yours shows here as you design it' : cfg.quoteOnly ? 'A first idea · not to scale' : on && !cfg.flatLabel ? 'Shown in place · not to scale' : 'Preview to scale · not a print proof');
   }
 
   function put(q, words) { var e = $(q); if (e.textContent !== words) e.textContent = words; }
@@ -569,7 +569,7 @@
      on the customer's clipboard. */
   function enquiry() { return !Object.keys(anchors[cfg.anchor] || {}).length; }
   function summary() {
-    return wanted().concat(cfg.name + ': ' + cfg.meta(S, api)).concat(cfg.quoteOnly ? [] : 'Price shown: ' + money(priceNow().total), 'Quantity: ' + qtyOf(), VEFiles.lines(cfg.props(S, api)), uploads().filter(function (f) { return !f.file; }).map(function (f) { return f.label + ': ' + f.name + ' (over 20 MB, I will email it)'; }));
+    return wanted().concat(cfg.name + ': ' + cfg.meta(S, api)).concat(cfg.quoteOnly ? [] : 'Price shown: ' + money(priceNow().total), cfg.quoteOnly && !cfg.qty && !cfg.steps.some(function (st) { return st.t === 'qty'; }) ? [] : 'Quantity: ' + qtyOf(), VEFiles.lines(cfg.props(S, api)), uploads().filter(function (f) { return !f.file; }).map(function (f) { return f.label + ': ' + f.name + ' (over 20 MB, I will email it)'; }));
   }
   function uploads() {
     var out = [];
@@ -584,7 +584,7 @@
     e.preventDefault();
     try { lines = summary(); } catch (x) { lines = [cfg.name]; }
     if (uploads().length && a.classList.contains('ved-quote')) a.textContent = 'Saving your file…';
-    VEFiles.toQuote({ variant: map[Object.keys(map)[0]], lines: lines, files: uploads(), url: opts.quote });
+    VEFiles.toQuote({ variant: map[Object.keys(map)[0]], lines: lines, files: uploads(), url: opts.quote, fields: cfg.fields ? cfg.fields(S, api) : {} });   /* fields = boxes of the quote form that are answered here already */
   }
 
   /* ---------- the size rule ---------- */
@@ -702,7 +702,7 @@
     c.toBlob(function (f) { img.src = rec.url = URL.createObjectURL(f); });
     return true;
   }
-  var UNSEEN = 'We can’t show this file here, but it comes to us with your order.';
+  function unseen() { return 'We can’t show this file here, but it comes to us with your ' + (cfg.quoteOnly ? 'request.' : 'order.'); }
   function takeFile(id, file, back) {   /* back = their own file, put back with the settings it was sold with */
     var st = cfg.steps.filter(function (x) { return x.id === id; })[0], key = cfg.key + ':' + id;
     notes[id] = '';
@@ -715,12 +715,12 @@
     var big = file.size > 20 * 1024 * 1024, rec = files[key] = { name: file.name, file: big ? null : file, url: '', w: 0, h: 0 };
     if (big) notes[id] = 'That file is ' + Math.round(file.size / 1048576) + ' MB and we can take 20 MB here. You can still order: email it to <a href="mailto:support@vectoredge.co.uk">support@vectoredge.co.uk</a> with your order number. Or save a smaller copy and upload that.';
     else if (st.pages && /\.pdf$/i.test(file.name)) notes[id] = 'Got it. We can’t show a PDF in the preview. If it has more than one page, each page is made as one ' + st.pages + ', so set the quantity to the number of pages.';
-    else if (!st.readText && !/^image\//.test(file.type)) notes[id] = UNSEEN;
+    else if (!st.readText && !/^image\//.test(file.type)) notes[id] = unseen();
     if (/^image\//.test(file.type)) {
       rec.url = URL.createObjectURL(file);
       var img = new Image();
       rec.vec = /svg/.test(file.type);
-      img.onerror = function () { rec.url = ''; notes[id] = notes[id] || UNSEEN + ' If it doesn’t open for you either, choose another one.'; renderSteps(); paint(); };
+      img.onerror = function () { rec.url = ''; notes[id] = notes[id] || unseen() + ' If it doesn’t open for you either, choose another one.'; renderSteps(); paint(); };
       img.onload = function () {
         if (!rec.w) { rec.w = img.naturalWidth || 1000; rec.h = img.naturalHeight || 1000; try { if (look(rec, img, st)) return; } catch (e) {} }
         if (rec.bare) notes[id] = 'We took off the empty space round your logo, so it doesn’t come out small.';

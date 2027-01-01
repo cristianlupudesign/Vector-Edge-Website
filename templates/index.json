@@ -17,13 +17,13 @@
         "fallback_image_url": "https://cdn.shopify.com/s/files/1/0791/4894/1629/files/ve-voltorb-side.jpg?v=1782201105",
         "eyebrow": "",
         "heading": "Your van, your window, your door. <em>Make them sell.</em>",
-        "subheading": "Cut-vinyl signwriting for vans, shop windows and office glass. Designed, made and fitted by us, at your address across West London.",
+        "subheading": "Cut-vinyl signwriting for vans, shop windows and office glass. Designed, made and fitted by us across West London.",
         "button_label": "Get a Free Mockup",
         "button_link": "/pages/get-a-quote",
         "button_label_2": "See Prices",
         "button_link_2": "#prices",
         "usp_1": "Free mockup & price within 2 working days",
-        "usp_2": "We fit at your van, shop or office",
+        "usp_2": "We come to you to fit it",
         "usp_3": "No VAT to add",
         "min_height": 640,
         "padding_top": 64,
@@ -41,7 +41,7 @@
         "door_label_4": "Stickers, labels, posters",
         "door_link_4": "/pages/design-online",
         "image_caption": "Vertex Roofing Group",
-        "heading_phone": "Van and window signwriting, <em>fitted at your address</em>"
+        "heading_phone": "Van and window signwriting, made and <em>fitted by us</em>"
       }
     },
     "marquee": {
@@ -117,7 +117,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-job-rear-window.jpg",
             "title": "Shop Windows",
-            "text": "Window lettering, opening hours, one-way vision and seasonal displays, fitted at your shop or posted to you.",
+            "text": "Window lettering, opening hours, one-way vision and seasonal displays, fitted by us or posted to you.",
             "link": "/pages/shop-window-graphics",
             "link_label": "See windows"
           }
@@ -127,7 +127,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-job-side-window.jpg",
             "title": "Office Glass",
-            "text": "Safety bands at the Approved Document K heights, branded frost and privacy film, fitted at your office or posted to you.",
+            "text": "Safety bands at the Approved Document K heights, branded frost and privacy film, fitted by us or posted to you.",
             "link": "/pages/office-glass",
             "link_label": "See glass"
           }
@@ -249,7 +249,7 @@
             "name": "Shop Windows",
             "price_from": "From £12",
             "price_note": "window lettering, posted",
-            "description": "Or we fit it at your shop: free mockup and price within 2 working days.",
+            "description": "Or we fit it for you: free mockup and price within 2 working days.",
             "features": "Fitted around your opening hours\nOutdoor-rated vinyl\nFree mockup first",
             "cta_label": "Window prices",
             "cta_url": "/pages/shop-window-graphics",
@@ -263,7 +263,7 @@
             "name": "Office Glass",
             "price_from": "From £15",
             "price_note": "safety bands, posted",
-            "description": "Or we fit it at your office: safety bands at the Approved Document K heights, branded frost and privacy film.",
+            "description": "Or we fit it for you: safety bands at the Approved Document K heights, branded frost and privacy film.",
             "features": "Your logo cut into the frost\nPrivacy frosting for rooms\nComes off again when you move",
             "cta_label": "Glass prices",
             "cta_url": "/pages/office-glass"
@@ -386,7 +386,7 @@
         "color_scheme": "scheme-3",
         "eyebrow": "",
         "heading": "Mobile signwriting across West London",
-        "copy": "We fit it where you park, or at your shop or office. You don’t drop the van off anywhere and you don’t close for the day.",
+        "copy": "We fit your van where you park, so you don’t drop it off anywhere. A shop or an office doesn’t close for the day.",
         "points": "Vans fitted on your driveway, yard or depot\nShop windows fitted around your opening hours\nOffice glass fitted around your working day\nWeekend and evening slots available",
         "panel_label": "",
         "panel_title": "We come to you",
@@ -460,7 +460,7 @@
           "type": "qa",
           "settings": {
             "question": "Do you do shop windows and office glass?",
-            "answer": "<p>Yes. Window lettering, opening hours, one-way vision and seasonal displays for shops, and safety bands, frosting and logos on glass for offices. Same free mockup, fitted at your premises. See <a href=\"/pages/shop-window-graphics\">shop windows</a> and <a href=\"/pages/office-glass\">office glass</a>.</p>"
+            "answer": "<p>Yes. Window lettering, opening hours, one-way vision and seasonal displays for shops, and safety bands, frosting and logos on glass for offices. Same free mockup, made and fitted by us. See <a href=\"/pages/shop-window-graphics\">shop windows</a> and <a href=\"/pages/office-glass\">office glass</a>.</p>"
           }
         },
         "qa_plan": {
@@ -782,7 +782,7 @@
           "settings": {
             "group": "shop",
             "name": "Fitted by us",
-            "detail": "Lettering, printed graphics and seasonal displays, at your shop",
+            "detail": "Lettering, printed graphics and seasonal displays",
             "prefix": "",
             "unit": "mockup and price within 2 working days"
           }
@@ -834,7 +834,7 @@
           "settings": {
             "group": "office",
             "name": "Fitted by us",
-            "detail": "Bands, frosting and logos, at your office",
+            "detail": "Bands, frosting and logos",
             "prefix": "",
             "unit": "mockup and price within 2 working days"
           }

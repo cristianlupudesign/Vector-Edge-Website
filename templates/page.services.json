@@ -37,7 +37,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-photo-shop-window.jpg",
             "title": "Shop Windows",
-            "text": "Window lettering, opening hours, one-way vision and seasonal displays, fitted at your shop or posted to you.",
+            "text": "Window lettering, opening hours, one-way vision and seasonal displays, fitted by us or posted to you.",
             "link": "/pages/shop-window-graphics",
             "link_label": "See windows"
           }
@@ -47,7 +47,7 @@
           "settings": {
             "image": "shopify://shop_images/ve-photo-office-glass.jpg",
             "title": "Office Glass",
-            "text": "Safety bands at the Approved Document K heights, branded frost and privacy film, fitted at your office or posted to you.",
+            "text": "Safety bands at the Approved Document K heights, branded frost and privacy film, fitted by us or posted to you.",
             "link": "/pages/office-glass",
             "link_label": "See glass"
           }

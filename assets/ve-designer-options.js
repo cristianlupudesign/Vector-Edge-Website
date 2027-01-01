@@ -6,7 +6,8 @@
    air  = air release vinyl surcharge (.2 = +20%). Not on glass: the
           channels in the glue show through it. PRICE IS A FIRST PASS.
    fit  = offers a fitting quote (no charge at checkout)
-   self = nobody has this one fitted (worn, hung up, stuck on by hand): no "Want it fitted?" under the price
+   self = nobody has this one fitted (worn, hung up, stuck on by hand), or the page asks about fitting itself: no "Want it
+          fitted?" under the price
    next = what "Add This and Do Another" empties (words and files), first one first. A choice or a size
           in the list is only gone back to, not changed. Left out: the uploads the designer asks for
    ============================================================ */
@@ -20,8 +21,8 @@
     'price-lists': { next: ['rows'], note: 'A date you need it by, a colour to match…' },
     'show-boards': { self: true, next: ['photo', 'name', 'year', 'facts', 'story'], note: 'The date of the show, a colour to match…' },
     'service-labels': { self: true, note: 'What the labels go on, your brand colour, a deadline…' },
-    'weight-stack-labels': { self: true, note: 'The make of the machine, a brand colour, a deadline…' },
-    'parking-permits': { self: true, next: ['from', 'list'], note: 'Where the permits are for, a brand colour, a deadline…' },
+    'weight-stack-labels': { self: true, note: 'The make of the machines, a picture you have in mind, a deadline…' },
+    'parking-permits': { self: true, next: ['from', 'list', 'plates'], note: 'Where the permits are for, a brand colour, a deadline…' },
     'window-lettering': { fit: true, next: ['logo', 'l1', 'l2', 'l3'], note: 'Glass size, which door or window, a deadline, or if you need a matt finish instead of gloss…' },
     'opening-hours': { fit: true, next: ['hrs'], note: 'Door or window size, bank holiday wording, anything different on certain days…' },
     'frosted-decals': { fit: true, next: ['logo', 'l1', 'l2', 'l3'], note: 'Which pane it goes on, height from the floor, a deadline…' },
@@ -73,7 +74,7 @@
     'price-lists': 'From £16',
     'show-boards': 'From £29.85',
     'service-labels': 'From £15',
-    'weight-stack-labels': 'From £15',
+    'weight-stack-labels': 'Free mockup and price',
     'parking-permits': 'From £15',
     'id-labels': 'From £15', 'window-posters': 'From £8', 'window-lettering': 'From £12', 'cut-vinyl': 'From £6.50', canvas: 'From £16', 'hard-hat-stickers': 'From £10',
     sticker: 'From £5', 'qr-codes': 'From £5', 'nfc-tags': 'From £12', 'two-sided-stickers': 'From £10', 'review-plate': 'From £19.50', 'social-tag': 'From £5',
@@ -82,7 +83,7 @@
     'moped-graphics': 'Free mockup and price', '4x4': 'Free mockup and price',
     'small-signage': 'From £9', 'building-signs': 'From £15', 'acrylic-plaques': 'From £41.50', 'floor-graphics': 'From £15', 'venue-qr': 'From £15', 'glow-markers': 'From £5.50',
     banner: 'From £18', workwear: 'From £35', 'kit-numbers': 'From £15', 'marshal-vests': 'From £20', 'club-stickers': 'From £15',
-    'magnetic-signs': 'A pair from £63', 'vehicle-lettering': 'From £12', 'fridge-magnets': 'From £15', 'site-boards': 'From £15', 'price-lists': 'From £16', 'show-boards': 'From £29.85', 'service-labels': 'From £15', 'weight-stack-labels': 'From £15', 'parking-permits': 'From £15', 'sticker-sheets': 'From £12', 'van-trades': 'From £169', 'car-canvas': 'From £16'
+    'magnetic-signs': 'A pair from £63', 'vehicle-lettering': 'From £12', 'fridge-magnets': 'From £15', 'site-boards': 'From £15', 'price-lists': 'From £16', 'show-boards': 'From £29.85', 'service-labels': 'From £15', 'weight-stack-labels': 'Free mockup and price', 'parking-permits': 'From £15', 'sticker-sheets': 'From £12', 'van-trades': 'From £169', 'car-canvas': 'From £16'
   };
   /* All designers page: every designer in its own group (price lists stand in two: made for the window and as a board). A string is a designer
      run by this engine; an object is an editor with its own page (q = what opens it while that page is

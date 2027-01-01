@@ -144,7 +144,7 @@
     /* The photo scene 'moped-1': plane 0 = the rear cowl, plane 1 = the front mudguard. It has no top
        box, so that choice only shows on the "To scale" drawing. MSAFE = the flat of the cowl, in the
        plane's units, read off its keep mask: art outside it runs into the seat rail or the curve. */
-    photoLabel: 'On your moped',
+    photoLabel: 'On your moped', flatLabel: 'The design',
     photo: function (s, api) {
       var Z = VED.SCENES && VED.SCENES['moped-1']; if (!Z || isBike(s)) return '';   /* the photo is a moped: a motorbike shows the flat panel */
       var A = api.colour(s.acc, 'print').hex, B = Z.planes[0], F = Z.planes[1], front = '';

@@ -42,7 +42,7 @@
         "stack-4": {
           "type": "stack_item",
           "settings": {
-            "title": "Fitted at your shop",
+            "title": "Fitted by us",
             "line": "Most windows take an hour or two. We fit around your opening hours where we can.",
             "worth": "included",
             "included": true
@@ -198,12 +198,12 @@
       ],
       "settings": {
         "hero_eyebrow": "",
-        "hero_h1": "SHOP WINDOW LETTERING, FITTED AT YOUR SHOP",
-        "hero_sub": "Your name, opening hours and window graphics, designed, made and fitted by us across West London. Free mockup and price within 2 working days.",
+        "hero_h1": "SHOP WINDOW LETTERING, MADE AND FITTED BY US",
+        "hero_sub": "Your name, opening hours and graphics on the glass, across West London. Free mockup and price within 2 working days.",
         "hero_cta_label": "Get a Free Mockup",
         "hero_secondary": "or call 07348 580 359",
         "hero_more": "Not in West London, or fitting it yourself? <a href=\"/pages/design-online#windows\">Design your window online</a> and we post it, UK-wide.",
-        "trust_1": "Fitted at your shop",
+        "trust_1": "Most windows take an hour or two",
         "trust_2": "Outdoor-rated vinyl",
         "trust_3": "Free mockup within 2 working days",
         "maths_h2": "WHAT PEOPLE READ FROM THE PAVEMENT",
@@ -219,7 +219,7 @@
         "how_h2": "HOW IT WORKS",
         "step_1": "Send a photo of your shopfront and your postcode. Free mockup back within 2 working days.",
         "step_2": "Tweak it until it’s right. Two revision rounds included.",
-        "step_3": "We cut it in Ruislip and fit it at your shop.",
+        "step_3": "We cut it in Ruislip, then come and fit it.",
         "step_4": "Want a Christmas or sale window next? Book it any time.",
         "proof_h2": "RECENT WINDOWS",
         "proof_empty": "New window jobs added every month. Follow us on Instagram @vectoredge.co.uk.",
