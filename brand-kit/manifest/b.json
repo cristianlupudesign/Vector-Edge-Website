@@ -70,7 +70,7 @@
    "previews/13-price-list-a5-1.png",
    "previews/13-price-list-a5-2.png"
   ],
-  "notes": "Side 1 is van kits and window film. Side 2 is stickers, banners, door magnets, signs and workwear. Every price is for something we post, and is the one on the website: change both together. Fitted work has no price on it, only the free quote. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py)."
+  "notes": "Side 1 is van kits and window film. Side 2 is stickers, signs, door magnets, banners, workwear and design work. Every price is for something we post or send by email, and is the one on the website: change both together. Fitted work has no price on it, only the free quote. The QR code opens WhatsApp with a message that names this piece (list in tools/whatsapp_codes.py)."
  },
  {
   "src": "14-referral-card.html",

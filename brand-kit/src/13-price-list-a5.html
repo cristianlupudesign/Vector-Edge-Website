@@ -20,7 +20,8 @@
   .k-row .k-price { font-size: 15pt; }
   .k-price em { font: 600 8pt/1 var(--ve-body); color: var(--ve-muted); margin-left: .6mm; }
   .travel { top: 118mm; padding: 3mm 4mm; } .travel .k-t { font-size: 11pt; margin-bottom: 1mm; } .travel .k-txt { font-size: 8pt; line-height: 1.38; } .travel b { font-weight: 700; }
-  .two .notes { top: 145mm; }
+  .two .cols { top: 26mm; } .two .cols .k-row + .k-h3 { margin-top: 3.8mm; } .two .k-row { padding: .88mm 0; }   /* 15 rows a side: a little closer */
+  .two .notes { top: 150mm; }
   .notes { top: 146mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 8mm; }
   .notes .k-txt { font-size: 8pt; line-height: 1.38; }
 </style>
@@ -33,7 +34,7 @@
     <div class="m cols">
       <div>
         <h2 class="k-h3">Van kits, posted</h2>
-        <div class="k-row"><div><div class="k-t">Lettering kit</div><div class="k-txt k-soft">Name, phone and services</div></div><div class="k-price"><small>From</small>£49</div></div>
+        <div class="k-row"><div><div class="k-t">Lettering kit, any vehicle</div><div class="k-txt k-soft">Name, phone and website</div></div><div class="k-price">£49</div></div>
         <div class="k-row"><div><div class="k-t">Your design, small van or car</div><div class="k-txt k-soft">Caddy, Connect, Berlingo</div></div><div class="k-price">£169</div></div>
         <div class="k-row"><div><div class="k-t">Your design, medium or pickup</div><div class="k-txt k-soft">Transit Custom, Transporter, Vito</div></div><div class="k-price">£189</div></div>
         <div class="k-row"><div><div class="k-t">Your design, large van</div><div class="k-txt k-soft">Transit, Sprinter, Crafter</div></div><div class="k-price">£219</div></div>
@@ -54,7 +55,7 @@
     </div>
     <div class="m travel k-card k-cut">
       <h2 class="k-t">Want us to fit it?</h2>
-      <p class="k-txt">We fit vans, shop windows, office glass and signs across West London. Send a photo and you get a free mockup and one fixed price within 2 working days, with fitting and travel already in it. Anywhere else: ask us for a quote.</p>
+      <p class="k-txt">We fit vans, shop windows, office glass, hoardings and signs across West London. Send a photo and you get a free mockup and one fixed price within 2 working days, with fitting and travel already in it. Anywhere else: ask us for a quote.</p>
     </div>
     <div class="m notes">
       <p class="k-txt">Delivery is included with van kits. We are not VAT registered, so there is no VAT to add.</p>
@@ -72,13 +73,16 @@
     <div class="m cols">
       <div>
         <h2 class="k-h3">Stickers and decals</h2>
-        <div class="k-row"><div><div class="k-t">Cut vinyl decals</div><div class="k-txt k-soft">Priced by size and colour</div></div><div class="k-price"><small>From</small>£6.50</div></div>
+        <div class="k-row"><div><div class="k-t">Cut vinyl decals</div></div><div class="k-price"><small>From</small>£6.50</div></div>
         <div class="k-row"><div><div class="k-t">Laminated stickers, 5 cm</div><div class="k-txt k-soft">10 at £1.24 each, 100 at £0.51 each</div></div><div class="k-price">£5</div></div>
         <div class="k-row"><div><div class="k-t">Laminated stickers, 10 cm</div><div class="k-txt k-soft">10 at £3.44 each, 100 at £1.86 each</div></div><div class="k-price">£5</div></div>
         <div class="k-row"><div><div class="k-t">QR code stickers, 4 cm</div><div class="k-txt k-soft">10 at £1.85 each, 100 at £0.37 each</div></div><div class="k-price">£5</div></div>
         <h2 class="k-h3">Signs</h2>
-        <div class="k-row"><div><div class="k-t">Small signs</div><div class="k-txt k-soft">Notices and door signs</div></div><div class="k-price"><small>From</small>£9</div></div>
+        <div class="k-row"><div><div class="k-t">Small signs</div></div><div class="k-price"><small>From</small>£9</div></div>
         <div class="k-row"><div><div class="k-t">Building numbers and signs</div></div><div class="k-price"><small>From</small>£15</div></div>
+        <div class="k-row"><div><div class="k-t">Signs on posts</div></div><div class="k-price"><small>From</small>£115</div></div>
+        <div class="k-row"><div><div class="k-t">Pavement signs, A-boards</div></div><div class="k-price"><small>From</small>£149</div></div>
+        <div class="k-row"><div><div class="k-t">Roll-up banner, with stand</div></div><div class="k-price">£69</div></div>
         <h2 class="k-h3">Door magnets, a pair</h2>
         <div class="k-row"><div><div class="k-t">40 × 30 cm</div></div><div class="k-price">£75</div></div>
         <div class="k-row"><div><div class="k-t">60 × 40 cm</div></div><div class="k-price">£99</div></div>
@@ -94,6 +98,11 @@
         <div class="k-row"><div><div class="k-t">Polo shirt</div><div class="k-txt k-soft">10 at £18.70 each, 25 at £16.25 each</div></div><div class="k-price">£35</div></div>
         <div class="k-row"><div><div class="k-t">Hi-vis vest</div><div class="k-txt k-soft">10 at £17 each, 25 at £14.60 each</div></div><div class="k-price">£35</div></div>
         <div class="k-row"><div><div class="k-t">Hoodie</div><div class="k-txt k-soft">10 at £25.40 each, 25 at £22.85 each</div></div><div class="k-price">£35</div></div>
+        <h2 class="k-h3">Design, sent by email</h2>
+        <div class="k-row"><div><div class="k-t">Logo redraw</div></div><div class="k-price"><small>From</small>£35</div></div>
+        <div class="k-row"><div><div class="k-t">Logo design</div></div><div class="k-price">£195</div></div>
+        <div class="k-row"><div><div class="k-t">Print and stationery</div></div><div class="k-price"><small>From</small>£55</div></div>
+        <div class="k-row"><div><div class="k-t">Website</div></div><div class="k-price"><small>From</small>£595</div></div>
       </div>
     </div>
     <div class="m notes">

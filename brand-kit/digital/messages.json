@@ -12,6 +12,10 @@
   "text": "Here is your mockup and price. Please check every word and number, because we cut what you approve. Two rounds of changes are included. If you are happy with it, the deposit books the job: 30% or £150, whichever is higher."
  },
  {
+  "title": "Hoarding: what I need",
+  "text": "Hi, for a price I need photos of the hoarding, its length and height, your logo and the words you want on it, and the paint it has with the day it went on. The boards have to be up, painted and perfectly smooth. I cut the letters from vinyl and fit them: no printed panels and no boards. You get the mockup and price within 2 working days."
+ },
+ {
   "title": "No answer after a few days",
   "text": "Hi, did the mockup reach you? If something about it isn’t right, tell me what and I will change it. The price is valid for 30 days from the date on the quote."
  },
@@ -46,6 +50,22 @@
  {
   "title": "Balance not paid",
   "text": "Hi, the balance of £[amount] on invoice [number] was due on [date] and I can’t see it yet. Please pay it by [date]. By card: [link]. Or by bank transfer, with the invoice number as the reference. If you have already sent it, tell me and I will check."
+ },
+ {
+  "title": "Final mockup of an online order",
+  "text": "Hi, thank you for your order [number]. Here is the final mockup: your design on your [make and model], to its real size. Please check every word and number. I start once you say yes. If something should change, tell me what."
+ },
+ {
+  "title": "First draft of a design",
+  "text": "Hi, here is the first draft of your [logo / sticker / business card]. Tell me what to change. Once you say yes, I email you the finished files."
+ },
+ {
+  "title": "Your own garments: yes",
+  "text": "Hi, thank you for the photos. I can print on these. Please send them by tracked post to [address], with your name and order number [number] on the parcel and inside it. New, or washed without softener, dry and not ironed, and one spare of each kind if you can. I check them when they arrive and email you a proof. Nothing is printed before you say yes to it."
+ },
+ {
+  "title": "Your own garments: no",
+  "text": "Hi, thank you for the photos. I can’t print well on this cloth, because [it is waterproof / it stretches / there is a seam where the print goes]. You get your money back today. I can put the same design on one of our garments instead: https://vectoredge.co.uk/pages/workwear"
  },
  {
   "title": "The order is in the post",

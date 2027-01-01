@@ -39,6 +39,14 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
   - Recommending us: a £25 voucher when someone they send us books and pays for a fitted job, valid 12 months. Never offer anything for a review, and never put a "call us first" line next to a review link.
   - Prices of posted things (owner, 31 Dec 2026: "Don't use the pack prices just singles with discounted prices when bought in more pieces"): the price for one piece, then what each costs when more are bought ("£35, 10 at £14.90 each"), as on the website. Never "pack of 10" and never only the total for ten. No magnets for driving schools: their page sells roof sign panels.
   - A picture that isn't our own finished job has "Example" on it. The window and office glass ads wait for a real photo.
+- From the owner's notes on the product audit (1 Jan 2027), same words as the website's newest version:
+  - Anything for a vehicle: "Before we make anything, we contact you with the final mockup: your design on your vehicle, to its real size. We start once you say yes." Every other order: "We email you a proof before we make anything."
+  - Van kits: "Lettering kit, any vehicle" £49 (name, phone and website), then "Your design" by the size of the vehicle. In a short list: "Van kits, posted, from £49".
+  - Signs that stand: pavement signs and A-boards from £149, signs on posts from £115, roll-up banner with stand and case £69. Design work has a price and is sent by email, so there is no delivery: logo redraw from £35, logo design £195, print and stationery from £55, website from £595. Change a price on both sides.
+  - Hoardings: letters cut from vinyl, measured and fitted by us on boards that are up, painted and perfectly smooth. By quote, no printed panels, no boards, nothing posted.
+  - Reflective film: at the back only red may reflect, at the front never red.
+  - Customers' own garments: photos first, then our yes with the address. The address is never on the website or in a piece; the message has [address].
+  - Not offered any more: boiler and service stickers, schedule and rota signs.
 
 ## Owner's name and address
 - This repo is public. The name and address live only in `assets/private/owner.js` (git-ignored). Pieces that need them load `assets/owner.js` and mark the spot: `data-owner="name|address|town|line"`, `data-fit="50"` = one line, no wider than 50 mm.
