@@ -191,7 +191,7 @@
   VD2_CFG.variants[Math.round(parseFloat('{{ v.price | money_without_currency | remove: "," }}'))] = {{ v.id }};
   {%- endfor -%}
   {%- comment -%} What a redrawn logo costs as an extra: the simple price of that service. Nothing while it is hidden in Shopify {%- endcomment -%}
-  VD2_CFG.redrawCost = {% if vd_redraw.id %}{{ vd_redraw.price_min | divided_by: 100.0 }}{% else %}0{% endif %};
+  VD2_CFG.redrawCost = {{ vd_redraw.price_min | plus: 0 | divided_by: 100.0 }};
   {%- comment -%} 20 round gloss stickers of 6 cm: what the sticker editor asks for them (snippets/ve-sticker-editor.liquid). Change both together {%- endcomment -%}
   VD2_CFG.stickers = 24;
 </script>

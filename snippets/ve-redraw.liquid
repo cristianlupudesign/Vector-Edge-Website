@@ -3,10 +3,12 @@
     {% render 've-redraw' %}            one line of its own, in the look of the small notes around it
     class: 'se-note'                    another class for the line
     bare: true                          only the words, no <p>
-  Name of the service, price and link come from the product "Logo Redraw". The line stays away while that product is hidden in Shopify.
+  Name of the service, price and link come from the product "Logo Redraw". The line stays away while that product is hidden in Shopify:
+  a hidden product still has an id here, but no price.
 {%- endcomment -%}
 {%- assign rd = all_products['logo-vectorisation'] -%}
-{%- if rd.id -%}
+{%- assign rd_price = rd.price_min | plus: 0 -%}
+{%- if rd_price > 0 -%}
   {%- unless bare -%}<p class="{{ class | default: 've-hint' }}">{%- endunless -%}
   Only a photo or a screenshot of your logo? <a href="/products/logo-vectorisation" target="_blank">We redraw it, {% if rd.price_varies %}from {% endif %}{{ rd.price_min | money_without_trailing_zeros }}</a>.
   {%- unless bare -%}</p>{%- endunless -%}

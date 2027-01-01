@@ -179,7 +179,8 @@ Colour|Colours (optional)|text|no|e.g. white text, blue logo|||80
   assign redraw = all_products['logo-vectorisation']
   assign limit = ' Up to 4 files, 20&nbsp;MB together.'
   assign only_photo = ''
-  if redraw.id
+  assign redraw_price = redraw.price_min | plus: 0
+  if redraw_price > 0
     assign only_photo = redraw.price_min | money_without_trailing_zeros
     if redraw.price_varies
       assign only_photo = only_photo | prepend: 'from '
