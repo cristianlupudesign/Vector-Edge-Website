@@ -29,7 +29,7 @@
           <div class="ve-svc-card__media"><img src="{{ block.settings.image_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="700" height="438"></div>
         {%- endif -%}
         <div class="ve-svc-card__body">
-          <h3 class="ve-svc-card__title">{{ block.settings.title }}</h3>
+          {%- if section.settings.title_h1 -%}<h2 class="ve-svc-card__title">{{ block.settings.title }}</h2>{%- else -%}<h3 class="ve-svc-card__title">{{ block.settings.title }}</h3>{%- endif -%}
           <p class="ve-svc-card__text">{{ block.settings.text }}</p>
         </div>
       </a>
