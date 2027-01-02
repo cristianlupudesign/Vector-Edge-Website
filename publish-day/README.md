@@ -1,5 +1,14 @@
 # Publish day
 
+**Done on 2 January 2027.** The owner said yes, the theme **Vector Edge 2027** is live, and files 0 to 6 were sent without errors. Don't send them again: most would change nothing, but file 4 would add the seven answers a second time.
+
+- The theme that was live before, "VE NEW MENU + PAGES 2026-11-27 (ready to publish)" (194559803709), is still in the store and can be published again.
+- Read back the same day: 49 products active, the nine old kits archived, the new pages and articles visible, the forwards, the texts as in these files.
+- Checked on the real shop: home page, kit page on a phone size, a basket of £69 (delivery £5.99) and one of £149 (free). No test order was placed.
+- The delivery page says "Last updated: January 2027", not December 2026 as in file 0.
+
+What follows is the plan as it was before publishing.
+
 What to send to Shopify on the day the theme **Vector Edge 2027** (195667460413) goes live. Each file holds one Admin GraphQL call (`query` and `variables`). Nothing here runs by itself. The owner says yes to publishing that theme first.
 
 Send them in this order, straight after the theme is published:
