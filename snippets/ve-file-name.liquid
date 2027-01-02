@@ -1,0 +1,19 @@
+{%- comment -%}
+  The words of a link to a file that came with a cart line. Shopify keeps it under a long random name, so the
+  link says the name it had on the customer's computer, or "Open the file (PNG)" where that name isn't known.
+  url = property.last, label = property.first, known = the line's property "Artwork filename"
+{%- endcomment -%}
+{%- liquid
+  assign ve_known = ''
+  if label == 'Artwork' and known != blank
+    assign ve_known = known
+  endif
+  assign ve_type = url | split: '?' | first | split: '.' | last | upcase
+-%}
+{%- if ve_known != '' -%}
+  {{- ve_known | escape -}}
+{%- elsif ve_type.size < 6 -%}
+  {{- 'sections.cart.ve_file' | t: type: ve_type -}}
+{%- else -%}
+  {{- 'sections.cart.ve_file_plain' | t -}}
+{%- endif -%}

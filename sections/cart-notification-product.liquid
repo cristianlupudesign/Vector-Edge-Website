@@ -59,7 +59,7 @@
                 <dd>
                   {%- if property.last contains '/uploads/' -%}
                     <a href="{{ property.last }}" class="link" target="_blank">
-                      {{ property.last | split: '/' | last }}
+                      {% render 've-file-name', url: property.last, label: property.first, known: item.properties['Artwork filename'] %}
                     </a>
                   {%- else -%}
                     {{ property.last }}

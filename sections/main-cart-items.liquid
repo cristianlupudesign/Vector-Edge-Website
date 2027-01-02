@@ -150,6 +150,9 @@
                       assign ve_fixed = true
                     endif
                     assign ve_hide = '|Product|Unit price|Price each|Price|Designer price|Quantity (units)|Total units|Number of zones|Colour hex|Area (m²)|'
+                    if item.properties['Artwork'] contains '/uploads/'
+                      assign ve_hide = ve_hide | append: 'Artwork filename|'
+                    endif
                     comment
                       ve_tech: facts for the workshop. They go under "More details", so what the customer typed and picked is always in sight
                     endcomment
@@ -160,7 +163,7 @@
                       assign ve_row = '|' | append: property.first | append: '|'
                       if ve_edit != blank and property.last != blank
                         if ve_tech contains ve_row or property.first contains ' letter height'
-                          unless property.last contains 'TO FOLLOW'
+                          unless property.last contains 'TO FOLLOW' or ve_hide contains ve_row
                             assign ve_later = ve_later | append: ve_row
                             assign ve_rows = ve_rows | plus: 1
                           endunless
@@ -286,7 +289,7 @@
                                   <dd>
                                     {%- if property.last contains '/uploads/' -%}
                                       <a href="{{ property.last }}" class="link" target="_blank">
-                                        {{ property.last | split: '/' | last }}
+                                        {% render 've-file-name', url: property.last, label: property.first, known: item.properties['Artwork filename'] %}
                                       </a>
                                     {%- else -%}
                                       {%- comment -%} opening hours and lists: one line each, so a wrong one shows. Bare numbers run on, with commas {%- endcomment -%}

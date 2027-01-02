@@ -305,6 +305,8 @@
       "ve_again": "Make another like this",
       "ve_another": "Design another",
       "ve_details": "More details",
+      "ve_file": "Open the file ({{ type }})",
+      "ve_file_plain": "Open the file",
       "ve_all": "Show it all",
       "ve_each": "{{ price }} each",
       "ve_pieces": {
