@@ -1,0 +1,19 @@
+{
+ "query": "mutation OldPhotos($files: [FileUpdateInput!]!) {\nfileUpdate(files: $files) { files { id fileStatus } userErrors { field message code } }\n}",
+ "variables": {
+  "files": [
+   {
+    "id": "gid://shopify/MediaImage/51588425646397",
+    "originalSource": "https://cdn.shopify.com/s/files/1/0791/4894/1629/files/ve-voltorb-van-rear.jpg?v=1798895470"
+   },
+   {
+    "id": "gid://shopify/MediaImage/51588425679165",
+    "originalSource": "https://cdn.shopify.com/s/files/1/0791/4894/1629/files/ve-voltorb-van-front.jpg?v=1798895470"
+   },
+   {
+    "id": "gid://shopify/MediaImage/51588425613629",
+    "originalSource": "https://cdn.shopify.com/s/files/1/0791/4894/1629/files/ve-voltorb-vans.jpg?v=1798895470"
+   }
+  ]
+ }
+}

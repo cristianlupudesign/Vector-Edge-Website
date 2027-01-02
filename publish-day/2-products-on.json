@@ -1,0 +1,122 @@
+{
+ "query": "mutation ProductsOn($n0: ProductUpdateInput!, $n1: ProductUpdateInput!, $n2: ProductUpdateInput!, $n3: ProductUpdateInput!, $n4: ProductUpdateInput!, $n5: ProductUpdateInput!, $n6: ProductUpdateInput!, $n7: ProductUpdateInput!, $n8: ProductUpdateInput!, $n9: ProductUpdateInput!, $n10: ProductUpdateInput!, $n11: ProductUpdateInput!, $n12: ProductUpdateInput!, $k0: ProductUpdateInput!, $k1: ProductUpdateInput!, $k2: ProductUpdateInput!, $k3: ProductUpdateInput!, $k4: ProductUpdateInput!, $k5: ProductUpdateInput!, $k6: ProductUpdateInput!, $k7: ProductUpdateInput!, $k8: ProductUpdateInput!, $mag: ProductUpdateInput!, $logo: ProductUpdateInput!, $red: ProductUpdateInput!) {\nn0: productUpdate(product: $n0) { product { id handle status templateSuffix } userErrors { field message } }\nn1: productUpdate(product: $n1) { product { id handle status templateSuffix } userErrors { field message } }\nn2: productUpdate(product: $n2) { product { id handle status templateSuffix } userErrors { field message } }\nn3: productUpdate(product: $n3) { product { id handle status templateSuffix } userErrors { field message } }\nn4: productUpdate(product: $n4) { product { id handle status templateSuffix } userErrors { field message } }\nn5: productUpdate(product: $n5) { product { id handle status templateSuffix } userErrors { field message } }\nn6: productUpdate(product: $n6) { product { id handle status templateSuffix } userErrors { field message } }\nn7: productUpdate(product: $n7) { product { id handle status templateSuffix } userErrors { field message } }\nn8: productUpdate(product: $n8) { product { id handle status templateSuffix } userErrors { field message } }\nn9: productUpdate(product: $n9) { product { id handle status templateSuffix } userErrors { field message } }\nn10: productUpdate(product: $n10) { product { id handle status templateSuffix } userErrors { field message } }\nn11: productUpdate(product: $n11) { product { id handle status templateSuffix } userErrors { field message } }\nn12: productUpdate(product: $n12) { product { id handle status templateSuffix } userErrors { field message } }\nk0: productUpdate(product: $k0) { product { id handle status templateSuffix } userErrors { field message } }\nk1: productUpdate(product: $k1) { product { id handle status templateSuffix } userErrors { field message } }\nk2: productUpdate(product: $k2) { product { id handle status templateSuffix } userErrors { field message } }\nk3: productUpdate(product: $k3) { product { id handle status templateSuffix } userErrors { field message } }\nk4: productUpdate(product: $k4) { product { id handle status templateSuffix } userErrors { field message } }\nk5: productUpdate(product: $k5) { product { id handle status templateSuffix } userErrors { field message } }\nk6: productUpdate(product: $k6) { product { id handle status templateSuffix } userErrors { field message } }\nk7: productUpdate(product: $k7) { product { id handle status templateSuffix } userErrors { field message } }\nk8: productUpdate(product: $k8) { product { id handle status templateSuffix } userErrors { field message } }\nmag: productUpdate(product: $mag) { product { id handle status templateSuffix } userErrors { field message } }\nlogo: productUpdate(product: $logo) { product { id handle status templateSuffix } userErrors { field message } }\nred: productUpdate(product: $red) { product { id handle status templateSuffix } userErrors { field message } }\n}",
+ "variables": {
+  "n0": {
+   "id": "gid://shopify/Product/10287468249405",
+   "status": "ACTIVE"
+  },
+  "n1": {
+   "id": "gid://shopify/Product/10248654520637",
+   "status": "ACTIVE"
+  },
+  "n2": {
+   "id": "gid://shopify/Product/10495515853117",
+   "status": "ACTIVE"
+  },
+  "n3": {
+   "id": "gid://shopify/Product/10248654946621",
+   "status": "ACTIVE"
+  },
+  "n4": {
+   "id": "gid://shopify/Product/10195407667517",
+   "status": "ACTIVE"
+  },
+  "n5": {
+   "id": "gid://shopify/Product/10195407569213",
+   "status": "ACTIVE"
+  },
+  "n6": {
+   "id": "gid://shopify/Product/10195404292413",
+   "status": "ACTIVE"
+  },
+  "n7": {
+   "id": "gid://shopify/Product/10248654913853",
+   "status": "ACTIVE"
+  },
+  "n8": {
+   "id": "gid://shopify/Product/10195407372605",
+   "status": "ACTIVE"
+  },
+  "n9": {
+   "id": "gid://shopify/Product/10248654979389",
+   "status": "ACTIVE"
+  },
+  "n10": {
+   "id": "gid://shopify/Product/10248655012157",
+   "status": "ACTIVE"
+  },
+  "n11": {
+   "id": "gid://shopify/Product/10241236533565",
+   "status": "ACTIVE"
+  },
+  "n12": {
+   "id": "gid://shopify/Product/15701974024509",
+   "status": "ACTIVE"
+  },
+  "k0": {
+   "id": "gid://shopify/Product/10195551846717",
+   "status": "ARCHIVED"
+  },
+  "k1": {
+   "id": "gid://shopify/Product/10195552371005",
+   "status": "ARCHIVED"
+  },
+  "k2": {
+   "id": "gid://shopify/Product/10216235237693",
+   "status": "ARCHIVED"
+  },
+  "k3": {
+   "id": "gid://shopify/Product/10195552403773",
+   "status": "ARCHIVED"
+  },
+  "k4": {
+   "id": "gid://shopify/Product/10108696265021",
+   "status": "ARCHIVED"
+  },
+  "k5": {
+   "id": "gid://shopify/Product/10216236351805",
+   "status": "ARCHIVED"
+  },
+  "k6": {
+   "id": "gid://shopify/Product/10108697837885",
+   "status": "ARCHIVED"
+  },
+  "k7": {
+   "id": "gid://shopify/Product/10108693676349",
+   "status": "ARCHIVED"
+  },
+  "k8": {
+   "id": "gid://shopify/Product/10107959476541",
+   "status": "ARCHIVED"
+  },
+  "mag": {
+   "id": "gid://shopify/Product/10248652783933",
+   "templateSuffix": "designer",
+   "metafields": [
+    {
+     "namespace": "custom",
+     "key": "designer_key",
+     "type": "single_line_text_field",
+     "value": "magnetic-signs"
+    }
+   ]
+  },
+  "logo": {
+   "id": "gid://shopify/Product/10247291863357",
+   "templateSuffix": "designer",
+   "metafields": [
+    {
+     "namespace": "custom",
+     "key": "designer_key",
+     "type": "single_line_text_field",
+     "value": "logo-decals"
+    }
+   ],
+   "descriptionHtml": "<p>Full-colour printed decals for logos that cut vinyl can't do: gradients, photos, fine detail. Printed on outdoor vinyl with a UV laminate so the colours stay put.</p><ul>\n<li>Accurate full-colour print, laminated for wash resistance</li>\n<li>Three sizes, cut to shape · vans, machinery, equipment</li>\n<li>Strong adhesive made for vehicle bodywork</li>\n<li>Send your logo file and we do the rest</li>\n</ul><p>Another size, or more than one? <a href=\"/pages/logo-decals\">See the price in the logo decal designer</a>.</p><p>Posted UK-wide. Want it fitted? <a href=\"/pages/get-a-quote\">Ask for a free quote</a>.</p>"
+  },
+  "red": {
+   "id": "gid://shopify/Product/10248653046077",
+   "descriptionHtml": "<p>Fleet numbers that catch headlights. Reflective vinyl for vans working early, late or roadside, visible exactly when it matters.</p><ul>\n<li>A pair for the two sides, up to 3 digits, 15, 20 or 30 cm high</li>\n<li>Reflective vinyl for the sides of the vehicle</li>\n<li>Bold numbering, readable at distance</li>\n<li>Weatherproof and wash-resistant</li>\n</ul><p>The price is for one vehicle. Several vehicles, longer numbers or another height? <a href=\"/pages/fleet-numbers\">See the price in the fleet number designer</a>. More vehicles cost less each.</p>"
+  }
+ }
+}

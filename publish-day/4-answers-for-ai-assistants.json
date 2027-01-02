@@ -1,0 +1,160 @@
+{
+ "query": "mutation Answers($f0: MetaobjectCreateInput!, $f1: MetaobjectCreateInput!, $f2: MetaobjectCreateInput!, $f3: MetaobjectCreateInput!, $f4: MetaobjectCreateInput!, $f5: MetaobjectCreateInput!, $f6: MetaobjectCreateInput!, $e0: MetaobjectUpdateInput!) {\nf0: metaobjectCreate(metaobject: $f0) { metaobject { id } userErrors { field message code } }\nf1: metaobjectCreate(metaobject: $f1) { metaobject { id } userErrors { field message code } }\nf2: metaobjectCreate(metaobject: $f2) { metaobject { id } userErrors { field message code } }\nf3: metaobjectCreate(metaobject: $f3) { metaobject { id } userErrors { field message code } }\nf4: metaobjectCreate(metaobject: $f4) { metaobject { id } userErrors { field message code } }\nf5: metaobjectCreate(metaobject: $f5) { metaobject { id } userErrors { field message code } }\nf6: metaobjectCreate(metaobject: $f6) { metaobject { id } userErrors { field message code } }\ne0: metaobjectUpdate(id: \"gid://shopify/Metaobject/427218862397\", metaobject: $e0) { metaobject { id } userErrors { field message code } }\n}",
+ "variables": {
+  "f0": {
+   "type": "shopify--knowledge-base-fact",
+   "fields": [
+    {
+     "key": "title",
+     "value": "Do you make A-boards or pavement signs?"
+    },
+    {
+     "key": "value_string",
+     "value": "Yes, both, printed on two sides. A pavement sign with a 46 × 78 cm panel is £149, and an A-board with two 50 × 70 cm panels is £189. Each costs less from two up. Design yours at https://vectoredge.co.uk/pages/pavement-signs"
+    },
+    {
+     "key": "published",
+     "value": "true"
+    },
+    {
+     "key": "source",
+     "value": "manual"
+    }
+   ]
+  },
+  "f1": {
+   "type": "shopify--knowledge-base-fact",
+   "fields": [
+    {
+     "key": "title",
+     "value": "Do you make roll-up banners?"
+    },
+    {
+     "key": "value_string",
+     "value": "Yes, 80 × 200 cm with the stand and a carry case: £69 for one, less each from two up. Design yours at https://vectoredge.co.uk/pages/roll-up-banners"
+    },
+    {
+     "key": "published",
+     "value": "true"
+    },
+    {
+     "key": "source",
+     "value": "manual"
+    }
+   ]
+  },
+  "f2": {
+   "type": "shopify--knowledge-base-fact",
+   "fields": [
+    {
+     "key": "title",
+     "value": "Do you make signs on posts?"
+    },
+    {
+     "key": "value_string",
+     "value": "Yes, aluminium signs with clips for posts you already have, or with new 2 m posts. From £115 for an A2 sign with clips. See the sizes and prices at https://vectoredge.co.uk/pages/post-signs"
+    },
+    {
+     "key": "published",
+     "value": "true"
+    },
+    {
+     "key": "source",
+     "value": "manual"
+    }
+   ]
+  },
+  "f3": {
+   "type": "shopify--knowledge-base-fact",
+   "fields": [
+    {
+     "key": "title",
+     "value": "What do your design services cost?"
+    },
+    {
+     "key": "value_string",
+     "value": "Set prices, and the files are sent by email: sticker design £30, logo redraw from £35, stationery from £55, logo refresh £125, a new logo £195, brand guidelines £195, brand identity £495, full rebranding £795, websites from £595. See them at https://vectoredge.co.uk/collections/design-services"
+    },
+    {
+     "key": "published",
+     "value": "true"
+    },
+    {
+     "key": "source",
+     "value": "manual"
+    }
+   ]
+  },
+  "f4": {
+   "type": "shopify--knowledge-base-fact",
+   "fields": [
+    {
+     "key": "title",
+     "value": "Do you letter site hoardings?"
+    },
+    {
+     "key": "value_string",
+     "value": "Yes, cut vinyl letters and logos on smooth painted or coated boards, made and fitted by us in West London. Send a photo and the size for a free mockup and price: https://vectoredge.co.uk/pages/hoarding-graphics"
+    },
+    {
+     "key": "published",
+     "value": "true"
+    },
+    {
+     "key": "source",
+     "value": "manual"
+    }
+   ]
+  },
+  "f5": {
+   "type": "shopify--knowledge-base-fact",
+   "fields": [
+    {
+     "key": "title",
+     "value": "Can I send my own garments to be printed?"
+    },
+    {
+     "key": "value_string",
+     "value": "Yes, if the cloth takes the print. Up to 20 in the workwear designer, more by quote. Add a photo of the garment and its care label, and wait for our email before you post anything: https://vectoredge.co.uk/pages/clothing-quote"
+    },
+    {
+     "key": "published",
+     "value": "true"
+    },
+    {
+     "key": "source",
+     "value": "manual"
+    }
+   ]
+  },
+  "f6": {
+   "type": "shopify--knowledge-base-fact",
+   "fields": [
+    {
+     "key": "title",
+     "value": "Do you make sticker sheets?"
+    },
+    {
+     "key": "value_string",
+     "value": "Yes, up to 12 of your pictures on an A5, A4 or A3 sheet: https://vectoredge.co.uk/pages/sticker-sheets"
+    },
+    {
+     "key": "published",
+     "value": "true"
+    },
+    {
+     "key": "source",
+     "value": "manual"
+    }
+   ]
+  },
+  "e0": {
+   "fields": [
+    {
+     "key": "value_string",
+     "value": "We letter vans, shop windows, office glass and site hoardings: designed, made and fitted by us in West London. We also make and post UK-wide: van graphics kits you fit yourself, vinyl decals and lettering, printed stickers and labels, window graphics, signs, pavement signs, banners, NFC and QR tags, and printed workwear. Logos, stationery and websites are designed at set prices and sent by email."
+    }
+   ]
+  }
+ }
+}

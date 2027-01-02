@@ -1,0 +1,27 @@
+# Publish day
+
+What to send to Shopify on the day the theme **Vector Edge 2027** (195667460413) goes live. Each file holds one Admin GraphQL call (`query` and `variables`). Nothing here runs by itself. The owner says yes to publishing that theme first.
+
+Send them in this order, straight after the theme is published:
+
+| Step | File | What it does |
+| --- | --- | --- |
+| 0 | (the theme) | Publish Vector Edge 2027 |
+| 1 | `1-pages-and-news-on.json` | Shows the 17 new pages and five news articles, hides the old quote page so its address forwards to the new one |
+| 2 | `2-products-on.json` | Puts 13 drafts on sale, archives the nine old van kits, opens Magnetic Vehicle Signs and Printed Logo Vehicle Decals in their designers, takes the line about red off Reflective Fleet Numbers (its form says it) |
+| 3 | `3-forwards-and-category-texts.json` | Sends old addresses to better pages, the old kits to the kit page, and gives Design Services and Signs & Displays their new texts |
+| 4 | `4-answers-for-ai-assistants.json` | Adds the answers about the new products |
+| 5 | `5-full-texts.json` | The full first paragraph of the designer pages, the eight town pages, two products, one article and four answers |
+| 6 | `6-blank-number-plates.json` | Puts the three job photos with blank number plates in place of the old ones |
+
+## Before sending
+
+- The shop is Vector Edge (712b9e.myshopify.com).
+- Read the pages, products, forwards and texts named in the files again. They were right on 2 January 2027. If something changed since, change the call, not the shop.
+- If "Van graphics by trade" or "Schedule & Rota Signs" gets another answer from the owner, take `van-trades` out of file 1 or add the product to file 2 and a forward for it to file 3.
+
+## After sending
+
+- Read everything back and compare.
+- Look at the home page, the kit page, a design service, sticker sheets, prices, one old kit address, and the price on the card of Magnetic Vehicle Signs.
+- The sticker and cut vinyl editors should now say "No artwork? We design it for £30".

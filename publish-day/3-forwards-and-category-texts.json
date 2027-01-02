@@ -1,0 +1,94 @@
+{
+ "query": "mutation ForwardsAndTexts($u0: UrlRedirectInput!, $u1: UrlRedirectInput!, $u2: UrlRedirectInput!, $u3: UrlRedirectInput!, $u4: UrlRedirectInput!, $u5: UrlRedirectInput!, $u6: UrlRedirectInput!, $u7: UrlRedirectInput!, $u8: UrlRedirectInput!, $u9: UrlRedirectInput!, $u10: UrlRedirectInput!, $u11: UrlRedirectInput!, $u12: UrlRedirectInput!, $u13: UrlRedirectInput!, $u14: UrlRedirectInput!, $c0: UrlRedirectInput!, $c1: UrlRedirectInput!, $c2: UrlRedirectInput!, $c3: UrlRedirectInput!, $c4: UrlRedirectInput!, $c5: UrlRedirectInput!, $c6: UrlRedirectInput!, $c7: UrlRedirectInput!, $c8: UrlRedirectInput!, $t0: CollectionUpdateInput!, $t1: CollectionUpdateInput!) {\nu0: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/834679046461\", urlRedirect: $u0) { urlRedirect { path target } userErrors { field message } }\nu1: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/834679079229\", urlRedirect: $u1) { urlRedirect { path target } userErrors { field message } }\nu2: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/834679111997\", urlRedirect: $u2) { urlRedirect { path target } userErrors { field message } }\nu3: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/834679144765\", urlRedirect: $u3) { urlRedirect { path target } userErrors { field message } }\nu4: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/834679177533\", urlRedirect: $u4) { urlRedirect { path target } userErrors { field message } }\nu5: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/834679210301\", urlRedirect: $u5) { urlRedirect { path target } userErrors { field message } }\nu6: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/834679243069\", urlRedirect: $u6) { urlRedirect { path target } userErrors { field message } }\nu7: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/890347323709\", urlRedirect: $u7) { urlRedirect { path target } userErrors { field message } }\nu8: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/890347389245\", urlRedirect: $u8) { urlRedirect { path target } userErrors { field message } }\nu9: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/870621348157\", urlRedirect: $u9) { urlRedirect { path target } userErrors { field message } }\nu10: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/877642154301\", urlRedirect: $u10) { urlRedirect { path target } userErrors { field message } }\nu11: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/890347487549\", urlRedirect: $u11) { urlRedirect { path target } userErrors { field message } }\nu12: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/890347520317\", urlRedirect: $u12) { urlRedirect { path target } userErrors { field message } }\nu13: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/890347553085\", urlRedirect: $u13) { urlRedirect { path target } userErrors { field message } }\nu14: urlRedirectUpdate(id: \"gid://shopify/UrlRedirect/890347585853\", urlRedirect: $u14) { urlRedirect { path target } userErrors { field message } }\nc0: urlRedirectCreate(urlRedirect: $c0) { urlRedirect { path target } userErrors { field message } }\nc1: urlRedirectCreate(urlRedirect: $c1) { urlRedirect { path target } userErrors { field message } }\nc2: urlRedirectCreate(urlRedirect: $c2) { urlRedirect { path target } userErrors { field message } }\nc3: urlRedirectCreate(urlRedirect: $c3) { urlRedirect { path target } userErrors { field message } }\nc4: urlRedirectCreate(urlRedirect: $c4) { urlRedirect { path target } userErrors { field message } }\nc5: urlRedirectCreate(urlRedirect: $c5) { urlRedirect { path target } userErrors { field message } }\nc6: urlRedirectCreate(urlRedirect: $c6) { urlRedirect { path target } userErrors { field message } }\nc7: urlRedirectCreate(urlRedirect: $c7) { urlRedirect { path target } userErrors { field message } }\nc8: urlRedirectCreate(urlRedirect: $c8) { urlRedirect { path target } userErrors { field message } }\nt0: collectionUpdate(collection: $t0) { collection { handle descriptionHtml } userErrors { field message } }\nt1: collectionUpdate(collection: $t1) { collection { handle descriptionHtml } userErrors { field message } }\n}",
+ "variables": {
+  "u0": {
+   "target": "/products/logo-redesign"
+  },
+  "u1": {
+   "target": "/products/logo-design"
+  },
+  "u2": {
+   "target": "/products/brand-identity-package"
+  },
+  "u3": {
+   "target": "/products/brand-guidelines-document"
+  },
+  "u4": {
+   "target": "/products/logo-design"
+  },
+  "u5": {
+   "target": "/products/logo-vectorisation"
+  },
+  "u6": {
+   "target": "/products/full-rebranding-package"
+  },
+  "u7": {
+   "target": "/products/brand-identity-package"
+  },
+  "u8": {
+   "target": "/products/brand-identity-package"
+  },
+  "u9": {
+   "target": "/pages/sticker-sheets"
+  },
+  "u10": {
+   "target": "/pages/pavement-signs"
+  },
+  "u11": {
+   "target": "/pages/van-designer?kit=precision&on=large-van"
+  },
+  "u12": {
+   "target": "/pages/van-designer?kit=precision&on=large-van"
+  },
+  "u13": {
+   "target": "/pages/van-designer?kit=neon-line&on=medium-panel"
+  },
+  "u14": {
+   "target": "/pages/van-designer?kit=clean-line&on=car"
+  },
+  "c0": {
+   "path": "/products/fully-personalized-vehicle-branding-graphics-decals-kit-your-custom-logo-business-detail",
+   "target": "/pages/van-designer?kit=clean-line&on=car"
+  },
+  "c1": {
+   "path": "/products/fully-customizable-mascot-graphics-kit-for-cars-vans-personalized-with-your-business-details",
+   "target": "/pages/van-designer?kit=volt&on=small-van"
+  },
+  "c2": {
+   "path": "/products/copy-copy-copy-fully-customizable-mascot-graphics-kit-for-cars-vans-personalized-with-your-business-details-copy",
+   "target": "/pages/van-designer?kit=precision&on=large-van"
+  },
+  "c3": {
+   "path": "/products/fully-customizable-mascot-graphics-kit-for-cars-vans-personalized-with-your-business-details-copy-1",
+   "target": "/pages/van-designer?kit=pro&on=box-van"
+  },
+  "c4": {
+   "path": "/products/large-format-van-graphic-kit-with-custom-logo-text-area",
+   "target": "/pages/van-designer?kit=neon-line&on=medium-panel"
+  },
+  "c5": {
+   "path": "/products/copy-copy-copy-copy-copy-copy-copy-fully-customizable-mascot-graphics-kit-for-cars-vans-personalized-with-your-business-details-copy",
+   "target": "/pages/van-designer?kit=stealth&on=pickup"
+  },
+  "c6": {
+   "path": "/products/ready-to-apply-full-side-business-graphic-for-commercial-vehicles",
+   "target": "/pages/van-designer?kit=bolt&on=small-van"
+  },
+  "c7": {
+   "path": "/products/customizable-mascot-van-graphics-kit-universal-fit-for-cars-vans",
+   "target": "/pages/van-designer?kit=mascot&on=medium-panel"
+  },
+  "c8": {
+   "path": "/products/customcontact-van-decals-lettering-kit-all-makes-models-ready-to-apply-professional-vinyl-graphics",
+   "target": "/pages/van-designer?kit=minimal&on=medium-van"
+  },
+  "t0": {
+   "id": "gid://shopify/Collection/550604636477",
+   "descriptionHtml": "<p>Logos, logo redraws, stationery and websites, each at a set price from £30. Tell us what you need and send what you have. The first version comes by email, and so do the finished files.</p>"
+  },
+  "t1": {
+   "id": "gid://shopify/Collection/550604570941",
+   "descriptionHtml": "<p>Door and wall signs, parking signs, site and price boards, acrylic plaques and banners made to your size. Pavement signs, roll-up banners and signs on posts too. Posted UK-wide.</p>"
+  }
+ }
+}
