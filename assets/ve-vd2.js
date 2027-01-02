@@ -858,7 +858,7 @@
     $('vd2-quote').textContent = !can ? 'Get a Free Mockup' : hand && !fit ? 'Get a Fleet Price' : buy ? 'Ask Us First' : slim.matches ? 'Free Quote' : 'Get a Free Quote';
     $('vd2-add').classList.toggle('ghost', !buy); $('vd2-quote').classList.toggle('ghost', buy);
     $('vd2-pp').textContent = !can ? 'Free mockup' : fit ? 'Free quote' : hand ? 'Fleet price' : pounds(q.total);
-    $('vd2-pt').textContent = !can ? 'Quoted for your vehicle' : fit ? (n > 1 ? n + ' ' + unit(n) + ', fitted by us' : 'Fitted by us') : hand ? n + ' ' + unit(n) + ' the same' : phone.matches ? (q.total < 50 ? '+£5.99 delivery' : 'Free delivery') : (n > 1 ? n + ' kits' : 'Kit') + (extras().length ? ' and extras' : '') + postage(q.total);   /* phones: no room for more beside two buttons, and the button says how many */
+    $('vd2-pt').textContent = !can ? 'Quoted for your vehicle' : fit ? (n > 1 ? n + ' ' + unit(n) + ', fitted by us' : 'Fitted by us') : hand ? n + ' ' + unit(n) + ' the same' : phone.matches ? (q.total < POST_FREE ? '+£5.99 delivery' : 'Free delivery') : (n > 1 ? n + ' kits' : 'Kit') + (extras().length ? ' and extras' : '') + postage(q.total);   /* phones: no room for more beside two buttons, and the button says how many */
     exampleLine(); syncMany(); syncExtras(); priceTags();
   }
   root.querySelectorAll('.vd2-fitopt').forEach(function (b) {
@@ -911,8 +911,9 @@
   }
   Object.keys(EXTRAS).forEach(function (k) { var box = $('vd2-x-' + k); if (box) box.addEventListener('change', function () { st[k] = box.checked; save(); updPrice(); }); });
   function byHand() { var q = deal(); return !!price() && (!q || !q.variant || st.many > 1 && fitMode === 'fitted'); }
-  /* as the basket reckons it: free from £50, £5.99 below (ve-designer-core.js, POST and POST_FREE) */
-  function postage(total) { return total < 50 ? ', plus £5.99 delivery' : ', free delivery'; }
+  /* as the basket reckons it: free from £120, £5.99 below (ve-designer-core.js, POST and POST_FREE) */
+  var POST_FREE = 120;
+  function postage(total) { return total < POST_FREE ? ', plus £5.99 delivery' : ', free delivery'; }
   function priceSaid() {
     var q = deal(), x = extras().map(function (k) { return EXTRAS[k].n.toLowerCase(); });
     return pounds(q.total) + ' for ' + (q.qty > 1 ? q.qty + ' kits' : 'the kit') + (x.length ? ' with ' + x.join(', ').replace(/, ([^,]*)$/, ' and $1') : '') + postage(q.total) + (q.variant ? '' : ' (over £1,000, so we price it)');

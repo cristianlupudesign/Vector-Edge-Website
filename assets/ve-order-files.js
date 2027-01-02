@@ -304,7 +304,7 @@
     });
   });
   /* UK delivery. Keep these two the same as Settings > Shipping and delivery in Shopify. */
-  var POST = 5.99, POST_FREE = 50, inCart = 0, shown = 0;
+  var POST = 5.99, POST_FREE = 120, inCart = 0, shown = 0;
   function post(total) {
     shown = total; check();
     /* the pay bar says it too, as in the shared designers: a total on its own looks like all there is to pay */

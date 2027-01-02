@@ -190,7 +190,7 @@
       "taxes_included": "No VAT to add.",
       "duties_included": "Duties included.",
       "duties_and_taxes_included": "Duties and taxes included.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">UK delivery</a> £5.99, free on orders from £50."
+      "shipping_policy_html": "<a href=\"{{ link }}\">UK delivery</a> £5.99, free on orders from £120."
     },
     "modal": {
       "label": "Media gallery"

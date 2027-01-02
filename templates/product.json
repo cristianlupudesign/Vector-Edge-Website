@@ -71,7 +71,7 @@
         "note_delivery": {
           "type": "text",
           "settings": {
-            "text": "<strong>Delivery.</strong> £5.99 in the UK, free from £50. Most orders are made 2–5 working days after you approve the proof, then sent tracked.",
+            "text": "<strong>Delivery.</strong> £5.99 in the UK, free from £120. Most orders are made 2–5 working days after you approve the proof, then sent tracked.",
             "text_style": "body"
           }
         },

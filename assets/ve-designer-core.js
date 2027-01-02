@@ -176,7 +176,7 @@
 
   /* ---------- pricing ---------- */
   /* UK delivery. Keep these two the same as Settings > Shipping and delivery in Shopify. */
-  var POST = 5.99, POST_FREE = 50, inCart = 0, sent = '', SENT = 'ved-sent:';
+  var POST = 5.99, POST_FREE = 120, inCart = 0, sent = '', SENT = 'ved-sent:';
   function withPost(total) {
     if (total >= POST_FREE) return 'Free UK delivery';
     if (total + inCart >= POST_FREE) return 'Free UK delivery with your cart';

@@ -16,7 +16,7 @@
           "type": "group",
           "settings": {
             "title": "Van kits",
-            "intro": "Cut vinyl, ready to stick on. Nine kits and 29 more designs, on any vehicle. Delivery is free from £50.",
+            "intro": "Cut vinyl, ready to stick on. Nine kits and 29 more designs, on any vehicle. Delivery is £5.99, free from £120.",
             "link_label": "See the nine kits",
             "link_url": "/pages/van-designer#vd2-kits-h"
           }
@@ -358,7 +358,7 @@
         "eyebrow": "",
         "title": "WHAT IT COSTS",
         "lead": "Everything here is posted UK-wide. Anything we fit gets a free mockup and price within 2 working days.",
-        "footnote": "Delivery is £5.99, free from £50. We are not VAT registered, so there is no VAT to add.",
+        "footnote": "Delivery is £5.99, free from £120. We are not VAT registered, so there is no VAT to add.",
         "cta_label": "Get a Free Mockup",
         "cta_url": "/pages/get-a-quote"
       }

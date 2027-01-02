@@ -43,6 +43,7 @@ Ruislip, West London). Everything is HTML/SVG source rendered to print files wit
   - Anything for a vehicle: "Before we make anything, we contact you with the final mockup: your design on your vehicle, to its real size. We start once you say yes." Every other order: "We email you a proof before we make anything."
   - Van kits: "Lettering kit, any vehicle" £49 (name, phone and website), then "Your design" by the size of the vehicle. In a short list: "Van kits, posted, from £49".
   - Signs that stand: pavement signs and A-boards from £149, signs on posts from £115, roll-up banner with stand and case £69. Design work has a price and is sent by email, so there is no delivery: logo redraw from £35, logo design £195, print and stationery from £55, website from £595. Change a price on both sides.
+  - Delivery (owner, 2 Jan 2027: "free delivery after 120, always 5.99 before that on any product"): "UK delivery £5.99, free from £120". So a £49, £99 or £119 van kit on its own pays £5.99.
   - Hoardings: letters cut from vinyl, measured and fitted by us on boards that are up, painted and perfectly smooth. By quote, no printed panels, no boards, nothing posted.
   - Reflective film: at the back only red may reflect, at the front never red.
   - Customers' own garments: photos first, then our yes with the address. The address is never on the website or in a piece; the message has [address].

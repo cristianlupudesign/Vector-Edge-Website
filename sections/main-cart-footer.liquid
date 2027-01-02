@@ -61,7 +61,7 @@
                 {%- endcomment -%}
                 {%- liquid
                   assign ve_post = section.settings.post_pence | default: 599
-                  assign ve_free_from = section.settings.post_free_from | default: 50 | times: 100
+                  assign ve_free_from = section.settings.post_free_from | default: 120 | times: 100
                   assign ve_left = ve_free_from | minus: cart.total_price
                   if ve_left <= 0
                     assign ve_post = 0
@@ -265,7 +265,7 @@
       "type": "number",
       "id": "post_free_from",
       "label": "Free from, in pounds",
-      "default": 50
+      "default": 120
     },
     {
       "type": "header",

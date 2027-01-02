@@ -7,6 +7,7 @@ Send them in this order, straight after the theme is published:
 | Step | File | What it does |
 | --- | --- | --- |
 | 0 | (the theme) | Publish Vector Edge 2027 |
+| 0b | `0-delivery-free-from-120.json` | Delivery: £5.99, free from £120 instead of £50 (owner, 2 January 2027). Changes the rate at the checkout, the FAQ and delivery pages and six answers. Send it at once after publishing: until then the former theme and the checkout both say £50 |
 | 1 | `1-pages-and-news-on.json` | Shows the 17 new pages and five news articles, hides the old quote page so its address forwards to the new one |
 | 2 | `2-products-on.json` | Puts 13 drafts on sale, archives the nine old van kits, opens Magnetic Vehicle Signs and Printed Logo Vehicle Decals in their designers, takes the line about red off Reflective Fleet Numbers (its form says it) |
 | 3 | `3-forwards-and-category-texts.json` | Sends old addresses to better pages, the old kits to the kit page, and gives Design Services and Signs & Displays their new texts |
@@ -22,6 +23,7 @@ Send them in this order, straight after the theme is published:
 
 ## After sending
 
+- Delivery: a basket of £99 must show £5.99 at the checkout and one of £149 must show free. If Shopify refuses the rate in file 0, change it by hand under Settings, Shipping and delivery. The owner still has to paste the delivery policy.
 - Read everything back and compare.
 - Look at the home page, the kit page, a design service, sticker sheets, prices, one old kit address, and the price on the card of Magnetic Vehicle Signs.
 - The sticker and cut vinyl editors should now say "No artwork? We design it for £30".

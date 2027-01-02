@@ -304,7 +304,7 @@ Send me a photo of the wall and what the sign should say. I’ll draw it on your
 - Cut Vinyl Lettering
 - Upload Your Logo
 - Posted Across the UK
-- Free UK Delivery from £50
+- Free UK Delivery from £120
 - See the Price as You Draw
 - Stickers for Toolboxes
 - Labels for Your Products
@@ -317,7 +317,7 @@ Send me a photo of the wall and what the sign should say. I’ll draw it on your
 ### Google descriptions
 
 - Type your words or upload a logo, choose the size and see the price straight away.
-- Cut vinyl decals from £6.50, posted UK-wide. Free UK delivery from £50.
+- Cut vinyl decals from £6.50, posted UK-wide. Free UK delivery from £120.
 - Black and white vinyl lasts about 5 years outdoors, most colours about 4.
 - Made in Ruislip, West London. Send us a message if you are not sure about the size.
 
@@ -325,7 +325,7 @@ Send me a photo of the wall and what the sign should say. I’ll draw it on your
 
 Draw your sticker online and see the price while you draw. Cut vinyl decals from £6.50, posted across the UK.
 
-Type your words or upload a logo, then choose the size and colour. Delivery is free from £50.
+Type your words or upload a logo, then choose the size and colour. Delivery is free from £120.
 
 **Headline:** Draw your sticker online  
 **Button:** Shop now
@@ -366,7 +366,7 @@ If you have a logo, send it to me and I’ll check that it will cut well.
 - Logo Front, Number on Back
 - Workwear for Trades
 - Workwear for Small Teams
-- Free UK Delivery from £50
+- Free UK Delivery from £120
 - No VAT to Add
 
 ### Google descriptions
@@ -374,7 +374,7 @@ If you have a logo, send it to me and I’ll check that it will cut well.
 - Tees, hoodies, jackets and hi-vis vests with your logo and phone number.
 - Upload your logo, place it on the garment and see the price before you order.
 - Van lettered with us? Ask for the same logo on your shirts, so they match.
-- Posted UK-wide, free from £50. Designed and made by us.
+- Posted UK-wide, free from £120. Designed and made by us.
 
 ### Facebook and Instagram ad
 
