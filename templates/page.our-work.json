@@ -24,7 +24,7 @@
         "g7": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/ve-voltorb-rear.jpg",
+            "image": "shopify://shop_images/ve-voltorb-van-rear.jpg",
             "caption": "Voltorb Electrical, long Transit"
           }
         },
@@ -52,7 +52,7 @@
         "g6": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/ve-voltorb-front.jpg",
+            "image": "shopify://shop_images/ve-voltorb-van-front.jpg",
             "caption": "Voltorb Electrical, bonnet"
           }
         },
@@ -66,7 +66,7 @@
         "g4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/ve-voltorb-fleet.jpg",
+            "image": "shopify://shop_images/ve-voltorb-vans.jpg",
             "caption": "Voltorb Electrical, back doors"
           }
         }

@@ -3,7 +3,6 @@
    Glass door safety bands, plus the shared input rules every later
    designer uses. Rules: docs/ve-product-rules.md.
    Cut work <= 58 cm on the short side, print <= 130 cm, no white ink.
-   PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -31,6 +30,7 @@
     reg: [function (v) { var t = v.toUpperCase().replace(/\s+/g, ' '); return /^[A-Z0-9 ]{2,8}$/.test(t) && /[A-Z]/.test(t) && /\d/.test(t); }, 'a number plate, like AB12 CDE'],
     num: [function (v) { return /^[A-Za-z0-9][A-Za-z0-9 .\/#-]{0,11}$/.test(v) && /\d/.test(v); }, 'a short number or code with at least one digit, like 12, A4 or FD-012'],
     code: [function (v) { return /^[A-Za-z0-9][A-Za-z0-9 .\/#-]{0,11}$/.test(v); }, 'a short code: letters, numbers, dash, slash or dot, up to 12 characters'],
+    room: [function (v) { return v.length < 41 && !/^\d+(st|nd|rd|th)$/i.test(v); }, 'a room number or name of up to 40 characters'],   /* not "1st" alone: "1st Floor Kitchen" stays one name */
     name: [function (v) { return /^[A-Za-zÀ-ɏḀ-ỿ][A-Za-zÀ-ɏḀ-ỿ .'’&-]{0,39}$/.test(v); }, 'a name: letters, spaces, hyphens and apostrophes only'],
     floor: [function (v) { return /^(G|LG|UG|M|B\d?|-?\d{1,2})$/i.test(v); }, 'a floor: G, LG, B, or a number like 3'],
     range: [function (v) { return /^\d{1,4}[A-Za-z]?(\s*[-–]\s*\d{1,4}[A-Za-z]?)?$/.test(v); }, 'a flat number or a range, like 7 or 1–4'],
@@ -42,7 +42,7 @@
     metres: [function (v) { v = v.replace(/\s*m$/i, ''); return /^\d([.,]\d{1,2})?$/.test(v) && +v.replace(',', '.') >= 1 && +v.replace(',', '.') <= 6; }, 'a height in metres, like 3.60']
   };
   VED.ruleOk = function (rule, v, st) { var r = RULES[rule]; return !r || r[0](String(v).trim(), st || {}); };
-  VED.ruleMsg = function (rule) { return (RULES[rule] || [0, 'a valid value'])[1]; };
+  VED.ruleMsg = function (rule, st) { return (RULES[rule] || [0, 'a valid value'])[1] + (rule === 'int' && st && st.hi != null ? ' from ' + (st.lo || 0) + ' to ' + st.hi : ''); };
   /* "E301" to "E504", "37T" to "78T", "001" to "120": the same letters around a number, nothing guessed */
   VED.parseRun = function (a, b, cap) {
     var re = /^(.*?)(\d+)(\D*)$/, A = String(a || '').trim().match(re), B = String(b || '').trim().match(re), ok = /^[A-Za-z0-9 .\/#-]*$/;
@@ -55,14 +55,16 @@
     return { list: out };
   };
   /* "To" keeps up with "From", so the order keeps the number of pieces it had when the page opened: 42 typed over the 1 is one
-     number, 42. Not once the customer has set their own last number. was = From before this keystroke. */
+     number, 42. Not once the customer has set their own last number. was = From before this keystroke.
+     fresh = the page opens with both empty (their demo is only in the picture). One number then fills in both, but where the example
+     is a longer run the last number is theirs to type. */
   VED.follow = function (cfg, s, k, was) {
     if (k === 'to') s._run = 0;
     if (k !== 'from') return;
-    var v = {}, count = function (a, b) { return (VED.parseRun(a, b).list || []).length; }, n, m, t;
-    cfg.steps.forEach(function (st) { v[st.id] = st.v; });
-    n = count(v.from, v.to); if (!n || (!s._run && count(was, s.to) !== n)) return;
-    s._run = 1; m = String(s.from).trim().match(/^(.*?)(\d+)(\D*)$/); if (!m) return;
+    var v = {}, count = function (a, b) { return (VED.parseRun(a, b).list || []).length; }, n, m, t, fresh;
+    cfg.steps.forEach(function (st) { v[st.id] = st.v || st.demo; if (st.id === 'from') fresh = !st.v; });
+    n = count(v.from, v.to); if (!n || (fresh && n > 1) || (!s._run && !(fresh && !String(s.to).trim()) && count(was, s.to) !== n)) return;
+    s._run = 1; m = String(s.from).trim().match(/^(.*?)(\d+)(\D*)$/); if (!m) { if (fresh) s.to = ''; return; }
     t = String(+m[2] + n - 1); while (/^0\d/.test(m[2]) && t.length < m[2].length) t = '0' + t;
     s.to = m[1] + t + m[3];
   };
@@ -76,7 +78,7 @@
       this.steps.forEach(function (st) {
         if (!st.rule || (st.when && !st.when(s, api))) return;
         var v = String(s[st.id] == null ? '' : s[st.id]).trim();
-        if (v && !VED.ruleOk(st.rule, v, st)) out.push({ level: 'error', msg: (st.label || 'This') + ': enter ' + VED.ruleMsg(st.rule) + '.' });
+        if (v && !VED.ruleOk(st.rule, v, st)) out.push({ id: st.id, level: 'error', msg: (st.label || 'This') + ': enter ' + VED.ruleMsg(st.rule, st) + '.' });
       });
       return out;
     };
@@ -101,6 +103,8 @@
     '<rect x="74" y="232" width="36" height="46" fill="#7A5A43"/><path d="M92 232q-30-44-8-98q8 42 8 98zM92 232q28-40 14-86q-12 38-14 86z" fill="#3F7D58"/><rect x="300" y="210" width="28" height="60" rx="10" fill="#2F3B52"/>';
   var isText = function (s) { return s.pat === 'Text band'; }, isLogo = function (s) { return s.pat === 'Logo band'; };
   var frosted = function (s) { return s.film === 'Frosted'; };
+  var EG = 'Bright Build', words = function (s) { return (String(s.text || '').trim() || EG).toUpperCase(); };
+  var INK = function (s) { return isText(s) ? .62 : isLogo(s) ? .8 : 0; };   /* the letters or the logo, as a share of the band: the rest keeps them clear of its edges */
   VED.register('glass-door-bands', {
     name: 'Glass door safety bands', group: G1, anchor: 'cut', tiers: 'decal', minTotal: 15,
     facts: 'Manifestation for glass doors and partitions · bands at the two heights in Approved Document K (850–1000 mm and 1400–1600 mm) · frosted film or coloured vinyl, made to your glass width',
@@ -108,7 +112,7 @@
     steps: [
       { t: 'info', html: 'Clear glass doors and full-height glass need marking so nobody walks into them. The usual rule is two bands at least <b>50 mm</b> deep: one between <b>850 and 1000 mm</b> and one between <b>1400 and 1600 mm</b> from the floor. We mark the heights on the backing so they go on straight.' },
       { t: 'picker', id: 'pat', label: 'Pattern', v: 'Plain band', opts: function () { return Object.keys(PATS).map(function (k) { return [k, PATS[k][0], '', '', PATS[k][2]]; }); } },
-      { t: 'text', id: 'text', label: 'Text on the band', v: '', demo: 'Bright Build', ph: 'Bright Build', max: 30, req: true, reqName: 'the text for the band', when: isText, help: 'Repeated along the band with a dot between.' },
+      { t: 'text', id: 'text', label: 'Text on the band', v: '', demo: EG, ph: EG, max: 30, req: true, reqName: 'the text for the band', when: isText, help: 'Repeated along the band with a dot between.' },
       { t: 'font', id: 'font', label: 'Font', v: 'Montserrat', when: isText },
       { t: 'upload', id: 'logo', label: 'Logo', req: true, reqName: 'your logo', cap: 'Upload logo', prop: 'Logo', minpx: 600, when: isLogo, help: 'Repeated along the band in one colour. Solid, simple shapes cut best, nothing finer than 1.5 mm. We send a proof first.' },
       Object.assign({}, VED.steps.GLASS, { when: function (s) { return isText(s) || isLogo(s); }, help: 'Outside is the side people read it from. Inside: we cut it mirrored, so it still reads the right way from outside.' }),
@@ -126,22 +130,29 @@
       return pick.map(function (L) { var mid = (L[0] + L[1]) / 2; return [mid - h / 2, mid + h / 2]; }).filter(function (b) { return b[0] >= lo + 1 && b[1] <= hi - 1; });
     },
     len: function (s) { return Math.max(10, s.gl_w - 2); },
+    /* how high the letters or the logo really come out, in mm: a name or a logo that is too wide for the glass is made smaller. band = another band height to try */
+    tall: function (s, api, band) {
+      var w = this.len(s) * 10, f = isLogo(s) && api.file('logo');
+      return Math.min((band || s.bd_h) * INK(s), isText(s) ? w / D.measure(words(s), s.font, 100) * 100 * D.cap(s.font) : w / (f && f.w ? f.w / f.h : 2));
+    },
     unit: function (s, api) { var n = this.bands(s).length || 1, c = frosted(s) ? 1 : prem(api.colour(s.col)); return Math.max(15, this.len(s) * s.bd_h / 10 * n * PATS[s.pat][1] * c); },
-    check: function (s) {
+    check: function (s, api) {
       var out = [], want = s.lv === 'Two (recommended)' ? 2 : 1, got = this.bands(s).length;
       if (!got) out.push({ level: 'error', msg: 'None of the bands lands on your glass at these sizes. Check the height and how far the glass is above the floor.' });
       else if (got < want) out.push({ level: 'warn', msg: 'Only one band fits on glass this size, so we’ll make one per pane. Taller glass takes both.' });
       /* Approved Document K, 7.4: a band at least 50 mm deep, or a logo or sign at least 150 mm high. Thinner can be ordered, but not by surprise */
-      var go = function (mm) { return ' <button type="button" class="ved-link" data-preset="bd" data-v="' + mm + '">Make it ' + mm / 10 + ' cm</button>'; };
-      if (s.bd_h < 50) out.push({ id: 'bd', near: true, level: 'warn', msg: 'At ' + s.bd_h / 10 + ' cm this is decoration, not a safety marking. The building rules (Approved Document K) ask for bands at least 5 cm deep.' + go(50) + ' if it has to follow them.' });
-      else if (s.bd_h < 150 && (isText(s) || isLogo(s))) out.push({ id: 'bd', near: true, level: 'info', msg: 'The building rules (Approved Document K) ask for a logo or a sign to be at least 15 cm high. Plain bands, dots and squares need 5 cm.' + go(150) + ' if it has to follow them.' });
+      var go = function (mm, what) { return ' <button type="button" class="ved-link" data-preset="bd" data-v="' + mm + '">Make ' + (what || 'it') + ' ' + mm / 10 + ' cm</button>'; }, to = function (p) { return '<button type="button" class="ved-link" data-set="pat" data-v="' + p + '">' + p.toLowerCase() + '</button>'; };
+      var sign = INK(s), need = sign && Math.ceil(150 / sign / 5) * 5, high = sign && this.tall(s, api), mine = isText(s) ? String(s.text || '').trim() : isLogo(s) && api.file('logo');
+      if (!sign && s.bd_h < 50) out.push({ id: 'bd', near: true, level: 'warn', msg: 'At ' + s.bd_h / 10 + ' cm this is decoration, not a safety marking. The building rules (Approved Document K) ask for bands at least 5 cm deep.' + go(50) + ' if it has to follow them.' });
+      else if (mine && high < 150) out.push({ id: 'bd', near: true, level: 'info', msg: 'Your ' + (isText(s) ? 'letters come' : 'logo comes') + ' out ' + Math.round(high) / 10 + ' cm high. The building rules (Approved Document K) ask for a name or a logo of at least 15 cm.' + (this.tall(s, api, need) >= 150 && this.bands(Object.assign({}, s, { bd_h: need })).length === got ? go(need, 'the band') + ' if it has to follow them.' : ' It can’t be that high on this glass, so if it has to follow them, pick a ' + to('Plain band') + ', ' + to('Dots') + ' or ' + to('Squares') + ': they only need 5 cm.') });
       if (this.len(s) > 61) out.push({ level: 'info', msg: 'Bands over 61 cm travel rolled. Delivery costs the same.' });
       return out;
     },
-    meta: function (s, api) { var n = this.bands(s).length; return n + ' band' + (n === 1 ? '' : 's') + ' · ' + this.len(s) + ' cm long · ' + s.bd_h + ' mm · ' + (frosted(s) ? 'frosted' : api.colour(s.col).name); },
+    meta: function (s, api) { var n = this.bands(s).length; return n + ' band' + (n === 1 ? '' : 's') + ' · ' + this.len(s) + ' cm long · ' + s.bd_h + ' mm' + (INK(s) ? ', ' + (isText(s) ? 'letters ' : 'logo ') + Math.round(this.tall(s, api)) + ' mm' : '') + ' · ' + (frosted(s) ? 'frosted' : api.colour(s.col).name); },
     props: function (s, api) {
       var c = api.colour(s.col);
       return { Pattern: s.pat, Text: isText(s) ? s.text : '', Font: isText(s) ? s.font : '', Fitted: isText(s) || isLogo(s) ? VED.fitted(s.glass) : '', 'Glass (W x H mm)': s.gl_w * 10 + ' x ' + s.gl_h * 10, 'Glass above floor (mm)': s.gl_f * 10, 'Band size (mm)': this.len(s) * 10 + ' x ' + s.bd_h,
+        'Letter height (mm)': isText(s) ? Math.round(this.tall(s, api)) : '', 'Logo height (mm)': isLogo(s) ? Math.round(this.tall(s, api)) : '',
         'Bands from floor (mm)': this.bands(s).map(function (b) { return Math.round(b[0] * 10) + '-' + Math.round(b[1] * 10); }).join(', '), Film: frosted(s) ? 'Frosted etch film' : c.name + ' ' + c.code };
     },
     /* the pattern for one band, drawn in px into a len x h strip at x, y */
@@ -153,14 +164,16 @@
         for (i = 0; i < n; i++) o += s.pat === 'Dots' ? '<circle cx="' + (x + gap * (i + .5)) + '" cy="' + (y + h / 2) + '" r="' + h / 2 + '" fill="' + fill + '"/>' : '<rect x="' + (x + gap * (i + .5) - h / 2) + '" y="' + y + '" width="' + h + '" height="' + h + '" fill="' + fill + '"/>';
         return o;
       }
+      var high = this.tall(s, api) * h / s.bd_h;
       if (isText(s)) {
-        var t = (s.text || ' ').toUpperCase(), px = h * .62 / D.cap(s.font), unit = D.measure(t + '   ·   ', s.font, px);
-        n = Math.max(1, Math.floor(w / unit)); var line = []; for (i = 0; i < n; i++) line.push(t);
-        return D.text(x + w / 2, y + h / 2 + D.cap(s.font) * px / 2, line.join('   ·   '), Math.min(px, D.fit(line.join('   ·   '), s.font, w, px)), fill, s.font);
+        var t = words(s), cap = D.cap(s.font), px = high / cap, line = [];
+        n = Math.max(1, Math.floor(w / D.measure(t + '   ·   ', s.font, px))); for (i = 0; i < n; i++) line.push(t);
+        line = line.join('   ·   '); px = D.fit(line, s.font, w, px);
+        return D.text(x + w / 2, y + h / 2 + cap * px / 2, line, px, fill, s.font);
       }
-      var f = api.file('logo'), a = f && f.w ? f.w / f.h : 2, lw = h * .8 * a; n = Math.max(1, Math.floor(w / (lw * 1.6))); gap = w / n;
+      var f = api.file('logo'), a = f && f.w ? f.w / f.h : 2, lh = Math.min(high, w / a), lw = lh * a; n = Math.max(1, Math.floor(w / (lw * 1.6))); gap = w / n;
       for (i = 0; i < n; i++) {
-        var r = { x: x + gap * (i + .5) - lw / 2, y: y + h * .1, w: lw, h: h * .8 };
+        var r = { x: x + gap * (i + .5) - lw / 2, y: y + (h - lh) / 2, w: lw, h: lh };
         o += f && f.url ? flatLogo(f, r, fill === '#fff' || /^url/.test(fill) ? '#FFFFFF' : fill, id + i) : '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="' + fill + '" opacity=".6"/>';
       }
       return o;

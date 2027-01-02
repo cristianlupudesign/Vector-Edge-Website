@@ -218,7 +218,7 @@
 
         <div class="se-flash" id="smt-flash" role="status"></div>
 
-        <div class="se-disclaimer"><b>Free digital proof</b> before anything is made.</div>
+        <div class="se-disclaimer">We email you a proof before we make anything.</div>
       </div>
     </div>
   </div>
@@ -881,16 +881,22 @@
     $('#smt-platcount').textContent = state.platforms.length + ' selected';
   }
 
-  /* one row per ticked platform; "same for all" folds them into one */
+  var MOST = 34, cut = {};   /* letters in a name; cut: the names that were longer */
+  /* one row per ticked platform, its message under it; "same for all" folds them into one. WhatsApp, reviews and Checkatrade take no sign, so no button */
   function nameRow(cls, key, icons, label, pre, value, ph, taken) {
     return '<div class="smt-name' + cls + '" data-row="' + key + '">' + icons + '<span class="nm">' + esc(label) + '</span>' +
-      '<div class="smt-hrow"><button type="button" class="pre' + (pre ? '' : ' is-off') + '" data-pre="' + key + '" title="Tap to change">' + (pre || 'none') + '</button>' +
-      '<input type="text" maxlength="200" autocapitalize="none" autocorrect="off" spellcheck="false"' + (taken ? ' class="is-taken"' : '') + ' data-name="' + key + '" value="' + esc(value) + '" placeholder="' + esc(ph) + '" aria-label="' + esc(label) + ' username"></div></div>';
+      '<div class="smt-hrow">' + (key !== '__all' && plat(key).pre === '' ? '' : '<button type="button" class="pre' + (pre ? '' : ' is-off') + '" data-pre="' + key + '" title="Tap to change">' + (pre || 'no @') + '</button>') +
+      '<input type="text" maxlength="200" autocapitalize="none" autocorrect="off" spellcheck="false"' + (taken ? ' class="is-taken"' : '') + ' data-name="' + key + '" value="' + esc(value) + '" placeholder="' + esc(ph) + '" aria-label="' + esc(label) + ' username"></div></div><p class="se-note" role="status" hidden></p>';
+  }
+  function sayCut(row) {
+    var m = row.nextElementSibling, on = !!cut[row.dataset.row];
+    if (on === m.hidden) VEFiles.tell(m, on ? 'Check this: we stopped at ' + MOST + ' letters, the most this box takes. Longer name? Put it in the notes.' : '');
+    m.hidden = !on;
   }
   /* a pasted profile link becomes its username, and the @ or / we already draw isn't doubled */
   function tidyName(v) {
     var link = /^\s*(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:instagram|facebook|fb|tiktok|youtube|x|twitter|linkedin|snapchat|pinterest|threads)\.[a-z.]+\/(?:company\/|in\/|add\/|c\/)?([^\/?#\s]*)/i.exec(v);
-    return (link ? link[1] : v).replace(/^[\s@\/]+/, '').slice(0, 34);
+    return (link ? link[1] : v).replace(/^[\s@\/]+/, '');
   }
   function buildNames() {
     var w = $('#smt-names'), h = '', R = rows(), first = firstName();
@@ -905,6 +911,7 @@
       }
     }
     w.innerHTML = h;
+    w.querySelectorAll('.smt-name').forEach(sayCut);
   }
   /* the empty boxes show the name they will take, without touching the box being typed in */
   function followNames() {
@@ -914,7 +921,7 @@
       if (p.pre === '') return;
       i.placeholder = first ? first.name : 'yourbusiness'; i.classList.toggle('is-taken', !!first);
       pre = first && !state.names[p.key] ? first.pre : state.pres[p.key];
-      b.textContent = pre || 'none'; b.classList.toggle('is-off', !pre);
+      b.textContent = pre || 'no @'; b.classList.toggle('is-off', !pre);
     });
   }
 
@@ -1149,23 +1156,23 @@
       state.same = e.target.checked;
       var R = state.platforms, i;
       if (state.same) {
-        state.allName = '';
+        state.allName = ''; cut.__all = false;
         for (i = 0; i < PLATFORMS.length; i++) {
           var k = PLATFORMS[i].key;
-          if (R.indexOf(k) >= 0 && (state.names[k] || '').trim()) { state.allName = state.names[k]; state.allPre = state.pres[k]; break; }
+          if (R.indexOf(k) >= 0 && (state.names[k] || '').trim()) { state.allName = state.names[k]; state.allPre = state.pres[k]; cut.__all = cut[k]; break; }
         }
       } else {
-        PLATFORMS.forEach(function (p) { if (R.indexOf(p.key) >= 0 && state.allName) { state.names[p.key] = state.allName; state.pres[p.key] = state.allPre; } });
+        PLATFORMS.forEach(function (p) { if (R.indexOf(p.key) >= 0 && state.allName) { state.names[p.key] = state.allName; state.pres[p.key] = p.pre === '' ? '' : state.allPre; cut[p.key] = cut.__all; } });
       }
       buildNames(); reflow();
     });
     $('#smt-names').addEventListener('input', function (e) {
       var k = e.target.dataset.name; if (!k) return;
-      var v = tidyName(e.target.value);
+      var v = tidyName(e.target.value), row = e.target.closest('.smt-name');
+      cut[k] = v.trim().length > MOST; v = v.slice(0, MOST);
       if (v !== e.target.value) e.target.value = v;
       if (k === '__all') state.allName = v; else state.names[k] = v;
-      var row = e.target.closest('.smt-name');
-      if (row) row.classList.remove('is-miss');
+      row.classList.remove('is-miss'); sayCut(row);
       followNames(); reflow();
     });
     var PREFIXES = ['@', '/', ''];
@@ -1175,7 +1182,7 @@
       if (first) { state.names[k] = first.name; state.pres[k] = first.pre; b.parentNode.querySelector('input').value = first.name; }   /* changed on its own, so now it has its own */
       var cur = k === '__all' ? state.allPre : state.pres[k], next = PREFIXES[(PREFIXES.indexOf(cur) + 1) % PREFIXES.length];
       if (k === '__all') state.allPre = next; else state.pres[k] = next;
-      b.textContent = next || 'none';
+      b.textContent = next || 'no @';
       b.classList.toggle('is-off', !next);
       followNames(); reflow();
     });
@@ -1307,7 +1314,7 @@
   }
 
   function noName(r) { return !handleOf(r.p.key); }
-  function noPostcode() { return state.fit && state.postcode.trim().length < 5; }
+  function noPostcode() { return state.fit && !/^[a-z]{1,2}\d[a-z\d]?\s*(\d[a-z]{2})?$/i.test(state.postcode.trim()); }   /* all of it, or the first part */
   function missing() { var R = rows(); return !R.length || R.some(noName) || noPostcode() || !fits(state.width); }
 
   function addToCart() {
@@ -1323,7 +1330,7 @@
       return;
     }
     if (noPostcode()) {
-      showFlash('Still to do: add the postcode for your fitting quote.', 'error');
+      showFlash(state.postcode.trim() ? 'Fix this first: that does not look like a UK postcode. Try the first part, like HA4.' : 'Still to do: add the postcode for your fitting quote.', 'error');
       $('#smt-postcode').focus();
       return;
     }

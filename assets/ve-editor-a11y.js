@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* the group, the name inside a choice ('' = the choice's own words), room for what stands beside the name, the narrowest a choice may be */
   var KINDS = [['.se-size-chips, .smt-fonts, .rp-chips:not(.rp-opens)', '', 0, 72], ['.rp-opens', '', 28, 72], ['.se-fcards:not(.se-fcards-lam), .smt-mat', '.head', 0, 150], ['.se-fcards-lam', '.head', 0, 100], ['.se-tiers', 'b', 0, 108],
     ['.smt-plats:not(.vd2-plats)', '.nm', 54, 130], ['.smt-styles', 'span', 0, 130], ['.smt-ways', '', 0, 110], ['.ve-rpe-styles', '.rp-tname', 0, 100],
-    ['.v4-cards, .vd2-fitmode', '.h', 0, 140], ['.vd2-tiles', '.n', 0, 90], ['.vd2-plats', '.nm', 31, 0], ['.vd2-backs', '', 0, 100]];
+    ['.v4-cards, .vd2-fitmode', '.h', 0, 140], ['.vd2-plats', '.nm', 31, 0], ['.vd2-backs', '', 0, 100]];
   var pen = document.createElement('canvas').getContext('2d'), seen = {}, all = [];
   function wide(e) {
     var c = getComputedStyle(e), t = e.textContent.trim(), f = c.fontStyle + ' ' + c.fontWeight + ' ' + c.fontSize + ' ' + c.fontFamily, k;

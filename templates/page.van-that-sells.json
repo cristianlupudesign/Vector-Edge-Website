@@ -51,7 +51,7 @@
         "proof-1": {
           "type": "proof",
           "settings": {
-            "after": "shopify://shop_images/ve-voltorb-rear.jpg",
+            "after": "shopify://shop_images/ve-voltorb-van-rear.jpg",
             "result": "Voltorb Electrical",
             "caption": "Large van, sides and rear doors"
           }
@@ -89,14 +89,14 @@
           "type": "addon",
           "settings": {
             "name": "Branded workwear to match the van",
-            "price": "ask for the bundle"
+            "price": "from £35"
           }
         },
         "faq_cost": {
           "type": "faq",
           "settings": {
             "question": "What does van signwriting cost?",
-            "answer": "<p>It depends on the size of the van, how much of it we letter, whether that is cut or printed, and whether old lettering has to come off first. Send a photo and your postcode: the mockup and the price are free, within 2 working days, with fitting and travel already in the price. Fitting it yourself? <a href=\"/pages/van-designer\">Van graphics kits</a> start at £49, delivered.</p>"
+            "answer": "<p>It depends on the size of the van, how much of it we letter, whether that is cut or printed, and whether old lettering has to come off first. Send a photo and your postcode: the mockup and the price are free, within 2 working days, with fitting and travel already in the price. Fitting it yourself? <a href=\"/pages/van-designer\">Van graphics kits</a> cost £49 to £259.</p>"
           }
         },
         "faq_prep": {

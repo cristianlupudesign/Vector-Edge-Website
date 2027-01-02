@@ -1,0 +1,14 @@
+{%- comment -%}
+  The designers that stand at the top of each category, in order. Names from ve-designer-tile.liquid.
+  Read twice: ve-designer-strip.liquid draws the cards, main-collection-product-grid.liquid leaves out the products
+  that open one of the same designers, so that nothing shows twice on a page.
+{%- endcomment -%}
+{%- case handle -%}
+  {%- when 'window-glass-graphics' -%}window-lettering,window-posters,opening-hours,price-lists,frosted-graphics,frosted-decals,one-way-vision,glass-door-bands
+  {%- when 'stickers-labels' -%}sticker,sticker-sheets,cut-vinyl,id-labels,club-stickers,hard-hat-stickers,qr-codes,nfc-tags,two-sided-stickers,fridge-magnets,social-tag
+  {%- when 'vehicle-signwriting' -%}van,svc-van,vehicle-lettering,logo-decals,magnetic-signs,van-trades,fleet-numbers,driving-school,delivery-box
+  {%- when 'signs-displays' -%}small-signage,site-boards,pavement-signs,post-signs,banner,roll-up-banners,acrylic-plaques,price-lists,show-boards,building-signs,floor-graphics,canvas,venue-qr,glow-markers,svc-quote
+  {%- when 'workwear' -%}workwear,marshal-vests,kit-numbers,hard-hat-stickers
+  {%- when 'fleet-id-compliance' -%}fleet-numbers,vehicle-check-qr,cab-height,drive-stickers,parking-permits,id-labels,hard-hat-stickers
+  {%- when 'smart-tags' -%}nfc-tags,qr-codes,review-plate,venue-qr
+{%- endcase -%}

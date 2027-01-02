@@ -83,7 +83,7 @@ Apply to|Where will it go?|The sides;The back;Somewhere else (say where below)|y
 {{ vehicle_line }}
 Notes|Anything else we should know? (optional)|area|no|e.g. a colour to match, a font you like|||500
 {%- when 'webdecal' -%}
-Website|The web address to cut|web|yes|www…|Add the web address you want cut.||120
+Website|The web address to cut|web|yes|www…|Add the web address you want cut.|Letters are 15 cm high, up to 135 cm long. If yours comes out longer, we tell you on the proof.|120
 Vinyl colour|Vinyl colour|{{ vinyl }}|yes||Pick a vinyl colour. If you can’t decide, choose “Not sure, advise me”.
 Apply to|Where will it go?|The back;The sides;Somewhere else (say where below)|yes||Tell us where it’s going.
 {{ vehicle_line }}
@@ -125,7 +125,7 @@ Colours|Colours (optional)|text|no|e.g. black on white|||80
 {%- when 'fleettag' -%}
 First number|First number|text|yes|e.g. 001|Add the number you want to start from.|We number up from here, one per tag.|20
 Destination link|What should each tag open?|text|yes|e.g. www.yoursite.co.uk/van-check|Tell us what should open. One link for every tag is fine, or put “I’ll send a list”.|One link for every tag, or put “I’ll send a list”.|250
-Tag type|How will people read it?|QR code (phone camera);NFC (phone tap);Both|yes||Pick QR, NFC or both.
+Tag type|How will people read it?|QR code (phone camera);NFC (phone tap);Both|yes||Pick QR, NFC or both.|NFC can’t be read on metal. For a van body, plant or metal tools, pick QR, or NFC on a keyring.|
 Fixing|How will you attach it?|Self-adhesive;Keyring|yes||Pick self-adhesive or keyring.
 Business name|Name on the tag (optional)|text|no|e.g. Bright Build|||60
 {%- when 'tag' -%}
@@ -392,10 +392,10 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   {%- else -%}
   <div class="ve-personaliser__head">
     <h3 class="ve-title">Make it yours</h3>
-    <p class="ve-personaliser__intro">Tell us what goes on it.{% unless rides %} We send a digital proof for you to approve before anything is made.{% endunless %}</p>
+    <p class="ve-personaliser__intro">Tell us what goes on it.{% unless rides %} We email you a proof before we make anything.{% endunless %}</p>
     {%- if product.type == 'Workwear' -%}
       <p class="ve-personaliser__intro">The picture is an example. Yours is made in the colour you pick, with your own logo.</p>
-      <p class="ve-personaliser__intro">For a team: <a class="ve-personaliser__live" href="/pages/workwear">design it online</a> or <a class="ve-personaliser__live" href="/pages/clothing-quote">get a quote</a></p>
+      <p class="ve-personaliser__intro">For a team, or more colours and sizes: <a class="ve-personaliser__live" href="/pages/workwear">design it online</a> or <a class="ve-personaliser__live" href="/pages/clothing-quote">get a quote</a></p>
     {%- else -%}
     {% render 've-personaliser-live', kind: kind %}
     {%- endif -%}
@@ -444,6 +444,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
             <label class="ve-check"><input type="checkbox" value="{{ c | escape }}" {% if forloop.first %}{{ attrs }}{% else %}name="properties[{{ name | escape }}]" form="{{ pf }}"{% if asked != blank %} disabled{% endif %}{% endif %}><span>{{ c }}</span></label>
           {%- endfor -%}
         </div>
+        {%- if f[7] contains 'pages' %}<p class="ve-pf__hint ve-pf__full" role="status" hidden></p>{% endif -%}
         <p class="ve-pf__err" id="{{ fid }}-e" hidden></p>
       </fieldset>
       {%- continue -%}
@@ -550,6 +551,7 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
   .ve-pf__hint a{ color:inherit; font-weight:700; text-underline-offset:.3rem; }
   .ve-pf__ticks{ min-width:0; margin-inline:0; padding:0; border:0; }
   .ve-pf__ticks legend{ padding:0; }
+  .ve-pf__full{ margin:.8rem 0 0; font-weight:700; }
   .ve-pf__ticks > div{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr)); gap:.8rem; }
   .ve-pf__ticks .ve-check{ gap:.8rem; padding:.7rem 1rem; border:1px solid transparent; border-radius:var(--ve-radius-button); background:var(--ve-btn2); color:var(--ve-on-btn2); line-height:1.25; }
   .ve-pf__ticks .ve-check:hover{ background:var(--ve-btn2-over); }
@@ -633,10 +635,14 @@ Notes|Anything we should know? (optional)|area|no|Wording, colours, sizes|||800
       r.hidden = !show; all('input,select,textarea', r).forEach(function (x) { x.disabled = !show; });
       if (!show && e) say(e, '');
     });
-    /* as many ticks as the question takes: then the others can't be ticked any more */
+    /* as many ticks as the question takes: then the others can't be ticked any more, and for pages we say what takes more */
     all('[data-most]').forEach(function (r) {
-      var t = all('input', r), full = t.filter(filled).length >= most(r);
+      var t = all('input', r), n = most(r), c = t.filter(filled).length, full = c >= n, p = r.querySelector('.ve-pf__full');
       t.forEach(function (x) { x.disabled = r.hidden || (full && !x.checked); });
+      if (!p) return;
+      var next = TITLES.filter(function (v) { return (v.match(/\d+/) || [0])[0] > n; })[0], up = next && 'hoose “' + next + '” at the top.';
+      p.textContent = c > n ? 'That’s ' + (c - n) + ' too many. Untick ' + (c - n) + (up ? ', or c' + up : '.') : full ? 'That’s your ' + n + ' pages. Need more? ' + (up ? 'C' + up : 'Write them in “Other pages you need” below.') : '';
+      p.hidden = !full;
     });
   }
   function most(r) { var m = r.getAttribute('data-most'); return m ? +m || +(picked().join(' ').match(/\d+/) || [99])[0] : 99; }

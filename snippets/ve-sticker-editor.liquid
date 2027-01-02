@@ -188,7 +188,9 @@
         <p class="se-note" id="se-bg-note" role="status" hidden></p>
         <p class="se-note"><b>Any file works.</b> We cut each sticker round the outline of your logo, 3&nbsp;mm outside it. The pink line shows where.</p>
         {% render 've-redraw', class: 'se-note' %}
-        <p class="se-note"><b>No artwork?</b> <a href="/pages/get-a-quote">Get a free mockup and price</a> and we’ll design it for you. Only want words in one colour? <a href="/pages/window-lettering">Type them here</a>.</p>
+        {%- comment -%} a hidden product still has an id here, but no price {%- endcomment -%}
+        {%- assign design = all_products['custom-sticker-decal-design'] -%}{%- assign design_price = design.price_min | plus: 0 %}
+        <p class="se-note"><b>No artwork?</b> {% if design_price > 0 %}<a href="/products/custom-sticker-decal-design" target="_blank">We design it {% if design.price_varies %}from{% else %}for{% endif %} {{ design.price_min | money_without_trailing_zeros }}</a>.{% else %}<a href="/pages/get-a-quote">Get a free mockup and price</a>.{% endif %} Only want words in one colour? <a href="/pages/window-lettering">Type them here</a>.</p>
         <p class="se-subnote" id="se-cut-note" hidden>This image has a busy background, so the cut follows its outer edge. For a shaped cut, upload a PNG with a transparent background.</p>
       </div>
 
@@ -419,7 +421,7 @@
   });
 
   // ---------- Pricing ----------
-  /* PLACEHOLDER PRICES, first pass: pricePerCm2, minOrder and airMult in CONFIG.
+  /* PRICES: pricePerCm2, minOrder and airMult in CONFIG.
      minOrder is what one piece costs at least: the set-up rides on the first piece, so
      every extra piece still adds its own price and 3 can never cost the same as 5. */
   function tierFor(qty) {
@@ -463,6 +465,7 @@
     unitOut.textContent = neat(q.each);
     totOut.textContent  = neat(q.total);
     unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
+    cartBtn.firstElementChild.textContent = !q.variant ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the Change' : 'Add to Cart';   /* too dear for the cart: it goes to the quote form */
     document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
     baseWrap.querySelectorAll('.se-fcard').forEach(b => { b.querySelector('.pct').textContent = extra('baseKey', b.dataset.key); });

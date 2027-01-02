@@ -13,7 +13,7 @@
       "type": "main-blog",
       "settings": {
         "layout": "grid",
-        "show_image": true,
+        "show_image": false,
         "image_height": "medium",
         "show_date": true,
         "show_author": false,

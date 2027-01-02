@@ -5,7 +5,7 @@
    and every piece is drawn from its own entry. Products 10-12 use
    it too. Fleet and vehicle products are registered here.
    Rules: docs/ve-product-rules.md - cut <= 58 cm, print <= 130 cm,
-   no white ink on vinyl. PRICING is a first pass - review.
+   no white ink on vinyl.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -73,6 +73,12 @@
     var line = ' stroke="rgba(0,0,0,.2)" stroke-width="' + Math.min(W, H) * .012 + '"';
     if (kind === 'circle') return '<ellipse cx="' + W / 2 + '" cy="' + H / 2 + '" rx="' + W / 2 + '" ry="' + H / 2 + '" fill="' + fill + '"' + line + '/>';
     return '<rect width="' + W + '" height="' + H + '" rx="' + (kind === 'round' ? Math.min(W, H) * .1 : kind === 'soft' ? Math.min(W, H) * .04 : 0) + '" fill="' + fill + '"' + line + '/>';
+  };
+
+  /* the colour band a heading stands on, h tall: round at the top like the piece itself, and gone when the heading is left empty */
+  F.band = function (words, W, h, H, fill) {
+    var r = Math.min(W, H) * .04; if (!String(words || '').trim()) return '';
+    return '<path d="M0 ' + h + 'V' + r + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + -r + 'H' + (W - r) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + r + 'V' + h + 'z" fill="' + fill + '"/>';
   };
 
   /* ---------- the list: a numbered run, a pasted list, an uploaded file, or N the same ----------
@@ -210,7 +216,12 @@
     if (M.indexOf(LIST) > -1) st.push(
       { t: 'area', id: 'list', code: code, label: L.listLabel || 'Your list', v: L.v || '', demo: M[0] === LIST ? L.ph : '', ph: L.ph || '', when: on(LIST), help: (L.listHelp || ('One per line' + (L.cols && L.cols.length > 1 ? ': ' + L.cols.join(', ') + ', separated by commas' : '') + '. Copy it straight from your spreadsheet.')) + ' Want a different colour, font or size on some of them? Paste the header row too, like the example in Upload a file.' },
       { t: 'upload', id: 'listfile', cap: 'Upload your list', prop: 'List file', accept: '.csv,.txt', types: '.CSV or .TXT · ' + (L.cols || ['one per row']).join(', ') + ' on each row', readText: true, when: on(UP), sample: function (s, api) { return F.sample(o, s, api); }, help: 'Save your spreadsheet as CSV and keep the first row as the column names. The example shows every column we read: fill one in and it sets that piece, leave it blank and that piece follows what you picked on this page. The whole file comes to us with your order.' });
-    st.push({ t: 'info', html: function (s, api) { var E = F.entries(o, s, api); return E.length ? '<b>' + E.length + ' ' + (E.length === 1 ? o.word : o.words || o.word + 's') + ' in this order</b>' + (E[0].c[0] ? ': <span' + (code ? ' class="ved-code"' : '') + '>' + api.esc(E[0].c[0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1].c[0]) : '') + '</span>' : '') + '. The price below is for all of them.' : 'Nothing in this order yet.'; } });
+    /* a list is seldom a run, so it shows the numbers themselves. demo = the page has an example in the picture, and the price is for that */
+    st.push({ t: 'info', html: function (s, api) {
+      var E = F.entries(o, s, api), N = E.map(function (e) { return e.c[0]; }).filter(Boolean), m = modeOf(o, s), run = m === RUN, id = run ? 'from' : 'list', eg = m !== UP && st.some(function (x) { return x.id === id && x.demo; });
+      if (!E.length) return run && String(s.from + s.to).trim() ? 'Check the first and the last number.' : 'Nothing in this order yet. The price below is for ' + (eg ? 'the example in the picture.' : 'one ' + o.word + '.');
+      return '<b>' + E.length + ' ' + (E.length === 1 ? o.word : o.words || o.word + 's') + ' in this order</b>' + (N.length ? ': <span' + (code ? ' class="ved-code"' : '') + '>' + api.esc(run && N.length > 1 ? N[0] + ' to ' + N[N.length - 1] : N.slice(0, 24).join(', ')) + '</span>' + (!run && N.length > 24 ? ' and ' + (N.length - 24) + ' more' : '') : '') + (E.length > 1 ? '. The price below is for all of them.' : '.');
+    } });
     return st;
   };
   F.entries = function (o, s, api) {
@@ -349,7 +360,7 @@
         if (price(s, api) < cfg.minTotal) out.push({ level: 'info', msg: 'The price includes set-up on the first piece, so each extra piece adds less.' });
         return out.concat(o.check ? o.check(s, api, E) || [] : []);
       },
-      meta: function (s, api) { var E = list(s, api), n = E.length * per(s), d = dims(s, api); return words(o.list ? n : (s.qty || 1) * per(s)) + ' · ' + (varied(E) ? 'sizes as listed' : o.sizeText ? o.sizeText(s, api) : Math.round(d[0]) + ' × ' + Math.round(d[1]) + ' mm' + tall(E, s, api)) + (isCut(s) ? ' · ' + CN[1].toLowerCase() + ', cut vinyl' : o.mats ? ' · ' + s.mat.toLowerCase() : ''); },
+      meta: function (s, api) { var E = list(s, api), n = Math.max(1, E.length) * per(s), d = dims(s, api); return words(o.list ? n : (s.qty || 1) * per(s)) + ' · ' + (varied(E) ? 'sizes as listed' : o.sizeText ? o.sizeText(s, api) : Math.round(d[0]) + ' × ' + Math.round(d[1]) + ' mm' + tall(E, s, api)) + (isCut(s) ? ' · ' + CN[1].toLowerCase() + ', cut vinyl' : o.mats ? ' · ' + s.mat.toLowerCase() : ''); },
       props: function (s, api) {
         var E = list(s, api), d = dims(s, api), p = o.props ? o.props(s, api, E) : {};
         /* TOPQS: an editor with no props of its own sends its top questions as they are (2026-11-27: cab height, fault QR, fire door tags and others were losing them) */
@@ -406,7 +417,7 @@
           var st = at(s, e), d = dims(st, api);
           return '<g' + (die ? ' filter="url(#veddie)"' : '') + '><g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (w / d[0]).toFixed(5) + ')">' + F.shape(isCut(s) ? 'none' : o.shape ? o.shape(st) : 'soft', d[0], d[1], bgOf(st, api)) + o.face(e || { c: [] }, st, api, d[0], d[1], i) + '</g></g>';
         };
-        var out = D.frame(light) + (die ? DIE : ''), top = cut ? 40 : 20, n = (o.list ? E.length : (s.qty || 1)) * per(s);
+        var out = D.frame(light) + (die ? DIE : ''), top = cut ? 40 : 20, n = (o.list ? Math.max(1, E.length) : (s.qty || 1)) * per(s);
         var own = o.scene ? o.scene(E, s, api, { one: one, dims: function (e) { return dims(at(s, e), api); }, light: light }) : null;
         if (own != null) out += own;
         else {
@@ -439,9 +450,18 @@
   F.group(GF);
   var FLEET = { modes: [RUN, LIST], cols: ['Fleet number', 'Registration'], rules: ['num', 'reg'], need: [true, false], pre: '', prePh: 'VAN ', n0: '101', nn: '3', ph: '101, AB12 CDE\n102, AB12 CDF\n115, KX70 HJU' };
 
+  /* a form or page can have a link for each vehicle: the third column, or straight after the number */
+  VED.RULES.reglink = [function (v) { return VED.RULES.reg[0](v) || VED.RULES.url[0](v); }, VED.RULES.reg[1]];
+  var OWNLINK = { cols: ['Fleet number', 'Registration', 'Link'], rules: ['num', 'reglink', 'url'], need: [true, false, false], listHelp: 'One vehicle per line: its fleet number, then the registration and a QR link of its own if it has them, with commas between.',
+    sample: [['101', 'AB12 CDE', 'https://brightbuild.co.uk/van-101'], ['102', 'AB12 CDF', ''], ['115', 'KX70 HJU', '']] };
+
   /* ---------- 1. Fleet numbers: cut vinyl numbers, or on a printed panel ---------- */
   var longest = function (E, i) { return E.reduce(function (a, e) { var t = e.c[i || 0] || ''; return t.length > a.length ? t : a; }, '') || '101'; };
   var fleetLine = function (s) { return String(s.line || '').trim(); };
+  /* The tallest digits that still make one piece. Cut vinyl is 58 cm wide, with an extra line under the number it stops at 40. A panel is
+     1.6 times as tall as its digits, 2.05 times with the extra line (dims below), and is laminated, so it stays within 74 cm */
+  var PANEL = [1.6, 2.05], tallest = function (s) { var L = fleetLine(s) ? 1 : 0; return F.isCut(s) ? (L ? 40 : CUT) : Math.floor(VED.LIMITS.laminate / PANEL[L]); };
+  var roofs = function (s) { var t = tallest(s); return ['30 cm', Math.min(45, t) + ' cm'].concat(t > 57 ? '58 cm' : []); }, roofH = function (s) { return Math.min(parseInt(s.rh, 10), tallest(s)); };
   /* Reflective comes in six colours, and where it goes decides which of them: only red on the back, all but red on the front, any of the
      six on the doors and the roof. DOORS: the doors in reflective, every other place in standard vinyl.
      vinyl() = one place of one vehicle: [its colour, does it reflect] */
@@ -478,6 +498,7 @@
     list: FLEET,
     /* reflective comes in six colours: change one it doesn't come in, to a dark one for a dark one, and say so */
     onSet: function (k, s, api, notes) {
+      if (roofs(s).indexOf(s.rh) < 0) s.rh = roofs(s)[1];
       notes.cutcol = ''; if (s.film === PLAIN || REFL.indexOf(s.cutcol) > -1) return;
       var was = s.cutcol; s.cutcol = D.lum(api.colour(was, 'oracal').hex) < 110 ? 'Traffic Blue' : 'White';
       notes.cutcol = 'Reflective doesn’t come in ' + was + ', so this is now ' + called(s.cutcol) + '. Pick another if you like.';
@@ -486,8 +507,8 @@
       ask: function (s) { var P = sidesOf(s.pos); return s.film === SHINE && P.length && P.length < s.pos.length ? 'Colour on the ' + spots(P) : ''; }, withText: 'The number printed on a panel in your colours, rounded corners', noText: 'Just the number, cut from one colour of vinyl, so the vehicle shows around it' },
     mid: [
       { t: 'chips', id: 'pos', label: 'Where on each vehicle', multi: true, v: ['Driver door', 'Passenger door'], opts: SPOTS, help: 'One number is made for every place you pick, and each place adds to the price. Roof numbers are read from CCTV and the air, so they are made bigger.' },
-      { t: 'size', id: 'h', label: 'Number height', fields: [{ k: 'h', l: 'Height', v: 15, min: 3, max: function (s) { return F.isCut(s) && fleetLine(s) ? 40 : CUT; }, why: 'the tallest we cut' }], help: 'Height of the digits on the doors, back and bonnet. With an extra line in cut vinyl it stops at 40 cm, so the piece still fits our 58 cm vinyl.' },
-      { t: 'chips', id: 'rh', label: 'Roof number height', v: '45 cm', opts: ['30 cm', '45 cm', '58 cm'], when: function (s) { return s.pos.indexOf('Roof') > -1; } },
+      { t: 'size', id: 'h', label: 'Number height', fields: [{ k: 'h', l: 'Height', v: 15, min: 3, max: tallest, why: function (s) { return F.isCut(s) ? 'the tallest we cut' + (fleetLine(s) ? ' with an extra line under it' : '') : 'the tallest that fits on one of our panels'; } }], help: function (s) { return 'Height of the digits on the doors, back and bonnet. ' + (F.isCut(s) ? 'Up to 58 cm, or 40 cm with an extra line.' : 'On a panel up to ' + tallest({ style: s.style }) + ' cm, or ' + tallest({ style: s.style, line: 'x' }) + ' cm with an extra line.'); } },
+      { t: 'chips', id: 'rh', label: 'Roof number height', v: '45 cm', opts: roofs, when: function (s) { return s.pos.indexOf('Roof') > -1; } },
       { t: 'font', id: 'font', label: 'Font', v: 'Archivo Black' },
       { t: 'text', id: 'line', label: 'Extra line', opt: true, v: '', max: 30, ph: 'BRIGHT BUILD LTD', help: 'Under every number, a third of its height: a company name, depot or “FLEET NO.”. Leave blank for the number only.' },
       { t: 'chips', id: 'film', label: 'Vinyl', v: PLAIN, opts: function (s) { return [PLAIN, SHINE].concat(s.film === DOORS || (s.pos.some(isDoor) && !s.pos.every(isDoor)) ? DOORS : []); }, when: function (s) { return F.isCut(s); }, help: 'Reflective lights up in headlights and torchlight, easy to read at night and on CCTV. White, yellow, orange, red, green or blue.' },
@@ -503,11 +524,11 @@
     /* mm: the number, the extra line under it, and a margin all round */
     dims: function (s, api) {
       var h = s.h_h, t = longest(F.entries(this, s, api)), L = fleetLine(s), w = Math.max(D.runCm(t, s.font, h), L ? D.runCm(L, 'Barlow', h * .3) : 0);
-      return [Math.max(w * 10 + h * 6, h * 14), h * 10 * (L ? 2.05 : 1.6)];
+      return [Math.max(w * 10 + h * 6, h * 14), h * 10 * PANEL[L ? 1 : 0]];
     },
     shape: function () { return 'soft'; },
     unit: function (s, api) {
-      var t = longest(F.entries(this, s, api)), L = fleetLine(s), cut = F.isCut(s), self = this, rh = parseInt(s.rh, 10);
+      var t = longest(F.entries(this, s, api)), L = fleetLine(s), cut = F.isCut(s), self = this, rh = roofH(s);
       var one = function (h) {
         if (!cut) { var d = self.dims(s, api), k = h / s.h_h; return Math.max(4, d[0] * d[1] * k * k / 100 * .007); }
         return Math.max(2, (D.runCm(t, s.font, h) * h + (L ? D.runCm(L, 'Barlow', h * .3) * h * .3 : 0)) * .012);
@@ -516,6 +537,10 @@
     },
     check: function (s, api, E) {
       var out = s.pos.length ? [] : [{ level: 'error', msg: 'Pick at least one place for the number.' }];
+      var d = this.dims(s, api), wide = (F.isCut(s) ? d[0] - s.h_h * 6 : d[0]) / 10, doors = s.pos.some(isDoor);
+      if (!E.length) wide = 0;
+      if (!F.isCut(s) && wide > 300) out.push({ id: 'h', near: true, level: 'error', msg: 'This panel comes out ' + Math.round(wide) + ' cm wide. We make them up to 300 cm online. Make the digits smaller, or the line shorter.' });
+      else if (doors && wide > 100) out.push({ id: 'h', near: true, level: 'info', msg: (F.isCut(s) ? 'The longest number comes out ' : 'Each panel comes out ') + Math.round(wide) + ' cm wide, more than most van doors. Measure the door first.' });
       /* a line of their list can have its own places, vinyl and colour */
       var no, row = F.isCut(s) && E.filter(function (e) { var w = !no && e.over && wrong(mine(s, e), e.over); if (w) no = w; return w; })[0];
       if (row) out.push({ id: s.nums === F.UP ? 'listfile' : 'list', near: true, level: 'error', msg: 'Line ' + row.line + ' of your list: ' + no });
@@ -523,12 +548,12 @@
       if (F.isCut(s) && s.pos.some(function (p) { var v = vinyl(s, p); return v[1] && REFL.indexOf(v[0]) < 0; })) out.push({ level: 'error', msg: 'Reflective vinyl comes in ' + sixOf() + '. Pick one of those for the vinyl colour.' });
       return out;
     },
-    sizeText: function (s) { return s.h_h * 10 + ' mm digits' + (s.pos.indexOf('Roof') > -1 ? ', roof ' + parseInt(s.rh, 10) * 10 + ' mm' : ''); },
+    sizeText: function (s, api) { var d = F.isCut(s) ? null : this.dims(s, api); return s.h_h * 10 + ' mm digits' + (d ? ' on a panel ' + Math.round(d[0]) + ' × ' + Math.round(d[1]) + ' mm' : '') + (s.pos.indexOf('Roof') > -1 ? ', roof ' + roofH(s) * 10 + ' mm' : ''); },
     note: function (s) { return s.pos.length + ' NUMBER' + (s.pos.length === 1 ? '' : 'S') + ' PER VEHICLE'; },
     /* how tall the letters of the extra line are drawn, in mm */
     lineCap: function (s, api) { var L = fleetLine(s); return L ? Math.min(s.h_h * 3, this.dims(s, api)[0] * .86 / (D.measure(L, 'Barlow', 100) / 100) * D.cap('Barlow')) : 0; },
     props: function (s, api, E) {
-      var n = E.length * s.pos.length, self = this, roofed = function (st) { return parseInt(st.rh, 10) / st.h_h; }, sides = function (st) { return st.pos.some(function (p) { return p !== 'Roof'; }); };
+      var n = E.length * s.pos.length, self = this, roofed = function (st) { return roofH(st) / st.h_h; }, sides = function (st) { return st.pos.some(function (p) { return p !== 'Roof'; }); };
       /* every number the same? Then once. A line of their list can have its own height, font, places or background: then each size and the numbers it is for */
       var by = function (f) {
         var K = [], G = {}, A = E.length ? E : [{ c: [] }]; A.forEach(function (e) { var v = f(mine(s, e)); if (!v) return; if (!G[v]) { G[v] = []; K.push(v); } G[v].push(e.c[0]); });
@@ -541,7 +566,7 @@
       };
       var shiny = F.isCut(s) && (E.length ? E : [{}]).some(function (e) { var o = e.over || {}; return (o.film || s.film) !== PLAIN; });
       var panel = function (st, k) { var d = self.dims(st, api); return d.map(function (v) { return Math.round(+(v * k).toFixed(2)); }).join(' x '); }, size = by(function (st) { return !F.isCut(st) && sides(st) ? panel(st, 1) : ''; }), roof = by(function (st) { return !F.isCut(st) && has(st, 'Roof') ? panel(st, roofed(st)) : ''; });
-      return { Positions: s.pos.join(', ') + (n > 1 ? ' (' + n + ' numbers in all)' : ''), 'Digit height (mm)': s.h_h * 10, 'Roof digit height (mm)': s.pos.indexOf('Roof') > -1 ? parseInt(s.rh, 10) * 10 : '', Font: s.font, 'Panel size (mm)': size, 'Roof panel size (mm)': roof, Material: size || roof ? 'Printed vinyl, rounded corners' : '', 'Extra line': fleetLine(s),
+      return { Positions: s.pos.join(', ') + (n > 1 ? ' (' + n + ' numbers in all)' : ''), 'Digit height (mm)': s.h_h * 10, 'Roof digit height (mm)': s.pos.indexOf('Roof') > -1 ? roofH(s) * 10 : '', Font: s.font, 'Panel size (mm)': size, 'Roof panel size (mm)': roof, Material: size || roof ? 'Printed vinyl, rounded corners' : '', 'Extra line': fleetLine(s),
         'Extra line letter height (mm)': by(function (st) { var h = self.lineCap(st, api); return h ? (sides(st) ? Math.round(h) : '') + (has(st, 'Roof') ? (sides(st) ? ', on the roof ' : 'on the roof ') + Math.round(h * roofed(st)) : '') : ''; }), Vinyl: !F.isCut(s) ? '' : s.film === DOORS ? 'Reflective on the doors, standard vinyl on every other place' : s.film === SHINE && has(s, 'Back') && !vinyl(s, 'Back')[1] ? 'Reflective, standard vinyl on the back' : s.film,
         'Vinyl colour': !shiny ? '' : E.some(function (e) { return e.over; }) ? by(tint) : tint(s) };
     },
@@ -612,15 +637,15 @@
     cut: { col: 'Black', rate: .01, min: 3, noText: 'Just the words and numbers, cut from one colour of vinyl, no QR code' },
     mid: [
       { t: 'chips', id: 'qr', label: 'QR code', v: 'No QR', opts: ['No QR', 'Add a QR code'], when: function (s) { return !F.isCut(s); }, help: 'Optional. Printed stickers only.' },
-      { t: 'text', id: 'url', label: 'QR link', v: '', max: 200, ph: 'https://brightbuild.co.uk/feedback', rule: 'url', when: driveQR, help: function (s) { return s.nums === NONE && isNotice(s) ? 'Every code opens this link.' : 'Each code adds its own fleet number to the link (…`?id=VAN 12`), so you know which vehicle it was. With No numbers every code opens the same link.'; } }
+      { t: 'text', id: 'url', label: 'QR link', v: '', max: 200, ph: 'https://brightbuild.co.uk/feedback', rule: 'url', when: driveQR, help: function (s) { return s.nums === NONE ? 'Every code opens this link.' : 'The fleet number is printed on every sticker. The code also adds it to the link (…`?id=VAN 12`), which only helps if your page reads it. Does each vehicle have its own link? Put those in your list.'; } }
     ],
-    list: Object.assign({}, FLEET, { modes: [RUN, LIST, NONE], label: 'Fleet numbers', help: function (s) { return isNotice(s) ? 'No numbers: every sticker is the same. With numbers, each vehicle’s own one stands small under the words.' : 'No numbers: every sticker is the same, without the “Quote 101” line.'; } }),
+    list: Object.assign({}, FLEET, OWNLINK, { modes: [RUN, LIST, NONE], label: 'Fleet numbers', help: function (s) { return isNotice(s) ? 'No numbers: every sticker is the same. With numbers, each vehicle’s own one stands small under the words.' : 'No numbers: every sticker is the same, without the “Quote 101” line.'; } }),
     sizes: { 'Standard': [300, 150] }, widths: { min: 15, max: 58, cm: true }, sayInk: true,
     mats: { 'Outdoor vinyl, laminated': [1, 'Made for outdoors'], 'Magnetic': [1.6, 'Moves between vehicles'] },
     colours: [['bg', 'Background', 'Safety Yellow'], ['ink', 'Text', 'Black']],
     rate: .012, minEach: 3,
     check: function (s, api, E) {
-      var out = E.some(function (e) { var st = F.at(s, e); return driveQR(st) && !String(st.url).trim(); }) ? [{ level: 'error', msg: 'Add the link for the QR code, or pick No QR.' }] : [];
+      var out = E.some(function (e) { var st = F.at(s, e); return driveQR(st) && !String(st.url).trim() && !F.own(e); }) ? [{ level: 'error', msg: 'Add the link for the QR code, or pick No QR.' }] : [];
       if (!isNotice(s)) return out;
       if (s.say === SPEED && String(s.mph).trim() && !(/^\d+$/.test(String(s.mph).trim()) && +s.mph >= 20 && +s.mph <= 70)) out.push({ id: 'mph', near: true, level: 'error', msg: 'Enter a whole number from 20 to 70.' });
       var W = s.sz_w * 10, H = W / 2, b = driveBox(s, W, H), t = underIt(E[0] || { c: [] }, s), cap = notice(s, b.tw, H * (t ? .62 : .78)).cap, low = Math.min(H * .085, D.cap('Barlow') * b.tw / (D.measure(t, 'Barlow', 100) / 100));
@@ -632,38 +657,39 @@
     props: function (s) {
       var n = isNotice(s), b = n && driveBox(s, 200, 100), R = n && notice(s, b.tw, String(s.small || '').trim() || s.nums !== NONE ? 62 : 78).rows;
       var thin = n ? (underIt({ c: [s.nums === NONE ? '' : '1'] }, s) ? ['the small line'] : []) : (s.nums === NONE ? [] : ['the Quote line']).concat(String(s.web || '').trim() ? 'the website' : []);
-      return { Words: n ? R.join(' ') : '', 'On rows': n && R.length > 1 ? R.join(' / ') : '', 'Small line under it': n ? String(s.small || '').trim() : '', Heading: n ? '' : s.head, Phone: n ? '' : s.phone, Website: n ? '' : s.web, 'QR link': driveQR(s) ? s.url + (s.nums === NONE ? '' : ' (+ ?id=fleet number)') : '', Font: F.isCut(s) ? BLACK + (thin.length ? ', ' + thin.join(' and ') + ' in Barlow Condensed Bold' : '') : '' };
+      return { Words: n ? R.join(' ') : '', 'On rows': n && R.length > 1 ? R.join(' / ') : '', 'Small line under it': n ? String(s.small || '').trim() : '', Heading: n ? '' : s.head, Phone: n ? '' : s.phone, Website: n ? '' : s.web, 'QR link': driveQR(s) && String(s.url).trim() ? s.url + (s.nums === NONE ? '' : ' (+ ?id=fleet number)') : '', Font: F.isCut(s) ? BLACK + (thin.length ? ', ' + thin.join(' and ') + ' in Barlow Condensed Bold' : '') : '' };
     },
     face: function (e, s, api, W, H) {
       var ink = F.ink(s, api, 'ink'), b = driveBox(s, W, H), q = b.q, qs = b.qs, qx = b.qx, tw = b.tw, cx = b.cx;
       drive.say = s.say;
       if (isNotice(s)) {
         var t = underIt(e, s), N = notice(s, tw, H * (t ? .62 : .78)), y = H * (t ? .42 : .5) - N.cap * N.sum / 2;
-        return N.rows.map(function (r, i) { var h = N.cap * (N.k[i] || 1), o = F.T(cx, y + h / 2, r, tw * 1.01, h, ink, BLACK); y += h + N.cap * N.gap; return o; }).join('') + F.T(cx, H * .86, t, tw, H * .085, ink) + (q ? F.qr(qx, (H - qs) / 2, qs, F.link(s.url, e.c[0]), '#111418') : '');
+        return N.rows.map(function (r, i) { var h = N.cap * (N.k[i] || 1), o = F.T(cx, y + h / 2, r, tw * 1.01, h, ink, BLACK); y += h + N.cap * N.gap; return o; }).join('') + F.T(cx, H * .86, t, tw, H * .085, ink) + (q ? F.qr(qx, (H - qs) / 2, qs, F.codeOf(e, s.url), '#111418') : '');
       }
-      return F.rows([[.18, .13, s.head, 'Archivo Black'], [.44, .17, 'CALL ' + (s.phone || '0800 123 4567'), 'Archivo Black'], [.7, .15, s.nums === NONE ? '' : 'QUOTE ' + (e.c[0] || 'VAN 101')], [.88, .08, s.web]], cx, tw, 0, H, ink) + (q ? F.qr(qx, (H - qs) / 2, qs, F.link(s.url, e.c[0]), '#111418') : '');
+      return F.rows([[.18, .13, s.head, 'Archivo Black'], [.44, .17, 'CALL ' + (s.phone || '0800 123 4567'), 'Archivo Black'], [.7, .15, s.nums === NONE ? '' : 'QUOTE ' + (e.c[0] || 'VAN 101')], [.88, .08, s.web]], cx, tw, 0, H, ink) + (q ? F.qr(qx, (H - qs) / 2, qs, F.codeOf(e, s.url), '#111418') : '');
     }
   });
 
   /* ---------- 3. Vehicle check QR tags ---------- */
   F.register('vehicle-check-qr', {
     name: 'Vehicle check QR stickers', group: GF, word: 'sticker',
-    facts: 'A QR sticker in every cab that opens your daily walkaround or defect form · each code can carry that vehicle’s fleet number, or leave the numbers off',
+    facts: 'A QR sticker in every cab that opens your daily walkaround or defect form · the fleet number on every sticker, or leave the numbers off',
     tile: 'Daily check QR codes, one per vehicle',
     top: [
-      { t: 'text', id: 'url', label: 'Your check form link', v: '', max: 200, ph: 'https://forms.office.com/…', req: true, reqName: 'the link to your check form', rule: 'url', help: 'Each code adds its own fleet number to the link (…`?id=VAN 12`), so every check is logged against the right vehicle. With No numbers every sticker opens the same link.' },
+      { t: 'text', id: 'url', label: 'Your check form link', v: '', max: 200, ph: 'https://forms.office.com/…', req: function (s, api) { var E = VED.products['vehicle-check-qr'].list(s, api); return !E.length || !E.every(F.own); }, reqName: 'the link to your check form', rule: 'url', help: function (s) { return s.nums === F.NONE ? 'Every sticker opens this link.' : 'The fleet number is printed on every sticker. The code also adds it to the link (…`?id=VAN 12`), which only helps if your form reads it. Google Forms doesn’t, so ask for the vehicle in your form. Does each vehicle have its own link? Put those in your list.'; } },
       { t: 'text', id: 'cta', label: 'Heading', v: 'DAILY WALKAROUND CHECK', max: 28 },
       { t: 'text', id: 'biz', label: 'Company name', opt: true, v: '', max: 30, ph: 'Bright Build Ltd' }
     ],
-    list: Object.assign({}, FLEET, { modes: [RUN, LIST, F.NONE], label: 'Fleet numbers', help: 'No numbers: every sticker is the same, with no number printed on it.' }),
+    list: Object.assign({}, FLEET, OWNLINK, { modes: [RUN, LIST, F.NONE], label: 'Fleet numbers', help: 'No numbers: every sticker is the same, with no number printed on it.' }),
     sizes: { 'Standard': [70, 100] }, widths: { min: 50, max: 150 },
     mats: { 'Laminated vinyl': [1, 'Dashboard or door frame'] },
-    colours: [['bg', 'Heading band', 'Navy']],
+    colours: [['bg', 'Heading band', 'Navy', 'print', function (s) { return !!String(s.cta).trim(); }]],
     bg: function () { return '#FFFFFF'; }, rate: .04, minEach: .8, codes: function (s) { return s.url; },
     face: function (e, s, api, W, H) {
-      var acc = api.colour(s.bg, 'print').hex, n = e.c[0] || '', q = W * (n ? .7 : .78), o = '<rect width="' + W + '" height="' + H * .18 + '" fill="' + acc + '"/>';
-      o += T(W / 2, H * .09, s.cta, W * .88, H * .06, F.inkOn(acc), 'Barlow') + F.qr((W - q) / 2, H * .22, q, F.link(s.url, n));
-      return o + (n ? T(W / 2, H * .22 + q + H * .07, n, W * .8, H * .07, '#111418', 'Archivo Black') : '') + T(W / 2, H * .93, [e.c[1], s.biz].filter(Boolean).join(' · '), W * .86, H * .035, '#4A4F54', 'Barlow');
+      /* without a heading there is no band, and the code moves up into its place */
+      var acc = api.colour(s.bg, 'print').hex, n = e.c[0] || '', q = W * (n ? .7 : .78), o = F.band(s.cta, W, H * .18, H, acc), y = o ? H * .22 : H * .12;
+      o += T(W / 2, H * .09, s.cta, W * .88, H * .06, F.inkOn(acc), 'Barlow') + F.qr((W - q) / 2, y, q, F.codeOf(e, s.url));
+      return o + (n ? T(W / 2, y + q + H * .07, n, W * .8, H * .07, '#111418', 'Archivo Black') : '') + T(W / 2, H * .93, [F.word(e, 1), s.biz].filter(Boolean).join(' · '), W * .86, H * .035, '#4A4F54', 'Barlow');
     }
   });
 
@@ -683,7 +709,7 @@
     tile: 'Height notices for the cab, in feet and inches with metres',
     top: [
       { t: 'info', html: 'Most vehicles over 3 m tall need their travelling height shown in the cab in feet and inches, in figures at least 40 mm tall. Measure with the body, load and any roof kit fitted, and never round down.' },
-      { t: 'text', id: 'm', label: 'Travelling height in metres', v: '', demo: '3.60', ph: '3.60', max: 5, rule: 'metres', help: 'Used for every sticker, unless your list gives each vehicle its own height.',
+      { t: 'text', id: 'm', label: 'Travelling height in metres', v: '', demo: '3.60', ph: '3.60', max: 5, rule: 'metres', reqName: 'the travelling height', help: 'Used for every sticker, unless your list gives each vehicle its own height.',
         req: function (s, api) { return VED.products['cab-height'].list(s, api).some(function (e) { return !e.c[1]; }); } }   /* not asked for when every line has its own */
     ],
     list: { modes: [SAME, LIST], label: 'Heights', cols: ['Fleet number', 'Height in metres'], rules: ['num', 'metres'], need: [true, false], say: function (e, s) { var m = height(e, s); return e.c[0] ? [e.c[0], feet(m), m.toFixed(2) + ' m'] : []; }, ph: '101, 3.60\n102, 3.85\n115, 4.10', nn: '5', help: 'One height for all, or a list with each vehicle’s own.' },
@@ -693,7 +719,7 @@
     cut: { col: 'Black', rate: .012, min: 2, withText: 'Printed on a yellow or coloured notice', noText: 'Just the words and figures, cut from one colour of vinyl, straight onto the cab header' },
     rate: .015, minEach: 2,
     props: function (s, api, E) { var m = height(E[0] || { c: [] }, s), one = E.every(function (e) { return height(e, s) === m; }); return { "Travelling height": !one ? 'Each vehicle’s own, see the list' : m ? m.toFixed(2) + " m" : String(s.m || ""), "Feet and inches": one && m ? feet(m) : "" }; },  /* the height itself was missing from orders (2026-11-27) */
-    check: function (s, api, E) { return E.some(function (e) { return !height(e, s); }) ? [{ level: 'error', msg: 'Every height must be a number in metres, like 3.60.' }] : []; },
+    check: function (s, api, E) { return E.some(function (e) { return !height(e, s); }) ? [{ level: 'error', quiet: true, msg: 'Every height must be a number in metres, like 3.60.' }] : []; },
     face: function (e, s, api, W, H) {
       var ink = F.ink(s, api, 'ink'), m = height(e, s), at = e.c[0] ? [.115, .375, .698] : [.17, .44, .773];   /* no fleet number: the rest sits in the middle */
       return T(W / 2, H * at[0], 'MAXIMUM TRAVELLING HEIGHT', W * .9, H * .06, ink, 'Barlow') + (m ? tallFeet(W / 2, H * at[1], m, W * .92, H * .36, ink) : T(W / 2, H * at[1], '? ft ? in', W * .92, H * .36, ink, 'Anton')) +

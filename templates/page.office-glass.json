@@ -16,7 +16,7 @@
           "type": "stack_item",
           "settings": {
             "title": "Measuring and advice",
-            "line": "We check every door and screen and tell you what needs marking.",
+            "line": "We measure every door and screen, and point out the glass people are likely to walk into.",
             "worth": "included",
             "included": true
           }
@@ -25,7 +25,7 @@
           "type": "stack_item",
           "settings": {
             "title": "Design to match your brand",
-            "line": "Frosted bands with your logo or name cut out, in place of plain dots.",
+            "line": "Frosted bands with your logo or name, cut out or in colour, in place of plain dots.",
             "worth": "included",
             "included": true
           }
@@ -59,7 +59,7 @@
           "type": "price_band",
           "settings": {
             "name": "BRANDED FROST BAND",
-            "examples": "Frosted band with your logo or name cut out",
+            "examples": "Frosted band with your logo or name, cut out or in colour",
             "badge": "MOST POPULAR"
           }
         },

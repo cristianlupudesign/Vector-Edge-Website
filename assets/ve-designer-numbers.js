@@ -11,7 +11,6 @@
    italic, GT-R arrow panel, E36 race plate, rally plate, Mustang panel).
    Not the Vector Edge 'race-numbers' designer in products-4, which draws
    a flat number without a car.
-   PRICING in `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';

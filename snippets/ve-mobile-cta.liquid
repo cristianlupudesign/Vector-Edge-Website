@@ -14,7 +14,7 @@
 {%- assign ve_own_form = false -%}
 {%- if product.type == 'Design Services' -%}
   {%- assign ve_own_form = true -%}{%- assign ve_wa_text = product.title | prepend: 'Hi Vector Edge, I have a question about your ' | append: '.' -%}
-{%- elsif page.handle contains 'quote' -%}{%- assign ve_own_form = true -%}{%- endif -%}
+{%- elsif page.handle contains 'quote' or collection.handle == 'design-services' -%}{%- assign ve_own_form = true -%}{%- endif -%}
 {%- if page.handle == 'van-that-sells' or page.handle == 'shop-window-graphics' or page.handle == 'office-glass' or page.handle == 'hoarding-graphics' -%}{%- assign ve_mockup_url = '#vts-form' -%}{%- elsif page.handle contains 'vehicle-graphics-' -%}{%- assign ve_mockup_url = '/pages/get-a-quote?service=van' -%}{%- else -%}{%- assign ve_mockup_url = '/pages/get-a-quote' -%}{%- endif -%}
 
 {%- unless request.page_type == 'cart' -%}

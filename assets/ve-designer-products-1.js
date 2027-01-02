@@ -1,7 +1,6 @@
 /* ============================================================
    VECTOR EDGE - DESIGNER PRODUCTS 1/3: WINDOWS AND SHOPFRONT
    Rules: docs/ve-product-rules.md. Cut work <= 58 cm, print <= 130 cm, print with a laminate <= 74 cm.
-   PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -381,9 +380,10 @@
     return o;
   };
   var stackMeta = function (z) { return '≈ ' + Math.round(z.W) + ' × ' + Math.round(z.H) + ' cm · ' + (z.L.length === 1 ? '1 line' : z.L.length + ' lines') + (z.A ? z.L.length > 1 ? ', the first arched' : ', arched' : '') + (z.S ? ', a list of ' + z.S.n : '') + (z.ld ? ' and logo' : ''); };
-  var stackCheck = function (z) {
+  /* w, h = the largest piece, in cm, that goes on the glass in the photo at its real size */
+  var stackCheck = function (z, w, h) {
     var out = [], l = Math.round(Math.max(z.W, z.H));
-    if (l > 61) out.push({ level: 'info', msg: 'About ' + l + ' cm long, so it comes rolled up. Delivery costs the same.' });
+    if (l > 61) out.push({ level: 'info', msg: 'About ' + l + ' cm long, so it comes rolled up. Delivery costs the same.' + (z.W > w || z.H > h ? ' In the picture it’s shown smaller, to fit that glass.' : '') });
     if (Math.min(z.W, z.H) > WL_MAX) out.push({ level: 'info', msg: 'Over ' + WL_MAX + ' cm both ways, so each line comes as its own piece' + (z.S && Math.min(z.S.W, z.S.H) <= WL_MAX ? ', and the list in one,' : '') + ' for you to line up on the glass.' });
     return out;
   };
@@ -425,7 +425,7 @@
     /* text .012/cm2 of each line's box (lettering is mostly air); a logo is denser, .020 like a solid decal. PRICE IS A FIRST PASS */
     unit: function (s, api) { var z = this.zone(s, api); return Math.max(12, stackArea(z, .012, .020) * prem(api.colour(s.col))) + (z.A ? ARCH_ADD : 0); },
     check: function (s, api) {
-      var z = this.zone(s, api), out = stackCheck(z), A = z.A, T = listed(s) ? api.lines(s.svc) : [], long = T.filter(function (t) { return t.length > 40; })[0], h;
+      var z = this.zone(s, api), out = stackCheck(z, 193, 140), A = z.A, T = listed(s) ? api.lines(s.svc) : [], long = T.filter(function (t) { return t.length > 40; })[0], h;
       if (A && Math.min(A.W, A.H) > CUT) { h = archMax(s); out.push({ id: 'arc', near: true, level: 'error', msg: 'This arch is ' + Math.round(A.H) + ' cm high, and the whole curve has to fit our ' + CUT + ' cm cutter. <button type="button" class="ved-link" data-preset="ln1" data-v="' + h + '">Make line 1 ' + h + ' cm tall</button>, or pick a lower arch.' }); }
       if (noLogo(s) && ARCS.indexOf(s.arc) > 0 && !A && tidy(s.l1)) out.push({ id: 'arc', near: true, level: 'info', msg: 'An arch needs a name of 3 letters or more, so this one stays straight. Nothing is added for it.' });
       if (T.length > MOST) out.push({ id: 'svc', near: true, level: 'error', msg: 'A list can have up to ' + MOST + ' lines and yours has ' + T.length + '. Take ' + (T.length - MOST) + ' out, or make them a second design with “Add This and Do Another”.' });
@@ -506,7 +506,7 @@
       { t: 'font', id: 'font', label: 'Font', v: 'Barlow' },
       { t: 'colour', id: 'col', label: 'Vinyl colour', v: 'White', help: 'White shows best on a dark window, black on a bright one.' },
       { t: 'size', id: 'sz', label: 'Width', fields: [{ k: 'w', l: 'Width', v: 35, min: 25, max: CUT, why: 'the widest we cut this' }], help: function (s) { var r = VED.products['opening-hours'].real(s); return 'At ' + s.sz_w + ' cm wide it comes out about ' + r.h + ' cm tall, with capitals ' + r.cap + ' cm tall' + (r.low ? ' in the hours and ' + r.low + ' cm in the lines under them' : '') + '. As a guide, 5 cm reads from the pavement and 2 to 3 cm from a doorway. Up to 58 cm wide.'; } },
-      GLASS, { t: 'qty', v: 1 }, { t: 'confirm', id: 'ok', text: function (s) { return adds(s, LOGO_ON) ? LOGOOK : SPELL.text; } }
+      GLASS, { t: 'qty', v: 1 }, { t: 'confirm', id: 'ok', text: function (s) { return 'These are my opening times. ' + (adds(s, LOGO_ON) ? LOGOOK : SPELL.text); } }   /* the times start filled in, so they are asked for here */
     ]),
     rows: function (s) { return D.hours(s.hrs, s.lay !== 'List', s.clock === '24 hour'); },
     /* name, hours and extra line in units where the full width is 284, the middle at 292, 200 */
@@ -597,7 +597,7 @@
     zone: function (s, api) { return stack(s, api.file('logo')); },
     /* .028/cm2 of each line's box and of the logo. PRICE IS A FIRST PASS */
     unit: function (s, api) { return Math.max(14, stackArea(this.zone(s, api), .028, .028)); },
-    check: function (s, api) { return stackCheck(this.zone(s, api)); },
+    check: function (s, api) { return stackCheck(this.zone(s, api), 120, 95); },
     meta: function (s, api) { return stackMeta(this.zone(s, api)); },
     props: function (s, api) { var o = stackProps(s, this.zone(s, api)); o.Film = 'Etched-glass film'; o.Fitted = VED.fitted(s.glass); return o; },
     /* Drawn over a lit room: the decal is the room blurred and whitened, which is what etch film does. */
@@ -672,7 +672,8 @@
     props: function (s) { var w = Math.round(s.sz_w * 10), h = Math.round(s.sz_h * 10); return { 'Glass size (mm)': w + ' x ' + h + ', film cut 2 mm smaller all round (' + (w - 4) + ' x ' + (h - 4) + ')', Pattern: s.pat, 'Lines run': isTall(s) && PAT[s.pat] ? s.run.toLowerCase() : '', 'Pattern description': isCustom(s) ? s.cdesc : '', 'Cut-out wording': s.band, Font: s.band ? s.font : '', 'Wording letter height (mm)': s.band ? Math.round(this.wordCap(s) * 10) : '', Position: s.band ? s.pos : '', Fitted: s.band ? VED.fitted(s.glass) : '' }; },
     /* The pane sits between two frames over a lit room: film = blurred + whitened, cut lines and wording = clear glass. */
     draw: function (s) {
-      var r = isTall(s) ? D.box(s.sz_w, s.sz_h, 470, 300, 292, 180) : D.box(s.sz_w, s.sz_h, 470, 250, 292, 170), wall = '#00205C', edge = '#001538', right = r.x + r.w, bot = isCustom(s) ? 'CUSTOM PATTERN · WE DRAW IT UP AND SEND A PROOF' : 'SHOWN ON GLASS WITH A LIT ROOM BEHIND';
+      var H = Math.min(300, 331 - 28 * D.big);   /* tall glass: room under it for the width and the caption, which are bigger on a phone */
+      var r = isTall(s) ? D.box(s.sz_w, s.sz_h, 470, H, 292, 30 + H / 2) : D.box(s.sz_w, s.sz_h, 470, 250, 292, 170), wall = '#00205C', edge = '#001538', right = r.x + r.w, bot = isCustom(s) ? 'CUSTOM PATTERN · WE DRAW IT UP AND SEND A PROOF' : 'SHOWN ON GLASS WITH A LIT ROOM BEHIND';
       var mask = '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff"/><g color="#000">' + patOn(s, r) + '</g>', slim = r.w < 40 ? 0 : 4;
       if (s.band) { var by = r.y + r.h * { Top: .2, Middle: .5, Bottom: .8 }[s.pos], px = this.wording(s, r); mask += '<rect x="' + r.x + '" y="' + (by - px) + '" width="' + r.w + '" height="' + px * 2 + '" fill="#fff"/>' + D.text(r.x + r.w / 2, by + px * .36, s.band, px, '#000', s.font); }
       return D.frost(mask, false) +
@@ -775,9 +776,8 @@
   });
 
   /* ---------- One-way vision (perforated window film) ----------
-     Glass up to 126 cm wide, so the print (glass + 4 cm) stays within the 130 cm print limit. We laminate up to 74 cm, so laminate is only offered while the
-     print, which is the glass + 4 cm, stays within LAM_MAX cm on the short side; past that the step
-     goes and the order and the price follow. */
+     Glass up to 126 cm on its shorter side, so the print (glass + 4 cm) stays within the 130 cm print limit. We laminate up to 74 cm, so laminate is
+     only offered while the print stays within LAM_MAX cm on the short side; past that the step goes and the order and the price follow. */
   var lamFits = function (s) { return Math.min(s.sz_w, s.sz_h) + 4 <= LAM_MAX; };
   var lamOn = function (s) { return lamFits(s) && s.lam === 'Yes'; };
   VED.register('one-way-vision', {
@@ -787,7 +787,7 @@
       { t: 'upload', id: 'art', label: 'Artwork', req: true, cap: 'Upload artwork', prop: 'Artwork', help: 'Bold shapes and big type work best: half the surface is holes, so fine detail is lost.' },
       { t: 'chips', id: 'use', label: 'What it’s going on', v: 'Shop or office window', opts: ['Shop or office window', 'Vehicle rear window'] },
       { t: 'vehicle', id: 'veh', when: function (s) { return s.use === 'Vehicle rear window'; } },
-      { t: 'size', id: 'sz', label: 'Glass size', fields: [{ k: 'w', l: 'Width', v: 120, min: 20, max: 126, why: 'the widest we make this film (the print adds 2 cm each side, 130 cm in all)', step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 60, min: 20, max: 300, step: .1, slide: 1 }], help: 'Measure the visible glass. Width up to 126 cm in a single piece. We add 2 cm all round to trim on the glass.' },
+      { t: 'size', id: 'sz', label: 'Glass size', pairMax: VED.LIMITS.print - 4, pairVerb: 'make this film', fields: [{ k: 'w', l: 'Width', v: 120, min: 20, max: 300, step: .1, slide: 1 }, { k: 'h', l: 'Height', v: 60, min: 20, max: 300, step: .1, slide: 1 }], help: 'Measure the visible glass. In one piece: one side up to ' + (VED.LIMITS.print - 4) + ' cm, the other up to 300 cm. We add 2 cm all round to trim on the glass.' },
       { t: 'chips', id: 'lam', label: 'Clear laminate', v: 'Yes', opts: ['Yes', 'No'], when: lamFits, help: 'Stops rain and dirt filling the holes, so you can still see out in the wet. Strongly advised on vehicles. We can laminate glass up to 70 cm on the shorter side.' },
       { t: 'qty', v: 1 }, ARTOK
     ],
@@ -802,18 +802,18 @@
       return out;
     },
     meta: function (s) { return s.sz_w + ' × ' + s.sz_h + ' cm · ' + s.use.toLowerCase() + (lamOn(s) ? ' · laminated' : ''); },
-    props: function (s) { return { 'Going on': s.use, 'Glass size (mm)': Math.round(s.sz_w * 10) + ' x ' + Math.round(s.sz_h * 10), 'Print size (mm)': Math.round(s.sz_w * 10 + 40) + ' x ' + Math.round(s.sz_h * 10 + 40), 'Clear laminate': lamOn(s) ? 'Yes' : lamFits(s) ? 'No' : 'No, over 74 cm', Fit: 'Outside of the glass' }; },
+    props: function (s) { return { 'Going on': s.use, 'Glass size (mm)': Math.round(s.sz_w * 10) + ' x ' + Math.round(s.sz_h * 10), 'Print size (mm)': Math.round(s.sz_w * 10 + 40) + ' x ' + Math.round(s.sz_h * 10 + 40), 'Clear laminate': lamOn(s) ? 'Yes' : lamFits(s) ? 'No' : 'No, the glass is over 70 cm on its shorter side', Fit: 'Outside of the glass' }; },
     /* the whole print as the street sees it, or half and half with the view out */
     photoLabel: 'From outside', flatLabel: 'Half outside, half inside',
     photo: function (s, api) { return '<svg viewBox="0 0 600 400" role="img" aria-label="One-way vision from outside">' + this.draw(s, api, true) + '</svg>'; },
     draw: function (s, api, out) {
-      var r = D.box(s.sz_w, s.sz_h, 440, 240, 292, 170), f = api.file('art'), half = out ? r.w : r.w / 2, o = D.frame(false);
+      var r = D.box(s.sz_w, s.sz_h, 440, 240, 292, 170), f = api.file('art'), half = out ? r.w : r.w / 2, name = f ? f.name : 'YOUR ARTWORK', o = D.frame(false);
       o += '<defs><pattern id="vedperf" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.7" fill="#000"/></pattern><clipPath id="vedowl"><rect x="' + r.x + '" y="' + r.y + '" width="' + half + '" height="' + r.h + '"/></clipPath><clipPath id="vedowr"><rect x="' + (r.x + half) + '" y="' + r.y + '" width="' + half + '" height="' + r.h + '"/></clipPath></defs>';
       /* left half: what the street sees. right half: what you see from inside. */
-      o += '<g clip-path="url(#vedowl)"><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff"/>' + (f && f.url ? D.image(f, r) : D.text(r.x + r.w / 2, r.y + r.h / 2 + 8, f ? f.name : 'YOUR ARTWORK', 24, 'rgba(14,24,38,.35)', 'Barlow')) + '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="url(#vedperf)" opacity=".28"/></g>';
+      o += '<g clip-path="url(#vedowl)"><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#fff"/>' + (f && f.url ? D.image(f, r) : D.text(r.x + half / 2, r.y + r.h / 2 + 8, name, D.fit(name, 'Barlow', half - 12, 24), 'rgba(14,24,38,.35)', 'Barlow')) + '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="url(#vedperf)" opacity=".28"/></g>';
       if (!out) o += '<g clip-path="url(#vedowr)"><svg x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">' + D.SCENE + '</svg><rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="#000" opacity=".32"/></g>';
       if (!out) o += '<path d="M' + (r.x + half) + ' ' + (r.y - 8) + 'v' + (r.h + 16) + '" stroke="#E5E521" stroke-width="2" stroke-dasharray="6 4"/>';
-      return o + D.known(10, r.x - 26, r.y + r.h, r.k) + D.note('FROM OUTSIDE', r.y - 12, false, r.x + half / 2) + (out ? '' : D.note('FROM INSIDE', r.y - 12, false, r.x + half * 1.5)) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, s.sz_w + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, s.sz_h + ' CM');
+      return o + D.known(10, r.x - 26 - Math.max(0, 28 * D.big - r.w / 2), r.y + r.h, r.k) + D.note('FROM OUTSIDE', r.y - 12, false, r.x + half / 2) + (out ? '' : D.note('FROM INSIDE', r.y - 12, false, r.x + half * 1.5)) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, s.sz_w + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, s.sz_h + ' CM');
     }
   });
 })(window.VED);

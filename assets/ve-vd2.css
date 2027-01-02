@@ -35,19 +35,8 @@
 .vd2-wait :is(.vd2-tip, .vd2-near) { visibility: hidden; }
 .vd2-wait .v4-views { min-height: 3.7rem; }   /* room for the Side and Front tabs, so the steps don't move when they come */
 
-/* ---------- start: the name, then a trade ---------- */
+/* ---------- start: the name ---------- */
 .vd2-under { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.6rem; }
-.vd2-topen { width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
-.vd2-tgo { text-decoration: underline; text-underline-offset: .3rem; }
-.vd2-topen:hover .vd2-tgo { color: rgb(var(--color-foreground)); }
-.vd2 .vd2-trades:not(.open) .vd2-tiles { display: none; }
-.vd2-tiles { display: grid; grid-template-columns: repeat(var(--c, auto-fit), minmax(var(--least, 9.6rem), 1fr)); gap: 1rem; }
-.vd2-tiles[data-c] { --least: 0; }
-.vd2-tile { display: grid; align-content: start; min-width: 0; margin: 0; padding: 0; border: 1px solid transparent; border-radius: var(--ve-radius-button); overflow: hidden; background: var(--ve-btn2); color: var(--ve-on-btn2); font: 600 1.5rem/1.2 var(--font-body-family); letter-spacing: 0; text-align: center; cursor: pointer; transition: background-color .2s var(--ve-ease); }
-.vd2-tile:hover { background: var(--ve-btn2-over); }
-.vd2-tile .p { display: block; aspect-ratio: 2; background: #E9EDF6 no-repeat 0 0 / 800% 100%; }
-.vd2-tile .n { display: block; padding: .9rem .3rem; white-space: nowrap; }
-.vd2-tile[aria-pressed="true"] { border-color: var(--ve-accent); box-shadow: inset 0 0 0 1px var(--ve-accent); }
 
 /* ---------- 02 vehicle ---------- */
 .vd2-size, .vd2-more { display: grid; gap: 1.2rem; }
@@ -150,9 +139,8 @@
 .vd2-nopic p:last-child { margin: 1.6rem 0 0; }
 .vd2 .vd2-nopic .ved-btn { width: auto; }
 
-@media (max-width: 749px) { .vd2-tile { font-size: 1.4rem; } .vd2 .vd2-plats { gap: .6rem; } .vd2 .vd2-plat { --ps: .7rem; font-size: 1.5rem; } }
-@media (pointer: coarse) { .vd2-wait .v4-views { min-height: 4.5rem; } .vd2 :is(.vd2-topen, #vd2-share) { min-height: 4.4rem; } .vd2 .vd2-topen { margin: -.8rem 0; } .vd2-under { align-items: center; } }
-@media (prefers-reduced-motion: reduce) { .vd2-tile { transition: none; } }
+@media (max-width: 749px) { .vd2 .vd2-plats { gap: .6rem; } .vd2 .vd2-plat { --ps: .7rem; font-size: 1.5rem; } }
+@media (pointer: coarse) { .vd2-wait .v4-views { min-height: 4.5rem; } .vd2 #vd2-share { min-height: 4.4rem; } .vd2-under { align-items: center; } }
 
 /* ---------- the named kits as large pictures, under the designer ---------- */
 .vd2-kits { padding-top: 4rem; }

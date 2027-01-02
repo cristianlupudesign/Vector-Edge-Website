@@ -235,7 +235,7 @@
             "number": "01",
             "name": "Vans & Vehicles",
             "price_from": "From £49",
-            "price_note": "lettering kits, delivered",
+            "price_note": "lettering kits, plus £5.99 delivery",
             "description": "Or the full van package, designed, made and fitted at your address: free mockup and price within 2 working days. Three or more matching vans: 10% off.",
             "features": "Name, phone & services\nFitted at your address\nFree mockup first",
             "cta_label": "Van prices",
@@ -343,7 +343,7 @@
         "w1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/ve-voltorb-rear.jpg",
+            "image": "shopify://shop_images/ve-voltorb-van-rear.jpg",
             "caption": "Voltorb Electrical"
           }
         },
@@ -505,8 +505,8 @@
         "heading": "Frequently asked",
         "intro": "What customers usually want to know before booking.",
         "open_first": true,
-        "cta_text": "Question not covered? Ask when you request your mockup.",
-        "cta_label": "Get a Free Mockup",
+        "cta_text": "",
+        "cta_label": "",
         "cta_url": "/pages/get-a-quote",
         "padding_top": 64,
         "padding_bottom": 64
@@ -677,10 +677,10 @@
             "detail": "Three lines: name, phone, website. You fit it yourself",
             "amount": 49,
             "prefix": "",
-            "unit": "delivered, you fit it yourself",
+            "unit": "plus delivery, you fit it yourself",
             "link": "/pages/van-designer?kit=minimal",
             "link_label": "See the kit",
-            "after": "Cut vinyl, ready to stick on. Delivery is included."
+            "after": "Cut vinyl, ready to stick on. Delivery is £5.99, free from £50."
           }
         },
         "v2": {
@@ -692,7 +692,7 @@
             "amount": 169,
             "prefix": "",
             "unit": "delivered, you fit it yourself",
-            "link": "/pages/van-designer",
+            "link": "/pages/van-designer?on=small-van",
             "link_label": "Design yours",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
@@ -706,7 +706,7 @@
             "amount": 189,
             "prefix": "",
             "unit": "delivered, you fit it yourself",
-            "link": "/pages/van-designer",
+            "link": "/pages/van-designer?on=medium-panel",
             "link_label": "Design yours",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
           }
@@ -720,7 +720,7 @@
             "amount": 219,
             "prefix": "",
             "unit": "delivered, you fit it yourself",
-            "link": "/pages/van-designer",
+            "link": "/pages/van-designer?on=large-van",
             "link_label": "Design yours",
             "after": "Cut vinyl, ready to stick on. Delivery is included."
           }

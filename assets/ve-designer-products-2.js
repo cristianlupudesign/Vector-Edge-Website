@@ -2,7 +2,6 @@
    VECTOR EDGE - DESIGNER PRODUCTS 2/4: SIGNS, FLOOR, CANVAS
    Rules: docs/ve-product-rules.md. Print <= 130 cm, shaped cuts <= 58 cm.
    Floor graphics and canvas are UPLOAD ONLY: the customer brings finished artwork. Signs take artwork or typed words.
-   PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -30,8 +29,9 @@
     var bw = w * .84 - (side ? q + gap : 0), bh = h * (s.fam === 'Street nameplate' ? .5 : P && !side ? .84 : .74) - (side ? 0 : q + gap);
     if (!L.length) L = WORDS[s.fam][0].split('\n');
     z = VED.lay(L.map(function (l, i) { return [l, big(s) && i ? .55 : 1]; }), bw, bh, 'Barlow');
+    var last = z.rows[z.rows.length - 1], hang = s.fam === 'Street nameplate' && /[gjpqy,;]/.test(last[0]) ? z.px * last[1] * .22 : 0;   /* g and y hang down: letters and tails are centred together, clear of the border */
     z.q = q; z.side = side; z.in = q + gap; z.cap = z.px * D.cap('Barlow');
-    z.x = (w - z.w - (side ? z.in : 0)) / 2; z.y = (h - z.h - (side ? 0 : z.in)) / 2;
+    z.x = (w - z.w - (side ? z.in : 0)) / 2; z.y = (h - z.h - hang - (side ? 0 : z.in)) / 2;
     return z;
   };
   VED.register('small-signage', {
@@ -225,7 +225,7 @@
       o += f && f.url ? D.image(f, p) : D.text(292, p.y + p.h / 2 + 8, 'YOUR PHOTO', 24, 'rgba(14,24,38,.35)', 'Barlow');
       if (B) o += '<rect x="' + r.x + '" y="' + (p.y + p.h) + '" width="' + r.w + '" height="' + (foot + fold) + '" fill="' + B.bg + '"/>' + bandText(B, s.font, r.x + r.w / 2, p.y + p.h, foot, r.k);
       if (s.edge === 'Image wrap') o += '<rect x="' + (r.x + wrap) + '" y="' + (r.y + wrap) + '" width="' + (r.w - wrap * 2) + '" height="' + (r.h - wrap * 2) + '" fill="none" stroke="#E5E521" stroke-dasharray="6 4"/>';
-      return o + D.known(10, r.x - 26, r.y + r.h, r.k / 2.54, ['sheet', 'plug']) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, d[0] + ' IN · ' + Math.round(d[0] * 2.54) + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, d[1] + ' IN');
+      return o + D.known(10, r.x - 26, r.y + r.h, r.k / 2.54, ['sheet', 'plug']) + D.dimH(r.x, r.x + r.w, r.y + r.h + 22, d[0] + ' IN · ' + Math.round(d[0] * 2.54) + ' CM') + D.dimV(r.x + r.w + 20, r.y, r.y + r.h, d[1] + ' IN · ' + Math.round(d[1] * 2.54) + ' CM');
     },
     /* hung on a wall at an angle, true 18 mm deep: same camera for portrait, landscape and square */
     photoLabel: 'On the wall',

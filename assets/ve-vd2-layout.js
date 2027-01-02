@@ -25,7 +25,7 @@
     { k: 'email', n: 'Email', on: false, ph: 'you@yoursite.co.uk', max: 50, icon: 'mail' },
     { k: 'social', n: 'Social handle', on: false, ph: 'yourbusiness', max: 24 },
     { k: 'qr', n: 'QR code', on: false, ph: 'Link it opens (your website if left empty)', max: 120 },
-    { k: 'badges', n: 'Accreditations', on: false, ph: 'Fully insured, Gas Safe registered, Checkatrade', max: 160, hint: 'Type them, or upload the scheme logos you are entitled to use' },
+    { k: 'badges', n: 'Accreditations', on: false, ph: 'Gas Safe registered, Checkatrade', max: 160, hint: 'Type them, or upload the scheme logos you are entitled to use' },
     { k: 'promo', n: 'Highlight badge', on: false, ph: 'Free quotes', max: 22 },
     { k: 'stripeText', n: 'Text in the stripe', on: false, ph: 'Free quotes · Fully insured · Local & reliable', max: 70 },
     { k: 'number', n: 'Race / fleet number', on: false, ph: '27', max: 8, hint: 'Big on the race-style designs, small on the others' }
@@ -67,7 +67,7 @@
   V.flow = function (S, D, B, base, o) {
     var F = S.font, C = S.C, al = o.align || D.align || 'left', nst = D.name || {}, sst = D.sub || {};
     var nF = nst.font && F === D.font ? nst.font : F;   /* a font of its own for the name, until the customer picks one for all */
-    var nameCol = C[nst.role || 'letter'], subCol = C[sst.role || 'letter'], txtCol = C[D.textRole || 'letter'];
+    var nameCol = C[nst.role || 'letter'], subCol = C.tag || C[sst.role || 'letter'], txtCol = C[D.textRole || 'letter'];
     var iconBg = C[D.iconRole || 'accent'], iconFg = V.ink(iconBg), cap = 550 / (o.mm || 1);
     var nH = base.name * (nst.k || 1), sH = base.sub * (sst.k || 1), rH = base.row * (D.rowK || 1);
     var hasName = on(S, 'name'), hasSub = on(S, 'services'), logoMode = on(S, 'logo') ? o.logo || 'none' : 'none';
@@ -107,6 +107,9 @@
 
     B = Object.assign({}, B, { w: Math.max(B.w, 200), h: Math.max(B.h, 80) });
     var total = items.reduce(function (a, it) { return a + it.h + it.gap; }, 0) || 1;
+    /* the tagline at least 1.5 cm high: what stands above it gives way (o.least: that row) */
+    var small = o.least && o.least < B.h / 3 && items.filter(function (it) { return it.k === 'services' && !it.head && it.h * Math.min(o.grow || 1.8, B.h / total) < o.least; })[0];
+    if (small) { total -= small.h; small.h = Math.max(o.least * total / (B.h - o.least), o.least / (o.grow || 1.8)); total += small.h; }
     /* as large as the space allows: up to 1.8x when few lines are on, smaller when many are */
     var k = Math.min(o.grow || 1.8, B.h / total); if (o.flat) k = Math.min(k, cap / nH);
     var lock = null, inner = { x: B.x, w: B.w };
@@ -201,8 +204,58 @@
     var C = S.C, ib = C[D.iconRole || 'accent'];
     return { font: S.font, colour: C[D.textRole || 'letter'], align: D.align === 'center' ? 'center' : 'left', iconBg: ib, iconFg: V.ink(ib), iconShape: D.iconShape, weight: D.textWeight || '700' };
   }
-  /* contact in a panel of its own: big phone, rows, or one line when the panel is low */
+  /* contact in a panel of its own. r.read: where it comes out too small to read from the road (pickup, 4x4, the backs), it is laid out again */
   V.contactEls = function (S, D, r, mm) {
+    var els = contactEls(S, D, r, mm), now = r.read && !els.rh ? legible(els, S, mm, r.read) : 1, lead = D.contact === 'big' && contactKeys(S).length > 1;
+    if (now > .99 && !(r.read && lead && D.phoneBox)) return els;
+    var l = (lead ? leadEls : gridEls)(S, D, r, mm);
+    return now > .99 ? (l[0].fs() > els[0].fs() * 1.25 ? l : els) : legible(l, S, mm, r.read) > now ? l : els;
+  };
+  /* how much of r.read = [phone number, the other lines], the height of the letters in mm, these pieces reach. 1: all of it */
+  function legible(els, S, mm, read) {
+    return ['phone', 'web', 'email', 'social'].reduce(function (m, k) {
+      if (!on(S, k)) return m;
+      var v = val(S, k).replace(/^@/, ''), f = els.reduce(function (a, e) { return e.fs && e.say.indexOf(v) > -1 ? Math.max(a, e.fs()) : a; }, 0);
+      return Math.min(m, f * mm * .71 / read[k === 'phone' ? 0 : 1]);
+    }, 1);
+  }
+  function restOf(S) { return contactKeys(S).concat(on(S, 'social') ? ['social'] : []); }
+  function sayOf(S, k) { return k === 'social' ? '@' + val(S, k).replace(/^@/, '') : val(S, k); }
+  /* a row as high as the others, with the phone number in bigger figures when it needs them */
+  function bigger(o, r, mm, h) { return Object.assign({}, o, { k: Math.min(1.22, Math.max(.74, r.read[0] / .71 / mm / h * 1.01)) }); }
+  /* the lines under each other in one column or in two, all rows equally high, so that their icons and their letters stay in line */
+  function gridEls(S, D, r, mm) {
+    var o = Object.assign(txtOpts(S, D, mm), { align: 'left' }), ks = restOf(S), best = null;
+    function row(k, x, y, w, h) { return V.line(x, y, w, h, k === 'social' ? (S.E.social.p || ['insta']).slice(0, 3) : D.icons === false ? [] : [icoOf(k)], sayOf(S, k), k === 'phone' ? bigger(o, r, mm, h) : k === 'social' ? Object.assign({}, o, { weight: '600' }) : o); }
+    [1, 2].forEach(function (c) {
+      var per = Math.ceil(ks.length / c), h = Math.min(r.h / (per * 1.3 - .3), (r.cap || 110 * (D.contactK || 1)) / mm), ws, tot, i = 0;
+      if (ks.length <= per && c > 1) return;
+      do {
+        ws = []; ks.forEach(function (k, j) { var q = Math.floor(j / per), w = row(k, 0, 0, 1e5, h).ink().w + 2; (ws[q] = ws[q] || []).push(w); });
+        /* one very long line (under each other, three or more) comes out smaller than the rest, it doesn't pull them down */
+        if (c < 2 && ks.length > 2) { var s = ws[0].sort(function (a, b) { return b - a; }); if (s[0] * .75 < r.w) s[0] = Math.min(s[0], r.w); }
+        ws = ws.map(function (l) { return Math.max.apply(null, l); });
+        tot = ws.reduce(function (a, b) { return a + b + h * 1.1; }, -h * 1.1);
+      } while (tot > r.w && i++ < 80 && (h *= .97));
+      if (!best || h > best.h * 1.15) best = { h: h, per: per, ws: ws, tot: tot };
+    });
+    var b = best, x0 = r.x + (D.align === 'center' ? Math.max(0, r.w - b.tot) / 2 : 0), y0 = r.y + (r.h - b.h * (b.per * 1.3 - .3)) / 2;
+    return ks.map(function (k, j) { var q = Math.floor(j / b.per), x = x0 + b.ws.slice(0, q).reduce(function (a, w) { return a + w + b.h * 1.1; }, 0); return row(k, x, y0 + (j % b.per) * b.h * 1.3, Math.min(b.ws[q], r.w), b.h); });
+  }
+  /* a design with one big line: that one on top, the others under it on as few lines as can be read */
+  function leadEls(S, D, r, mm) {
+    var o = txtOpts(S, D, mm), K = bigOf(D, contactKeys(S)), rest = restOf(S).filter(function (k) { return k !== K; }), best = null, top = Object.assign({}, o, { weight: '800', k: .86, box: D.phoneBox && S.C[D.phoneBox] });
+    for (var m = 0; m < 1 << (rest.length - 1); m++) [2.4, 2, 1.7, 1.45, 1.25].forEach(function (q) {   /* m: after which of them a new line starts */
+      var ls = rest.reduce(function (a, k, i) { if (i && !(m >> (i - 1) & 1)) a[a.length - 1].push(k); else a.push([k]); return a; }, []);
+      var h = Math.min(r.h / (q + ls.length * 1.28), 90 / mm), y = r.y + (r.h - h * (q + ls.length * 1.28)) / 2 + h * q, l = [V.line(r.x, y - h * q, r.w, h * q, [], val(S, K), top)];
+      ls.forEach(function (g) { l.push(V.line(r.x, y + h * .28, r.w, h, [], g.map(function (k) { return sayOf(S, k); }).join('   ·   '), g.length < 2 && g[0] === 'phone' ? bigger(o, r, mm, h) : o)); y += h * 1.28; });
+      var s = Math.min(.99, legible(l, S, mm, r.read)) * 50 + Math.log(l[0].fs()) + Math.log(Math.min.apply(null, l.slice(1).map(function (e) { return e.fs(); })));
+      if (!best || s > best.s) best = { s: s, l: l };
+    });
+    return best.l;
+  }
+  /* big phone, rows, or one line when the panel is low */
+  function contactEls(S, D, r, mm) {
     var ks = contactKeys(S), social = on(S, 'social'), o = txtOpts(S, D, mm), out = [], cap = 550 / mm, C = S.C;
     var soc = social ? '@' + val(S, 'social').replace(/^@/, '') : '';
     if (D.contactFrame && ks.length + social) { var fr = framedEls(S, D, r, mm, ks.map(function (k) { return [val(S, k), []]; }).concat(soc && !D.socialFrame ? [[soc, (S.E.social.p || ['insta']).slice(0, 3)]] : []), C[D.contactFrame], o); if (fr) return fr; }
@@ -243,7 +296,7 @@
     ks.forEach(function (k) { out.push(V.line(r.x, y, r.w, rh2, D.icons === false ? [] : [icoOf(k)], val(S, k), o)); y += rh2 * 1.3; });
     if (social) out.push(V.line(r.x, y, r.w, rh2, (S.E.social.p || ['insta']).slice(0, 3), soc, Object.assign({}, o, { weight: '600' })));
     return out;
-  };
+  }
   /* lines inside a slanted open frame, each a step further forward than the one above. In a low panel two or three of them
      share a line, if that makes the letters bigger. null: the panel is too small for it.
      foot: where the other frame stands; top: lines no higher than this */
@@ -340,8 +393,8 @@
   function subEl(S, D, r, mm, above) {
     var sst = D.sub || {}, C = S.C, o = txtOpts(S, D, mm), t = val(S, 'services');
     var h = Math.min(r.h, (D.headline ? 200 : 130) / mm), y = above ? r.y + r.h - h : r.y;   /* hugs the name's side of its panel */
-    if (D.headline) return V.line(r.x, y, r.w, h, [], up(t), Object.assign(o, { colour: D.headline.bar ? C[D.headline.on || 'graphic2'] : C[sst.role || 'letter'], weight: '800', k: .8, bar: D.headline.bar && C[D.headline.bar] }));
-    return V.line(r.x, y, r.w, h, [], sst.caps ? up(t) : t, Object.assign(o, { colour: C[sst.role || 'letter'], weight: sst.weight || '600', pill: sst.pill && C[sst.pill] }));
+    if (D.headline) return V.line(r.x, y, r.w, h, [], up(t), Object.assign(o, { colour: D.headline.bar ? C[D.headline.on || 'graphic2'] : C.tag || C[sst.role || 'letter'], weight: '800', k: .8, bar: D.headline.bar && C[D.headline.bar] }));
+    return V.line(r.x, y, r.w, h, [], sst.caps ? up(t) : t, Object.assign(o, { colour: C.tag || C[sst.role || 'letter'], weight: sst.weight || '600', pill: sst.pill && C[sst.pill] }));
   }
   /* one line over two panels side by side, parted between two words, so that no letter sits on the door gap. null: one panel does it as well */
   function acrossEls(S, D, two, mm) {
@@ -419,28 +472,58 @@
     return base;
   };
 
-  /* Low or narrow main panels (P.spread: pickup, 4x4): the identity may also spread out, the
-     tagline to the panel next to the main one and/or the logo to the logo spot, when that cuts
-     name + tagline at least 10% bigger (neither smaller) and loses no extra or slashes. Only with the logo "as the design has it". */
+  /* On a side, a contact line that could only be tiny goes on the back: the email first, then the social name (els.dropped says so) */
   V.composePanels = function (D, S, P) {
-    if (!P.spread) return V.biggest(S, function (o) { return compose(D, S, P, o); }, P.low);
-    var base = compose(D, S, P, {});
-    if (!on(S, 'name')) return base;
-    var vars = [{ sub: 1 }, { beside: 1 }];
-    if (D.name && D.name.boxed && P.doors) vars.push({ doors: 1 });
-    if (!D.kit && on(S, 'logo') && !S.logoAt && (D.logo === 'lockup' || D.logo === 'above')) vars.push({ logo: 1 }, { sub: 1, logo: 1 });
-    var n0 = fsOf(base, 'name'), s0 = fsOf(base, 'services'), best = base, top = (n0 + s0) * 1.1;
-    vars.forEach(function (v) {
-      var r = compose(D, S, P, v), n = fsOf(r, 'name'), s = fsOf(r, 'services');
-      if (r.lost > base.lost || n < n0 || s < s0 * .95 || n + s < top) return;
-      best = r; top = n + s;
-    });
-    return best;
+    var best = null, off = [], memo = {}, known = V.quickFit, r, k;
+    V.quickFit = known || quick();
+    for (;;) {
+      r = spreadOut(D, S, P, memo);
+      if (!best || r.clear > .99 || r.clear > best.r.clear * 1.05) best = { r: r, S: S, off: off };
+      k = P.area && best.r.clear < .99 && ['email', 'social'].filter(function (x) { return on(S, x); })[0];
+      if (!k) break;
+      S = without(S, [k]); off = off.concat(k);
+    }
+    V.quickFit = known;
+    r = known ? best.r : compose(D, best.S, P, best.r.opt);   /* again, with its side graphic */
+    r.dropped = r.dropped.concat(best.off);
+    return r;
   };
+  /* Low or narrow main panels (P.spread: pickup, 4x4): the identity may also spread out, the
+     tagline to the panel next to the main one and/or the logo to the logo spot (lock: beside the name), when that cuts
+     name + tagline at least 10% bigger (neither smaller) and loses no extra or slashes. Only with the logo "as the design has it". */
+  function spreadOut(D, S, P, memo) {
+    function make(v) { return function (o) { return compose(D, S, P, Object.assign({ memo: memo }, v, o)); }; }
+    function lay(v) { return make(v)({}); }
+    function cost(r) { return r.lost + (r.clear < .99 ? 2 + 8 * (1 - r.clear) : 0); }
+    var vars = [{ sub: 1 }, { beside: 1 }], way = {}, low = P.low || P.read && 24 / (P.mm || 1);
+    if (!P.spread) {   /* vans: contact lines that are too small under the name get a panel of their own */
+      var in1 = V.biggest(S, make(way), P.low), out1 = P.read && in1.clear < .99 && V.biggest(S, make({ out: 1 }), P.low);
+      return out1 && cost(out1) < cost(in1) - .01 ? out1 : in1;
+    }
+    if (D.name && D.name.boxed && P.doors) vars.push({ doors: 1 });
+    if (!D.kit && on(S, 'logo') && !S.logoAt && (D.logo === 'lockup' || D.logo === 'above')) vars.push({ logo: 1 }, { sub: 1, logo: 1 }, { lock: 1 });
+    var best = lay(way), n0 = fsOf(best, 'name'), s0 = fsOf(best, 'services'), top = (n0 + s0) * 1.1;
+    if (on(S, 'name')) vars.forEach(function (v) {
+      var r = lay(v), n = fsOf(r, 'name'), s = fsOf(r, 'services'), c = cost(r) - cost(best);
+      if (c > .01 || n < n0 * (c < -.01 ? .8 : 1) || c > -.01 && (s < s0 * .95 || n + s < top)) return;
+      best = r; way = v; top = n + s; if (c < -.01) { n0 = n; s0 = s; top *= 1.1; }
+    });
+    /* something found no room, or the contact lines are too small: the same with these on another panel */
+    if (cost(best) > .01) P.panels.forEach(function (p) { if (p.main || cost(best) < .01) return; var v = Object.assign({}, way, { at: p.id }), r = lay(v); if (cost(r) < cost(best) - .01) { best = r; vars.push(v); } });
+    /* a name that comes out under 42 mm high on one line: over two or three, when that makes it a quarter bigger */
+    if (on(S, 'name') && val(S, 'name').trim().length > 12 && fsOf(best, 'name') * .71 * (P.mm || 1) < 42) {
+      n0 = fsOf(best, 'name') * ((D.name || {}).rise ? 1.5 : 1.25); s0 = Math.min(minOther(best) * .7, low || Infinity); top = 0;
+      [{}].concat(vars).forEach(function (v) {
+        var r = V.biggest(S, make(v), low), n = fsOf(r, 'name'), s = n + fsOf(r, 'services') / 2;
+        if (cost(r) < cost(best) + .01 && n >= n0 && minOther(r) >= s0 && s > top * 1.05) { best = r; top = s; }
+      });
+    }
+    return best;
+  }
   V.composeWith = function (D, S, P, opt) { return compose(D, S, P, opt); };   /* test helper */
   function compose(D, S, P, opt) {
     var mm = P.mm || 1, cap = 550 / mm, C = S.C, F = S.font, out = [], dropped = [], lost = 0;
-    var free = P.panels.map(function (p) { var i = Math.min(30, p.h * .12, p.w * .08); return { id: p.id, x: p.x + i, y: p.y + i, w: p.w - 2 * i, h: p.h - 2 * i, main: p.main, mark: p.mark, list: p.list, fit: p.fit, kind: p.kind, cap: p.cap, weak: p.weak }; }), own = P.own || {};
+    var free = P.panels.map(function (p) { var i = Math.min(30, p.h * .12, p.w * .08); return { id: p.id, x: p.x + i, y: p.y + i, w: p.w - 2 * i, h: p.h - 2 * i, main: p.main, mark: p.mark, list: p.list, fit: p.fit, kind: p.kind, cap: p.cap, weak: p.weak, share: p.share, read: P.read }; }), own = P.own || {}, whole = S;
     if (D.kit && P.twin && on(S, 'qr') && contactKeys(S).length + (on(S, 'social') ? 1 : 0)) {
       var tw = free.filter(function (p) { return !p.main && !p.mark && p.h * mm >= 420 && p.w > p.h * 1.5; })[0];
       if (tw) { var qs = tw.h * .62, qa = Object.assign({}, tw, { id: tw.id + '-code', x: tw.x + tw.w - qs, y: tw.y + (tw.h - qs) / 2, w: qs, h: qs }); tw.w -= qs + tw.h * .12; free.push(qa); own = Object.assign({}, own, { contact: 1 }); }
@@ -451,10 +534,13 @@
       var nP = PLAIN.filter(function (k) { return on(S, k); }).length, door = take(free, function (p) { return (/^(door-(mid|low)|front-door|front-recess|slide-pressed)$/.test(p.id) && rowsFit(p, nP, mm) ? 1e12 : 0) + (p.main ? 1e9 : 0) + p.w * p.h; });
       /* a box or a trailer has no creases: low at the front end, where a hand would letter it */
       if (P.size) { var ph = Math.max(D.plain, P.size[1] * .075), pw = Math.min(P.size[0] * .5, 2400); door = P.split ? { x: 60, y: P.size[1] * .2, w: P.size[0] / 2 - 120, h: P.size[1] * .6 } : { x: P.size[0] * .05, y: P.size[1] * .94 - ph * (nP * 1.3 - .3), w: pw, h: ph * (nP * 1.3 - .3), left: true }; }
-      out = plainEls(S, D, door, mm); out.dropped = dropped; out.lost = 0; return out;
+      out = plainEls(S, D, door, mm); out.dropped = dropped; out.lost = 0; out.clear = 1; out.opt = opt; return out;
     }
     var main = take(free, function (p) { return p.main ? 1e15 : p.w * p.h * Math.min(1, p.h * mm / 300); });
-    var logoAt = opt.logo ? 'mark' : opt.above ? 'above' : S.logoAt || P.logoAt || D.logo || 'lockup', hasLogo = on(S, 'logo'), markP = null, sP = null, lP = null;
+    /* a door with room for two things (share): the contact lines and, under them, a number, a code, a badge or the services */
+    var nC = restOf(S).length, sh = nC && free.filter(function (p) { return p.share; })[0], under = sh && (on(S, 'number') && (D.number || !V.longNumber(S)) ? 'number' : ['qr', 'promo'].concat(V.listItems(S).length ? 'list' : [], 'badges').filter(function (k) { return on(S, k); })[0]);
+    if (under) { free.push(Object.assign({}, sh, { id: sh.id + '-low', kind: under, y: sh.y + sh.h * .54, h: sh.h * .46 })); sh.h *= .48; sh.kind = 'contact'; }
+    var logoAt = opt.logo ? 'mark' : opt.above ? 'above' : opt.lock ? 'lockup' : S.logoAt || P.logoAt || D.logo || 'lockup', hasLogo = on(S, 'logo'), markP = null, sP = null, lP = null;
     if (D.kit && logoAt === 'above' && !S.logoAt && !opt.above && !P.size && main.h * mm < 420) logoAt = 'lockup';
     /* a big mascot: on a panel of its own when that is high enough, else at the back end of the name's panel */
     if (logoAt === 'end' && free.some(function (p) { return p.mark && Math.min(p.w, p.h) * mm >= 280; })) logoAt = 'mark';
@@ -473,24 +559,47 @@
     /* or on the door behind it */
     if (opt.beside && on(S, 'services') && !sP) sP = take(free, function (p) { var ov = Math.min(p.y + p.h, main.y + main.h) - Math.max(p.y, main.y); return p.x > main.x + main.w && p.x - main.x - main.w < 200 && ov > p.h * .5 && p.h * mm >= 60 && p.w * mm >= 450 ? -p.x : -Infinity; });
     var dE = opt.doors ? doorsEls(S, D, P, mm) : null;
-    if (opt.doors && !dE) { out.dropped = []; out.lost = 99; return out; }
+    if (opt.doors && !dE) return none();
     if (dE) free = free.filter(function (p) { return dE.used.indexOf(p.id) < 0; });
     /* race-style designs: the number big, in the best panel after the identity */
     var numP = on(S, 'number') && D.number ? take(free, function (p) { var s = D.number === 'block' ? Math.min(p.h, p.w / 2.4) : Math.min(p.w, p.h); return s * mm >= 150 ? s : -Infinity; }, 'number') : null;
-    /* a panel made for one line (the strips beside a tailgate handle) */
-    var alone = ['phone', 'web', 'email'].map(function (k) { var p = on(S, k) && take(free, function () { return -Infinity; }, k); return p && { k: k, p: p, v: val(S, k) }; }).filter(Boolean);
-    if (alone.length) S = without(S, alone.map(function (x) { return x.k; }));
+    /* a panel made for one line (the strips beside a tailgate handle), with a smaller one under it (with) */
+    var alone = ['phone', 'web', 'email'].map(function (k) {
+      var q = P.panels.filter(function (p) { return p.kind === k; })[0], l = q ? [k].concat(q.with || []).filter(function (x) { return on(S, x); }) : [], p = l.length && take(free, function () { return -Infinity; }, k);
+      if (p) S = without(S, l); return p && { l: l, p: p };
+    }).filter(Boolean);
     /* contact and services: in the main panel when it is tall enough, else in panels of their own */
-    var roomy = main.h * mm >= 420, nC = contactKeys(S).length + (on(S, 'social') ? 1 : 0), nL = on(S, 'list') ? V.listItems(S).length : 0, cP = null;
-    if (nC && (!roomy || own.contact || D.contactFrame || (P.twin && !on(S, 'qr') && !D.frame))) cP = take(free, function (p) { return rowsFit(p, D.contact === 'big' ? 2 : nC, mm) || lineFit(p, mm) ? p.w * p.h * (p.weak ? .2 : 1) : -Infinity; }, 'contact');
+    nC = restOf(S).length;
+    var roomy = main.h * mm >= 420, nL = on(S, 'list') ? V.listItems(S).length : 0, cP = null;
+    /* P.read: the biggest panel where all of it can be read. Two frames: the email moves to the second one when it makes the first too small */
+    var two = D.socialFrame && !P.size && !opt.one, cS = two ? without(S, ['social']) : S, cD = D.socialFrame && !two ? Object.assign({}, D, { socialFrame: 0 }) : D, memo = opt.memo || {};
+    function once(p, what, make) { var k = [what, p.id, Math.round(p.x), Math.round(p.w), Math.round(p.h)].join(); return memo[k] || (memo[k] = make()); }   /* the same lines in the same panel, whatever the name does */
+    function told(p) { return once(p, restOf(cS).join(), function () { return V.contactEls(cS, cD, p, mm); }); }
+    function room(p) { return p.w * p.h * (p.weak ? .2 : 1); }
+    function seen(p) { var e = told(p), c = D.contactFrame && !e.rh ? 0 : e.clear || (e.clear = legible(e, cS, mm, P.read)); return opt.at === p.id ? 1e14 : c > .99 ? 1e9 + room(p) : c * 1e8; }
+    if (nC && (!roomy || own.contact || opt.out || D.contactFrame || (P.twin && !on(S, 'qr') && !D.frame))) {
+      if (two && P.read && on(S, 'email') && on(S, 'phone') && !free.some(function (p) { return !p.kind && seen(p) >= 1e9; })) cS = without(cS, ['email']);
+      cP = take(free, P.read ? seen : function (p) { return rowsFit(p, D.contact === 'big' ? 2 : nC, mm) || lineFit(p, mm) ? room(p) : -Infinity; }, 'contact');
+    }
     /* race-style kits: their first decal group comes before the services list and the extras */
     var acc0 = (D.extras || []).filter(function (k) { return k !== 'slashes' && V.ACCENTS.indexOf(k) > -1; })[0];
     var aP = acc0 ? take(free, function (p) { return extraFit(acc0, p, mm); }, acc0) : null;
-    if (nL && !lP && (!roomy || own.list || D.listSpot)) lP = take(free, function (p) { return listFit(p, nL, mm) ? p.w * p.h * (p.weak ? .2 : 1) : -Infinity; }, 'list');
-    var Sid = without(S, (cP ? ['phone', 'web', 'email', 'social'] : []).concat(lP ? ['list'] : [], sP ? ['services'] : [], dE ? ['name'] : []));
+    /* the services the same way; on a side they go on the back when they would be too small there */
+    function rowsAt(p) {
+      return once(p, 'list', function () {
+        var q = V.listGroup(S, D, p, mm), f = P.read && minOther(q) * mm * .71 < P.read[1] && V.listGroup(S, D, Object.assign({}, p, { fit: true }), mm);
+        return f && minOther(f) > minOther(q) ? f : q;
+      });
+    }
+    function listed(p) { var c = Math.min(1, minOther(rowsAt(p)) * mm * .71 / P.read[1]); return c > .99 ? 1e9 + room(p) : P.area ? -Infinity : c * 1e8; }
+    if (nL && !lP && (!roomy || own.list || D.listSpot)) {
+      lP = take(free, P.read ? listed : function (p) { return listFit(p, nL, mm) ? room(p) : -Infinity; }, 'list');
+      if (!lP && P.read && P.area) { dropped.push('list'); lost++; }
+    }
+    var Sid = without(S, (cP ? ['phone', 'web', 'email', 'social'] : []).concat(lP || dropped.indexOf('list') > -1 ? ['list'] : [], sP ? ['services'] : [], dE ? ['name'] : []));
     /* the identity, in the main panel */
     var B = { x: main.x, y: main.y, w: main.w, h: main.h }, col = null;
-    if (dE) { out = out.concat(dE); B = dE.rest; if (logoAt !== 'mark') logoAt = 'none'; if (hasLogo && logoAt !== 'mark' || B.h * mm < 45 && contactKeys(Sid).length + (on(Sid, 'services') ? 1 : 0)) { out.dropped = []; out.lost = 99; return out; } }
+    if (dE) { out = out.concat(dE); B = dE.rest; if (logoAt !== 'mark') logoAt = 'none'; if (hasLogo && logoAt !== 'mark' || B.h * mm < 45 && contactKeys(Sid).length + (on(Sid, 'services') ? 1 : 0)) return none(); }
     if (logoAt === 'column' || logoAt === 'end') {
       if (hasLogo) {
         var lh = Math.min(B.h, cap), lw = Math.min(lh * V.logoAspect(S, D), B.w * .3), end = logoAt === 'end';
@@ -499,30 +608,40 @@
       }
       logoAt = 'none';
     }
-    /* room for the corner brackets (left off when the panel is too low to frame) */
-    var framed = D.frame && B.h - 180 >= 150;
+    /* room for the corner brackets; in a low panel they stand at both ends of the lettering, as high as it is */
+    var framed = D.frame && B.h - 180 >= 150, ends = D.frame && !framed && 52 + Math.max(12, 16 / mm);
     if (framed) B = { x: B.x + 100, y: B.y + 90, w: B.w - 200, h: B.h - 180 };
+    else if (ends) B = { x: B.x + ends, y: B.y, w: B.w - 2 * ends, h: B.h };
     var bar = Math.max(30, 45 / mm);
     if (D.sideBar) B = { x: B.x + bar + 110, y: B.y, w: B.w - bar - 110, h: B.h };
     var f = V.flow(Sid, D, B, { name: B.h * .3, sub: B.h * .12, row: B.h * .11 }, { align: D.align, logo: logoAt, valign: D.valign, mm: mm, bandMin: 1300 / mm,
-      qrMain: roomy && D.qrIn !== 'spot' && !own.qr, mark: markP ? (S.logo ? markP : V.sq(markP, .95)) : null, keepOut: P.keepOut, grow: P.spread ? 3.3 : D.grow || 0, lines: opt.lines, tight: opt.tight, flat: P.size });
+      qrMain: roomy && D.qrIn !== 'spot' && !own.qr, mark: markP ? (S.logo ? markP : V.sq(markP, .95)) : null, keepOut: P.keepOut, least: P.read && 28.7 / mm, grow: P.spread ? 3.3 : D.grow || 0, lines: opt.lines, tight: opt.tight, flat: P.size });
     if (opt.above) f.els.forEach(function (e) { e.ink = null; });   /* side graphics stay clear of the whole block */
     out = out.concat(f.els, col ? [col] : []);
-    if (framed && f.box) out = out.concat(V.frameEls(f.box, C[D.frame], mm));
+    if (D.frame && f.box) out = out.concat(V.frameEls(ends ? inkWide(f.els, f.box) : f.box, C[D.frame], mm, ends));
     if (D.sideBar && f.box) out.push(H.rect(f.box.x - 110 - bar, f.box.y, bar, f.box.h, C[D.sideBar]));
     if (twoEls) out = out.concat(twoEls);
     else if (sP) { var se = subEl(S, D, sP, mm, sP.y < main.y); se.role = 'services'; out.push(se); }
-    alone.forEach(function (x) { var e = V.line(x.p.x, x.p.y, x.p.w, Math.min(x.p.h, 110 / mm), [], x.v, Object.assign(txtOpts(S, D, mm), { align: x.p.align || 'center' })); e.role = x.k; out.push(e); });
-    var cEls = cP ? V.contactEls(S, P.size && D.socialFrame ? Object.assign({}, D, { socialFrame: 0 }) : D, cP, mm) : [];
+    alone.forEach(function (x) {
+      var n = x.l.length, h = n > 1 ? x.p.h / 2.3 : Math.min(x.p.h, 110 / mm);
+      x.l.forEach(function (k, i) { var e = V.line(x.p.x, x.p.y + (i ? h * 1.3 : 0), x.p.w, n < 2 ? h : i ? h : h * 1.25, [], sayOf(whole, k), Object.assign(txtOpts(S, D, mm), { align: x.p.align || 'center' }, n > 1 && { k: .86 })); e.role = k; out.push(e); });
+    });
+    var cEls = cP ? told(cP) : [];
     out = out.concat(cEls);
-    if (lP) out = out.concat(V.listGroup(S, D, lP, mm));
+    if (lP) out = out.concat(rowsAt(lP));
     if (numP) out.push(V.numberEl(S, { x: numP.x, y: numP.y + Math.max(0, numP.h - cap) / 2, w: numP.w, h: Math.min(numP.h, cap) }, C, F, D.number));
     else if (on(S, 'number') && D.number) { dropped.push('number'); lost++; }
     /* extras into the panels left (accents: the design's decal groups, as many as it lists) */
     /* the social handle in a frame of its own colour (the Neon Line kit) */
-    if (D.socialFrame && cP && !P.size && on(S, 'social')) {
-      var soP = take(free, function (p) { return p.h * mm >= 90 && p.w * mm >= 500 ? p.w * Math.min(p.h, 300 / mm) * (p.y < main.y - 20 ? .3 : 1) * (p.weak ? .3 : 1) : -Infinity; }), soc = '@' + val(S, 'social').replace(/^@/, ''), so = soP && framedEls(S, D, soP, mm, [[soc, (S.E.social.p || ['insta']).slice(0, 3)]], C[D.socialFrame], txtOpts(S, D, mm), cEls.foot, cEls.rh && cEls.rh * 1.15);
-      if (so) out = out.concat(so); else { dropped.push('social'); lost++; }
+    if (two && cP) {
+      var mine = (on(S, 'email') && !on(cS, 'email') ? [[val(S, 'email'), []]] : []).concat(on(S, 'social') ? [[sayOf(S, 'social'), (S.E.social.p || ['insta']).slice(0, 3)]] : []), so = null;
+      function fits(p) { return p.w * Math.min(p.h, 300 / mm) * (p.y < main.y - 20 ? .3 : 1) * (p.weak ? .3 : 1); }
+      if (mine.length) free.filter(function (p) { return !p.kind && p.h * mm >= 90 && p.w * mm >= 500; }).sort(function (a, b) { return fits(b) - fits(a); }).some(function (p) {
+        so = framedEls(S, D, p, mm, mine, C[D.socialFrame], txtOpts(S, D, mm), cEls.foot, cEls.rh && cEls.rh * 1.15);
+        if (so) free.splice(free.indexOf(p), 1);
+        return so;
+      });
+      if (so) out = out.concat(so); else if (mine.length) return compose(D, whole, P, Object.assign({}, opt, { one: 1 }));   /* no room for a second frame: all of it in the first */
     }
     var ex = (D.extras || ['qr', 'badges', 'promo']).slice(), acc = V.ACCENTS;
     if (aP) { out.push(V.accentEl(acc0, aP, C, cap, { stars: D.stars })); ex.splice(ex.indexOf(acc0), 1); }
@@ -546,7 +665,9 @@
     if (D.livery && P.area && !V.quickFit) out = out.concat(V.liveryEls(D, S, P, out.concat(stripes)));
     out = stripes.concat(out);
     out.dropped = dropped; out.lost = lost;   /* lost: dropped extras + slashes with no room */
+    out.clear = P.read ? legible(out, without(whole, dropped), mm, P.read) : 1; out.opt = opt;
     return out;
+    function none() { var l = []; l.dropped = []; l.lost = 99; l.clear = 1; l.opt = opt; return l; }
   }
 
   /* ---------- race livery: the design's big side graphic (V.LIVERY), cut into one decal per free
@@ -572,33 +693,117 @@
     }
     return out;
   }
+  /* boxes next to each other become one, unless that takes in a lot of free space (round a handle or a rail: hardly any) */
+  function joined(l) {
+    for (var i = 0; i < l.length; i++) for (var j = i + 1; j < l.length; j++) {
+      var a = l[i], b = l[j], x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), w = Math.max(a.x + a.w, b.x + b.w) - x, h = Math.max(a.y + a.h, b.y + b.h) - y;
+      if (hits(a, b, a.keep || b.keep ? 0 : 60) && w * h < (a.keep || b.keep ? 1.12 : 1.6) * (a.w * a.h + b.w * b.h)) { l.splice(j, 1); l.splice(i, 1, { x: x, y: y, w: w, h: h, keep: a.keep || b.keep, text: a.text && b.text }); return joined(l); }
+    }
+    return l;
+  }
+  /* is there graphic at this point: the livery drawn small, one pixel for 10 units */
+  var ghosts = {};
+  function ghostOf(kind, A, C) {
+    var key = [kind, A.x, A.y, A.w, A.h].join(), g = ghosts[key], W = Math.ceil(A.w / 10), c, ctx;
+    if (!g) {
+      c = document.createElement('canvas'); c.width = W; c.height = Math.ceil(A.h / 10); ctx = c.getContext('2d');
+      ctx.scale(.1, .1); ctx.translate(-A.x, -A.y); V.drawLivery(ctx, kind, A, C);
+      g = ctx.getImageData(0, 0, W, c.height).data; if (!/\.svg$/i.test(kind)) ghosts[key] = g;
+    }
+    return function (x, y) { x = Math.floor((x - A.x) / 10); y = Math.floor((y - A.y) / 10); return x >= 0 && x < W && y >= 0 && g[(y * W + x) * 4 + 3] > 30; };
+  }
+  function inside(b, x, y) { return x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h; }
+  /* the window w in rect q, made bigger where only a sliver of the graphic (under 5 cm) would stay beside it, and smaller where
+     the graphic starts inside the margin round the letters: that stays whole, 2 cm clear of them */
+  function tidy(w, q, others, ghost) {
+    function left(x, y) { return ghost(x, y) && inside(q, x, y) && !others.some(function (o) { return inside(o, x, y); }); }
+    w = Object.assign({}, w);
+    var whole = [];
+    for (var i = 0; i < 12; i++) {
+      var side = i % 4, flat = side > 1, out = side % 2 ? 1 : -1, a = (flat ? w.y : w.x) + 5, end = a - 5 + (flat ? w.h : w.w), b = (flat ? w.x : w.y) + (out > 0 ? flat ? w.w : w.h : 0), deep = 0;
+      if (i < 4) {
+        for (var m = 0; w.text && m < 3 && !row(m * 10 - 28); m++);
+        if (m % 3) { deep = m * 10 - 38; whole[side] = true; }
+      } else if (!whole[side]) {
+        for (; a < end; a += 10) { for (var n = 0; n < 5 && at(n * 10 + 2); n++); deep = Math.max(deep, n); }
+        deep = deep > 4 ? 0 : deep && deep * 10 + 12;
+      }
+      if (flat) { w.w += deep; if (out < 0) w.x -= deep; } else { w.h += deep; if (out < 0) w.y -= deep; }
+    }
+    /* no thread of it along a door gap */
+    if (Math.abs(w.x - q.x) < 40) { w.w += w.x - q.x + 40; w.x = q.x - 40; }
+    if (Math.abs(q.x + q.w - w.x - w.w) < 40) w.w = q.x + q.w + 40 - w.x;
+    return w;
+    function at(d) { return left(flat ? b + out * d : a, flat ? a : b + out * d); }
+    function row(d) { for (var a0 = a, r = false; a < end && !r; a += 10) r = at(d); a = a0; return r; }
+  }
+  /* the separate pieces of a graphic in rect q, in cells of 10 x 10 units. is(x, y): is there some of it at this point. no: which piece a cell is of,
+     l: how many cells they have, their box, and cut: ghost says it went on beyond them */
+  function parts(q, is, ghost) {
+    var W = Math.ceil(q.w / 10), n = Math.ceil(q.h / 10), no = new Int32Array(W * n), l = [0];
+    for (var s = 0; s < W * n; s++) {
+      if (no[s] || !is(q.x + s % W * 10 + 5, q.y + Math.floor(s / W) * 10 + 5)) continue;
+      var todo = [s], c = { id: l.length, x: q.x + s % W * 10 + 5, y: q.y + Math.floor(s / W) * 10 + 5, size: 0, b: [W, n, 0, 0] }; l.push(c); no[s] = c.id;
+      while (todo.length) {
+        var p = todo.pop(), i = p % W, j = (p - i) / W; c.size++;
+        c.b = [Math.min(c.b[0], i), Math.min(c.b[1], j), Math.max(c.b[2], i), Math.max(c.b[3], j)];
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+          var u = i + d[0], v = j + d[1], x = q.x + u * 10 + 5, y = q.y + v * 10 + 5;
+          if (u < 0 || v < 0 || u >= W || v >= n || !is(x, y)) c.cut = c.cut || ghost(x, y);
+          else if (!no[v * W + u]) { no[v * W + u] = c.id; todo.push(v * W + u); }
+        });
+      }
+    }
+    return { no: no, l: l, W: W, n: n, size: function (x, y) { return (l[no[Math.floor((y - q.y) / 10) * W + Math.floor((x - q.x) / 10)]] || { size: 0 }).size; } };
+  }
+  /* what the cutting left over in rect q: boxes round the pieces too small to be worth sticking (about 6 x 7 cm, or a strip of 7 x 20), and, with all
+     (the parts of the whole graphic), round a plain block under 16 x 16 cm with less than a seventh of its flame or bolt left */
+  function crumbs(q, holes, ghost, all) {
+    var P = parts(q, function (x, y) { return ghost(x, y) && !holes.some(function (h) { return inside(h, x, y); }); }, ghost);
+    return P.l.filter(function (c) {
+      if (!c || !c.cut) return false;
+      var b = c.b, w = b[2] - b[0] + 1, h = b[3] - b[1] + 1, block = all && c.size < 250 && c.size > .6 * w * h && Math.max(w, h) < 3 * Math.min(w, h) && c.size * 7 < all.size(c.x, c.y);
+      if (!block && !(c.size < 45 || c.size < 160 && Math.min(w, h) < 8)) return false;
+      for (var j = Math.max(0, b[1] - 2); j <= Math.min(P.n - 1, b[3] + 2); j++) for (var i = Math.max(0, b[0] - 2); i <= Math.min(P.W - 1, b[2] + 2); i++) if (P.no[j * P.W + i] && P.no[j * P.W + i] !== c.id) return false;   /* another piece reaches into its box */
+      return true;
+    }).map(function (c) { return { x: q.x + c.b[0] * 10 - 18, y: q.y + c.b[1] * 10 - 18, w: (c.b[2] - c.b[0]) * 10 + 46, h: (c.b[3] - c.b[1]) * 10 + 46 }; });
+  }
   /* D.overCreases (the race kits, his choice 2026-10-26): the graphic runs over creases and body
-     lines, one piece per door between the door gaps, still cut out round the lettering, the
-     stripe, the wheel arches and the handles, rails and fuel flaps */
+     lines, one piece per door between the door gaps, still cut out round the lettering (one window for a block of it), the
+     stripe, the handles, rails and fuel flaps, and in a curve along the wheel arches */
   V.liveryEls = function (D, S, P, els) {
-    var cap = 550 / (P.mm || 1), A = P.area, C = S.C, out = [], pad = 45, rects, holes;
-    if (D.overCreases) {
+    var cap = 550 / (P.mm || 1), A = P.area, C = S.C, out = [], over = D.overCreases, arches = over && P.arches || [], ghost = ghostOf(D.livery, A, C), rects, wins, strips = [], all = D.livery !== 'belt' && parts(A, ghost, ghost);   /* belt: short bars in line still read as its stripes */
+    if (over) {
       var xs = [A.x].concat((P.seams || []).filter(function (s) { return s > A.x + 100 && s < A.x + A.w - 100; }).sort(function (a, b) { return a - b; }), [A.x + A.w]);
       rects = xs.slice(1).map(function (x1, i) { var x0 = xs[i] + (i ? 12 : 0); return { x: x0, y: A.y, w: x1 - (i < xs.length - 2 ? 12 : 0) - x0, h: A.h }; });
     } else rects = P.panels.map(function (p) { var i = Math.min(30, p.h * .12, p.w * .08); return { x: p.x + i, y: p.y + i, w: p.w - 2 * i, h: p.h - 2 * i }; }).concat(!D.stripe && P.band ? bandSegs(P) : []);
-    holes = els.filter(function (e) { return D.overCreases || !e.stripe; }).map(function (e) { var k = V.inkOf(e), g = e.stripe ? 20 : pad; return { x: k.x - g, y: k.y - g, w: k.w + 2 * g, h: k.h + 2 * g }; });
-    if (D.overCreases) holes = holes.concat((P.keepOut || []).map(function (q) { return { x: q.x - 20, y: q.y - 20, w: q.w + 40, h: q.h + 40 }; }), P.arches || []);
-    function piece(q) {
-      var hs = holes.filter(function (h) { return h.x < q.x + q.w && q.x < h.x + h.w && h.y < q.y + q.h && q.y < h.y + h.h; }), cs = cells(q, hs);
+    wins = joined(els.filter(function (e) { return over || !e.stripe; }).map(function (e) { var k = V.inkOf(e), g = e.stripe ? 20 : 45; return { x: k.x - g, y: k.y - g, w: k.w + 2 * g, h: k.h + 2 * g, text: !!all && !e.stripe }; })
+      .concat(over ? (P.keepOut || []).map(function (q) { return { x: q.x - 20, y: q.y - 20, w: q.w + 40, h: q.h + 40, keep: true }; }) : []));
+    /* for V.overlaps: strips inside the curve */
+    arches.forEach(function (a) { [.05, .12, .22, .35, .5, .7, 1].forEach(function (t) { var w = a.r * archAt(1 - t); strips.push({ x: a.x - w, y: a.y - a.r * (1 - t), w: 2 * w, h: 3000 }); }); });
+    rects.forEach(function (r) {
+      var near = wins.filter(function (w) { return hits(w, r, 0); }), n = Math.ceil(r.h / cap - 1e-9);
+      near = near.map(function (w) { return tidy(w, r, near.filter(function (o) { return o !== w; }).concat(strips), ghost); });
+      near = near.concat(crumbs(r, near.concat(strips, P.glass || []), ghost, all));
+      for (var i = 0; i < n; i++) { var e = piece({ x: r.x, y: r.y + r.h * i / n, w: r.w, h: r.h / n, band: r.band }, near); if (e) out.push(e); }
+    });
+    return out;
+    function piece(q, near) {
+      var cs = cells(q, near.concat(strips).filter(function (h) { return hits(h, q, 0); }));
       if (!cs.length) return null;
       var e = el(q.x, q.y, q.w, q.h, function (ctx, W, Hh) {
-        ctx.save(); ctx.scale(W / q.w, Hh / q.h); ctx.translate(-q.x, -q.y); ctx.beginPath();
-        cs.forEach(function (c) { ctx.rect(c.x, c.y, c.w, c.h); }); ctx.clip(); V.drawLivery(ctx, D.livery, A, C); ctx.restore();
+        function cut(path) { ctx.beginPath(); path(); ctx.rect(A.x - 5000, A.y - 5000, A.w + 1e4, A.h + 1e4); ctx.clip('evenodd'); }
+        ctx.save(); ctx.scale(W / q.w, Hh / q.h); ctx.translate(-q.x, -q.y); ctx.beginPath(); ctx.rect(q.x, q.y, q.w, q.h); ctx.clip();
+        near.forEach(function (w) { cut(function () { V.rrPath(ctx, w.x, w.y, w.w, w.h, Math.min(30, w.w / 2, w.h / 2)); }); });
+        arches.forEach(function (a) { cut(function () { for (var i = -20; i <= 20; i++) ctx.lineTo(a.x + a.r * i / 20, a.y - a.r * archAt(i / 20)); ctx.lineTo(a.x + a.r, a.y + 3000); ctx.lineTo(a.x - a.r, a.y + 3000); ctx.closePath(); }); });
+        V.drawLivery(ctx, D.livery, A, C); ctx.restore();
       });
       e.role = 'livery'; e.stripe = !!q.band; e.cells = cs;
       return e;
     }
-    rects.forEach(function (r) {
-      var n = Math.ceil(r.h / cap - 1e-9);
-      for (var i = 0; i < n; i++) { var e = piece({ x: r.x, y: r.y + r.h * i / n, w: r.w, h: r.h / n, band: r.band }); if (e) out.push(e); }
-    });
-    return out;
   };
+  /* the curve of a wheel arch, a little squarer than a circle: -1 to 1 along it gives 0 to 1 up */
+  function archAt(x) { return Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x), 2.6)), 1 / 2.6); }
 
   /* ---------- bottom stripe: in the crease-free band, cut at every door gap ---------- */
   V.stripeEl = function (D, S, x, y, w, h, txt) {
@@ -656,13 +861,10 @@
 
   V.low = function (G) { return G.top < G.belt ? (G.top + G.belt) / 2 : G.belt; };
   V.sq = function (z, f) { var s = Math.min(z.w, z.h) * (f || 1); return { x: z.x + (z.w - s) / 2, y: z.y + (z.h - s) / 2, w: s, h: s }; };
-  V.sidePanels = function (G) { return { panels: G.panels, band: G.band, seams: G.seams, span: [G.archF[1] + 40, G.archR[0] - 40], mm: G.mm, low: G.low, keepOut: G.keepOut, spread: G.spread, twin: G.twin,
+  V.sidePanels = function (G) { return { panels: G.panels, band: G.band, seams: G.seams, span: [G.archF[1] + 40, G.archR[0] - 40], mm: G.mm, low: G.low, keepOut: G.keepOut, glass: G.glass, spread: G.spread, twin: G.twin, read: [25.3, 15.2],
     area: { x: G.nose, y: G.top, w: G.tail - G.nose, h: G.sill - G.top, frame: G.frame, drop: G.drop || 0, span: [G.archF[1], G.archR[0]] },
-    /* wheel arches as three stepped boxes following the curve, 3 cm clear */
-    arches: [G.archF, G.archR].reduce(function (l, a) {
-      var w = a[1] - a[0], r = w / 2;
-      return l.concat([[0, .38], [.14, .1], [.3, 0]].map(function (s) { return { x: a[0] + w * s[0] - 30, y: a[2] + r * s[1] - 30, w: w * (1 - 2 * s[0]) + 60, h: 3000 }; }));
-    }, []) }; };
+    /* the wheel arches, 3 cm clear (archAt) */
+    arches: [G.archF, G.archR].map(function (a) { var r = (a[1] - a[0]) / 2; return { x: a[0] + r, y: a[2] + r, r: r + 30 }; }) }; };
   /* D.only: a small kit uses these lines and no others */
   V.kitState = function (D, S) { return D.only ? only(S, D.only) : S; };
   V.composeSide = function (D, S, G) { S = V.kitState(D, S); return G.plans ? V.composeFlat(D, S, G.plans) : V.composePanels(D, S, V.sidePanels(G)); };
@@ -773,11 +975,14 @@
   /* text widths measured once per comparison: setting the font for every line of every layout would take a phone seconds */
   function quick() {
     var known = {};
-    return function (ctx, str, family, weight, size, maxW) {
+    function wide(ctx, str, family, weight) {
       var k = weight + family + str, w = known[k];
       if (w === undefined) { ctx.font = weight + ' 100px ' + family; w = known[k] = ctx.measureText(str).width / 100; }
-      return w * size > maxW ? maxW / w : size;
-    };
+      return w;
+    }
+    function fit(ctx, str, family, weight, size, maxW) { var w = wide(ctx, str, family, weight); return w * size > maxW ? maxW / w : size; }
+    fit.wide = wide;
+    return fit;
   }
   function choose(D, S, plans) {
     V.quickFit = quick();
@@ -822,9 +1027,20 @@
     return l.map(function (k, i) { return l.length < 2 ? V.line(0, H * .15, W, H * .7, [], val(S, k), o) : V.line(0, i ? H * .56 : 0, W, H * (i ? .44 : .52), [], val(S, k), o); });
   };
 
-  /* corner brackets round the lettering: eight thin cut-vinyl bars, 50 units clear of the text */
-  V.frameEls = function (b, colour, mm) {
+  /* box b as wide as what is really drawn in it */
+  function inkWide(els, b) {
+    var l = els.map(function (e) { return e.real ? e.real() : V.inkOf(e); }).filter(function (k) { return inside(b, k.x + k.w / 2, k.y + k.h / 2); }), x0 = Math.min.apply(null, l.map(function (k) { return k.x; }));
+    return { x: x0, y: b.y, w: Math.max.apply(null, l.map(function (k) { return k.x + k.w; })) - x0, h: b.h };
+  }
+  /* corner brackets round the lettering: eight thin cut-vinyl bars, 50 units clear of the text. ends: beside it only, that wide */
+  V.frameEls = function (b, colour, mm, ends) {
     var g = 55, t = Math.max(14, 18 / mm), L = Math.min(b.w, b.h) * .3, x0 = b.x - g - t, y0 = b.y - g - t, x1 = b.x + b.w + g, y1 = b.y + b.h + g;
+    if (ends) {
+      t = ends - 52; L = Math.max(b.h * .3, t * 1.8); x0 = b.x - ends; x1 = b.x + b.w + 52;
+      var r = [], A = ends - 18;
+      [b.y, b.y + b.h - t].forEach(function (y, i) { r.push([x0, y, A, t], [x0, i ? y + t - L : y + t, t, L - t], [x1 + t - A, y, A, t], [x1, i ? y + t - L : y + t, t, L - t]); });
+      return r.map(function (q) { return H.rect(q[0], q[1], q[2], q[3], colour); });
+    }
     return [[x0, y0, L, t], [x0, y0 + t, t, L - t], [x1 + t - L, y0, L, t], [x1, y0 + t, t, L - t],
       [x0, y1, L, t], [x0, y1 + t - L, t, L - t], [x1 + t - L, y1, L, t], [x1, y1 + t - L, t, L - t]].map(function (r) { return H.rect(r[0], r[1], r[2], r[3], colour); });
   };
@@ -845,7 +1061,9 @@
     if (kind !== 'rear' || !R) return [];
     if (D.plain && R.spread) D = Object.assign({}, D, { plain: 0, align: 'center', name: { caps: false, weight: '800' } });
     /* the rear doors: logo above the name on the left door, everything else on the panels round it */
-    return round(Object.assign({}, D, { align: 'center', logo: 'above', extras: (D.extras || ['qr', 'badges', 'promo']).filter(function (k) { return V.ACCENTS.indexOf(k) < 0; }) }), Object.assign({}, R.skip ? without(S, R.skip) : S, { logoAt: '' }), R);
+    var r = round(Object.assign({}, D, { align: 'center', logo: 'above', extras: (D.extras || ['qr', 'badges', 'promo']).filter(function (k) { return V.ACCENTS.indexOf(k) < 0; }) }), Object.assign({}, R.skip ? without(S, R.skip) : S, { logoAt: '' }), R);
+    r.dropped = r.dropped.concat((R.skip || []).filter(function (k) { return on(S, k); }));
+    return r;
     function round(D2, S2, R2) { return R2.plans ? V.composeFlat(D2, S2, R2.plans) : V.composePanels(D2, S2, R2); }
   };
   /* Defender: bonnet with the front lip, rear door stripe + contact */
@@ -857,6 +1075,7 @@
     out.rear = D.stripe ? [V.stripeEl(D, S, Z.rearBand.x, Z.rearBand.y + 6, Z.rearBand.w, 54, '')] : [];
     var ct = ['phone', 'web'].filter(function (k) { return on(S, k); }).map(function (k) { return val(S, k); }).join('   ·   ');
     if (ct) out.rear.push(text(Z.rearLow.x, Z.rearLow.y + 8, Z.rearLow.w, 112, ct, { font: S.font, colour: C.letter, align: 'center', weight: '800' }));
+    out.rear.dropped = V.ELEMENTS.map(function (e) { return e.k; }).filter(function (k) { return on(S, k) && ['logo', 'name', 'phone', 'web', 'stripeText'].indexOf(k) < 0; });
     return out;
   };
 
@@ -896,7 +1115,7 @@
     var G = V.SIDES[vk], els = {}, key = G.panel.replace('side-', ''), q = { els: els, side: G.panel }, side = els[G.panel] = V.composeSide(D, S, G);
     q.dropped = side.dropped;
     if (sideOnly) return q;
-    if (vk === 'defender') { var F = V.composeDefender(D, S); ['front', 'bonnet', 'rear'].forEach(function (n) { els[n] = F[n]; }); return q; }
+    if (vk === 'defender') { var F = V.composeDefender(D, S); ['front', 'bonnet', 'rear'].forEach(function (n) { els[n] = F[n]; }); q.rearDropped = F.rear.dropped; return q; }
     ['bonnet', 'rear'].forEach(function (kind) {
       var pn = kind + '-' + key, sz = V.PANELS[pn]; if (!sz) return;
       els[pn] = V.composeEnd(D, S, kind, sz[0], sz[1], pn); if (kind === 'rear') q.rearDropped = els[pn].dropped;

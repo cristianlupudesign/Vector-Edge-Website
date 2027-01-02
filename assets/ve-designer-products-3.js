@@ -1,7 +1,6 @@
 /* ============================================================
    VECTOR EDGE - DESIGNER PRODUCTS 3/4: STICKERS, LABELS, NFC
    Rules: docs/ve-product-rules.md. No white ink: nothing clear.
-   PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -108,6 +107,9 @@
     qty: function (s) { return hatNames(s) ? hatList(s).length * s.each || 1 : s.qty || 1; },
     check: function (s, api) {
       var L = hatNames(s) ? hatList(s) : [], out = [], cap = L.length && hatCap(s, api), long = L.filter(function (x) { return x.length > 18; }), once = L.filter(function (x, i) { return L.indexOf(x) === i; }), twice = once.filter(function (x) { return L.indexOf(x) !== L.lastIndexOf(x); });
+      /* under 40 dots per cm a picture prints soft, as in the sticker editor */
+      var f = hatWords(s) ? null : api.file('logo'), d = hatDims(s, api);
+      if (f && f.w && !f.vec && f.w / (s.shape === 'Die-cut' ? d[0] : Math.min(d[0] * .84, d[1] * .8 * f.w / f.h)) < 40) out.push({ id: 'sz', near: true, level: 'warn', msg: 'This picture is too small for ' + s.sz_w + ' mm and will print blurry. Upload a bigger one, or an SVG or PDF.' });
       var say = function (level, msg) { out.push({ id: 'names', near: true, level: level, msg: msg }); }, list = function (a) { return a.slice(0, 3).map(function (x) { return '“' + api.esc(x) + '”'; }).join(', ') + (a.length > 3 ? ' and ' + (a.length - 3) + ' more' : ''); };
       if (hatNames(s) && !L.length && String(s.names).trim()) say('error', 'Type at least one name.');
       if (L.length > 200) say('error', 'Your list has ' + L.length + ' names, and one order takes 200. Keep the first 200 here, then order the rest with “Add This and Do Another”.');
@@ -307,14 +309,35 @@
   var webStart = function (s) { var t = String(s.link || '').trim(); return !t ? '' : /^https?:\/\//i.test(t) ? t : 'https://' + t; };
   /* every label in the order, each with all its own settings */
   var idRows = VED.idRows = function (s, api) { var R = idList(s, api), w = webStart(s); if (w) R.forEach(function (e) { if (e.code === 'QR code' && !e.data) e.data = w + encodeURIComponent(e.id); }); return R; };
+  /* a numbered run: how many they typed, and the ID at each place */
+  var genMany = function (s) { return Math.max(1, Math.floor(+s.gen_n) || 1); };
+  var genId = function (s, i) { var p = Math.max(1, Math.min(8, +s.gen_pad || 4)), num = String((+s.gen_s || 0) + i); while (num.length < p) num = '0' + num; return s.gen_p + num + s.gen_x; };
   var idList = function (s, api) {
     var b = labelBase(s), one = function (id) { return Object.assign({}, b, { id: id, bad: [] }); };
-    if (isGen(s)) { var a = [], n = Math.max(1, Math.min(1000, +s.gen_n || 1)), p = Math.max(1, Math.min(8, +s.gen_pad || 4)); for (var i = 0; i < n; i++) { var num = String((+s.gen_s || 0) + i); while (num.length < p) num = '0' + num; a.push(one(s.gen_p + num + s.gen_x)); } return a; }
+    /* never more than 1,000 rows. A longer run can't be ordered, but its last row is still its real last ID, for the picture and the quote */
+    if (isGen(s)) { var a = [], n = genMany(s); for (var i = 0; i < Math.min(1000, n); i++) a.push(one(genId(s, i === 999 ? n - 1 : i))); return a; }
     if (isPaste(s)) return tabs(s) ? readCsv({ text: s.list }).rows.map(function (c) { return labelRow(c, b); }) : pasted(s, api).rows.map(one);
     var f = api.file('idfile');
     return f && f.text ? readCsv(f).rows.map(function (c) { return labelRow(c, b); }) : [];
   };
-  var idCount = function (s, api) { var L = idRows(s, api); return L.length || (isFile(s) ? Math.max(0, Math.min(5000, parseInt(s.fcount, 10) || 0)) : 0); };
+  var idCount = function (s, api) { if (isGen(s)) return genMany(s); var L = idRows(s, api); return L.length || (isFile(s) ? Math.max(0, parseInt(s.fcount, 10) || 0) : 0); };
+  var labels = function (n) { return n.toLocaleString('en-GB') + (n === 1 ? ' label' : ' labels'); };
+  /* the list gives this label a link (or a text) of its own for its code */
+  var ownLink = function (e, web) { return e.code !== 'None' && !!e.data && e.data !== web + encodeURIComponent(e.id); };
+  /* one label of a list in words, for the order: its ID, then only what the list sets differently from the page */
+  var labelSays = function (e, b, web) {
+    var own = function (k) { return e[k] !== b[k]; }, t = [];
+    if (own('word')) t.push('above it “' + e.word + '”');
+    if (own('extra')) t.push('under it “' + e.extra + '”');
+    if (own('code')) t.push(e.code === 'None' ? 'no code' : e.code);
+    if (ownLink(e, web)) t.push('the code ' + (/^https?:/i.test(e.data) ? 'opens ' : 'holds ') + e.data);
+    if (own('ink')) t.push(e.ink + ' text');
+    if (own('bg') && e.mat !== 'Silver polyester') t.push(e.bg + ' background');
+    if (own('font')) t.push(e.font + ' font');
+    if (own('w') || own('h')) t.push(e.w + ' x ' + e.h + ' mm');
+    if (own('mat')) t.push(e.mat);
+    return e.id + (t.length ? ': ' + t.join(', ') : '');
+  };
   var labelUnit = function (e) { return Math.max(.15, e.w * e.h / 100 * .026 * LMAT[e.mat]) * (laminated(e) ? LLAM : 1); };
   /* no white ink: on silver the code goes straight on the metal, on a colour it gets unprinted white behind it */
   var onWhite = function (e) { return e.mat !== 'Silver polyester' && VED.colour(e.bg, 'print').hex !== '#FFFFFF'; };
@@ -359,9 +382,10 @@
   var idCheck = function (s, api) {
     var R = idRows(s, api), n = idCount(s, api), out = [], seen = {}, dupes = [], L = R.map(function (e) { return e.id; });
     if (!n) return [{ level: 'error', msg: isFile(s) ? 'Upload the file with your IDs' + (api.file('idfile') ? ', then tell us how many there are.' : '.') : 'Add at least one ID.' }];
-    if (n > 1000) out.push({ level: 'error', msg: n + ' is more than the 1,000 we sell online in one go. ' + api.quoteLink('Get a price for the full run') + '.' });
-    L.forEach(function (id) { if (seen[id]) { if (dupes.indexOf(id) < 0) dupes.push(id); } seen[id] = 1; });
     var at = isPaste(s) ? 'list' : isFile(s) ? 'idfile' : 'gen';   /* what is wrong with the list is said under the list */
+    /* at the button first, because that is where Add to Cart jumps to: under the list or the run it can be off a phone's screen */
+    if (n > 1000) [{}, { id: at, near: true }].forEach(function (m) { out.push(Object.assign(m, { level: 'error', msg: n.toLocaleString('en-GB') + ' is more than the 1,000 we sell online in one go. ' + api.quoteLink('Get a price for the full run') + '.' })); });
+    L.forEach(function (id) { if (seen[id]) { if (dupes.indexOf(id) < 0) dupes.push(id); } seen[id] = 1; });
     if (dupes.length) out.push({ id: at, near: true, level: 'warn', msg: dupes.length + (dupes.length > 1 ? ' IDs are' : ' ID is') + ' in your list more than once: ' + dupes.slice(0, 5).map(api.esc).join(', ') + (dupes.length > 5 ? '…' : '') + '. We print every line. ' + (at === 'list' && !tabs(s) ? '<button type="button" class="ved-chip" data-set="list" data-v="' + api.esc(L.filter(function (x, i) { return L.indexOf(x) === i; }).join('\n')) + '">Take the repeats out</button>' : 'Take them out if that’s a mistake.') });
     var long = L.filter(function (id) { return id.length > 20 || /[^A-Za-z0-9 .\/\-_]/.test(id); });
     if (long.length) out.push({ id: at, near: true, level: 'error', msg: 'These IDs are over 20 characters or use symbols we can’t print cleanly: ' + long.slice(0, 3).map(api.esc).join(', ') + '.' + (at === 'list' ? ' Copied more than one column? Paste only the IDs, one on each line.' : '') });
@@ -392,7 +416,7 @@
       { t: 'gen', id: 'gen', when: isGen },
       { t: 'area', id: 'list', code: true, v: '', ph: 'PLANT-0041\nPLANT-0042\nPLANT-0107', help: 'One ID per line. Letters, numbers, dash, slash, dot. Up to 20 characters each.', when: isPaste },
       { t: 'upload', id: 'idfile', cap: 'Upload CSV of IDs', prop: 'ID file', accept: '.csv,.txt,.xlsx', types: '.CSV · also .TXT or .XLSX · one label per row', readText: true, when: isFile, sample: function () { return ID_SAMPLE; } },
-      { t: 'info', when: isFile, html: function (s, api) { var f = api.file('idfile'); return (f && f.text ? '<b>' + idRows(s, api).length + ' labels read from ' + api.esc(f.name) + '.</b> ' + (readCsv(f).left.length ? '<b>Not used: ' + readCsv(f).left.map(api.esc).join(', ') + '.</b> ' : '') : '') + 'One row per label. Only the ID is needed. Fill in any other column and it replaces the choice below for that label: line above, extra line, code type, code data, text colour, background colour, font, size and material. Leave a cell blank to use the choice below.'; } },
+      { t: 'info', when: isFile, html: function (s, api) { var f = api.file('idfile'); return (f && f.text ? '<b>' + labels(idRows(s, api).length) + ' read from ' + api.esc(f.name) + '.</b> ' + (readCsv(f).left.length ? '<b>Not used: ' + readCsv(f).left.map(api.esc).join(', ') + '.</b> ' : '') : '') + 'One row per label. Only the ID is needed. Fill in any other column and it replaces the choice below for that label: line above, extra line, code type, code data, text colour, background colour, font, size and material. Leave a cell blank to use the choice below.'; } },
       { t: 'text', id: 'fcount', label: 'How many IDs are in the file', v: '', max: 4, ph: '250', when: function (s, api) { var f = api.file('idfile'); return isFile(s) && f && !f.text; }, help: 'We can’t read an Excel file here, so tell us how many and we check it against the file. For a preview and every column on this page, save it as a CSV.' },
       { t: 'text', id: 'word', label: 'Line above the ID', opt: true, v: '', max: 30, ph: 'Property of Bright Build' },
       { t: 'text', id: 'extra', label: 'Extra line under the ID', opt: true, v: '', max: 30, ph: 'Return to Yard 2' },
@@ -404,30 +428,30 @@
       { t: 'cards', id: 'lam', label: 'Laminate', ask: 'Clear laminate over the print?', v: 'No', opts: [['No', 'For indoors'], ['Yes', 'For plant, tools and outdoor use']], when: lamAsked },
       { t: 'colour', id: 'ink', label: 'Text colour', v: 'Black', palette: 'print' },
       { t: 'colour', id: 'bg', label: 'Background colour', v: 'White', palette: 'print', when: function (s) { return s.mat !== 'Silver polyester'; }, help: 'A code always sits on white, so it still scans on a coloured label.' },
-      { t: 'info', html: function (s, api) { var R = idRows(s, api), h = isPaste(s) && !tabs(s) && pasted(s, api).head; return '<b>' + idCount(s, api) + ' labels</b>, one per ID.' + (h ? ' Your heading “' + api.esc(h) + '” is left out.' : '') + (R.length > 3 ? '<details class="ved-all"><summary>Read the whole list</summary><p class="ved-code">' + R.map(function (e) { return api.esc(e.id); }).join('<br>') + '</p></details>' : ''); } },
+      { t: 'info', html: function (s, api) { var R = idRows(s, api), h = isPaste(s) && !tabs(s) && pasted(s, api).head; return !idCount(s, api) ? 'Your list is empty. Until it is in, the price below is for one label.' : '<b>' + labels(idCount(s, api)) + '</b>, one per ID.' + (h ? ' Your heading “' + api.esc(h) + '” is left out.' : '') + (R.length > 3 && R.length === idCount(s, api) ? '<details class="ved-all"><summary>Read the whole list</summary><p class="ved-code">' + R.map(function (e) { return api.esc(e.id); }).join('<br>') + '</p></details>' : ''); } },
       { t: 'confirm', id: 'ok', text: 'I’ve checked the first and last ID in the preview.' }
     ],
     qty: function (s, api) { return idCount(s, api) || 1; },
     /* rows of a CSV can differ, so a piece is priced at the average of the run */
     unit: function (s, api) { var R = idRows(s, api); return R.length ? R.reduce(function (t, e) { return t + labelUnit(e); }, 0) / R.length : labelUnit(labelBase(s)); },
     check: function (s, api) { return idCheck(s, api); },
-    meta: function (s, api) { var R = idRows(s, api), mixed = function (f) { return R.some(function (e) { return f(e) !== f(R[0]); }); }; return idCount(s, api) + ' labels · ' + (R.length && mixed(function (e) { return e.w + 'x' + e.h; }) ? 'mixed sizes' : (R[0] ? R[0].w + ' × ' + R[0].h : s.lb_w + ' × ' + s.lb_h) + ' mm') + ' · ' + (R.length && mixed(function (e) { return e.mat; }) ? 'mixed materials' : (R[0] || s).mat) + (!R.some(laminated) ? '' : R.every(laminated) ? ', laminated' : ' (white vinyl laminated)'); },
+    meta: function (s, api) { var R = idRows(s, api), mixed = function (f) { return R.some(function (e) { return f(e) !== f(R[0]); }); }; return labels(idCount(s, api) || 1) + ' · ' + (R.length && mixed(function (e) { return e.w + 'x' + e.h; }) ? 'mixed sizes' : (R[0] ? R[0].w + ' × ' + R[0].h : s.lb_w + ' × ' + s.lb_h) + ' mm') + ' · ' + (R.length && mixed(function (e) { return e.mat; }) ? 'mixed materials' : (R[0] || s).mat) + (!R.some(laminated) ? '' : R.every(laminated) ? ', laminated' : ' (white vinyl laminated)'); },
     props: function (s, api) {
-      var R = idRows(s, api), L = R.map(function (e) { return e.id; }), c = function (k) { return api.colour(s[k], 'print').name; };
-      return { 'IDs supplied as': s.src, 'First ID': L[0] || '', 'Last ID': L[L.length - 1] || '', Count: idCount(s, api), 'Line above': s.word, 'Extra line': s.extra, Font: s.font, Code: s.code, 'QR code opens': R[0] && R[0].code === 'QR code' ? R[0].data ? R[0].data + (R.length > 1 ? ' and so on, one page per label' : '') : 'No web page, it holds the ID as text' : '', 'Label size': s.lb_w + ' x ' + s.lb_h + ' mm', Material: s.mat, Lamination: R.some(laminated) ? 'Clear, over the print' + (R.every(laminated) ? '' : ', on the white vinyl labels only') : '', 'Text colour': c('ink'), Background: s.mat === 'Silver polyester' ? '' : c('bg'),
-        'ID list': isFile(s) ? R.map(function (e) { return [e.id, e.word, e.extra, e.code, e.data, e.ink, e.mat === 'Silver polyester' ? '' : e.bg, e.font, e.w + ' x ' + e.h, e.mat + (laminated(e) ? ', laminated' : '')].join(' | '); }).join('\n') : L.join('\n') };
+      var R = idRows(s, api), L = R.map(function (e) { return e.id; }), c = function (k) { return api.colour(s[k], 'print').name; }, b = labelBase(s), web = webStart(s), says = R.map(function (e) { return labelSays(e, b, web); }), all = says.join('\n'), own = says.some(function (t, i) { return t !== L[i]; }), qr = R.filter(function (e) { return e.code === 'QR code'; }), rest = qr.filter(function (e) { return !ownLink(e, web); });
+      return { 'IDs supplied as': s.src + (own ? ', the list says where a label is different' : ''), 'First ID': L[0] || '', 'Last ID': L[L.length - 1] || '', Count: idCount(s, api), 'Line above': s.word, 'Extra line': s.extra, Font: s.font, Code: s.code, 'QR code opens': !qr.length ? '' : rest.length < qr.length ? 'As in the list' + (!rest.length ? '' : web ? ', the others ' + web + ' and then their ID' : ', the others hold their ID as text') : web ? rest[0].data + (rest.length > 1 ? ' and so on, one page per label' : '') : 'No web page, it holds the ID as text', 'Label size': s.lb_w + ' x ' + s.lb_h + ' mm', Material: s.mat, Lamination: R.some(laminated) ? 'Clear, over the print' + (R.every(laminated) ? '' : ', on the white vinyl labels only') : '', 'Text colour': c('ink'), Background: s.mat === 'Silver polyester' ? '' : c('bg'),
+        'ID list': R.length < idCount(s, api) ? '' : all.length < 380 && own ? says.join(';\n') : all };   /* longer goes along as a file, where every label has its own line */
     },
     draw: function (s, api) {
-      var R = idRows(s, api), n = idCount(s, api), show = R.length > 3 ? [R[0], R[1], R[R.length - 1]] : (R.length ? R : [Object.assign(labelBase(s), { id: 'YOUR-ID', bad: [] })]), fitId = longestId(R.length ? R : show), o = D.frame(false);
+      var R = idRows(s, api), n = idCount(s, api), show = R.length > 3 ? [R[0], R[1], R[R.length - 1]] : (R.length ? R : [Object.assign(labelBase(s), { id: 'YOUR-ID', bad: [] })]), fitId = longestId(R.length ? R : show), more = (n - 3).toLocaleString('en-GB'), o = D.frame(false);
       var W = Math.max.apply(null, show.map(function (e) { return e.w; })), H = Math.max.apply(null, show.map(function (e) { return e.h; })), c = show.length, across = H > W, gap = across ? 24 : 26;
       var k = across ? Math.min((540 - (c - 1) * gap) / (c * W), 310 / H) : Math.min(500 / W, (316 - (c - 1) * gap) / (c * H)), x = across ? 300 - (c * W * k + (c - 1) * gap) / 2 : 0, y = across ? 182 - H * k / 2 : 182 - (c * H * k + (c - 1) * gap) / 2;
       show.forEach(function (e, i) {
         var w = e.w * k, h = e.h * k, lx = across ? x : 300 - w / 2;
         o += '<rect x="' + (lx + 2) + '" y="' + (y + 3) + '" width="' + w + '" height="' + h + '" rx="' + Math.min(w, h) * .05 + '" fill="rgba(0,0,0,.35)"/><g transform="translate(' + lx.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + k.toFixed(4) + ')">' + labelArt(e, fitId) + '</g>';
-        if (i === 1 && n > 3 && !across) o += D.note('· · ·  ' + (n - 3) + ' MORE  · · ·', y + h + 13 + 4 * D.big);
+        if (i === 1 && n > 3 && !across) o += D.note('· · ·  ' + more + ' MORE  · · ·', y + h + 13 + 4 * D.big);
         if (across) x += w + gap; else y += h + gap;
       });
-      if (across) { y = 182 + H * k / 2 + gap; if (n > 3) o += D.note('· · ·  ' + (n - 3) + ' MORE  · · ·', 382); }
+      if (across) { y = 182 + H * k / 2 + gap; if (n > 3) o += D.note('· · ·  ' + more + ' MORE  · · ·', 382); }
       var last = show[c - 1];
       return o + D.dimH(300 - last.w * k / 2, 300 + last.w * k / 2, y - gap + 12, last.w + ' MM');
     }
@@ -465,7 +489,7 @@
       if (nfcPrinted(s) && !api.file('logo') && !String(s.cta).trim()) out.push({ level: 'error', msg: 'Add a logo or some words to print, or choose plain white.' });
       return out;
     },
-    meta: function (s) { return s.qty + ' stickers · ' + s.size + ' · ' + s.look.toLowerCase() + ' · ' + s.lock.toLowerCase(); },
+    meta: function (s) { return s.qty + (s.qty === 1 ? ' sticker · ' : ' stickers · ') + s.size + ' · ' + s.look.toLowerCase() + ' · ' + s.lock.toLowerCase(); },
     props: function (s, api) { return { Link: String(s.url || '').trim(), Size: s.size, Look: s.look, 'Words on sticker': nfcPrinted(s) ? s.cta : '', Background: nfcPrinted(s) ? api.colour(s.bg, 'print').name : '', 'After programming': s.lock }; },
     draw: function (s, api) {
       var mm = NSIZE[s.size][0], R = mm * 4.3, cx = 196, cy = 186, up = nfcPrinted(s), bg = up ? api.colour(s.bg, 'print').hex : '#FFFFFF', ink = inkOn(bg), f = up && api.file('logo'), logo = f && f.url, cta = up ? String(s.cta || '').trim() : '', o = D.frame(false), i;

@@ -24,7 +24,7 @@
   /* a size box reads as one phrase: 60 cm wide. The step's own names (Width, Height) stay for messages and screen readers */
   var READS = { Width: 'wide', Wide: 'wide', Height: 'high', High: 'high', 'Capital letter height': 'tall capitals', Size: '' };
   var together = function (t) { return t.replace(/(\d) (mm|cm|m)\b/g, '$1\u00a0$2'); };   // a number and its unit stay on one line
-  var money = function (n) { return '£' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ''); };
+  var money = function (n) { return '£' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '').replace(/^(\d+)(\d{3})(?!\d)/, '$1,$2'); };
   var quoteLink = function (t) { return '<a href="' + esc(opts.quote) + '">' + (t || 'Get a free mockup and price') + '</a>'; };
   var val = function (o, s) { return typeof o === 'function' ? o(s, api) : o; };
   var fam = null;   /* the family this page belongs to (VED.family), if any */
@@ -279,8 +279,8 @@
       if (p.variant && now.total + POST - p.total > .004) tip = cell(more, 'Make it ' + more + ' for ' + money(p.total), 'Delivery is then free, so you pay ' + money(now.total + POST - p.total) + ' less in all.', true);
     }
     var says = function (x) { return x[0] > 1 ? x[0] + ' at ' + money(x[1].total / x[0]) + ' each' : '1 for ' + money(x[1].total); };
-    bands = tiles(Q.map(function (x) { return x[1].variant ? says(x) : 'by quote'; }), 0, 108);
-    return Q.map(function (x) { return x[1].variant ? cell(x[0], says(x), x[0] > 1 && money(x[1].total) + ' in total') : cell(x[0], x[0], 'by quote'); }).join('') + tip +
+    bands = tiles(Q.map(says), 0, 108);
+    return Q.map(function (x) { return x[1].variant ? cell(x[0], says(x), x[0] > 1 && money(x[1].total) + ' in total') : cell(x[0], says(x), 'we confirm it first'); }).join('') + tip +
       '<span>' + (n === lo + 1 ? 'The more you order, the less each one costs.' : 'Each one costs less from ' + n + ' up.') + '</span>';
   }
 
@@ -318,7 +318,7 @@
   }
 
   /* ---------- step controls ---------- */
-  var ID = function (st, k) { return 'ved-' + cfg.key + '-' + st.id + (k ? '-' + k : ''); };
+  var ID = function (st, k) { return 'ved-' + cfg.key + '-' + (st.id || st.t) + (k ? '-' + k : ''); };
   var C = {
     /* st.code: what is typed here is a code, so its zeros carry a slash (0 or O?) */
     text: function (st) { return '<input class="ved-field' + (st.code ? ' ved-code' : '') + '" id="' + ID(st) + '" data-k="' + st.id + '" maxlength="' + (st.max || 60) + '" value="' + esc(S[st.id]) + '" placeholder="' + esc(st.ph || '') + '" aria-label="' + esc(st.label) + '">'; },
@@ -441,7 +441,7 @@
       var lab = st.t === 'qty' ? 'Quantity' : val(st.ask, S) || (st.t === 'colour' && !/colour/i.test(st.label) ? st.label + ' colour' : st.label);   /* ask = the question on the page; label stays the name in lists and orders */
       if (lab) n++;
       var tall = /^(hours|cards|picker|vehicle)$/.test(st.t), say = flash && flash.id && flash.id === st.id ? (flash.err ? note('error', flash.html, ' role="alert"') : '<div class="ved-note" role="status">' + flash.html + '</div>') : '';
-      var side = [val(st.opt, S) ? 'optional' : '', st.t === 'text' && st.max ? '<span data-count="' + st.id + '">' + String(S[st.id]).length + ' / ' + st.max + '</span>' : ''].filter(Boolean).join(' · ');
+      var side = [val(st.opt, S) ? 'optional' : '', st.t === 'text' && st.max > 14 ? '<span data-count="' + st.id + '">' + String(S[st.id]).length + ' / ' + st.max + '</span>' : ''].filter(Boolean).join(' · ');
       /* the group name is read out with each choice: "Size, A4, not pressed" */
       now.push('<div class="ved-step" data-step="' + (st.id || '') + '"' + (lab && /^(chips|cards|picker|font|colour|size|hours|qty)$/.test(st.t) ? ' role="group" aria-label="' + esc(lab) + '"' : '') + '>' + (lab ? '<div class="ved-label"><span><b>' + ('0' + n).slice(-2) + '</b> ' + esc(lab) + (st.unit ? ', ' + st.unit : '') + '</span>' + (side ? '<span class="ved-opt">' + side + '</span>' : '') + '</div>' : '') +
         (tall ? '<div class="ved-say">' + say + '</div>' : '') + C[st.t](st) + (st.help && val(st.help, S) ? '<span class="ved-sub">' + esc(val(st.help, S)).replace(/`([^`]+)`/g, '<span class="ved-code">$1</span>').replace('Get a free mockup and price', quoteLink()) + '</span>' : '') +
@@ -568,7 +568,7 @@
     var html = (eg ? chip('eg', 'Example', egOn) : '') + (both ? chip('photo', cfg.photoLabel || 'In place', on && !egOn) + chip('flat', cfg.flatLabel || 'To scale', !on && !egOn) : eg ? chip('photo', 'Your design', !egOn) : '');
     hide(v, !html);
     if (v.innerHTML !== html) v.innerHTML = html;
-    put('.ved-foot2', egOn ? 'A made-up example · yours shows here as you design it' : cfg.quoteOnly ? 'A first idea · not to scale' : on && !cfg.flatLabel ? 'Shown in place · not to scale' : 'Preview to scale · not a print proof');
+    put('.ved-foot2', egOn ? 'A made-up example · yours shows here as you design it' : cfg.quoteOnly ? 'A first idea · not to scale' : on && !cfg.flatLabel ? 'Shown in place · not to scale' : val(cfg.foot, S) || 'Preview to scale · not a print proof');
   }
 
   function put(q, words) { var e = $(q); if (e.textContent !== words) e.textContent = words; }
@@ -598,7 +598,7 @@
     if (cfg.quoteOnly) return tell(words);
     if (sent && !swap) words += '<div class="ved-note"><b>You have one of these in your cart already.</b> Spotted a mistake? <button type="button" class="ved-link" data-fix>Change the one in your cart</button>. Want another one? Carry on and add it.</div>';
     if (enquiry()) words += '<div class="ved-note">Happy with it? Send us this design and we’ll confirm the price and get it cut. Your design details are copied for you to paste into the message.</div>';
-    else if (!p.variant) words += '<div class="ved-note">This order is bigger than we take online. Send it to us and we’ll price it properly.</div>';
+    else if (!p.variant) words += '<div class="ved-note">This order is bigger than we take online. Send it to us: we check it and confirm the price.</div>';
     tell(words);
   }
 
@@ -620,7 +620,7 @@
     var a = e.target.closest('a'), map = anchors[cfg.anchor] || {}, lines;
     if (a && a.hasAttribute('data-ask')) try { a.href = VEFiles.whatsapp(S._view === 'eg' || seen() !== S ? [cfg.name] : summary().concat(uploads().filter(function (f) { return f.file; }).map(function (f) { return f.label + ': ' + f.name + ' (I can send it here)'; }))); } catch (x) {}   /* the plain link still works */
     if (!a || a.getAttribute('href') !== opts.quote) return;
-    e.preventDefault(); if (cfg.quoteOnly && ride() && a.classList.contains('ved-quote') && showMissing()) return;   /* we can't draw it on a vehicle we don't know */
+    e.preventDefault(); if (cfg.quoteOnly && a.classList.contains('ved-quote') && showMissing()) return;   /* we can't draw it for a vehicle or a gym we don't know */
     try { lines = summary(); } catch (x) { lines = [cfg.name]; }
     if (uploads().length && a.classList.contains('ved-quote')) a.textContent = 'Saving your file…';
     VEFiles.toQuote({ variant: map[Object.keys(map)[0]], lines: lines, files: uploads(), url: opts.quote, fields: cfg.fields ? cfg.fields(S, api) : {} });   /* fields = boxes of the quote form that are answered here already */
@@ -696,6 +696,7 @@
      would steal focus from the field being typed in */
   function reclamp() {
     cfg.steps.forEach(function (st) {
+      if (st.t === 'chips' && !st.multi && typeof st.opts === 'function' && (!st.when || st.when(S, api))) { var O = st.opts(S, api).map(function (o) { return Array.isArray(o) ? o[0] : o; }); if (O.length && O.indexOf(S[st.id]) < 0) S[st.id] = O.indexOf(st.v) > -1 ? st.v : O[O.length - 1]; return; }
       if (st.t !== 'size' || (st.when && !st.when(S, api))) return;
       st.fields.forEach(function (f) {
         var key = st.id + '_' + f.k, mx = val(f.max, S), el = document.getElementById(ID(st, f.k)), rg = document.getElementById(ID(st, f.k) + '-r');
@@ -984,6 +985,7 @@
      VED.OPTIONS[key] (ve-designer-options.js): note = what the notes box asks for, air = the air
      release surcharge (.2 = +20%), fit = offer a fitting quote. Put in at load, so a product config
      says nothing about them. */
+  var POSTCODE = /^[a-z]{1,2}\d[a-z\d]?\s*(\d[a-z]{2})?$/i;   /* all of it, or the first part */
   function dress(c) {
     var o = (VED.OPTIONS || {})[c.key] || {}, add = [], at, u = c.unit, p = c.props, check = c.check;
     var by = function (t) { for (var i = 0; i < c.steps.length; i++) if (c.steps[i].t === t) return i; return -1; };
@@ -1015,6 +1017,10 @@
     if (!c.steps.some(function (st) { return st.id === 'notes'; })) { at = by('confirm') > -1 ? by('confirm') : c.steps.length; c.steps.splice(at, 0, { t: 'area', id: 'notes', label: 'Notes for us', opt: true, v: '', ph: o.note || 'Anything we should know: deadlines, a colour match, a question…' }); }
     if (o.air) c.unit = function (s, a) { return u.call(this, s, a) * (s.air === 'Yes' && glued(s, a) ? 1 + o.air : 1); };
     c.check = function (s, a) { var out = check ? check.call(this, s, a) || [] : []; if (String(s.notes || '').length > 1000) out = out.concat({ level: 'error', msg: 'Keep the notes under 1,000 characters.' });
+      var pc = String(s.fitpc || '').trim();
+      if (o.fit && fits(s) && pc && !POSTCODE.test(pc)) out = out.concat({ id: 'fitpc', near: true, level: 'error', quiet: typing === 'fitpc', msg: 'That does not look like a UK postcode. Try the first part, like HA4.' });
+      /* a full box may have cut a longer text that was pasted in: the browser does that without a word (VED.filled in products 8 says it for a few designers already) */
+      c.steps.forEach(function (st) { var t = String(s[st.id] || ''); if (st.t === 'text' && st.max > 9 && t.length >= st.max && (!st.when || st.when(s, a)) && !out.some(function (m) { return m.id === st.id && /^We stopped at/.test(m.msg); })) out = out.concat({ id: st.id, near: true, level: 'info', msg: 'We stopped at ' + st.max + (/[a-z]{3}/i.test(t) ? ' letters' : ' characters') + ', the most this box takes. Check that nothing is missing.' }); });
       /* "the second one 60 cm wide" in the notes, with 2 ordered: every piece on this line is made and priced the same */
       if (s.qty > 1 && String(s.notes || '').trim() && c.steps.some(function (st) { return st.t === 'qty' && (!st.when || st.when(s, a)); })) out = out.concat({ id: 'notes', near: true, level: 'info', msg: (s.qty > 2 ? 'All ' + s.qty : 'Both') + ' will be made the same. If one is different, give it a design of its own' + (swap ? '' : ' with “Add This and Do Another”') + ', so you see it and its price.' });
       return out; };

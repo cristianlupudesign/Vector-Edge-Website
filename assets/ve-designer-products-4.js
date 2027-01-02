@@ -2,7 +2,6 @@
    VECTOR EDGE - DESIGNER PRODUCTS 4/4: CARS AND MOTORSPORT
    Rules: docs/ve-product-rules.md. All cut vinyl: runs <= 58 cm wide.
    Racing stripes live in ve-designer-stripes.js.
-   PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';

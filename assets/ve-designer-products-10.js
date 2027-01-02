@@ -6,7 +6,6 @@
    is registered in products-12, once every member exists.
    Every one sells a single piece too: the "single" tier set starts
    at a one-off price (minEach) and drops steeply with quantity.
-   PRICING is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -21,6 +20,31 @@
   var fontStep = function (v) { return { t: 'font', id: 'font', label: 'Font', v: v || 'Archivo Black' }; };
   var cornerStep = { t: 'chips', id: 'cor', label: 'Corners', v: 'Rounded', opts: ['Rounded', 'Square'], when: function (s) { return !F.isCut(s); } };
   var corners = function (s) { return s.cor === 'Square' ? 'square' : 'soft'; };
+  /* What a page opens with is an example: it is in the picture until the customer types their own (demo, see the core), and every empty
+     box asks for its answer, so nobody orders numbers they never typed. names = { step: its name in "Still to do: enter ..." } */
+  F.ask = function (key, names) {
+    var cfg = VED.products[key], check = cfg.check, run = {};
+    cfg.steps.forEach(function (st) {
+      if (!names[st.id]) { if (st.id === 'list') st.demo = st.demo || st.ph; return; }
+      st.demo = st.v || st.ph; st.ph = st.ph || st.v; st.v = ''; st.req = true; st.reqName = names[st.id];
+      if (/^(from|to)$/.test(st.id)) run[st.id] = st.demo;
+    });
+    /* an empty From or To asks for itself, so the run is not told off as well */
+    cfg.check = function (s, api) { return check.call(this, Object.keys(run).some(function (k) { return !String(s[k]).trim(); }) ? Object.assign({}, s, run) : s, api); };
+  };
+  /* the same for floors, rows and bays: a box that is empty or breaks its rule says so itself, and the set keeps quiet */
+  var hush = function (L, s) { return L.steps.some(function (st) { var v = String(s[st.id]).trim(); return /^(text|area)$/.test(st.t) && st.when(s) && (!v || !VED.ruleOk(st.rule, v, st)); }) ? [{ level: 'error', quiet: true, msg: 'Fill in the empty boxes.' }] : []; };
+  var tooMany = function (L, n) { return n > L.max ? [{ level: 'warn', msg: 'This page counts up to ' + L.max + ' and yours comes to ' + n + '. Put the full number in the notes.' }] : []; };
+  /* The link in the code on one piece: the one on its own line of the list, or else the page's link with its number added. Most booking
+     and ordering systems give each table, desk or door a link of its own */
+  var isLink = function (v) { return !!v && VED.ruleOk('url', v); };
+  F.own = function (e) { return (e.c || []).slice(1).filter(isLink)[0] || ''; };
+  F.word = function (e, i) { return isLink(e.c[i]) ? '' : e.c[i] || ''; };   /* the other columns, when a line went straight from its number to its link */
+  F.codeOf = function (e, url) { return F.own(e) || F.link(url, e.c[0]); };
+  F.links = function (key, on) {   /* on(s) = there is a code at all */
+    var cfg = VED.products[key], props = cfg.props;
+    cfg.props = function (s, api) { var p = props.call(this, s, api), E = this.list(s, api), n = on && !on(s) ? 0 : E.filter(F.own).length; if (n) p['QR codes'] = n === E.length ? 'Each one opens the link on its own line of the list' : String(s.url).trim() ? 'A line with its own link opens that one. The others open the link above with their own number added' : 'Only on the lines with a link, and they open that link'; return p; };
+  };
 
   /* ---------- Floor and flat wayfinding signs ----------
      Per floor: a floor number sign, and a flats sign that says which flats are to the left and
@@ -31,7 +55,8 @@
   var wfGen = function (s, api) {
     if (s.how === LIST) return api.lines(s.list).map(function (l) { var p = l.split(/\s*[,;\t]\s*/); return [p[0] || '', p[1] || '', p[2] || '']; });
     var lo = parseInt(s.f0, 10), hi = parseInt(s.f1, 10), per = parseInt(s.per, 10), left = parseInt(s.left, 10), first = parseInt(s.first, 10), out = [], f;
-    if ([lo, hi, per, left, first].some(isNaN) || hi < lo || left > per || per < 1 || hi - lo > 60) return [];
+    if ([lo, hi, per, left, first].some(isNaN) || per < 1 || hi - lo > 60) return [];
+    hi = Math.max(lo, hi); left = Math.min(left, per);   /* check() says what is wrong: the picture still shows something */
     for (f = lo; f <= hi; f++) { var a = first + (f - lo) * per; out.push([floorName(f), flatRange(a, a + left - 1), flatRange(a + left, a + per - 1)]); }
     return out;
   };
@@ -50,24 +75,25 @@
         return ['Floor ' + e.c[0] + (s.types.indexOf('Flats this way') < 0 ? '' : ': ' + ([way(e.c[1], 'left'), way(e.c[2], 'right')].filter(Boolean).join(', ') || 'no flats'))];
       },
       steps: [
-        { t: 'chips', id: 'how', label: 'Floors', v: 'Set out in order', opts: ['Set out in order', LIST] },
+        { t: 'chips', id: 'how', free: true, label: 'Floors', v: 'Set out in order', opts: ['Set out in order', LIST] },
         { t: 'text', id: 'f0', label: 'Lowest floor', v: '0', max: 3, rule: 'int', lo: 0, hi: 60, when: orderOn, help: '0 is the ground floor and prints as G.' },
         { t: 'text', id: 'f1', label: 'Top floor', v: '5', max: 3, rule: 'int', lo: 0, hi: 60, when: orderOn },
         { t: 'text', id: 'per', label: 'Flats on each floor', v: '6', max: 3, rule: 'int', lo: 1, hi: 99, when: orderOn },
         { t: 'text', id: 'left', label: 'Of those, to the left of the stairs', v: '3', max: 3, rule: 'int', lo: 0, hi: 99, when: orderOn, help: 'The rest are to the right. Put all of them for a one-way sign.' },
         { t: 'text', id: 'first', label: 'First flat number on the lowest floor', v: '1', max: 4, rule: 'int', lo: 0, hi: 9999, when: orderOn },
         { t: 'area', id: 'list', label: 'Your floors', v: 'G, 1–3, 4–6\n1, 7–9, 10–12\n2, 13–15, 16–18', ph: 'G, 1–3, 4–6\n1, 7–9, 10–12', when: function (s) { return s.how === LIST; }, help: 'One floor per line: floor, flats to the left, flats to the right. Leave a side empty if there are none: 3, , 19–24.' },
-        { t: 'info', html: function (s, api) { var E = wfGen(s, api); return E.length ? '<b>' + E.length + ' floor' + (E.length === 1 ? '' : 's') + '</b>: ' + E.slice(0, 4).map(function (e) { return api.esc('Floor ' + e[0] + ': ' + [e[1] ? '← flats ' + e[1] : '', e[2] ? 'flats ' + e[2] + ' →' : ''].filter(Boolean).join(', ')); }).join('<br>') + (E.length > 4 ? '<br>…' : '') : 'Nothing to make yet. Check the floors.'; } }
+        { t: 'info', html: function (s, api) { var E = wfGen(s, api); return E.length ? '<b>' + E.length + ' floor' + (E.length === 1 ? '' : 's') + '</b>: ' + E.slice(0, 4).map(function (e) { return api.esc('Floor ' + e[0] + ': ' + [e[1] ? '← flats ' + e[1] : '', e[2] ? 'flats ' + e[2] + ' →' : ''].filter(Boolean).join(', ')); }).join('<br>') + (E.length > 4 ? '<br>…' : '') : 'Nothing in this order yet. The price below is for the example in the picture.'; } }
       ],
       check: function (s, api) {
+        var still = hush(this, s), n = function (k) { return String(s[k]).trim() ? +s[k] : NaN; };
         if (s.how === LIST) {
+          if (still.length) return still;
           var bad = []; api.lines(s.list).forEach(function (l, i) { var p = l.split(/\s*[,;\t]\s*/); if (p.length > 3 || !VED.ruleOk('floor', p[0] || '') || (p[1] && !VED.ruleOk('range', p[1])) || (p[2] && !VED.ruleOk('range', p[2])) || (!p[1] && !p[2])) bad.push(i + 1); });
           return bad.length ? [{ level: 'error', msg: 'Check line' + (bad.length > 1 ? 's ' : ' ') + bad.slice(0, 5).join(', ') + ': floor (G, LG, B or a number), then flats to the left, then flats to the right, like “2, 13–15, 16–18”.' }] : [];
         }
-        var lo = +s.f0, hi = +s.f1, per = +s.per, left = +s.left;
-        if (hi < lo) return [{ level: 'error', msg: 'The top floor has to be the same as or above the lowest floor.' }];
-        if (left > per) return [{ level: 'error', msg: 'There can’t be more flats on the left than on the whole floor.' }];
-        return [];
+        if (n('f1') < n('f0')) return [{ id: 'f1', level: 'error', msg: 'The top floor has to be the same as or above the lowest floor.' }];
+        if (n('left') > n('per')) return [{ id: 'left', level: 'error', msg: 'There can’t be more flats on the left than on the whole floor.' }];
+        return still;
       }
     },
     mid: [{ t: 'chips', id: 'types', label: 'Signs on each floor', multi: true, v: ['Floor number', 'Flats this way'], opts: ['Floor number', 'Flats this way'], help: 'One of each per floor. Need a second set for the lift lobby? Order the same floors again.' }, fontStep(), cornerStep],
@@ -86,7 +112,7 @@
         return kinds.map(function (k, i) { return c.one(e, x0 + i * (pw + 14), y + (h - pw * d[1] / d[0]) / 2, pw, k); }).join('');
       };
       if (!E.length) return '';
-      return floor(E[0], 300, 40, 552, E.length > 1 ? 180 : 300) + (E.length > 1 ? floor(E[1], E.length > 2 ? 158 : 300, 238, 264, 84) : '') + (E.length > 2 ? floor(E[E.length - 1], 442, 238, 264, 84) : '') + (E.length > 3 ? D.note('· ' + (E.length - 3) + ' MORE FLOORS IN BETWEEN ·', 342, c.light) : '');
+      return floor(E[0], 300, 40, 552, E.length > 1 ? 180 : 300) + (E.length > 1 ? floor(E[1], E.length > 2 ? 158 : 300, 238, 264, 84) : '') + (E.length > 2 ? floor(E[E.length - 1], 442, 238, 264, 84) : '') + (E.length > 3 ? D.note('· ' + (E.length - 3) + ' MORE FLOOR' + (E.length > 4 ? 'S' : '') + ' IN BETWEEN ·', 342, c.light) : '');
     },
     face: function (e, s, api, W, H, only) {
       var ink = F.ink(s, api, 'ink'), fl = e.c[0] || 'G', word = /^g$/i.test(fl) ? 'GROUND FLOOR' : /^lg$/i.test(fl) ? 'LOWER GROUND' : /^b/i.test(fl) ? 'BASEMENT' : 'FLOOR', o = '';
@@ -103,6 +129,7 @@
       return o;
     }
   });
+  F.ask('wayfinding-signs', { f0: 'the lowest floor', f1: 'the top floor', per: 'how many flats each floor has', left: 'how many of them are to the left', first: 'the first flat number', list: 'your floors, one on each line' });
 
   /* ---------- Door numbers: on a printed plate, or just the numbers in cut vinyl ----------
      The door is only there to judge the look: its colour is a preview choice, the plate is the
@@ -149,6 +176,7 @@
       return out;
     }
   });
+  F.ask('flat-door-numbers', { from: 'your first number', to: 'your last number' });
 
   /* ---------- Postbox labels ---------- */
   F.register('postbox-labels', {
@@ -169,6 +197,7 @@
       return '<rect width="' + W * .3 + '" height="' + H + '" fill="' + acc + '"/>' + T(W * .15, H / 2, n, W * .24, H * .5, F.inkOn(acc), s.font) + T(W * .64, H / 2, e.c[1] || '', W * .62, H * .38, col(api, s, 'ink'), s.font);
     }
   });
+  F.ask('postbox-labels', { from: 'your first flat', to: 'your last flat' });
 
   /* ---------- Fire door ID tags ---------- */
   F.register('fire-door-tags', {
@@ -176,38 +205,42 @@
     facts: 'A numbered tag for each fire door · door ID, location and a QR code to its inspection record',
     tile: 'Numbered fire door tags with an inspection QR',
     top: [
-      { t: 'text', id: 'url', label: 'Inspection record link', opt: true, v: '', max: 200, ph: 'https://yourapp.co.uk/doors', rule: 'url', help: 'Each code adds its own door ID to the link (…`?id=FD-014`). Leave blank for no QR.' },
+      { t: 'text', id: 'url', label: 'Inspection record link', opt: true, row: false, v: '', max: 200, ph: 'https://yourapp.co.uk/doors', rule: 'url', help: 'The door ID is printed on every tag. The code also adds it to the link (…`?id=FD-014`), which only helps if your app reads it. Does each door have its own link? Put those in your list. No link, no QR code.' },
       { t: 'text', id: 'biz', label: 'Inspected by', opt: true, v: '', max: 30, ph: 'Bright Fire Doors Ltd' },
       { t: 'text', id: 'head', label: 'Heading', v: 'FIRE DOOR · KEEP SHUT', max: 28 }
     ],
-    list: { modes: [RUN, LIST], cols: ['Door ID', 'Location'], rules: ['code'], need: [true, false], pre: 'FD-', prePh: 'FD-', n0: '001', nn: '10', ph: 'FD-001, Ground floor lobby\nFD-002, Stair A level 1', sample: [['FD-001', 'Ground floor lobby'], ['FD-002', 'Stair A level 1'], ['FD-003', 'Plant room']] },
+    list: { modes: [RUN, LIST], cols: ['Door ID', 'Location', 'Link'], rules: ['code', null, 'url'], need: [true, false, false], listHelp: 'One door per line: its ID, then the location and a link of its own if it has them, with commas between.', pre: 'FD-', prePh: 'FD-', n0: '001', nn: '10', ph: 'FD-001, Ground floor lobby\nFD-002, Stair A level 1', sample: [['FD-001', 'Ground floor lobby', 'https://yourapp.co.uk/doors/7f3a'], ['FD-002', 'Stair A level 1', ''], ['FD-003', 'Plant room', '']] },
     sizes: { 'Standard': [70, 40] }, widths: { min: 50, max: 120 },
     mats: { 'Tamper-evident vinyl': [1, 'Breaks up if anyone peels it off'], 'Polyester': [.9, 'Tough, wipe clean'] },
     colours: [['acc', 'Band colour', 'Signal Red']],
     bg: function () { return '#FFFFFF'; }, rate: .07, codes: function (s) { return s.url; },
     face: function (e, s, api, W, H) {
-      var q = String(s.url).trim(), qs = Math.min(H * .6, W * .34), qx = W - qs - H * .06, tw = q ? qx - W * .06 : W * .9, cx = q ? W * .04 + tw / 2 : W / 2, acc = col(api, s, 'acc');
-      return '<rect width="' + W + '" height="' + H * .24 + '" fill="' + acc + '"/>' + T(W / 2, H * .12, s.head, W * .9, H * .1, F.inkOn(acc), 'Archivo Black') +
-        F.rows([[.48, .2, e.c[0] || 'FD-001', 'Archivo Black', '#111418'], [.7, .08, e.c[1]], [.86, .07, s.biz]], cx, tw, 0, H, '#4A4F54') +
-        (q ? F.qr(qx, H * .3, qs, F.link(q, e.c[0])) : '');
+      var q = F.codeOf(e, s.url), qs = Math.min(H * .6, W * .34), qx = W - qs - H * .06, tw = q ? qx - W * .06 : W * .9, cx = q ? W * .04 + tw / 2 : W / 2, acc = col(api, s, 'acc');
+      var band = F.band(s.head, W, H * .24, H, acc), up = band ? 0 : -H * .11;   /* no heading: the rest sits in the middle */
+      return band + T(W / 2, H * .12, s.head, W * .9, H * .1, F.inkOn(acc), 'Archivo Black') +
+        F.rows([[.48, .2, e.c[0] || 'FD-001', 'Archivo Black', '#111418'], [.7, .08, F.word(e, 1)], [.86, .07, s.biz]], cx, tw, up, H, '#4A4F54') +
+        (q ? F.qr(qx, H * .3 + up, qs, q) : '');
     }
   });
+  F.ask('fire-door-tags', { from: 'your first door ID', to: 'your last door ID' });
+  F.links('fire-door-tags');
 
   /* ---------- Hot desk numbers ---------- */
   var OWNLINE = 'My own text';
-  var deskQR = function (s) { return F.isCut(s) ? '' : String(s.url).trim(); };
+  var deskQR = function (s) { return F.isCut(s) ? '' : String(s.url).trim(); }, deskCode = function (e, s) { return F.isCut(s) ? '' : F.codeOf(e, s.url); };
+  var coded = function (s, api) { return !!deskQR(s) || (!F.isCut(s) && VED.products['hot-desk-numbers'].list(s, api).some(F.own)); };
   /* the line under the code: their own words, or the Area from their list when there's no code */
-  var deskLine = function (e, s) { var own = String(s.own || '').trim(); if (deskQR(s)) return s.cta === 'None' ? '' : s.cta === OWNLINE ? own : s.cta.toUpperCase(); return own || e.c[1] || ''; };
+  var deskLine = function (e, s) { var own = String(s.own || '').trim(); if (deskCode(e, s)) return s.cta === 'None' ? '' : s.cta === OWNLINE ? own : s.cta.toUpperCase(); return own || F.word(e, 1); };
   F.register('hot-desk-numbers', {
     name: 'Hot desk numbers', group: G, word: 'sticker', tiers: 'single', minEach: 6,
-    facts: 'Desk numbers with a check-in QR code for your booking app · each code carries its own desk number · your own line of text under it · removable vinyl, made to peel off cleanly',
+    facts: 'Desk numbers with a check-in QR code for your booking app · your own line of text under it · removable vinyl, made to peel off cleanly',
     tile: 'Desk numbers with check-in QR codes',
     top: [
-      { t: 'text', id: 'url', label: 'Booking or check-in link', opt: true, when: function (s) { return !F.isCut(s); }, v: '', max: 200, ph: 'https://app.deskbooking.com/checkin', rule: 'url', help: 'Each code adds its own desk number (…`?id=D-14`). Leave blank for numbers only.' },
-      { t: 'chips', id: 'cta', label: 'Line under the code', v: 'Scan to check in', opts: ['Scan to check in', 'Scan to book', OWNLINE, 'None'], when: function (s) { return !!deskQR(s); } },
-      { t: 'text', id: 'own', label: 'Your line of text', opt: true, v: '', max: 30, ph: 'Bright Build · Floor 2', when: function (s) { return !deskQR(s) || s.cta === OWNLINE; }, help: 'Printed under the number on every sticker.' }
+      { t: 'text', id: 'url', label: 'Booking or check-in link', opt: true, row: false, when: function (s) { return !F.isCut(s); }, v: '', max: 200, ph: 'https://app.deskbooking.com/checkin', rule: 'url', help: 'The desk number is printed on every sticker. The code also adds it to the link (…`?id=D-14`), which only helps if your booking app reads it. Does each desk have its own link? Put those in your list. No link, no QR code.' },
+      { t: 'chips', id: 'cta', label: 'Line under the code', v: 'Scan to check in', opts: ['Scan to check in', 'Scan to book', OWNLINE, 'None'], when: coded },
+      { t: 'text', id: 'own', label: 'Your line of text', opt: true, v: '', max: 30, ph: 'Bright Build · Floor 2', when: function (s, api) { return !coded(s, api) || s.cta === OWNLINE; }, help: 'Printed under the number on every sticker.' }
     ],
-    list: { modes: [RUN, LIST], cols: ['Desk', 'Area'], rules: ['code'], need: [true, false], pre: 'D-', prePh: 'D-', n0: '01', nn: '10', ph: 'D-01, North\nD-02, North\nQ-01, Quiet room' },
+    list: { modes: [RUN, LIST], cols: ['Desk', 'Area', 'Link'], rules: ['code', null, 'url'], need: [true, false, false], listHelp: 'One desk per line: its number, then the area and a link of its own if it has them, with commas between.', pre: 'D-', prePh: 'D-', n0: '01', nn: '10', ph: 'D-01, North\nD-02, North\nQ-01, Quiet room' },
     mid: [fontStep()],
     sizes: { 'Square': [70, 70], 'Strip': [150, 50] }, widths: { min: 50, max: 200 },
     mats: { 'Removable vinyl': [1, 'Made to peel off cleanly'], 'Matt laminate': [1.1, 'Anti-glare, wipe clean'] },
@@ -215,29 +248,45 @@
     cut: { col: 'White', rate: .02, min: 4, noText: 'Just the desk number, cut from one colour of vinyl, no QR code' },
     rate: .03, codes: deskQR,
     face: function (e, s, api, W, H) {
-      var ink = F.ink(s, api, 'ink'), q = deskQR(s), id = e.c[0] || 'D-01', line = deskLine(e, s);
-      if (W > H * 2) { var qs = H * .78, qx = W - qs - H * .11, tw = q ? qx - W * .05 : W * .9, cx = q ? W * .03 + tw / 2 : W / 2; return T(cx, H * (line ? .42 : .5), id, tw, H * .42, ink, s.font) + T(cx, H * .82, line, tw, H * .1, ink, 'Barlow') + (q ? F.qr(qx, H * .11, qs, F.link(q, id)) : ''); }
+      var ink = F.ink(s, api, 'ink'), q = deskCode(e, s), id = e.c[0] || 'D-01', line = deskLine(e, s);
+      if (W > H * 2) { var qs = H * .78, qx = W - qs - H * .11, tw = q ? qx - W * .05 : W * .9, cx = q ? W * .03 + tw / 2 : W / 2; return T(cx, H * (line ? .42 : .5), id, tw, H * .42, ink, s.font) + T(cx, H * .82, line, tw, H * .1, ink, 'Barlow') + (q ? F.qr(qx, H * .11, qs, q) : ''); }
       if (!q) return F.rows([[.18, .08, 'DESK'], [.52, .32, id, s.font], [.85, .07, line]], W / 2, W * .86, 0, H, ink);
-      return T(W / 2, H * .16, id, W * .86, H * .16, ink, s.font) + F.qr(W * .25, H * .3, W * .5, F.link(q, id)) + T(W / 2, H * .9, line, W * .86, H * .06, ink, 'Barlow');
+      return T(W / 2, H * .16, id, W * .86, H * .16, ink, s.font) + F.qr(W * .25, H * .3, W * .5, q) + T(W / 2, H * .9, line, W * .86, H * .06, ink, 'Barlow');
     }
   });
+  F.ask('hot-desk-numbers', { from: 'your first desk number', to: 'your last desk number' });
+  F.links('hot-desk-numbers');
 
-  /* ---------- Office and classroom door stickers (printed only) ---------- */
+  /* ---------- Office and classroom door stickers (printed only) ----------
+     Words above lines that all have a number are read as a heading and left out (products 9). Here they can be a door, Reception above
+     Meeting Room 1, so the list is read with one more line that has no number, and that line is taken off again. */
+  var entries = F.entries;
+  F.entries = function (o, s, api) {
+    if (!o.list || !o.list.rooms) return entries(o, s, api);
+    var E = entries(o, s, Object.assign({}, api, { lines: function (t) { return api.lines(t).concat('END'); } }));
+    return E.length && E[E.length - 1].c[0] === 'END' ? E.slice(0, -1) : E;
+  };
   F.register('door-name-signs', {
     name: 'Office and classroom door stickers', group: G, word: 'sticker', tiers: 'single', minEach: 12,
-    facts: 'Printed door stickers with the room number, a name and a role · one door or the whole building, from your staff list',
+    facts: 'Printed door stickers with the room, and a name and a role if you want them · one door or the whole building, from your staff list',
     tile: 'Printed door stickers: room, name and role',
-    list: { modes: [LIST], label: 'Your doors', cols: ['Room', 'Name', 'Role'], rules: ['code', null, null], need: [true, true, false], ph: 'G12, Mrs A Khan, Year 3', listHelp: 'One door per line: room, name, then the role if you want one. Copy it straight from your staff list.', sample: [['G12', 'Mrs A Khan', 'Year 3'], ['G14', 'Mr D Lewis', 'Year 4'], ['F02', 'Dr S Nowak', 'Head of Science']] },
+    list: { rooms: true, modes: [LIST], label: 'Your doors', cols: ['Room', 'Name', 'Role'], rules: ['room', null, null], need: [true, false, false], ph: 'G12, Mrs A Khan, Year 3', listHelp: 'One door per line: the room, then a name and a role if you want them. A room on its own is fine, like Reception. Copy it straight from your staff list.', sample: [['G12', 'Mrs A Khan', 'Year 3'], ['G14', 'Mr D Lewis', 'Year 4'], ['Reception', '', '']] },
     mid: [fontStep(), cornerStep],
     sizes: { 'Long strip': [300, 100], 'Square': [200, 200], 'A5 landscape': [210, 148, 'fixed'] }, widths: { min: 10, max: 58, cm: true }, shape: corners,
     mats: { 'Printed vinyl sticker': [1, 'Sticks straight to the door, or to a sign you already have'] },
     colours: [['acc', 'Room block', 'Navy'], ['ink', 'Name text', 'Black', 'print', null, ['Black', 'Navy', 'Black']]],
     bg: function () { return '#FFFFFF'; }, rate: .014,
+    /* a sticker that is all room block would sink into the navy ground */
+    light: function (s, api) { return D.isLight(col(api, s, 'acc')) && F.entries(this, s, api).some(function (e) { return !e.c[1] && !e.c[2]; }) ? true : null; },
     face: function (e, s, api, W, H) {
-      var acc = col(api, s, 'acc'), ink = col(api, s, 'ink'), tall = H > W * .6, bw = tall ? W : W * .3, bh = tall ? H * .36 : H, o = '<rect width="' + bw + '" height="' + bh + '" fill="' + acc + '"/>';
-      o += T(bw / 2, bh / 2, e.c[0] || 'G12', bw * .8, bh * .4, F.inkOn(acc), s.font);
+      /* an empty page shows the example. A door of theirs never gets a name they didn't type: a room on its own takes the whole sticker */
+      var c = e.c.length ? e.c : ['G12', 'Mrs A Khan', 'Year 3'], name = c[1] || c[2], id = 'vedrm' + Math.round(W) + 'x' + Math.round(H) + (s.cor === 'Square' ? 's' : '');
+      var acc = col(api, s, 'acc'), tall = H > W * .6, bw = !name || tall ? W : W * .3, bh = name && tall ? H * .36 : H, o = '<clipPath id="' + id + '"><rect width="' + W + '" height="' + H + '" rx="' + (s.cor === 'Square' ? 0 : Math.min(W, H) * .04) + '"/></clipPath><rect width="' + bw + '" height="' + bh + '" fill="' + acc + '" clip-path="url(#' + id + ')"/>';
+      /* the room goes over two or three lines where that makes it bigger */
+      var z = VED.lay([[String(c[0] || ''), 1]], bw * (name ? .8 : .86), bh * (name ? .64 : .76), s.font), px = Math.min(z.px, bh * .4 / D.cap(s.font));
+      o += (z.rows || []).map(function (r) { return D.text(bw / 2, +(bh / 2 + (r[2] - z.h / z.px / 2) * px).toFixed(2), r[0], +px.toFixed(3), F.inkOn(acc), s.font); }).join('');
       var x = tall ? 0 : bw, y = tall ? bh : 0, w = W - x, h = H - y, cx = x + w / 2;
-      return o + F.rows([[.42, .18, e.c[1] || 'Mrs A Khan', s.font], [.68, .09, e.c[2]]], cx, w * .82, y, h, ink);
+      return name ? o + F.rows([[.42, .18, name, s.font], [.68, .09, c[1] && c[2]]], cx, w * .82, y, h, col(api, s, 'ink')) : o;
     }
   });
 
@@ -254,16 +303,16 @@
     list: {
       max: 3000, gen: seatGen,
       steps: [
-        { t: 'chips', id: 'how', label: 'Seats', v: 'Rows and seats', opts: ['Rows and seats', LIST] },
+        { t: 'chips', id: 'how', free: true, label: 'Seats', v: 'Rows and seats', opts: ['Rows and seats', LIST] },
         { t: 'text', id: 'rows', label: 'Rows', v: 'A-H', max: 40, rule: 'ranges', when: function (s) { return s.how !== LIST; }, help: 'Like A-H, or A-K, M, N to skip a letter.' },
         { t: 'text', id: 'seats', label: 'Seats in each row', v: '1-20', max: 40, rule: 'ranges', when: function (s) { return s.how !== LIST; }, help: 'Like 1-20, or 101-124.' },
         { t: 'area', id: 'list', label: 'Your seats', v: '', ph: 'A1\nA2\nB14', when: function (s) { return s.how === LIST; }, help: 'One seat per line: row letters then the number, like `C12`.' },
-        { t: 'info', html: function (s, api) { var E = seatGen(s, api); return E.length ? '<b>' + E.length + ' seat labels</b>: ' + api.esc(E[0][0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1][0]) : '') + '.' : 'Nothing to make yet.'; } }
+        { t: 'info', html: function (s, api) { var E = seatGen(s, api); return E.length ? '<b>' + E.length + ' seat label' + (E.length === 1 ? '' : 's') + '</b>: ' + api.esc(E[0][0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1][0]) : '') + '.' : 'Nothing in this order yet. The price below is for the example in the picture.'; } }
       ],
       check: function (s, api) {
-        if (s.how !== LIST) return [];
-        var bad = []; api.lines(s.list).forEach(function (l, i) { if (!VED.ruleOk('seat', l)) bad.push(i + 1); });
-        return bad.length ? [{ level: 'error', msg: 'Check line' + (bad.length > 1 ? 's ' : ' ') + bad.slice(0, 5).join(', ') + ': ' + VED.ruleMsg('seat') + '.' }] : [];
+        var still = hush(this, s); if (still.length) return still;
+        var bad = []; if (s.how === LIST) api.lines(s.list).forEach(function (l, i) { if (!VED.ruleOk('seat', l)) bad.push(i + 1); });
+        return bad.length ? [{ level: 'error', msg: 'Check line' + (bad.length > 1 ? 's ' : ' ') + bad.slice(0, 5).join(', ') + '. Write a seat as its row letters and then its number, like C12.' }] : tooMany(this, seatGen(s, api).length);
       }
     },
     mid: [fontStep()],
@@ -275,6 +324,7 @@
     rate: .05,
     face: function (e, s, api, W, H) { var ink = F.ink(s, api, 'ink'), r = /^Round/.test(s.size) && !F.isCut(s); return T(W / 2, H * .27, 'ROW ' + (e.c[1] || 'A'), W * (r ? .5 : .7), H * .12, ink, 'Barlow') + T(W / 2, H * .62, e.c[2] || '1', W * (r ? .6 : .8), H * .36, ink, s.font); }
   });
+  F.ask('seat-numbers', { rows: 'your rows', seats: 'the seats in each row', list: 'your seats, one on each line' });
 
   /* ---------- Warehouse location labels ---------- */
   var LEVEL = ['#C8102E', '#005CB9', '#008752', '#F58220', '#6F2C91', '#E0B400', '#4A4F54'];
@@ -294,18 +344,18 @@
     list: {
       max: 3000, gen: whGen,
       steps: [
-        { t: 'chips', id: 'how', label: 'Locations', v: 'Aisles, bays and levels', opts: ['Aisles, bays and levels', LIST] },
+        { t: 'chips', id: 'how', free: true, label: 'Locations', v: 'Aisles, bays and levels', opts: ['Aisles, bays and levels', LIST] },
         { t: 'text', id: 'aisles', code: true, label: 'Aisles', v: 'A-D', max: 40, rule: 'ranges', when: whOn },
         { t: 'text', id: 'bays', code: true, label: 'Bays', v: '01-12', max: 40, rule: 'ranges', when: whOn },
         { t: 'text', id: 'levels', code: true, label: 'Levels', v: '1-4', max: 40, rule: 'ranges', when: whOn, help: 'Ranges like A-D or 01-12; commas for gaps (A-H, K).' },
         { t: 'chips', id: 'sep', label: 'Between the parts', v: '-', opts: ['-', '.', '/', 'No separator'], when: whOn },
         { t: 'area', id: 'list', code: true, label: 'Your location codes', v: '', ph: 'A-01-1\nA-01-2\nB-14-3', when: function (s) { return s.how === LIST; }, help: 'One code per line, exactly as your stock system has them.' },
-        { t: 'info', html: function (s, api) { var E = whGen(s, api); return E.length ? '<b>' + E.length + ' labels</b>: <span class="ved-code">' + api.esc(E[0][0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1][0]) : '') + '</span>.' : 'Nothing to make yet.'; } }
+        { t: 'info', html: function (s, api) { var E = whGen(s, api); return E.length ? '<b>' + E.length + ' label' + (E.length === 1 ? '' : 's') + '</b>: <span class="ved-code">' + api.esc(E[0][0]) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1][0]) : '') + '</span>.' : 'Nothing in this order yet. The price below is for the example in the picture.'; } }
       ],
       check: function (s, api) {
-        if (s.how !== LIST) return [];
-        var bad = []; api.lines(s.list).forEach(function (l, i) { if (!VED.ruleOk('code', l)) bad.push(i + 1); });
-        return bad.length ? [{ level: 'error', msg: 'Check line' + (bad.length > 1 ? 's ' : ' ') + bad.slice(0, 5).join(', ') + ': ' + VED.ruleMsg('code') + '.' }] : [];
+        var still = hush(this, s); if (still.length) return still;
+        var bad = []; if (s.how === LIST) api.lines(s.list).forEach(function (l, i) { if (!VED.ruleOk('code', l)) bad.push(i + 1); });
+        return bad.length ? [{ level: 'error', msg: 'Check line' + (bad.length > 1 ? 's ' : ' ') + bad.slice(0, 5).join(', ') + '. A code is letters, numbers, dashes, slashes or dots, up to 12 characters.' }] : tooMany(this, whGen(s, api).length);
       }
     },
     mid: [
@@ -328,6 +378,7 @@
       return o;
     }
   });
+  F.ask('warehouse-locations', { aisles: 'your aisles', bays: 'the bays in each aisle', levels: 'the levels in each bay', list: 'your location codes, one on each line' });
 
   /* ---------- Room, locker and unit numbers ---------- */
   F.register('bay-numbers', {
@@ -350,4 +401,5 @@
       return T(W / 2, H * (sub ? .44 : .5), n, W * (r ? .62 : .8), H * (sub ? .36 : .46), ink, s.font) + (sub ? T(W / 2, H * .75, sub.toUpperCase(), W * (r ? .56 : .8), H * .09, ink, 'Barlow') : '');
     }
   });
+  F.ask('bay-numbers', { from: 'your first number', to: 'your last number' });
 })(window.VED);

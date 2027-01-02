@@ -111,7 +111,6 @@
       'window-lettering',
       'window-posters',
       'opening-hours',
-      'price-lists',
       'frosted-graphics',
       'frosted-decals',
       'one-way-vision',

@@ -85,7 +85,7 @@
           "type": "addon",
           "settings": {
             "text": "QR “Review us on Google” window sticker",
-            "price": "from £8"
+            "price": "from £5"
           }
         },
         "addon-2": {
@@ -106,7 +106,7 @@
           "type": "addon",
           "settings": {
             "text": "Matching lettering for your van",
-            "price": "see the van page"
+            "price": "free mockup and price"
           }
         },
         "faq_cost": {

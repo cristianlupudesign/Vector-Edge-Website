@@ -42,9 +42,19 @@
 >
   <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
     {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- comment -%} VE: what the grid leaves out: helper and single-customer products, and products whose designer already has a card at the top of this category. ve_left = how many are shown {%- endcomment -%}
+      {%- assign ve_hide = ",ve-made-to-order,custom-sticker,custom-cut-vinyl-decal,custom-banner-quote,custom-rigid-sign-quote,custom-workwear-quote,custom-van-design,elaris-orlando-vinyl-kit," -%}
+      {%- capture ve_tiles -%}{%- render 've-cat-keys', handle: collection.handle -%}{%- endcapture -%}
+      {%- assign ve_tiles = ve_tiles | strip | prepend: ',' | append: ',' | replace: ',van,', ',van-designer,' -%}
+      {%- assign ve_out = '' -%}{%- assign ve_left = collection.products_count -%}
+      {%- for p in collection.products -%}
+        {%- assign ve_key = p.handle | prepend: ',' | append: ',' -%}
+        {%- assign ve_made = p.metafields.custom.designer_key | strip | prepend: ',' | append: ',' -%}
+        {%- if ve_hide contains ve_key or ve_made != ',,' and ve_tiles contains ve_made -%}{%- assign ve_out = ve_out | append: ve_key -%}{%- assign ve_left = ve_left | minus: 1 -%}{%- endif -%}
+      {%- endfor -%}
       {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
       {%- comment -%} VE: a category whose things are all made in the designers has nothing to sort or count {%- endcomment -%}
-      {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' and collection.all_products_count > 0 -%}
+      {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' and ve_left > 0 -%}
         <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
           <form class="facets-vertical-form" id="FacetSortForm">
             <div class="facet-filters sorting caption">
@@ -87,7 +97,7 @@
                       | t: terms: collection.terms, count: collection.results_count
                     }}
                   {%- elsif collection.products_count == collection.all_products_count -%}
-                    {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                    {{ 'products.facets.product_count_simple' | t: count: ve_left }}
                   {%- else -%}
                     {{
                       'products.facets.product_count'
@@ -107,7 +117,7 @@
         <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
         {%- assign ve_facets = false -%}
         {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}{%- assign ve_facets = true -%}{%- endif -%}
-        {%- if ve_facets and collection.all_products_count > 0 -%}
+        {%- if ve_facets and ve_left > 0 -%}
           <aside
             aria-labelledby="verticalTitle"
             class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
@@ -119,7 +129,8 @@
               enable_filtering: section.settings.enable_filtering,
               enable_sorting: section.settings.enable_sorting,
               filter_type: section.settings.filter_type,
-              paginate: paginate
+              paginate: paginate,
+              ve_left: ve_left
             %}
           </aside>
         {%- endif -%}
@@ -156,7 +167,7 @@
             >
               <div class="loading-overlay gradient"></div>
               {%- assign ve_cols = section.settings.columns_desktop -%}
-              {%- if collection.products_count == 9 -%}{%- assign ve_cols = 3 -%}{%- comment -%} nine stand as three rows of three {%- endcomment -%}{%- endif -%}
+              {%- if ve_left == 9 -%}{%- assign ve_cols = 3 -%}{%- comment -%} nine stand as three rows of three {%- endcomment -%}{%- endif -%}
               <ul
                 id="product-grid"
                 data-id="{{ section.id }}"
@@ -168,9 +179,7 @@
               >
                 {% assign skip_card_product_styles = false %}
                 {%- for product in collection.products -%}
-                  {%- comment -%} VEHIDE: editor-only and single-customer products stay out of the shop grid {%- endcomment -%}
-                  {%- assign ve_hide = ",ve-made-to-order,custom-sticker,custom-cut-vinyl-decal,custom-banner-quote,custom-rigid-sign-quote,custom-workwear-quote,custom-van-design,elaris-orlando-vinyl-kit," -%}{%- assign ve_key = "," | append: product.handle | append: "," -%}
-                  {%- if ve_hide contains ve_key -%}{%- continue -%}{%- endif -%}
+                  {%- assign ve_key = product.handle | prepend: ',' | append: ',' -%}{%- if ve_out contains ve_key -%}{%- continue -%}{%- endif -%}
                   {% assign lazy_load = false %}
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
@@ -223,7 +232,7 @@
       "type": "range",
       "id": "products_per_page",
       "min": 8,
-      "max": 48,
+      "max": 96,
       "step": 4,
       "default": 16,
       "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"

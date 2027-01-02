@@ -175,7 +175,7 @@ div.se-tier:not(.is-active):hover { border-color: var(--ve-line); background: no
 .se-swap + .se-swap { margin-left: 1.4rem; }
 :is(.ved-link, .se-swap) { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; letter-spacing: 0; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
 .ved-same { justify-self: start; align-self: flex-start; min-height: 3.2rem; font-size: 1.5rem; }
-.ved-sample { align-self: flex-start; font-size: 1.5rem; font-weight: 700; text-underline-offset: .3rem; }
+.ved-sample { display: flex; align-items: center; align-self: flex-start; min-height: 4.4rem; margin: -1rem 0; font-size: 1.5rem; font-weight: 700; color: inherit; text-underline-offset: .3rem; }
 
 /* ---------- small pictures on the choices that words alone don't explain ----------
    Inside or outside the glass, materials, gloss, reflective, acrylic, canvas edges, trim or not: drawn here once for every designer
@@ -302,7 +302,7 @@ label.ved-sub:has(> .ved-field) { display: grid; gap: .6rem; }
 /* ---------- messages: a word first (ve-designer-core.js, note()), then what to do ----------
    In the older editors a .se-note is plain help; it is a message when it speaks up by itself (role="status"). */
 :is(.ved-note, .ve-hello, .se-limit, .rp-status, .rp-full, .ve-rpe-gate, .se-note:where([role="status"], [data-hard])) { margin: 0; padding: 1.2rem 1.4rem; border: 1px solid var(--ve-line); background: var(--ve-fill); font: 500 1.5rem/1.5 var(--font-body-family); letter-spacing: 0; color: rgb(var(--color-foreground)); }
-:is(.ved-note, .se-note, .se-limit, .rp-status) :is(a, .se-swap) { font-weight: 700; }
+:is(.ved-note, .se-note, .se-limit, .rp-status) :is(a, .se-swap) { font-weight: 700; color: inherit; text-underline-offset: .3rem; }
 :is(.rp-status, .rp-full, .ve-rpe-gate):empty, .ve-rpe-gate.ok { display: none; }
 .ved-note.is-warn { border-color: var(--ve-field-line); }
 :is(.ved-note.is-error, .is-bad .rp-status, .ve-rpe-gate.bad, .ve-rpe-filename.is-bad) { padding: 1.1rem 1.3rem; border: 2px solid var(--ve-danger); }

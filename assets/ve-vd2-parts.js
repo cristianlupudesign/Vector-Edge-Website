@@ -54,6 +54,7 @@
   function rrPath(ctx, x, y, w, h, R) {
     ctx.beginPath(); ctx.moveTo(x + R, y); ctx.arcTo(x + w, y, x + w, y + h, R); ctx.arcTo(x + w, y + h, x, y + h, R); ctx.arcTo(x, y + h, x, y, R); ctx.arcTo(x, y, x + w, y, R); ctx.closePath();
   }
+  V.rrPath = rrPath;
   /* one line of text with optional icons in front, aligned in its box. Treatments (each one decal):
      o.pill   on a rounded banner          o.block  knocked out of a slanted colour block
      o.bar    knocked out of a straight bar the full width of its box
@@ -64,7 +65,7 @@
      o.dots   a list on one line, with dots of this colour between the things */
   var scratch = null;
   function widest(ctx, t, o) { return Math.max.apply(null, t.split('\n').map(function (l) { return unit(ctx, l, o); })); }
-  function unit(ctx, t, o) { ctx.font = (o.weight || '700') + ' 100px ' + o.font; return ctx.measureText(t).width / 100; }   /* width of a text set at size 1 */
+  function unit(ctx, t, o) { if (V.quickFit) return V.quickFit.wide(ctx, t, o.font, o.weight || '700'); ctx.font = (o.weight || '700') + ' 100px ' + o.font; return ctx.measureText(t).width / 100; }   /* width of a text set at size 1 */
   function bits(t) { return t.split(/\s*·\s*/); }
   V.line = function (x, y, w, h, icons, str, o) {
     var bx = o.boxed, ba = bx ? str.slice(0, bx.from).trim() : '', bb = bx ? str.slice(bx.from) : '';
@@ -129,12 +130,12 @@
     }
     e.say = str.replace(/\n/g, ' ');
     /* the font size it will be cut at (panel units), for comparing layouts */
-    e.fs = function () { scratch = scratch || document.createElement('canvas').getContext('2d'); return fit(scratch, w, h, V.quickFit).size; };   /* V.quickFit: V.composeFlat, while it compares hundreds of layouts */
+    e.fs = function () { scratch = scratch || document.createElement('canvas').getContext('2d'); return fit(scratch, w, h, V.quickFit).size; };   /* V.quickFit: while hundreds of layouts are compared */
     /* the part of the box the lettering (and its bar, pill or box) actually covers */
     e.ink = function () {
       if (o.bar) return { x: x, y: y, w: w, h: h };
       scratch = scratch || document.createElement('canvas').getContext('2d');
-      var f = fit(scratch, w, h), tot = f.tot || f.iw + scratch.measureText(str).width + h * Math.abs(o.skew || 0);
+      var f = fit(scratch, w, h, V.quickFit), tot = f.tot || f.iw + (V.quickFit ? f.size * V.quickFit.wide(scratch, str, o.font, o.weight || '700') : scratch.measureText(str).width) + h * Math.abs(o.skew || 0);
       var x0 = o.align === 'center' ? (w - tot) / 2 : o.align === 'right' ? w - tot - f.pad - f.sl : f.pad + f.sl * .6;
       var a = Math.max(0, x0 - f.pad - f.sl), b = Math.min(w, x0 + tot + f.pad + f.sl);
       return { x: x + a, y: y, w: b - a, h: h };

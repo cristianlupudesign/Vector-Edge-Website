@@ -507,6 +507,14 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-fold > div > :last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .ve-fold > summary::after { transition: none; } }
 
+/* More answers: the page's own articles in the news blog (snippets/ve-read-more.liquid), under its questions */
+.ve-read { margin-top: 3.2rem; }
+.ve-read h3 { margin: 0 0 .4rem; font-size: 2.1rem; text-transform: uppercase; }
+.ve-read ul { margin: 0; padding: 0; list-style: none; }
+.ve-read li + li { margin-top: .6rem; }
+.ve-read a { display: inline-flex; align-items: center; min-height: 4.4rem; color: var(--ve-accent); font-size: 1.6rem; font-weight: 700; line-height: 1.35; text-decoration: underline; text-underline-offset: .3rem; }
+.ve-read a:hover { text-decoration-thickness: 2px; }
+
 /* A plain list of rows: words left, price right */
 .ve-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ve-line); }
 .ve-rows > * { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--ve-line); font-size: 1.7rem; line-height: 1.4; }
@@ -688,7 +696,8 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 .ve-pagecopy [style^="color:#e3fc02" i] { color: var(--ve-yellow) !important; }
 .ve-pagecopy [style*="color:#ccc" i],
 .ve-pagecopy [style*="color:#bbb" i] { color: rgba(247, 247, 245, .85) !important; }
-.ve-pagecopy a[style*="display:inline-block"][style*="background"] { border-radius: var(--ve-radius-button); text-transform: none !important; white-space: nowrap; }
+.ve-pagecopy a[style*="display:inline-block"][style*="background"] { border-radius: var(--ve-radius-button); font-family: var(--font-heading-family); font-size: 2rem; font-weight: 400 !important; letter-spacing: .04em; white-space: nowrap; }
+@media screen and (max-width: 749px) { .ve-pagecopy a[style*="display:inline-block"][style*="background"] { display: flex !important; align-items: center; justify-content: center; min-height: 6rem; font-size: 2.2rem; } }
 .ve-pagecopy div[style*="background:#E8F338" i] { clip-path: var(--ve-cut-shape); }
 .ve-pagecopy [style*="background:#E8F338" i] :is(h2, h3) { color: inherit; }   /* a heading in a yellow box: dark, like the text beside it */
 /* the yellow, navy and blue of the look before this one, typed into pages and news posts in admin: shown in today's colours */
@@ -741,6 +750,7 @@ main input:is([autocomplete='postal-code'], [name*='ostcode']) { font-family: va
 }
 .footer-block__details-content a:hover { text-decoration: underline; text-underline-offset: .3rem; color: rgb(var(--color-foreground)); }
 .footer-block__details-content.rte { font-size: 1.6rem; line-height: 1.9; }
+.footer-block__details-content.rte a { display: inline-block; }   /* as tall as its line, like the links of a menu */
 .footer-block__details-content > li:not(:last-child) { margin-right: 0; }
 .footer-block__details-content .list-menu__item--link { padding: 0; }
 @media screen and (max-width: 749px) {

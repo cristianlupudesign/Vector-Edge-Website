@@ -539,7 +539,8 @@
     onSet: function (k, s, api, notes) {
       if (k === 'land' && LANDS[s.land] && landOf.some(function (L) { return LANDS[L].a === s.col && LANDS[L].b === s.acc; })) { s.col = LANDS[s.land].a; s.acc = LANDS[s.land].b; }
       /* one post holds only the smallest board: the same way up with two of them takes its place, and we say so */
-      if (k === 'size') { var q = HOW[s.how]; notes.how = ''; if (q[1] === 1 && s.size !== 'A2') { s.how = ways[q[2] ? 3 : 1]; notes.how = 'Changed to “' + s.how + '”.'; } }
+      if (k === 'size' || k === 'how') notes.how = '';
+      if (k === 'size') { var q = HOW[s.how]; if (q[1] === 1 && s.size !== 'A2') { s.how = ways[q[2] ? 3 : 1]; notes.how = 'Changed to “' + s.how + '”.'; } }
     },
     dims: function (s) { return BOARDS[s.size]; },
     unit: function (s) { var d = BOARDS[s.size]; return VED.aluBoard(d[0] * d[1]) + HOW[s.how][0]; },

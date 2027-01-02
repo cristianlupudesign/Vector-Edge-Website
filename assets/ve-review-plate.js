@@ -81,7 +81,7 @@
     link: { ok: false, url: '', msg: '', note: '' }, qr: null
   };
   /* leaving the page and coming back, or "Change this design" in the cart, finds everything as it was */
-  var KEEP = ['design', 'opens', 'platform', 'otherName', 'ssid', 'sec', 'wpass', 'business', 'head', 'headCustom', 'headText', 'sub', 'subEdited', 'foot', 'main', 'pop', 'colourName', 'cm', 'qty'], ready = false;
+  var KEEP = ['design', 'opens', 'platform', 'otherName', 'ssid', 'sec', 'wpass', 'business', 'head', 'headCustom', 'headText', 'sub', 'subEdited', 'foot', 'main', 'pop', 'colourName', 'cm', 'qty'], ready = false, bare = 0;   /* bare: 0 = a plate without a name was never tried, 1 = we asked, 2 = they want it like that */
   function settings() {
     var o = { address: $('ve-rpe-review').value, notes: $('ve-rpe-notes').value };
     KEEP.forEach(function (k) { o[k] = state[k]; });
@@ -496,6 +496,14 @@
       return;
     }
     var q = quoteNow();
+    if (!state.business.trim() && !state.file && !bare) {   /* the faint "Your business" in the picture is not printed: say so once, the next press goes on */
+      bare = 1;
+      full();
+      $('ve-rpe-biz').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      $('ve-rpe-biz').focus({ preventScroll: true });
+      return;
+    }
+    if (bare === 1) { bare = 2; full(); }
     if (q.variant === null) toQuote(q); else toCart(q);
   }
 
@@ -504,7 +512,8 @@
     [].forEach.call($('ve-rpe-form').querySelectorAll('[maxlength]'), function (el) {
       var at = el.closest('.rp-field') || el, p = at.nextElementSibling;
       if (!p || !p.classList.contains('rp-full')) { p = document.createElement('p'); p.className = 'rp-full'; p.setAttribute('role', 'status'); at.parentNode.insertBefore(p, at.nextSibling); }
-      var say = at.hidden || el.value.length < el.maxLength ? '' : 'Check this: we stopped at ' + el.maxLength + (/[a-z]{3}/i.test(el.value) ? ' letters' : ' characters') + ', the most this box takes. Is anything missing?';
+      var say = el.id === 've-rpe-biz' && bare === 1 && !el.value.trim() && !state.file ? 'Check this: your plate has no business name or logo yet. Want it without? Press the button again.'
+        : at.hidden || el.value.length < el.maxLength ? '' : 'Check this: we stopped at ' + el.maxLength + (/[a-z]{3}/i.test(el.value) ? ' letters' : ' characters') + ', the most this box takes. Is anything missing?';
       if (p.textContent !== say) VEFiles.tell(p, say);
     });
   }

@@ -29,7 +29,9 @@
     ['Orbitron', "'Orbitron',sans-serif"], ['Righteous', "'Righteous',sans-serif"], ['Alfa Slab One', "'Alfa Slab One',serif"],
     ['Roboto Slab', "'Roboto Slab',serif"], ['Permanent Marker', "'Permanent Marker',cursive"], ['Pacifico', "'Pacifico',cursive"]
   ];
-  var FIELDS = ['name', 'services', 'phone', 'web', 'email', 'num', 'insta', 'fb', 'tiktok', 'reg'];
+  /* the boxes: what the message calls them, and what stands on the vehicle until the customer types something of their own */
+  var FIELDS = [['name', 'Business name', 'Your Business'], ['services', 'Services', 'Landscaping, Fencing, Driveways'], ['phone', 'Phone', '07123 456 789'], ['web', 'Website', 'yoursite.co.uk'],
+    ['email', 'Email', 'you@yoursite.co.uk'], ['num', 'Race number', '24'], ['insta', 'Instagram'], ['fb', 'Facebook'], ['tiktok', 'TikTok'], ['reg', 'Reg number']];
   function hexOf(name) { for (var i = 0; i < ORACAL.length; i++) if (ORACAL[i][0] === name) return ORACAL[i][1]; return '#000000'; }
   function rgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
   function $(id) { return document.getElementById(id); }
@@ -57,9 +59,13 @@
   }
   function state() {
     var S = { font: fontValue || sel.font, logo: logoImg, col: (picks[sel.k] || sel.cols.map(function (c) { return c[1]; })).map(hexOf) };
-    FIELDS.forEach(function (f) { var e = $('v4-' + f); S[f] = e ? e.value.trim() : ''; });
+    /* our examples go with the first word typed. Only the box they are in keeps its own, so they see where it goes */
+    var none = !FIELDS.some(function (f) { return f[0] !== 'reg' && typed(f[0]); });
+    FIELDS.forEach(function (f) { S[f[0]] = typed(f[0]) || sel.f.indexOf(f[0]) > -1 && (none || document.activeElement === $('v4-' + f[0])) && f[2] || ''; });
     return S;
   }
+  /* what they typed in a box that this design has */
+  function typed(f) { var e = $('v4-' + f); return e && (f === 'reg' || sel.f.indexOf(f) > -1) ? e.value.trim() : ''; }
   var VIEW_BY_ID = {};
   V.VIEWS.forEach(function (v) { VIEW_BY_ID[v.id] = v; });
   var veh = V.VEHICLES[0];
@@ -193,7 +199,7 @@
   var fsel = $('v4-font');
   FONTS.forEach(function (f) { var o = document.createElement('option'); o.value = f[1]; o.textContent = f[0]; fsel.appendChild(o); });
   fsel.addEventListener('change', function () { fontValue = fsel.value; render(); });
-  FIELDS.forEach(function (f) { var e = $('v4-' + f); if (e) e.addEventListener('input', render); });
+  FIELDS.forEach(function (f) { var e = $('v4-' + f[0]); if (e) ['input', 'focus', 'blur'].forEach(function (n) { e.addEventListener(n, render); }); });
   $('v4-reg').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
   /* which vehicle it is made for: its reg on its own will do, or else make, model and year. The same question, in the same words, as in the van
      designer (ve-vd2.js) and the other vehicle designers (ve-designer-core.js). Only on the page that has those boxes */
@@ -247,14 +253,14 @@
   $('v4-quote').addEventListener('click', function () {
     var no = rideLacks();
     if (no) { $('v4-' + no[1]).focus(); $('v4-' + no[1]).scrollIntoView({ block: 'center' }); rideTold(no); return; }   /* focus first: leaving a box clears the message */
-    var S = state(), cols = picks[sel.k] || sel.cols.map(function (c) { return c[1]; });
+    var cols = picks[sel.k] || sel.cols.map(function (c) { return c[1]; });
     var said = function (glow) { return sel.cols.map(function (c, i) { return /^Fluor/.test(cols[i]) === glow ? c[0] + ' ' + cols[i] : ''; }).filter(Boolean).join(', '); };
     var car = ['make', 'model', 'year'].map(ride).filter(Boolean).join(' ');
     var lines = ['Vehicle: ' + veh.n, 'Make, model and year: ' + car, 'Design: ' + sel.n, 'Vehicle colour: ' + paint[0],
-      'Vinyl colours (Oracal 651): ' + said(false), 'Fluorescent vinyl (not in 651): ' + said(true),
+      'Vinyl colours: ' + said(false), 'Fluorescent vinyl colours: ' + said(true),
       'Font: ' + (fsel.options[fsel.selectedIndex] || {}).textContent];
+    FIELDS.forEach(function (f) { lines.push(f[1] + ': ' + typed(f[0])); });
     lines = lines.filter(function (l) { return !/: $/.test(l); });
-    FIELDS.forEach(function (f) { if (S[f]) lines.push(f + ': ' + S[f]); });
     var quote = this.getAttribute('data-quote') || '/pages/get-a-quote';
     if (window.VEFiles) return VEFiles.toQuote({ variant: root.getAttribute('data-file-variant'), lines: lines, files: logoFile ? [{ label: 'Logo file', file: logoFile, name: logoName }] : [], url: quote,
       fields: { 'q-v-make': [car, ride('reg')].filter(Boolean).join(', '), 'q-v-colour': paint[0] } });

@@ -14,9 +14,12 @@
     endif
   endfor
 -%}
-{%- if pick.settings.keys != blank -%}
+{%- capture std -%}{%- if own -%}{%- render 've-cat-keys', handle: collection.handle -%}{%- endif -%}{%- endcapture -%}
+{%- assign std = std | strip -%}
+{%- assign key_list = pick.settings.keys | default: std -%}
+{%- if key_list != blank -%}
   {{ 've-designer-tile.css' | asset_url | stylesheet_tag }}
-  {%- assign keys = pick.settings.keys | replace: ' ', '' | split: ',' -%}
+  {%- assign keys = key_list | replace: ' ', '' | split: ',' -%}
   <div class="color-{{ section.settings.color_scheme }} gradient">
     <div class="page-width" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px" {{ pick.shopify_attributes }}>
       <div class="ve-dts__head">
@@ -52,7 +55,7 @@
         { "type": "collection", "id": "collection", "label": "Category", "info": "Leave empty for every category without its own block, and for All products." },
         { "type": "text", "id": "title", "label": "Title", "default": "Design it online" },
         { "type": "text", "id": "line", "label": "Line under the title" },
-        { "type": "text", "id": "keys", "label": "Designers, in order", "info": "Names from snippets/ve-designer-tile.liquid with commas between, e.g. id-labels, sticker, cut-vinyl" }
+        { "type": "text", "id": "keys", "label": "Designers, in order", "info": "Leave empty for the usual ones of the category (snippets/ve-cat-keys.liquid), or write names from snippets/ve-designer-tile.liquid with commas between, e.g. id-labels, sticker, cut-vinyl" }
       ]
     }
   ],

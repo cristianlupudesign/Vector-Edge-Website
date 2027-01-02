@@ -3,7 +3,7 @@
    Rules: docs/ve-product-rules.md. Printed on white, no white ink;
    cut to shape, so short side <= 58 cm. Prices start from the live
    listings (qr-code-stickers, window-qr-code-decal), interpolated
-   for the width slider: a first pass, review before go-live.
+   for the width slider.
    The code itself comes from VED.QR (products 3), which uses
    qrcode-generator (cdnjs), loaded by the section.
    ============================================================ */
@@ -144,7 +144,12 @@
     if (L.arc) {
       var cx = r.x + u / 2, cy = r.y + u / 2, px = Math.min(u * .083, D.fit(cta, 'Barlow', u * 1.05, 40));
       o += arcText(id + 'b', cx, cy, u * .455, false, cta, px, col);
-      if (sub) { var ps = Math.min(u * .07, D.fit(sub, 'Barlow', u * .8, 40)); o += arcText(id + 't', cx, cy, u * .395, true, sub, ps, col); }
+      /* the small line passes over the white square, whose corners are its widest part (.415 from the middle): it gets smaller, and sits
+         further out, until it is clear of the part of the square under it. All in shares of the sticker's width */
+      if (sub) {
+        for (var em = D.measure(sub, 'Barlow', 100) / 100 + sub.length * .05, cap = D.cap('Barlow'), k = .07, R, a; k > .02; k -= .001) { R = .476 - cap * k; a = em * k / 2 / R; if (a < 1.25 && R - .2 * k > .005 + (a < .69 ? .32 / Math.cos(a) : .415)) break; }
+        o += arcText(id + 't', cx, cy, u * R, true, sub, u * k, col);
+      }
       else o += iconAt(aim(s).icon, cx - u * .045, r.y + u * .055, u * .09, col);
       return o;
     }
@@ -197,6 +202,7 @@
       if (k === 'use') { s.sz_w = s.use === 'Stickers' ? 10 : 20; s.qty = s.use === 'Stickers' ? Math.max(10, s.qty) : 1; }
     },
     hcm: function (s) { return Math.round(s.sz_w * LOOK[s.look].h * 10) / 10; },
+    foot: function (s) { return s.use === 'Window decal' ? 'Shown big enough to test · the street is not to scale' : ''; },
     /* H carries a logo over the centre; rounded and dot modules get Q; plain square modules need no more than M */
     ecc: function (s, api) { return api.file('logo') ? 'H' : s.mod === 'Square' ? 'M' : 'Q'; },
     unit: function (s) { return ramp(s.use === 'Stickers' ? STK : WIN, s.sz_w); },

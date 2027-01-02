@@ -3,7 +3,6 @@
    Driving school roof sign panels, and one designer for numbered club stickers
    and event plates. Printed on white, so no white ink is needed;
    cut to shape, so every piece stays inside the 58 cm cut limit.
-   PRICING in each `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -39,6 +38,8 @@
   /* ================= Driving school roof sign panels =================
      Two printed panels, front and back, for the roof sign the instructor already has. One set per car.
      No magnets for driving schools since 31 December 2026. */
+  /* the name stands on the white panel: a light main colour would not show there, so the name is black then, like the number on the bar */
+  var dsInk = function (hex) { return D.lum(hex) > 150 ? '#111418' : hex; };
   /* one face, w x h in its own units: white, name in the main colour, phone on a colour bar */
   function dsFace(s, api, w, h) {
     var main = api.colour(s.col, 'print').hex, acc = api.colour(s.acc, 'print').hex, f = api.file('logo'), o = '<rect width="' + w + '" height="' + h + '" fill="#FFFFFF"/>';
@@ -46,7 +47,7 @@
     if (L) { o += '<rect x="' + h * .07 + '" y="' + (top - q) / 2 + '" width="' + q + '" height="' + q + '" fill="#FFFFFF" stroke="#C8102E" stroke-width="' + q * .03 + '"/><path d="M' + (h * .07 + q * .3) + ' ' + ((top - q) / 2 + q * .16) + 'h' + q * .17 + 'v' + q * .5 + 'h' + q * .28 + 'v' + q * .18 + 'h' + -q * .45 + 'z" fill="#C8102E"/>'; left = q + h * .14; }
     if (f && f.url) { o += D.image(f, { x: L ? w - h * .07 - lh : h * .07, y: (top - lh) / 2, w: lh, h: lh }).replace('slice', 'meet'); if (L) right = lh + h * .14; else left = lh + h * .14; }
     var name = s.name || 'Your Driving School', tw = w - left - right, px = Math.min(top * .38, D.fit(name, 'Barlow', tw, 200)), mid = left + tw / 2;
-    o += D.text(mid, top * .5 + px * .36, name, px, main, 'Barlow');
+    o += D.text(mid, top * .5 + px * .36, name, px, dsInk(main), 'Barlow');
     if (s.trans !== 'Don’t show') { var tt = s.trans.toUpperCase() + ' LESSONS'; o += D.text(mid, top * .86, tt, Math.min(top * .16, D.fit(tt, 'Barlow', tw, 100)), '#4A4F54', 'Barlow'); }
     var ph = s.phone || '07700 900000';
     o += '<rect y="' + top + '" width="' + w + '" height="' + bar + '" fill="' + main + '"/><rect y="' + top + '" width="' + w + '" height="' + bar * .12 + '" fill="' + acc + '"/>';
@@ -69,9 +70,10 @@
       SPELL
     ],
     face: dsFace,
+    check: function (s, api) { var c = api.colour(s.col, 'print').hex; return dsInk(c) === c ? [] : [{ id: 'col', near: true, level: 'info', msg: 'This colour is too light to read on the white panel, so we print the school name in black. The bar keeps your colour.' }]; },
     unit: function (s) { return 2 * Math.max(6, s.roof_w * s.roof_h * .010); },
     meta: function (s) { return '2 panels ' + s.roof_w + ' × ' + s.roof_h + ' cm'; },
-    props: function (s, api) { return { 'Panels in each set': '2 roof sign panels ' + s.roof_w * 10 + ' x ' + s.roof_h * 10 + ' mm, front and back', School: s.name, Phone: s.phone, Lessons: s.trans, 'Main colour': api.colour(s.col, 'print').name, Accent: api.colour(s.acc, 'print').name, 'Red L': s.L }; },
+    props: function (s, api) { return { 'Panels in each set': '2 roof sign panels ' + s.roof_w * 10 + ' x ' + s.roof_h * 10 + ' mm, front and back', School: s.name, Phone: s.phone, Lessons: s.trans, 'Main colour': api.colour(s.col, 'print').name, 'School name colour': dsInk(api.colour(s.col, 'print').hex) === api.colour(s.col, 'print').hex ? '' : 'Black', Accent: api.colour(s.acc, 'print').name, 'Red L': s.L }; },
     photoLabel: 'On a car',
     /* the photo, and where its roof sign is: VED.SCENES['driving-school'], ve-designer-scenes.js */
     photo: function (s, api) {
@@ -94,7 +96,7 @@
   var KINDS = {};
   KINDS[CLUB] = { shape: 'Circle', sz_w: 10, mat: VINYL, bg: 'Navy', ink: 'White', show: 'Number only', fit: 'Inside, reads from outside' };
   KINDS[EVENT] = { shape: 'Rounded', sz_w: 43, mat: 'Magnetic', bg: 'White', ink: 'Navy', show: 'Number and name', fit: 'Outside' };
-  /* rate per cm2, first pass. Vinyl is 1.50 plus .005/cm2, which keeps the old 10 cm member sticker at £2 */
+  /* rate per cm2. Vinyl is 1.50 plus .005/cm2, which keeps the old 10 cm member sticker at £2 */
   var CMAT = {}; CMAT[VINYL] = [.005, 'For a window, bodywork or your own board']; CMAT.Magnetic = [.010, 'Sticks to steel bodywork, off after the event']; CMAT['Correx with tie holes'] = [.006, 'Fluted plastic, 4 holes for cable ties']; CMAT['Aluminium keepsake'] = [.016, '3 mm, built to keep on the garage wall'];
   var isEvent = function (s) { return s.kind === EVENT; }, vinyl = function (s) { return s.mat === VINYL; };
   var isList = function (s) { return s.nums === LIST || s.nums === UP; };
@@ -131,7 +133,12 @@
     { t: 'area', id: 'list', label: 'Your list', v: '', ph: '1, Dave Smith, MG B GT\n2, Sue Brown, Jaguar E-Type\n7, Raj Patel, Triumph Spitfire', when: function (s) { return s.nums === LIST; }, help: 'One per line: the number first, then the name and car if you want them printed. Copy it straight from your spreadsheet.' },
     { t: 'upload', id: 'listfile', cap: 'Upload your list', prop: 'List file', accept: '.csv,.txt', types: '.CSV or .TXT · one row each', readText: true, when: function (s) { return s.nums === UP; }, sample: function () { return LIST_SAMPLE; } },
     { t: 'info', when: function (s) { return s.nums === UP; }, html: 'One row each. Only the number is needed. Name and car print if you choose them below. Background and text colour change that one piece: leave them blank to use the colours below. Size, shape and material are set here for the whole order.' },
-    { t: 'info', html: function (s, api) { var E = entries(s, api); return E.length ? '<b>' + E.length + ' in this order</b>' + (E[0].n ? ': ' + api.esc(E[0].n) + (E.length > 1 ? ' to ' + api.esc(E[E.length - 1].n) : '') : '') + '. The price below is for all of them.' : 'Nothing in this order yet.'; } }
+    /* a list is seldom a run, so it shows the numbers themselves */
+    { t: 'info', html: function (s, api) {
+      var E = entries(s, api), N = E.map(function (e) { return e.n; }).filter(Boolean), run = s.nums === RUN;
+      if (!E.length) return run ? (String(s.from + s.to).trim() ? 'Check the first and the last number.' : 'Nothing in this order yet. The price below is for the example in the picture.') : 'Your list is empty. Until it is in, the price below is for one.';
+      return '<b>' + E.length + ' in this order</b>' + (N.length ? ': ' + api.esc(run && N.length > 1 ? N[0] + ' to ' + N[N.length - 1] : N.slice(0, 24).join(', ')) + (!run && N.length > 24 ? ' and ' + (N.length - 24) + ' more' : '') : '') + (E.length > 1 ? '. The price below is for all of them.' : '.');
+    } }
   ];
   var listCheck = function (s, api, E) {
     var out = [], seen = {}, d = [];
@@ -200,7 +207,7 @@
       if (s.mat === 'Magnetic') out.push({ level: 'info', msg: 'Magnets only hold on steel. Aluminium, fibreglass and carbon panels need Correx or vinyl.' });
       return out;
     },
-    meta: function (s, api) { var n = this.list(s, api).length, d = this.dims(s); return n + (vinyl(s) ? ' sticker' : ' plate') + (n === 1 ? '' : 's') + ' · ' + d[0] + ' × ' + d[1] + ' cm · ' + s.mat.toLowerCase(); },
+    meta: function (s, api) { var n = this.list(s, api).length || 1, d = this.dims(s); return n + (vinyl(s) ? ' sticker' : ' plate') + (n === 1 ? '' : 's') + ' · ' + d[0] + ' × ' + d[1] + ' cm · ' + s.mat.toLowerCase(); },
     props: function (s, api) { var c = function (k) { return api.colour(s[k], 'print').name; }; return Object.assign({ For: s.kind, Name: s.title, 'Second line': s.line2, Organiser: isEvent(s) ? s.org : '', Numbers: s.nums, 'Printed on each': isList(s) ? s.show : '', Shape: s.shape, 'Size (mm)': this.dims(s).map(function (n) { return Math.round(n * 10); }).join(' x '), 'Background colour': c('bg'), 'Text colour': c('ink'), Material: s.mat, Fitted: vinyl(s) ? s.fit : '' }, listProps(this.list(s, api))); },
     /* one piece for entry e, in a w x h box at x, y: the plate layout for events, the badge layout for clubs */
     piece: function (s, api, e, x, y, w, h) {
@@ -232,7 +239,7 @@
     },
     draw: function (s, api) {
       var me = this, d = this.dims(s), E = this.list(s, api), L = D.isLight(api.colour(s.bg, 'print').hex), one = function (e, x, y, w, h) { return me.piece(s, api, e, x, y, w, h); }, word = vinyl(s) ? 'STICKER' : 'PLATE';
-      return D.frame(L) + showcase(E, one, d[0], d[1], L) + D.note(E.length + ' ' + word + (E.length === 1 ? '' : 'S') + ' · ' + d[0] + ' × ' + d[1] + ' CM · ' + s.mat.toUpperCase(), 390, L);
+      return D.frame(L) + showcase(E, one, d[0], d[1], L) + D.note((E.length || 1) + ' ' + word + (E.length < 2 ? '' : 'S') + ' · ' + d[0] + ' × ' + d[1] + ' CM · ' + s.mat.toUpperCase(), 390, L);
     }
   });
   ['driving-school', 'club-stickers'].forEach(VED.filled);

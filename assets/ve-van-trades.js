@@ -1,13 +1,14 @@
 /* ============================================================
-   VECTOR EDGE - START FROM YOUR TRADE
+   VECTOR EDGE - VANS BY TRADE
    Eight starting points for the van designer: a van, a design, its colours, what goes on it and an example list of services.
-   The tiles above step 1 (ve-vd2.js) use them. The page /pages/van-trades shows the same eight as links, kept in its own
+   The page /pages/van-trades shows them as links, kept in its own
    settings (templates/page.van-trades.json): "#v=" + base64 of what V.tradeStart(t) gives. "start" in it tells the designer to
    put it onto what the customer typed before; every other #v= link opens as the whole design it is.
    Name, phone and website are on but empty, and "asked" keeps their example words on the van, so the customer sees where theirs go.
    Four services on the medium vans: few enough to be read from the road, on the blank panel behind the sliding door.
    No scheme logos and no claims in here: those are the customer's own to add.
-   Pictures: ve-van-trades.svg, the eight in one row in this order; bigger ones for the page: ve-van-trade-<k>.svg.
+   The designer (ve-vd2.js) loads this list to know its own example services from what a customer typed.
+   Pictures for the page: ve-van-trade-<k>.svg.
    ============================================================ */
 (function (V) {
   V.VD2_TRADES = [

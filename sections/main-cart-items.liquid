@@ -138,6 +138,17 @@
                       assign ve_image = ve_own.featured_image | default: item.image
                     endif
                     assign ve_n = item.quantity | divided_by: ve_per
+                    comment
+                      ve_fixed: the number was priced in the designer. A van kit counts too: from three the same each costs less, and only the designer works that out
+                    endcomment
+                    assign ve_fixed = false
+                    assign ve_kit = false
+                    if item.product.handle == 'custom-van-design' or item.properties['_editor'] == 'van'
+                      assign ve_kit = true
+                    endif
+                    if item.product.handle == 'custom-van-design' or item.product.handle == 've-made-to-order' and ve_each == blank
+                      assign ve_fixed = true
+                    endif
                     assign ve_hide = '|Product|Unit price|Price each|Price|Designer price|Quantity (units)|Total units|Number of zones|Colour hex|Area (m²)|'
                     comment
                       ve_tech: facts for the workshop. They go under "More details", so what the customer typed and picked is always in sight
@@ -322,7 +333,9 @@
                             <a href="{{ ve_edit }}">{{ 'sections.cart.ve_another' | t }}</a>
                           {%- endif -%}
                         </p>
-                        {%- unless ve_line[2] == 'same' -%}<p class="ve-line-tip">{{ 'sections.cart.ve_tip' | t }}</p>{%- endunless -%}
+                        {%- if item.properties['Fitting'] contains 'Quote requested' -%}<p class="ve-line-tip">{{ 'sections.cart.ve_tip_fit' | t }}</p>{%- endif -%}
+                        {%- if ve_line[2] != 'same' -%}<p class="ve-line-tip">{{ 'sections.cart.ve_tip' | t }}</p>
+                        {%- elsif ve_kit and item.quantity < 3 -%}<p class="ve-line-tip">{{ 'sections.cart.ve_tip_kit' | t }}</p>{%- endif -%}
                       {%- endif -%}
 
                       <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -398,7 +411,7 @@
   carry one number for every line, or Check out is refused as soon as a design sits above an ordinary product.
   A line from the "How many" box can be changed (cart.js, vePrice). Its box is not sent with the form, only the hidden number of pieces is.
 {%- endcomment -%}
-{%- if item.product.handle == 've-made-to-order' and ve_each == blank -%}<span class="ve-qty-fixed">{{ 'sections.cart.ve_pieces' | t: count: item.quantity }}</span><input type="hidden" name="updates[]" value="{{ item.quantity }}" id="Quantity-{{ item.index | plus: 1 }}" data-quantity-variant-id="{{ item.variant.id }}" data-quantity-line-key="{{ item.key }}">{%- else -%}
+{%- if ve_fixed -%}<span class="ve-qty-fixed">{{ 'sections.cart.ve_pieces' | t: count: item.quantity }}</span><input type="hidden" name="updates[]" value="{{ item.quantity }}" id="Quantity-{{ item.index | plus: 1 }}" data-quantity-variant-id="{{ item.variant.id }}" data-quantity-line-key="{{ item.key }}">{%- else -%}
                             <quantity-input class="quantity cart-quantity">
                               {% assign can_update_quantity = item.instructions.can_update_quantity | default: true %}
                               <button

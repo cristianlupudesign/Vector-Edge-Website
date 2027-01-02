@@ -4,7 +4,6 @@
    VED.SET (products-9). The last factory file, so the two families
    of Buildings and venues are registered at the end of it.
    Workwear rule: never name the decoration method.
-   PRICING is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -15,6 +14,18 @@
   VED.RULES.shirt = [function (v) { return /^\d{1,2}$/.test(v); }, 'a shirt number from 0 to 99'];
 
   var PRINTS = { t: 'confirm', id: 'ok', text: 'I’ve checked the spelling.' };
+  /* The list steps every set has, with our own last line. Shirt and bib numbers are seldom a run, so a list shows the numbers themselves;
+     while there is no list, the price is for the players in the example, or for one */
+  var register = function (key, o) {
+    var st = o.list.steps = F.listSteps(o), many = function (n) { return n + ' ' + o.word + (n === 1 ? '' : 's'); };
+    st[st.length - 1] = { t: 'info', html: function (s, api) {
+      var E = F.entries(o, s, api), N = E.map(function (e) { return e.c[0]; }).filter(Boolean), run = s.nums === RUN, eg = s.nums === LIST && st[0].v === LIST ? o.list.ph.split('\n').length : 1;
+      if (!E.length) return run ? (String(s.from + s.to).trim() ? 'Check the first and the last number.' : 'Nothing in this order yet. The price below is for the example in the picture.') : 'Your list is empty. Until it is in, the price below is for ' + (eg > 1 ? 'the ' + many(eg) + ' in the example.' : 'one ' + o.word + '.');
+      return '<b>' + many(E.length) + ' in this order</b>' + (N.length ? ': ' + api.esc(run && N.length > 1 ? N[0] + ' to ' + N[N.length - 1] : N.slice(0, 24).join(', ')) + (!run && N.length > 24 ? ' and ' + (N.length - 24) + ' more' : '') : '') + (E.length > 1 ? '. The price below is for all of them.' : '.');
+    } };
+    F.register(key, o);
+    VED.products[key].meta = function (s, api) { return many(this.list(s, api).length || 1) + ' · ' + (o.brief ? o.brief(s, api) : o.sizeText(s, api)); };
+  };
 
   /* ---------- Kit names and numbers ----------
      The stage shows the back, the front and, when picked, the shorts, drawn as stand-ins until real
@@ -295,13 +306,13 @@
     var n = ours(s, E).length, mail = ' (we email you the address after you order)';
     return n && n < E.length ? 'We supply ' + n + ', you send us ' + (E.length - n) + mail + '. The list says which' : (E.length ? n : buys(s)) ? 'Supply the shirts too' : 'Send us your kit' + mail;
   };
-  F.register('kit-numbers', {
+  register('kit-numbers', {
     sheet: true, name: 'Shirt names and numbers', group: G, word: 'player',
     facts: 'Names and numbers for the whole squad from your team sheet · back, front and shorts · sponsor and club badge · we prefer you send us your kit',
     tile: 'Squad names and numbers, sponsor and club badge',
     top: [
       { t: 'info', html: '<b>We prefer you send us your kits.</b> Your own shirts come out best, because the colour, cut and fabric are exactly your club’s. Shirts we supply are plain stand-ins and may not match your kit.' },
-      { t: 'cards', id: 'supply', label: 'Shirts', v: 'Send us your kit', opts: [['Send us your kit', 'Best result. We add names and numbers to shirts you post or drop off. We email you the address after you order'], ['Supply the shirts too', 'Plain shirts in your colour. Tell us the sizes']] },
+      { t: 'cards', id: 'supply', label: 'Shirts', v: 'Send us your kit', opts: [['Send us your kit', 'Best result. You post us your shirts and we post them back with the names and numbers on. We email you the address after you order'], ['Supply the shirts too', 'Plain shirts in your colour. Tell us the sizes']] },
       { t: 'area', id: 'sizes', label: 'Shirt sizes', v: '', ph: 'Smith M\nPatel L\nNowak XL', req: true, reqName: 'the shirt sizes. Don’t know them yet? Type “to follow”', when: function (s, api) { return weBuy(s, api) && !inList(s, api); }, help: 'A size for each player, or how many of each: 3 × M, 5 × L. Or put the size behind each name in your list: 1, SMITH, M. Don’t know them yet? Type “to follow” and email them to us.' },
       { t: 'info', label: 'Shirt sizes', when: inList, html: function (s, api) { return '<b>' + sizesIn(ours(s, squad(s, api))).says.replace(/ x /g, ' × ') + '</b>, from your list.'; } }
     ],
@@ -401,7 +412,12 @@
      then the photo's own and only the print below is drawn on it. */
   var VEST = { 'Yellow': '#E8F21A', 'Orange': '#FF7A1A' };
   var vestPrint = function (e, s, api, W, H) { var ink = col(api, s, 'ink'); return T(W / 2, H * .32, s.role, W * .56, H * .07, ink, 'Archivo Black') + T(W / 2, H * .5, e.c[0] || '', W * .4, H * .16, ink, 'Archivo Black') + T(W / 2, H * .63, s.event, W * .56, H * .025, ink, 'Barlow'); };
-  F.register('marshal-vests', {
+  /* the sizes in words, for the one line the order has for them: as typed in their box, as in the list, or what we send when they are blank */
+  var vestSizes = function (o, s, api) {
+    var t = String(s.sizes).split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join(', '), E = F.entries(o, s, api), n = E.filter(function (e) { return e.c[2]; }).length;
+    return t || (!n ? '' : n < E.length ? 'As in the list, L where it is blank' : 'As in the list');
+  };
+  register('marshal-vests', {
     name: 'Marshal and steward vests', group: G, word: 'vest',
     facts: 'Hi-vis vests with the role across the back and a number for each marshal · numbered in order or from your rota · vests supplied',
     tile: 'Numbered hi-vis vests for marshals and stewards',
@@ -409,9 +425,10 @@
       { t: 'text', id: 'role', label: 'Role on the back', v: 'MARSHAL', max: 14 },
       { t: 'text', id: 'event', label: 'Event or club', opt: true, v: '', max: 28, ph: 'Ruislip 10K' },
       { t: 'chips', id: 'vest', label: 'Vest colour', v: 'Yellow', opts: Object.keys(VEST) },
-      { t: 'area', id: 'sizes', label: 'Sizes', v: '', ph: '10 × L\n6 × XL\n4 × M', help: 'How many of each size. Leave blank and we send one size up for a jacket underneath (L).' }
+      { t: 'area', id: 'sizes', label: 'Sizes', v: '', ph: '10 × L\n6 × XL\n4 × M', help: 'How many of each size, or put each size in your list. Leave blank and we send L, one size up for a jacket underneath.' }
     ],
-    list: { modes: [RUN, LIST, SAME], label: 'Numbers', cols: ['Number', 'Name'], rules: ['num', 'name'], need: [true, false], n0: '1', nn: '20', ph: '1, Dave\n2, Sue\n3, Raj' },
+    list: { modes: [RUN, LIST, SAME], label: 'Numbers', cols: ['Number', 'Name', 'Size'], rules: ['num', 'name'], need: [true, false, false], n0: '1', nn: '20', ph: '1, Dave, L\n2, Sue, M\n3, Raj, XL',
+      say: function (e) { return [e.c[0], e.c[1], e.c[2] && 'Size: ' + e.c[2]].filter(Boolean); } },
     colours: [['ink', 'Print colour', 'Navy']],
     dims: function () { return [460, 520]; }, bg: function () { return 'none'; }, shape: function () { return 'none'; },
     unit: function () { return 11; }, minTotal: 20, tiers: 'sign',
@@ -420,11 +437,16 @@
       var t = String(s.sizes).toUpperCase(), Z = '(\\d?X{0,3}[SL]|M|SMALL|MEDIUM|LARGE)\\b', gap = '\\s*[:=×X*]?\\s+', first = new RegExp('^\\W*' + Z).test(t), n = 0;
       t.replace(new RegExp(first ? Z + gap + '(\\d+)' : '(\\d+)' + gap + Z, 'g'), function (all, a, b) { n += +(first ? b : a); });
       var say = 'Your sizes come to ' + n + ', but you are ordering ' + E.length + ' vest' + (E.length === 1 ? '' : 's') + '. Change one so they match.';   /* under the sizes, and again above the button: the numbers come after the sizes */
+      /* the sizes in the list: "L/XL" is a size too, anything that isn't one stops here */
+      var given = E.filter(function (e) { return e.c[2]; }), odd = given.filter(function (e) { return !e.c[2].split('/').every(function (v) { var z = sizeOf(v); return z && (z.real || z.later); }); });
       return (n && n !== E.length ? [{ id: 'sizes', near: true, level: 'warn', msg: say }, { level: 'warn', msg: say }] : [])
+        .concat(given.length && t.trim() ? [{ id: 'sizes', near: true, level: 'warn', msg: 'Your list has sizes too. Keep them in one place, here or in your list.' }] : [])
+        .concat(odd.length ? [{ id: s.nums === F.UP ? 'listfile' : 'list', near: true, level: 'error', msg: odd.slice(0, 3).map(function (e) { return 'Line ' + e.line + ': we can’t read the size “' + api.esc(e.c[2]) + '”.'; }).join(' ') + (odd.length > 3 ? ' And ' + (odd.length - 3) + ' more.' : '') + ' Write it like M or 2XL, or leave it out and we send L.' }] : [])
         .concat(lost(rgb(col(api, s, 'ink')), VEST[s.vest]) ? [{ id: 'ink', near: true, level: 'warn', msg: s.ink + ' print will be hard to see on the ' + s.vest.toLowerCase() + ' vest. Pick a darker colour.' }] : []);
     },
-    sizeText: function (s) { return s.vest.toLowerCase() + ' vest'; },
-    props: function (s) { return { Role: s.role, Event: s.event, 'Vest colour': s.vest, Sizes: s.sizes }; },
+    sizeText: function (s, api) { return vestSizes(this, s, api) || 'All L, one size up for a jacket underneath'; },
+    brief: function (s, api) { var z = vestSizes(this, s, api) || 'all L'; return s.vest.toLowerCase() + ' · ' + (/^As in/.test(z) || z.length > 40 ? 'your sizes' : z); },
+    props: function (s) { return { Role: s.role, Event: s.event, 'Vest colour': s.vest }; },
     face: function (e, s, api, W, H) {
       var v = VEST[s.vest], o = '<path d="M' + W * .28 + ' ' + H * .02 + 'L' + W * .42 + ' ' + H * .02 + 'Q' + W * .5 + ' ' + H * .14 + ' ' + W * .58 + ' ' + H * .02 + 'L' + W * .72 + ' ' + H * .02 + 'L' + W * .76 + ' ' + H * .26 + 'Q' + W * .84 + ' ' + H * .3 + ' ' + W * .84 + ' ' + H * .4 + 'V' + H * .98 + 'H' + W * .16 + 'V' + H * .4 + 'Q' + W * .16 + ' ' + H * .3 + ' ' + W * .24 + ' ' + H * .26 + 'Z" fill="' + v + '" stroke="rgba(0,0,0,.25)" stroke-width="' + W * .006 + '"/>';
       o += '<rect x="' + W * .16 + '" y="' + H * .7 + '" width="' + W * .68 + '" height="' + H * .05 + '" fill="#C9CED4"/><rect x="' + W * .16 + '" y="' + H * .82 + '" width="' + W * .68 + '" height="' + H * .05 + '" fill="#C9CED4"/>';
@@ -433,6 +455,11 @@
     confirm: PRINTS,
     photo: { scene: 'marshal-vests', bare: true, fit: 1, face: vestPrint, tint: function (s) { return s.vest === 'Orange' ? VEST.Orange : ''; } }
   });
+
+  /* a run nobody typed is not an order: these open with an example in the picture too, and ask for the first and the last one (F.ask, products-10) */
+  ['marshal-vests', 'club-stickers'].forEach(function (k) { F.ask(k, { from: 'your first number', to: 'your last number' }); });
+  ['fleet-numbers', 'drive-stickers', 'vehicle-check-qr'].forEach(function (k) { F.ask(k, { from: 'your first fleet number', to: 'your last fleet number' }); });
+  F.links('vehicle-check-qr'); F.links('drive-stickers', function (s) { return s.qr !== 'No QR' && !F.isCut(s); });
 
   /* ---------- Buildings and venues: two products on the hub ----------
      Every member is registered by now and keeps its own key, so ?p=<member> and the old page
@@ -457,7 +484,7 @@
   });
   VED.family('venue-qr', {
     name: 'QR signs for tables and machines', group: GB, ask: 'What should the code do?',
-    facts: 'A real QR code on every table or machine, each one with its own number in the link · your colours, or your own design on the table codes',
+    facts: 'A QR code on every table or machine, with its number on the sticker · your colours, or your own design on the table codes',
     tile: 'QR codes for ordering at the table and reporting faults',
     members: [
       ['Order at the table', 'table-qr', 'Cafés, pubs and restaurants'],

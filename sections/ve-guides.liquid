@@ -40,6 +40,7 @@
   @media (max-width:749px){ .veg__cols { grid-template-columns:minmax(0,1fr); gap:2.4rem; } .veg { padding-top:4rem; padding-bottom:4rem; } .veg__finder input { max-width:none; } .veg__chips a { min-height:4.4rem; } .veg__guide { padding:2.4rem var(--ve-pad); } .veg__btns .button { flex:1 1 100%; } }
 </style>
 
+{%- assign magnet_url = pages['magnetic-signs'].url | default: '/pages/design-online?p=magnetic-signs' -%}
 <div class="ve-frame veg color-scheme-1 gradient">
   <div class="ve-frame__inner">
     <header>
@@ -65,6 +66,7 @@
       <ul class="veg__chips" id="veg-chips" hidden>
         <li><a href="#cut-vinyl">Cut vinyl decals</a></li>
         <li><a href="#cut-vinyl">Window lettering</a></li>
+        <li><a href="#cut-vinyl">Van and car lettering</a></li>
         <li><a href="#cut-vinyl">Opening hours stickers</a></li>
         <li><a href="#cut-vinyl">Frosted window stickers and film</a></li>
         <li><a href="#cut-vinyl">Glass door safety bands</a></li>
@@ -75,6 +77,10 @@
         <li><a href="#cut-vinyl">Moped and scooter graphics</a></li>
         <li><a href="#cut-vinyl">Door numbers &amp; names</a></li>
         <li><a href="#printed">Custom printed stickers</a></li>
+        <li><a href="#printed">Sticker sheets</a></li>
+        <li><a href="#printed">Logo decals</a></li>
+        <li><a href="#printed">Parking permits</a></li>
+        <li><a href="#printed">Weight stack wraps</a></li>
         <li><a href="#printed">Hard hat stickers</a></li>
         <li><a href="#printed">Asset and ID labels</a></li>
         <li><a href="#printed">Car club and event stickers</a></li>
@@ -91,16 +97,19 @@
         <li><a href="#floor">Floor stickers and graphics</a></li>
         <li><a href="#magnets">Magnetic van and car signs</a></li>
         <li><a href="#banners">Banners</a></li>
+        <li><a href="#banners">Roll-up banners</a></li>
         <li><a href="#banners">Canvas prints</a></li>
         <li><a href="#signs">Acrylic plaques</a></li>
         <li><a href="#signs">Small signs</a></li>
+        <li><a href="#signs">Pavement signs and A-boards</a></li>
+        <li><a href="#signs">Site boards, price boards and show boards</a></li>
         <li><a href="#signs">Club plates (Correx, aluminium)</a></li>
         <li><a href="#tags">NFC tags</a></li>
         <li><a href="#tags">QR code stickers</a></li>
         <li><a href="#tags">QR signs for tables and machines</a></li>
         <li><a href="#tags">Vehicle check QR stickers</a></li>
         <li><a href="#tags">Review plates</a></li>
-        <li><a href="#workwear">Hoodies, tees &amp; polos</a></li>
+        <li><a href="#workwear">T-shirts, hoodies &amp; polos</a></li>
         <li><a href="#workwear">Hi-vis &amp; marshal vests</a></li>
         <li><a href="#workwear">Shirt names and numbers</a></li>
         <li><a href="#fitted">Fitted by us</a></li>
@@ -216,7 +225,7 @@
 
     <section class="veg__guide ve-cut color-scheme-3" id="magnets">
       <h2 class="ve-headline">Vehicle magnets</h2>
-      <p class="veg__for">For magnetic van and car signs and <a href="/pages/club-member-stickers">magnetic club plates</a>.</p>
+      <p class="veg__for">For <a href="{{ magnet_url }}">magnetic van and car signs</a> and <a href="/pages/club-member-stickers">magnetic club plates</a>.</p>
       <div class="veg__cols">
         <div>
           <h3>Fitting it</h3>
@@ -258,6 +267,7 @@
             <li>Wipe a banner with a damp cloth and let it dry before you roll it.</li>
             <li>Store it rolled, print side out. Never fold it.</li>
             <li>Canvas: dust with a soft dry cloth. Out of direct sun keeps the colours strong.</li>
+            <li>Roll-up banner: outside only in still weather. To put it away, hold the top rail and let it wind in slowly.</li>
           </ul>
         </div>
       </div>
@@ -283,6 +293,7 @@
             <li>Soft cloth and soapy water only.</li>
             <li>No glass cleaner or alcohol on acrylic: it clouds the surface.</li>
             <li>Check the fixings now and then on outdoor signs.</li>
+            <li>Pavement sign or A-board: needs no fixing. Take it in when it’s very windy.</li>
           </ul>
         </div>
       </div>
@@ -380,8 +391,11 @@
     var names = document.getElementById('veg-names'), list = document.getElementById('veg-chips');
     if (!input) return;
     input.addEventListener('input', function () {
-      var q = input.value.trim().toLowerCase(), shown = 0;
-      chips.forEach(function (li) { var on = !q || li.textContent.toLowerCase().indexOf(q) > -1; li.hidden = !on; if (on) shown++; });
+      var q = input.value.trim().toLowerCase().replace(/[’']/g, '').replace(/[-\s]+/g, ' '), shown = 0;
+      /* first the words as they were typed, then the same words in any order: "van kit" finds "Van graphics kits" */
+      [[q], q.split(' ')].forEach(function (words) {
+        if (!shown) chips.forEach(function (li) { var t = li.textContent.toLowerCase(), all = ' ' + t.replace(/’/g, '').replace(/-/g, ' ') + ' ' + t.replace(/[’ -]/g, ''), on = words.every(function (w) { return all.indexOf(w) > -1; }); li.hidden = !on; if (on) shown++; });
+      });
       names.hidden = !!q; list.hidden = !q || !shown;
       none.style.display = shown ? 'none' : 'block';
     });

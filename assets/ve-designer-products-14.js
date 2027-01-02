@@ -83,7 +83,7 @@
         g += '<path fill-rule="evenodd" d="M' + sx + ' ' + sy + 'h' + sw2 + 'v' + sh2 + 'h' + -sw2 + 'z M' + (sx + 16) + ' ' + (sy + 16) + 'v' + (sh2 - 32) + 'h' + (sw2 - 32) + 'v' + -(sh2 - 32) + 'z" fill="' + glow + '" stroke="' + edge + '"/>';
         o += (gsize(s) === 'Socket' ? '<rect x="285" y="140" width="10" height="22" fill="#555"/><rect x="305" y="140" width="10" height="22" fill="#555"/><rect x="295" y="122" width="10" height="16" fill="#555"/>' : (dbl ? [255, 345] : [300]).map(function (cx) { return '<rect x="' + (cx - 14) + '" y="148" width="28" height="44" rx="3" fill="' + (off ? '#2a3038' : '#E1E4E8') + '" stroke="rgba(0,0,0,.3)"/>'; }).join(''));
       } else if (k === 'strips') {
-        var y0 = 120; for (var j = 0; j < 4; j++) { var yy = y0 + j * 52, xx = 120 + j * 60; o += '<path d="M' + xx + ' ' + yy + 'H560V' + (yy + 52) + '" fill="none" stroke="' + (off ? '#1e2630' : '#9AA1AB') + '" stroke-width="2"/>'; g += '<rect x="' + xx + '" y="' + (yy - (gsize(s).indexOf('50 mm') === 0 ? 10 : 6)) + '" width="' + (560 - xx) + '" height="' + (gsize(s).indexOf('50 mm') === 0 ? 10 : 6) + '" fill="' + glow + '"/>'; }
+        var y0 = 120; for (var j = 0; j < 4; j++) { var yy = y0 + j * 52, xx = 120 + j * 60; o += '<path d="M' + xx + ' ' + yy + 'H560V' + (yy + 52) + '" fill="none" stroke="' + (off ? '#1e2630' : '#9AA1AB') + '" stroke-width="2"/>'; if (j < n) g += '<rect x="' + xx + '" y="' + (yy - (gsize(s).indexOf('50 mm') === 0 ? 10 : 6)) + '" width="' + (560 - xx) + '" height="' + (gsize(s).indexOf('50 mm') === 0 ? 10 : 6) + '" fill="' + glow + '"/>'; }
       } else {
         var t = gWords(s), px = Math.min(70, D.fit(t, 'Archivo Black', 520, 90));
         g += D.text(300, 200, t, px, glow, 'Archivo Black');

@@ -16,7 +16,8 @@
           "type": "featured_image",
           "settings": {
             "image_height": "adapt"
-          }
+          },
+          "disabled": true
         },
         "title": {
           "type": "title",

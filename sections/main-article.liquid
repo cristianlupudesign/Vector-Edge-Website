@@ -1,6 +1,8 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 
-<article class="article-template{% if article.image %} article-template--photo{% endif %}">
+{%- comment -%} the picture counts only where the block that shows it is switched on (templates/article.json) {%- endcomment -%}
+{%- assign ve_pic = false -%}{%- if article.image -%}{%- for b in section.blocks -%}{%- if b.type == 'featured_image' -%}{%- assign ve_pic = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+<article class="article-template{% if ve_pic %} article-template--photo{% endif %}">
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when '@app' -%}
@@ -321,7 +323,7 @@
     "@id": {{ shop.url | append: article.url | append: '#article' | json }},
     "headline": {{ article.title | json }},
     "description": {{ art_desc | default: article.excerpt_or_content | strip_html | strip_newlines | truncate: 155 | json }},
-    {%- if article.image -%}
+    {%- if ve_pic -%}
     "image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},
     {%- else -%}
     "image": {{ 've-og-home.jpg' | asset_url | prepend: 'https:' | json }},

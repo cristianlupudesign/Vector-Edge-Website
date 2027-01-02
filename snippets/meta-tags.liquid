@@ -66,8 +66,8 @@
       endif
     when 'article'
       assign og_type = 'article'
-      assign og_photo = article.image
-      assign og_alt = article.image.alt | default: article.title
+      # the shop's own preview picture: the four articles with a picture still have the old drawing of a van
+      assign og_alt = article.title
   endcase
   if request.page_type == 'password'
     assign og_url = request.origin

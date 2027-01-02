@@ -188,7 +188,9 @@
         <p class="se-note" id="se-shape-note" role="status" hidden></p>
         <p class="se-note"><b>Cut vinyl is one colour.</b> However many colours your logo has, it is all cut in the one you pick below. A plain background is left out, and words inside a coloured shape are left open. Photos won’t work. Want your logo in full colour? <a href="/pages/sticker-editor">Custom printed stickers</a>.</p>
         {% render 've-redraw', class: 'se-note' %}
-        <p class="se-note"><b>No artwork?</b> <a href="/pages/get-a-quote">Get a free mockup and price</a> and we’ll design it for you. Only want words? <a href="/pages/window-lettering">Type them here</a>.</p>
+        {%- comment -%} a hidden product still has an id here, but no price {%- endcomment -%}
+        {%- assign design = all_products['custom-sticker-decal-design'] -%}{%- assign design_price = design.price_min | plus: 0 %}
+        <p class="se-note"><b>No artwork?</b> {% if design_price > 0 %}<a href="/products/custom-sticker-decal-design" target="_blank">We design it {% if design.price_varies %}from{% else %}for{% endif %} {{ design.price_min | money_without_trailing_zeros }}</a>.{% else %}<a href="/pages/get-a-quote">Get a free mockup and price</a>.{% endif %} Only want words? <a href="/pages/window-lettering">Type them here</a>.</p>
       </div>
 
       <div class="se-block">
@@ -436,7 +438,7 @@
   });
 
   // ---------- Pricing ----------
-  /* PLACEHOLDER PRICES, first pass: pricePerCm2, minOrder and airMult in CONFIG.
+  /* PRICES: pricePerCm2, minOrder and airMult in CONFIG.
      minOrder is what one piece costs at least: the set-up rides on the first piece, so
      every extra piece still adds its own price and 3 can never cost the same as 5. */
   function tierFor(qty) {
@@ -479,6 +481,7 @@
     unitOut.textContent = neat(q.each);
     totOut.textContent  = neat(q.total);
     unitOut.dataset.n = q.qty;   /* the bar on a phone reads "10 × £1.66 each" */
+    cartBtn.firstElementChild.textContent = !q.variant ? 'Send us a quote request' : VEFiles.swapping() ? 'Save the Change' : 'Add to Cart';   /* too dear for the cart: it goes to the quote form */
     document.getElementById('se-total-lab').textContent = q.qty > 1 ? 'Total for ' + q.qty : 'Total';
     document.getElementById('se-post').textContent = VEFiles.post(q.qty ? q.total : 0);
     $('#se-air-extra').textContent = extra('air', true);
@@ -1047,10 +1050,10 @@
     state.thickAt = state.width;
     state.thick = thickenMask(state.work, state.work.artW / state.width);
     thinFlag.hidden = !state.thick;
-    thinFlag.innerHTML = tooFine(state.thick) ? 'Fix this first: too fine at this size <button type="button">Find the right size</button>' : 'Thin details thickened to 3&nbsp;mm';
+    thinFlag.innerHTML = tooFine(state.thick) ? 'Check this: it may be too fine at this size <button type="button">Find the right size</button>' : 'Thin details thickened to 3&nbsp;mm';
     repaint();
   }
-  /* over a fiftieth added, and small letters run together */
+  /* over a fiftieth added, and small letters may run together. A guess: a thin frame round a bold logo cuts fine, so it never stops an order */
   function tooFine(thick) { return !!thick && thick.grown > 0.02; }
   /* one tap: the smallest width where they stay apart, or the news that none we cut is big enough */
   thinFlag.addEventListener('click', (e) => {
@@ -1060,7 +1063,7 @@
     setTimeout(() => {
       let lo = state.width, hi = lo;
       while (hi < top && at(hi)) { lo = hi; hi = Math.min(top, hi * 1.5); }
-      if (hi === top && at(top)) { thinFlag.innerHTML = 'Fix this first: too fine to cut. Try <a href="/pages/sticker-editor">printed stickers</a>'; return; }
+      if (hi === top && at(top)) { thinFlag.innerHTML = 'Check this: it may be too fine to cut at any size. Try <a href="/pages/sticker-editor">printed stickers</a>'; return; }
       for (let i = 0; i < 4; i++) { const mid = (lo + hi) / 2; if (at(mid)) lo = mid; else hi = mid; }
       applyWidth(Math.ceil(hi / 10) * 10); refreshThickness(); refreshPricing(); draw();
       widthSlider.focus({ preventScroll: true });
@@ -1324,7 +1327,12 @@
   });
 
   // ---------- Cart ----------
-  const missing = () => !state.file ? 'Still to do: upload your artwork.' : state.fit && !$('#se-fit-pc').value.trim() ? 'Still to do: add the postcode for the fitting quote.' : '';
+  const missing = () => {
+    const pc = $('#se-fit-pc').value.trim();
+    if (!state.file) return 'Still to do: upload your artwork.';
+    if (!state.fit || /^[a-z]{1,2}\d[a-z\d]?\s*(\d[a-z]{2})?$/i.test(pc)) return '';   /* all of it, or the first part */
+    return pc ? 'Fix this first: that does not look like a UK postcode. Try the first part, like HA4.' : 'Still to do: add the postcode for the fitting quote.';
+  };
   VEFiles.ready(missing);
   cartBtn.addEventListener('click', async () => {
     if (missing()) { showFlash(missing(), 'error'); if (state.file) $('#se-fit-pc').focus(); else $('.se-upload-btn').scrollIntoView({ block: 'center' }); return; }
@@ -1346,7 +1354,7 @@
       'Cut type':         'Single-colour blade cut',
       '_preview_at':      new Date().toISOString()
     };
-    if (state.thick) props['Thin details'] = 'Under 3 mm at this size, thickened in the preview';
+    if (state.thick) props['Thin details'] = tooFine(state.thick) ? 'Much of it is under 3 mm at this size and may run together. Check it on the proof' : 'Under 3 mm at this size, thickened in the preview';
     if (state.air) props['Air release vinyl'] = 'Yes';
     if (state.fit) props['Fitting'] = 'Quote requested, ' + postcode;
     if (notes) props['Notes'] = notes;

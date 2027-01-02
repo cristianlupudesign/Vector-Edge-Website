@@ -186,7 +186,7 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "products_per_page": 48,
+        "products_per_page": 60,
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "image_ratio": "square",
@@ -212,7 +212,7 @@
             "collection": "window-glass-graphics",
             "title": "Made to fit your glass",
             "line": "Set the size and see the price before you pay. Or we fit it for you.",
-            "keys": "window-lettering,window-posters,opening-hours,price-lists,frosted-graphics,frosted-decals,one-way-vision,glass-door-bands"
+            "keys": ""
           }
         },
         "stickers_labels": {
@@ -221,7 +221,7 @@
             "collection": "stickers-labels",
             "title": "Design it online",
             "line": "Your logo, words or numbers. See it and the price before you pay.",
-            "keys": "sticker,sticker-sheets,cut-vinyl,id-labels,club-stickers,hard-hat-stickers,qr-codes,nfc-tags,two-sided-stickers,fridge-magnets,social-tag"
+            "keys": ""
           }
         },
         "vehicle_signwriting": {
@@ -230,7 +230,7 @@
             "collection": "vehicle-signwriting",
             "title": "See it on your van first",
             "line": "Design it online, or have us design and fit it.",
-            "keys": "van,svc-van,vehicle-lettering,logo-decals,magnetic-signs,van-trades,fleet-numbers,driving-school,delivery-box"
+            "keys": ""
           }
         },
         "signs_displays": {
@@ -239,7 +239,7 @@
             "collection": "signs-displays",
             "title": "Signs made to your size",
             "line": "Upload your artwork or type the words. For a shopfront sign, ask for a price.",
-            "keys": "small-signage,site-boards,pavement-signs,post-signs,banner,roll-up-banners,acrylic-plaques,price-lists,show-boards,building-signs,floor-graphics,canvas,venue-qr,glow-markers,svc-quote"
+            "keys": ""
           }
         },
         "workwear": {
@@ -247,8 +247,8 @@
           "settings": {
             "collection": "workwear",
             "title": "See your logo on it first",
-            "line": "",
-            "keys": "workwear,marshal-vests,kit-numbers,hard-hat-stickers"
+            "line": "One printed garment costs at least £35. Each one costs less when you order more.",
+            "keys": ""
           }
         },
         "fleet_id_compliance": {
@@ -257,7 +257,7 @@
             "collection": "fleet-id-compliance",
             "title": "Made for your fleet",
             "line": "Your own numbers, heights and links, one per vehicle.",
-            "keys": "fleet-numbers,vehicle-check-qr,cab-height,drive-stickers,parking-permits,id-labels,hard-hat-stickers"
+            "keys": ""
           }
         },
         "smart_tags": {
@@ -266,7 +266,7 @@
             "collection": "smart-tags",
             "title": "Tap or scan, made with your link",
             "line": "",
-            "keys": "nfc-tags,qr-codes,review-plate,venue-qr"
+            "keys": ""
           }
         },
         "design_services": {

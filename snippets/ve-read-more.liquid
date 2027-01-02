@@ -1,0 +1,28 @@
+{%- comment -%}
+  Links from a page to the articles of the news blog that answer more of its questions. An article that is still hidden in Shopify is left out.
+  Used by sections/van-that-sells.liquid, sections/ve-offer-page.liquid and snippets/ve-seo-block.liquid.
+  A heading such as "Does it last? Tips for ..." is cut after its question.
+  Accepts: key (the page's handle, or the designer's key)
+{%- endcomment -%}
+{%- liquid
+  assign reads = ''
+  case key
+    when 'van-that-sells'
+      assign reads = 'can-i-put-signwriting-on-a-leased-van,what-to-expect-from-a-professional-vehicle-graphics-installation,how-long-do-vehicle-graphics-last-tips-for-getting-the-most-out-of-your-investment'
+    when 'shop-window-graphics'
+      assign reads = 'do-i-need-permission-for-shop-window-graphics,window-vinyl-vs-printed-window-graphics'
+    when 'office-glass', 'glass-door-bands'
+      assign reads = 'does-my-glass-door-need-safety-markings'
+    when 'window-lettering'
+      assign reads = 'window-vinyl-vs-printed-window-graphics,do-i-need-permission-for-shop-window-graphics'
+    when 'van-designer', 'vehicle-lettering'
+      assign reads = 'how-to-design-van-graphics-that-get-your-business-noticed,can-i-put-signwriting-on-a-leased-van'
+    when 'cab-height'
+      assign reads = 'vehicles-over-3-metres-cab-height-notice'
+    when 'site-boards'
+      assign reads = 'construction-site-signage-what-you-need-and-why-it-matters'
+  endcase
+  assign reads = reads | split: ','
+-%}
+{%- capture read_links -%}{%- for h in reads -%}{%- assign read_at = 'news/' | append: h -%}{%- assign read = articles[read_at] -%}{%- if read.title != blank -%}{%- assign read_q = read.title | split: '? ' -%}<li><a href="{{ read.url }}">{%- if read_q.size > 1 -%}{{ read_q[0] | escape }}?{%- else -%}{{ read.title | escape }}{%- endif -%}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if read_links != blank -%}<div class="ve-read"><h3>More answers</h3><ul>{{ read_links }}</ul></div>{%- endif -%}

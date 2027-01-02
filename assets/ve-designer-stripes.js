@@ -4,7 +4,6 @@
    bonnet / roof stripes on a plan view. Cut vinyl: every stripe is far
    under the 58 cm cut limit on its short side. Up to two colours of
    film; text optional, and some styles carry a built-in text panel.
-   PRICING in `unit` is a first pass - review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';

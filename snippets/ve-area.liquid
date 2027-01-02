@@ -14,20 +14,20 @@
   assign h1 = 'Van signwriting in ' | append: town
   assign intro = page.content | split: '</h1>' | last | split: '</p>' | first | strip_html | strip
   assign intro = town_parts[2] | default: intro
-  assign travel = 'We fit in ' | append: codes | append: '. Your free quote is one fixed price, with fitting and travel already in it.'
+  assign travel = 'We fit all over West London, ' | append: codes | append: ' included. Your free quote is one fixed price, with fitting and travel already in it.'
   assign q1 = 'Do you come to us in ' | append: town | append: '?'
   assign a1 = 'Yes. We fit on your driveway, at your yard or at your premises in ' | append: town | append: ', and around ' | append: near | append: '. ' | append: travel
   if estates != blank
     assign a1 = a1 | append: ' Vans kept on a trading estate, such as ' | append: estates | append: ', can be lettered there.'
   endif
   assign q2 = 'How much does van signwriting cost in ' | append: town | append: '?'
-  assign a2 = 'Every fitted job is priced from your photo. You get a free mockup and a fixed price within 2 working days, with fitting and travel already in it. If you fit it yourself, van lettering kits are posted from £49. We are not VAT registered, so there is no VAT to add.'
+  assign a2 = 'Every fitted job is priced from your photo. You get a free mockup and a fixed price within 2 working days, with fitting and travel already in it. If you fit it yourself, van lettering kits cost from £49, plus £5.99 delivery. We are not VAT registered, so there is no VAT to add.'
   assign q3 = 'Do you do van wraps?'
   assign a3 = 'No. We do cut-vinyl signwriting: lettering, logos and stripes. It costs far less than a wrap and comes off with a little heat when you sell or hand back the van.'
   assign q4 = 'How soon can you fit it?'
   assign a4 = 'Your free mockup and price arrive within 2 working days. Fitting is usually booked within 5 to 7 working days.'
   assign wa = 'Hi Vector Edge, I am in ' | append: town | append: ' and would like a free mockup for my van.' | url_encode
-  assign hero = images['ve-voltorb-rear.jpg']
+  assign hero = images['ve-voltorb-van-rear.jpg']
   assign shots = 've-hero-vertex-roofing.jpg|Vertex Roofing Group~ve-bb-services-van.jpg|B&B Services, painting and decorating~ve-hero-gr8-guard.jpg|GR8 Guard, security patrol car' | split: '~'
 -%}
 <style>
@@ -86,7 +86,7 @@
       <li><span><strong>Three or more matching vans</strong><span class="ve-area__what">On one invoice</span></span><b>10% off</b></li>
       <li><span class="ve-area__also"><a href="/pages/van-designer">Design your own kit</a><span class="ve-area__what">Small vans £169, medium £189, large £219, delivered</span></span><b>from £169</b></li>
     </ul>
-    <p class="ve-area__more">Fitting it yourself? <a href="/pages/van-designer?kit=minimal">A lettering kit</a> is £49, posted. <a href="/pages/prices">See every posted price</a>.</p>
+    <p class="ve-area__more">Fitting it yourself? <a href="/pages/van-designer?kit=minimal">A lettering kit</a> is £49, plus £5.99 delivery. <a href="/pages/prices">See every posted price</a>.</p>
   </div>
   <div>
     <h2 class="ve-headline">How it works</h2>

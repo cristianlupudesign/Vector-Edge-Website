@@ -15,7 +15,6 @@
   @media (min-width:750px){ .ve-cat__card.is-active::after { content:''; position:absolute; top:-1px; right:-1px; width:var(--ve-cut); height:var(--ve-cut); background:linear-gradient(45deg, transparent calc(50% - 2px), var(--ve-accent) calc(50% - 2px)); } }
   .ve-cat__label { display:grid; gap:.2rem; padding:1rem 1.2rem 1.2rem; }
   .ve-cat__name { font:700 1.7rem/1.15 var(--ve-head-family); text-transform:uppercase; }
-  .ve-cat__count { font-size:1.4rem; font-weight:600; line-height:1.3; color:var(--ve-accent); }
   .ve-cat__card--all { align-items:center; justify-content:center; background:var(--ve-accent); }
   .ve-cat__card--all .ve-cat__name { color:var(--ve-on-accent); text-align:center; }
   {%- if section.settings.title_h1 %}
@@ -61,7 +60,7 @@
         {%- if col != blank and show -%}
         <a class="ve-cat__card {% if col.handle == collection.handle %}is-active{% endif %}" href="{{ col.url }}" {{ block.shopify_attributes }}>
           {%- if pic != blank -%}<img src="{{ pic | image_url: width: 500 }}" srcset="{{ pic | image_url: width: 250 }} 250w, {{ pic | image_url: width: 500 }} 500w, {{ pic | image_url: width: 800 }} 800w, {{ pic | image_url: width: 1100 }} 1100w" sizes="{{ cat_sizes }}" alt="" loading="lazy" width="500" height="{{ 500 | divided_by: pic.aspect_ratio | round }}">{%- elsif block.settings.asset != blank -%}<img src="{{ block.settings.asset | asset_url }}" alt="" loading="lazy" width="500" height="375">{%- endif -%}
-          <span class="ve-cat__label"><span class="ve-cat__name">{{ col.title }}</span><span class="ve-cat__count">{% if block.settings.note != blank %}{{ block.settings.note }}{% else %}{{ col.all_products_count }} items{% endif %}</span></span>
+          <span class="ve-cat__label"><span class="ve-cat__name">{{ col.title }}</span></span>
         </a>
         {%- endif -%}
       {%- endfor -%}
@@ -83,7 +82,7 @@
     {"type":"range","id":"padding_top","label":"Padding top","min":0,"max":80,"step":4,"unit":"px","default":28},
     {"type":"range","id":"padding_bottom","label":"Padding bottom","min":0,"max":80,"step":4,"unit":"px","default":16}
   ],
-  "blocks":[{"type":"cat","name":"Category","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"image_picker","id":"image","label":"Picture","info":"Leave empty for the category's own picture. Wide photos that fill the frame look best."},{"type":"text","id":"note","label":"Line instead of the item count","info":"Fill this in to show a category that has online designers but no products."},{"type":"text","id":"asset","label":"Theme picture when the category has none","info":"File name in assets, e.g. ve-hub-window-lettering.jpg"}]}],
+  "blocks":[{"type":"cat","name":"Category","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"image_picker","id":"image","label":"Picture","info":"Leave empty for the category's own picture. Wide photos that fill the frame look best."},{"type":"text","id":"note","label":"Show it without products","info":"Write anything here to show a category that has online designers but no products."},{"type":"text","id":"asset","label":"Theme picture when the category has none","info":"File name in assets, e.g. ve-hub-window-lettering.jpg"}]}],
   "max_blocks":12,
   "presets":[{"name":"VE Shop categories"}] }
 {% endschema %}

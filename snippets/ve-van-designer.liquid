@@ -51,14 +51,6 @@
           <p class="ved-sub vd2-under"><button type="button" class="ved-link" id="vd2-share">Save or send this picture</button></p>
         </div>
 
-        {%- comment -%} Eight ready starting points (ve-van-trades.js), folded away once one is picked. The same eight are on /pages/van-trades {%- endcomment -%}
-        <div class="ved-step vd2-trades" id="vd2-trades">
-          <button type="button" class="ved-label vd2-topen" id="vd2-topen" aria-expanded="false" aria-controls="vd2-tiles"><span id="vd2-tname">Start from your trade</span><span class="ved-opt vd2-tgo" id="vd2-tgo" aria-hidden="true"></span></button>
-          <p class="ved-sub" id="vd2-tline"></p>
-          <div class="vd2-tiles" id="vd2-tiles"></div>
-          <button type="button" class="ved-link ved-same v4-hide" id="vd2-tmine">Put my own services back</button>
-        </div>
-
         <div class="ved-step v4-step">
           <p class="ved-label v4-label"><b>01</b> Choose a design</p>
           <p class="ved-note is-warn v4-hide" id="vd2-room" role="status"></p>
@@ -110,6 +102,8 @@
           <p class="ved-label v4-label"><b>03</b> Your details</p>
           <p class="ved-sub" id="vd2-few-all">Tick what you want on it. Untick to take it off: what you typed is kept.</p>
           <p class="ved-sub v4-hide" id="vd2-few" role="status"></p>
+          {%- comment -%} Only for a van that came from /pages/van-trades: its services are ours, not theirs {%- endcomment -%}
+          <p class="ved-sub v4-hide" id="vd2-eg">The services are examples. Change them to yours. <button type="button" class="ved-link v4-hide" id="vd2-tmine">Put my own back</button></p>
           <div class="vd2-elements" id="vd2-elements"></div>
         </div>
 
@@ -126,7 +120,7 @@
           <p class="ved-label v4-label"><b>05</b> Who fits it?</p>
           <div class="ved-cards vd2-fitmode">
             <button type="button" class="ved-card vd2-fitopt" data-fit="fitted" aria-pressed="false"><span class="h t">We fit it</span><span class="s">We come to you, free quote</span></button>
-            <button type="button" class="ved-card vd2-fitopt" data-fit="supply" aria-pressed="false"><span class="h t">I fit it myself</span><span class="s">Kit posted to you, delivery included</span></button>
+            <button type="button" class="ved-card vd2-fitopt" data-fit="supply" aria-pressed="false"><span class="h t">I fit it myself</span><span class="s">Kit posted to you</span></button>
           </div>
           <p class="ved-sub v4-hide" id="vd2-kitnote">It comes ready to stick on, on a backing sheet with tape over the front. Fit it dry, and not below 10°C. <a href="/pages/guides#cut-vinyl" target="_blank">How to fit it, step by step</a>. Stuck? Send us a photo on WhatsApp, 07348 580 359.</p>
           <div class="vd2-fitpc v4-hide" id="vd2-fitpc">
@@ -144,7 +138,7 @@
             <label class="ved-check vd2-xrow" for="vd2-x-stick"><input type="checkbox" id="vd2-x-stick"><span><b>20 matching stickers</b><small>Round, 6 cm, gloss, with your logo or your name and number. For tools, boxes and customers.</small></span><span class="c"></span></label>
             <label class="ved-check vd2-xrow" for="vd2-x-redraw"><input type="checkbox" id="vd2-x-redraw"><span><b>Redraw my logo</b><small>Only have a photo or a screenshot of it? We redraw it so it cuts cleanly.{% if vd_redraw.price_max > vd_redraw.price_min %} A detailed logo is {{ vd_redraw.price_max | money_without_trailing_zeros }}: we’d ask you first.{% endif %}</small></span><span class="c"></span></label>
           </div>
-          <p class="ved-sub">Want the back window covered, or signs for a second vehicle? See <a href="/pages/one-way-vision">see-through window film</a> and <a href="{{ pages['magnetic-signs'].url | default: '/pages/design-online?p=magnetic-signs' }}">magnetic signs</a>.</p>
+          <p class="ved-sub">For the back window there is <a href="/pages/one-way-vision">see-through window film</a>, for a second vehicle <a href="{{ pages['magnetic-signs'].url | default: '/pages/design-online?p=magnetic-signs' }}">magnetic signs</a>.</p>
         </div>
 
         {%- comment -%} Optional: the same kit for more vans. Numbers and registrations only show from two. The designer works without this step too: delete the block to take it out {%- endcomment -%}
@@ -166,7 +160,7 @@
 
         <div class="ved-pricebar vd2-buy">
           <div class="v4-msg" id="vd2-msg"></div>
-          <div class="vd2-price"><span class="t" id="vd2-pt">Kit, posted</span><span class="p" id="vd2-pp">£189</span></div>
+          <div class="vd2-price"><span class="t" id="vd2-pt">Kit, free delivery</span><span class="p" id="vd2-pp">£189</span></div>
           <button type="button" class="ved-btn v4-cta ghost" id="vd2-add">Buy the Kit</button>
           <a class="ved-btn v4-cta" id="vd2-quote" href="/pages/get-a-quote?service=van">Get a Free Quote</a>
         </div>

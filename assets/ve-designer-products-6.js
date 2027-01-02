@@ -4,8 +4,6 @@
    laminated, cut well inside 58 cm; no white ink.
    Box decals are UPLOAD ONLY and ready to order. Moped graphics
    are a free mockup and price: nothing is sold on the page.
-   PRICING (PANEL_M2, PANEL_MIN, BOX_PRICE) is a first pass -
-   review before go-live.
    ============================================================ */
 (function (VED) {
   'use strict';
@@ -16,7 +14,7 @@
   /* ================= Delivery box decals =================
      One box only: 53 x 53 x 38 cm, a true fixed product. We supply the corrugated foldable panels
      and the decals, nothing else: no bracket, rack, base, lock or fixings. */
-  var BOX_CM = [53, 53, 38], BOX_PRICE = 45;   /* width, depth, height. The set of panels, first pass */
+  var BOX_CM = [53, 53, 38], BOX_PRICE = 45;   /* width, depth, height. The set of panels */
   var BOX_TEXT = '53 × 53 × 38 cm';
   var PANEL_M2 = 45, PANEL_MIN = 7;   /* printed + laminated, per panel */
   var PANELS = ['Left side', 'Right side', 'Back', 'Front', 'Lid'];
@@ -47,7 +45,7 @@
       { t: 'info', html: function (s, api) { return own(s) ? 'Decals are cut for a <b>' + BOX_TEXT + '</b> box. Different box? ' + api.quoteLink() + '.' : '<b>Only the corrugated foldable panels for the box are supplied.</b> No mounting bracket, rack, base, lock or fixings. The one size is <b>' + BOX_TEXT + '</b>.'; } },
       { t: 'colour', id: 'bc', label: 'Box colour', v: 'White', palette: 'print' },
       { t: 'chips', id: 'panels', label: 'Panels to cover', multi: true, v: ['Left side', 'Right side', 'Back', 'Lid'], opts: PANELS, help: 'The back and the sides are what traffic sees. The front faces the rider.' },
-      { t: 'chips', id: 'mode', label: 'Artwork', v: 'Same on every panel', opts: ['Same on every panel', 'Different lid', 'Different on each panel'] },
+      { t: 'chips', id: 'mode', label: 'Design on the panels', v: 'Same on every panel', opts: ['Same on every panel', 'Different lid', 'Different on each panel'] },
       { t: 'upload', id: 'art', label: 'Artwork', req: true, reqName: 'your artwork', cap: 'Upload artwork', prop: 'Artwork', minpx: 1000, when: function (s) { return s.mode !== 'Different on each panel'; }, help: 'PDF, SVG or a 150 dpi image, square or at the panel size. Fill the background edge to edge: anything you leave blank prints white. ' + NOART },
       perPanel('Lid'), perPanel('Left side'), perPanel('Right side'), perPanel('Back'), perPanel('Front'),
       { t: 'chips', id: 'lam', label: 'Finish', v: 'Gloss', opts: ['Gloss', 'Matt'], help: 'Both are laminated against scratches and rain.' },

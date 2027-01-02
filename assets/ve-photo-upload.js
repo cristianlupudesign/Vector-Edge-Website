@@ -56,14 +56,14 @@
       if (held) { var b = held; held = null; form.requestSubmit(b); }
     }
     input.addEventListener('change', function () {
-      var files = Array.from(input.files || []); input.value = ''; say.textContent = '';
+      var files = Array.from(input.files || []), left = ''; input.value = ''; say.textContent = '';
       files.forEach(function (f) {
-        if (got.length + busy >= MAX) { say.textContent = 'You can add ' + MAX + ' files here. Send any more on WhatsApp.'; return; }
-        if (!OK.test(f.name) && !/^image\//.test(f.type)) { say.textContent = f.name + ' is not a picture or artwork file we can open.'; return; }
-        if (f.size > BIG) { say.textContent = f.name + ' is over 20 MB. Please send it on WhatsApp.'; return; }
+        if (got.length + busy >= MAX) { say.textContent = left = 'You can add ' + MAX + ' files here. Send any more on WhatsApp.'; return; }
+        if (!OK.test(f.name) && !/^image\//.test(f.type)) { say.textContent = left = f.name + ' is not a picture or artwork file we can open.'; return; }
+        if (f.size > BIG) { say.textContent = left = f.name + ' is over 20 MB. Please send it on WhatsApp.'; return; }
         var r = row(f.name); busy++;
         queue = queue.then(function () { return shrink(f); }).then(function (s) { return send(box.dataset.variant, s); })
-          .then(function (url) { add(r, f.name, url); say.textContent = f.name + ' added.'; }, function () { r.li.remove(); say.textContent = f.name + ' did not upload. Try again, or send it on WhatsApp.'; if (held) held = null, form.dispatchEvent(new CustomEvent('ve-up-failed')); })
+          .then(function (url) { add(r, f.name, url); say.textContent = f.name + ' added.' + (left && ' ' + left); }, function () { r.li.remove(); say.textContent = f.name + ' did not upload. Try again, or send it on WhatsApp.'; if (held) held = null, form.dispatchEvent(new CustomEvent('ve-up-failed')); })
           .then(end);
       });
     });

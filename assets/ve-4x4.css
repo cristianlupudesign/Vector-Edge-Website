@@ -44,6 +44,7 @@
 .v4d:not(.v4d--sa) .v4-logo-box { display: grid; gap: 1rem; justify-items: start; }
 .v4d:not(.v4d--sa) .v4-logo-box > * { margin: 0; }
 .v4d:not(.v4d--sa) .v4-logo-box > .ved-upload { width: 100%; }
+.v4d:not(.v4d--sa) .v4-mockup { margin: 0; padding: 2rem var(--ve-rail); }   /* on the same edge as the steps */
 /* the bar at the foot of the steps: what it has to say, then the buttons */
 .v4d:not(.v4d--sa) .v4-msg { grid-column: 1 / -1; font: 500 1.5rem/1.45 var(--font-body-family); }
 .v4d:not(.v4d--sa) .v4-msg:empty { display: none; }

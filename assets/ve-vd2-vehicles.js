@@ -29,6 +29,8 @@
   V.SIDES.pickup.mark = { x: 3640, y: 505, w: 860, h: 175 };   /* clear of the fuel flap */
   /* keep-clear areas (panel units, measured on the panel-grid sheets): door handles, the sliding
      door rail, fuel flaps. No text, logo or stripe may touch them (V.flow / V.clearOf). */
+  /* the back half of the front window: a side graphic behind it can't be seen (V.liveryEls, crumbs) */
+  V.SIDES['van-s'].glass = [{ x: 1750, y: 290, w: 520, h: 390 }]; V.SIDES['van-m'].glass = [{ x: 1700, y: 230, w: 450, h: 395 }]; V.SIDES['van-l'].glass = [{ x: 1340, y: 470, w: 320, h: 320 }];
   V.SIDES['van-s'].keepOut = [{ label: 'Door handle', x: 2050, y: 815, w: 320, h: 110 }];
   V.SIDES['van-m'].keepOut = [{ label: 'Door handle', x: 1930, y: 690, w: 190, h: 100 }, { label: 'Door handle', x: 2395, y: 675, w: 190, h: 100 },
     { label: 'Rubbing strip', x: 3545, y: 675, w: 910, h: 100 }];
@@ -106,7 +108,7 @@
   V.SIDES.defender.panels = [
     { id: 'front-door', x: 1440, y: 845, w: 1030, h: 280, main: true },        /* under the handles (+5 cm clear), above the stripe band */
     { id: 'rear-door', x: 2540, y: 810, w: 560, h: 310 },                       /* ahead of the rear arch cut-out */
-    { id: 'rear-quarter', x: 3580, y: 600, w: 670, h: 200, mark: true },
+    { id: 'rear-quarter', x: 3960, y: 600, w: 300, h: 200, mark: true },        /* behind the feet of the roof ladder */
     { id: 'front-wing', x: 300, y: 660, w: 900, h: 150 }];
   /* where the thick frame of the Bolt kit stands: low, on flat body, clear of the name */
   V.SIDES['van-s'].frame = { x: 1480, y: 985, w: 1500, h: 455 }; V.SIDES['van-m'].frame = { x: 1400, y: 930, w: 850, h: 565 }; V.SIDES['van-l'].drop = 5.2; /* the shards of the Stealth kit: under the rail of the sliding door */ V.SIDES['van-l'].frame = { x: 1930, y: 1035, w: 1010, h: 350 };
@@ -114,11 +116,11 @@
   V.SIDES.defender.band = { y: 1150, h: 75 }; V.SIDES.defender.seams = [1405, 2497, 3533]; V.SIDES.defender.spread = true;
   /* the large van's rear doors (panel rear-van-l, 2440 x 2149, ~0.75 mm per unit): centre seam ~x 1380 */
   V.END_PANELS = {
-    'rear-van-l': { mm: .75, panels: [
+    'rear-van-l': { mm: .75, own: { contact: true, list: true }, panels: [
       { id: 'left-pressed', x: 380, y: 450, w: 840, h: 900, main: true },
-      { id: 'right-pressed', x: 1420, y: 450, w: 680, h: 900 },
-      { id: 'left-top', x: 300, y: 180, w: 930, h: 200 },
-      { id: 'right-top', x: 1420, y: 180, w: 730, h: 200 },
+      { id: 'right-pressed', x: 1420, y: 450, w: 680, h: 900, share: true },
+      { id: 'left-top', x: 300, y: 180, w: 930, h: 200, weak: true },
+      { id: 'right-top', x: 1420, y: 180, w: 730, h: 200, weak: true },
       { id: 'left-low', x: 380, y: 1470, w: 850, h: 170 },
       { id: 'right-low', x: 1830, y: 1470, w: 320, h: 170 }],
       band: { y: 1700, h: 70 }, seams: [1380], span: [330, 2150] }
@@ -142,12 +144,14 @@
       { id: 'left-mid', x: 25, y: 761, w: 837, h: 164, fit: true },           /* between the handle and the plate */
       { id: 'right-low', x: 926, y: 702, w: 535, h: 529 }] };
   V.PANELS['rear-pickup'] = [1465, 522];
-  V.END_PANELS['rear-pickup'] = { mm: 1, spread: true, skip: ['services', 'list', 'email', 'social'], panels: [
+  V.END_PANELS['rear-pickup'] = { mm: 1, spread: true, skip: ['services', 'list'], panels: [
       { id: 'low', x: 24, y: 392, w: 1411, h: 99, main: true },                 /* the flat strip under the pressed V */
       { id: 'left', x: 20, y: 124, w: 289, h: 236, mark: true },
       { id: 'right', x: 1160, y: 124, w: 281, h: 236 },
-      { id: 'left-top', x: 24, y: 17, w: 506, h: 85, kind: 'web' },                /* beside the handle */
-      { id: 'right-top', x: 932, y: 17, w: 506, h: 85, kind: 'phone' }] };
+      { id: 'left-top', x: 24, y: 17, w: 506, h: 85, kind: 'web', with: 'email' },                /* beside the handle */
+      { id: 'right-top', x: 932, y: 17, w: 506, h: 85, kind: 'phone', with: 'social' }] };
+  /* how high the phone number and the other contact lines are at least, in mm: 25 and 15 on a side (V.sidePanels), a little less on a back */
+  Object.keys(V.END_PANELS).forEach(function (k) { V.END_PANELS[k].read = [20.2, 15.2]; });
   [['rear-van-m', [420, 110, 1095, 110, 1095, 737.5, 420, 737.5], [520, 572.5, 735, 572.5, 735, 620, 520, 620]],
    ['rear-van-s', [425, 165, 1075, 165, 1075, 710, 425, 710], [511, 607.5, 737, 607.5, 737, 655, 511, 655]],
    ['rear-pickup', [420, 375, 1080, 375, 1080, 610, 420, 610], [622.5, 666.5, 875, 666.5, 875, 723, 622.5, 723]]].forEach(function (b) {

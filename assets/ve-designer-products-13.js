@@ -150,7 +150,7 @@
   var light = function (s) { return D.lum(WALLS[s.wall] || '#9BA3AD') > 140; };
   /* the whole set on one wall, numbered as in the list */
   var together = function (s, api, R) {
-    var d = pdims(s), n = Math.min(SHOWN, R.length), few = n < 16, G = grid(d, n, 16, 14, 568, 346, few ? 20 : 10, few ? 26 : 10, Math.min(400 / d[0], 240 / d[1])), L = light(s);
+    var d = pdims(s), n = Math.min(SHOWN, R.length), few = n < 16, G = grid(d, n, 16, 14, 568, few ? 361 - 17 * D.big : 346, few ? 20 : 10, few ? 26 : 10, Math.min(400 / d[0], 240 / d[1])), L = light(s);
     return DEFS + wallBg(s) + several(s, api, R.slice(0, n), G, 'vedpl', G.k * d[0] > 250 ? .7 : .35) + (few ? G.at.map(function (c, i) { return D.note(String(i + 1), c[1] + d[1] * G.k / 2 + 11 + 5 * D.big, L, c[0].toFixed(2)); }).join('') : '') +
       D.note((n < R.length ? 'THE FIRST ' + n + ' OF ' + R.length : R.length) + ' PLAQUES, EACH ' + d[0] * 10 + ' × ' + d[1] * 10 + ' MM', 390, L);
   };
@@ -160,7 +160,7 @@
     /* laid out with the others, so its letters are the size they will be */
     o = DEFS + wallBg(s) + several(s, api, R.slice(i, i + 1).concat(R.slice(0, i), R.slice(i + 1)), { k: k, at: [[300, cy]] }, 'vedpl', 1);
     if (many) {
-      G = grid(d, n, 16, 292, 568, 96, 8, 8, 400);
+      G = grid(d, n, 16, 276 + 17 * D.big, 568, 112 - 17 * D.big, 8, 8, 400);   /* clear of the width over it */
       o += D.note('PLAQUE ' + (i + 1) + ' OF ' + R.length, 26, L) + several(s, api, R.slice(0, n), G, 'vedpm', .2);
       if (G.at[i]) o += '<rect x="' + (G.at[i][0] - d[0] * G.k / 2 - 2.5) + '" y="' + (G.at[i][1] - d[1] * G.k / 2 - 2.5) + '" width="' + (d[0] * G.k + 5) + '" height="' + (d[1] * G.k + 5) + '" fill="none" stroke="' + D.ink(L) + '" stroke-width="2"/>';
     }

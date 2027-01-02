@@ -322,6 +322,8 @@
       "ve_spend_more": "Spend {{ amount }} more and delivery is free.",
       "ve_note_open": "Add a PO number or a date you need it by",
       "ve_tip": "Want a different number, size or finish? Design it again, add it, then remove this one.",
+      "ve_tip_kit": "Three or more the same cost 10% less each. Press Change this design and choose how many.",
+      "ve_tip_fit": "We email you the price for fitting. If you don’t want it, we post your order as usual.",
       "ve_q_proof": "Will I see a proof?",
       "ve_a_proof": "Yes. We email you a proof, and nothing is made until you say yes.",
       "ve_q_design": "When does my design come?",
